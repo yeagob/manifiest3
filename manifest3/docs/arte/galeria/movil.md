@@ -33,6 +33,7 @@ Estás en: [Documentación de Manifiest](../../INDICE.md) › [Arte](../INDICE.m
 - [La batucada en vertical](#la-batucada-en-vertical)
 - [La batucada en horizontal](#la-batucada-en-horizontal)
 - [Inventario en vertical, versión anterior](#inventario-en-vertical-versión-anterior)
+- [A quién llevas en vertical](#a-quién-llevas-en-vertical)
 - [Relacionado](#relacionado)
 
 <!-- navegacion:fin -->
@@ -146,6 +147,12 @@ La misma misión con el móvil tumbado.
 ![La ficha de Manuel en un móvil, con cuatro personas a quienes dar el espray](../../capturas/movil/inventario.jpg)
 
 La ficha antes de poder dar los objetos arrastrándolos.
+
+## A quién llevas en vertical
+
+![Una tamborilera entre la batucada, con silueta e indicador, en un móvil en vertical](../../capturas/movil/a-quien-llevas.jpg)
+
+La silueta y el indicador en la pantalla de un móvil.
 
 ## Relacionado
 

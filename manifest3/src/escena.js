@@ -76,7 +76,7 @@ export function crearEscena(cv,{calidad=elegirCalidad()}={}){
   const borde={x:0,y:0,k:0};
   function puntoLona(V,i){const u=i/LONAS,w=telaEn(lleva,u);borde.k=V.ppm*V.sc(w.y);borde.x=V.sx(w.x,w.y)+ancla[0].x+(ancla[1].x-ancla[0].x)*u;borde.y=V.sy(w.y)+ancla[0].y+(ancla[1].y-ancla[0].y)*u;return borde;}
   function trozoLona(o,V,s){
-    const p=lona(R,s.lemaTexto||lemaOf(s).text,Math.min(1.5,(Q.rot-8)/640)),i=o.i,{x:X0,y:Y0,k:k0}=puntoLona(V,i),{x:Xf,y:Y1,k:k1}=puntoLona(V,i+1),X1=Xf+.6,onda=n=>Math.sin(n*.55+ahora*2.4)*.02*Math.min(1,n/4,(LONAS-n)/4);
+    const p=lona(R,s.lemaTexto||lemaOf(s).text,Math.min(1.5,(Q.rot-8)/640)),{x:Xa}=puntoLona(V,0),{x:Xb}=puntoLona(V,LONAS),reves=Xa>Xb,i=reves?LONAS-1-o.i:o.i,{x:X0,y:Y0,k:k0}=puntoLona(V,reves?o.i+1:o.i),{x:Xf,y:Y1,k:k1}=puntoLona(V,reves?o.i:o.i+1),X1=Xf+.6,onda=n=>Math.sin(n*.55+ahora*2.4)*.02*Math.min(1,n/4,(LONAS-n)/4);
     const T0=Y0-(SUBE+onda(i))*k0,T1=Y1-(SUBE+onda(i+1))*k1,al=(SUBE+BAJA)*(k0+k1)/2,w=p.w/LONAS,q=trozo;
     q.pag=p.pag;q.u0=p.u0+(p.u1-p.u0)*i/LONAS;q.u1=p.u0+(p.u1-p.u0)*(i+1)/LONAS;q.v0=p.v0;q.v1=p.v1;q.w=w;q.h=p.h;q.ox=q.oy=0;G.pieza(q,(X1-X0)/w,(T1-T0)/w,0,al/p.h,X0,T0,BLANCO,1,false);
   }
@@ -88,10 +88,11 @@ export function crearEscena(cv,{calidad=elegirCalidad()}={}){
   function poner(s,p,t,pose,item){
     est.pose=pose;est.walk=p.walk||0;est.v=p.v||0;est.t=t+(p.h||0)*.013;est.item=item;est.raised=!!p.raised||pose==='chant';est.id=p.id;est.jump=p.jump?[.3,.62,.62,.3][Math.min(3,Math.floor(p.jump/.62*4))]:0;est.k=p.act&&p.act.dur?p.act.t/p.act.dur:0;est.flip=p.dir<0;est.vista='';
   }
+  const alLado=p=>{const {lejos:a,cerca:z}=lleva,u=(p.y-a.y)/((z.y-a.y)||1),d=u>0&&u<1?telaEn(lleva,u).x-p.x:9;return d>.2&&d<.75;};
   function gesto(s,p,c,b,v){
     if(c===1){const q=p.mode==='carga'||p.mode==='persigue'?'push':p.mode==='linea'||p.mode==='corte'?'shield':'';return ['policia',q,q?'escudo':null];}
     if(c===2)return [p.id==='ferrer'?'policia':'','',p.id==='dario'&&!p.given?'panfleto':null];
-    const q=poseOf(s,p,b);if(lleva&&(p===lleva.lejos||p===lleva.cerca)&&q!=='ko'&&q!=='held'&&q!=='doubt')return ['',q==='sit'?q:'porta','mastil'];if(b&&b.kind==='cabeza'&&p.sx<.5&&(q===''||q==='chant')&&who(p.id).tags.includes('cabecera'))return ['','push',null];return [p.role==='calle'?'calle':'',q,objeto(p,q)];
+    const q=poseOf(s,p,b);if(lleva&&(p===lleva.lejos||p===lleva.cerca)&&q!=='ko'&&q!=='held'&&q!=='doubt')return ['',q==='sit'?q:'porta','mastil'];if(b&&b.kind==='cabeza'&&(q===''||q==='chant')&&lleva&&alLado(p))return ['','push',null];return [p.role==='calle'?'calle':'',q,objeto(p,q)];
   }
   function figurar(s,p,c,X,Y,k,t,m){
     const [tipo,pose,item]=gesto(s,p,c==='policia'?1:c==='npc'?2:0,s.blocks.find(b=>b.id===p.b));poner(s,p,t,pose,item);est.vista=m.vista;est.flip=m.flip;eA=1;eK=k;eX=X;eY=Y;plano=-1;figura(emit,asp(p.id,tipo,c==='persona'&&calzado(s,p)),est,k<Q.lejos?1:0);est.vista='';
@@ -119,10 +120,10 @@ export function crearEscena(cv,{calidad=elegirCalidad()}={}){
     eX=X;eY=Y;figura(emit,a,est,n);eA=1;eC=1;eS=0;
   }
   function resaltar(s,V,p,t,v,bloques){
-    const j=saltitos.paso(p,reloj),a=colocar(s,V,p,0,t,v,bloques,j),k=eK,X=eX,Y=eY,x=X-1.5*k,y=Y-3.2*k,n=k<Q.lejos?1:0;eA=1;
-    if(X>-2*k&&X<V.W+2*k)G.silueta(x,y,3*k,3.5*k,.85,Math.max(2.6*V.D,k*.022),CREMA,NEGRO,.8,e=>{eK=k*e;eX=(X-x)*e;eY=(Y-y)*e;figura(emit,a,est,n);});eC=1;eS=0;
+    const j=saltitos.paso(p,reloj),a=colocar(s,V,p,0,t,v,bloques,j),k=eK,X=eX,Y=eY,x=X-1.5*k,y=Y-3.5*k,n=k<Q.lejos?1:0;eA=1;
+    if(X>-2*k&&X<V.W+2*k)G.silueta(x,y,3*k,3.8*k,.85,Math.max(2.6*V.D,k*.022),CREMA,NEGRO,.8,e=>{eK=k*e;eX=(X-x)*e;eY=(Y-y)*e;figura(emit,a,est,n);});eC=1;eS=0;
   }
-  const cima=(s,p)=>{const q=poseOf(s,p);return (q==='ko'?.75:q==='sit'?1.3:q==='suelo'?1.35:1.98)*(p.kid?.72:1);};
+  const cima=(s,p)=>{const q=poseOf(s,p);return (q==='ko'?.75:q==='sit'?1.3:q==='suelo'?1.35:who(p.id)?.giant!==undefined&&who(p.id).tags.includes('gigante')?3.1:1.98)*(p.kid?.72:1);};
   let yo='';
   function fuego(o,V,t,k){
     const X=V.sx(o.x,o.y),Y=V.sy(o.y),q=v0.calma?0:Math.floor(t*10);

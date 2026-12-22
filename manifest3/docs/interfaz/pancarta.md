@@ -16,6 +16,7 @@ Estás en: [Documentación de Manifiest](../INDICE.md) › [Interfaz](INDICE.md)
 
 - [Cuándo se ve](#cuándo-se-ve)
 - [Qué dice](#qué-dice)
+- [En la calle](#en-la-calle)
 - [Relacionado](#relacionado)
 
 <!-- navegacion:fin -->
@@ -33,6 +34,14 @@ Se esconde mientras el mapa está ampliado.
 ## Qué dice
 
 El lema de esa mani. En las misiones se elige al salir, y en las manis creadas es el que haya escrito quien la hizo. Es una tela con letras recortadas que cambia de tamaño para que quepa en una línea en cualquier pantalla.
+
+## En la calle
+
+La llevan dos personas, una junto a la acera y otra al otro lado, cada una con un palo. La tela se tensa entre sus manos: si una se adelanta o salta, su lado va con ella. La simulación dice quiénes son en `s.porta`. Si no lo dice, el dibujo elige a las dos personas de la primera fila que estén más a los lados. Sin dos personas, no hay tela.
+
+El texto se lee siempre de izquierda a derecha en la vista de lado. En la de 360 grados se lee de frente y se ve del revés por detrás.
+
+`portadores` y `telaEn`, en `src/pancarta.js`, dicen quién la lleva y por dónde pasa la tela. `src/escena.js` y `src/giro.js` la pintan.
 
 ## Relacionado
 

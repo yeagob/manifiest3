@@ -5795,5 +5795,27 @@
   "publicada": [
    "capturas/mapas/ruta-de-madrid.jpg"
   ]
+ },
+ "2026-12-22-2346-silueta-indicador-y-pancarta-sujeta/movil-a-quien-llevas.jpg": {
+  "sha": "da61c8831cd1a57894241fe4061b09e7b5deaad1",
+  "fecha": "2026-12-22T22:47:33.629Z",
+  "publicada": [
+   "capturas/movil/a-quien-llevas.jpg"
+  ]
+ },
+ "2026-12-22-2346-silueta-indicador-y-pancarta-sujeta/pancarta-de-frente.jpg": {
+  "sha": "43564b2a613a3ae685ee7505fe730d83e046e237",
+  "fecha": "2026-12-22T22:47:20.202Z"
+ },
+ "2026-12-22-2346-silueta-indicador-y-pancarta-sujeta/pancarta-de-lado.jpg": {
+  "sha": "d7929ac643cfaa225edd419b43d6761b75d7bb7c",
+  "fecha": "2026-12-22T22:47:20.161Z"
+ },
+ "2026-12-22-2346-silueta-indicador-y-pancarta-sujeta/zonas-a-quien-llevas.jpg": {
+  "sha": "64580d2ca2d1cd48c4677beb313fa0ea0f22dbcd",
+  "fecha": "2026-12-22T22:47:33.556Z",
+  "publicada": [
+   "capturas/zonas/a-quien-llevas.jpg"
+  ]
  }
 }

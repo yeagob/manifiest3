@@ -32,7 +32,7 @@ Los personajes son muñecos recortados y se mueven como tales: a saltitos, torpe
 | Cantar, bailar, tocar | Dos o tres posturas que se turnan, y un bote en el sitio |
 | Estar quieto | Casi nada. La postura cambia muy de vez en cuando |
 | Vehículos y coches | Avanzan a tirones y cabecean |
-| Pancarta de cabeza | Avanza a tirones, a la vez en todo su largo para que se lea |
+| Pancarta de cabeza | Cada extremo salta con la persona que lo sujeta, y la tela va detrás |
 | Banderas, fuego y luces | Cambian de forma unas pocas veces por segundo |
 
 La cámara, los mandos y los avisos se mueven con suavidad: no son recortes.
