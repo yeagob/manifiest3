@@ -16,6 +16,7 @@ Estás en: [Documentación de Manifiest](../INDICE.md) › [Visión](INDICE.md)
 
 - [Cómo se apunta](#cómo-se-apunta)
 - [22 de diciembre de 2026](#22-de-diciembre-de-2026)
+  - [Tras jugar «Cuatro gatos»](#tras-jugar-cuatro-gatos)
   - [Manejo y grupos](#manejo-y-grupos)
   - [La mani](#la-mani)
   - [Acciones y papeles](#acciones-y-papeles)
@@ -36,6 +37,64 @@ Registro de lo que Santiago ha decidido. Que algo esté aquí significa que lo q
 Lo más reciente va arriba, agrupado por día. Cada fila dice qué se decidió y a qué carpeta afecta. Si una decisión cambia otra anterior, la nueva lo dice y la antigua se tacha. Las propuestas y suposiciones de Claude no van aquí hasta que Santiago las acepta.
 
 ## 22 de diciembre de 2026
+
+### Tras jugar «Cuatro gatos»
+
+Santiago jugó la primera mani y encontró problemas graves para entender lo que pasa. Arreglar la jugabilidad es lo primero.
+
+#### A quién se maneja y cómo se mueve
+
+| Decisión | Afecta a |
+|---|---|
+| La persona que se maneja se mueve con WASD y también con un clic | [Controles](../interfaz/controles.md) |
+| Su silueta se ve siempre, aunque tenga gente por delante, y lleva encima un indicador elegante, quizá de papel | [Interfaz](../interfaz/INDICE.md), [Personajes](../arte/personajes/INDICE.md) |
+| Cuando la mani echa a andar tras un «¡Vamos!», la persona que se maneja anda también, con una IA suave, sin tener que llevarla a mano | [Controles](../interfaz/controles.md), [Manifestación](../manifestacion/INDICE.md) |
+| Se empieza con muy poca gente: el grupo inicial son 2 personas y se maneja a una o a la otra. Llevar a más se abre poco a poco | [Personas](../personas/INDICE.md), [Misiones](../historia/misiones/INDICE.md) |
+| Solo se puede llevar a la gente del propio grupo, y solo de ella se ven el DNI y el móvil. Con los demás se puede hablar, nada más | [Trato](../personas/trato.md), [Ficha](../interfaz/ficha.md) |
+
+#### Primera persona y conversaciones
+
+| Decisión | Afecta a |
+|---|---|
+| La E ya no habla con quien esté más cerca: abre una vista en primera persona para mirar alrededor y elegir con quién interactuar. Si se iba andando, se sigue andando, y el tiempo puede pararse un momento | [Controles](../interfaz/controles.md), [Interfaz](../interfaz/INDICE.md) |
+| Hay que cuidar el paso entre primera y tercera persona. Jugar siempre en primera persona queda por explorar, sin decidir | [Interfaz](../interfaz/INDICE.md) |
+| El sistema de diálogos se rehace: sin introducciones enormes, dejando claro qué dice la persona, con respuestas y varios hilos según lo que se conteste, aunque a veces la elección sea una ilusión | [Personas](../personas/INDICE.md) |
+| Los personajes tienen ideales y hablan de política y filosofía, con ideas como las de Hermann Hesse y Herbert Marcuse sobre la alienación y cómo puede liberarse el individuo | [Personas](../personas/INDICE.md) |
+
+#### Pantalla y tutorial
+
+| Decisión | Afecta a |
+|---|---|
+| El panel del tutorial destaca más, sobre todo al principio, por ejemplo parpadeando. Le gusta que vibre la opción que toca | [Aprender a jugar](../interfaz/aprender-a-jugar.md) |
+| Todos los paneles se cierran al pinchar fuera, y se vuelve a la calle | [Interfaz](../interfaz/INDICE.md) |
+| El DNI y la ficha son lo mismo para quien juega: desde el DNI se tiene que llegar siempre a la ficha | [Ficha](../interfaz/ficha.md) |
+| Que la pancarta principal aparezca arriba está muy bien y se queda | [Pancarta](../interfaz/pancarta.md) |
+
+#### La calle
+
+| Decisión | Afecta a |
+|---|---|
+| La pancarta no se puede atravesar, y siempre la llevan como mínimo 2 personas, una a cada lado | [Manifestación](../manifestacion/INDICE.md) |
+| Se puede interactuar con los comercios y los bancos, sobre todo en los disturbios | [Locales](../mundo/locales.md) |
+| Para atreverse a bailar, antes alguien tiene que poner música | [Acciones](../acciones/INDICE.md) |
+
+#### Misiones e historia
+
+| Decisión | Afecta a |
+|---|---|
+| La primera misión no acaba bailando sino cantando: se pide a todo el mundo que cante ante la Casa de la Vila, y al terminar la canción se completa | [Misiones](../historia/misiones/INDICE.md) |
+| Entre una mani y la siguiente hay una transición que cuenta lo que ha pasado de una fecha a otra | [Historia](../historia/INDICE.md) |
+| Hay asambleas, aunque sean solo para mirar: se revisa por qué la mani anterior no salió bien y se planifica la siguiente, cómo y por qué | [Historia](../historia/INDICE.md) |
+
+#### Aspecto y sonido
+
+| Decisión | Afecta a |
+|---|---|
+| Los ojos parpadean. No puede haber gente con los ojos fijos, unos abiertos y otros cerrados | [Personajes](../arte/personajes/INDICE.md) |
+| Los ojos y las bocas son de muchos colores, como el resto | [Personajes](../arte/personajes/INDICE.md) |
+| Los edificios gustan mucho como están | [Edificios](../arte/ciudad/edificios.md) |
+| Se rehace toda la capa de sonido, con un diseño sonoro de verdad: ambiente de muchedumbre, cánticos con voces abstractas, efectos sintetizados y música, que se puede pedir a Gemini | [Técnica](../tecnica/INDICE.md) |
+| Hay un sistema de sonido, quizá por eventos, que conecta sonidos, músicas y volúmenes, y una skill para añadirlos siempre igual | [Técnica](../tecnica/INDICE.md) |
 
 ### Manejo y grupos
 
@@ -157,6 +216,9 @@ Lo más reciente va arriba, agrupado por día. Cada fila dice qué se decidió y
 | Se preparan capturas durante el desarrollo, de las distintas secciones y tipos de personaje, y se le van enviando | [Galería](../arte/galeria/INDICE.md) |
 | El README es el corazón del repositorio | [README](../../../README.md) |
 | Se guardan todas las iteraciones de todas las imágenes en un archivo del repositorio, con los pasos y cómo se hizo cada una | [Proceso](../proceso/INDICE.md) |
+| El proyecto está en GitHub con Git Flow: `main` para los despliegues, `develop` para el desarrollo y una rama por cada issue | [Ramas y versiones](../produccion/ramas-y-versiones.md) |
+| Se despliega en Vercel solo cuando Santiago lo pide | [Publicar en internet](../tecnica/publicar-en-internet.md) |
+| Gemini se puede usar para generar música e imágenes, también las de revista para los recortes en lugar de descargarlas | [Técnica](../tecnica/INDICE.md), [Papeles de la ciudad](../arte/ciudad/papeles.md) |
 
 ## Relacionado
 
