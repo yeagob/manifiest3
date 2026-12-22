@@ -64,6 +64,7 @@ function postura(a,o,pose,item,q){
     case 'grito':W.aN=-1.5;W.fN=-1.35;W.aF=-1.2;W.fF=-1.5;W.nod=-.14;break;
     case 'alto':W.aN=-1.55;W.fN=-.1;W.aF=-1.75;W.fF=-.15;W.lean=-.02;W.tN=-.28;W.tF=.3;break;
     case 'sit':W.hip=.2;W.tN=-2.2;W.tF=-2.08;W.sN=1.65;W.sF=1.45;W.aN=-.5;W.aF=-.6;W.fN=-.8;W.fF=-.7;W.lean=-.05;W.bob=0;break;
+    case 'silla':W.hip=.5;W.tN=-1.5;W.tF=-1.42;W.sN=1.48;W.sF=1.4;W.aN=-.62;W.aF=-.5;W.fN=-.62;W.fF=-.6;W.lean=.02;W.bob=0;break;
     case 'suelo':W.hip=.5;W.tN=-1.5;W.tF=-.5;W.sN=1.5;W.sF=2;W.aN=-.5+Math.sin(q*8)*.16;W.fN=-.2;W.lean=.62;W.nod=-.2;break;
     case 'tambor':{const k=Math.sin(q*13+f*.2);W.aN=-.62+k*.24;W.fN=-1+k*.3;W.aF=-.66-k*.24;W.fF=-1-k*.3;W.nod=k*.05;break;}
     case 'cacerola':{const k=Math.sin(q*14+f);W.aN=-1.15;W.fN=-.8;W.aF=-1.35+k*.3;W.fF=-.8+k*.25;break;}

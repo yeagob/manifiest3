@@ -19,6 +19,8 @@ import {manis as misManis,campanas as misCampanas} from './biblioteca.js';
 import {empezarParte,resumir} from './huellas.js';
 import {crearCompania,publicar} from './compania.js';
 import {abrirCompania} from './sala.js';
+import {asambleaTras} from './asambleas.js';
+import {abrirAsamblea} from './asamblea.js';
 import * as U from './ui.js';
 const $=q=>document.querySelector(q),KEY='manifest3:';
 const store={get(k,d){try{return JSON.parse(localStorage.getItem(KEY+k))??d;}catch{return d;}},set(k,v){try{localStorage.setItem(KEY+k,JSON.stringify(v));return true;}catch{return false;}}};
@@ -38,10 +40,14 @@ const mision=(id,carry=store.get('carry'))=>jugar(newGame(id,id===ORDEN[0]?null:
 const ficha=()=>({data:save(s),propia});
 function persistir(){if(modo==='juego'&&s&&!s.ended)store.set('auto',ficha());}
 function retomar(q){
-  if(!q?.data)return false;if(q.propia)instalar(q.propia.doc,q.propia.equipo);
+  if(asambleaTras(q?.asamblea)){asamblea(q.asamblea,q.escena);return true;}if(!q?.data)return false;if(q.propia)instalar(q.propia.doc,q.propia.equipo);
   const g=load(q.data);if(!g)return false;jugar(g,q.propia);return true;
 }
 const siguiente=()=>propia?null:ORDEN[ORDEN.indexOf(s.level)+1]||null;
+function asamblea(id,indice=0){
+  P.parar();P.cerrar();modo='asamblea';
+  abrirAsamblea({id,indice,calma:()=>opt.calm,sonar:k=>sound.cue(k),guardar:escena=>store.set('auto',{asamblea:id,escena}),alSalir:()=>{store.set('auto',null);mision(ORDEN[ORDEN.indexOf(id)+1]);}});
+}
 function contar(){P.abrir('<p class="quote">'+U.INTRO[intro]+'</p><div class="choices row">'+boton('introNext','Seguir')+boton('introSkip','Saltar','','alt')+'</div>','intro');}
 function editor(ini=null){P.parar();P.cerrar();modo='editor';abrirEditor({inicio:ini,cerrar:inicio,publicar,jugar:(doc,equipo,ctx=null)=>jugar(empezarDoc(doc,equipo,ctx?.carry||null,semilla()),{doc,equipo,ctx})});}
 const parte=r=>jugar(empezarParte(r),r);
@@ -72,7 +78,7 @@ function menu(a){
     case 'compania':compania();break;
     case 'sala':regresar();break;
     case 'restart':{const p=propia;p?.codigo?parte(p):p?jugar(empezarDoc(p.doc,p.equipo,p.ctx?.carry||null,semilla()),p):mision(s.level);break;}
-    case 'next':{const n=siguiente();n?mision(n):menu('asamblea');break;}
+    case 'next':{const n=siguiente();n&&asambleaTras(s.level)?asamblea(s.level):n?mision(n):menu('asamblea');break;}
     case 'paso':{const n=pasoTerminado(propia?.ctx,s.ended.kind,carryFrom(s));n?jugar(empezarDoc(n.doc,n.equipo,n.ctx.carry,semilla()),n):editor(propia?.ctx?.campana?{campana:propia.ctx.campana}:{mani:propia?.doc.id});break;}
     case 'portada':hacer('portada',+q);prensa();break;
     case 'menu':persistir();inicio();break;
@@ -99,7 +105,7 @@ addEventListener('resize',()=>escena.ajustar());
 document.addEventListener('visibilitychange',()=>{if(document.hidden)persistir();});
 addEventListener('pagehide',persistir);
 function fotograma(ahora){
-  requestAnimationFrame(fotograma);const dt=Math.min(.1,(ahora-antes)/1000||0);antes=ahora;if(modo==='editor'||!s)return;
+  requestAnimationFrame(fotograma);const dt=Math.min(.1,(ahora-antes)/1000||0);antes=ahora;if(modo==='editor'||modo==='asamblea'||!s)return;
   const juego=modo==='juego',vivo=juego?P.activo():true;
   if(vivo){
     const i=juego?P.entrada(dt):{x:0,y:0,run:false};acc+=dt*(juego?P.velocidad:1);let n=0;while(acc>=DT&&n++<8){step(s,i);acc-=DT;}if(n>=8)acc=0;
