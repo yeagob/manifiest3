@@ -40,7 +40,7 @@ Durante las cinco misiones de la progresión, la pantalla enseña cada control c
 | La víspera | Pon la mani en marcha | Energía y miedo |
 | | Pide a tu gente que venga contigo | Con quién viene cada persona y lo que se le pide a su grupo |
 | | Que toda la mani cante lo mismo | Las consignas |
-| Papel y cola | Pega dos carteles | Lo que lleva cada persona, su ficha, el móvil y los avisos de redes |
+| Papel y cola | Pega dos carteles | Lo que lleva cada persona, el móvil y los avisos de redes |
 | El compás | Abre el mapa | El mapa |
 | La fila azul | Sube al micro del camión | Los demás gritos: parad, corred, sentaos y ruido |
 

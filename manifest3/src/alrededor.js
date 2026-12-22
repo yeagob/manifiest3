@@ -2,7 +2,6 @@ import {lead,get,gap,grupo,able,mine,block,nameOf,ALREDEDOR} from './nucleo.js';
 import {near} from './sim.js';
 import {who} from './gente.js';
 import {trato} from './trato.js';
-import {puedeAbrir} from './documento.js';
 export const TOPE=14;
 const URGE=['rescue','help','calm'];
 const VERBO={rescue:'Rodear',help:'Ayudar',calm:'Escuchar',dario:'Pedir panfletos'};
@@ -18,7 +17,7 @@ export function alrededor(s){
     const mio=persona&&p.role==='mani'&&suyas.includes(p.id),t=persona&&n&&!URGE.includes(n.k)?trato(s,a,p):null,ok=!!n&&(!t||t.ok);
     l.push({id:p.id,cara,nombre:who(cara)?.name||p.name,sitio,p:persona?p:null,mio,d:gap(a,p),ang:Math.atan2(p.y-a.y,p.x-a.x),k:n?.k||'',urge:!!n&&URGE.includes(n.k),
       verbo:ok&&!a.act?VERBO[n.k]||'Hablar':'',motivo:a.act?'Termina antes lo que estás haciendo.':!n?porque(s,p):ok?'':'«'+t.frase+'»',
-      llevar:mio&&able(p)&&mine(s,p),dni:mio&&puedeAbrir(s,p)});
+      llevar:mio&&able(p)&&mine(s,p),dni:mio&&mine(s,p)});
   };
   for(const p of s.people)if(presente(p))mete(p,p.id,suyas.includes(p.id)?'Viene contigo':p.role==='calle'?'Mira desde la acera':nameOf(block(s,p.b)));
   for(const p of s.npcs)mete(p,p.id,p.id==='ferrer'?'Policía':'');
