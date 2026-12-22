@@ -31,19 +31,19 @@ Cada tipo se reconoce por tres cosas a la vez: su paleta, la publicación de la 
 
 | Tipo | Colores | Recorte | Forma | Por qué |
 |---|---|---|---|---|
-| [Cabecera](../../capturas/personajes/cabeza-2.jpg) | Rojo de portada, grises y crema | Titulares de portada | Hombros anchos y abrigos largos | Son la frase que mañana estará impresa |
-| [Batucada](../../capturas/personajes/batucada-2.jpg) | Ocres y rojo, el grupo más luminoso | Pentagramas y discos | Banda cruzada y caderas anchas | Tienen que verse antes de oírse; la banda marca el golpe del tambor |
-| [Familias](../../capturas/personajes/familias-2.jpg) | Verdes, amarillos y rosas suaves | Cuadernos infantiles: soles, estrellas y ceras | Bordes casi sin rasgar; las criaturas miden menos y tienen la cabeza mayor | Son lo que se protege |
-| [Vecindario](../../capturas/personajes/vecindario-2.jpg) | La mezcla más amplia, en tonos de casa | Anuncios de «se vende» y «se alquila», tachados | Ropa de diario, delantales y batas | Visten los anuncios que las echan de su casa |
-| [Gigantes y teatro](../../capturas/personajes/artistas-2.jpg) | Morado, naranja, turquesa y rojo | Rombos de arlequín y cartel de circo | Capas en triángulo, chisteras, cucuruchos y antifaz | Exageran para que el poder parezca de cartón |
-| [Sindicato](../../capturas/personajes/sindicato-2.jpg) | Naranja de obra, azul de trabajo y gris | Planos, cotas y engranajes | Rectángulos, monos y bandas reflectantes | Ropa de turno, de quien sabe cómo se hacen las cosas |
-| [Estudiantes](../../capturas/personajes/instituto-2.jpg) | Colores que chocan | Tebeo: trama gorda y onomatopeyas | Sudaderas, mochilas y mangas que sobran | Hacen más ruido de lo que ocupan |
-| [Maestras y maestros](../../capturas/personajes/maestros-2.jpg) | Verde de camiseta y amarillo de educadora infantil | Cuaderno de cuadrícula, caligrafía y rojo de corregir | Camiseta ancha puesta encima de la ropa y bolsa de exámenes cruzada | Llevan meses saliendo haga el tiempo que haga, y después de la mani toca corregir |
-| [Bloque tapado](../../capturas/personajes/tapados-2.jpg) | Casi negros | Fotocopia quemada y letras de anónimo | Un triángulo oscuro con una rendija para los ojos | Buscan que nadie los distinga, por eso no tienen cara propia |
-| [Gente del directo](../../capturas/personajes/seguidores-2.jpg) | Azul, rosa y verde de aviso de móvil | Píxeles, corazones y globos | Ropa ligera y el móvil en alto | Vienen de una pantalla y aún la llevan puesta |
-| [Cola y cuidados](../../capturas/personajes/cola-2.jpg) | Verdes y cremas claros con rojo | Plano del barrio con cruces | Petos claros | El peto con cruz tiene que encontrarse en medio segundo |
-| [Prensa](../../capturas/personajes/prensa-2.jpg) | Ocre de gabardina y negro | Hoja de contactos fotográficos | Bolsillos y correa cruzada | Cada prenda es una tira de fotos sin publicar |
-| [Gente de la acera](../../capturas/personajes/calle-2.jpg) | Los tonos más apagados | Bolsa y tiempo | Siluetas estrechas | Todavía están en la página de al lado |
+| [Cabecera](../../capturas/personajes/cabeza-3.jpg) | Rojo de portada, grises y crema | Titulares de portada | Hombros anchos y abrigos largos | Son la frase que mañana estará impresa |
+| [Batucada](../../capturas/personajes/batucada-3.jpg) | Ocres y rojo, el grupo más luminoso | Pentagramas y discos | Banda cruzada y caderas anchas | Tienen que verse antes de oírse; la banda marca el golpe del tambor |
+| [Familias](../../capturas/personajes/familias-3.jpg) | Verdes, amarillos y rosas suaves | Cuadernos infantiles: soles, estrellas y ceras | Bordes casi sin rasgar; las criaturas miden menos y tienen la cabeza mayor | Son lo que se protege |
+| [Vecindario](../../capturas/personajes/vecindario-3.jpg) | La mezcla más amplia, en tonos de casa | Anuncios de «se vende» y «se alquila», tachados | Ropa de diario, delantales y batas | Visten los anuncios que las echan de su casa |
+| [Gigantes y teatro](../../capturas/personajes/artistas-3.jpg) | Morado, naranja, turquesa y rojo | Rombos de arlequín y cartel de circo | Capas en triángulo, chisteras, cucuruchos y antifaz | Exageran para que el poder parezca de cartón |
+| [Sindicato](../../capturas/personajes/sindicato-3.jpg) | Naranja de obra, azul de trabajo y gris | Planos, cotas y engranajes | Rectángulos, monos y bandas reflectantes | Ropa de turno, de quien sabe cómo se hacen las cosas |
+| [Estudiantes](../../capturas/personajes/instituto-3.jpg) | Colores que chocan | Tebeo: trama gorda y onomatopeyas | Sudaderas, mochilas y mangas que sobran | Hacen más ruido de lo que ocupan |
+| [Maestras y maestros](../../capturas/personajes/maestros-3.jpg) | Verde de camiseta y amarillo de educadora infantil | Cuaderno de cuadrícula, caligrafía y rojo de corregir | Camiseta ancha puesta encima de la ropa y bolsa de exámenes cruzada | Llevan meses saliendo haga el tiempo que haga, y después de la mani toca corregir |
+| [Bloque tapado](../../capturas/personajes/tapados-3.jpg) | Casi negros | Fotocopia quemada y letras de anónimo | Un triángulo oscuro con una rendija para los ojos | Buscan que nadie los distinga, por eso no tienen cara propia |
+| [Gente del directo](../../capturas/personajes/seguidores-3.jpg) | Azul, rosa y verde de aviso de móvil | Píxeles, corazones y globos | Ropa ligera y el móvil en alto | Vienen de una pantalla y aún la llevan puesta |
+| [Cola y cuidados](../../capturas/personajes/cola-3.jpg) | Verdes y cremas claros con rojo | Plano del barrio con cruces | Petos claros | El peto con cruz tiene que encontrarse en medio segundo |
+| [Prensa](../../capturas/personajes/prensa-3.jpg) | Ocre de gabardina y negro | Hoja de contactos fotográficos | Bolsillos y correa cruzada | Cada prenda es una tira de fotos sin publicar |
+| [Gente de la acera](../../capturas/personajes/calle-3.jpg) | Los tonos más apagados | Bolsa y tiempo | Siluetas estrechas | Todavía están en la página de al lado |
 | [Policía](../../capturas/personajes/policia.jpg) | El único azul oscuro | Impresos oficiales, casillas y sellos | Rectángulos sin rasgar, todos iguales | El Estado se escribe en formularios |
 
 Los colores exactos, las prendas y la frecuencia de cada sombrero están en `TIPOS`, en `src/vestuario.js`.

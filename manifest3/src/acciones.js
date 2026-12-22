@@ -1,10 +1,11 @@
 
 import {who} from './gente.js';
 import {LEVELS,GRAFFITI} from './levels.js';
-import {rnd,clamp,gap,block,mid,holds,has,able,isActivist,log,say,bump,deed,nearTruck,crowdNear,gastar} from './nucleo.js';
+import {rnd,clamp,gap,block,mid,holds,has,able,isActivist,log,say,bump,deed,nearTruck,crowdNear,gastar,haySon,disturbio,voice,atHead,suena} from './nucleo.js';
 import {ACC_PRENSA} from './prensa.js';
 import {ACC_OBJETOS} from './inventario.js';
 import {witness,openLine,chase} from './policia.js';
+import {chantsOf} from './gritos.js';
 import {localEn,nombreLocal,pintarLocal,romperLocal,quemarLocal} from './locales.js';
 const face=(s,p)=>p.y<2.3;
 export const wallAt=(s,p)=>s.walls.find(w=>Math.abs(w.x-p.x)<w.w/2+.4);
@@ -18,6 +19,7 @@ function show(s,p,k,dur,r){
   s.shows.push({k,b:b.id,by:p.id,x:b.len>r*2?x:mid(b),y:3.4,r,t:0,dur});b.st='corro';b.act={k,t:0,dur};
 }
 const quiet=(s,p)=>{const b=block(s,p.b);return b&&b.on&&b.act?'Ya hay un corro abierto':Math.abs(p.x-mid(b))>b.len/2+5?'Vuelve con tu bloque':'';};
+export const puedeAtacar=(s,p)=>!p.kid&&!LEVELS[s.level].calma&&(isActivist(p)||disturbio(s)&&p.activism>=45);
 export const ACCIONES=[
   {id:'parar',name:'Parar el tráfico',hint:'Plántate delante de los coches.',who:(s,p)=>!p.kid&&s.traffic>0&&block(s,'cabeza').x>s.gate-9,can:(s,p)=>p.x<s.gate-9?'Acércate al cruce':'',pose:'alto',dur:2.2,
     done(s,p){s.traffic=0;deed(s,'trafico');bump(s,'local',4);log(s,p.name+' se planta en el cruce. Los coches frenan.','goal');}},
@@ -36,11 +38,11 @@ export const ACCIONES=[
     done(s,p){s.orderT=12;deed(s,'filas');if(s.cut)s.cut.hold-=14;for(const b of s.blocks)if(b.on&&b.kind!=='cabeza'){b.run=Math.max(b.run,5);b.hueco=false;if(b.st==='para')b.st='anda';}log(s,'Los petos avisan de bloque en bloque. La mani cierra filas.','join');}},
   {id:'barricada',name:'Levantar una barricada',hint:'Tres personas y un contenedor. Corta el paso a los furgones.',who:(s,p)=>has(p,'tapado'),can:(s,p)=>!s.objects.some(o=>o.k==='contenedor'&&!o.dead&&!o.fire&&!o.bar&&Math.hypot(o.x-p.x,(o.y-p.y)*.8)<3)?'Busca un contenedor':mates(s,p,6,q=>has(q,'tapado')).length<2?'Hacen falta tres del bloque tapado: tráete a tu gente':'',pose:'strike',dur:2.4,
     done(s,p){const o=s.objects.filter(o=>o.k==='contenedor'&&!o.dead&&!o.bar).sort((a,b)=>gap(a,p)-gap(b,p))[0];o.bar=1;s.objects.push({id:s.objects.length,k:'escombros',x:o.x-1.2,y:2.4,life:100,fire:0,bar:1},{id:s.objects.length+1,k:'contenedor',x:o.x-.2,y:4.2,life:100,fire:0,bar:1});s.guard=true;deed(s,'barricada');bump(s,'tension',9);log(s,'Una barricada cubre la cola. Los furgones no podrán seguiros.','goal');witness(s,p,14);}},
-  {id:'escaparate',name:'Romper el escaparate',nombre:(s,p)=>'Romper '+nombreLocal(localEn(s,p)),hint:'Tú decides contra quién. El barrio se fija en eso.',who:(s,p)=>!p.kid&&isActivist(p)&&(holds(p,'piedra')||holds(p,'pancarta')||holds(p,'bandera'))&&!!localEn(s,p)&&!localEn(s,p).roto,pose:'throw',dur:.7,
+  {id:'escaparate',name:'Romper el escaparate',nombre:(s,p)=>'Romper '+nombreLocal(localEn(s,p)),hint:'Tú decides contra quién. El barrio se fija en eso.',who:(s,p)=>puedeAtacar(s,p)&&(disturbio(s)||holds(p,'piedra')||holds(p,'pancarta')||holds(p,'bandera'))&&!!localEn(s,p)&&!localEn(s,p).roto,pose:'throw',dur:.7,
     done(s,p){const l=localEn(s,p);if(!l||l.roto)return;if(holds(p,'piedra')){gastar(s,p,'piedra');s.stats.stones++;s.stones.push({x:p.x,y:p.y,x0:p.x,y0:p.y,tx:l.x+l.w/2,ty:.1,t:0,by:p.id,local:l.id});}else romperLocal(s,p.id,l);}},
-  {id:'incendio',name:'Quemar el local',nombre:(s,p)=>'Quemar '+nombreLocal(localEn(s,p)),hint:'Hay casas encima. No tiene vuelta atrás.',who:(s,p)=>!p.kid&&isActivist(p)&&holds(p,'mechero')&&!!localEn(s,p)?.roto&&!localEn(s,p).fuego&&!localEn(s,p).quemado,can:(s,p)=>holds(p,'liquido')?'':'Hace falta líquido inflamable',pose:'paint',dur:1.6,
+  {id:'incendio',name:'Quemar el local',nombre:(s,p)=>'Quemar '+nombreLocal(localEn(s,p)),hint:'Hay casas encima. No tiene vuelta atrás.',who:(s,p)=>puedeAtacar(s,p)&&holds(p,'mechero')&&!!localEn(s,p)?.roto&&!localEn(s,p).fuego&&!localEn(s,p).quemado,can:(s,p)=>holds(p,'liquido')?'':'Hace falta líquido inflamable',pose:'paint',dur:1.6,
     done(s,p){const l=localEn(s,p);if(!l?.roto||l.fuego||l.quemado)return;gastar(s,p,'liquido');quemarLocal(s,p,l);}},
-  {id:'fuego',name:'Quemar',hint:'Se ve desde muy lejos y el barrio no lo perdona fácil.',who:(s,p)=>!p.kid&&holds(p,'mechero')&&isActivist(p),can:(s,p)=>fuel(s,p)?'':'Busca un contenedor',pose:'paint',dur:1.4,
+  {id:'fuego',name:'Quemar',hint:'Se ve desde muy lejos y el barrio no lo perdona fácil.',who:(s,p)=>puedeAtacar(s,p)&&holds(p,'mechero'),can:(s,p)=>fuel(s,p)?'':'Busca un contenedor',pose:'paint',dur:1.4,
     done(s,p){const o=fuel(s,p),liq=holds(p,'liquido');if(!o)return;o.fire=liq?60:30;if(liq){gastar(s,p,'liquido');bump(s,'tension',6);}s.stats.burned++;deed(s,'fuego');bump(s,'tension',o.k==='puesto'?28:20);bump(s,'media',12);bump(s,'local',o.k==='puesto'?-24:-11);log(s,o.k==='puesto'?'Arde un puesto del mercado.':'Arde un contenedor.','bad');witness(s,p,16);}},
   {id:'piedra',name:'Tirar la piedra',hint:'No tiene vuelta atrás.',who:(s,p)=>!p.kid&&holds(p,'piedra'),pose:'throw',dur:.5,
     done(s,p){const c=s.cops.filter(c=>Math.abs(c.x-p.x)<15).sort((a,b)=>gap(a,p)-gap(b,p))[0];gastar(s,p,'piedra');s.stats.stones++;s.stones.push({x:p.x,y:p.y,x0:p.x,y0:p.y,tx:c?c.x:p.x+9,ty:c?c.y:p.y,t:0,who:c?.id,by:p.id});}},
@@ -73,18 +75,22 @@ export const ACCIONES=[
     done(s,p){bump(s,'tension',14);if(mates(s,p,7,isActivist).length>=5){openLine(s,'fuerza');bump(s,'tension',14);bump(s,'media',9);}else {log(s,'Hacen falta seis activistas juntos para romper el cordón.','bad');chase(s,p);}}},
   {id:'alzar',name:'Alzar la pancarta',on:'Bajar la pancarta',hint:'Que se lea desde los balcones.',who:(s,p)=>holds(p,'pancarta')||holds(p,'bandera'),live:(s,p)=>p.raised,dur:.1,
     done(s,p){p.raised=!p.raised;if(p.raised)bump(s,'local',.6);}},
-  {id:'bailar',name:'Atreverse a bailar',on:'Dejar de bailar',hint:'Recuperas energía y se contagia.',who:()=>true,live:(s,p)=>p.pose==='dance',dur:.1,
-    done(s,p){p.pose=p.pose==='dance'?'':'dance';if(p.pose){deed(s,'bailar');p.valor=clamp(p.valor+1,0,100);p.stay=true;}}}
+  {id:'bailar',name:'Atreverse a bailar',on:'Dejar de bailar',hint:'Recuperas energía y se contagia.',who:(s,p)=>p.pose==='dance'||haySon(s,p),live:(s,p)=>p.pose==='dance',dur:.1,
+    done(s,p){p.pose=p.pose==='dance'?'':'dance';if(p.pose){deed(s,'bailar');p.valor=clamp(p.valor+1,0,100);p.stay=true;}}},
+  {id:'cantar',name:'Cantar',hint:'Quien tengas cerca se une a tu consigna.',who:()=>true,can:s=>s.voiceT>0?'Coge aire':'',pose:'chant',dur:.5,
+    start(s,p){const b=block(s,p.b),l=chantsOf(s,b),ch=l.includes(b.chant)?b.chant:l[0];s.voiceT=2;say(s,p,ch,2.4);s.waves.push({k:'consigna',ch,x:p.x,y:p.y,r:0,max:voice(s,p),n:0,head:atHead(s,p),done:[]});},done(s,p){p.energy=Math.max(4,p.energy-1);}}
 ];
+const AQUI=['parar','barricada','escaparate','incendio','fuego','mural','flor','empujar','botiquin','panfletos','micro'];
 export const accion=id=>ACCIONES.find(a=>a.id===id);
 export function actionsOf(s,p,max=3){
   const l=[];for(const a of ACCIONES){if(!a.who(s,p))continue;const live=a.live?.(s,p),why=live?'':a.can?.(s,p)||'';l.push({id:a.id,name:live&&a.on?a.on:a.nombre?.(s,p)||a.name,hint:why||a.hint,dis:!!why,live:!!live});}
-  const dance=l.pop(),top=l.filter(a=>!a.dis).concat(l.filter(a=>a.dis)).slice(0,max);return dance?[...top,dance]:top;
+  const canta=l.pop(),peso=a=>(a.dis?2:0)+(AQUI.includes(a.id)?0:1);return [canta,...l.sort((a,b)=>peso(a)-peso(b)).slice(0,max)];
 }
 export function act(s,id,p){
   const a=accion(id);if(!a||s.ev||s.ended||!able(p)||p.act||s.talk||!a.who(s,p))return false;
   const why=!a.live?.(s,p)&&a.can?.(s,p);if(why){log(s,why+'.','');return false;}
   if(p.pose==='dance'&&id!=='bailar')p.pose='';
+  if(!a.live?.(s,p))suena(s,id,p.x);
   a.start?.(s,p);p.act={k:id,t:0,dur:a.dur};return true;
 }
 export function actStep(s,p,dt){

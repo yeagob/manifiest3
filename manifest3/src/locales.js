@@ -1,6 +1,6 @@
 import {LEVELS} from './levels.js';
 import {RUTAS} from './rutas.js';
-import {clamp,bump,deed,log,say,get,pick,able} from './nucleo.js';
+import {clamp,bump,deed,log,say,get,pick,able,suena} from './nucleo.js';
 import {witness} from './policia.js';
 export const MARCAS={
   banco:[{id:'ladrillo',name:'Banco Ladrillo'},{id:'comision',name:'Caja Comisión'}],
@@ -44,8 +44,8 @@ function efecto(s,p,l,k){
 }
 export function pintarLocal(s,p,l){l.pintado=true;efecto(s,p,l,'pintar');log(s,p.name+' pinta la fachada de '+nombreLocal(l)+'.',l.tipo==='comercio'?'bad':'');}
 export function romperLocal(s,by,l){
-  if(l.roto)return;const p=get(s,by);l.roto=true;s.stats.locales=(s.stats.locales||0)+1;deed(s,'escaparate');
+  if(l.roto)return;const p=get(s,by);l.roto=true;suena(s,'cristal',l.x);s.stats.locales=(s.stats.locales||0)+1;deed(s,'escaparate');
   if(p){efecto(s,p,l,'romper');log(s,l.tipo==='comercio'?p.name+' rompe el escaparate de '+nombreLocal(l)+'. Era del barrio.':'Cae el escaparate de '+nombreLocal(l)+'.','bad');witness(s,p,20);}
 }
-export function quemarLocal(s,p,l){l.fuego=60;s.stats.burned++;deed(s,'incendio');efecto(s,p,l,'quemar');log(s,'Arde '+nombreLocal(l)+'.','bad');witness(s,p,24);}
+export function quemarLocal(s,p,l){l.fuego=60;suena(s,'llamas',l.x);s.stats.burned++;deed(s,'incendio');efecto(s,p,l,'quemar');log(s,'Arde '+nombreLocal(l)+'.','bad');witness(s,p,24);}
 export function localesStep(s,dt){for(const l of s.locales||[])if(l.fuego>0){l.fuego-=dt;if(l.fuego<=0){l.fuego=0;l.quemado=true;}}}

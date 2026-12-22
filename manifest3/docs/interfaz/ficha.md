@@ -1,12 +1,12 @@
 ---
-titulo: Ficha de una persona
-resumen: Cómo se llega a la ficha por el DNI, qué enseña y qué pasa con quien no lo lleva.
+titulo: DNI de una persona
+resumen: El único panel que cuenta quién es alguien. Quién lo enseña, qué se lee y qué pasa con quien no lleva el documento.
 estado: hecho
 actualizado: 2026-12-22
-codigo: [src/ficha.js]
+codigo: [src/ficha.js, src/documento.js]
 skills: [mobile-friendly]
 ---
-# Ficha de una persona
+# DNI de una persona
 
 <!-- navegacion:inicio -->
 
@@ -14,36 +14,42 @@ Estás en: [Documentación de Manifiest](../INDICE.md) › [Interfaz](INDICE.md)
 
 **Contenido**
 
-- [Cómo se llega](#cómo-se-llega)
+- [Con quién se puede abrir](#con-quién-se-puede-abrir)
 - [La etiqueta](#la-etiqueta)
-- [La ficha](#la-ficha)
+- [El panel](#el-panel)
 - [Relacionado](#relacionado)
 
 <!-- navegacion:fin -->
 
-El carnet de identidad es la puerta a la ficha: se toca a alguien, se abre su DNI y desde ahí se pasa a la ficha.
+El DNI y la ficha son el mismo panel: arriba, el documento; debajo, todo lo demás que se sabe de esa persona.
 
-## Cómo se llega
+## Con quién se puede abrir
 
-| Quién | Qué se abre |
+| Quién | Qué ofrece su etiqueta |
 |---|---|
-| Lleva el DNI | El [DNI](../acciones/inventario/dni.md), con un botón para ver la ficha |
-| No lo lleva, pero es quien se maneja, es de su grupo, ya ha hablado con ella o ha visto en ella una pista | La ficha |
-| No lo lleva y no se la conoce | Nada. Su etiqueta dice que hay que hablar para saber quién es |
+| Alguien de tu grupo | «Hablar», «Manejar a…» con su nombre y «DNI» |
+| Quien manejas | «DNI» |
+| El resto de la gente | Solo «Hablar» |
+
+Quién es de tu grupo lo dice `mine(s, p)`, en `src/nucleo.js`. `tuya`, en `src/ficha.js`, añade a la persona que se maneja, y es la única comprobación de la pantalla.
 
 ## La etiqueta
 
-Al tocar a alguien sale una etiqueta sobre su cabeza con el nombre, los iconos y el texto de [lo que hace](estados.md) y sus botones: «Llevar», si es de los tuyos; «Hablar», que cambia a «Ayudar», «Escuchar» o «Rodear» según lo que le pase; y «DNI» o «Ficha».
+Al tocar a alguien sale una etiqueta sobre su cabeza con el nombre, los iconos y el texto de [lo que hace](estados.md), y sus botones. «Hablar» cambia a «Ayudar», «Escuchar» o «Rodear» según lo que le pase.
 
-Si esa persona no quiere hablar ahora, la etiqueta lo dice con sus palabras y no sale el botón «Hablar». Los motivos están en `src/trato.js`. A la persona infiltrada no se la da por conocida por haber hablado con ella, para que nada la delate.
+«Manejar a…» cambia de persona. Lo confirman un aviso con su cara, «Ahora manejas a…», y la tarjeta de abajo, que siempre dice «Manejas a» encima del nombre. El aviso sale también si el cambio lo provoca una tecla o la propia partida.
 
-## La ficha
+Si esa persona no quiere hablar ahora, la etiqueta lo dice con sus palabras y no sale el botón. Los motivos están en `src/trato.js`.
 
-De arriba abajo: retrato, oficio, bloque y estado; energía, valor, activismo y miedo; lo que lleva; las pistas en las que se ha fijado el jugador; con quién viene; por qué lucha, qué teme y su historia, que se descubren hablando.
+## El panel
+
+De arriba abajo: el documento, que se gira para ver el dorso; bloque y estado; energía, valor, activismo y miedo; lo que lleva; las pistas en las que se ha fijado el jugador; con quién viene; por qué lucha, qué teme y su historia, que se descubren hablando. Los botones de manejar y de volver a la calle quedan siempre a la vista abajo.
+
+Quien no lleva el [documento](../acciones/inventario/dni.md) tiene el mismo panel, con su retrato, su edad y su oficio, y la frase «No lleva el DNI encima».
 
 Al tocar un objeto se ve para qué sirve. Para darlo se arrastra desde la tarjeta de abajo hasta la persona. Solo quien se maneja puede dar o dejar algo en el suelo. Las reglas están en [Inventario](../acciones/inventario/INDICE.md).
 
-En la tarjeta de abajo, tocar un objeto abre la ficha por ese objeto. El móvil abre el [teléfono](telefono.md) y el DNI, el documento.
+En la tarjeta de abajo, tocar un objeto abre el panel por ese objeto. El móvil abre el [teléfono](telefono.md).
 
 ## Relacionado
 

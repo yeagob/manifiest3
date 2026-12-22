@@ -13,7 +13,11 @@ function lista(){
   add('piedra',[.24,.22,.12,.11],(g,R)=>cut(g,esc(g,R,[[-.07,-.02],[-.02,-.07],[.06,-.05],[.08,.02],[.02,.07],[-.06,.05]]),'#8b8577',{shadow:1,dots:.4,dotScale:.5}));
   add('papel',[.34,.16,.17,.08],(g,R)=>cut(g,esc(g,R,[[-.13,-.05],[.12,-.06],[.13,.04],[-.12,.05]]),CREAM,{shadow:1,text:.5,textScale:.3,amp:.6}));
   for(let i=0;i<2;i++)add('valla'+i,[.9,1.2,.16,1.1],(g,R)=>{for(const x of [-.05,.5])cut(g,rect(x*R,-1.02*R,.06*R,1.02*R),BLUE,{shadow:2,amp:.5});cut(g,rect(-.09*R,-.95*R,.72*R,.2*R,1),i?CREAM:RED,{shadow:2,dots:.1});cut(g,rect(-.09*R,-.62*R,.72*R,.18*R,1),i?RED:CREAM,{shadow:2,dots:.1});});
-  add('flecha',[.32,.3,.16,.25],(g,R)=>{llena(g,R,[[-.13,-.21],[.13,-.22],[0,.02]],INK);llena(g,R,[[-.09,-.19],[.09,-.195],[0,-.03]],CREAM);});
+  add('indicador',[.52,.6,.26,.54],(g,R)=>{
+    cut(g,esc(g,R,[[-.2,-.37],[-.01,-.49],[.2,-.38],[.01,.02]]),CREAM,{shadow:4,amp:1,step:14,seed:21,text:.3,textScale:.4});
+    cut(g,esc(g,R,[[-.145,-.355],[-.004,-.435],[0,-.065]]),RED,{shadow:0,amp:.6,seed:22,dots:.12});cut(g,esc(g,R,[[-.004,-.435],[.145,-.36],[0,-.065]]),'#8a2b27',{shadow:0,amp:.6,seed:23,text:.2,textScale:.4});
+    cut(g,esc(g,R,[[-.145,-.355],[-.004,-.435],[.145,-.36],[0,-.29]]),'#d65a48',{shadow:0,amp:.5,seed:24});
+  },1.2);
   add('duda',[.4,.4,.2,.3],(g,R)=>{cut(g,esc(g,R,[[-.15,.05],[.01,-.25],[.16,.06]]),RED,{shadow:2,amp:.8});g.fillStyle=CREAM;g.font='bold '+.18*R+'px Arial';g.textAlign='center';g.fillText('?',.005*R,.02*R);});
   add('marca',[1,.36,.5,.18],(g,R)=>{g.strokeStyle='#fff';g.lineWidth=.045*R;g.beginPath();g.ellipse(0,0,.44*R,.13*R,0,0,7);g.stroke();});
   for(const k of MUEBLES)for(const q of [0,1]){const m=mueble(k,!!q);add(k+(q?'!':''),m.box,m.draw,k==='coche'||k==='puesto'?.85:.8);}

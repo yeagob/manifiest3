@@ -3,9 +3,10 @@ import {who,defOf,KINDS,LEMAS,PANDA} from './gente.js';
 import {LEVELS} from './levels.js';
 import {OBJETOS} from './objetos.js';
 export const DT=1/30;
-export const VERSION=9;
+export const VERSION=10;
 export const Y0=.75;
 export const Y1=5.6;
+export const ALREDEDOR=4;
 export const clamp=(n,a,b)=>Math.min(b,Math.max(a,n));
 export const gap=(a,b)=>Math.hypot(a.x-b.x,(a.y-b.y)*1.1);
 export function rnd(s){s.seed=(s.seed*1664525+1013904223)>>>0;return s.seed/4294967296;}
@@ -24,7 +25,8 @@ export const able=p=>free(p)&&!p.doubt;
 export const isActivist=p=>p.activism>=70;
 export const holds=(p,k)=>p.items.includes(k);
 export const has=(p,t)=>who(p.id).tags.includes(t)||p.tag===t;
-export const mine=(s,p)=>{const f=LEVELS[s.level].foco;return !f||f.includes(p.b);};
+export const deMision=(s,p)=>{const f=LEVELS[s.level].foco;return !f||f.includes(p.b);};
+export const mine=(s,p)=>{const a=lead(s);return !!a&&p.role==='mani'&&(p.id===a.id||grupo(a).includes(p.id));};
 export const queda=(p,k)=>OBJETOS[k].uses?p.cant[k]??OBJETOS[k].uses:0;
 export function gastar(s,p,k){if(!OBJETOS[k].uses)return;const n=queda(p,k)-1;p.cant[k]=n;if(n<=0){delete p.cant[k];p.items=p.items.filter(i=>i!==k);if(OBJETOS[k].uses>1)log(s,'A '+p.name+' se le ha acabado: '+OBJETOS[k].name.toLowerCase()+'.','');}}
 export function dar(p,k,n){if(p.items.includes(k)){if(OBJETOS[k].uses)p.cant[k]=queda(p,k)+(n??OBJETOS[k].uses);return;}p.items.push(k);if(n!==undefined&&OBJETOS[k].uses)p.cant[k]=n;}
@@ -32,6 +34,7 @@ export const grupo=p=>PANDA[who(p.id).pan]||[p.id];
 export const lemaOf=s=>LEMAS.find(l=>l.id===s.lema)||LEMAS[0];
 export function log(s,text,kind=''){s.log.unshift({n:++s.stamp,t:Math.round(s.time),text,kind});if(s.log.length>40)s.log.length=40;}
 export function say(s,p,text,dur=3.4){s.speech=s.speech.filter(b=>b.id!==p.id);s.speech.push({id:p.id,text,t:dur});}
+export function suena(s,id,x=null,dato=''){const l=s.sonidos??=[];s.sonidoN=(s.sonidoN||0)+1;l.push({n:s.sonidoN,id,x,dato});if(l.length>12)l.shift();}
 export const bump=(s,k,n)=>{s[k]=clamp(s[k]+n,0,100);};
 export function deed(s,k,n=1){
   const first=!s.deeds[k];s.deeds[k]=(s.deeds[k]||0)+n;s.segDeeds[k]=(s.segDeeds[k]||0)+n;
@@ -43,7 +46,7 @@ export const DEEDS={
   gritar:{name:'Mover la mani a gritos',how:'Grita «¡Vamos!» desde la cabeza.'},consigna:{name:'Lanzar una consigna',how:'Grita una consigna y mira hasta dónde llega.'},unisono:{name:'Toda la mani a una voz',how:'Que tres de cada cuatro canten lo mismo.'},
   publicar:{name:'Compartir en las redes',how:'Desde el móvil de cualquier persona adulta.'},convocar:{name:'Llamar a la gente desde las redes',how:'Desde el móvil, con «Estamos aquí».'},
   pasar:{name:'Pasar un objeto',how:'Desde tu ficha, a quien tengas al lado.'},bocina:{name:'Tocar la bocina',how:'Un toque y mira todo el mundo.'},filas:{name:'Cerrar filas',how:'Quien lleva peto avisa de bloque en bloque.'},infiltrado:{name:'Descubrir a alguien infiltrado',how:'Fíjate en quién no canta.'},
-  bailar:{name:'Atreverse a bailar',how:'Cualquiera puede. Se contagia.'},ruido:{name:'Una cacerolada',how:'Grita «¡Ruido!» o usa una cacerola.'},tambor:{name:'Cambiar el ritmo de la batucada',how:'Camina como alguien con tambor.'},
+  bailar:{name:'Atreverse a bailar',how:'Con música cerca. Se contagia.'},ruido:{name:'Una cacerolada',how:'Grita «¡Ruido!» o usa una cacerola.'},tambor:{name:'Cambiar el ritmo de la batucada',how:'Camina como alguien con tambor.'},
   panfletos:{name:'Repartir panfletos',how:'Cerca de la acera, a quien mira.'},cartel:{name:'Pegar un cartel',how:'Junto a una fachada.'},pintada:{name:'Hacer una pintada',how:'Con espray, junto a cualquier fachada.'},mural:{name:'Pintar un mural',how:'Con espray, en un muro libre.'},tiza:{name:'Pintar el suelo con tiza',how:'Las criaturas llevan tizas.'},
   trafico:{name:'Parar el tráfico',how:'En la avenida, alguien tiene que ponerse delante.'},
   pitada:{name:'Que pite un coche',how:'Habla con quien conduce en el atasco.'},clase:{name:'Una clase en la calle',how:'Cualquiera de la escuela pública puede darla.'},teatro:{name:'Teatro en mitad de la calle',how:'El bloque de artistas sabe abrir corro.'},roda:{name:'Una roda de capoeira',how:'Yara y su gente.'},gigantes:{name:'Bailar un gigante',how:'Alguien tiene que ir dentro.'},
@@ -54,8 +57,12 @@ export const DEEDS={
 export const LEN=s=>LEVELS[s.level].length;
 export const edge=s=>{const L=LEVELS[s.level];return s.open||!L.cordon?L.length-2:L.cordon-1;};
 export const headMax=s=>{const L=LEVELS[s.level];return s.open||!L.cordon?L.plaza.to:L.cordon-3.4;};
+export const llegada=s=>{const L=LEVELS[s.level],b=block(s,'cabeza');return (s.open||!L.cordon)&&!!b&&b.on&&b.x>=headMax(s)-.5;};
 export function crowdNear(s,x,r){let n=0;for(const b of s.blocks){if(!b.on)continue;const a=Math.max(b.x-b.len,x-r),c=Math.min(b.x,x+r);if(c>a)n+=b.n*(c-a)/b.len;}return Math.round(n);}
 export const atHead=(s,p)=>{const b=block(s,'cabeza');return !!p&&b&&p.b==='cabeza'&&Math.abs(p.x-(b.x-2))<6&&p.y>.7;};
+export const separada=s=>{const a=lead(s),b=a&&block(s,a.b);return !!b&&a.ord==='sola'&&(a.x>b.x+4||a.x<b.x-b.len-4);};
+export const haySon=(s,p)=>s.people.some(q=>q.pose==='music'&&gap(q,p)<7)||s.blocks.some(b=>b.on&&b.kind==='batucada'&&b.st!=='sienta'&&p.x<b.x+10&&p.x>b.x-b.len-10)||s.shows.some(q=>q.k==='roda'&&Math.abs(q.x-p.x)<q.r+4);
+export const disturbio=s=>!LEVELS[s.level].calma&&(!!s.charge||s.tension>=45);
 export const nearTruck=(s,p)=>s.blocks.some(b=>b.on&&b.kind==='sindicato'&&p.x>b.x-b.len-1&&p.x<b.x+2);
 export function voice(s,p){
   let r=5+p.activism*.05+p.valor*.02;if(holds(p,'megafono'))r*=2.3;if(atHead(s,p))r+=7;

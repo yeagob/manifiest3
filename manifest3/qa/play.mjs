@@ -13,7 +13,7 @@ await tramo('ventanas',async()=>{
 });
 await tramo('todas las misiones',async()=>{for(const id of ['vispera','papel','compas','leccion','corro','cuidar','directo','tapadas','cordon','grande']){
   await b.ev(`qa.mision('${id}')`);await sleep(300);await b.ev("qa.s.ev&&qa.P.accion('ans:0')");await sleep(900);ok(id+' avanza y se dibuja',await b.ev('qa.s.time>.3&&qa.s.people.every(p=>Number.isFinite(p.x+p.y))&&qa.escena.medidas().personas>10'));}});
-await tramo('ficha',async()=>{await b.tap('KeyC');await sleep(200);ok('ver a quien se lleva',['ficha','dni'].includes(await modal()));await b.tap('Escape');});
+await tramo('ficha',async()=>{await b.tap('KeyC');await sleep(200);ok('ver a quien se lleva',await modal()==='ficha');await b.tap('Escape');});
 await tramo('móvil',async()=>{for(const [w,h] of [[390,844],[844,390]]){await b.size(w,h,true);await sleep(600);ok(w+'×'+h+' sin desbordar',await b.ev('document.documentElement.scrollWidth<=innerWidth'));}});
 await tramo('editor',async()=>{await b.ev("qa.menu('editor')");await sleep(600);ok('el editor se abre',await b.ev("!!document.querySelector('#editor')"));});
 ok('sin errores'+(b.errors.length?': '+b.errors[0].slice(0,300):''),!b.errors.length);ok('sin peticiones de red',!b.requests.length);

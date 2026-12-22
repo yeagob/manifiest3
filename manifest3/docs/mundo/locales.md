@@ -39,8 +39,10 @@ Todas las marcas son inventadas. Se reparten solas por la ruta, sin tapar muros,
 | Acción | Qué hace falta |
 |---|---|
 | Pintar la fachada | Un espray |
-| Romper el escaparate | Mucho activismo y una piedra, o el palo de una pancarta o una bandera |
-| Quemarlo | El escaparate ya roto, mucho activismo, mechero y líquido inflamable |
+| Romper el escaparate | Mucho activismo y una piedra, o el palo de una pancarta o una bandera. En un disturbio basta un activismo medio, sin nada en las manos |
+| Quemarlo | El escaparate ya roto, mechero y líquido inflamable, y el mismo activismo que para romper |
+
+Hay disturbios durante una carga o con la tensión en 45 o más, y un aviso lo dice cuando empiezan. En las manis tranquilas, las del campo `calma`, los locales no se rompen ni se queman.
 
 Hay que estar delante del local, y el botón dice su nombre. Las criaturas no pueden atacarlos. Un local queda pintado, roto, ardiendo o quemado hasta el final de la mani.
 

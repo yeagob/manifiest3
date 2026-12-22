@@ -45,7 +45,7 @@ Hay doce tipos en `FACHADAS`, de `src/fachadas.js`. Cada uno tiene su papel, su 
 | `medianera` | Las habitaciones de la casa derribada, con su papel pintado y la huella de la escalera |
 | `nave` | Chapa y tejado en sierra |
 
-`fachada(semilla, ancho, alto, barrio, opciones)` devuelve la pieza en metros. Con `tipo` se fuerza una; sin él, la elige el barrio. Las de más de 12 metros solo usan tipos que aguantan la altura.
+`fachada(semilla, ancho, alto, barrio, opciones)` devuelve la pieza en metros. Con `tipo` se fuerza una; sin él, la elige el barrio. `tono` le da un color, mezclado con el del barrio, y `tienda` elige el escaparate. Sin `tipo`, las de más de 12 metros solo usan tipos que aguantan la altura.
 
 ## Edificios con nombre
 
@@ -62,7 +62,7 @@ Lo hace `src/calle.js`, siempre igual para el mismo nivel y la misma ruta:
 1. Coloca lo fijo: edificios del tramo, locales y calles que se abren.
 2. Rellena el resto con casas, sin dejar agujeros.
 3. Sin mapa real, la altura cambia cada 19 metros, entre 5,5 y 17. Hay tramos bajos con cielo y tramos que lo tapan.
-4. Con mapa real, la altura sale de las plantas de la calle, con alguna casa más baja o más alta. El tipo sale de si es avenida, calle, peatonal o callejón, y las esquinas llevan la placa con el nombre de la calle.
+4. Con mapa real, la altura sale de las plantas de la calle, con alguna casa más baja o más alta. El tipo, el color y algunas tiendas salen de [la descripción de la calle](../../mundo/describir-un-sitio.md). Si no la tiene, el tipo sale de si es avenida, calle, peatonal o callejón. Además, y las esquinas llevan la placa con el nombre de la calle.
 5. Un edificio real con nombre va en su sitio o en el hueco libre más cercano, hasta 18 metros. Si no cabe, no sale.
 
 Los cruces de un mapa real nunca se mueven. Los inventados se apartan de los locales y de los muros.

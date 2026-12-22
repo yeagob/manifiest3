@@ -27,17 +27,25 @@ Estás en: [Documentación de Manifiest](../../INDICE.md) › [Arte](../INDICE.m
 
 Al empezar solo hay un objetivo, la tarjeta de Eli y una flecha.
 
+![La etiqueta de Mónica con el botón Manejar a Mónica resaltado](../../capturas/progresion/llevar.jpg)
+
+Mónica es de tu grupo y se la puede llevar. El botón que toca se resalta en amarillo.
+
 ![El panel de pedir con un único botón](../../capturas/progresion/pedir.jpg)
 
 «Pedir» se abre con «¡Vamos!» y nada más.
 
-![La etiqueta de Carmen con el botón Llevar resaltado](../../capturas/progresion/llevar.jpg)
+![Mónica camina con la mani y dos personas sujetan la pancarta](../../capturas/progresion/llegar.jpg)
 
-El botón que toca se resalta en amarillo.
+La mani anda y quien se maneja va con ella.
 
-![Carmen baila ante la Casa de la Vila vacía](../../capturas/progresion/bailar.jpg)
+![El panel de pedir con las tres consignas ante la Casa de la Vila](../../capturas/progresion/cantar.jpg)
 
-En la plaza no espera nadie.
+En la plaza se elige qué cantar.
+
+![Las diez personas cantan y la barra del objetivo avanza](../../capturas/progresion/cancion.jpg)
+
+Cuando la barra se llena, la misión termina.
 
 ![Cierre de la primera mani](../../capturas/progresion/final.jpg)
 
@@ -61,7 +69,7 @@ Aparecen los objetos de cada persona.
 
 ![El compás en vertical con el mapa resaltado](../../capturas/progresion/movil-compas.jpg)
 
-Aparece el mapa.
+El objetivo pide usar el mapa.
 
 ![La fila azul en vertical](../../capturas/progresion/movil-cordon.jpg)
 

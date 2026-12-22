@@ -17,6 +17,7 @@ Estás en: [Documentación de Manifiest](../../INDICE.md) › [Arte](../INDICE.m
 - [Una pieza](#una-pieza)
 - [Funciones](#funciones)
 - [Frente y espalda](#frente-y-espalda)
+- [Ojos cerrados](#ojos-cerrados)
 - [Límites medidos](#límites-medidos)
 - [Láminas](#láminas)
 - [Relacionado](#relacionado)
@@ -46,15 +47,19 @@ Con `estado.vista` en `'frente'` o `'espalda'`, `figura` dibuja a la persona por
 
 `mano.movil` es el teléfono en primer plano para el selfie y no se tiñe. `mano.dedos` va encima y se tiñe con la piel.
 
+## Ojos cerrados
+
+Con `estado.cierra`, `figura` cambia las piezas que tienen pareja en `aspecto.c`: los ojos, el antifaz y la cabeza tapada. Vale también de frente.
+
 ## Límites medidos
 
 Medido antes de añadir las vistas, los maestros y los ojos nuevos, en Chrome de escritorio y con resolución 128: el atlas tarda 1,3 segundos, por lo que conviene `atlasPasos`; calcular 600 figuras cuesta unos 2 ms sin contar el dibujo; una persona de ejemplo usa 21 piezas, y 13 en el nivel 1. Con resolución 96 también caben todas las piezas; `atlasPasos` reparte la carga en 61 pasos, y el más largo tardó 168 ms. No está medido en un móvil real.
 
-Con todo añadido son 492 piezas y, con resolución 128, ocupan 1148 de los 2048 de alto de la página 0 y 680 de la 1. En esas pruebas, con otros programas en marcha, el atlas tardó entre 2,6 y 4,4 segundos y las 600 figuras entre 2 y 5 ms. Hay que repetir la medida con el ordenador libre.
+Con todo añadido son 642 piezas y, con resolución 128, ocupan 1237 de los 2048 de alto de la página 0 y 680 de la 1. El atlas tarda unos 2,1 segundos; antes de los colores nuevos y el parpadeo, con 492 piezas, tardaba unos 1,8 en el mismo ordenador. Cada persona sigue usando 21 piezas, y 13 en el nivel 1. Decidir quién parpadea entre 10.000 personas cuesta 0,24 ms por fotograma, medido fuera del navegador.
 
 ## Láminas
 
-`node qa/arte.mjs todo` rehace las láminas de `docs/capturas/personajes`. Con el nombre de un tipo rehace solo la suya. Un tercer argumento añade un sufijo al nombre: `node qa/arte.mjs todo docs/capturas/personajes -3` guarda una iteración nueva sin pisar las anteriores. `mostrar(nombre, fondo)`, en `src/laminas.js`, acepta una función `fondo(ctx, ancho, alto, color, suelo)` que sustituye al fondo de papel en las láminas que tienen suelo. Con `todo` salen también las dos hojas `atlas-`, que se borran.
+`node qa/arte.mjs todo` rehace las láminas de `docs/capturas/personajes`. Con el nombre de un tipo rehace solo la suya. Un tercer argumento añade un sufijo al nombre: `node qa/arte.mjs todo docs/capturas/personajes -4` guarda una iteración nueva sin pisar las anteriores. `mostrar(nombre, fondo)`, en `src/laminas.js`, acepta una función `fondo(ctx, ancho, alto, color, suelo)` que sustituye al fondo de papel en las láminas que tienen suelo. Con `todo` salen también las dos hojas `atlas-`, que se borran.
 
 ## Relacionado
 

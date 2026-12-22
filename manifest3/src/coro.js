@@ -1,0 +1,69 @@
+import {azar,entre,filtro,nivela} from './sintesis.js';
+export const SRV=16000;
+export const PASO=.165;
+const FORMANTES={a:[820,1280,2650],e:[520,1880,2600],i:[330,2280,3000],o:[520,960,2500],u:[360,780,2400]};
+const LLANA={á:'a',é:'e',í:'i',ó:'o',ú:'u',ü:'u'},V='aeiouáéíóúü',FUERTE='aeoáéóíú';
+export function silabas(texto){
+  const out=[];
+  for(const trozo of texto.toLowerCase().split(/[^a-záéíóúüñ ]+/)){
+    let puestas=0;
+    for(const palabra of trozo.split(' ')){
+      const w=palabra.replace(/qu(?=[eiéí])/g,'k').replace(/gu(?=[eiéí])/g,'g').replace(/^h/,'').replace(/y$/,'i'),l=[];let antes='';
+      for(let i=0;i<w.length;i++){
+        if(!V.includes(w[i])){antes+=w[i];continue;}
+        let n=w[i];while(i+1<w.length&&V.includes(w[i+1])&&!(FUERTE.includes(w[i])&&FUERTE.includes(w[i+1])))n+=w[++i];
+        l.push({antes,n,acento:/[áéíóú]/.test(n)});antes='';
+      }
+      if(!l.length)continue;
+      if(!l.some(q=>q.acento)){const k=l.length===1?(w.length>2||w==='no'?0:-1):/[aeiouns]$/.test(w)?l.length-2:l.length-1;if(l[k])l[k].acento=true;}
+      for(const q of l){const v=[...q.n].map(c=>LLANA[c]||c),c=q.antes.slice(-1);out.push({de:v[0],a:v.at(-1),golpe:/[ptkbdgcvz]/.test(c),soplo:/[szjxf]|ch$/.test(q.antes),fuerte:q.acento,pausa:0});puestas++;}
+    }
+    if(puestas)out.at(-1).pausa=1;
+  }
+  return out;
+}
+export function compas(texto,paso=PASO){
+  const l=[];let t=0;const s=silabas(texto);
+  s.forEach((q,i)=>{const fin=i===s.length-1,n=fin?3:q.fuerte?2:1;l.push({...q,t:t*paso,d:n*paso,fin:q.pausa||fin});t+=n+(q.pausa&&!fin?1:0);});
+  return {l,dur:Math.max(8,Math.ceil((t+1)/8)*8)*paso};
+}
+export function voz(b,l,{f0=200,garganta=1,desfase=0,a=.5,r=azar(1),salto=3.4,esfuerzo=1,sr=SRV}){
+  const n=b.length,F=[0,1,2].map(k=>filtro('banda',FORMANTES.a[k]*garganta,[5,8,9][k],sr)),siseo=filtro('agudos',3000,.7,sr),tapa=filtro('graves',1500+2600*esfuerzo,.6,sr);
+  const vib=entre(r,4.6,6.2),fase=r()*6,deriva=entre(r,-.35,.35);let p=r(),amp=0,sop=0,tonoAhora=f0,G=[1,1,1].map((_,k)=>FORMANTES[l[0].de][k]);
+  const ini=Math.round((l[0].t+desfase)*sr),fin=Math.round((l.at(-1).t+l.at(-1).d+desfase+.12)*sr);let k=0;
+  for(let i=ini;i<fin;i++){
+    if((i-ini)%32===0){
+      const t=i/sr-desfase;while(k<l.length-1&&t>=l[k+1].t)k++;const q=l[k],u=(t-q.t)/q.d,dt=t-q.t;
+      const va=u>.45?FORMANTES[q.a]:FORMANTES[q.de];for(let j=0;j<3;j++){G[j]+=(va[j]-G[j])*.09;F[j].pon(G[j]*garganta,[5,8,9][j]);}
+      const fuera=dt<0||u>1?0:q.golpe&&dt<.028?0:u>.86?(q.fin?0:.45):q.fuerte?1:.74;amp+=(fuera-amp)*(fuera>amp?.13:.08);
+      sop+=((q.soplo&&dt>=-.02&&dt<.055?1:q.golpe&&dt>.02&&dt<.04?.8:0)-sop)*.4;
+      const sem=(q.fuerte?salto:0)-(k===l.length-1?u*2.2:0)+deriva+.22*Math.sin(vib*6.283*t+fase);tonoAhora+=(f0*Math.pow(2,sem/12)-tonoAhora)*.12;
+    }
+    const d=tonoAhora/sr;p+=d*(1+(r()-.5)*.05);if(p>=1)p-=1;
+    let s=2*p-1;if(p<d){const q=p/d;s-=q+q-q*q-1;}else if(p>1-d){const q=(p-1)/d;s-=q*q+q+q+1;}
+    const x=tapa(s+(r()-.5)*.22),y=F[0](x)*1.3+F[1](x)*1.6*esfuerzo+F[2](x)*1.5*esfuerzo;
+    const w=((i%n)+n)%n;b[w]+=a*(y*amp+siseo(r()*2-1)*sop*.16);
+  }
+}
+const tandas=l=>{const s=[[]];for(const q of l){s.at(-1).push(q);if(q.fin)s.push([]);}return s.filter(q=>q.length);};
+const REGISTROS=[[128,.98],[176,1.02],[236,1.14],[288,1.18],[150,1],[262,1.16]];
+const garganta=(i,r,alto)=>{const [f,g]=REGISTROS[i%REGISTROS.length];return {f0:f*alto*entre(r,.95,1.06),garganta:g*entre(r,.96,1.05)};};
+export const TALLAS={una:1,pocas:5,grupo:10,multitud:18};
+export function cantico(texto,talla='grupo',semilla=1){
+  const {l,dur}=compas(texto),n=TALLAS[talla],r=azar(semilla),b=new Float32Array(Math.round(dur*SRV)),holgura=talla==='una'?0:talla==='multitud'?.05:.028;
+  if(!l.length)return {sr:SRV,datos:b,partes:[]};
+  const partes=[];for(let i=0;i<n;i++){const o={...garganta(i+(talla==='una'?semilla:0),r,1.12),desfase:.01+Math.abs(r()+r()-1)*holgura*2,a:entre(r,.6,1),esfuerzo:entre(r,.8,1.1)};tandas(l).forEach((q,k)=>partes.push(()=>voz(b,q,{...o,r:azar(semilla*97+i*7+k)})));}
+  partes.push(()=>nivela(b));return {sr:SRV,datos:b,partes};
+}
+export function habla(texto,semilla=1,alto=1){
+  const {l}=compas(texto,.098),r=azar(semilla),g=garganta(semilla,r,alto*.92),b=new Float32Array(Math.round((l.length?l.at(-1).t+l.at(-1).d+.2:.1)*SRV));
+  if(l.length)voz(b,l,{...g,r,salto:2.2,esfuerzo:.45,a:.7});return {sr:SRV,datos:nivela(b)};
+}
+export function murmullo(dur=9,voces=14,semilla=11){
+  const r=azar(semilla),b=new Float32Array(Math.round(dur*SRV)),partes=[],vocales='aeoaeiu';
+  for(let i=0;i<voces;i++){
+    const l=[];let t=0;while(t<dur-1){const m=3+Math.floor(r()*8);for(let k=0;k<m;k++){const d=entre(r,.11,.2),v=vocales[Math.floor(r()*7)];l.push({de:v,a:r()<.2?vocales[Math.floor(r()*7)]:v,golpe:r()<.4,soplo:r()<.2,fuerte:r()<.35,t,d,fin:k===m-1});t+=d;}t+=entre(r,.25,1.3);}
+    const o={...garganta(i,r,.86),desfase:r()*dur,a:entre(r,.25,1),salto:2,esfuerzo:.4};tandas(l).forEach((q,k)=>partes.push(()=>voz(b,q,{...o,r:azar(semilla*31+i*17+k)})));
+  }
+  partes.push(()=>nivela(b));return {sr:SRV,datos:b,partes};
+}

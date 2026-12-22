@@ -1,0 +1,15 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import * as G from '../src/sim.js';
+import {alrededor,hayGente,TOPE} from '../src/alrededor.js';
+import {lead,get,gap,grupo,ALREDEDOR} from '../src/nucleo.js';
+const nueva=(l='gatos')=>{const s=G.newGame(l,null,7);s.ev=null;return s;};
+const lejos=s=>{for(const p of s.people)if(p.id!==s.ctrl)p.x+=60;};
+const pon=(s,p,dx,dy=0)=>{const a=lead(s);a.y=3;Object.assign(p,{x:a.x+dx,y:3+dy,role:'mani',doubt:0,hurt:false,held:null,no:false,talkAt:-99});};
+test('solo sale quien está alrededor',()=>{const s=nueva();lejos(s);assert.equal(hayGente(s),false);assert.deepEqual(alrededor(s),[]);const p=get(s,'monica');pon(s,p,3);assert.ok(hayGente(s));assert.deepEqual(alrededor(s).map(q=>q.id),['monica']);pon(s,p,ALREDEDOR+.1);assert.equal(alrededor(s).length,0);});
+test('llevar y DNI, solo con gente de tu grupo',()=>{for(const l of ['gatos','papel','compas']){const s=nueva(l),a=lead(s);for(const q of alrededor(s)){const suya=grupo(a).includes(q.id);assert.equal(q.mio,suya);if(!suya)assert.ok(!q.llevar&&!q.dni,q.id);}}});
+test('se habla sin caminar con quien se elige, no con quien está más cerca',()=>{const s=nueva();lejos(s);const [p,q]=s.people.filter(p=>p.id!==s.ctrl&&p.role==='mani');pon(s,p,1);pon(s,q,3.4);const x=lead(s).x;assert.ok(G.interact(s,q.id));assert.equal(s.talk.id,q.id);assert.equal(lead(s).x,x);});
+test('si la persona elegida no puede, no se habla con otra',()=>{const s=nueva();lejos(s);const [p,q]=s.people.filter(p=>p.id!==s.ctrl&&p.role==='mani');pon(s,p,1);pon(s,q,2);q.talkAt=s.time;assert.equal(G.interact(s,q.id),false);assert.ok(!s.talk);const f=alrededor(s).find(w=>w.id===q.id);assert.equal(f.verbo,'');assert.ok(f.motivo);});
+test('quien necesita ayuda va primero',()=>{const s=nueva();lejos(s);const [p,q]=s.people.filter(p=>p.id!==s.ctrl&&p.role==='mani');pon(s,p,1);pon(s,q,3);q.hurt=true;q.helped=false;const l=alrededor(s);assert.equal(l[0].id,q.id);assert.equal(l[0].verbo,'Ayudar');});
+test('en medio de mucha gente la lista no pasa del tope y mirar no cambia la partida',()=>{const s=nueva('grande');for(let i=0;i<60;i++){s.ev=null;G.step(s);}const antes=JSON.stringify(s),l=alrededor(s);assert.ok(l.length<=TOPE);assert.ok(l.every(q=>gap(lead(s),get(s,q.id)||s.npcs.find(n=>n.id===q.id)||s.cars.find(c=>c.id===q.id))<ALREDEDOR));assert.equal(JSON.stringify(s),antes);});
+test('el DNI se ofrece aunque la persona no lleve el documento',()=>{const s=nueva('compas'),id=grupo(lead(s)).find(i=>i!==s.ctrl),p=get(s,id);assert.ok(p);pon(s,p,1);p.items=[];const q=alrededor(s).find(q=>q.id===id);assert.ok(q.mio&&q.dni);});

@@ -36,17 +36,19 @@ Cada archivo de `src` tiene un solo responsable, y las partes se hablan solo por
 
 | Parte | Archivos | Entrega a las demás |
 |---|---|---|
-| Simulación y ensamblaje | `sim`, `nucleo`, `ordenes`, `acciones`, `gritos`, `gente`, `cast`, `policia`, `rutas`, `levels`, `misiones`, `etapas`, `locales`, `main`, `sound`, `build.mjs`, `Jugar.html`, `tests/`, `qa/` | El estado `s`, `step` y `ordenar` |
+| Simulación y ensamblaje | `sim`, `nucleo`, `ordenes`, `acciones`, `gritos`, `gente`, `cast`, `policia`, `rutas`, `levels`, `misiones`, `etapas`, `locales`, `lona`, `main`, `sound`, `build.mjs`, `Jugar.html`, `tests/`, `qa/` | El estado `s`, `step` y `ordenar` |
 | Inventario, infiltrados y grupos autónomos | `objetos`, `inventario`, `infiltrado`, `trato`, `autonomia` | Catálogo de objetos, `ACC_OBJETOS`, DNI, reglas de quien no quiere hablar y bloques que se manejan solos |
 | Arte de personajes | `vestuario`, `cabezas`, `atlas`, `figura`, `vehiculos`, `prendas`, `enseres`, `laminas`, `vistas`, `documento` y la biblia de arte | Piezas y composición de cada figura |
 | Ciudad | `papeles`, `recortes`, `fachadas`, `singulares`, `comercios`, `edificios`, `calle`, `laminas-ciudad` | Edificios, locales, suelo y cielo, y su reparto por la calle |
 | WebGL | `gl`, `marcas`, `escena`, `giro`, `fondos` | La escena dibujada, la vista y la selección con el puntero |
 | Pantalla y móvil | `ui`, `index.html`, `style.css`, `pantalla`, `ficha`, `mapa`, `pancarta`, `control` | La interfaz y la entrada |
+| Primera persona | `alrededor`, `ojos`, `ojos.css` | Quién está cerca, qué se puede hacer con cada cual y la vista para elegirle |
 | Prensa y redes | `prensa`, `redes`, `camara`, `portada`, `movil`, `prensa.css` | Fotos, directo, portada y móvil |
 | Multijugador y perfiles | Sus archivos nuevos | Transporte de órdenes y perfil |
 | IA de compañeros | `companeros`, `caracter`, `voces` | `companerosStep` e `intencion(s, id)` |
+| Diálogos | `dialogo`, `conversaciones`, `charlas-*`, `ficha-dialogo`, `dialogo.css` | `empezar`, `vista` y `responder`, que no dependen de la partida |
 | Mapas reales | `callejero`, `trazado`, `plano`, `ciudades`, `ciudad-*` y la carpeta `mapas` | Rutas sacadas de ciudades reales, con el campo opcional `via` |
-| Editor | `editor`, `formato`, `objetivos`, `biblioteca`, `editor.css` | Misiones y campañas como datos |
+| Editor | `editor`, `tablero`, `previa`, `formato`, `objetivos`, `biblioteca`, `editor.css` | Misiones y campañas como datos |
 
 `paper.js` es de lectura para todos. `puppet.js` y `scene.js` son de la primera versión: el juego ya no los usa. Quedan solo porque la biblia de arte aún se genera con ellos. Las hojas de estilo ajenas, como `prensa.css`, se unen al compilar.
 
@@ -69,7 +71,10 @@ Cada archivo de `src` tiene un solo responsable, y las partes se hablan solo por
 | `gente` | `venid`, `volved` o `bailad` | Habla a su grupo |
 | `volver` | | La persona regresa a su bloque |
 | `hablar` | id de la persona, opcional | Habla con esa persona o con lo que devuelve `near(s)` |
+| `conversar` | id de la persona | Abre al momento la [conversación](../personas/conversaciones.md) con esa persona, sin caminar hasta ella |
+| `dejar` | | Cierra la conversación abierta |
 | `responder` | número de opción | Contesta al suceso abierto `s.ev` |
+| `dejar` | | Cierra sin consecuencias la conversación abierta. Devuelve `false` si hace falta responder |
 | `llamar` | id de la llamada | Usa el móvil para pedir algo |
 | `saltar` | | Salta |
 | `controlar` | id de la persona | Pasa a manejarla |
@@ -96,6 +101,8 @@ Las distancias van en metros. `x` crece hacia la cabeza de la mani e `y` va de l
 | `s.objects`, `s.walls`, `s.marks`, `s.leaflets`, `s.stones`, `s.shows` | Mobiliario, muros, marcas en pared o suelo, papeles, piedras y corros |
 | `s.waves`, `s.speech` | Gritos que se propagan y globos de texto |
 | `s.ev` | Suceso que espera respuesta: `lema, brief, argue, calm, story, charla, pista, cruce, captain, after`. La partida se detiene mientras existe |
+| `s.porta` | Los dos ids de quienes sujetan la pancarta de cabeza: primero el lado de la acera |
+| `s.cancion` | `k, t, dur, ch` mientras suena la canción final del tutorial, y nulo si no |
 | `s.ended` | Final: `kind, score, standing, lost, reach` |
 | `s.ambient, s.local, s.media, s.tension` | Medidores de 0 a 100 |
 
@@ -135,7 +142,7 @@ El multijugador será asíncrono y se apoyará solo en una base de datos, por de
 
 Lo que la simulación ya permite:
 
-- Limitar a quien juega a su grupo: `foco`, en `LEVELS`, es la lista de bloques que puede manejar. El resto va por su cuenta.
+- Limitar a quien juega a su grupo: `foco`, en `LEVELS`, es la lista de bloques de su misión, y dentro de ellos lleva a su grupo. El resto va por su cuenta.
 - Guardar y retomar una partida como texto, con `save` y `load`.
 - Llevar lo ocurrido a la partida siguiente, con `carryFrom`, que recoge medidores y memoria de las personas con nombre.
 - Registrar las órdenes de una partida, porque todas pasan por `ordenar`.

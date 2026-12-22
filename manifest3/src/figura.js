@@ -23,16 +23,16 @@ export function aspecto(id,tipo='',o={}){
     brazo:P[(corta?'manga.':'brazo.')+tipo],ante:corta?P['ante.piel']:P['ante.'+tipo],tBrazo:osc(tela,.96),tAnte:corta?piel:osc(tela,.96),tBrazoF:osc(tela,.7),tAnteF:corta?osc(piel,.78):osc(tela,.7),corta,
     mano:P.mano,piel:tapado||poli?0x3b3634:piel,pielF:tapado||poli?0x2d2a2a:osc(piel,.78),muslo:P['muslo.'+tipo],espin:P['espinilla.'+tipo],pierna,piernaF:osc(pierna,.72),zapato:P['zapato.'+pie],tZapato:o.botas||poli?0x2b2828:num(['#3b3230','#6a4a3a','#8f3b2e','#e6ddc8'][pie==='zapatilla'?1+n(8,3):n(8,2)]),
     brazalete:grupo>=0&&hash(c.pan)%3?P.brazalete:null,panuelo:grupo>=0&&hash(c.pan)%3===0?P.panuelo:null,grupo,mochila:L&&(L.extra||'').includes('mochila')||!L&&T.bag&&n(10,100)<T.bag*100?P.mochila:null,tMochila:num(GRUPOS[n(12,8)]),baston:L&&(L.extra||'').includes('baston')||!L&&c.age>74&&n(14,2)?P['obj.baston']:null,
-    gigante:c.giant===undefined||!tags.includes('gigante')?null:P['gigante'+c.giant%3],signo:tipo==='maestros'?'pizarra'+hash(id)%PIZARRAS.length:'pancarta'+hash(id)%CARTELES.length,bandera:grupo>=0?grupo:0xb7392f,p:[],t:[],m:[],boca:-1,bocaP:null,gritoP:null,F:{p:[],t:[],x:[],boca:-1},E:{p:[],t:[],x:[]},cuello:pieza(T.covered||top==='sudadera'||top==='chubasquero'?'capuchaE':'cuelloE'),tCuello:tapado?0x2d2a2d:poli?0x1d3d5b:top==='sudadera'?num(T.pal[1]):num(T.trim),detras:['reflectante','petoorden','uniforme'].includes(top),banda:!!T.sash,gigE:c.giant===undefined?null:P['giganteE'+c.giant%3]};
-  const add=(k,t,m=1)=>{a.p.push(pieza(k));a.t.push(t);a.m.push(m);};
-  const va=(V,k,t,x=0)=>{V.p.push(pieza(k));V.t.push(t);V.x.push(x);},pelo=num(cab.peloC||'#25201f');
-  if(cab.fijo){const t=cab.tint?num(cab.tint):0xffffff;va(a.F,cab.fijo+'F',t);va(a.E,cab.fijo+'E',t);}else vistas(a,cab,va,piel,pelo);
-  if(cab.fijo)add(cab.fijo,cab.tint?num(cab.tint):0xffffff);
+    gigante:c.giant===undefined||!tags.includes('gigante')?null:P['gigante'+c.giant%3],signo:tipo==='maestros'?'pizarra'+hash(id)%PIZARRAS.length:'pancarta'+hash(id)%CARTELES.length,bandera:grupo>=0?grupo:0xb7392f,p:[],t:[],m:[],c:[],boca:-1,gritoP:null,F:{p:[],t:[],x:[],c:[],boca:-1},E:{p:[],t:[],x:[],c:[]},cuello:pieza(T.covered||top==='sudadera'||top==='chubasquero'?'capuchaE':'cuelloE'),tCuello:tapado?0x2d2a2d:poli?0x1d3d5b:top==='sudadera'?num(T.pal[1]):num(T.trim),detras:['reflectante','petoorden','uniforme'].includes(top),banda:!!T.sash,gigE:c.giant===undefined?null:P['giganteE'+c.giant%3]};
+  const add=(k,t,m=1,c='',tc=t)=>{a.p.push(pieza(k));a.t.push(t);a.m.push(m);a.c.push(c?{p:pieza(c),t:tc}:null);};
+  const va=(V,k,t,x=0,c='',tc=t)=>{V.p.push(pieza(k));V.t.push(t);V.x.push(x);V.c.push(c?{p:pieza(c),t:tc}:null);},pelo=num(cab.peloC||'#25201f');
+  if(cab.fijo){const t=cab.tint?num(cab.tint):0xffffff;va(a.F,cab.fijo+'F',t,0,cab.fijo==='tapado'?'tapadoFC':'');va(a.E,cab.fijo+'E',t);}else vistas(a,cab,va,piel,pelo);
+  if(cab.fijo)add(cab.fijo,cab.tint?num(cab.tint):0xffffff,1,cab.fijo==='tapado'?'tapadoC':'');
   else {
     add('cara'+cab.cara,piel);if(cab.barba>=0)add('barba'+cab.barba,num(cab.peloC));add('nariz'+cab.nariz,piel,0);
-    a.boca=a.p.length;a.bocaP=pieza('boca'+cab.boca);a.gritoP=pieza('grito'+cab.grito);add('boca'+cab.boca,0xffffff,0);
-    if(cab.pelo)add('pelo.'+cab.pelo,num(cab.peloC));add('ojos'+cab.ojos,0xffffff);
-    if(cab.gafas>=0)add('gafas'+cab.gafas,0xffffff,0);if(cab.antifaz)add('antifaz',num(cab.antifazC));if(cab.gorro)add('gorro.'+cab.gorro,num(cab.gorroC));if(cab.cascos)add('auriculares',0xffffff);
+    a.boca=a.p.length;a.gritoP=pieza('grito'+cab.grito);add('boca'+cab.boca,0xffffff,0);
+    if(cab.pelo)add('pelo.'+cab.pelo,num(cab.peloC));add('ojos'+cab.ojos,0xffffff,1,'cierre'+cab.cierre,num(cab.papel));
+    if(cab.gafas>=0)add('gafas'+cab.gafas,0xffffff,0);if(cab.antifaz)add('antifaz',num(cab.antifazC),1,'antifazC');if(cab.gorro)add('gorro.'+cab.gorro,num(cab.gorroC));if(cab.cascos)add('auriculares',0xffffff);
   }
   return a;
 }
@@ -40,7 +40,7 @@ function vistas(a,cab,va,piel,pelo){
   const m=cab.pelo&&MASAS.includes(cab.pelo)?'masa.'+cab.pelo:'',f=cab.pelo?flecoDe(cab.pelo):'',gor=cab.gorro,g=gor?num(cab.gorroC):0,bajo=gor==='velo'||gor==='capucha';
   if(m)va(a.F,m,osc(pelo,.86));va(a.F,'caraF'+cab.cara%CARASF,piel);if(cab.barba>=0)va(a.F,'barbaF'+cab.barba,pelo);
   a.F.boca=a.F.p.length;va(a.F,'boca'+cab.boca,0xffffff,-.07);if(bajo)va(a.F,'gorroF.'+gor,g);else if(f&&!gor)va(a.F,'fleco.'+f,pelo);
-  va(a.F,'ojos'+cab.ojos,0xffffff,-.026);va(a.F,'narizF'+cab.nariz%3,piel);if(cab.gafas>=0)va(a.F,'gafasF'+cab.gafas,0xffffff);if(cab.antifaz)va(a.F,'antifaz',num(cab.antifazC),-.026);if(gor&&!bajo)va(a.F,'gorroF.'+gor,g);if(cab.cascos)va(a.F,'auricularesV',0xffffff);
+  va(a.F,'ojos'+cab.ojos,0xffffff,-.026,'cierre'+cab.cierre,num(cab.papel));va(a.F,'narizF'+cab.nariz%3,piel);if(cab.gafas>=0)va(a.F,'gafasF'+cab.gafas,0xffffff);if(cab.antifaz)va(a.F,'antifaz',num(cab.antifazC),-.026,'antifazC');if(gor&&!bajo)va(a.F,'gorroF.'+gor,g);if(cab.cascos)va(a.F,'auricularesV',0xffffff);
   va(a.E,'nucaE',piel);if(m)va(a.E,m,pelo);if(gor)va(a.E,'gorroE.'+gor,g);if(cab.cascos)va(a.E,'auricularesV',0xffffff);
 }
 const M=new Float64Array(6*24);let sp=0,A=1,B=0,C=0,D=1,E=0,F=0;
@@ -64,6 +64,7 @@ function postura(a,o,pose,item,q){
     case 'grito':W.aN=-1.5;W.fN=-1.35;W.aF=-1.2;W.fF=-1.5;W.nod=-.14;break;
     case 'alto':W.aN=-1.55;W.fN=-.1;W.aF=-1.75;W.fF=-.15;W.lean=-.02;W.tN=-.28;W.tF=.3;break;
     case 'sit':W.hip=.2;W.tN=-2.2;W.tF=-2.08;W.sN=1.65;W.sF=1.45;W.aN=-.5;W.aF=-.6;W.fN=-.8;W.fF=-.7;W.lean=-.05;W.bob=0;break;
+    case 'silla':W.hip=.5;W.tN=-1.5;W.tF=-1.42;W.sN=1.48;W.sF=1.4;W.aN=-.62;W.aF=-.5;W.fN=-.62;W.fF=-.6;W.lean=.02;W.bob=0;break;
     case 'suelo':W.hip=.5;W.tN=-1.5;W.tF=-.5;W.sN=1.5;W.sF=2;W.aN=-.5+Math.sin(q*8)*.16;W.fN=-.2;W.lean=.62;W.nod=-.2;break;
     case 'tambor':{const k=Math.sin(q*13+f*.2);W.aN=-.62+k*.24;W.fN=-1+k*.3;W.aF=-.66-k*.24;W.fF=-1-k*.3;W.nod=k*.05;break;}
     case 'cacerola':{const k=Math.sin(q*14+f);W.aN=-1.15;W.fN=-.8;W.aF=-1.35+k*.3;W.fF=-.8+k*.25;break;}
@@ -83,6 +84,7 @@ function postura(a,o,pose,item,q){
     case 'held':W.lean=.35;W.aN=.7;W.aF=.6;W.fN=.1;W.fF=.1;W.nod=.2;break;
     case 'shield':W.aN=-.7;W.fN=-.75;W.aF=.1;break;
     case 'push':W.aN=-1.2;W.fN=-.35;W.lean=.2;break;
+    case 'porta':W.aN=-.9;W.fN=-.6;W.aF=-.8;W.fF=-.85;W.lean=.05;break;
     case 'ko':W.lean=0;W.tN=.25;W.tF=-.15;W.sN=.5;W.aN=-.6;W.aF=.4;W.fN=-.3;W.fF=-.2;W.bob=0;break;
   }
   if(o.raised&&item&&(item==='pancarta'||item==='bandera')){W.aN=-1.7;W.fN=-.75;}
@@ -136,7 +138,7 @@ function figuraV(a,o,at,pose,q,item){
   if(at){if(a.detras)pon(a.adorno,0xffffff);if(a.banda)pon(pieza('bandaE'),0xffffff);if(a.mochila)pon(pieza('mochilaE'),a.tMochila);}
   else {if(a.recorte){lej(a.rx,a.ry,a.rr);pon(a.recorte,0xffffff);pop();}pon(a.adorno,0xffffff);if(a.mochila)pon(pieza('correaF'),a.tMochila);}pop();
   if(toca&&!at){push();mv(0,-.06);pon(pieza('obj.tambor'),0xffffff);pop();}
-  const abre=pose==='chant'||pose==='grito'||pose==='speech',cab=()=>{lej(0,-.6+Math.sin(q*2+a.fase)*.012+Math.max(0,W.nod)*.12,pose==='dance'?W.nod*z:0);esc(a.cabeza,a.cabeza);for(let i=0;i<V.p.length;i++){const x=V.x[i];if(x)mv(x,0);pon(i===V.boca&&abre?a.gritoP:V.p[i],V.t[i]);if(x)mv(-x,0);}pop();};
+  const abre=pose==='chant'||pose==='grito'||pose==='speech',cab=()=>{lej(0,-.6+Math.sin(q*2+a.fase)*.012+Math.max(0,W.nod)*.12,pose==='dance'?W.nod*z:0);esc(a.cabeza,a.cabeza);for(let i=0;i<V.p.length;i++){const x=V.x[i],c=o.cierra?V.c[i]:null;if(x)mv(x,0);if(c)pon(c.p,c.t);else pon(i===V.boca&&abre?a.gritoP:V.p[i],V.t[i]);if(x)mv(-x,0);}pop();};
   if(at){push();esc(a.ancho,1);if(!a.mochila||a.tipo==='tapados')pon(a.cuello,a.tCuello);pop();}
   cab();if(a.panuelo){push();esc(at?-a.ancho:a.ancho,1);pon(a.panuelo,a.grupo);pop();}
   if(!at){if(delF)bF();if(delN)bN();}
@@ -159,7 +161,7 @@ export function figura(emit,a,o,nivel=0){
   if(item==='tambor'){push();mv(.17,-.06);pon(pieza('obj.tambor'),0xffffff);pop();}
   if(fuera)brazo(a,true,nivel,null,pose,q,o);
   const abre=pose==='chant'||pose==='grito'||pose==='speech';
-  lej(0,-.6+Math.sin(q*2+a.fase)*.012,W.nod);esc(a.cabeza,a.cabeza);for(let i=0;i<a.p.length;i++)if(nivel<1||a.m[i])pon(i===a.boca&&abre?a.gritoP:a.p[i],a.t[i]);pop();
+  lej(0,-.6+Math.sin(q*2+a.fase)*.012,W.nod);esc(a.cabeza,a.cabeza);for(let i=0;i<a.p.length;i++)if(nivel<1||a.m[i]){const c=o.cierra?a.c[i]:null;if(c)pon(c.p,c.t);else pon(i===a.boca&&abre?a.gritoP:a.p[i],a.t[i]);}pop();
   if(a.panuelo&&nivel<1){push();esc(a.ancho,1);pon(a.panuelo,a.grupo);pop();}
   brazo(a,false,nivel,item,pose,q,o);
   if(a.baston&&pose!=='sit'&&pose!=='ko'&&pose!=='dance'){lej(.27,-.25,-W.lean);pon(a.baston,0xffffff);pop();}

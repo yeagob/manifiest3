@@ -4,15 +4,17 @@ import {THEMES} from './levels.js';
 import {PRIZES} from './rutas.js';
 import {OBJETOS,compartible} from './objetos.js';
 import {TIPOS,HACER,nuevoObjetivo,textoDe} from './objetivos.js';
-import {LIMITES,LUGARES,TIPOS_OBJETO,REPARTO,nuevoId,personas,bloqueDe,nombreBloque,idBloque,sanear,ajustar,revisar,nuevaMani,multitud,nuevaCampana,revisarCampana,trazar} from './formato.js';
-import {crearPlano} from './plano.js';
-import {TOPES} from './trazado.js';
+import {LIMITES,LUGARES,TIPOS_OBJETO,REPARTO,nuevoId,personas,bloqueDe,nombreBloque,idBloque,sanear,ajustar,revisar,nuevaMani,multitud,nuevaCampana,revisarCampana,trazar,rutaDe} from './formato.js';
+import {crearTablero,columna,COLOR_OBJETO} from './tablero.js';
+import {crearPrevia} from './previa.js';
+import {planoSvg} from './plano.js';
+import {listaCiudades,CREDITO,CREDITO_URL} from './ciudades.js';
+import {TOPES,vestir} from './trazado.js';
+import {colorDe} from './mapa.js';
+import {retrato,icono} from './figura.js';
 import {manis,campanas,avance,aCodigo,deTexto} from './biblioteca.js';
 const esc=t=>String(t??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
-const COLOR={cabeza:'#b7392f',batucada:'#e3b75c',familias:'#7d8b4d',vecindario:'#c07a4a',artistas:'#8a5f86',sindicato:'#a3402f',instituto:'#4f7f8a',tapados:'#3a3536',seguidores:'#5f86a8',cola:'#8c7a55'};
-const PESTANAS=[['mani','La mani'],['bloques','Bloques'],['ruta','Ruta'],['calle','Calle'],['policia','Policía'],['grupos','Grupos'],['revisar','Revisar']];
 const miles=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g,'.');
-const largo=b=>Math.ceil(b.n/9)*.86+1;
 const b=(a,t,css='',dis=false)=>'<button type="button" data-e="'+a+'" class="'+css+'"'+(dis?' disabled':'')+'>'+t+'</button>';
 const campo=(n,h,ayuda='')=>'<div class="campo"><span class="n">'+n+'</span>'+h+(ayuda?'<small>'+ayuda+'</small>':'')+'</div>';
 const texto=(k,v,max,sitio='',filas=0)=>filas?'<textarea data-c="'+k+'" maxlength="'+max+'" rows="'+filas+'" placeholder="'+esc(sitio)+'">'+esc(v)+'</textarea>':'<input type="text" data-c="'+k+'" maxlength="'+max+'" value="'+esc(v)+'" placeholder="'+esc(sitio)+'" autocomplete="off">';
@@ -20,175 +22,253 @@ const rango=(k,v,min,max,paso=1,un='',nombre='')=>'<div class="rango"><button ty
 const elige=(k,v,l)=>'<select data-c="'+k+'">'+l.map(([i,n])=>'<option value="'+esc(i)+'"'+(String(i)===String(v)?' selected':'')+'>'+esc(n)+'</option>').join('')+'</select>';
 const si=(k,v,t,ayuda='')=>'<label class="si"><input type="checkbox" data-c="'+k+'"'+(v?' checked':'')+'><span><b>'+t+'</b>'+(ayuda?'<small>'+ayuda+'</small>':'')+'</span></label>';
 const ficha=(a,t,on)=>b(a,esc(t),'ficha'+(on?' on':''));
-export function plano(doc,sel='',ancho=0){
-  const v=doc.nivel,R=doc.ruta,fin=v.length,l=[],P=(x,y,w,h,f,o='')=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+f+'" '+o+'/>';let x=v.start,min=0;
-  const caja=[];for(const q of v.blocks){if(q.off||q.wait)continue;const w=largo(q);caja.push([q,x-w,w]);x-=w+.8;}min=Math.min(0,x-8,fin-ancho);
-  const Y=26;l.push(P(min,Y-9,fin-min,40,'#6f6a62'),P(min,Y-9,fin-min,5,'#b8a98a'));
-  R.forEach((g,i)=>{const n=g.opts.length;g.opts.forEach((o,k)=>{const h=16/n;l.push(P(g.x,k*h,g.to-g.x,h,THEMES[o.theme].walls[0],'stroke="#25201f" stroke-width=".4" data-e="ir:ruta:'+i+'"'),'<text x="'+(g.x+2)+'" y="'+(k*h+h/2+1.6)+'" font-size="'+Math.min(5,h*.72,(g.to-g.x-3)*1.9/o.name.length).toFixed(1)+'" fill="#fff" pointer-events="none">'+esc(o.name)+'</text>');});l.push('<path d="M'+g.x+' 0V57" stroke="#25201f" stroke-width=".5" stroke-dasharray="2 1.5"/>');});
-  l.push(P(v.plaza.x,Y-4,v.plaza.to-v.plaza.x,35,'#c59a72'));
-  for(const w of v.walls)l.push(P(w.x-3,Y-9,6,5,'#efe2bd','stroke="#25201f" stroke-width=".4" data-e="ir:calle"'));
-  for(const [q,a,w] of caja)l.push('<g data-e="ir:bloques:'+q.id+'">'+P(a,Y,w,26,COLOR[q.kind],'rx="1"'+(sel===q.id?' stroke="#fff" stroke-width="1.2"':''))+P(a,Y,w,26,'url(#ed-gente)','rx="1"')+'</g>');
-  for(const q of v.blocks)if(q.wait)l.push('<g data-e="ir:bloques:'+q.id+'"><path d="M'+(q.wait-3)+' '+(Y-3)+'h6l-3 5z" fill="'+COLOR[q.kind]+'" stroke="#fff" stroke-width=".6"/></g>');
-  for(const o of v.objects)l.push(P(o.x-1.3,Y-3,2.6,3.4,o.k==='contenedor'?'#4f6a4a':o.k==='puesto'?'#e3b75c':'#8b8378','stroke="#25201f" stroke-width=".3" data-e="ir:calle"'));
-  const p=v.police,cop=(cx,cy)=>'<circle cx="'+cx+'" cy="'+cy+'" r=".9" fill="#2d5b80" stroke="#dfe7ea" stroke-width=".25"/>';
-  for(let i=0;i<p.flank;i++)l.push(cop(v.start+4-i*2.3,i%2?Y+29:Y-2));for(let i=0;i<p.tail;i++)l.push(cop(x-1-Math.floor(i/7)*2,Y+2+(i%7)*3.6));
-  for(let i=0;i<p.vans.length;i++)l.push(P(x-9-i*7,Y+6+(i%2)*9,5.5,5,'#2d5b80','rx=".8"'));if(v.cordon)for(let i=0;i<20;i++)l.push(cop(v.cordon+Math.floor(i/10)*2.2,Y+1+(i%10)*2.8));
-  return {min,fin,svg:'<svg viewBox="'+min+' 0 '+(fin-min)+' 57" role="img" aria-label="Plano de la mani"><defs><pattern id="ed-gente" width="2.4" height="2.9" patternUnits="userSpaceOnUse"><circle cx="1.2" cy="1.4" r=".75" fill="#fff" opacity=".55"/></pattern></defs>'+l.join('')+'</svg>'};
-}
+const ICONO={
+  mirar:'<path d="M6 3l12 9-6 1 4 7-3 1-3-7-4 4z"/>',ruta:'<path d="M5 19c0-7 14-5 14-12" fill="none" stroke-width="2.4"/><circle cx="5" cy="19" r="2.6"/><circle cx="19" cy="6" r="2.6"/>',desvio:'<path d="M4 18h16" fill="none" stroke-width="2.4"/><path d="M5 17c1-12 13-12 14 0" fill="none" stroke-width="2.4" stroke-dasharray="3.4 2.6"/>',
+  contenedor:'<path d="M3 8h18l-2 11H5z"/><path d="M3 5h18v2H3z"/>',escombros:'<path d="M2 20l5-8 4 4 4-8 7 12z"/>',puesto:'<path d="M3 4h18l1 6H2z"/><path d="M4 12v8M20 12v8M4 15h16" fill="none" stroke-width="2"/>',muro:'<path d="M2 5h9v4H2zM13 5h9v4h-9zM2 11h5v4H2zM9 11h8v4H9zM19 11h3v4h-3zM2 17h9v4H2zM13 17h9v4h-9z"/>'
+};
+const HERRAMIENTAS=[['mirar','Mirar'],['ruta','Ruta'],['desvio','Desvío'],['contenedor','Contenedor'],['escombros','Escombros'],['puesto','Puesto'],['muro','Muro']];
+const AMBIENTES={manana:'Mercado y vecindario',escuelas:'Escuelas',avenida:'Avenida',callejon:'Callejones',cristal:'Oficinas',solar:'Solar',noche:'De noche'};
+const dibujo=k=>'<svg viewBox="0 0 24 24" aria-hidden="true">'+ICONO[k]+'</svg>';
+const cara=(id,tipo='')=>'<img class="cara" data-cara="'+id+'|'+tipo+'" alt="">';
+const objeto=k=>'<img class="cosa" data-cosa="'+k+'" alt="">';
+const metros=n=>n>=1000?(n/1000).toFixed(1).replace('.',',')+' km':Math.round(n/10)*10+' m';
+const muchos=(n,uno,varios)=>miles(n)+' '+(n===1?uno:varios);
 const poner=(o,ruta,v)=>{const l=ruta.split('.'),k=l.pop();const t=l.reduce((q,i)=>q[i],o);if(v===undefined)delete t[k];else t[k]=v;};
-export function abrirEditor({jugar,cerrar,publicar=null,raiz=document.body,inicio=null}={}){
+export function abrirEditor({jugar,cerrar,publicar=null,describir=null,puedeDescribir=null,escena=null,lienzo=null,raiz=document.body,inicio=null}={}){
   const el=document.createElement('div');el.id='editor';raiz.append(el);
-  let vista='biblioteca',lugar='manis',doc=null,camp=null,tab='mani',sel='',tool='',nota='',modal='',pasado=[],guardado=true,t0=0,conMapa=false,mapaReal=null;
+  let vista='biblioteca',lugar='manis',doc=null,camp=null,sitio='inicio',tool='mirar',nota='',modal='',pasado=[],guardado=true,t0=0,gesto=false,ver='mapa',tablero=null,previa=null,armada=false,equipoVisto='',pidiendo=false,cerrado=false,describe=false;
   const $=q=>el.querySelector(q);
   const guardar=()=>{guardado=camp&&vista==='campana'?campanas.guardar(camp):doc?manis.guardar(doc):true;};
-  const foto=()=>{pasado.push(JSON.stringify(vista==='campana'?camp:doc));if(pasado.length>40)pasado.shift();};
-  const cambiar=(f,todo=true)=>{foto();f(vista==='campana'?camp:doc);if(vista==='mani')ajustar(doc);guardar();todo?pintar():cabecera();};
+  const foto=()=>{if(gesto)return;pasado.push(JSON.stringify(vista==='campana'?camp:doc));if(pasado.length>40)pasado.shift();};
+  const cambiar=(f,todo=true)=>{foto();f(vista==='campana'?camp:doc);if(vista==='mani')ajustar(doc);guardar();todo?pintar():refrescar();};
   const avisar=t=>{nota=t;clearTimeout(t0);t0=setTimeout(()=>{nota='';$('.nota')?.remove();},4200);$('.nota')?.remove();el.insertAdjacentHTML('beforeend','<div class="nota" role="status">'+esc(t)+'</div>');};
   const avisos=()=>vista==='campana'?revisarCampana(camp):revisar(doc);
   const dueno=id=>doc.equipos.find(e=>e.foco.includes(id));
   const puedeJugar=()=>!avisos().some(a=>a.grave);
+  const partes=()=>{const [k,...r]=sitio.split(':');return [k,r.join(':')];};
+  const fotos=new Map(),pide=[];let trabajo=0;
+  function pinta(clave){
+    const [q,a,t]=clave.split('|');try{return (q==='cara'?retrato(a,120,136,t):icono(a,72)).toDataURL();}catch{return '';}
+  }
+  function imagen(clave){if(fotos.has(clave))return fotos.get(clave);if(!pide.includes(clave))pide.push(clave);if(!trabajo)trabajo=setTimeout(turno,30);return '';}
+  function turno(){
+    trabajo=0;if(cerrado)return;if(previa&&!previa.lista&&previa.estado&&performance.now()<espera){trabajo=setTimeout(turno,120);return;}
+    const t=performance.now();while(pide.length&&performance.now()-t<14){const q=pide.shift();fotos.set(q,pinta(q));}
+    rellenar();if(pide.length)trabajo=setTimeout(turno,16);else if(vista==='mani'&&tablero)tablero.poner(doc,{});
+  }
+  let espera=0;
+  const claveFoto=i=>i.dataset.cara?'cara|'+i.dataset.cara:'cosa|'+i.dataset.cosa;
+  const rellenar=()=>{for(const i of el.querySelectorAll('img[data-cara]:not([src]),img[data-cosa]:not([src])')){const u=imagen(claveFoto(i));if(u)i.src=u;}};
   function lanzar(d,equipo,ctx=null){
     const l=revisar(d).filter(a=>a.grave&&(!a.equipo||a.equipo===equipo));if(l.length){avisar(l[0].text);return;}
     if(!jugar){avisar('El juego no está conectado en esta página.');return;}irse();jugar(d,equipo,ctx);
   }
   function lanzarCampana(c){const l=revisarCampana(c).filter(a=>a.grave);if(l.length){avisar(l[0].text);return;}const a=avance.ver(c.id),i=a.paso<c.pasos.length?a.paso:0,p=c.pasos[i];lanzar(p.mani,p.equipo,{campana:c.id,paso:i,antes:p.antes,carry:i&&c.arrastra?a.carry:null});}
-  const cab=(t,sub,der)=>'<header><button type="button" data-e="atras" aria-label="Volver">‹</button><div><h1>'+esc(t)+'</h1><p>'+sub+'</p></div>'+der+'</header>';
-  const estado=()=>{const l=avisos(),g=l.filter(a=>a.grave).length;return (vista==='mani'?miles(personas(doc))+' personas · ':'')+(g?'<span class="mal">'+g+(g>1?' cosas por arreglar':' cosa por arreglar')+'</span>':'Lista para jugar')+(guardado?'':' · <span class="mal">No se ha podido guardar</span>');};
-  function cabecera(){
-    if(vista==='biblioteca')return;const c=$('header');c.querySelector('h1').textContent=vista==='campana'?camp.name:doc.nivel.name;c.querySelector('p').innerHTML=estado();$('[data-e=deshacer]').disabled=!pasado.length;
-    if(vista==='mani'){dibujar();const n=avisos().filter(a=>a.grave).length,r=$('[data-e="tab:revisar"]');r.classList.toggle('mal',n>0);}
-  }
-  function dibujar(){
-    const z=$('.plano');if(!z)return;const k=(z.clientHeight||120)/57,p=plano(doc,sel,z.clientWidth/k),antes=z.dataset.min;const dx=antes===undefined?null:z.scrollLeft+(+antes)*(+z.dataset.k);
-    z.innerHTML=p.svg;const s=z.firstChild;s.style.width=(p.fin-p.min)*k+'px';const real=k;z.dataset.min=p.min;z.dataset.k=k;z.scrollLeft=dx===null?(doc.nivel.start-p.min)*real-z.clientWidth*.55:dx-p.min*real;
-  }
-  const tarjeta=(d,esC)=>'<article><div><h3>'+esc(esC?d.name:d.nivel.name)+'</h3><p>'+(esC?d.pasos.length+(d.pasos.length===1?' mani':' manis'):miles(personas(d))+' personas · '+d.equipos.length+(d.equipos.length===1?' grupo':' grupos'))+'</p></div><div class="fila">'+b('editar:'+d.id,'Editar','oro')+b('jugar:'+d.id,'Jugar')+b('compartir:'+d.id,'Compartir')+b('copiar:'+d.id,'Duplicar')+b('borrar:'+d.id,'Borrar')+'</div></article>';
-  function biblioteca(){
-    const C=lugar==='campanas',l=(C?campanas:manis).lista();
-    return cab('Crear','Manis y campañas a tu medida','')+'<nav class="dos">'+b('lugar:manis','Manis',C?'':'on')+b('lugar:campanas','Campañas',C?'on':'')+'</nav><main><div class="fila nuevo">'+(C?b('nuevaCampana','Nueva campaña','rojo'):b('nueva:barrio','Mani de barrio','rojo')+b('nueva:varios','Mani con tres grupos','rojo'))+b('importar','Importar')+'</div>'+
-      (l.length?l.map(d=>tarjeta(d,C)).join(''):'<p class="vacio">'+(C?'Una campaña es una lista de manis que se juegan en orden, cada una con su grupo. Crea antes alguna mani.':'Empieza por una de barrio, pequeña, o por una con tres grupos, pensada para repartir entre varias personas. Todo se puede cambiar.')+'</p>')+'</main>';
-  }
-  const PANEL={
-    mani(){
-      const v=doc.nivel,fondo=v.blocks.filter(q=>q.relleno).reduce((n,q)=>n+q.n,0),base=personas(doc)-fondo;
-      return campo('Nombre',texto('nivel.name',v.name,40))+campo('De qué va',texto('nivel.text',v.text,140,'Una frase que se lee antes de empezar',2))+
-        campo('Lema de la pancarta','<div class="lemas">'+LEMAS.map(q=>'<button type="button" data-e="lema:'+q.id+'" class="lema'+(q.id===v.lema?' on':'')+'"><b>'+q.text+'</b><small>'+q.note+'</small></button>').join('')+'</div>')+
-        campo('Multitud de fondo',rango('@fondo',fondo,0,Math.max(0,11000-base),100,' personas','Multitud de fondo'),'Bloques de otros barrios que llenan la mani hasta la cola. Van por su cuenta.')+
-        campo('Tensión al empezar',rango('nivel.tension',v.tension,0,80,1,'','Tensión'));
-    },
-    bloques(){
-      const v=doc.nivel,vis=v.blocks.filter(q=>!q.relleno&&q.id!=='portales'),fondo=v.blocks.filter(q=>q.relleno);
-      const usados=new Set(v.blocks.flatMap(q=>q.named||[]));
-      return '<p class="guia">De la cabeza a la cola, en el orden en que marchan.</p>'+vis.map(q=>{
-        const i=v.blocks.indexOf(q),abierto=sel===q.id,movil=!['cabeza','cola'].includes(q.kind),e=dueno(q.id);
-        return '<section class="caja'+(abierto?' abierta':'')+'" id="ed-'+q.id+'"><div class="tira" style="--c:'+COLOR[q.kind]+'"><button type="button" data-e="abre:'+q.id+'" aria-expanded="'+abierto+'"><b>'+esc(nombreBloque(q))+'</b><small>'+q.n+' personas'+(e?' · lo lleva '+esc(e.name):' · va por su cuenta')+(q.off?' · llega con el directo':q.wait?' · se suma por el camino':'')+'</small></button>'+(movil?b('sube:'+i,'↑','ic',v.blocks[i-1]?.kind==='cabeza')+b('baja:'+i,'↓','ic',i>=v.blocks.length-1||v.blocks[i+1].kind==='cola'):'')+'</div>'+(abierto?'<div class="dentro"><p class="guia">'+KINDS[q.kind].about+'</p>'+
-          campo('Nombre',texto('nivel.blocks.'+i+'.name',q.name||'',40,KINDS[q.kind].name))+campo('Personas',rango('nivel.blocks.'+i+'.n',q.n,...LIMITES.bloque,1,'','Personas'))+
-          (movil&&!q.off?campo('Cuándo llega',si('@espera.'+i,!!q.wait,'Se suma por el camino')+(q.wait?rango('nivel.blocks.'+i+'.wait',q.wait,v.start+4,doc.ruta.at(-1).x-6,1,' m','Dónde espera'):'')):'')+
-          campo('Gente con nombre','<div class="fichas">'+REPARTO.filter(id=>q.named?.includes(id)||!usados.has(id)).map(id=>ficha('persona:'+i+':'+id,byId[id].name,q.named?.includes(id))).join('')+'</div>','Quien empiece llevando el grupo tiene que ser una de estas personas.')+
-          campo('Qué llevan','<div class="fichas">'+Object.values(OBJETOS).filter(o=>compartible(o.id)).map(o=>ficha('kit:'+i+':'+o.id,o.name,q.kit?.includes(o.id))).join('')+'</div>',q.kit?'Se reparte entre el bloque. '+b('kitNo:'+i,'Volver a lo habitual','enlace'):'Sin elegir nada, llevan lo habitual de su tipo.')+
-          (q.kind!=='cabeza'?b('quitaBloque:'+i,'Quitar bloque','peligro'):'')+'</div>':'')+'</section>';
-      }).join('')+(fondo.length?'<p class="guia">Detrás van '+fondo.length+' bloques de fondo con '+miles(fondo.reduce((n,q)=>n+q.n,0))+' personas.</p>':'')+
-        campo('Añadir un bloque','<div class="fichas">'+Object.keys(KINDS).filter(k=>k!=='cabeza'&&(!['cola','seguidores'].includes(k)||!bloqueDe(doc,k))).map(k=>b('bloque:'+k,KINDS[k].name,'ficha')).join('')+'</div>');
-    },
-    ruta(){
-      const R=doc.ruta,M=doc.mapa,trafico=R.some(g=>g.opts.some(o=>o.id==='avenida'));
-      const real=M||conMapa?'<section class="real"><div id="ed-mapa"></div>'+(M?campo('Largo de la mani',rango('@largoReal',M.largo,...TOPES.largo,10,' m','Largo de la ruta'),'Las calles se acortan para que la mani dure lo que quieras.'):'')+b('sinMapa',M?'Dejar de usar el mapa':'Cerrar el mapa','peligro')+'</section>':'<div class="fila nuevo">'+b('conMapa','Marcar la ruta en una ciudad real','rojo')+'</div>';
-      return real+R.map((g,i)=>{const fin=i===R.length-1;return '<section class="caja abierta" id="ed-tramo'+i+'"><div class="tira" style="--c:'+THEMES[g.opts[0].theme].walls[0]+'"><b>'+(i===0?'Salida':fin?'Llegada':'Tramo '+(i+1))+'</b>'+(M||!i||fin||R.length<3?'':b('quitaTramo:'+i,'Quitar','ic'))+'</div><div class="dentro">'+(M?'':campo('Largo',rango('@largo.'+i,g.to-g.x,fin?46:LIMITES.largo[0],LIMITES.largo[1],2,' m','Largo')))+
-        (g.opts.length>1?campo('Qué se pregunta en el cruce',texto('ruta.'+i+'.ask',g.ask,120)):'')+
-        g.opts.map((o,k)=>'<fieldset><legend>'+(g.opts.length>1?k?'Alternativa '+k:'Ruta acordada':'Lugar')+'</legend>'+campo('Nombre',texto('ruta.'+i+'.opts.'+k+'.name',o.name,40))+
-          (fin?'':campo('Ambiente','<div class="fichas">'+Object.entries(LUGARES).map(([t,n])=>'<button type="button" data-e="tema:'+i+':'+k+':'+t+'" class="ficha'+(o.theme===t?' on':'')+'"><i style="background:linear-gradient(90deg,'+THEMES[t].sky+' 50%,'+THEMES[t].walls[0]+' 50%)"></i>'+n+'</button>').join('')+'</div>')+
-          (!M&&(o.id==='avenida'||!trafico)?si('@trafico.'+i+'.'+k,o.id==='avenida','Con tráfico','Coches parados que pueden pitar con la mani.'):''))+
-          (g.opts.length>1?campo('Qué se cuenta al elegir',texto('ruta.'+i+'.opts.'+k+'.text',o.text,140,'',2))+(k?si('ruta.'+i+'.opts.'+k+'.ok',o.ok,'También está acordada','Si no lo está, la tensión sube poco a poco.'):''):'')+
-          (fin?'':campo('Objetivo secundario',elige('@meta.'+i+'.'+k,o.goal?.deeds[0]||'',[['','Ninguno'],...Object.entries(HACER).map(([q,h])=>[q,h.text])])+(o.goal?rango('ruta.'+i+'.opts.'+k+'.goal.n',o.goal.n,1,20,1,o.goal.n===1?' vez':' veces','Veces')+elige('@premio.'+i+'.'+k,o.prize||'',[['','Sin premio'],...Object.entries(PRIZES)]):'')))+
-          (k&&!M?b('quitaOpcion:'+i+':'+k,'Quitar alternativa','peligro'):'')+'</fieldset>').join('')+
-        (!M&&i&&!fin&&g.opts.length<LIMITES.alternativas?b('opcion:'+i,'Añadir una alternativa','oro'):'')+'</div></section>'+(!M&&i===R.length-2&&R.length<LIMITES.tramos?'<div class="fila">'+b('tramo','Añadir un tramo antes de la llegada','oro')+'</div>':'');}).join('');
-    },
-    calle(){
-      const v=doc.nivel,H=[...Object.entries(TIPOS_OBJETO),['muro','Muro para pintar']],m=doc.ruta.at(-1).x-4;
-      return campo('Colocar','<div class="fichas">'+H.map(([k,n])=>ficha('tool:'+k,n,tool===k)).join('')+'</div>',tool?'<b>Toca el plano donde quieras ponerlo.</b> Pulsa otra vez el objeto para dejar de colocar.':'Elige un objeto y toca el plano.')+
-        v.objects.map((o,i)=>'<div class="linea"><b>'+TIPOS_OBJETO[o.k]+'</b>'+rango('nivel.objects.'+i+'.x',o.x,4,m,1,' m',TIPOS_OBJETO[o.k])+b('quitaObjeto:'+i,'✕','ic')+'</div>').join('')+
-        v.walls.map((o,i)=>'<div class="linea"><b>Muro</b>'+rango('nivel.walls.'+i+'.x',o.x,4,m,1,' m','Muro')+b('quitaMuro:'+i,'✕','ic')+'</div>').join('')+
-        campo('Gente mirando desde la acera',rango('nivel.peds.2',v.peds[2],0,LIMITES.acera,1,' grupos','Gente en la acera'));
-    },
-    policia(){
-      const v=doc.nivel,p=v.police;
-      return campo('A los lados',rango('nivel.police.flank',p.flank,0,LIMITES.policia,1,' agentes','A los lados'))+campo('Detrás de la cola',rango('nivel.police.tail',p.tail,0,21,1,' agentes','Detrás'))+campo('En reserva, al final de la calle',rango('nivel.police.reserve',p.reserve,0,LIMITES.policia,1,' agentes','Reserva'))+campo('Furgones que siguen a la mani',rango('@furgones',p.vans.length,0,LIMITES.furgones,1,'','Furgones'))+
-        si('@cordon',!!v.cordon,'Cordón antes de la plaza','Cuarenta agentes cierran el paso. Se abre hablando, con una sentada o a empujones.')+si('@infiltrado',!!v.infiltrado,'Hay una persona infiltrada','Va en el bloque de quien empieza y avisa a la policía hasta que se la descubre.');
-    },
-    grupos(){
-      return '<p class="guia">Cada grupo es lo que lleva una persona. A solas se elige uno; en compañía, uno por jugador.</p>'+doc.equipos.map((e,i)=>{
-        const con=doc.nivel.blocks.filter(q=>e.foco.includes(q.id)),gente=con.flatMap(q=>q.off||q.wait?[]:q.named||[]);
-        return '<section class="caja abierta" id="ed-'+e.id+'"><div class="tira" style="--c:'+(con[0]?COLOR[con[0].kind]:'#8b8378')+'"><b>'+esc(e.name)+'</b>'+b('probar:'+e.id,'Probar','ic')+(doc.equipos.length>1?b('quitaGrupo:'+i,'✕','ic'):'')+'</div><div class="dentro">'+campo('Nombre',texto('equipos.'+i+'.name',e.name,40))+
-          campo('Bloques que lleva','<div class="fichas">'+doc.nivel.blocks.filter(q=>!q.relleno&&(!dueno(q.id)||dueno(q.id)===e)).map(q=>ficha('foco:'+i+':'+q.id,nombreBloque(q),e.foco.includes(q.id))).join('')+'</div>')+
-          campo('Quién empieza',gente.length?elige('equipos.'+i+'.lead',e.lead,[...(gente.includes(e.lead)?[]:[['','Elige a alguien']]),...gente.map(id=>[id,byId[id].name+', '+byId[id].job])]):'<p class="guia">Añade gente con nombre a sus bloques.</p>')+
-          '<div class="campo"><span class="n">Objetivos, en orden</span>'+e.objetivos.map((o,k)=>'<div class="obj"><div class="cab"><b>'+(k+1)+'</b>'+elige('@tipo.'+i+'.'+k,o.t,Object.entries(TIPOS).map(([t,q])=>[t,q.name]))+b('subeObj:'+i+':'+k,'↑','ic',!k)+b('bajaObj:'+i+':'+k,'↓','ic',k===e.objetivos.length-1)+b('quitaObj:'+i+':'+k,'✕','ic')+'</div>'+
-            Object.entries(TIPOS[o.t].campos).map(([c,q])=>q.de?elige('equipos.'+i+'.objetivos.'+k+'.'+c,o[c],Object.entries(HACER).map(([h,w])=>[h,w.text])):q.opciones?elige('equipos.'+i+'.objetivos.'+k+'.'+c,o[c],Object.entries(q.opciones)):'<small>'+q.name+'</small>'+rango('equipos.'+i+'.objetivos.'+k+'.'+c,o[c],q.min,q.max,1,'',q.name)).join('')+
-            texto('equipos.'+i+'.objetivos.'+k+'.text',o.text||'',90,textoDe({...o,text:''}))+texto('equipos.'+i+'.objetivos.'+k+'.guide',o.guide||'',160,'Pista (opcional)')+'</div>').join('')+(e.objetivos.length<LIMITES.objetivos?b('objetivo:'+i,'Añadir objetivo','oro'):'')+'</div></div></section>';
-      }).join('')+(doc.equipos.length<LIMITES.equipos?b('grupo','Añadir un grupo','oro'):'');
-    },
-    revisar(){
-      const l=avisos();return (l.length?'<ul class="avisos">'+l.map(a=>'<li class="'+(a.grave?'mal':'')+'"><span>'+esc(a.text)+'</span>'+b('ir:'+a.donde+':'+(a.equipo||''),'Ir')+'</li>').join('')+'</ul>':'<p class="vacio">Todo encaja. Elige con qué grupo quieres probarla.</p>')+'<div class="fila">'+doc.equipos.map(e=>b('probar:'+e.id,'Probar con '+esc(e.name),'rojo',l.some(a=>a.grave&&(!a.equipo||a.equipo===e.id)))).join('')+'</div>';
-    }
-  };
+  const cab=(t,sub,der)=>'<header><button type="button" data-e="salir" aria-label="Volver">‹</button><div><h1>'+esc(t)+'</h1><p>'+sub+'</p></div>'+der+'</header>';
   function campana(){
     const l=avisos(),lib=manis.lista();
     return cab(camp.name,estado(),b('deshacer','Deshacer','',!pasado.length)+b('jugarCampana','Jugar','rojo'))+'<main>'+campo('Nombre',texto('name',camp.name,40))+campo('De qué va',texto('text',camp.text,200,'',2))+si('arrastra',camp.arrastra,'Lo que pasa en una mani se nota en la siguiente','Se conservan el ánimo del barrio, la repercusión y lo que ha vivido cada persona con nombre.')+
       '<h2>Manis, en orden</h2>'+camp.pasos.map((p,i)=>{const otra=lib.find(d=>d.id===p.mani.id),vieja=otra&&JSON.stringify(sanear(otra))!==JSON.stringify(sanear(p.mani));return '<section class="caja abierta"><div class="tira" style="--c:#b7392f"><b>'+(i+1)+'. '+esc(p.mani.nivel.name)+'</b>'+b('subePaso:'+i,'↑','ic',!i)+b('bajaPaso:'+i,'↓','ic',i===camp.pasos.length-1)+b('quitaPaso:'+i,'✕','ic')+'</div><div class="dentro">'+campo('Grupo que se lleva',elige('pasos.'+i+'.equipo',p.equipo,p.mani.equipos.map(e=>[e.id,e.name])))+campo('Qué se cuenta antes',texto('pasos.'+i+'.antes',p.antes,280,'La historia entre una mani y la siguiente',3))+l.filter(a=>a.paso===i).map(a=>'<p class="mal">'+esc(a.text)+'</p>').join('')+(vieja?'<p class="guia">Has cambiado esta mani en tu biblioteca.</p>'+b('renueva:'+i,'Usar la versión nueva','oro'):'')+'</div></section>';}).join('')+
       campo('Añadir una mani',lib.length?'<div class="fichas">'+lib.map(d=>b('paso:'+d.id,esc(d.nivel.name),'ficha',camp.pasos.length>=LIMITES.pasos)).join('')+'</div>':'<p class="guia">Todavía no has creado ninguna.</p>','La campaña guarda su propia copia, para que se pueda compartir entera.')+'</main>';
   }
-  function soltarMapa(){mapaReal?.ui.quitar();mapaReal=null;}
-  function montarMapa(){
-    const hueco=$('#ed-mapa');if(!hueco)return;const hay=JSON.stringify(doc.mapa);
-    if(mapaReal){hueco.replaceWith(mapaReal.nodo);if(mapaReal.hay!==hay){mapaReal.hay=hay;mapaReal.ui.poner(doc.mapa||null);}return;}
-    hueco.addEventListener('click',e=>e.stopPropagation());mapaReal={nodo:hueco,hay};
-    mapaReal.ui=crearPlano(hueco,{mapa:doc.mapa||null,alCambiar(m){if(!m)return;pintar.x=$('.plano')?.scrollLeft;cambiar(()=>{if(!trazar(doc,m))avisar('Con esos puntos no sale una ruta.');mapaReal.hay=JSON.stringify(doc.mapa);});}});
+  const estado=()=>{const g=avisos().filter(a=>a.grave).length;return (vista==='mani'?miles(personas(doc))+' personas · ':'')+(g?'<span class="mal">'+g+(g>1?' cosas por arreglar':' cosa por arreglar')+'</span>':'Lista para jugar')+(guardado?'':' · <span class="mal">No se ha podido guardar</span>');};
+  const tarjeta=(d,esC)=>'<article>'+(esC?'':'<button type="button" class="foto" data-e="editar:'+d.id+'" aria-label="Editar '+esc(d.nivel.name)+'">'+miniatura(d)+'</button>')+'<div class="datos"><h3>'+esc(esC?d.name:d.nivel.name)+'</h3><p>'+(esC?muchos(d.pasos.length,'mani','manis'):muchos(personas(d),'persona','personas')+' · '+muchos(d.equipos.length,'grupo','grupos'))+'</p><div class="fila">'+b('editar:'+d.id,'Editar','oro')+b('jugar:'+d.id,'Jugar')+b('compartir:'+d.id,'Compartir')+b('copiar:'+d.id,'Duplicar')+b('borrar:'+d.id,'Borrar')+'</div></div></article>';
+  const miniatura=d=>d.mapa?planoSvg(vestir(d.ruta,d.mapa),{ciudad:d.mapa.ciudad,W:300,H:170,letras:false}):'<span class="sinruta">Sin mapa todavía</span>';
+  const bases=new Map();
+  const portadaCiudad=c=>{if(!bases.has(c.id)){const d=nuevaMani('barrio',c.id);bases.set(c.id,miniatura(d));}return '<div class="ciudad"><div class="foto">'+bases.get(c.id)+'<b>'+esc(c.nombre)+'</b></div><div class="fila">'+b('nueva:barrio:'+c.id,'Mani de barrio','rojo')+b('nueva:varios:'+c.id,'Con tres grupos','rojo')+'</div></div>';};
+  function biblioteca(){
+    const C=lugar==='campanas',l=(C?campanas:manis).lista();
+    return cab('Crear','Manis y campañas a tu medida','')+'<nav class="dos">'+b('lugar:manis','Manis',C?'':'on')+b('lugar:campanas','Campañas',C?'on':'')+'</nav><main class="ancho">'+
+      (C?'<div class="fila nuevo">'+b('nuevaCampana','Nueva campaña','rojo')+b('importar','Importar')+'</div>':'<h2>Empieza una mani en una ciudad</h2><div class="ciudades">'+listaCiudades().map(portadaCiudad).join('')+'</div><p class="guia">Cada una empieza con una ruta por calles reales, gente y policía. Todo se puede cambiar. Los mapas son de <a href="'+CREDITO_URL+'" target="_blank" rel="noopener">'+CREDITO+'</a>.</p><div class="fila nuevo">'+b('importar','Importar una mani')+'</div>')+
+      (l.length?(C?'':'<h2>Tus manis</h2>')+l.map(d=>tarjeta(d,C)).join(''):C?'<p class="vacio">Una campaña es una lista de manis que se juegan en orden, cada una con su grupo. Crea antes alguna mani.</p>':'')+'</main>';
   }
+  const real=()=>doc.mapa?vestir(doc.ruta,doc.mapa):null;
+  const largoReal=()=>{const R=real();return R?R.reduce((a,g)=>a+(g.opts[0].via?.real||0),0):0;};
+  const enCalle=()=>{const x=previa?.mira??0,g=doc.ruta.find(q=>x<q.to)||doc.ruta.at(-1);return g.opts[0].name;};
+  const PISTA={
+    ruta:()=>tablero.puntos<2?'Toca en el mapa la salida y la llegada. La ruta sigue sola las calles.':'Toca para alargar la ruta. Arrastra un número para moverlo.',
+    desvio:()=>'Toca donde el desvío sale de la ruta, por dónde pasa y donde vuelve a ella.',
+    objeto:()=>'Toca la ruta donde quieras ponerlo. Después se puede arrastrar.'
+  };
+  const pista=()=>tool==='mirar'?'':'<span>'+(PISTA[tool]||PISTA.objeto)()+'</span>'+(tool==='desvio'?b('guardaDesvio','Guardar','oro',tablero.nuevos<2):'')+(tool==='ruta'?b('quitaPunto','Quitar punto','',!tablero.puntos):'')+b('tool:mirar',tool==='desvio'?'Cancelar':'Hecho');
+  const titulo=(t,sub='',vuelve='inicio')=>'<div class="titulo">'+b('ver:'+vuelve,'‹','ic')+'<div><h2>'+esc(t)+'</h2>'+(sub?'<p>'+sub+'</p>':'')+'</div></div>';
+  const entrada=(a,t,sub,img)=>'<button type="button" class="entrada" data-e="ver:'+a+'"><span class="caras">'+img+'</span><span><b>'+t+'</b><small>'+sub+'</small></span><i aria-hidden="true">›</i></button>';
+  const lista=l=>l.length?'<ul class="avisos">'+l.map(a=>'<li class="'+(a.grave?'mal':'')+'"><span>'+esc(a.text)+'</span>'+b('ir:'+a.donde+':'+(a.equipo||''),'Ir')+'</li>').join('')+'</ul>':'';
+  const visibles=()=>doc.nivel.blocks.filter(q=>!q.relleno&&q.id!=='portales');
+  const PANEL={
+    inicio(){
+      const v=doc.nivel,R=doc.ruta,vis=visibles(),p=v.police,l=avisos(),polis=p.flank+p.tail+p.reserve+(v.cordon?40:0),O=Object.entries(TIPOS_OBJETO).map(([k])=>[k,v.objects.filter(o=>o.k===k).length]).filter(q=>q[1]),des=R.reduce((a,g)=>a+g.opts.length-1,0);
+      return '<p class="guia">Toca lo que quieras cambiar, aquí, en el mapa o en la calle.</p>'+lista(l)+
+        entrada('ruta','Ruta',doc.mapa?'De '+esc(R[0].opts[0].name)+' a '+esc(R.at(-1).opts[0].name)+'. '+metros(largoReal())+(des?' y '+muchos(des,'desvío','desvíos'):''):'Márcala en el mapa de una ciudad','<span class="signo" style="--c:#6a625c">'+dibujo('ruta')+'</span>')+
+        entrada('gente','Gente',muchos(personas(doc),'persona','personas')+' en '+muchos(v.blocks.filter(q=>q.id!=='portales').length,'bloque','bloques'),vis.slice(0,3).map(q=>cara(q.named?.[0]||'x-'+q.kind,q.kind)).join(''))+
+        entrada('grupos','Grupos que se llevan',doc.equipos.map(e=>esc(e.name)).join(', ')||'Todavía ninguno',doc.equipos.slice(0,3).map(e=>e.lead?cara(e.lead,''):'').join(''))+
+        entrada('policia','Policía',polis?muchos(polis,'agente','agentes')+(p.vans.length?', '+muchos(p.vans.length,'furgón','furgones'):'')+(v.cordon?' y un cordón':''):'No hay',cara('a1','policia')+cara('b7','policia'))+
+        entrada('calle','Calle',[...O.map(([k,n])=>n+' '+({contenedor:n===1?'contenedor':'contenedores',escombros:n===1?'montón de escombros':'montones de escombros',puesto:n===1?'puesto':'puestos'})[k]),...(v.walls.length?[muchos(v.walls.length,'muro','muros')]:[])].join(', ')||'Sin nada puesto','<span class="signo" style="--c:#4f6a4a">'+dibujo('contenedor')+'</span>')+
+        entrada('mani','Nombre y pancarta',esc(v.name),'<span class="lema-mini">'+esc(LEMAS.find(q=>q.id===v.lema).text)+'</span>');
+    },
+    mani(){
+      const v=doc.nivel;
+      return titulo('Nombre y pancarta')+campo('Nombre',texto('nivel.name',v.name,40))+campo('De qué va',texto('nivel.text',v.text,140,'Una frase que se lee antes de empezar',2))+
+        campo('Lema de la pancarta','<div class="lemas">'+LEMAS.map(q=>'<button type="button" data-e="lema:'+q.id+'" class="lema'+(q.id===v.lema?' on':'')+'"><b>'+q.text+'</b><small>'+q.note+'</small></button>').join('')+'</div>');
+    },
+    ruta(){
+      const R=doc.ruta,M=doc.mapa,V=real(),trafico=R.some(g=>g.opts.some(o=>o.id==='avenida')),des=tablero.desvios;
+      const arriba=titulo('Ruta',M?metros(largoReal())+' por '+esc(listaCiudades().find(c=>c.id===M.ciudad).nombre):'')+(M?'':'<p class="guia">Esta mani tiene una ruta sin mapa. Toca en el mapa la salida y la llegada para llevarla a una ciudad.</p>')+
+        '<div class="fila nuevo">'+b('tool:ruta',M?'Cambiar la ruta en el mapa':'Marcar la ruta','rojo')+(M?b('tool:desvio','Marcar un desvío','oro',des>=TOPES.desvios)+b('proponer','Proponer desvíos')+(des?b('sinDesvios','Quitar los desvíos'):'')+b('vaciar','Empezar la ruta de cero'):'')+'</div>'+
+        (M?campo('Cuánto dura la calle en el juego',rango('@largoReal',M.largo,...TOPES.largo,10,' m','Largo de la ruta'),'Las calles se acortan para que la mani no se haga eterna.'):'');
+      if(M)return arriba+(describir&&describe?descripcion():'')+'<h2>Por dónde pasa</h2>'+R.map((g,i)=>'<button type="button" class="entrada paso" data-e="ver:tramo:'+i+'" style="--c:'+THEMES[g.opts[0].theme].walls[0]+'"><span class="num">'+(i+1)+'</span><span><b>'+esc(g.opts[0].name)+'</b><small>'+metros(V[i].opts[0].via?.real||0)+' · '+(AMBIENTES[g.opts[0].theme]||'Plaza')+(g.opts.length>1?' · o por '+g.opts.slice(1).map(o=>esc(o.name)).join(' o '):'')+'</small></span><i aria-hidden="true">›</i></button>').join('');
+      return arriba+R.map((g,i)=>'<section class="caja abierta" id="ed-tramo'+i+'"><div class="dentro">'+tramo(g,i,trafico)+'</div></section>'+(i===R.length-2&&R.length<LIMITES.tramos?'<div class="fila">'+b('tramo','Añadir un tramo antes de la llegada','oro')+'</div>':'')).join('');
+    },
+    tramo(n){
+      const i=+n,g=doc.ruta[i];if(!g)return PANEL.ruta();return titulo(g.opts[0].name,i?i===doc.ruta.length-1?'La llegada':'Tramo '+(i+1):'La salida','ruta')+tramo(g,i,true)+'<div class="fila">'+b('ver:tramo:'+(i-1),'‹ Anterior','',!i)+b('ver:tramo:'+(i+1),'Siguiente ›','',i===doc.ruta.length-1)+'</div>';
+    },
+    gente(){
+      const v=doc.nivel,fondo=v.blocks.filter(q=>q.relleno).reduce((n,q)=>n+q.n,0),base=personas(doc)-fondo;
+      return titulo('Gente',muchos(personas(doc),'persona','personas'))+campo('Añadir un bloque','<div class="tipos">'+Object.keys(KINDS).filter(k=>k!=='cabeza'&&(!['cola','seguidores'].includes(k)||!bloqueDe(doc,k))).map(k=>'<button type="button" data-e="bloque:'+k+'" style="--c:'+colorDe(k)+'">'+cara('x-'+k,k)+'<b>'+KINDS[k].name+'</b></button>').join('')+'</div>','Entra delante de la cola. Luego se mueve, se agranda y se elige quién va.')+
+        campo('Multitud de fondo',rango('@fondo',fondo,0,Math.max(0,11000-base),100,' personas','Multitud de fondo'),'Bloques de otros barrios que llenan la mani hasta la cola. Van por su cuenta.');
+    },
+    bloque(id){
+      const v=doc.nivel,q=bloqueDe(doc,id);if(!q)return PANEL.gente();const i=v.blocks.indexOf(q),movil=!['cabeza','cola'].includes(q.kind),e=dueno(q.id),usados=new Set(v.blocks.flatMap(w=>w.named||[]));
+      if(q.relleno)return titulo(nombreBloque(q),q.n+' personas','gente')+'<p class="guia">Es parte de la multitud de fondo y va por su cuenta. Su cantidad se cambia en «Gente».</p>'+b('ver:gente','Ir a «Gente»','oro');
+      return '<div class="retrato" style="--c:'+colorDe(q.kind)+'">'+[q.named?.[0]||'x-'+q.kind,q.named?.[1]||'y-'+q.kind,q.named?.[2]||'z-'+q.kind].map(p=>cara(p,q.kind)).join('')+'</div>'+titulo(nombreBloque(q),KINDS[q.kind].about)+
+        campo('Personas',rango('nivel.blocks.'+i+'.n',q.n,...LIMITES.bloque,1,'','Personas'))+
+        (movil?'<div class="fila nuevo">'+b('baja:'+i,'‹ Hacia la cola','',i>=v.blocks.length-1||v.blocks[i+1].kind==='cola')+b('sube:'+i,'Hacia la cabeza ›','',v.blocks[i-1]?.kind==='cabeza')+'</div>':'')+
+        campo('Quién lo lleva',elige('@dueno.'+i,e?.id||'',[['','Va por su cuenta'],...doc.equipos.map(w=>[w.id,w.name])]),e?b('ver:grupo:'+e.id,'Ver sus objetivos','enlace'):'')+
+        campo('Gente con nombre','<div class="elenco">'+REPARTO.filter(p=>q.named?.includes(p)||!usados.has(p)).map(p=>'<button type="button" data-e="persona:'+i+':'+p+'" class="'+(q.named?.includes(p)?'on':'')+'" aria-pressed="'+!!q.named?.includes(p)+'">'+cara(p,'')+'<b>'+esc(byId[p].name)+'</b></button>').join('')+'</div>','Quien empiece llevando el grupo tiene que ser una de estas personas.')+
+        campo('Qué llevan','<div class="elenco cosas">'+Object.values(OBJETOS).filter(o=>compartible(o.id)).map(o=>'<button type="button" data-e="kit:'+i+':'+o.id+'" class="'+(q.kit?.includes(o.id)?'on':'')+'" aria-pressed="'+!!q.kit?.includes(o.id)+'">'+objeto(o.id)+'<b>'+esc(o.name)+'</b></button>').join('')+'</div>',q.kit?'Se reparte entre el bloque. '+b('kitNo:'+i,'Volver a lo habitual','enlace'):'Sin elegir nada, llevan lo habitual de su tipo.')+
+        (movil&&!q.off?campo('Cuándo llega',si('@espera.'+i,!!q.wait,'Se suma por el camino','Espera en un punto de la ruta, que se puede arrastrar en el mapa.')+(q.wait?rango('nivel.blocks.'+i+'.wait',q.wait,v.start+4,doc.ruta.at(-1).x-6,1,' m','Dónde espera'):'')):'')+
+        campo('Nombre del bloque',texto('nivel.blocks.'+i+'.name',q.name||'',40,KINDS[q.kind].name))+(q.kind!=='cabeza'?b('quitaBloque:'+i,'Quitar bloque','peligro'):'');
+    },
+    calle(){
+      const v=doc.nivel;
+      return titulo('Calle')+campo('Poner en la calle','<div class="tipos">'+HERRAMIENTAS.slice(3).map(([k,n])=>'<button type="button" data-e="tool:'+k+'" class="'+(tool===k?'on':'')+'" style="--c:'+COLOR_OBJETO[k]+'"><span class="signo" style="--c:'+COLOR_OBJETO[k]+'">'+dibujo(k)+'</span><b>'+n+'</b></button>').join('')+'</div>',doc.mapa?'Elige uno y toca la ruta en el mapa.':'Elige uno y se pone en mitad de la ruta.')+
+        [...v.objects.map((o,i)=>['objeto:'+i,o,o.k,TIPOS_OBJETO[o.k]]),...v.walls.map((o,i)=>['muro:'+i,o,'muro','Muro'])].sort((a,b)=>a[1].x-b[1].x).map(([k,o,t,n])=>'<button type="button" class="entrada" data-e="ver:'+k+'"><span class="signo" style="--c:'+COLOR_OBJETO[t]+'">'+dibujo(t)+'</span><span><b>'+n+'</b><small>A '+o.x+' metros de la salida</small></span><i aria-hidden="true">›</i></button>').join('')+
+        campo('Gente mirando desde la acera',rango('nivel.peds.2',v.peds[2],0,LIMITES.acera,1,' grupos','Gente en la acera'));
+    },
+    objeto:i=>cosa('objects',i),muro:i=>cosa('walls',i),
+    policia(){
+      const v=doc.nivel,p=v.police;
+      return titulo('Policía')+campo('A los lados',rango('nivel.police.flank',p.flank,0,LIMITES.policia,1,' agentes','A los lados'))+campo('Detrás de la cola',rango('nivel.police.tail',p.tail,0,21,1,' agentes','Detrás'))+campo('Furgones que siguen a la mani',rango('@furgones',p.vans.length,0,LIMITES.furgones,1,'','Furgones'))+campo('En reserva, al final de la calle',rango('nivel.police.reserve',p.reserve,0,LIMITES.policia,1,' agentes','Reserva'))+
+        si('@cordon',!!v.cordon,'Cordón antes de la plaza','Cuarenta agentes cierran el paso. Se abre hablando, con una sentada o a empujones.')+si('@infiltrado',!!v.infiltrado,'Hay una persona infiltrada','Va en el bloque de quien empieza y avisa a la policía hasta que se la descubre.')+campo('Tensión al empezar',rango('nivel.tension',v.tension,0,80,1,'','Tensión'));
+    },
+    grupos(){
+      return titulo('Grupos que se llevan','Cada grupo es lo que lleva una persona. A solas se elige uno; en compañía, uno por jugador.')+doc.equipos.map(e=>{
+        const con=doc.nivel.blocks.filter(q=>e.foco.includes(q.id)),mal=avisos().some(a=>a.grave&&a.equipo===e.id);
+        return '<button type="button" class="entrada" data-e="ver:grupo:'+e.id+'"><span class="caras">'+(e.lead?cara(e.lead,''):'')+'</span><span><b>'+esc(e.name)+'</b><small>'+(con.map(q=>esc(nombreBloque(q))).join(', ')||'Sin bloques')+' · '+muchos(e.objetivos.length,'objetivo','objetivos')+(mal?' · <span class="mal">Por arreglar</span>':'')+'</small></span><i aria-hidden="true">›</i></button>';
+      }).join('')+(doc.equipos.length<LIMITES.equipos?b('grupo','Añadir un grupo','oro'):'');
+    },
+    grupo(id){
+      const i=doc.equipos.findIndex(q=>q.id===id),e=doc.equipos[i];if(!e)return PANEL.grupos();const con=doc.nivel.blocks.filter(q=>e.foco.includes(q.id)),gente=con.flatMap(q=>q.off||q.wait?[]:q.named||[]);
+      return titulo(e.name,'','grupos')+lista(avisos().filter(a=>a.equipo===id).map(a=>({...a,donde:a.donde==='grupos'?'':a.donde}))).replace(/<button[^>]*data-e="ir::[^>]*>Ir<\/button>/g,'')+'<div class="fila nuevo">'+b('probar:'+id,'Probar con este grupo','rojo')+'</div>'+
+        campo('Bloques que lleva','<div class="elenco">'+doc.nivel.blocks.filter(q=>!q.relleno&&(!dueno(q.id)||dueno(q.id)===e)).map(q=>'<button type="button" data-e="foco:'+i+':'+q.id+'" class="'+(e.foco.includes(q.id)?'on':'')+'" aria-pressed="'+e.foco.includes(q.id)+'">'+cara(q.named?.[0]||'x-'+q.kind,q.kind)+'<b>'+esc(nombreBloque(q))+'</b></button>').join('')+'</div>')+
+        campo('Quién empieza',gente.length?'<div class="elenco">'+gente.map(p=>'<button type="button" data-e="empieza:'+i+':'+p+'" class="'+(e.lead===p?'on':'')+'" aria-pressed="'+(e.lead===p)+'">'+cara(p,'')+'<b>'+esc(byId[p].name)+'</b></button>').join('')+'</div>':'<p class="guia">Añade gente con nombre a sus bloques.</p>')+
+        '<div class="campo"><span class="n">Objetivos, en orden</span>'+e.objetivos.map((o,k)=>'<div class="obj"><div class="cab"><b>'+(k+1)+'</b>'+elige('@tipo.'+i+'.'+k,o.t,Object.entries(TIPOS).map(([t,q])=>[t,q.name]))+b('subeObj:'+i+':'+k,'↑','ic',!k)+b('bajaObj:'+i+':'+k,'↓','ic',k===e.objetivos.length-1)+b('quitaObj:'+i+':'+k,'✕','ic')+'</div>'+
+          Object.entries(TIPOS[o.t].campos).map(([c,q])=>q.de?elige('equipos.'+i+'.objetivos.'+k+'.'+c,o[c],Object.entries(HACER).map(([h,w])=>[h,w.text])):q.opciones?elige('equipos.'+i+'.objetivos.'+k+'.'+c,o[c],Object.entries(q.opciones)):'<small>'+q.name+'</small>'+rango('equipos.'+i+'.objetivos.'+k+'.'+c,o[c],q.min,q.max,1,'',q.name)).join('')+
+          texto('equipos.'+i+'.objetivos.'+k+'.text',o.text||'',90,textoDe({...o,text:''}))+texto('equipos.'+i+'.objetivos.'+k+'.guide',o.guide||'',160,'Pista (opcional)')+'</div>').join('')+(e.objetivos.length<LIMITES.objetivos?b('objetivo:'+i,'Añadir objetivo','oro'):'')+'</div>'+
+        campo('Nombre del grupo',texto('equipos.'+i+'.name',e.name,40))+(doc.equipos.length>1?b('quitaGrupo:'+i,'Quitar grupo','peligro'):'');
+    }
+  };
+  function cosa(l,n){
+    const o=doc.nivel[l][+n];if(!o)return PANEL.calle();const m=l==='walls',k=m?'muro':o.k;
+    return titulo(m?'Muro para pintar':TIPOS_OBJETO[o.k],'','calle')+campo('Dónde está',rango('nivel.'+l+'.'+n+'.x',o.x,4,doc.ruta.at(-1).x-4,1,' m','Dónde está'),doc.mapa?'También se puede arrastrar en el mapa.':'')+'<div class="fila">'+b((m?'quitaMuro:':'quitaObjeto:')+n,'Quitar','peligro')+b('tool:'+k,'Poner otro','oro')+'</div>';
+  }
+  function tramo(g,i,trafico){
+    const R=doc.ruta,M=doc.mapa,fin=i===R.length-1;
+    return (M?'':'<div class="tira" style="--c:'+THEMES[g.opts[0].theme].walls[0]+'"><b>'+(i===0?'Salida':fin?'Llegada':'Tramo '+(i+1))+'</b>'+(!i||fin||R.length<3?'':b('quitaTramo:'+i,'Quitar','ic'))+'</div>'+campo('Largo',rango('@largo.'+i,g.to-g.x,fin?46:LIMITES.largo[0],LIMITES.largo[1],2,' m','Largo')))+
+      (g.opts.length>1?campo('Qué se pregunta en el cruce',texto('ruta.'+i+'.ask',g.ask,120)):'')+
+      g.opts.map((o,k)=>'<fieldset><legend>'+(g.opts.length>1?k?'Alternativa '+k:'Ruta acordada':'Lugar')+'</legend>'+campo('Nombre',texto('ruta.'+i+'.opts.'+k+'.name',o.name,40))+
+        (fin?'':campo('Ambiente','<div class="fichas">'+Object.entries(AMBIENTES).map(([t,n])=>'<button type="button" data-e="tema:'+i+':'+k+':'+t+'" class="ficha'+(o.theme===t?' on':'')+'"><i style="background:linear-gradient(90deg,'+THEMES[t].sky+' 50%,'+THEMES[t].walls[0]+' 50%)"></i>'+n+'</button>').join('')+'</div>')+
+        (!M&&(o.id==='avenida'||!trafico)?si('@trafico.'+i+'.'+k,o.id==='avenida','Con tráfico','Coches parados que pueden pitar con la mani.'):''))+
+        (g.opts.length>1?campo('Qué se cuenta al elegir',texto('ruta.'+i+'.opts.'+k+'.text',o.text,140,'',2))+(k?si('ruta.'+i+'.opts.'+k+'.ok',o.ok,'También está acordada','Si no lo está, la tensión sube poco a poco.'):''):'')+
+        (fin?'':campo('Objetivo secundario',elige('@meta.'+i+'.'+k,o.goal?.deeds[0]||'',[['','Ninguno'],...Object.entries(HACER).map(([q,h])=>[q,h.text])])+(o.goal?rango('ruta.'+i+'.opts.'+k+'.goal.n',o.goal.n,1,20,1,o.goal.n===1?' vez':' veces','Veces')+elige('@premio.'+i+'.'+k,o.prize||'',[['','Sin premio'],...Object.entries(PRIZES)]):'')))+
+        (k&&!M?b('quitaOpcion:'+i+':'+k,'Quitar alternativa','peligro'):'')+'</fieldset>').join('')+(!M&&i&&!fin&&g.opts.length<LIMITES.alternativas?b('opcion:'+i,'Añadir una alternativa','oro'):'');
+  }
+  function descripcion(){
+    const t=doc.mapa?.sitio;return campo('Cómo es el sitio',(t?.resumen?'<p class="guia">'+esc(t.resumen)+'</p>':'')+b('describir',pidiendo?'Mirando las calles…':t?'Volver a describirlo':'Describir el sitio','oro',pidiendo),'Una IA mira las calles de la ruta y propone edificios, colores, tiendas y ambiente parecidos a los de verdad. Tarda alrededor de un minuto.');
+  }
+  const boton=([k,n])=>'<button type="button" data-e="tool:'+k+'" class="'+(tool===k?'on':'')+'" aria-pressed="'+(tool===k)+'">'+dibujo(k)+'<span>'+n+'</span></button>';
+  function fila(){
+    const v=doc.nivel,sel=sitio,l=v.blocks.filter(q=>q.id!=='portales'),fondo=l.filter(q=>q.relleno),chip=q=>{const e=dueno(q.id);return '<button type="button" data-e="ver:bloque:'+q.id+'" class="chip'+(sel==='bloque:'+q.id?' on':'')+(q.wait||q.off?' luego':'')+'" style="--c:'+colorDe(q.kind)+'">'+cara(q.named?.[0]||'x-'+q.kind,q.kind)+'<span><b>'+esc(nombreBloque(q))+'</b><small>'+q.n+(q.off?' · con el directo':q.wait?' · por el camino':e?' · '+esc(e.name):'')+'</small></span></button>';};
+    const h=[];let puesto=false;for(const q of [...l].reverse()){if(q.relleno){if(!puesto){puesto=true;h.push('<button type="button" class="chip" data-e="ver:gente" style="--c:#8b8378"><span><b>Multitud de fondo</b><small>'+miles(fondo.reduce((n,w)=>n+w.n,0))+' en '+fondo.length+' bloques</small></span></button>');}}else h.push(chip(q));}
+    return '<button type="button" class="chip mas" data-e="ver:gente"><b>+</b><span><b>Añadir gente</b></span></button>'+h.join('');
+  }
+  function armar(){
+    el.innerHTML='<header></header><div class="mesa"><section class="escenario"><div class="zona-mapa"><div id="ed-mapa"></div><div class="herramientas" role="toolbar" aria-label="Herramientas del mapa"></div><div class="mandos"></div></div><div class="pista" role="status"></div><div class="zona-calle"><div id="ed-calle"></div><div class="rotulo"></div><div class="saltos">'+b('salta:cola','Cola')+b('salta:cabeza','Cabeza')+b('salta:final','Llegada')+'</div></div><div class="cambio">'+b('mostrar:mapa','Mapa')+b('mostrar:calle','Calle')+'</div><div class="fila-mani" aria-label="La mani, de la cola a la cabeza"></div></section><main></main></div><div class="capa-alta"></div>';
+    tablero=crearTablero($('#ed-mapa'),{avisar,alTocar(t,x){
+      if(t==='poner')return ponerCosa(x);if(t==='puntos')return pintar();if(t==='fila')return irA('gente');if(!t)return irA('inicio');if(x!==null)previa.mirar(x);irA(t,false);
+    },alMapa(m){if(!m)return pintar();cambiar(()=>{if(!trazar(doc,m))avisar('Con esos puntos no sale una ruta.');});},alMover(q,x,fin){
+      const [k,i]=q.split(':'),l=k==='bloque'?doc.nivel.blocks:k==='muro'?doc.nivel.walls:doc.nivel.objects,m=doc.ruta.at(-1).x;foto();gesto=true;if(k==='bloque')l[i].wait=Math.max(doc.nivel.start+4,Math.min(m-6,x));else l[i].x=Math.max(4,Math.min(m-4,x));previa.mirar(x);
+      if(fin){gesto=false;irA(k==='bloque'?'bloque:'+l[i].id:q,false);guardar();refrescar();}else refrescar();
+    }});
+    previa=crearPrevia($('#ed-calle'),{escena,lienzo,alMirar(x){tablero.mirar(x);rotular();},alTocar(t){irA(t==='mani'||bloqueDe(doc,t.slice(7))?t:'gente',false);}});espera=performance.now()+9000;
+    armada=true;previa.mirar(doc.nivel.start-8);
+  }
+  function desarmar(){tablero?.quitar();previa?.quitar();tablero=previa=null;armada=false;}
+  const rotular=()=>{const t=$('.rotulo');if(t)t.innerHTML='<small>Así se ve</small> '+esc(enCalle());};
+  function refrescar(){
+    if(vista==='biblioteca')return;const c=$('header');if(vista==='campana'){c.querySelector('h1').textContent=camp.name;c.querySelector('p').innerHTML=estado();$('[data-e=deshacer]').disabled=!pasado.length;return;}
+    const f=document.activeElement?.closest?.('#editor header,.fila-mani,.herramientas,.mandos')?document.activeElement.dataset.e:'';
+    c.outerHTML=cab(doc.nivel.name,estado(),b('deshacer','Deshacer','',!pasado.length)+b('probar','Probar','rojo'));
+    const [k,id]=partes();if(k==='grupo')equipoVisto=id;const mesa=$('.mesa');mesa.dataset.ver=ver;for(const q of ['mapa','calle'])$('[data-e="mostrar:'+q+'"]').classList.toggle('on',ver===q);
+    tablero.poner(doc,{sel:sitio,tool,mira:previa.mira,caras:(p,t)=>imagen('cara|'+p+'|'+t)});previa.poner(doc,equipoVisto);rotular();
+    $('.herramientas').innerHTML=HERRAMIENTAS.map(boton).join('');$('.mandos').innerHTML='<select data-c="@ciudad" aria-label="Ciudad">'+listaCiudades().map(q=>'<option value="'+q.id+'"'+(q.id===tablero.ciudad?' selected':'')+'>'+esc(q.nombre)+'</option>').join('')+'</select>'+b('mapa:mas','+','ic')+b('mapa:menos','−','ic')+b('mapa:encuadrar','⤢','ic');
+    $('.mandos [data-e="mapa:mas"]').ariaLabel='Acercar';$('.mandos [data-e="mapa:menos"]').ariaLabel='Alejar';$('.mandos [data-e="mapa:encuadrar"]').ariaLabel='Ver toda la ruta';const p=$('.pista');p.innerHTML=pista();p.hidden=tool==='mirar';
+    const z=$('.fila-mani'),x=z.scrollLeft,primera=!z.children.length;z.innerHTML=fila();z.scrollLeft=primera?1e6:x;rellenar();if(f)$('[data-e="'+f+'"]')?.focus({preventScroll:true});
+  }
+  function encima(){return (modal?'<div class="velo"><div class="hoja" role="dialog" aria-modal="true">'+modal+'</div></div>':'')+(nota?'<div class="nota" role="status">'+esc(nota)+'</div>':'');}
   function pintar(){
-    const m=$('main'),y=m?m.scrollTop:0,clave=vista+tab,z=$('.plano'),igual=el.dataset.vista===clave;let h;
-    if(vista==='biblioteca')h=biblioteca();else if(vista==='campana')h=campana();
-    else h=cab(doc.nivel.name,estado(),b('deshacer','Deshacer','',!pasado.length)+b('probar','Probar','rojo'))+'<div class="plano'+(tool?' coloca':'')+'"></div><nav class="tabs">'+PESTANAS.map(([k,n])=>b('tab:'+k,n,(k===tab?'on':'')+(k==='revisar'&&avisos().some(a=>a.grave)?' mal':''))).join('')+'</nav><main>'+PANEL[tab]()+'</main>';
-    el.innerHTML=h+(modal?'<div class="velo"><div class="hoja" role="dialog" aria-modal="true">'+modal+'</div></div>':'')+(nota?'<div class="nota" role="status">'+esc(nota)+'</div>':'');el.dataset.vista=clave;el.className=vista;
-    if(vista==='mani'){const n=$('.plano');if(z&&z.dataset.min!==undefined){n.dataset.min=z.dataset.min;n.dataset.k=z.dataset.k;}const s=pintar.x;dibujar();if(s!==undefined&&z)n.scrollLeft=s-(n.dataset.min-z.dataset.min)*n.dataset.k;}
-    montarMapa();if(igual)$('main').scrollTop=y;$('.tabs .on')?.scrollIntoView({block:'nearest',inline:'center'});
+    el.className=vista;
+    if(vista!=='mani'){const m=$('main'),y=m?m.scrollTop:0,igual=el.dataset.vista===vista+lugar;el.innerHTML=(vista==='biblioteca'?biblioteca():campana())+encima();el.dataset.vista=vista+lugar;if(igual)$('main').scrollTop=y;return;}
+    el.dataset.vista='mani';if(!armada)armar();$('.nota')?.remove();const [k,id]=partes(),m=$('main'),y=m.scrollTop,igual=m.dataset.sitio===sitio,foco=m.contains(document.activeElement)&&(document.activeElement.dataset.e||document.activeElement.dataset.c);refrescar();
+    m.innerHTML=PANEL[k](id);m.dataset.sitio=sitio;m.scrollTop=igual?y:0;if(igual&&foco)m.querySelector('[data-e="'+foco+'"],[data-c="'+foco+'"]')?.focus({preventScroll:true});rellenar();$('.capa-alta').innerHTML=encima();
   }
-  const abrir=(v,d)=>{soltarMapa();conMapa=false;vista=v;pasado=[];sel='';tool='';tab='mani';modal='';pintar.x=undefined;if(v==='mani')doc=d;else if(v==='campana')camp=d;pintar();$('main').scrollTop=0;};
-  const girar=()=>{if(vista==='mani')dibujar();};
-  function irse(){soltarMapa();removeEventListener('resize',girar);document.removeEventListener('keydown',tecla,true);el.remove();}
+  function irA(s,mueve=true){
+    if(['objeto','muro'].includes(s.split(':')[0])||!/^(ruta|calle)/.test(s))tool='mirar';sitio=s;const [k,id]=partes();
+    if(mueve&&previa){if(k==='bloque')previa.bloque(doc,id);else if(k==='tramo'&&doc.ruta[+id])previa.mirar(doc.ruta[+id].x+8);else if(k==='objeto'||k==='muro'){const o=doc.nivel[k==='muro'?'walls':'objects'][+id];if(o)previa.mirar(o.x);}else if(k==='grupo'){const e=doc.equipos.find(q=>q.id===id),q=e&&doc.nivel.blocks.find(w=>e.foco.includes(w.id)&&w.named?.includes(e.lead));if(q)previa.bloque(doc,q.id);}else if(k==='mani')previa.mirar(doc.nivel.start-3);}
+    pintar();const c=$('.fila-mani .on');if(c){const z=$('.fila-mani');z.scrollLeft=c.offsetLeft-z.clientWidth/2+c.offsetWidth/2;}
+  }
+  function ponerCosa(x){
+    x=Math.round(x);const m=tool==='muro',l=m?doc.nivel.walls:doc.nivel.objects;if(x<4||x>doc.ruta.at(-1).x-4)return avisar('Ahí no cabe. Tiene que quedar entre la salida y la plaza.');if(l.length>=(m?LIMITES.muros:LIMITES.objetos))return avisar('No caben más.');previa.mirar(x);cambiar(()=>{l.push(m?{x,w:6}:{k:tool,x,y:.6});});
+  }
+  const abrir=(v,d)=>{desarmar();vista=v;pasado=[];sitio='inicio';tool='mirar';modal='';ver='mapa';equipoVisto='';if(v==='mani'){doc=d;if(!d.mapa){sitio='ruta';}}else if(v==='campana')camp=d;pintar();$('main').scrollTop=0;};
+  function irse(){cerrado=true;clearTimeout(trabajo);desarmar();document.removeEventListener('keydown',tecla,true);el.remove();}
   const mover=(l,i,d)=>{[l[i],l[i+d]]=[l[i+d],l[i]];};
   const caja=()=>lugar==='campanas'?campanas:manis,nombre=d=>d.nivel?d.nivel.name:d.name;
   const HACE={
-    atras(){if(modal){modal='';pintar();}else if(vista==='biblioteca'){irse();cerrar?.();}else{doc=null;camp=null;abrir('biblioteca');}},
-    lugar(k){lugar=k;pintar();},nueva(k){const d=nuevaMani(k);manis.guardar(d);abrir('mani',d);},nuevaCampana(){const c=nuevaCampana();campanas.guardar(c);abrir('campana',c);},
+    atras(){if(modal){modal='';pintar();}else if(vista==='biblioteca'){irse();cerrar?.();}else if(vista==='mani'&&tool!=='mirar'){tool='mirar';pintar();}else if(vista==='mani'&&sitio!=='inicio')irA('inicio');else HACE.salir();},
+    salir(){if(modal||vista==='biblioteca')return HACE.atras();doc=null;camp=null;abrir('biblioteca');},
+    lugar(k){lugar=k;pintar();},nueva(k,c){const d=nuevaMani(k,c);manis.guardar(d);abrir('mani',d);},nuevaCampana(){const c=nuevaCampana();campanas.guardar(c);abrir('campana',c);},
     editar(id){lugar==='campanas'?abrir('campana',campanas.abrir(id)):abrir('mani',manis.abrir(id));},
     jugar(id){if(lugar==='campanas')return lanzarCampana(campanas.abrir(id));elegir(manis.abrir(id));},
     copiar(id){const d=caja().abrir(id);if(d.nivel){d.id=d.nivel.id=nuevoId('c');d.nivel.name=(d.nivel.name+' (copia)').slice(0,40);}else{d.id=nuevoId('k');d.name=(d.name+' (copia)').slice(0,40);}caja().guardar(d);pintar();},
     borrar(id){const d=caja().abrir(id);modal='<h2>¿Borrar «'+esc(nombre(d))+'»?</h2><p>Se borra de este dispositivo y no se puede recuperar.</p><div class="fila">'+b('borrarSi:'+id,'Borrar','peligro')+b('cierra','Conservarla','oro')+'</div>';pintar();},
-    borrarSi(id){caja().borrar(id);modal='';pintar();},cierra(){modal='';pintar();},
+    borrarSi(id){caja().borrar(id);modal='';pintar();},cierra(){modal='';pintar();},mostrar(q){ver=q;refrescar();},mapa(q){tablero[q]();},salta(q){const c=columna(doc.nivel);previa.mirar(q==='final'?doc.nivel.plaza.x:q==='cola'?c.at(-1).x0+4:doc.nivel.start-4);tablero.mirar(previa.mira);rotular();},
     async compartir(id){const d=caja().abrir(id);modal='<h2>Compartir «'+esc(nombre(d))+'»</h2><p>Quien reciba el archivo o el código lo abre con «Importar».</p><textarea readonly rows="4" id="ed-codigo">Preparando el código…</textarea><div class="fila">'+b('copiaCodigo','Copiar','oro')+b('archivo:'+id,'Guardar archivo')+(publicar?b('publicar:'+id,'Publicar'):'')+b('cierra','Cerrar')+'</div>';pintar();const t=await aCodigo(d);if($('#ed-codigo'))$('#ed-codigo').value=t;},
     async copiaCodigo(){const t=$('#ed-codigo');try{await navigator.clipboard.writeText(t.value);avisar('Copiado.');}catch{t.focus();t.select();avisar('Selecciona el texto y cópialo.');}},
     archivo(id){const d=caja().abrir(id),a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(d)],{type:'application/json'}));a.download=nombre(d).toLowerCase().normalize('NFD').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')+'.mani.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000);},
     async publicar(id){try{const r=await publicar(caja().abrir(id)),t=$('#ed-codigo');if(t)t.value=r.enlace||r.codigo;avisar('Publicada. Ya puedes copiar y enviar el enlace.');}catch(e){avisar(e.texto||'No se ha podido publicar.');}},
     importar(){modal='<h2>Importar</h2><p>Pega el código o elige el archivo.</p><textarea rows="4" id="ed-codigo" placeholder="MANI1…"></textarea><div class="fila">'+b('importa','Importar el código','oro')+'<label class="boton">Elegir archivo<input type="file" accept=".json,application/json,text/plain" hidden></label>'+b('cierra','Cancelar')+'</div>';pintar();$('#ed-codigo').focus();},
     importa(){traer($('#ed-codigo').value);},
-    tab(k){tab=k;if(k!=='calle')tool='';pintar();$('main').scrollTop=0;},
-    ir(k,id){if(k==='bloques')sel=id;tab=k;pintar();$(k==='ruta'&&id?'#ed-tramo'+id:'#ed-'+(id||'x'))?.scrollIntoView({block:'start'});},
-    deshacer(){const t=pasado.pop();if(!t)return;if(vista==='campana')camp=JSON.parse(t);else doc=JSON.parse(t);guardar();pintar();},
-    probar(id){const e=doc.equipos.find(q=>q.id===id);if(e)return lanzar(doc,e.id);if(!puedeJugar()){tab='revisar';pintar();avisar('Quedan cosas por arreglar.');return;}elegir(doc);},
+    ver(...l){irA(l.join(':'));},
+    ir(k,id){irA(k==='grupos'&&id?'grupo:'+id:k==='bloques'?'gente':k==='ruta'&&id?'tramo:'+id:k);},
+    deshacer(){const t=pasado.pop();if(!t)return;if(vista==='campana')camp=JSON.parse(t);else{doc=JSON.parse(t);tablero.soltar();}guardar();pintar();},
+    probar(id){const e=doc.equipos.find(q=>q.id===id);if(e)return lanzar(doc,e.id);if(!puedeJugar()){irA('inicio');avisar('Quedan cosas por arreglar.');return;}elegir(doc);},
     probarSi(id,e){lanzar(manis.abrir(id),e);},jugarCampana(){lanzarCampana(camp);},
     lema(k){cambiar(()=>{doc.nivel.lema=k;});},
-    abre(id){sel=sel===id?'':id;pintar();if(sel)$('#ed-'+sel)?.scrollIntoView({block:'nearest'});},
+    async describir(){if(pidiendo||!doc.mapa)return;const id=doc.id,m=JSON.stringify(doc.mapa);pidiendo=true;pintar();try{const t=await describir(structuredClone(doc.mapa));pidiendo=false;if(cerrado||doc?.id!==id)return;if(JSON.stringify(doc.mapa)!==m){pintar();return avisar('La ruta ha cambiado. Pide otra vez la descripción.');}cambiar(()=>trazar(doc,{...doc.mapa,sitio:t}));}catch(e){pidiendo=false;if(!cerrado&&doc?.id===id){pintar();avisar(e.message||'No se ha podido describir el sitio.');}}},
+    empieza(i,id){cambiar(()=>{doc.equipos[i].lead=id;});},proponer(){tool='mirar';if(tablero.proponer())pintar();},sinDesvios(){tablero.sinDesvios();},vaciar(){tool='ruta';tablero.vaciar();pintar();},quitaPunto(){tablero.quitarPunto();},guardaDesvio(){tool='mirar';tablero.guardarDesvio();pintar();},
     sube(i){cambiar(()=>mover(doc.nivel.blocks,+i,-1));},baja(i){cambiar(()=>mover(doc.nivel.blocks,+i,1));},
     persona(i,id){cambiar(()=>{const q=doc.nivel.blocks[i],l=q.named||[];q.named=l.includes(id)?l.filter(n=>n!==id):[...l,id];if(!q.named.length)delete q.named;for(const e of doc.equipos)if(e.lead===id&&!q.named?.includes(id))e.lead='';else if(!e.lead&&e.foco.includes(q.id)&&q.named)e.lead=q.named[0];});},
     kit(i,k){cambiar(()=>{const q=doc.nivel.blocks[i],l=q.kit||[];if(l.includes(k))q.kit=l.filter(n=>n!==k);else if(l.length<6)q.kit=[...l,k];else avisar('Como mucho, seis objetos distintos.');});},kitNo(i){cambiar(()=>{delete doc.nivel.blocks[i].kit;});},
-    quitaBloque(i){cambiar(()=>{doc.nivel.blocks.splice(i,1);sel='';});},
-    bloque(k){if(doc.nivel.blocks.length>=LIMITES.bloques)return avisar('No caben más bloques.');cambiar(()=>{const id=idBloque(doc,k),l=doc.nivel.blocks,q={id,kind:k,n:k==='batucada'?46:k==='cola'?40:70,...(k==='seguidores'?{off:true}:{})},j=l.findIndex(w=>w.relleno||w.kind==='cola');k==='cola'?l.push(q):l.splice(j<0?l.length:j,0,q);sel=id;});$('#ed-'+sel)?.scrollIntoView({block:'nearest'});},
+    quitaBloque(i){cambiar(()=>{doc.nivel.blocks.splice(i,1);},false);irA('gente');},
+    bloque(k){if(doc.nivel.blocks.length>=LIMITES.bloques)return avisar('No caben más bloques.');cambiar(()=>{const id=idBloque(doc,k),l=doc.nivel.blocks,q={id,kind:k,n:k==='batucada'?46:k==='cola'?40:70,...(k==='seguidores'?{off:true}:{})},j=l.findIndex(w=>w.relleno||w.kind==='cola');k==='cola'?l.push(q):l.splice(j<0?l.length:j,0,q);sitio='bloque:'+id;},false);irA(sitio);},
     tema(i,k,t){cambiar(()=>{const o=doc.ruta[i].opts[k];if(Object.values(LUGARES).includes(o.name))o.name=LUGARES[t];o.theme=t;});},
-    conMapa(){conMapa=true;pintar();},sinMapa(){conMapa=false;soltarMapa();if(doc.mapa)cambiar(()=>{delete doc.mapa;});else pintar();},
+
     tramo(){cambiar(()=>{doc.ruta.splice(-1,0,{x:0,to:70,opts:[{id:otroLugar('lugar'),name:LUGARES.escuelas,theme:'escuelas',ok:true,text:'',goal:null}]});});},quitaTramo(i){cambiar(()=>{doc.ruta.splice(i,1);});},
     opcion(i){cambiar(()=>{doc.ruta[i].opts.push({id:otroLugar('lugar'),name:LUGARES.callejon,theme:'callejon',ok:false,text:'',goal:null});});},quitaOpcion(i,k){cambiar(()=>{doc.ruta[i].opts.splice(k,1);});},
-    tool(k){tool=tool===k?'':k;pintar();},quitaObjeto(i){cambiar(()=>{doc.nivel.objects.splice(i,1);});},quitaMuro(i){cambiar(()=>{doc.nivel.walls.splice(i,1);});},
+    tool(k){tool=tool===k?'mirar':k;if(TIPOS_OBJETO[k]||k==='muro'){if(!doc.mapa){tool=k;ponerCosa(Math.round(doc.ruta.at(-1).x*.6));tool='mirar';}if(!/^calle|^objeto|^muro/.test(sitio))sitio='calle';}else if((k==='ruta'||k==='desvio')&&tool===k){sitio='ruta';ver='mapa';}pintar();},quitaObjeto(i){cambiar(()=>{doc.nivel.objects.splice(i,1);},false);irA('calle');},quitaMuro(i){cambiar(()=>{doc.nivel.walls.splice(i,1);},false);irA('calle');},
     foco(i,id){cambiar(()=>{const e=doc.equipos[i];e.foco=e.foco.includes(id)?e.foco.filter(n=>n!==id):[...e.foco,id];const l=e.foco.flatMap(f=>bloqueDe(doc,f).named||[]);if(!l.includes(e.lead))e.lead=l[0]||'';});},
-    grupo(){cambiar(()=>{let n=1;while(doc.equipos.some(e=>e.id==='grupo-'+n))n++;const q=doc.nivel.blocks.find(w=>!w.relleno&&!w.off&&w.kind!=='cabeza'&&!dueno(w.id));doc.equipos.push({id:'grupo-'+n,name:q?nombreBloque(q):'Grupo '+n,foco:q?[q.id]:[],lead:q?.named?.[0]||'',objetivos:[{t:'llegar'}]});});},quitaGrupo(i){cambiar(()=>{doc.equipos.splice(i,1);});},
+    grupo(){let nuevo='';cambiar(()=>{let n=1;while(doc.equipos.some(e=>e.id==='grupo-'+n))n++;const q=doc.nivel.blocks.find(w=>!w.relleno&&!w.off&&w.kind!=='cabeza'&&!dueno(w.id));nuevo='grupo:grupo-'+n;doc.equipos.push({id:'grupo-'+n,name:q?nombreBloque(q):'Grupo '+n,foco:q?[q.id]:[],lead:q?.named?.[0]||'',objetivos:[{t:'llegar'}]});},false);irA(nuevo);},quitaGrupo(i){cambiar(()=>{doc.equipos.splice(i,1);},false);irA('grupos');},
     objetivo(i){cambiar(()=>{doc.equipos[i].objetivos.push(nuevoObjetivo('hacer'));});},quitaObj(i,k){cambiar(()=>{doc.equipos[i].objetivos.splice(k,1);});},subeObj(i,k){cambiar(()=>mover(doc.equipos[i].objetivos,+k,-1));},bajaObj(i,k){cambiar(()=>mover(doc.equipos[i].objetivos,+k,1));},
     paso(id){cambiar(()=>{const d=manis.abrir(id);camp.pasos.push({mani:d,equipo:d.equipos[0]?.id||'',antes:''});});},quitaPaso(i){cambiar(()=>{camp.pasos.splice(i,1);});},subePaso(i){cambiar(()=>mover(camp.pasos,+i,-1));},bajaPaso(i){cambiar(()=>mover(camp.pasos,+i,1));},
     renueva(i){cambiar(()=>{const p=camp.pasos[i],d=manis.abrir(p.mani.id);p.mani=d;if(!d.equipos.some(e=>e.id===p.equipo))p.equipo=d.equipos[0]?.id||'';});}
@@ -201,27 +281,31 @@ export function abrirEditor({jugar,cerrar,publicar=null,raiz=document.body,inici
     largo([i],v){const g=doc.ruta[i];g.to=g.x+v;},trafico([i,k],v){const o=doc.ruta[i].opts[k];o.id=v?'avenida':otroLugar('lugar');},
     meta([i,k],v){const o=doc.ruta[i].opts[k];o.goal=v?{text:HACER[v].text,deeds:[v],n:o.goal?.n||1}:null;if(!v)delete o.prize;},premio([i,k],v){const o=doc.ruta[i].opts[k];if(v)o.prize=v;else delete o.prize;},
     furgones(l,v){doc.nivel.police.vans=Array(v).fill(0);},cordon(l,v){doc.nivel.cordon=v?1:0;},infiltrado(l,v){if(v)doc.nivel.infiltrado=true;else delete doc.nivel.infiltrado;},
+    dueno([i],v){const q=doc.nivel.blocks[i];for(const e of doc.equipos){const l=e.foco.includes(q.id);if(l&&e.id!==v)e.foco=e.foco.filter(n=>n!==q.id);if(!l&&e.id===v)e.foco.push(q.id);const g=e.foco.flatMap(f=>bloqueDe(doc,f).named||[]);if(!g.includes(e.lead))e.lead=g[0]||'';}},
     tipo([i,k],v){doc.equipos[i].objetivos[k]=nuevoObjetivo(v);}
   };
-  function escribir(q){
+  const mirarPara=(k,v)=>{if(vista!=='mani')return;const c=columna(doc.nivel),x=/police\.(tail)|furgones/.test(k)?c.at(-1).x0-2:/flank/.test(k)?doc.nivel.start-8:/reserve/.test(k)?doc.nivel.length-6:/cordon/.test(k)&&v?doc.ruta.at(-1).x-3:/(objects|walls)\.\d+\.x$|\.wait$/.test(k)?v:null;if(x!==null)previa.mirar(x);};
+  function escribir(q,vivo=false){
     const k=q.dataset.c,t=q.type,v=t==='checkbox'?q.checked:t==='range'?+q.value:q.value.trim();
     const f=()=>{if(k[0]==='@'){const [n,...l]=k.slice(1).split('.');ESPECIAL[n](l,v);}else{const vacio=/\.(guide|text|name)$/.test(k)&&!v&&/objetivos|blocks/.test(k);poner(vista==='campana'?camp:doc,k,vacio?undefined:v);}};
     if(/(^|\.)name$/.test(k)&&!v&&!/blocks/.test(k)){avisar('Necesita un nombre.');pintar();return;}
-    if(k==='@largoReal'){mapaReal.ui.largo(v);return;}
-    pintar.x=$('.plano')?.scrollLeft;cambiar(f,t==='checkbox'||q.tagName==='SELECT');if(t==='range'&&/\.wait$|largo/.test(k)&&vista==='mani')cabecera();
+    if(k==='@largoReal'){tablero.largo(v);return;}if(k==='@ciudad'){const m=rutaDe(v);tool='mirar';if(m)cambiar(()=>trazar(doc,m));return;}
+    mirarPara(k,v);
+if(vivo)foto();gesto=vivo;cambiar(f,!vivo&&(t==='checkbox'||t==='range'||q.tagName==='SELECT'));gesto=vivo;
   }
+  const poner2=q=>{const k=pasado.length;escribir(q);if(pasado.length>k)pasado.pop();refrescar();};
   const medir=q=>{q.parentNode.querySelector('output').textContent=miles(q.value)+q.dataset.un;};
   el.addEventListener('click',e=>{
     e.stopPropagation();const p=e.target.closest('[data-p]');
     if(p){const q=p.parentNode.querySelector('input'),v=q.value;p.dataset.p==='1'?q.stepUp():q.stepDown();if(q.value!==v){medir(q);escribir(q);}return;}
-    const z=e.target.closest('.plano');if(z&&tool){const r=z.firstChild.getBoundingClientRect(),x=Math.round((e.clientX-r.left)/r.width*(doc.nivel.length-z.dataset.min)+ +z.dataset.min),m=tool==='muro',l=m?doc.nivel.walls:doc.nivel.objects;if(x<4||x>doc.ruta.at(-1).x-4)return avisar('Ahí no cabe. Tiene que quedar entre la salida y la plaza.');if(l.length>=(m?LIMITES.muros:LIMITES.objetos))return avisar('No caben más.');pintar.x=z.scrollLeft;cambiar(()=>{l.push(m?{x,w:6}:{k:tool,x,y:.6});});return;}
-    const a=e.target.closest('[data-e]');if(!a||a.disabled)return;pintar.x=$('.plano')?.scrollLeft;const [k,...l]=a.dataset.e.split(':');HACE[k](...l);
+    const a=e.target.closest('[data-e]');if(!a||a.disabled)return;const [k,...l]=a.dataset.e.split(':');HACE[k](...l);
   });
-  el.addEventListener('input',e=>{if(e.target.type==='range')medir(e.target);});
-  el.addEventListener('change',e=>{if(e.target.type==='file'){const f=e.target.files[0];if(f)f.text().then(traer);return;}if(e.target.dataset.c)escribir(e.target);});
+  el.addEventListener('input',e=>{const q=e.target;if(q.type!=='range')return;medir(q);if(vista==='mani'&&!/largo|^campana/.test(q.dataset.c))escribir(q,true);});
+  el.addEventListener('change',e=>{if(e.target.type==='file'){const f=e.target.files[0];if(f)f.text().then(traer);return;}if(e.target.dataset.c){if(gesto){gesto=false;const q=e.target;poner2(q);return;}escribir(e.target);}});
   for(const k of ['pointerdown','pointerup','pointermove','touchstart','touchmove','touchend','wheel','contextmenu'])el.addEventListener(k,e=>e.stopPropagation(),{passive:true});
   function tecla(e){if(!el.isConnected)return;if(e.key==='Escape'){e.preventDefault();e.stopPropagation();HACE.atras();}else if((e.ctrlKey||e.metaKey)&&e.key==='z'&&!/INPUT|TEXTAREA/.test(document.activeElement?.tagName)){e.preventDefault();e.stopPropagation();HACE.deshacer();}else if(el.contains(e.target))e.stopImmediatePropagation();}
-  document.addEventListener('keydown',tecla,true);addEventListener('resize',girar);
+  document.addEventListener('keydown',tecla,true);
+  if(describir)Promise.resolve(puedeDescribir?puedeDescribir():true).then(q=>{describe=!!q;if(describe&&!cerrado&&vista==='mani'&&sitio==='ruta')pintar();},()=>{});
   if(inicio?.campana&&campanas.abrir(inicio.campana)){lugar='campanas';abrir('campana',campanas.abrir(inicio.campana));}else if(inicio?.mani&&manis.abrir(inicio.mani))abrir('mani',manis.abrir(inicio.mani));else pintar();
   return {cerrar:irse};
 }
