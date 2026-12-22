@@ -25,7 +25,7 @@ Las misiones de la campaña principal, que van en [Misiones](../historia/misione
 | Documento | Qué encontrarás | Estado |
 |---|---|---|
 | [Campañas](campanas.md) | Cómo se encadenan varias manis, qué pasa de una a otra y cómo se avanza. | hecho |
-| [Diseño del editor](diseno.md) | Qué se puede crear, cómo se maneja la pantalla con ratón y con el dedo, y qué queda fuera. | hecho |
+| [Diseño del editor](diseno.md) | Cómo es la pantalla alrededor del mapa, qué se puede cambiar, cómo se ve el resultado y qué queda fuera. | hecho |
 | [Formato de una mani](formato.md) | Cómo se guarda una manifestación o campaña creada, cómo se valida y qué funciones la dejan jugable. | hecho |
 | [Objetivos](objetivos.md) | Los tipos de objetivo que se pueden pedir a un grupo, qué necesita cada uno y cómo se añade otro. | hecho |
 | [Plan del editor](plan.md) | Qué partes del editor están construidas, qué falta y de qué depende. | en-curso |

@@ -5795,5 +5795,131 @@
   "publicada": [
    "capturas/mapas/ruta-de-madrid.jpg"
   ]
+ },
+ "2026-12-22-2351-el-editor-alrededor-del-mapa/editor-biblioteca.jpg": {
+  "sha": "f915b6402baa952eaffba12ccbe63980704ea27b",
+  "fecha": "2026-12-22T23:06:39.225Z",
+  "publicada": [
+   "capturas/editor/biblioteca.jpg"
+  ]
+ },
+ "2026-12-22-2351-el-editor-alrededor-del-mapa/editor-bloque.jpg": {
+  "sha": "623a5c7a1aa84892f6e7408c8ff538420a8b1491",
+  "fecha": "2026-12-22T23:06:23.387Z",
+  "publicada": [
+   "capturas/editor/bloque.jpg"
+  ]
+ },
+ "2026-12-22-2351-el-editor-alrededor-del-mapa/editor-calle.jpg": {
+  "sha": "d299e3d38d952b157007502ec34f7feb7e71afac",
+  "fecha": "2026-12-22T23:06:27.130Z",
+  "publicada": [
+   "capturas/editor/calle.jpg"
+  ]
+ },
+ "2026-12-22-2351-el-editor-alrededor-del-mapa/editor-campana.jpg": {
+  "sha": "62272a5eed3c28ce33ac4fa9bf1a4126088f4516",
+  "fecha": "2026-12-22T23:06:39.621Z",
+  "publicada": [
+   "capturas/editor/campana.jpg"
+  ]
+ },
+ "2026-12-22-2351-el-editor-alrededor-del-mapa/editor-diez-mil.jpg": {
+  "sha": "2f315ae474766e093778493837336f2997eb0280",
+  "fecha": "2026-12-22T23:06:42.679Z",
+  "publicada": [
+   "capturas/editor/diez-mil.jpg"
+  ]
+ },
+ "2026-12-22-2351-el-editor-alrededor-del-mapa/editor-gente.jpg": {
+  "sha": "7cf03536769b2120b730d7e4f986b15aefb17365",
+  "fecha": "2026-12-22T23:06:24.533Z",
+  "publicada": [
+   "capturas/editor/gente.jpg"
+  ]
+ },
+ "2026-12-22-2351-el-editor-alrededor-del-mapa/editor-grupo.jpg": {
+  "sha": "4fb67eacd27f259f764c84a766992159eea737c8",
+  "fecha": "2026-12-22T23:06:20.377Z",
+  "publicada": [
+   "capturas/editor/grupo.jpg"
+  ]
+ },
+ "2026-12-22-2351-el-editor-alrededor-del-mapa/editor-jugando-ruta-real.jpg": {
+  "sha": "f9f2e3fc62c3a7d1ca575013a39a3d81f5466ace",
+  "fecha": "2026-12-22T23:07:14.238Z",
+  "publicada": [
+   "capturas/editor/jugando-ruta-real.jpg"
+  ]
+ },
+ "2026-12-22-2351-el-editor-alrededor-del-mapa/editor-jugando.jpg": {
+  "sha": "4bf1b80f5a4b2e698125d16c9e25515756e79079",
+  "fecha": "2026-12-22T23:07:07.650Z",
+  "publicada": [
+   "capturas/editor/jugando.jpg"
+  ]
+ },
+ "2026-12-22-2351-el-editor-alrededor-del-mapa/editor-madrid.jpg": {
+  "sha": "a043dbfc41780aff1cb57f317d4102b599fff844",
+  "fecha": "2026-12-22T23:06:34.830Z",
+  "publicada": [
+   "capturas/editor/madrid.jpg"
+  ]
+ },
+ "2026-12-22-2351-el-editor-alrededor-del-mapa/editor-mesa.jpg": {
+  "sha": "bb8086dfdcb67a4b836900e88e5c9bd6c547dbf2",
+  "fecha": "2026-12-22T23:06:19.229Z",
+  "publicada": [
+   "capturas/editor/mesa.jpg"
+  ]
+ },
+ "2026-12-22-2351-el-editor-alrededor-del-mapa/editor-movil-calle.jpg": {
+  "sha": "f84d9a316d31cd337b9739360d73f6bc57b97680",
+  "fecha": "2026-12-22T23:06:45.958Z",
+  "publicada": [
+   "capturas/editor/movil-calle.jpg"
+  ]
+ },
+ "2026-12-22-2351-el-editor-alrededor-del-mapa/editor-movil-mapa.jpg": {
+  "sha": "52d9a5e78fb90d33748812db835d7f9519ec4111",
+  "fecha": "2026-12-22T23:06:44.121Z",
+  "publicada": [
+   "capturas/editor/movil-mapa.jpg"
+  ]
+ },
+ "2026-12-22-2351-el-editor-alrededor-del-mapa/editor-movil-ruta.jpg": {
+  "sha": "d86c36cbecd32bb79b154fd44c3eaf3ce4006e8a",
+  "fecha": "2026-12-22T23:06:47.210Z",
+  "publicada": [
+   "capturas/editor/movil-ruta.jpg"
+  ]
+ },
+ "2026-12-22-2351-el-editor-alrededor-del-mapa/editor-movil-tumbado.jpg": {
+  "sha": "cef85fbb230ebc8d7fb2729b2a315bbb6f8aec64",
+  "fecha": "2026-12-22T23:06:48.740Z",
+  "publicada": [
+   "capturas/editor/movil-tumbado.jpg"
+  ]
+ },
+ "2026-12-22-2351-el-editor-alrededor-del-mapa/editor-policia.jpg": {
+  "sha": "39db8d4bf830074f6ab57104c4d0b1c0d0ca6bd4",
+  "fecha": "2026-12-22T23:06:29.114Z",
+  "publicada": [
+   "capturas/editor/policia.jpg"
+  ]
+ },
+ "2026-12-22-2351-el-editor-alrededor-del-mapa/editor-ruta.jpg": {
+  "sha": "589614ecb3ced29cfe304edc78622502178f56af",
+  "fecha": "2026-12-22T23:06:31.927Z",
+  "publicada": [
+   "capturas/editor/ruta.jpg"
+  ]
+ },
+ "2026-12-22-2351-el-editor-alrededor-del-mapa/editor-tramo.jpg": {
+  "sha": "2644d427631916ea2fbab4e22f9d42ebc56ea6b9",
+  "fecha": "2026-12-22T23:06:21.534Z",
+  "publicada": [
+   "capturas/editor/tramo.jpg"
+  ]
  }
 }
