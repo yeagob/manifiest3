@@ -1,0 +1,23 @@
+import {launch,sleep} from './cdp.mjs';import path from 'node:path';import os from 'node:os';
+const T={pc:[1440,850,false,1],vert:[390,844,true,2],hor:[844,390,true,2],mini:[320,568,true,2]},n=process.argv[2]||'pc',[w,h,m,d]=T[n],out=path.resolve(process.argv[3]||path.join(os.tmpdir(),'manifest3-paneles'))+path.sep;
+const p=await launch(w,h),r=[],ok=(t,v,x='')=>r.push((v?'BIEN ':'MAL  ')+t+' '+x),foto=q=>p.shot(out+n+'-'+q+'.jpg'),A=a=>p.ev(`qa.P.accion('${a}')`);
+const clic=async(x,y)=>{if(m){await p.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x,y,id:0}]});await sleep(40);await p.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});}else{await p.send('Input.dispatchMouseEvent',{type:'mousePressed',x,y,button:'left',clickCount:1});await sleep(40);await p.send('Input.dispatchMouseEvent',{type:'mouseReleased',x,y,button:'left',clickCount:1});}await sleep(350);};
+const otra=()=>p.ev("qa.s.people.find(p=>p.role==='mani'&&qa.mia(p)&&p.id!==qa.s.ctrl).id");
+try{
+  await p.send('Emulation.setDeviceMetricsOverride',{width:w,height:h,deviceScaleFactor:d,mobile:m});await p.send('Emulation.setTouchEmulationEnabled',{enabled:m,...(m?{maxTouchPoints:5}:{})});await p.open(process.env.JUEGO||'prueba.html');await sleep(2500);
+  await p.ev("qa.mision('gatos')");await sleep(500);if(await p.ev('!!qa.s.ev'))await A('ans:0');await sleep(1000);
+  ok('el objetivo destaca al empezar',await p.ev("document.querySelector('#objetivo').classList.contains('destaca')"));await foto('destaca');
+  const id=await otra();await A('tocar:'+id);await sleep(300);await foto('etiqueta');ok('manejar con su nombre',/Manejar a /.test(await p.ev("document.querySelector('#etiqueta').innerText")));
+  await A('ficha:'+id);await sleep(400);ok('un solo panel de DNI',await p.ev("qa.modal==='ficha'&&!!document.querySelector('.dni-doc')&&document.querySelectorAll('#modal .stats').length===1"));await foto('dni');
+  ok('el DNI no desborda',await p.ev("document.querySelector('#modal').scrollWidth<=document.querySelector('#modal').clientWidth"));
+  await clic(w/2,h/2+60);ok('dentro no se cierra',await p.ev("qa.modal==='ficha'"));await clic(5,h/2);ok('fuera se cierra',await p.ev('!qa.modal'));
+  for(const a of ['pausa','options','slots','ayuda']){await A(a);await sleep(200);const si=await p.ev('!!qa.modal');await clic(4,4);ok('fuera cierra '+a,si&&await p.ev('!qa.modal'));}
+  const antes=await p.ev('qa.s.ctrl');await A('ficha:'+id);await sleep(200);await A('llevar:'+id);await sleep(500);ok('pasas a manejarla',await p.ev('qa.s.ctrl')===id&&antes!==id);ok('lo dice',/Ahora manejas a/.test(await p.ev("document.querySelector('#relevo').innerText")));await foto('relevo');
+  await p.ev("qa.mision('papel')");await sleep(500);if(await p.ev('!!qa.s.ev'))await A('ans:0');await A('movil:redes');await sleep(300);const hay=await p.ev("qa.modal==='movil'");await clic(3,3);ok('fuera cierra el móvil',hay&&await p.ev('!qa.modal'));
+  await p.ev("qa.mision('grande')");await sleep(700);const ev=await p.ev('qa.s.ev?.k');await clic(4,4);ok('lo que hay que responder no se cierra',await p.ev('!!qa.modal'),ev);await A('ans:0');await sleep(600);
+  const libre=JSON.parse(await p.ev("(()=>{for(let y=innerHeight*.8;y>innerHeight*.3;y-=6)for(let x=20;x<innerWidth-10;x+=23)if(document.elementFromPoint(x,y)?.id==='stage'&&qa.escena.tocar(qa.s,x,y)?.k==='suelo')return JSON.stringify([x,y]);return 'null'})()"));
+  for(const [a,q] of [['mapa',"document.querySelector('#mapa').classList.contains('abierto')"],['pedir',"!document.querySelector('#pedir').hidden"],['tocar:'+await otra(),"document.querySelector('#etiqueta').classList.contains('activa')&&!document.querySelector('#etiqueta').hidden"]]){
+    await A(a);await sleep(300);const si=await p.ev(q),P=JSON.parse(await p.ev("(()=>{for(let y=innerHeight*.9;y>20;y-=6)for(let x=6;x<innerWidth-4;x+=17)if(document.elementFromPoint(x,y)?.id==='stage'&&qa.escena.tocar(qa.s,x,y)?.k==='suelo')return JSON.stringify([x,y]);return 'null'})()"));
+    if(!P){ok('hay calle a la vista con '+a,false);continue;}await clic(...P);ok('la calle cierra '+a+' sin caminar',si&&!await p.ev(q)&&await p.ev('!qa.v.marca'));}
+  const sala=await p.ev("(()=>{const s=qa.s,q=s.people.find(p=>p.role==='calle')||s.people.find(p=>p.role==='mani'&&p.id!==s.ctrl);s.ev={k:'story',id:q.id,n:1};return true})()");await sleep(400);const abierta=await p.ev("qa.modal==='ev'");await clic(4,4);ok('una conversación se puede dejar',sala&&abierta&&await p.ev('!qa.modal&&!qa.s.ev'));
+}catch(e){r.push('ERROR '+e.message);}finally{console.log(n+'\n'+r.join('\n'));if(r.some(q=>!q.startsWith('BIEN')))process.exitCode=1;console.log(p.errors.slice(0,3));await Promise.race([p.close(),sleep(2000)]);}

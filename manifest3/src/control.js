@@ -13,15 +13,15 @@ export function makeControl({lienzo,scene,estado,hacer,v,activo,al}){
     const s=estado(),q=que(X,Y),ahora=performance.now(),doble=ultimo&&ahora-ultimo.t<330&&Math.hypot(X-ultimo.X,Y-ultimo.Y)<30;ultimo={t:ahora,X,Y};
     if(q.k==='persona'){if(doble)al.llevar(q.p.id);else al.elegir(q.p.id);return;}
     if(q.k==='pancarta'){al.leer(tipo!=='mouse');return;}
-    al.elegir('');const w=scene.mundo(X,Y);andar(w,doble);
+    if(al.soltar?.())return;const w=scene.mundo(X,Y);andar(w,doble);
     if(!lead(s))meta=null;
   }
   lienzo.addEventListener('contextmenu',e=>e.preventDefault());
   lienzo.addEventListener('pointerdown',e=>{
     if(!activo()||e.pointerType==='mouse'&&e.button!==0)return;
     const [X,Y]=punto(e);dedos.set(e.pointerId,{X,Y});try{lienzo.setPointerCapture(e.pointerId);}catch{}
-    v.tactil=e.pointerType!=='mouse';al.tocado?.();
-    if(dedos.size===1)gesto={X,Y,X0:X,tipo:e.pointerType,mueve:false,mira:scene.cam.x,ancho:scene.cam.ancho||20};
+    v.tactil=e.pointerType!=='mouse';const cierra=al.tocado?.();
+    if(dedos.size===1)gesto={cierra,X,Y,X0:X,tipo:e.pointerType,mueve:false,mira:scene.cam.x,ancho:scene.cam.ancho||20};
     else if(dedos.size===2){const [a,b]=[...dedos.values()];pinza={d:Math.hypot(a.X-b.X,a.Y-b.Y)||1,zoom:v.zoom};gesto=null;arrastre=null;}
   });
   lienzo.addEventListener('pointermove',e=>{
@@ -34,7 +34,7 @@ export function makeControl({lienzo,scene,estado,hacer,v,activo,al}){
   });
   const fin=(e,vale)=>{
     if(!dedos.delete(e.pointerId))return;const g=gesto;if(pinza){if(dedos.size<2)pinza=null;gesto=null;return;}
-    gesto=null;if(g&&g.mueve){arrastre=null;return;}if(vale&&g&&activo())toque(...punto(e),g.tipo);
+    gesto=null;if(g&&g.mueve){arrastre=null;return;}if(vale&&g&&!g.cierra&&activo())toque(...punto(e),g.tipo);
   };
   lienzo.addEventListener('pointerup',e=>fin(e,true));lienzo.addEventListener('pointercancel',e=>fin(e,false));
   lienzo.addEventListener('pointerleave',()=>{v.sobre='';al.leer(false,true);});

@@ -32,7 +32,7 @@ const PRUEBAS={
   },
   async dni(p,n){
     await empieza(p,'papel');const id=await en(p,"return S.people.find(p=>p.b===L().b&&p.items.includes('dni')&&p.id!==S.ctrl).id");
-    await p.ev(`qa.P.accion('dni:${id}')`);await sleep(600);await p.shot(out+'/dni-'+n+'.jpg');
+    await p.ev(`qa.P.accion('ficha:${id}')`);await sleep(600);await p.shot(out+'/dni-'+n+'.jpg');
     assert.ok(await p.ev("!!document.querySelector('.dni-doc')"),'aún no es el documento nuevo');
     await p.ev("document.querySelector('.dni-toque').click()");await sleep(900);await p.shot(out+'/dni-dorso-'+n+'.jpg');
     await p.press('ficha:'+id);await sleep(400);assert.equal(await p.ev('qa.modal'),'ficha');return id;
