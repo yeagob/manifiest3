@@ -3,7 +3,7 @@ titulo: Conversaciones
 resumen: Cómo se habla con cualquiera: hilos, respuestas, qué ideas tiene cada persona y qué recuerda de lo que ya le has dicho.
 estado: hecho
 actualizado: 2026-12-22
-codigo: [src/dialogo.js, src/conversaciones.js, src/ficha-dialogo.js, src/charlas-cabeza.js, src/charlas-barrio.js, src/charlas-trabajo.js, src/charlas-calle.js, src/charlas-comunes.js, src/charlas-miedos.js]
+codigo: [src/dialogo.js, src/conversaciones.js, src/ficha-dialogo.js, src/dialogo.css, src/charlas-cabeza.js, src/charlas-barrio.js, src/charlas-trabajo.js, src/charlas-calle.js, src/charlas-comunes.js, src/charlas-miedos.js]
 skills: [ampliar-conversaciones]
 ---
 # Conversaciones
