@@ -29,6 +29,8 @@ Estás en: [Documentación de Manifiest](../../INDICE.md) › [Arte](../INDICE.m
 - [El mapa con calles reales](#el-mapa-con-calles-reales)
 - [Portada del juego](#portada-del-juego)
 - [Elegir misión](#elegir-misión)
+- [Elegir en primera persona](#elegir-en-primera-persona)
+- [Tu grupo en primera persona](#tu-grupo-en-primera-persona)
 - [Relacionado](#relacionado)
 
 <!-- navegacion:fin -->
@@ -124,6 +126,18 @@ El menú principal, con la mani detrás.
 ![Lista de misiones con La víspera abierta y las demás cerradas](../../capturas/interfaz/misiones.jpg)
 
 Cada misión se abre al completar la anterior.
+
+## Elegir en primera persona
+
+![Mónica elegida, con contorno dorado y el botón de hablar](../../capturas/interfaz/primera-persona.jpg)
+
+La calle con los ojos de quien se maneja. Lo que no está al alcance queda oscurecido.
+
+## Tu grupo en primera persona
+
+![Celia elegida entre la batucada, con los botones de hablar, llevar y DNI](../../capturas/interfaz/primera-persona-grupo.jpg)
+
+Con la gente de tu grupo salen también «Llevar» y «DNI».
 
 ## Relacionado
 

@@ -1,0 +1,82 @@
+import {alrededor} from './alrededor.js';
+import {foto,esc,estado} from './ficha.js';
+import {iconosDe} from './estados.js';
+import {guia} from './guia.js';
+import {clamp,get} from './nucleo.js';
+import {ORDENES} from './ordenes.js';
+const CHARLA=['mani','calle','calm','captain'];
+const ENTRA=.26,SALE=.3,GIRO=2.2,FRENTE=-Math.PI/2;
+const vuelta=a=>Math.atan2(Math.sin(a),Math.cos(a)),suave=n=>n*n*(3-2*n);
+export function crearOjos({escena,hacer,v,ocupado=()=>false,sonar=()=>{}}){
+  const e=document.createElement('div');e.id='ojos';e.hidden=true;
+  e.innerHTML='<div class="oj-nombres" aria-hidden="true"></div><button class="oj-salir" data-a="ojos:sal">Volver a la calle<kbd>Esc</kbd></button><section class="oj-pie papel" aria-label="Con quién quieres hablar"><div class="oj-carta" aria-live="polite"></div><div class="oj-caras"></div></section>';
+  document.body.append(e);
+  const $=q=>e.querySelector(q),carta=$('.oj-carta'),caras=$('.oj-caras'),nombres=$('.oj-nombres'),r={ang:FRENTE,alto:-.07,meta:null},teclas=new Set(),letreros=new Map();
+  let s=null,fase='',t=0,lista=[],elige='',dedo=null;
+  const abierta=()=>fase==='entra'||fase==='mira',de=id=>lista.find(q=>q.id===id);
+  const foco=()=>{const w=innerWidth,h=innerHeight;return Math.max(Math.min(h*.75,w*1.05),w*.486);};
+  function pon(){
+    const abre=1-.22*(1-suave(Math.min(1,t/.3))),campo=2*Math.atan(innerWidth/2/(foco()*abre));r.ang=vuelta(r.ang);r.alto=clamp(r.alto,-.3,.25);
+    v.giro={id:s.ctrl,ang:r.ang,alto:r.alto,campo,selfie:false,ojos:true,elige,mios:new Set(lista.filter(q=>q.mio).map(q=>q.id)),foco:new Set(lista.map(q=>q.id))};
+  }
+  function pintaPie(){
+    const q=de(elige),p=q?.p,g=guia(s)?.quien;
+    carta.innerHTML=!lista.length?'<div class="oj-quien"><b>No tienes a nadie cerca</b></div>':!q?'<div class="oj-quien"><b>¿Con quién quieres hablar?</b><small>Elige a alguien.</small></div>':
+      '<div class="oj-quien"><b>'+esc(q.nombre)+'</b><small>'+(q.mio?'<i>De tu grupo</i>':esc(q.sitio.charAt(0).toUpperCase()+q.sitio.slice(1)))+(p?' · '+esc(estado(s,p)):'')+'</small>'+(p?iconosDe(s,p):'')+(q.motivo?'<q>'+esc(q.motivo.replace(/^«|»$/g,''))+'</q>':'')+'</div>'+
+      '<div class="oj-botones">'+(q.verbo?'<button class="main'+(g===q.id?' senalado':'')+'" data-a="ojos:habla:'+q.id+'">'+q.verbo+'<kbd>E</kbd></button>':'')+(q.llevar?'<button data-a="llevar:'+q.id+'">Llevar</button>':'')+(q.dni?'<button data-a="dni:'+q.id+'">DNI</button>':'')+'</div>';
+    caras.innerHTML=lista.map(w=>'<button data-a="ojos:mira:'+w.id+'" class="'+(w.mio?'mio ':'')+(w.id===elige?'on ':'')+(w.urge?'urge ':'')+(g===w.id&&w.id!==elige?'senalado':'')+'" aria-pressed="'+(w.id===elige)+'">'+foto(w.cara)+'<span>'+esc(w.nombre)+'</span></button>').join('');
+    caras.querySelector('.on')?.scrollIntoView({block:'nearest',inline:'center'});
+  }
+  function mira(id,gira=true){elige=id;const q=de(id);if(q&&gira)r.meta=q.ang;pintaPie();}
+  function abre(q,id=''){
+    if(abierta()||q.ev||q.ended||q.talk)return false;
+    s=q;v.mira=null;lista=alrededor(s);const g=guia(s)?.quien;elige=(de(id)||lista.find(q=>q.id===g&&(q.verbo||q.llevar))||lista[0])?.id||'';
+    r.ang=FRENTE;r.alto=-.07;r.meta=null;teclas.clear();dedo=null;t=0;fase='entra';sonar('paper');if(v.calma)corta();return true;
+  }
+  function corta(){fase='mira';t=v.calma?1:0;v.asoma=0;r.meta=null;const q=de(elige);if(q){if(v.calma)r.ang=q.ang;else r.meta=q.ang;}e.hidden=false;document.body.classList.add('oj-mirando');pintaPie();pon();}
+  function cierra(seco=false){
+    if(!fase||fase==='sale'&&!seco)return;const via=fase;fase=seco||v.calma?'':'sale';t=via==='entra'?SALE*(1-v.asoma):0;v.giro=null;v.asoma=fase?via==='entra'?v.asoma:1:0;
+    e.hidden=true;teclas.clear();dedo=null;for(const q of letreros.values())q.remove();letreros.clear();document.body.classList.remove('oj-mirando');
+  }
+  function habla(id=elige){const q=de(id);if(!q?.verbo)return false;cierra();sonar('talk');return hacer(ORDENES.conversar&&CHARLA.includes(q.k)?'conversar':'hablar',id);}
+  function sigue(n){const l=[...lista].sort((a,b)=>vuelta(a.ang-FRENTE)-vuelta(b.ang-FRENTE)),i=l.findIndex(q=>q.id===elige);if(l.length)mira(l[(i+n+l.length)%l.length].id);}
+  function rotula(){
+    const vistos=escena.mirados().sort((a,b)=>(b.id===elige)-(a.id===elige)||a.z-b.z),usados=new Set(),puestos=[],W=innerWidth;
+    for(const m of vistos){
+      const q=de(m.id);if(!q||!q.mio&&!q.urge&&q.id!==elige||m.X<0||m.X>W)continue;
+      let b=letreros.get(q.id);if(!b){b=document.createElement('span');b.textContent=q.nombre;letreros.set(q.id,b);nombres.append(b);}
+      usados.add(q.id);b.className=q.id===elige?'on':'';const w=b.offsetWidth,h=b.offsetHeight,x=clamp(m.X,w/2+6,W-w/2-6)-w/2;let y=m.Y-m.k*2.08-h;for(let i=0;i<puestos.length;i++){const o=puestos[i];if(x<o.x+o.w+4&&x+w+4>o.x&&y<o.y+o.h+3&&y+h+3>o.y){y=o.y-h-3;i=-1;}}puestos.push({x,y,w,h});b.style.transform='translate('+Math.round(x)+'px,'+Math.round(Math.max(8,y))+'px)';
+    }
+    for(const [id,b] of letreros)if(!usados.has(id)){b.remove();letreros.delete(id);}
+  }
+  function pinta(q,dt){
+    if(!fase)return;s=q;t+=dt;
+    if(fase==='sale'){v.asoma=Math.max(0,1-suave(Math.min(1,t/SALE)));if(t>=SALE){fase='';v.asoma=0;}return;}
+    if(s.ended||s.ev||!get(s,s.ctrl)){cierra(true);return;}
+    if(fase==='entra'){v.asoma=suave(Math.min(1,t/ENTRA));if(t>=ENTRA)corta();return;}
+    const k=(...l)=>l.some(c=>teclas.has(c))?1:0,x=k('KeyD','ArrowRight')-k('KeyA','ArrowLeft'),y=k('KeyW','ArrowUp')-k('KeyS','ArrowDown');
+    if(x||y){r.meta=null;r.ang+=x*GIRO*dt;r.alto+=y*.8*dt;}
+    if(r.meta!==null){const d=vuelta(r.meta-r.ang);if(Math.abs(d)<.004||v.calma){r.ang=r.meta;r.meta=null;}else r.ang+=d*Math.min(1,dt*9);}
+    pon();rotula();
+  }
+  function toca(X,Y){
+    let b=null,m=1e9;for(const q of escena.mirados()){if(!de(q.id))continue;const g=q.k*.36+(v.tactil?8:0),d=Math.abs(X-q.X);if(d>g||Y<q.Y-q.k*2.05||Y>q.Y+8)continue;const n=(d/g+q.z*.7)*(q.id===elige?.6:1);if(n<m){m=n;b=q;}}return b?.id||'';
+  }
+  e.addEventListener('pointerdown',q=>{if(dedo||q.target.closest('button,.oj-pie')||q.pointerType==='mouse'&&q.button)return;e.setPointerCapture(q.pointerId);v.tactil=q.pointerType!=='mouse';dedo={id:q.pointerId,X:q.clientX,Y:q.clientY,x:q.clientX,y:q.clientY,mueve:false};});
+  e.addEventListener('pointermove',q=>{
+    if(!dedo){if(q.pointerType==='mouse')e.style.cursor=toca(q.clientX,q.clientY)?'pointer':'grab';return;}if(dedo.id!==q.pointerId)return;
+    if(!dedo.mueve&&Math.hypot(q.clientX-dedo.X,q.clientY-dedo.Y)>(q.pointerType==='mouse'?7:12))dedo.mueve=true;
+    if(dedo.mueve){r.meta=null;r.ang-=(q.clientX-dedo.x)/foco();r.alto+=(q.clientY-dedo.y)/foco();}dedo.x=q.clientX;dedo.y=q.clientY;
+  });
+  const suelta=(q,vale)=>{if(dedo?.id!==q.pointerId)return;const d=dedo;dedo=null;if(vale&&!d.mueve)mira(toca(q.clientX,q.clientY),false);};
+  e.addEventListener('pointerup',q=>suelta(q,true));e.addEventListener('pointercancel',q=>suelta(q,false));
+  addEventListener('blur',()=>{teclas.clear();dedo=null;});addEventListener('keyup',q=>teclas.delete(q.code));
+  addEventListener('keydown',q=>{
+    if(!abierta()||ocupado()||q.ctrlKey||q.metaKey||q.altKey)return;const c=q.code,boton=document.activeElement?.closest?.('#ojos button');
+    if((c==='Enter'||c==='Space')&&boton){q.stopImmediatePropagation();return;}
+    q.preventDefault();q.stopImmediatePropagation();if(q.repeat)return;
+    if(c==='Escape'){cierra();return;}if(fase!=='mira')return;
+    if(c==='KeyE'||c==='Enter'||c==='Space')habla();else if(c==='Tab')sigue(q.shiftKey?-1:1);else teclas.add(c);
+  },true);
+  return {abre,cierra,pinta,habla,mira,manda(k,id){if(k==='sal')cierra();else if(k==='mira')mira(id);else if(k==='habla')habla(id);},gira(a){r.meta=null;r.ang=a;},get abierta(){return abierta();},get lista(){return lista;},get elige(){return elige;}};
+}

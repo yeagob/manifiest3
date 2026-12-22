@@ -5,7 +5,7 @@ const est=()=>b.ev("JSON.stringify([qa.s.level,qa.s.stage,document.querySelector
 const paso=async n=>{await sleep(500);console.log(n,await est());await foto(n);};
 await paso('g1-andar');await b.down('KeyD');await sleep(1200);await b.up('KeyD');
 await b.ev("(()=>{const s=qa.s,a=qa.lead(s),m=s.people.find(p=>p.id==='monica');a.x=m.x-1;a.y=m.y;a.ord='sola'})()");await paso('g2-hablar');
-await b.press('hablar');await sleep(1400);console.log(await b.ev('qa.modal'));await foto('g2b-historia');await b.press('ans:0');await paso('g3-vamos');
+await b.press('hablar');await sleep(1200);await b.press('ojos:habla:monica');await sleep(1400);console.log(await b.ev('qa.modal'));await foto('g2b-historia');await b.press('ans:0');await paso('g3-vamos');
 await b.press('pedir');await paso('g3b-pedir');await b.press('grito:vamos');await sleep(800);await paso('g4-volver');
 await b.press('volver');await paso('g5-llevar');await b.ev("qa.P.accion('tocar:carmen')");await paso('g5b-etiqueta');await b.press('llevar:carmen');await paso('g6-llegar');
 await b.ev("(()=>{const s=qa.s,c=s.blocks[0];c.x=71.5;for(const p of s.people)p.x+=40})()");await sleep(2500);await paso('g7-bailar');await b.press('hacer:bailar');await sleep(1500);await foto('g7b-baile');await sleep(9000);console.log(await b.ev('qa.modal'));await foto('g8-fin');await b.press('next');await sleep(2500);await paso('v1');

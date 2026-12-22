@@ -41,6 +41,7 @@ Lo más reciente va arriba, agrupado por día. Cada fila dice qué se decidió y
 
 | Decisión | Afecta a |
 |---|---|
+| La E no habla con nadie automáticamente: abre una vista en primera persona de la gente de alrededor y ahí se elige con quién interactuar. El tiempo puede pararse un momento, y quien iba andando sigue andando | [Primera persona](../interfaz/primera-persona.md) |
 | Se selecciona como mucho a una persona. Se elimina la selección grupal | [Interfaz](../interfaz/INDICE.md), [Acciones](../acciones/INDICE.md) |
 | Hay que reducir los botones de la parte inferior | [Interfaz](../interfaz/INDICE.md) |
 | Cada persona suele venir con un grupo; ir sola es raro. Puede separarse para ir a hacer algo | [Personas](../personas/INDICE.md) |

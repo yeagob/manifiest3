@@ -10,7 +10,7 @@ const CONSIGNA=G('Pulsa «Pedir» y elige una consigna. Repite la misma hasta qu
 export const GUIAS={
   gatos:{
     andar:G('Pulsa en el suelo, junto a Mónica. También se camina con A, D, W y S.','Toca el suelo, junto a Mónica.',[],()=>'monica'),
-    hablar:G('Pulsa el botón «Hablar» o la tecla E.','Toca el botón «Hablar».',['hablar'],()=>'monica'),
+    hablar:G('Pulsa «Hablar» o la tecla E. Verás la calle con tus ojos: elige a Mónica.','Toca «Hablar». Verás la calle con tus ojos: elige a Mónica.',['hablar'],()=>'monica'),
     vamos:VAMOS,
     volver:G('Pulsa «Volver con los de siempre», en tu tarjeta.','Toca «Volver con los de siempre», en tu tarjeta.',['volver']),
     llevar:G('Pulsa sobre cualquiera y elige «Llevar».','Toca a cualquiera y elige «Llevar».',['llevar:']),

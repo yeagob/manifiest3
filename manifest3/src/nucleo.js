@@ -6,6 +6,7 @@ export const DT=1/30;
 export const VERSION=9;
 export const Y0=.75;
 export const Y1=5.6;
+export const ALREDEDOR=4;
 export const clamp=(n,a,b)=>Math.min(b,Math.max(a,n));
 export const gap=(a,b)=>Math.hypot(a.x-b.x,(a.y-b.y)*1.1);
 export function rnd(s){s.seed=(s.seed*1664525+1013904223)>>>0;return s.seed/4294967296;}

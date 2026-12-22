@@ -33,6 +33,8 @@ Estás en: [Documentación de Manifiest](../../INDICE.md) › [Arte](../INDICE.m
 - [La batucada en vertical](#la-batucada-en-vertical)
 - [La batucada en horizontal](#la-batucada-en-horizontal)
 - [Inventario en vertical, versión anterior](#inventario-en-vertical-versión-anterior)
+- [Elegir en primera persona](#elegir-en-primera-persona)
+- [Primera persona en horizontal](#primera-persona-en-horizontal)
 - [Relacionado](#relacionado)
 
 <!-- navegacion:fin -->
@@ -146,6 +148,18 @@ La misma misión con el móvil tumbado.
 ![La ficha de Manuel en un móvil, con cuatro personas a quienes dar el espray](../../capturas/movil/inventario.jpg)
 
 La ficha antes de poder dar los objetos arrastrándolos.
+
+## Elegir en primera persona
+
+![La vista en primera persona en un móvil vertical](../../capturas/movil/primera-persona.jpg)
+
+Los botones ocupan todo el ancho y las caras se deslizan con el dedo.
+
+## Primera persona en horizontal
+
+![La vista en primera persona en un móvil horizontal](../../capturas/movil/primera-persona-horizontal.jpg)
+
+Las caras y los botones comparten una sola fila para dejar sitio a la gente.
 
 ## Relacionado
 

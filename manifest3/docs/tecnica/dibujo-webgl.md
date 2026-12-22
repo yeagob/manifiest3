@@ -54,7 +54,8 @@ Estás en: [Documentación de Manifiest](../INDICE.md) › [Técnica](INDICE.md)
 | `zoom` | De 0.3 a 1.35 |
 | `sobre` | Id de la persona bajo el ratón o el dedo |
 | `limpio` | Sin bocadillos, avisos ni contornos |
-| `giro` | `null`, o la vista de 360 grados: `{id, ang, alto, campo, selfie}` |
+| `giro` | `null`, o la vista de 360 grados: `{id, ang, alto, campo, selfie}`. La [primera persona](../interfaz/primera-persona.md) añade `ojos`, `elige`, `mios` y `foco` |
+| `asoma` | De 0 a 1: cuánto se acerca la cámara a quien se maneja antes de pasar a primera persona |
 | `abajo` | Píxeles tapados por los mandos en la parte baja |
 | `calma` | Sin temblores, para quien pide menos movimiento |
 | `marca` | `{x, y, t}`: señal en el suelo donde se ha pulsado |
@@ -108,6 +109,8 @@ Se activa con `v.giro`. La cámara se pone en la posición de la persona `id`, a
 - `selfie`: la cámara se pone delante de la persona y mira hacia ella.
 
 La gente son figuras planas giradas hacia la cámara. Quien está a menos de 9 metros suele mirar a la cámara; el resto se ve de frente, de espaldas o de lado según camine. No se dibuja a quien está a menos de 1,25 metros, porque taparía la foto. La acera de enfrente repite las mismas fachadas desplazadas 17 metros.
+
+Con `ojos`, la vista cambia en cuatro cosas: lo que no está en `foco` se oscurece, quien está pegado se dibuja a 1,9 metros para que se le vea, la persona de `elige` se pinta encima de las demás con contorno, y no baja la cortina de papel al entrar. `mirados()` devuelve dónde ha quedado en pantalla cada persona de `foco`.
 
 El tiempo no lo para la escena. Lo hace quien activa el modo.
 

@@ -33,7 +33,7 @@ La pantalla deja la calle libre y enseña solo lo que sirve para la persona que 
 | Arriba en el centro | Lo último que ha pasado y las publicaciones de los demás. En móvil vertical va encima de los botones |
 | Arriba a la derecha | El [mapa](mapa.md) pequeño, el menú, la velocidad y la tensión cuando empieza a subir |
 | Abajo a la izquierda | La tarjeta de quien se maneja: estado, energía, miedo, lo que lleva y con quién viene |
-| Abajo | Las acciones de esa persona y «Pedir» |
+| Abajo | «Hablar», que abre la [primera persona](primera-persona.md), las acciones de esa persona y «Pedir» |
 
 Todo lo demás se abre encima y para la partida: preguntas, [ficha y DNI](ficha.md), [teléfono](telefono.md), pausa y ayuda.
 

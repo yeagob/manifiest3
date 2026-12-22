@@ -31,6 +31,7 @@ Se selecciona y se maneja a una sola persona. Todo lo que hace el ratón se pued
 | Correr | Tocar dos veces el suelo | Doble clic |
 | Ver quién es alguien | Tocarle | Pasar por encima, o clic para tener sus botones |
 | Llevar a alguien de tu grupo | Tocarle dos veces, o «Llevar» | Doble clic, o «Llevar» |
+| Hablar con alguien de alrededor | «Hablar», y elegirle en [primera persona](primera-persona.md) | Igual |
 | Mirar otra parte de la calle | Arrastrar | Arrastrar |
 | Acercar o alejar | Pellizcar | Rueda |
 | Dar algo a alguien de tu gente | Arrastrar el objeto desde la tarjeta hasta esa persona, y confirmarlo | Igual |
@@ -44,7 +45,8 @@ Al mirar a otro lado aparece un botón para volver con quien se maneja. La cáma
 | Tecla | Qué hace |
 |---|---|
 | WASD o flechas, con Mayúsculas para correr | Caminar |
-| E | Hablar o ayudar a quien está cerca |
+| E | [Mirar alrededor](primera-persona.md) y elegir con quién hablar o a quién ayudar |
+| X | Coger lo que haya en el suelo |
 | 1, 2, 3 | Las acciones de abajo |
 | G | Pedir |
 | F | Que venga o vuelva el grupo |

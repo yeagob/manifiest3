@@ -31,6 +31,7 @@ El efecto de una acción, que va en [Acciones](../acciones/INDICE.md), y los req
 | [Mapa de la mani](mapa.md) | Qué enseñan la ruta y la tira de la mani, cómo se amplían y cómo se salta de una zona a otra. | hecho |
 | [Pancarta de cabecera](pancarta.md) | Cuándo cruza la pancarta la parte de arriba de la pantalla, qué dice y cómo se lee en la calle. | hecho |
 | [Pantalla de juego](pantalla.md) | Qué se ve por encima de la calle, dónde va cada cosa y qué hace que un botón aparezca o no. | hecho |
+| [Primera persona](primera-persona.md) | La vista en la que se elige con quién hablar: qué se ve, quién sale, cómo se entra y se sale, y por qué no se juega siempre así. | hecho |
 | [Teléfono](telefono.md) | Qué muestra el móvil de quien se maneja: las tres redes, compartir y llamar, y cómo se adapta a cada pantalla. | hecho |
 
 <!-- arbol:fin -->

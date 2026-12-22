@@ -5795,5 +5795,49 @@
   "publicada": [
    "capturas/mapas/ruta-de-madrid.jpg"
   ]
+ },
+ "2026-12-22-2348-mirar-alrededor-en-primera-persona/interfaz-primera-persona-grupo.jpg": {
+  "sha": "e48f3d8b600ab6f87b6a6ffd32b73c139eff2a66",
+  "fecha": "2026-12-22T22:49:47.962Z",
+  "publicada": [
+   "capturas/interfaz/primera-persona-grupo.jpg"
+  ]
+ },
+ "2026-12-22-2348-mirar-alrededor-en-primera-persona/interfaz-primera-persona.jpg": {
+  "sha": "83d6ad89e1796ef4bced1efca5ad070656c06143",
+  "fecha": "2026-12-22T22:49:47.924Z",
+  "publicada": [
+   "capturas/interfaz/primera-persona.jpg"
+  ]
+ },
+ "2026-12-22-2348-mirar-alrededor-en-primera-persona/movil-primera-persona-horizontal.jpg": {
+  "sha": "bc3584e0949e8228f90d1a178e6f047386656871",
+  "fecha": "2026-12-22T22:49:48.040Z",
+  "publicada": [
+   "capturas/movil/primera-persona-horizontal.jpg"
+  ]
+ },
+ "2026-12-22-2348-mirar-alrededor-en-primera-persona/movil-primera-persona.jpg": {
+  "sha": "2ac517f79cb7573fc1058e79f14e31a3fa7b699b",
+  "fecha": "2026-12-22T22:49:48.000Z",
+  "publicada": [
+   "capturas/movil/primera-persona.jpg"
+  ]
+ },
+ "2026-12-22-2348-mirar-alrededor-en-primera-persona/todo-en-primera-persona-adelante.jpg": {
+  "sha": "25ee8e611e9baf52210d7df2cbb42651d48c153e",
+  "fecha": "2026-12-22T22:49:48.168Z"
+ },
+ "2026-12-22-2348-mirar-alrededor-en-primera-persona/todo-en-primera-persona-caminando.jpg": {
+  "sha": "336056bd5172bdf0bcab076d0f01fc17846f8675",
+  "fecha": "2026-12-22T22:49:48.207Z"
+ },
+ "2026-12-22-2348-mirar-alrededor-en-primera-persona/todo-en-primera-persona-la-mani-viene.jpg": {
+  "sha": "ee52205ddcfa1e4ffb85d3dceae2dbd13713cc49",
+  "fecha": "2026-12-22T22:49:48.248Z"
+ },
+ "2026-12-22-2348-mirar-alrededor-en-primera-persona/todo-en-primera-persona-tercera.jpg": {
+  "sha": "1bedfccf2db586e23f3b912dd9eddd8bde4aa465",
+  "fecha": "2026-12-22T22:49:48.128Z"
  }
 }

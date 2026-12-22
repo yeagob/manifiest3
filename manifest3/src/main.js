@@ -8,6 +8,7 @@ import {stage} from './etapas.js';
 import {ordenar} from './ordenes.js';
 import {makePantalla} from './pantalla.js';
 import {crearCamara} from './camara.js';
+import {crearOjos} from './ojos.js';
 import {redaccion,portada as diario,candidatas,titular} from './portada.js';
 import {boton} from './ficha.js';
 import {empezar as empezarDoc,instalar} from './formato.js';
@@ -29,7 +30,8 @@ let s=null,modo='menu',propia=null,intro=0,visto=false,ultimaPista=0,acc=0,antes
 const v={zoom:1,mira:null,sobre:'',marca:null},sound=makeSound(),hacer=(o,...d)=>ordenar(s,o,...d);
 const escena=crearEscena($('#stage')),semilla=()=>Date.now()%99991+1;
 const camara=crearCamara({escena,hacer,v,alCerrar:()=>P.pintar(),calma:()=>opt.calm});
-const P=makePantalla({scene:escena,estado:()=>s,hacer,v,menu,sonar:k=>{sound.unlock();sound.cue(k);},camara});
+const ojos=crearOjos({escena,hacer,v,ocupado:()=>!!P.modal,sonar:k=>{sound.unlock();sound.cue(k);}});
+const P=makePantalla({ojos,scene:escena,estado:()=>s,hacer,v,menu,sonar:k=>{sound.unlock();sound.cue(k);},camara});
 function aplicar(){document.documentElement.style.setProperty('--fs',opt.text+'px');sound.set({music:opt.music,fx:opt.fx});v.calma=opt.calm;if(s)s.easy=opt.easy;store.set('opt',opt);}
 function fondo(){s=newGame('grande',null,5);s.ev=null;s.pace=1;for(let i=0;i<240;i++)step(s);v.limpio=true;v.zoom=1;v.mira=block(s,'cabeza').x-5;escena.ir(v.mira);}
 function inicio(){modo='menu';propia=null;P.parar();fondo();P.abrir(U.portada(!!store.get('auto')),'menu','portada');}
@@ -89,7 +91,7 @@ function prensa(){
   P.abrir(diario(s,camara.imagen,propia?.codigo?boton('sala','Volver con los demás'):(propia?boton('paso','Seguir'):bien&&n?boton('next','Siguiente: '+LEVELS[n].name):bien?boton('asamblea','Esa noche, en la imprenta'):'')+boton('restart','Repetir','','alt')+boton('menu','Portada','','alt')),'diario','wide');
 }
 function terminar(){
-  visto=true;store.set('auto',null);if(propia?.codigo){red??=crearCompania({clave:claveDe()});entrega=red.entregar({codigo:propia.codigo,jornada:propia.jornada,resultado:resumir(s)}).catch(()=>{});}camara.cierra();P.parar();sound.cue(s.ended.kind==='disuelta'?'bad':'done');
+  visto=true;store.set('auto',null);if(propia?.codigo){red??=crearCompania({clave:claveDe()});entrega=red.entregar({codigo:propia.codigo,jornada:propia.jornada,resultado:resumir(s)}).catch(()=>{});}camara.cierra();ojos.cierra(true);P.parar();sound.cue(s.ended.kind==='disuelta'?'bad':'done');
   const cierre=!propia&&{gatos:U.gatos,vispera:U.vispera}[s.level];if(cierre&&s.ended.kind!=='disuelta'){anotar(true);P.abrir(cierre(),s.level);return;}
   if(candidatas(s,camara.imagen).length)P.abrir(redaccion(s,camara.imagen),'redaccion','wide');else prensa();
 }
@@ -106,7 +108,7 @@ function fotograma(ahora){
     reloj+=dt;if(!juego){s.ev=null;v.mira=block(s,'cabeza').x-5;if(s.ended||block(s,'cabeza').x>170)fondo();}
     auto+=dt;if(auto>10){auto=0;persistir();}
   }
-  escena.dibujar(s,v,reloj,dt);hacer('mirar',escena.cam.x);
+  if(juego)ojos.pinta(s,dt);escena.dibujar(s,v,reloj,dt);hacer('mirar',escena.cam.x);
   if(juego){
     camara.pinta(s);camara.revisa(s);P.fotograma(dt);
     if(s.stamp!==ultimaPista){const l=s.log.find(l=>l.kind);if(l&&l.n>ultimaPista)sound.cue(l.text.startsWith('¡Carga')?'shield':l.kind);ultimaPista=s.stamp;}
@@ -116,4 +118,4 @@ function fotograma(ahora){
 }
 escena.ajustar();aplicar();inicio();requestAnimationFrame(fotograma);
 const invitacion=location.hash.match(/^#mani=([a-z]{5,7})$/i)?.[1];if(invitacion){history.replaceState(null,'',location.pathname);compania(invitacion);}
-if(location.hash==='#qa')window.qa={v,P,escena,camara,hacer,ordenar,lead,mision,jugar,menu,get s(){return s;},get modal(){return P.modal;},get modo(){return modo;}};
+if(location.hash==='#qa')window.qa={v,P,escena,camara,ojos,hacer,ordenar,lead,mision,jugar,menu,get s(){return s;},get modal(){return P.modal;},get modo(){return modo;}};
