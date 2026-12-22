@@ -5795,5 +5795,33 @@
   "publicada": [
    "capturas/mapas/ruta-de-madrid.jpg"
   ]
+ },
+ "2026-12-22-2350-conversaciones-con-respuestas/interfaz-conversacion-respuesta.jpg": {
+  "sha": "cee598275df7780d54b048683bf35b1b0fd827cb",
+  "fecha": "2026-12-22T22:50:40.016Z",
+  "publicada": [
+   "capturas/interfaz/conversacion-respuesta.jpg"
+  ]
+ },
+ "2026-12-22-2350-conversaciones-con-respuestas/interfaz-conversacion.jpg": {
+  "sha": "0d2fd62a86b4d57464eddb15ce2cddb629c80c0e",
+  "fecha": "2026-12-22T22:50:39.965Z",
+  "publicada": [
+   "capturas/interfaz/conversacion.jpg"
+  ]
+ },
+ "2026-12-22-2350-conversaciones-con-respuestas/movil-conversacion-horizontal.jpg": {
+  "sha": "3fc359d8eda2d8d2cf877b9aba963a616c6dc0d8",
+  "fecha": "2026-12-22T22:50:40.105Z",
+  "publicada": [
+   "capturas/movil/conversacion-horizontal.jpg"
+  ]
+ },
+ "2026-12-22-2350-conversaciones-con-respuestas/movil-conversacion-vertical.jpg": {
+  "sha": "bc91c6fc1c0df3737f87609101f67dde0c287acf",
+  "fecha": "2026-12-22T22:50:40.061Z",
+  "publicada": [
+   "capturas/movil/conversacion-vertical.jpg"
+  ]
  }
 }

@@ -46,7 +46,7 @@ test('quien lleva un grupo puede pedirle que le siga y que vuelva',()=>{
   ordenar(s,'gente','volved');assert(!G.following(s));
 });
 test('en una misión solo se maneja a su grupo',()=>{const s=nueva('compas');const p=s.people.find(p=>p.b!=='batucada'&&p.role==='mani'&&able(p));assert.equal(ordenar(s,'controlar',p.id),false);assert.notEqual(s.ctrl,p.id);});
-test('hablar revela la historia y sube el activismo',()=>{const s=nueva('gatos');s.stage=1;const p=get(s,'monica'),v=p.activism;const a=lead(s);Object.assign(a,{x:p.x-.5,y:p.y,ox:p.x-.5,oy:p.y});for(const q of s.people)if(q!==p&&q!==a&&q.role==='mani')q.talkAt=s.time;assert(ordenar(s,'hablar'));for(let i=0;i<60&&!s.ev;i++)G.step(s);assert.equal(s.ev.k,'story');assert(p.activism>v);assert.equal(p.known,1);});
+test('hablar revela la historia y sube el activismo',()=>{const s=nueva('gatos');s.stage=1;const p=get(s,'monica'),v=p.activism;const a=lead(s);Object.assign(a,{x:p.x-.5,y:p.y,ox:p.x-.5,oy:p.y});for(const q of s.people)if(q!==p&&q!==a&&q.role==='mani')q.talkAt=s.time;assert(ordenar(s,'hablar'));for(let i=0;i<60&&!s.ev;i++)G.step(s);assert.equal(s.ev.k,'dialogo');assert(p.activism>v);assert.equal(p.known,1);});
 test('el motivo acertado convence más que el errado',()=>{
   const L=Object.keys(MOTIVES),r=[true,false].map(ok=>{const s=nueva('papel');const p=s.people.find(p=>p.role==='calle'),m=who(p.id).motive;s.ev={k:'argue',id:p.id,car:null};ordenar(s,'responder',ok?L.indexOf(m):L.findIndex(k=>k!==m));return p;});
   assert.equal(r[0].role,'mani');assert.equal(r[1].role,'calle');

@@ -14,6 +14,8 @@ import {GRITOS,chantsOf,obey,finishWave} from './gritos.js';
 import {deploy,walkTo,pace,copsStep,cutStep,openLine,startCharge,stopCharge,wound,rescue,witness} from './policia.js';
 import {actStep,poseAct} from './acciones.js';
 import {stage,stages,end,STAGES} from './etapas.js';
+import {empezar,responder} from './dialogo.js';
+import {conversacionDe} from './conversaciones.js';
 export const WINDOW=30;
 for(const L of Object.values(LEVELS))register(L.blocks);
 const defs=s=>LEVELS[s.level].blocks;
@@ -25,9 +27,9 @@ export const pandilla=grupo;
 export function person(id,x,y,role,b=null){
   const c=who(id),h=[...id].reduce((a,q)=>(a*31+q.charCodeAt(0))>>>0,7);
   return {id,name:c.name,b,role,kid:!!c.kid,x,y,ox:x,oy:y,hx:x,hy:y,dir:1,v:0,walk:h%63/10,h:h%997,jump:0,pose:'',stay:false,act:null,ord:'fila',tx:null,ty:null,sx:0,sy:0,
-    energy:72+h%26,fear:h%14,valor:c.valor,activism:c.activism,support:22+h%26,known:0,faced:false,items:[...c.items],cant:{},tag:'',raised:h%5<2,doubt:0,doubtWhy:'',hurt:false,helped:false,held:null,talkAt:-99,micro:0,fichado:false};
+    energy:72+h%26,fear:h%14,valor:c.valor,activism:c.activism,support:22+h%26,known:0,dicho:[],faced:false,items:[...c.items],cant:{},tag:'',raised:h%5<2,doubt:0,doubtWhy:'',hurt:false,helped:false,held:null,talkAt:-99,micro:0,fichado:false};
 }
-const KEEP=['activism','valor','known','faced','items','cant','tag','fichado','hurt','helped'];
+const KEEP=['activism','valor','known','dicho','faced','items','cant','tag','fichado','hurt','helped'];
 function remember(s,p){
   const c=who(p.id);if(p.known||p.faced||p.fichado||p.hurt||p.helped||p.activism!==c.activism||p.valor!==c.valor||p.items.join()!==c.items.join())s.mem[p.id]=Object.fromEntries(KEEP.map(k=>[k,p[k]]));
 }
@@ -160,7 +162,7 @@ export function interact(s,solo=''){
 }
 const talker=(s,t)=>t.k==='driver'?s.cars.find(c=>c.id===t.id):s.npcs.find(n=>n.id===t.id)||get(s,t.id);
 function finishTalk(s){
-  const {k,id}=s.talk,a=lead(s),p=talker(s,s.talk);s.talk=null;if(!p)return;p.talkAt=s.time;s.stats.talks++;
+  const {k,id}=s.talk,a=lead(s),p=talker(s,s.talk);s.talk=null;if(!p)return;const nueva=s.time-(p.talkAt??-99)>14;p.talkAt=s.time;s.stats.talks++;
   if(k==='dario'){p.given=true;dar(a,'panfleto');log(s,'Darío te pasa un taco de panfletos.','join');return;}
   if(k==='help'){p.helped=true;p.hurt=false;p.energy=Math.max(35,p.energy*.6);p.ord='fila';p.fear=20;s.stats.helped.push(p.id);bump(s,'ambient',3);deed(s,'cuidar');say(s,p,'Gracias por parar. Puedo andar.');log(s,a.name+' atiende a '+p.name+'.','join');return;}
   if((k==='calle'||k==='mani')&&esquiva(s,a,p))return;
@@ -170,11 +172,28 @@ function finishTalk(s){
     for(let i=2;i>0;i--){const j=Math.floor(rnd(s)*(i+1));[o[i],o[j]]=[o[j],o[i]];}s.ev={k:'calm',id,opts:o};return;
   }
   if(s.infil&&!s.infil.found&&p.b===LEVELS[s.level].infiltrado){s.ev={k:'charla',id};return;}
-  causa(s,p);
+  causa(s,p,nueva);
 }
-function causa(s,p){
-  p.activism=clamp(p.activism+(p.kid?2:9),0,100);p.fear=Math.max(0,p.fear-14);deed(s,'hablar');
-  if(p.known<3){p.known++;s.ev={k:'story',id:p.id,n:p.known};}else say(s,p,who(p.id).hint);
+function causa(s,p,nueva=true){
+  if(nueva){p.activism=clamp(p.activism+(p.kid?2:9),0,100);p.fear=Math.max(0,p.fear-14);}deed(s,'hablar');
+  p.known=Math.max(1,p.known);const c=conversacionDe(p);
+  if(!c){say(s,p,who(p.id).hint);return;}
+  s.ev={k:'dialogo',...empezar(c.id,p.id,{con:s.ctrl,dicho:p.dicho||[]})};p.dicho=[...s.ev.dicho];
+}
+function contestar(s,e,i,p){
+  const r=responder(e,i);if(!r)return;if(!p||!r.sigue){s.ev=null;return;}
+  const {cuenta,calma,valor,activa}=r.efecto;p.dicho=[...e.dicho];
+  p.known=Math.max(p.known,cuenta);p.fear=Math.max(0,p.fear-calma);p.valor=clamp(p.valor+valor,0,100);p.activism=clamp(p.activism+activa,0,100);
+}
+export function dejar(s){if(s.ev?.k!=='dialogo')return false;s.ev=null;return true;}
+export function conversar(s,id){
+  const a=lead(s),n=s.npcs.find(n=>n.id===id),c=s.cars.find(c=>c.id===id||c.who===id),p=get(s,id)||n||c;
+  if(!a||!p||p===a||s.ev||s.ended||a.act||a.held||a.hurt)return false;
+  if(p.held||p.hurt||id==='ferrer')return interact(s,id);
+  const k=n?id==='dario'&&!n.given?'dario':'':c?'driver':p.doubt>0?'calm':['calle','mani'].includes(p.role)?p.role:'';if(!k)return false;
+  if((k==='calle'||k==='driver')&&s.time-(p.talkAt??-9)<=6){if(k==='calle')say(s,p,'Déjame pensarlo un momento.');return false;}
+  if(a.pose==='dance')a.pose='';if(p.x!==a.x)a.dir=p.x>a.x?1:-1;
+  s.talk={k,id:p.id,t:0,dur:0};finishTalk(s);return !!s.ev;
 }
 export function answer(s,i){
   const e=s.ev,a=lead(s);if(!e)return;const p=e.id?get(s,e.id):null;
@@ -188,7 +207,8 @@ export function answer(s,i){
     const f=e.opts[i];if(!f)return;s.ev=null;p.talkAt=s.time;
     if(f===p.doubtWhy){if(!p.faced&&f===who(p.id).fear){p.faced=true;s.stats.faced.push(p.id);log(s,p.name+' mira su miedo de frente: '+FEARS[f].name.toLowerCase()+'.','join');}if(f==='tired')p.energy=clamp(p.energy+45,0,100);p.fear=0;p.valor=clamp(p.valor+6,0,100);p.doubt=0;p.known=Math.max(1,p.known);say(s,p,pick(s,REPLIES.thanks));bump(s,'ambient',3);deed(s,'calmar');}
     else {p.doubt=Math.max(6,p.doubt-4);say(s,p,pick(s,REPLIES.wrong));}
-  } else if(e.k==='story'||e.k==='brief')s.ev=null;
+  } else if(e.k==='dialogo')contestar(s,e,i,p);
+  else if(e.k==='brief')s.ev=null;
   else if(e.k==='charla'){if(charlar(s,e,i,p))causa(s,p);}
   else if(e.k==='pista')s.ev={k:'charla',id:e.id};
   else if(e.k==='cruce'){

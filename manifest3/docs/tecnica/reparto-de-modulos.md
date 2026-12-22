@@ -45,6 +45,7 @@ Cada archivo de `src` tiene un solo responsable, y las partes se hablan solo por
 | Prensa y redes | `prensa`, `redes`, `camara`, `portada`, `movil`, `prensa.css` | Fotos, directo, portada y móvil |
 | Multijugador y perfiles | Sus archivos nuevos | Transporte de órdenes y perfil |
 | IA de compañeros | `companeros`, `caracter`, `voces` | `companerosStep` e `intencion(s, id)` |
+| Diálogos | `dialogo`, `conversaciones`, `charlas-*`, `ficha-dialogo`, `dialogo.css` | `empezar`, `vista` y `responder`, que no dependen de la partida |
 | Mapas reales | `callejero`, `trazado`, `plano`, `ciudades`, `ciudad-*` y la carpeta `mapas` | Rutas sacadas de ciudades reales, con el campo opcional `via` |
 | Editor | `editor`, `formato`, `objetivos`, `biblioteca`, `editor.css` | Misiones y campañas como datos |
 
@@ -69,6 +70,8 @@ Cada archivo de `src` tiene un solo responsable, y las partes se hablan solo por
 | `gente` | `venid`, `volved` o `bailad` | Habla a su grupo |
 | `volver` | | La persona regresa a su bloque |
 | `hablar` | id de la persona, opcional | Habla con esa persona o con lo que devuelve `near(s)` |
+| `conversar` | id de la persona | Abre al momento la [conversación](../personas/conversaciones.md) con esa persona, sin caminar hasta ella |
+| `dejar` | | Cierra la conversación abierta |
 | `responder` | número de opción | Contesta al suceso abierto `s.ev` |
 | `llamar` | id de la llamada | Usa el móvil para pedir algo |
 | `saltar` | | Salta |
