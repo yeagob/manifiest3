@@ -9,7 +9,7 @@ import {prensaStep} from './prensa.js';
 import {redesStep} from './redes.js';
 import {LEVELS,ORDEN} from './levels.js';
 import {RUTAS,PRIZES,segAt,optOf,deviated} from './rutas.js';
-import {DT,VERSION,Y0,Y1,clamp,gap,rnd,pick,get,lead,block,column,total,kindOf,nameOf,mid,able,holds,has,lemaOf,log,say,bump,deed,edge,headMax,crowdNear,atHead,voice,LEN,mine,deMision,grupo,haySon,disturbio,llegada,dar,queda,suena} from './nucleo.js';
+import {DT,VERSION,Y0,Y1,ALREDEDOR,clamp,gap,rnd,pick,get,lead,block,column,total,kindOf,nameOf,mid,able,holds,has,lemaOf,log,say,bump,deed,edge,headMax,crowdNear,atHead,voice,LEN,mine,deMision,grupo,haySon,disturbio,llegada,dar,queda,suena} from './nucleo.js';
 import {GRITOS,chantsOf,obey,finishWave} from './gritos.js';
 import {deploy,walkTo,pace,copsStep,cutStep,openLine,startCharge,stopCharge,wound,rescue,witness} from './policia.js';
 import {actStep,poseAct} from './acciones.js';
@@ -147,7 +147,7 @@ function wavesStep(s,dt){
 }
 export function near(s,solo=''){
   const a=lead(s);if(!a||a.held||a.hurt)return null;
-  const best=(l,r,f)=>{let b=null,m=r;for(const p of l){if(p===a||solo&&p.id!==solo||!f(p))continue;const d=gap(a,p);if(d<m){m=d;b=p;}}return b;};
+  const best=(l,r,f)=>{let b=null,m=solo?ALREDEDOR:r;for(const p of l){if(p===a||solo&&p.id!==solo||!f(p))continue;const d=gap(a,p);if(d<m){m=d;b=p;}}return b;};
   let p=best(s.people,3.2,p=>p.held);if(p)return {k:'rescue',p,label:'Rodear a '+p.name};
   p=best(s.people,2.4,p=>p.hurt&&!p.helped&&p.role==='mani');if(p)return {k:'help',p,label:'Ayudar a '+p.name};
   p=best(s.people,2.6,p=>p.role==='mani'&&p.doubt>0);if(p)return {k:'calm',p,label:'Escuchar a '+p.name};
@@ -159,7 +159,7 @@ export function near(s,solo=''){
   return p?{k:'mani',p,label:'Hablar con '+p.name}:null;
 }
 export function interact(s,solo=''){
-  const n=near(s,solo)||near(s),a=lead(s);if(!n||s.ev||s.ended||s.talk||a.act)return false;
+  const n=near(s,solo),a=lead(s);if(!n||s.ev||s.ended||s.talk||a.act)return false;
   if(n.k==='pick')return recoger(s,a);
   if(n.k==='rescue'){if(rescue(s,n.p,a,false))deed(s,'rescate');return true;}
   if(n.k==='captain'){s.ev={k:'captain'};return true;}

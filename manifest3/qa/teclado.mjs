@@ -1,6 +1,7 @@
 import {launch,sleep} from './cdp.mjs';const p=await launch(1440,850),r=[],ok=(n,v,x='')=>r.push((v?'BIEN ':'MAL  ')+n+' '+x);
 try{await p.open(process.env.JUEGO||undefined);await sleep(900);await p.ev("qa.mision('leccion')");await sleep(500);await p.ev("qa.s.ev&&qa.P.accion('ans:0')");await sleep(1500);
 const X=()=>p.ev("qa.s.people.find(p=>p.id===qa.s.ctrl).x");const a=await X();await p.down('KeyA');await sleep(900);await p.up('KeyA');const b=await X();ok('A camina',b<a-1,a.toFixed(1)+' a '+b.toFixed(1));
+await p.tap('KeyE');await sleep(900);ok('E mira alrededor',await p.ev("qa.ojos.abierta&&!!qa.v.giro"));const T0=await p.ev('qa.s.tick');await sleep(200);ok('se para el tiempo',await p.ev('qa.s.tick')===T0);await p.tap('Escape');await sleep(500);ok('Esc vuelve a la calle',await p.ev("!qa.ojos.abierta&&!qa.v.giro&&!qa.modal"));
 await p.tap('KeyM');await sleep(200);ok('M mapa',await p.ev("document.querySelector('#mapa').classList.contains('abierto')"));await p.tap('Escape');await sleep(200);ok('Esc cierra mapa sin pausar',await p.ev("!document.querySelector('#mapa').classList.contains('abierto')&&!qa.modal"));
 await p.tap('KeyG');await sleep(200);ok('G pedir',await p.ev("!document.querySelector('#pedir').hidden"));await p.tap('KeyG');await p.tap('KeyC');await sleep(200);ok('C ficha',await p.ev("qa.modal==='ficha'"));await p.tap('Escape');await sleep(200);ok('Esc cierra',await p.ev("!qa.modal"));
 const id=await p.ev('qa.s.ctrl');await p.tap('KeyQ');await sleep(300);ok('Q cambia de una en una',await p.ev('qa.s.ctrl')!==id);

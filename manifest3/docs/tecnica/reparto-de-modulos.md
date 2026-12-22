@@ -42,6 +42,7 @@ Cada archivo de `src` tiene un solo responsable, y las partes se hablan solo por
 | Ciudad | `papeles`, `recortes`, `fachadas`, `singulares`, `comercios`, `edificios`, `calle`, `laminas-ciudad` | Edificios, locales, suelo y cielo, y su reparto por la calle |
 | WebGL | `gl`, `marcas`, `escena`, `giro`, `fondos` | La escena dibujada, la vista y la selección con el puntero |
 | Pantalla y móvil | `ui`, `index.html`, `style.css`, `pantalla`, `ficha`, `mapa`, `pancarta`, `control` | La interfaz y la entrada |
+| Primera persona | `alrededor`, `ojos`, `ojos.css` | Quién está cerca, qué se puede hacer con cada cual y la vista para elegirle |
 | Prensa y redes | `prensa`, `redes`, `camara`, `portada`, `movil`, `prensa.css` | Fotos, directo, portada y móvil |
 | Multijugador y perfiles | Sus archivos nuevos | Transporte de órdenes y perfil |
 | IA de compañeros | `companeros`, `caracter`, `voces` | `companerosStep` e `intencion(s, id)` |

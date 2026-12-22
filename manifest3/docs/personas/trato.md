@@ -1,9 +1,9 @@
 ---
 titulo: Trato
-resumen: A quién se puede llevar, por qué alguien no quiere o no puede hablar contigo y qué responde cada cual.
+resumen: Por qué alguien no quiere o no puede hablar contigo, quién está siempre disponible y qué responde cada cual.
 estado: hecho
 actualizado: 2026-12-22
-codigo: [src/trato.js, src/nucleo.js]
+codigo: [src/trato.js]
 skills: [ampliar-infiltrados]
 ---
 # Trato
@@ -14,7 +14,6 @@ Estás en: [Documentación de Manifiest](../INDICE.md) › [Personas](INDICE.md)
 
 **Contenido**
 
-- [Tu grupo y los demás](#tu-grupo-y-los-demás)
 - [Quién está siempre disponible](#quién-está-siempre-disponible)
 - [Motivos](#motivos)
 - [Límites](#límites)
@@ -23,15 +22,7 @@ Estás en: [Documentación de Manifiest](../INDICE.md) › [Personas](INDICE.md)
 
 <!-- navegacion:fin -->
 
-Mientras dura una charla, la otra persona te espera quieta.
-
-No todo el mundo está disponible. `trato(s, yo, persona)`, en `src/trato.js`, dice antes de acercarse si alguien va a hablar contigo, por qué no y con qué frase responde. La simulación lo aplica al hablar y la etiqueta de cada persona lo avisa antes.
-
-## Tu grupo y los demás
-
-Tu grupo es la gente que ha venido con la persona que manejas. Solo se lleva a alguien del grupo, y solo de ellos se ven el DNI y el móvil. Con el resto se habla, nada más. Lo dice `mine(s, persona)`, en `src/nucleo.js`.
-
-Hay dos excepciones, para que la partida no se atasque. Al saltar desde el mapa a otro bloque de la misión, se pasa a llevar a alguien de allí y su grupo es el tuyo. Y si no queda nadie disponible en tu grupo, sigue otra persona de la misión.
+No todo el mundo está disponible. `trato(s, yo, persona)`, en `src/trato.js`, dice antes de acercarse si alguien va a hablar contigo, por qué no y con qué frase responde. La simulación lo aplica al hablar y la etiqueta de cada persona y la [primera persona](../interfaz/primera-persona.md) lo avisan antes.
 
 ## Quién está siempre disponible
 

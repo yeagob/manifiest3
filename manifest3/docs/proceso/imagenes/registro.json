@@ -5796,162 +5796,69 @@
    "capturas/mapas/ruta-de-madrid.jpg"
   ]
  },
- "2026-12-22-2350-conversaciones-con-respuestas/interfaz-conversacion-respuesta.jpg": {
-  "sha": "cee598275df7780d54b048683bf35b1b0fd827cb",
-  "fecha": "2026-12-22T22:50:40.016Z",
+ "2026-12-22-2348-mirar-alrededor-en-primera-persona/interfaz-primera-persona-grupo-2.jpg": {
+  "sha": "98f56062c7cbbd0d287fe974e3dd7429ff8a6054",
+  "fecha": "2026-12-22T22:55:36.856Z",
   "publicada": [
-   "capturas/interfaz/conversacion-respuesta.jpg"
+   "capturas/interfaz/primera-persona-grupo.jpg"
   ]
  },
- "2026-12-22-2350-conversaciones-con-respuestas/interfaz-conversacion.jpg": {
-  "sha": "0d2fd62a86b4d57464eddb15ce2cddb629c80c0e",
-  "fecha": "2026-12-22T22:50:39.965Z",
+ "2026-12-22-2348-mirar-alrededor-en-primera-persona/interfaz-primera-persona-grupo.jpg": {
+  "sha": "e48f3d8b600ab6f87b6a6ffd32b73c139eff2a66",
+  "fecha": "2026-12-22T22:49:47.962Z",
   "publicada": [
-   "capturas/interfaz/conversacion.jpg"
+   "capturas/interfaz/primera-persona-grupo.jpg"
   ]
  },
- "2026-12-22-2350-conversaciones-con-respuestas/movil-conversacion-horizontal.jpg": {
-  "sha": "3fc359d8eda2d8d2cf877b9aba963a616c6dc0d8",
-  "fecha": "2026-12-22T22:50:40.105Z",
+ "2026-12-22-2348-mirar-alrededor-en-primera-persona/interfaz-primera-persona.jpg": {
+  "sha": "83d6ad89e1796ef4bced1efca5ad070656c06143",
+  "fecha": "2026-12-22T22:49:47.924Z",
   "publicada": [
-   "capturas/movil/conversacion-horizontal.jpg"
+   "capturas/interfaz/primera-persona.jpg"
   ]
  },
- "2026-12-22-2350-conversaciones-con-respuestas/movil-conversacion-vertical.jpg": {
-  "sha": "bc91c6fc1c0df3737f87609101f67dde0c287acf",
-  "fecha": "2026-12-22T22:50:40.061Z",
+ "2026-12-22-2348-mirar-alrededor-en-primera-persona/movil-primera-persona-2.jpg": {
+  "sha": "fe49dc654bfc20be1241a46f5e842f51b3593678",
+  "fecha": "2026-12-22T22:55:36.887Z",
   "publicada": [
-   "capturas/movil/conversacion-vertical.jpg"
+   "capturas/movil/primera-persona.jpg"
   ]
  },
- "2026-12-22-2354-asambleas-entre-manis/ancho-gatos-00.jpg": {
-  "sha": "5f10dc285b84f643d06c314e47099f86f6d0d775",
-  "fecha": "2026-12-22T22:55:40.161Z"
- },
- "2026-12-22-2354-asambleas-entre-manis/ancho-gatos-01.jpg": {
-  "sha": "9f5dc76fcc3c6df622ff656c66257457812acb90",
-  "fecha": "2026-12-22T22:55:40.188Z"
- },
- "2026-12-22-2354-asambleas-entre-manis/ancho-gatos-02.jpg": {
-  "sha": "7354e968b4a5f8113f355be1976201642363a396",
-  "fecha": "2026-12-22T22:55:40.215Z"
- },
- "2026-12-22-2354-asambleas-entre-manis/ancho-gatos-03.jpg": {
-  "sha": "eaf9c6d477052f10ad7ae60eeb121fbb3026d87c",
-  "fecha": "2026-12-22T22:55:40.242Z"
- },
- "2026-12-22-2354-asambleas-entre-manis/ancho-gatos-07.jpg": {
-  "sha": "d67122054f688199051ed787390dd35c9d76ee20",
-  "fecha": "2026-12-22T22:55:40.272Z"
- },
- "2026-12-22-2354-asambleas-entre-manis/ancho-gatos-16.jpg": {
-  "sha": "3a9e682ca1f0015fa6cc7433e07ef0572b2998ef",
-  "fecha": "2026-12-22T22:55:40.299Z"
- },
- "2026-12-22-2354-asambleas-entre-manis/ancho-gatos-26.jpg": {
-  "sha": "55a4dad7ba49204264c63f28cb7583b778ee6a3e",
-  "fecha": "2026-12-22T22:55:40.328Z"
- },
- "2026-12-22-2354-asambleas-entre-manis/hor-gatos-00.jpg": {
-  "sha": "00acebbd0740b5fc15f01af25398b83a61d4b357",
-  "fecha": "2026-12-22T22:55:39.969Z"
- },
- "2026-12-22-2354-asambleas-entre-manis/hor-gatos-01.jpg": {
-  "sha": "2556ddb90de1c259d97447636832c7153a1af66a",
-  "fecha": "2026-12-22T22:55:39.998Z"
- },
- "2026-12-22-2354-asambleas-entre-manis/hor-gatos-02.jpg": {
-  "sha": "ce36044f9cfe5a610b8420063823aa5e11433c7f",
-  "fecha": "2026-12-22T22:55:40.026Z"
- },
- "2026-12-22-2354-asambleas-entre-manis/hor-gatos-03.jpg": {
-  "sha": "64a4a659dd2b0f46767868a313eac6abca887a4e",
-  "fecha": "2026-12-22T22:55:40.055Z"
- },
- "2026-12-22-2354-asambleas-entre-manis/hor-gatos-07.jpg": {
-  "sha": "402a566c57eb872a45edf84c594da51212f146a8",
-  "fecha": "2026-12-22T22:55:40.078Z"
- },
- "2026-12-22-2354-asambleas-entre-manis/hor-gatos-16.jpg": {
-  "sha": "2227b458307aa998969151b274054c5c19e1103e",
-  "fecha": "2026-12-22T22:55:40.106Z",
+ "2026-12-22-2348-mirar-alrededor-en-primera-persona/movil-primera-persona-horizontal-2.jpg": {
+  "sha": "78b0d8926b88110f1fc594ab048b5a4fcc1db7d1",
+  "fecha": "2026-12-22T22:55:36.922Z",
   "publicada": [
-   "capturas/movil/asamblea-horizontal.jpg"
+   "capturas/movil/primera-persona-horizontal.jpg"
   ]
  },
- "2026-12-22-2354-asambleas-entre-manis/hor-gatos-26.jpg": {
-  "sha": "503a018b06045366fa80691283565e1815995ee0",
-  "fecha": "2026-12-22T22:55:40.134Z"
- },
- "2026-12-22-2354-asambleas-entre-manis/pc-gatos-00.jpg": {
-  "sha": "d11678892e9c11aeb02ed52294f9b74d1f28189b",
-  "fecha": "2026-12-22T22:55:39.610Z"
- },
- "2026-12-22-2354-asambleas-entre-manis/pc-gatos-01.jpg": {
-  "sha": "d478d438913fd9e9b10ef5b3dbf0212506f9288a",
-  "fecha": "2026-12-22T22:55:39.638Z"
- },
- "2026-12-22-2354-asambleas-entre-manis/pc-gatos-02.jpg": {
-  "sha": "0ba5ce59089f208da7f9db85be28c81527fb55c6",
-  "fecha": "2026-12-22T22:55:39.665Z"
- },
- "2026-12-22-2354-asambleas-entre-manis/pc-gatos-03.jpg": {
-  "sha": "1d5f8d297c33c1b29b0b830118e73703c8196ac9",
-  "fecha": "2026-12-22T22:55:39.690Z",
+ "2026-12-22-2348-mirar-alrededor-en-primera-persona/movil-primera-persona-horizontal.jpg": {
+  "sha": "bc3584e0949e8228f90d1a178e6f047386656871",
+  "fecha": "2026-12-22T22:49:48.040Z",
   "publicada": [
-   "capturas/historia/transicion-puerta-a-puerta.jpg"
+   "capturas/movil/primera-persona-horizontal.jpg"
   ]
  },
- "2026-12-22-2354-asambleas-entre-manis/pc-gatos-07.jpg": {
-  "sha": "18406f68fb3bf7d26e683bc2f9375b44dc550e17",
-  "fecha": "2026-12-22T22:55:39.717Z",
+ "2026-12-22-2348-mirar-alrededor-en-primera-persona/movil-primera-persona.jpg": {
+  "sha": "2ac517f79cb7573fc1058e79f14e31a3fa7b699b",
+  "fecha": "2026-12-22T22:49:48.000Z",
   "publicada": [
-   "capturas/historia/asamblea-responder.jpg"
+   "capturas/movil/primera-persona.jpg"
   ]
  },
- "2026-12-22-2354-asambleas-entre-manis/pc-gatos-16.jpg": {
-  "sha": "43d5920bf0274708f245e78bd80ab2a5efb53310",
-  "fecha": "2026-12-22T22:55:39.743Z",
-  "publicada": [
-   "capturas/historia/asamblea-pizarra.jpg"
-  ]
+ "2026-12-22-2348-mirar-alrededor-en-primera-persona/todo-en-primera-persona-adelante.jpg": {
+  "sha": "25ee8e611e9baf52210d7df2cbb42651d48c153e",
+  "fecha": "2026-12-22T22:49:48.168Z"
  },
- "2026-12-22-2354-asambleas-entre-manis/pc-gatos-26.jpg": {
-  "sha": "dd3f5ed4cd7b7d86a7a6138968979d811acc6afb",
-  "fecha": "2026-12-22T22:55:39.770Z",
-  "publicada": [
-   "capturas/historia/transicion-solar.jpg"
-  ]
+ "2026-12-22-2348-mirar-alrededor-en-primera-persona/todo-en-primera-persona-caminando.jpg": {
+  "sha": "336056bd5172bdf0bcab076d0f01fc17846f8675",
+  "fecha": "2026-12-22T22:49:48.207Z"
  },
- "2026-12-22-2354-asambleas-entre-manis/vert-gatos-00.jpg": {
-  "sha": "16f2f0c7f53f4b6d4f3bf083f0ad8be637fa0678",
-  "fecha": "2026-12-22T22:55:39.795Z"
+ "2026-12-22-2348-mirar-alrededor-en-primera-persona/todo-en-primera-persona-la-mani-viene.jpg": {
+  "sha": "ee52205ddcfa1e4ffb85d3dceae2dbd13713cc49",
+  "fecha": "2026-12-22T22:49:48.248Z"
  },
- "2026-12-22-2354-asambleas-entre-manis/vert-gatos-01.jpg": {
-  "sha": "8d820c9717ca5232d78edb1acb05779db585e0ac",
-  "fecha": "2026-12-22T22:55:39.819Z"
- },
- "2026-12-22-2354-asambleas-entre-manis/vert-gatos-02.jpg": {
-  "sha": "1a73f4f2b5b04d28627e1b5e1175f2320f0079fa",
-  "fecha": "2026-12-22T22:55:39.843Z"
- },
- "2026-12-22-2354-asambleas-entre-manis/vert-gatos-03.jpg": {
-  "sha": "989cad2a731638543798d927ab0b540beb9e3aa6",
-  "fecha": "2026-12-22T22:55:39.866Z"
- },
- "2026-12-22-2354-asambleas-entre-manis/vert-gatos-07.jpg": {
-  "sha": "03615cb23d958a07659d18de6be7037e28ce8086",
-  "fecha": "2026-12-22T22:55:39.890Z",
-  "publicada": [
-   "capturas/movil/asamblea-vertical.jpg"
-  ]
- },
- "2026-12-22-2354-asambleas-entre-manis/vert-gatos-16.jpg": {
-  "sha": "9c9d53e1fa1add9d1df3f4def306a7152a3fccd1",
-  "fecha": "2026-12-22T22:55:39.913Z"
- },
- "2026-12-22-2354-asambleas-entre-manis/vert-gatos-26.jpg": {
-  "sha": "276182e8446093a6c81c5ce1b00ac34134a48e04",
-  "fecha": "2026-12-22T22:55:39.939Z"
+ "2026-12-22-2348-mirar-alrededor-en-primera-persona/todo-en-primera-persona-tercera.jpg": {
+  "sha": "1bedfccf2db586e23f3b912dd9eddd8bde4aa465",
+  "fecha": "2026-12-22T22:49:48.128Z"
  }
 }

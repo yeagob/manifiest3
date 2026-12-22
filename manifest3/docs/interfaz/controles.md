@@ -30,15 +30,13 @@ Se selecciona y se maneja a una sola persona. Todo lo que hace el ratón se pued
 | Caminar | Tocar el suelo | Clic en el suelo |
 | Correr | Tocar dos veces el suelo | Doble clic |
 | Ver quién es alguien | Tocarle | Pasar por encima, o clic para tener sus botones |
-| Manejar a alguien de tu grupo | Tocarle dos veces, o «Manejar a…» | Doble clic, o «Manejar a…» |
+| Llevar a alguien de tu grupo | Tocarle dos veces, o «Llevar» | Doble clic, o «Llevar» |
+| Hablar con alguien de alrededor | «Hablar», y elegirle en [primera persona](primera-persona.md) | Igual |
 | Mirar otra parte de la calle | Arrastrar | Arrastrar |
 | Acercar o alejar | Pellizcar | Rueda |
 | Dar algo a alguien de tu gente | Arrastrar el objeto desde la tarjeta hasta esa persona, y confirmarlo | Igual |
 | Leer la pancarta | Tocarla | Pasar por encima |
-| Cerrar lo que esté abierto | Tocar fuera | Clic fuera, o Escape |
 | Ampliar el mapa | Tocarlo | Pasar por encima, o clic |
-
-Con algo abierto, el primer clic en la calle solo lo cierra: no hace caminar. Tocar a otra persona sí la elige directamente.
 
 Al mirar a otro lado aparece un botón para volver con quien se maneja. La cámara no pasa de 24 metros por segundo al arrastrar; para ir lejos se salta desde el [mapa](mapa.md).
 
@@ -47,12 +45,12 @@ Al mirar a otro lado aparece un botón para volver con quien se maneja. La cáma
 | Tecla | Qué hace |
 |---|---|
 | WASD o flechas, con Mayúsculas para correr | Caminar |
-| E | Hablar o ayudar a quien está cerca |
-| 1 a 9 · Esc | En una conversación, elegir respuesta y dejarla |
+| E | [Mirar alrededor](primera-persona.md) y elegir con quién hablar o a quién ayudar |
+| X | Coger lo que haya en el suelo |
 | 1, 2, 3 | Las acciones de abajo |
 | G | Pedir |
 | F | Que venga o vuelva el grupo |
-| Q | Manejar a la siguiente persona del grupo |
+| Q | Llevar a la siguiente persona del grupo |
 | R | Volver al bloque |
 | C | DNI de quien se maneja |
 | M | Mapa |

@@ -10,8 +10,9 @@ const CONSIGNA=G('Pulsa «Pedir» y elige una consigna. Repite la misma hasta qu
 export const GUIAS={
   gatos:{
     andar:G('Pulsa en el suelo, junto a Mónica. También se camina con A, D, W y S.','Toca el suelo, junto a Mónica.',[],()=>'monica'),
-    hablar:G('Pulsa el botón «Hablar» o la tecla E.','Toca el botón «Hablar».',['hablar'],()=>'monica'),
+
     llevar:G('Mónica ha venido contigo: puedes ser cualquiera de las dos. Pulsa sobre ella y elige «Manejar a Mónica», o usa la tecla Q.','Mónica ha venido contigo: puedes ser cualquiera de las dos. Tócala y elige «Manejar a Mónica».',['llevar:'],s=>s.ctrl==='monica'?'eli':'monica'),
+    hablar:G('Pulsa «Hablar» o la tecla E. Verás la calle con tus ojos: elige a Mónica.','Toca «Hablar». Verás la calle con tus ojos: elige a Mónica.',['hablar'],()=>'monica'),
     vamos:VAMOS,
     llegar:G('Caminas con los demás sin pulsar nada. Arrastra la calle para mirar alrededor.','Caminas con los demás sin tocar nada. Arrastra la calle con el dedo para mirar alrededor.'),
     cantar:G('Pulsa «Pedir» y elige qué vais a cantar.','Toca «Pedir» y elige qué vais a cantar.',['pedir','grito:consigna']),
