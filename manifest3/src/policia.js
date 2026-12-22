@@ -1,5 +1,5 @@
 import {LEVELS} from './levels.js';
-import {rnd,clamp,gap,get,block,column,log,bump,able,holds,LEN} from './nucleo.js';
+import {rnd,clamp,gap,get,block,column,log,bump,able,holds,LEN,suena} from './nucleo.js';
 import {soltar} from './inventario.js';
 const POST=4.6;
 const cop=(id,mode,x,y,o={})=>({id,mode,base:mode,x,y,hx:x,hy:y,ox:x,oy:y,dir:-1,v:0,walk:0,cool:0,t:0,target:null,calm:false,...o});
@@ -47,14 +47,14 @@ export function startCharge(s,dur=13,scripted=false){
   if(s.charge)return;
   const at=clamp(scripted?block(s,'cabeza').x:s.eye,-900,LEN(s)),l=s.cops.filter(c=>c.base!=='linea').sort((a,b)=>Math.abs(a.x-at)-Math.abs(b.x-at)).slice(0,scripted?16:12);
   l.forEach((c,i)=>{if(Math.abs(c.x-at)>19){c.x=c.ox=at+17+(i%4);c.y=c.oy=.8+(i%9)*.55;}c.mode='carga';c.target=null;c.t=0;c.calm=false;});
-  s.charge={t:0,dur,scripted,sat:0,x:at};s.flags.charge=true;log(s,'¡Carga policial!','bad');
+  s.charge={t:0,dur,scripted,sat:0,x:at};s.flags.charge=true;suena(s,'shield',at+6);log(s,'¡Carga policial!','bad');
 }
 export function stopCharge(s,why){
   s.charge=null;s.tension=Math.min(s.tension,40);s.cops.forEach(c=>{if(c.mode==='carga'){c.mode=c.base;c.cool=8;}});log(s,why,'goal');
 }
 export function wound(s,p){
   if(p.hurt||p.kid||p.role!=='mani')return;
-  p.hurt=true;p.pose='';p.act=null;p.raised=false;p.held=null;p.jump=0;p.ord='solo';p.tx=null;s.stats.hurt.push(p.id);
+  p.hurt=true;p.pose='';p.act=null;p.raised=false;p.held=null;p.jump=0;p.ord='solo';p.tx=null;s.stats.hurt.push(p.id);suena(s,'caida',p.x);
   bump(s,'media',3*(s.live?2:1));bump(s,'ambient',-3);log(s,p.name+' ha caído.','bad');
 }
 export function copsStep(s,dt,near){

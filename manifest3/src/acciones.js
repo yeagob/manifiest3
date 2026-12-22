@@ -1,7 +1,7 @@
 
 import {who} from './gente.js';
 import {LEVELS,GRAFFITI} from './levels.js';
-import {rnd,clamp,gap,block,mid,holds,has,able,isActivist,log,say,bump,deed,nearTruck,crowdNear,gastar} from './nucleo.js';
+import {rnd,clamp,gap,block,mid,holds,has,able,isActivist,log,say,bump,deed,nearTruck,crowdNear,gastar,suena} from './nucleo.js';
 import {ACC_PRENSA} from './prensa.js';
 import {ACC_OBJETOS} from './inventario.js';
 import {witness,openLine,chase} from './policia.js';
@@ -85,6 +85,7 @@ export function act(s,id,p){
   const a=accion(id);if(!a||s.ev||s.ended||!able(p)||p.act||s.talk||!a.who(s,p))return false;
   const why=!a.live?.(s,p)&&a.can?.(s,p);if(why){log(s,why+'.','');return false;}
   if(p.pose==='dance'&&id!=='bailar')p.pose='';
+  if(!a.live?.(s,p))suena(s,id,p.x);
   a.start?.(s,p);p.act={k:id,t:0,dur:a.dur};return true;
 }
 export function actStep(s,p,dt){

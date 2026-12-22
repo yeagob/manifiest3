@@ -9,7 +9,7 @@ import {prensaStep} from './prensa.js';
 import {redesStep} from './redes.js';
 import {LEVELS,ORDEN} from './levels.js';
 import {RUTAS,PRIZES,segAt,optOf,deviated} from './rutas.js';
-import {DT,VERSION,Y0,Y1,clamp,gap,rnd,pick,get,lead,block,column,total,kindOf,nameOf,mid,able,holds,has,lemaOf,log,say,bump,deed,edge,headMax,crowdNear,atHead,voice,LEN,mine,grupo,dar,queda} from './nucleo.js';
+import {DT,VERSION,Y0,Y1,clamp,gap,rnd,pick,get,lead,block,column,total,kindOf,nameOf,mid,able,holds,has,lemaOf,log,say,bump,deed,edge,headMax,crowdNear,atHead,voice,LEN,mine,grupo,dar,queda,suena} from './nucleo.js';
 import {GRITOS,chantsOf,obey,finishWave} from './gritos.js';
 import {deploy,walkTo,pace,copsStep,cutStep,openLine,startCharge,stopCharge,wound,rescue,witness} from './policia.js';
 import {actStep,poseAct} from './acciones.js';
@@ -127,7 +127,7 @@ export const following=s=>{const a=lead(s);return !!a&&pandilla(a).some(i=>get(s
 export function grito(s,k,n=-1){
   const a=lead(s),g=GRITOS.find(g=>g.id===k);if(!a||!g||!able(a)||s.ev||s.ended||s.voiceT>0)return false;
   const b=block(s,a.b),l=chantsOf(s,b);let ch='';if(k==='consigna'){const now=l.indexOf(b.chant);ch=l[n>=0?n%l.length:(now+1)%l.length];}
-  s.voiceT=2;say(s,a,ch||g.say,2.4);s.waves.push({k,ch,x:a.x,y:a.y,r:0,max:voice(s,a),n:0,head:atHead(s,a),done:[]});a.energy=Math.max(4,a.energy-2);return true;
+  s.voiceT=2;say(s,a,ch||g.say,2.4);suena(s,'grito',a.x,ch||g.say);s.waves.push({k,ch,x:a.x,y:a.y,r:0,max:voice(s,a),n:0,head:atHead(s,a),done:[]});a.energy=Math.max(4,a.energy-2);return true;
 }
 function wavesStep(s,dt){
   for(const w of s.waves){
@@ -325,7 +325,7 @@ function carsStep(s,dt){
 function streetStep(s,dt){
   for(const q of s.shows){q.t+=dt;for(const p of s.people)if(p.role==='mani'&&Math.abs(p.x-q.x)<q.r+4)p.energy=clamp(p.energy+dt*1.2,0,100);}s.shows=s.shows.filter(q=>q.t<q.dur&&block(s,q.b).act);
   for(const o of s.objects)if(o.fire>0){o.fire-=dt;if(o.fire<=0){o.fire=0;o.dead=true;}}
-  for(const k of s.stones){k.t+=dt/.75;k.x=k.x0+(k.tx-k.x0)*k.t;k.y=k.y0+(k.ty-k.y0)*k.t;if(k.t>=1&&k.local!==undefined)romperLocal(s,k.by,s.locales[k.local]);else if(k.t>=1){bump(s,'tension',k.who?15:6);bump(s,'media',3);const p=get(s,k.by);if(p){if(k.who)log(s,'La piedra golpea un escudo.','bad');witness(s,p,28);}}}s.stones=s.stones.filter(k=>k.t<1);
+  for(const k of s.stones){k.t+=dt/.75;k.x=k.x0+(k.tx-k.x0)*k.t;k.y=k.y0+(k.ty-k.y0)*k.t;if(k.t>=1&&k.local!==undefined)romperLocal(s,k.by,s.locales[k.local]);else if(k.t>=1){bump(s,'tension',k.who?15:6);bump(s,'media',3);const p=get(s,k.by);if(p){suena(s,'impacto',k.x);if(k.who)log(s,'La piedra golpea un escudo.','bad');witness(s,p,28);}}}s.stones=s.stones.filter(k=>k.t<1);
   for(const n of s.npcs){if(n.tx!==undefined)walkTo(n,n.tx,n.ty,1.6,dt);pace(n,dt);if(!n.v)n.dir=-1;}
   localesStep(s,dt);redesStep(s,dt,enlist);
 }

@@ -23,7 +23,8 @@ Se añade a `ACCIONES`, en `src/acciones.js`.
 1. Solo se muestran tres acciones: haz `who` estricto para no tapar otras.
 2. Toda ventaja fuerte tiene un coste en tensión, energía, objetos o apoyo del barrio.
 3. Apunta el hecho con `deed(s,id)` y añádelo a `DEEDS`, en `src/nucleo.js`.
-4. El azar sale siempre de `rnd(s)`. Con `Math.random` se rompen las partidas guardadas.
+4. Ponle sonido: una fila con su `id` en `EVENTOS`, como explica la skill `ampliar-sonido`. Sin ella fallan las pruebas.
+5. El azar sale siempre de `rnd(s)`. Con `Math.random` se rompen las partidas guardadas.
 
 ## Un grito
 

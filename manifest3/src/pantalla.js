@@ -55,7 +55,7 @@ export function makePantalla({scene,estado,hacer,v,menu=()=>{},sonar=()=>{},cama
       case 'hablar':hacer('hablar');break;
       case 'hacer':pedir=false;if(q==='foto'&&camara){if(modal)cerrar();control.quieto();camara.abre(s);}else hacer('accion',q);break;
       case 'pedir':pedir=!pedir;break;
-      case 'grito':pedir=false;hacer('grito',u,w===undefined?-1:+w);sonar('shout');break;
+      case 'grito':pedir=false;hacer('grito',u,w===undefined?-1:+w);break;
       case 'gente':pedir=false;hacer('gente',q);break;
       case 'volver':control.quieto();hacer('volver');break;
       case 'mapa':mapa(!mapaAbierto);fijo=mapaAbierto;break;
