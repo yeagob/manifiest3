@@ -20,6 +20,11 @@ try{
       const l=await p.ev(`MAPA.viaDe(RUTAS.grande,['taller',...'${ruta}'.split(','),'plaza']).cruces.filter(c=>c.lado!=='frente')`),c=l.find(c=>c.name===calle)||l[1];console.log(n+': '+c.x+' '+c.name+' '+c.ang+'º '+c.w+' m');await escena(c.x,n,ruta);
     }
   }
+  if(solo==='todo'||solo==='sitio'){
+    await p.ev("qa.mision('grande')");await sleep(1000);const x=await p.ev("RUTAS.grande[2].opts[0].via.calles.sort((a,b)=>b.to-b.x-a.to+a.x)[0].x+22");
+    await escena(x,'calle-descrita','instituto,avenida',30);exige('la calle se dibuja con lo descrito',await p.ev("RUTAS.grande.every(g=>g.opts.every(o=>o.via.calles.every(c=>c.name==='Calle sin nombre'||c.name==='Plaza'||c.edificios)))"));
+    await p.ev("RUTAS.grande.forEach(g=>g.opts.forEach(o=>o.via.calles.forEach(c=>{delete c.edificios;delete c.tonos;delete c.tiendas;})))");await escena(x,'calle-sin-describir','instituto,avenida',30);
+  }
   if(solo==='todo'||solo==='plano'){
     const monta=async()=>{await p.ev("(()=>{document.body.innerHTML='<div id=\"caja\" style=\"padding:20px;background:#e9dcb6;min-height:100vh;box-sizing:border-box\"></div>';document.body.style.overflow='auto';window.ULT=undefined;window.PL=MAPA.crearPlano(document.querySelector('#caja'),{alCambiar:m=>{window.ULT=m;}});})()");await sleep(300);};
     const en=(x,y)=>p.ev(`(()=>{const r=document.querySelector('.lienzo').getBoundingClientRect();return [r.x+r.width*${x},r.y+r.height*${y}]})()`),boton=async a=>{const r=await p.ev(`(()=>{const b=document.querySelector('[data-p=${a}]');if(!b||b.disabled)return null;const r=b.getBoundingClientRect();return [r.x+r.width/2,r.y+r.height/2]})()`);if(!r)throw Error('Sin botón '+a);await p.click(...r);await sleep(150);};

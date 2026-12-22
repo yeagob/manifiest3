@@ -67,14 +67,14 @@ export function crearCalle(G,q,arbol){
       const f=fijos[0];if(f&&x>=f.x-.01){fijos.shift();if(f.k==='hueco'){f.c.x0=x;f.c.x1=Math.max(x+2.4,f.fin);f.c.n=lotes.length;x=f.c.x1;continue;}const e=f.e||FS;lotes.push({...f,seed:f.local?f.local.id*37+11:i*37+11,h:f.local?altura(f.x)+f.local.id%3:f.h,e,x1:f.x+f.w*e,theme:tramoEn(f.x).theme,o:f.o||{}});x=f.x+f.w*e+.1;continue;}
       const n=Math.round(x*10),r=seeded(Math.abs(n)*17+3),t=tramoEn(x),solar=t.id==='solar',plaza=t.id==='plaza',[bajo,alto]=RITMO[(Math.floor(x/19)%RITMO.length+RITMO.length)%RITMO.length];
       let w=(alto>13?6.4:5)+r()*4;if(f&&x+(w+3.4)*FS>f.x){const q=(f.x-x)/FS;w=q<11?q:q/2;if(w<2.2){if(f.k==='hueco')f.x=x;else x=f.x;continue;}}
-      const c=via?.calles.find(c=>x>=c.x&&x<c.to),pisos=c&&Math.max(2,c.plantas+[-3,-1,0,0,1,-2][Math.floor(r()*6)]),h=pisos&&!solar&&!plaza?Math.min(17,3.6+2.1*(pisos-1)+r()*.8):solar?6+r()*4:plaza?6.5+r()*6:bajo+r()*(alto-bajo),o=solar||r()>.86?{shop:false}:t.id==='mercado'||t.id==='papel'?{awning:true}:{};if(c&&!solar)o.tipo=PORTE[c.tipo]?.[Math.floor(r()*5)];
+      const c=via?.calles.find(c=>x>=c.x&&x<c.to),pisos=c&&Math.max(2,c.plantas+[-3,-1,0,0,1,-2][Math.floor(r()*6)]),h=pisos&&!solar&&!plaza?Math.min(17,3.6+2.1*(pisos-1)+r()*.8):solar?6+r()*4:plaza?6.5+r()*6:bajo+r()*(alto-bajo),o=solar||r()>.86?{shop:false}:t.id==='mercado'||t.id==='papel'?{awning:true}:{};if(c&&!solar){const e=c.edificios||PORTE[c.tipo],z=r(),q=seeded(Math.abs(n)*31+17),a=q(),b=Math.floor(q()*(c.tiendas?.length+3));o.tipo=e?.[Math.floor(z*(c.edificios?.length||5))];if(c.tonos)o.tono=c.tonos[Math.floor(a*c.tonos.length)];if(c.tiendas?.[b]&&o.shop!==false)o.tienda=c.tiendas[b];}
       lotes.push({x,k:'casa',w:Math.round(w*20)/20,h:Math.round(h*20)/20,seed:Math.abs(n)%997,e:FS,x1:x+w*FS,theme:t.theme,o});x+=w*FS+(solar&&i%3===0?1.4:-.03);i++;
     }
     cruces=cruces.filter(c=>c.x1);const casa=l=>l?.k==='casa'&&!l.o.name;
     for(const c of via?.calles||[]){const l=c.name!=='Calle sin nombre'&&lotes.find(l=>casa(l)&&l.x>=c.x-1&&l.x1<c.to+2&&!l.o.calle);if(l)l.o.calle=c.name;}
     for(const c of cruces){const l=[lotes[c.n-1],lotes[c.n]].find(casa);if(l&&c.name)l.o.calle=c.name;}
     for(const c of cruces){const v=lotes.slice(Math.max(0,c.n-5),c.n+5).filter(casa),q=v.filter(l=>!l.o.calle);c.vecinas=q.length>1?q:v;}
-    for(const l of lotes)l.clave=l.local?claveLocal(l):l.k+l.seed+'.'+l.w+'.'+l.h+l.theme+(l.o.name||'')+(l.o.shop===false?'s':'')+(l.o.awning?'t':'')+(l.o.tipo||'')+(l.o.calle||'')+(l.o.hito||'');
+    for(const l of lotes)l.clave=l.local?claveLocal(l):l.k+l.seed+'.'+l.w+'.'+l.h+l.theme+(l.o.name||'')+(l.o.shop===false?'s':'')+(l.o.awning?'t':'')+(l.o.tipo||'')+(l.o.tono||'')+(l.o.tienda||'')+(l.o.calle||'')+(l.o.hito||'');
   }
   const obra=l=>{const t=THEMES[l.theme];return l.k==='hito'?HITOS[l.o.hito].haz(t,{name:l.o.name}):l.k==='imprenta'?imprenta(t):l.k==='ministerio'?ministerio():l.k==='villa'?villa():l.k==='muro'?muro(l.w,l.art):l.k==='local'?local(l.seed,l.w,l.h,t,{...l.local,name:nombreLocal(l.local),estado:estadoLocal(l.local)}):casa(l.seed,l.w,l.h,t,l.o);};
   function soltar(clave){const p=listas.get(clave);listas.delete(clave);const k=p.tex.w+'x'+p.tex.h;libres.has(k)?libres.get(k).push(p.tex):libres.set(k,[p.tex]);}

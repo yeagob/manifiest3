@@ -26,6 +26,8 @@ Estás en: [Documentación de Manifiest](../../INDICE.md) › [Arte](../INDICE.m
 - [Elegir Madrid o Barcelona en el editor](#elegir-madrid-o-barcelona-en-el-editor)
 - [El recorrido de Cuatro gatos](#el-recorrido-de-cuatro-gatos)
 - [El recorrido de El compás](#el-recorrido-de-el-compás)
+- [La misma calle, sin describir y descrita](#la-misma-calle-sin-describir-y-descrita)
+- [Describir el sitio desde el editor](#describir-el-sitio-desde-el-editor)
 - [Relacionado](#relacionado)
 
 <!-- navegacion:fin -->
@@ -109,6 +111,18 @@ Las calles son las de València y los nombres, los de San Telmo.
 ![La batucada en la calle, con el plano arriba a la derecha](../../capturas/mapas/jugando-compas.jpg)
 
 ![El mapa ampliado de El compás](../../capturas/mapas/mapa-compas.jpg)
+
+## La misma calle, sin describir y descrita
+
+![Una calle de la mani final con las casas elegidas solo por su anchura](../../capturas/mapas/calle-sin-describir.jpg)
+
+![La misma calle con los edificios, colores y tiendas que describe Gemini](../../capturas/mapas/calle-descrita.jpg)
+
+## Describir el sitio desde el editor
+
+![El mapa de Madrid con la ruta marcada y el resumen de sus calles](../../capturas/mapas/describir-el-sitio.jpg)
+
+![Lo mismo en tamaño de móvil](../../capturas/mapas/describir-el-sitio-movil.jpg)
 
 ## Relacionado
 

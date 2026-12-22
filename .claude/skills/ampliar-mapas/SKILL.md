@@ -1,6 +1,6 @@
 ---
 name: ampliar-mapas
-description: Cómo añadir a Manifiest una ciudad o un pueblo real y marcar en él rutas con sentido que generen el nivel. Úsala al tocar src/callejero.js, src/trazado.js, src/plano.js, src/ciudades.js o la carpeta mapas, y siempre que se pida que una misión ocurra en un lugar real.
+description: Cómo añadir a Manifiest una ciudad o un pueblo real y marcar en él rutas con sentido que generen el nivel. Úsala al tocar src/callejero.js, src/trazado.js, src/plano.js, src/ciudades.js, src/sitio.js, src/sitios.js o la carpeta mapas, y siempre que se pida que una misión ocurra en un lugar real.
 ---
 
 # Ampliar mapas
@@ -13,7 +13,8 @@ Todas las órdenes se ejecutan desde `D:\Projects\Manifiest 2\manifest3`. El có
 2. Añádela a `mapas/ciudades.json` con `nombre`, `sur`, `oeste`, `norte` y `este`. El nombre, como lo escriben allí.
 3. Ejecuta `node mapas/traer.mjs <id>` una sola vez. Crea `src/ciudad-<id>.js`. Si el servidor falla, espera unos minutos y repite, sin bucles seguidos. `OVERPASS` permite indicar otro servidor.
 4. Impórtala en `src/ciudades.js` y añádela a `CIUDADES`. Con eso aparece en el editor.
-5. `node --test tests/mapas.test.js` prueba rutas al azar en todas las ciudades.
+5. Describe sus calles con `node mapas/describir.mjs <id>`. Una llamada por ciudad y nunca en bucle. Lee antes `docs/mundo/describir-un-sitio.md`.
+6. `node --test tests/mapas.test.js` prueba rutas al azar en todas las ciudades.
 
 ## Marcar una ruta para una misión
 
@@ -29,13 +30,14 @@ Todas las órdenes se ejecutan desde `D:\Projects\Manifiest 2\manifest3`. El có
 
 ## Lo que no se puede hacer
 
+- Llevar `/api/sitio` a `api/` ni la clave de Gemini al juego.
 - Copiar o calcar Street View o Google Maps. Sus condiciones prohíben crear contenido a partir de ellos.
 - Llamar al servidor público de OpenStreetMap desde el juego o el editor. Solo se usa al preparar una ciudad.
 - Quitar «© OpenStreetMap» de un mapa.
 
 ## Comprobar
 
-1. `node --test tests/mapas.test.js`.
+1. `node --test tests/mapas.test.js tests/sitio.test.js`, y `node qa/sitio.mjs` si tocas el botón o el servidor.
 2. `node qa/mapas.mjs plano`, `node qa/mapas.mjs escena` y `node qa/mapas.mjs ciudades`, que se pueden lanzar a la vez. Rehacen las capturas de `docs/capturas/mapas`.
 3. Mira las capturas: la ruta sigue calles y las calles se abren al fondo.
 4. Documenta con la skill `documentacion`.

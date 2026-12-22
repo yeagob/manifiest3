@@ -2,6 +2,7 @@ import {abrir,recorrer,lineaDe,cruceCerca,puntoEn} from './callejero.js';
 import {CIUDADES,listaCiudades,CREDITO,CREDITO_URL} from './ciudades.js';
 import {enSanTelmo} from './nombres.js';
 import {tramosDe,sanearMapa,sugerirDesvios,sueltos,TOPES} from './trazado.js';
+import {hayDescriptor,pedirSitio} from './sitio.js';
 const esc=t=>String(t).replace(/[<>&"]/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;'}[c]));
 const lim=(v,a,b)=>Math.min(b,Math.max(a,v));
 const trazo=l=>l.map((q,i)=>(i?'L':'M')+Math.round(q[0])+' '+Math.round(q[1])).join('');
@@ -63,14 +64,14 @@ export function planoSvg(ruta,{ciudad,eleccion=[],x=0,premios={},W=320,H=180,let
 }
 const BOTON='min-height:44px;padding:0 14px;border:2px solid #25201f;background:#efe2bd;color:#25201f;font:700 15px Georgia,serif;cursor:pointer;';
 export function crearPlano(caja,{mapa=null,ciudad='',alCambiar=()=>{}}={}){
-  let m=mapa?structuredClone(mapa):null,id=m?.ciudad||(CIUDADES[ciudad]?ciudad:listaCiudades()[0].id),puntos=m?m.puntos.map(p=>[...p]):[],desvios=(m?.desvios||[]).map(l=>l.map(p=>[...p])),modo='ruta',nuevo=[],largo=m?.largo||0,cx=0,cy=0,k=1,aviso='';
+  let m=mapa?structuredClone(mapa):null,id=m?.ciudad||(CIUDADES[ciudad]?ciudad:listaCiudades()[0].id),puntos=m?m.puntos.map(p=>[...p]):[],desvios=(m?.desvios||[]).map(l=>l.map(p=>[...p])),modo='ruta',nuevo=[],largo=m?.largo||0,cx=0,cy=0,k=1,aviso='',sitio=m?.sitio||null,hayIA=false,mirando=0,quitado=false;
   caja.innerHTML='<div class="plano-real" style="display:flex;flex-direction:column;gap:8px"><div class="mandos" style="display:flex;flex-wrap:wrap;gap:8px;align-items:center"></div><p class="ayuda" role="status" style="margin:0;font:16px Georgia,serif"></p><div class="lienzo" style="position:relative;height:min(60vh,460px);min-height:280px;overflow:hidden;background:#d2c199;border:2px solid #25201f;touch-action:none;cursor:crosshair"><svg width="100%" height="100%" style="display:block" role="img" aria-label="Mapa para marcar la ruta"><g class="base"></g><g class="rotulos"></g><g class="encima"></g></svg><div style="position:absolute;right:8px;top:8px;display:flex;flex-direction:column;gap:6px"><button type="button" data-p="mas" aria-label="Acercar" style="'+BOTON+'width:44px;padding:0">+</button><button type="button" data-p="menos" aria-label="Alejar" style="'+BOTON+'width:44px;padding:0">−</button></div><a href="'+CREDITO_URL+'" target="_blank" rel="noopener" style="position:absolute;right:0;bottom:0;padding:3px 8px;background:#efe2bdee;color:#25201f;font:12px Georgia,serif">'+CREDITO+'</a></div></div>';
-  const $=q=>caja.querySelector(q),svg=$('svg'),lienzo=$('.lienzo'),base=$('.base'),rotulos=$('.rotulos'),encima=$('.encima'),dedos=new Map();let tocado=null,rotulado='';
+  const $=q=>caja.querySelector(q),svg=$('svg'),lienzo=$('.lienzo'),base=$('.base'),rotulos=$('.rotulos'),encima=$('.encima'),dedos=new Map();let tocado=null,rotulado='',vez=0;
   const caben=()=>[lienzo.clientWidth||600,lienzo.clientHeight||400];
   const encuadrar=()=>{const [W,H]=caben(),c=CIUDADES[id],l=puntos.length>1?puntos.concat(...desvios):[[-c.w*.7,-c.h*.7],[c.w*.7,c.h*.7]],q=marco(l,W,H,90);k=q.k;cx=q.x+W*k/2;cy=q.y+H*k/2;};
   const ver=()=>{const [W,H]=caben(),c=CIUDADES[id];k=lim(k,.25,Math.max(c.w*2/W,c.h*2/H));cx=lim(cx,-c.w,c.w);cy=lim(cy,-c.h,c.h);svg.setAttribute('viewBox',[cx-W*k/2,cy-H*k/2,W*k,H*k].map(n=>n.toFixed(1)).join(' '));};
   const aMapa=(X,Y)=>{const r=lienzo.getBoundingClientRect(),[W,H]=caben();return [cx+(X-r.left-W/2)*k,cy+(Y-r.top-H/2)*k];};
-  const semilla=()=>puntos.length>1?sanearMapa({ciudad:id,puntos,desvios,...(largo?{largo}:{})}):null;
+  const semilla=()=>puntos.length>1?sanearMapa({ciudad:id,puntos,desvios,...(largo?{largo}:{}),...(sitio?{sitio}:{})}):null;
   const rotular=()=>{const q=id+k.toFixed(3);if(q===rotulado)return;rotulado=q;rotulos.innerHTML=rotulosSvg(id,k,{tope:90});};
   function pintar(){
     rotular();
@@ -79,7 +80,7 @@ export function crearPlano(caja,{mapa=null,ciudad='',alCambiar=()=>{}}={}){
     const bola=(p,i,c,n)=>'<g data-i="'+i+'"><circle cx="'+p[0]+'" cy="'+p[1]+'" r="'+u(12)+'" fill="'+c+'" stroke="#efe2bd" stroke-width="'+u(2.5)+'"/><text x="'+p[0]+'" y="'+p[1]+'" dy=".35em" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="'+u(13)+'" fill="#fff">'+n+'</text></g>';
     puntos.forEach((p,i)=>{t+=bola(p,i,'#25201f',i+1);});nuevo.forEach((p,i)=>{t+=bola(p,'',"#2d5b80",String.fromCharCode(97+i));});encima.innerHTML=t;
     const b=(a,n,on=true,largo=n)=>'<button type="button" data-p="'+a+'" aria-label="'+largo+'" title="'+largo+'" '+(on?'':'disabled ')+'style="'+BOTON+(on?'':'opacity:.45;')+'">'+n+'</button>',C=listaCiudades();
-    $('.mandos').innerHTML=(C.length>1?'<select data-p="ciudad" aria-label="Ciudad" style="'+BOTON+'">'+C.map(c=>'<option value="'+c.id+'"'+(c.id===id?' selected':'')+'>'+esc(c.nombre)+'</option>').join('')+'</select>':'<b style="font:700 18px Georgia,serif">'+esc(C[0].nombre)+'</b>')+(modo==='ruta'?b('desvio','Desvío',puntos.length>1&&desvios.length<TOPES.desvios,'Desvío: marcar uno')+b('sugerir','Proponer',puntos.length>1,'Proponer desvíos')+b('atras','Quitar punto',puntos.length>0,'Quitar punto: el último')+(desvios.length?b('sindesvios','Sin desvíos',true,'Sin desvíos: quitarlos todos'):'')+b('vaciar','Vaciar',puntos.length>0,'Vaciar: empezar de cero'):b('listo','Guardar el desvío',nuevo.length>1)+b('cancelar','Cancelar'));
+    $('.mandos').innerHTML=(C.length>1?'<select data-p="ciudad" aria-label="Ciudad" style="'+BOTON+'">'+C.map(c=>'<option value="'+c.id+'"'+(c.id===id?' selected':'')+'>'+esc(c.nombre)+'</option>').join('')+'</select>':'<b style="font:700 18px Georgia,serif">'+esc(C[0].nombre)+'</b>')+(modo==='ruta'?b('desvio','Desvío',puntos.length>1&&desvios.length<TOPES.desvios,'Desvío: marcar uno')+b('sugerir','Proponer',puntos.length>1,'Proponer desvíos')+b('atras','Quitar punto',puntos.length>0,'Quitar punto: el último')+(desvios.length?b('sindesvios','Sin desvíos',true,'Sin desvíos: quitarlos todos'):'')+b('vaciar','Vaciar',puntos.length>0,'Vaciar: empezar de cero')+(hayIA?b('describir',mirando?'Mirando las calles…':sitio?'Describir otra vez':'Describir el sitio',puntos.length>1&&!mirando,'Describir el sitio: la IA mira cómo son las calles de la ruta'):''):b('listo','Guardar el desvío',nuevo.length>1)+b('cancelar','Cancelar'));
     $('.ayuda').textContent=aviso||(modo==='desvio'?'Toca donde el desvío sale de la ruta, por dónde pasa y donde vuelve a ella.':puntos.length<2?'Toca el mapa para poner la salida y la llegada. La ruta sigue sola las calles.':'Toca para alargar la ruta. Arrastra un número para moverlo.');aviso='';
   }
   const cambia=()=>{m=semilla();const f=m?sueltos(m):[];if(f.length&&!aviso)aviso='El punto '+(f[0]+1)+' se queda fuera: habría que volver por la misma calle.';pintar();alCambiar(m);};
@@ -104,10 +105,15 @@ export function crearPlano(caja,{mapa=null,ciudad='',alCambiar=()=>{}}={}){
     desvio(){modo='desvio';nuevo=[];pintar();},cancelar(){modo='ruta';nuevo=[];pintar();},
     listo(){const antes=desvios.length,prueba=[...desvios,nuevo],n=l=>(tramosDe({ciudad:id,puntos,desvios:l})||[]).reduce((a,g)=>a+g.opts.length-1,0);if(n(prueba)>n(desvios))desvios=prueba;else aviso='Ese desvío no vale: tiene que salir de la ruta después del primer tramo, volver a ella antes de la llegada e ir por otras calles.';modo='ruta';nuevo=[];desvios.length>antes?cambia():pintar();},
     sugerir(){const l=sugerirDesvios({ciudad:id,puntos});if(l.length){desvios=l;cambia();}else{aviso='No hay un desvío razonable en esta ruta. Prueba con una más larga.';pintar();}},
-    atras(){puntos.pop();if(puntos.length<2)desvios=[];cambia();},sindesvios(){desvios=[];cambia();},vaciar(){puntos=[];desvios=[];cambia();}
+    atras(){puntos.pop();if(puntos.length<2)desvios=[];cambia();},sindesvios(){desvios=[];cambia();},vaciar(){puntos=[];desvios=[];sitio=null;cambia();},
+    async describir(){
+      const pide=semilla(),turno=++vez;if(!pide||mirando)return;mirando=turno;aviso='Mirando cómo son las calles. Tarda alrededor de un minuto.';pintar();let dice='';
+      try{const r=await pedirSitio(pide);if(quitado||turno!==vez||id!==pide.ciudad)return;sitio=r;dice='Las calles ya se parecen a las de verdad. '+(r.resumen||'');}catch(e){dice=e.message+' La ruta sigue como estaba.';}finally{if(mirando===turno)mirando=0;}
+      if(quitado)return;aviso=dice;cambia();
+    }
   };
-  const pulsa=e=>{const a=e.target.closest('button[data-p]')?.dataset.p;if(a)HAZ[a]();},elige=e=>{if(e.target.dataset.p!=='ciudad')return;id=e.target.value;puntos=[];desvios=[];nuevo=[];modo='ruta';base.innerHTML=callejeroSvg(id);encuadrar();ver();cambia();};
+  const pulsa=e=>{const a=e.target.closest('button[data-p]')?.dataset.p;if(a)HAZ[a]();},elige=e=>{if(e.target.dataset.p!=='ciudad')return;id=e.target.value;sitio=null;puntos=[];desvios=[];nuevo=[];modo='ruta';base.innerHTML=callejeroSvg(id);encuadrar();ver();cambia();};
   const oye=[[lienzo,'pointerdown',baja],[lienzo,'pointermove',mueve],[lienzo,'pointerup',sube],[lienzo,'pointercancel',sube],[lienzo,'wheel',rueda],[caja,'click',pulsa],[caja,'change',elige]];for(const [n,q,f] of oye)n.addEventListener(q,f,q==='wheel'?{passive:false}:undefined);
-  const mide=new ResizeObserver(()=>{ver();pintar();});base.innerHTML=callejeroSvg(id);encuadrar();ver();pintar();mide.observe(lienzo);
-  return {poner(q){m=q?structuredClone(q):null;if(m&&m.ciudad!==id){id=m.ciudad;base.innerHTML=callejeroSvg(id);}puntos=m?m.puntos.map(p=>[...p]):[];desvios=(m?.desvios||[]).map(l=>l.map(p=>[...p]));largo=m?.largo||0;modo='ruta';nuevo=[];encuadrar();ver();pintar();},largo(n){largo=n;cambia();},quitar(){mide.disconnect();for(const [n,q,f] of oye)n.removeEventListener(q,f);caja.innerHTML='';}};
+  const mide=new ResizeObserver(()=>{ver();pintar();});base.innerHTML=callejeroSvg(id);encuadrar();ver();pintar();mide.observe(lienzo);hayDescriptor().then(q=>{if(q&&!quitado){hayIA=true;pintar();}});
+  return {poner(q){m=q?structuredClone(q):null;if(m&&m.ciudad!==id){id=m.ciudad;base.innerHTML=callejeroSvg(id);}puntos=m?m.puntos.map(p=>[...p]):[];desvios=(m?.desvios||[]).map(l=>l.map(p=>[...p]));largo=m?.largo||0;if(m?.sitio)sitio=m.sitio;else if(!m)sitio=null;modo='ruta';nuevo=[];encuadrar();ver();pintar();},largo(n){largo=n;cambia();},quitar(){quitado=true;mide.disconnect();for(const [n,q,f] of oye)n.removeEventListener(q,f);caja.innerHTML='';}};
 }

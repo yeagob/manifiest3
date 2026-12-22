@@ -109,6 +109,7 @@ Medido el 22 de diciembre de 2026 en un ordenador de sobremesa, sin probar en un
 
 ## Relacionado
 
+- [Describir un sitio](describir-un-sitio.md)
 - [Formato de los mapas](formato-de-mapas.md)
 - [Rutas](rutas.md)
 - [Capturas de mapas](../arte/galeria/mapas.md)

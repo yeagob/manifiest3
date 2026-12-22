@@ -5830,5 +5830,75 @@
   "publicada": [
    "capturas/mapas/mapa-gatos.jpg"
   ]
+ },
+ "2026-12-23-0007-las-calles-se-parecen-a-las-de-verdad/mapas-calle-al-fondo-barcelona.jpg": {
+  "sha": "8f1aab19f301d05609fe453696e3a09c4dad1fa6",
+  "fecha": "2026-12-22T23:06:21.321Z",
+  "publicada": [
+   "capturas/mapas/calle-al-fondo-barcelona.jpg"
+  ]
+ },
+ "2026-12-23-0007-las-calles-se-parecen-a-las-de-verdad/mapas-calle-al-fondo-madrid.jpg": {
+  "sha": "5ccd69ffb3e897b98c3f11757c1ea9dcd42fa7b1",
+  "fecha": "2026-12-22T23:06:11.808Z",
+  "publicada": [
+   "capturas/mapas/calle-al-fondo-madrid.jpg"
+  ]
+ },
+ "2026-12-23-0007-las-calles-se-parecen-a-las-de-verdad/mapas-calle-descrita.jpg": {
+  "sha": "29463cb6d68ef83e47e2c2c67f57388897d3d3c9",
+  "fecha": "2026-12-22T23:04:55.745Z",
+  "publicada": [
+   "capturas/mapas/calle-descrita.jpg"
+  ]
+ },
+ "2026-12-23-0007-las-calles-se-parecen-a-las-de-verdad/mapas-calle-sin-describir.jpg": {
+  "sha": "4a315bd1d91cc6578cfd4e41efdf90e6fbd21556",
+  "fecha": "2026-12-22T23:04:58.036Z",
+  "publicada": [
+   "capturas/mapas/calle-sin-describir.jpg"
+  ]
+ },
+ "2026-12-23-0007-las-calles-se-parecen-a-las-de-verdad/mapas-describir-el-sitio-movil.jpg": {
+  "sha": "57403cad2090935edaf2debc5fd2bd90c178cb61",
+  "fecha": "2026-12-22T23:05:53.752Z",
+  "publicada": [
+   "capturas/mapas/describir-el-sitio-movil.jpg"
+  ]
+ },
+ "2026-12-23-0007-las-calles-se-parecen-a-las-de-verdad/mapas-describir-el-sitio.jpg": {
+  "sha": "d97fb1efc5ac7937931763bde1f5c8bb940f16ff",
+  "fecha": "2026-12-22T23:05:53.266Z",
+  "publicada": [
+   "capturas/mapas/describir-el-sitio.jpg"
+  ]
+ },
+ "2026-12-23-0007-las-calles-se-parecen-a-las-de-verdad/mapas-editor-barcelona-movil.jpg": {
+  "sha": "8d914542b2f5a5233685be9cdfcdf983c7e7bae2",
+  "fecha": "2026-12-22T23:06:15.541Z",
+  "publicada": [
+   "capturas/mapas/editor-barcelona-movil.jpg"
+  ]
+ },
+ "2026-12-23-0007-las-calles-se-parecen-a-las-de-verdad/mapas-editor-barcelona.jpg": {
+  "sha": "7a6803a74c8d9aed095ddc841c1f7d48bd98954d",
+  "fecha": "2026-12-22T23:06:15.141Z",
+  "publicada": [
+   "capturas/mapas/editor-barcelona.jpg"
+  ]
+ },
+ "2026-12-23-0007-las-calles-se-parecen-a-las-de-verdad/mapas-editor-madrid-movil.jpg": {
+  "sha": "de988493932c6a2089aa288a80b7e2521b8c5050",
+  "fecha": "2026-12-22T23:06:05.690Z",
+  "publicada": [
+   "capturas/mapas/editor-madrid-movil.jpg"
+  ]
+ },
+ "2026-12-23-0007-las-calles-se-parecen-a-las-de-verdad/mapas-editor-madrid.jpg": {
+  "sha": "802ea65b76c726cf7582a4fd165436adbd441f02",
+  "fecha": "2026-12-22T23:06:05.287Z",
+  "publicada": [
+   "capturas/mapas/editor-madrid.jpg"
+  ]
  }
 }

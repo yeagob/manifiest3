@@ -37,7 +37,7 @@ El servidor es una sola función que recibe una orden, consulta la base de datos
 | `servidor/tablas.mjs` | Creación de las tablas |
 | `servidor/ordenes.mjs` | Las órdenes: comprueban, leen y escriben |
 | `servidor/atender.mjs` | Convierte una petición web en una orden y su respuesta |
-| `servidor/local.mjs` | Arranque en el propio ordenador |
+| `servidor/local.mjs` | Arranque en el propio ordenador. También responde a `/api/sitio`, para [describir un sitio](../mundo/describir-un-sitio.md) |
 | `api/manifiest.mjs` | Entrada de Vercel |
 | `vercel.json`, `servidor/publicar.mjs` | Qué se publica y cómo |
 | `src/huellas.js` | Qué deja una partida, cómo la hereda otra y cómo se cierra una jornada. Lo usan los dos lados |

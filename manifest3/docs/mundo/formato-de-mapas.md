@@ -26,7 +26,7 @@ Una mani sobre una ciudad real guarda solo la semilla: qué ciudad es y por qué
 
 ## Semilla
 
-`{ciudad, puntos, desvios, largo}`. Va en el campo `mapa` de la mani.
+`{ciudad, puntos, desvios, largo, sitio}`. Va en el campo `mapa` de la mani.
 
 | Campo | Contiene |
 |---|---|
@@ -34,6 +34,7 @@ Una mani sobre una ciudad real guarda solo la semilla: qué ciudad es y por qué
 | `puntos` | De 2 a 12 puntos `[x, y]` del recorrido acordado, en metros enteros sobre el plano de la ciudad |
 | `desvios` | Hasta tres listas de puntos, una por camino alternativo. Empiezan y acaban en el recorrido acordado |
 | `largo` | Metros de nivel que ocupará la mani, entre 120 y 640. Si falta, se calcula uno entre 150 y 260 según la distancia real |
+| `sitio` | Opcional. [Cómo son las calles](describir-un-sitio.md#el-json) |
 
 ## Vía
 
@@ -41,7 +42,7 @@ Cada opción de `RUTAS` conserva su forma (`x`, `to`, `ask`, `opts`) y puede lle
 
 | Lista | Campos |
 |---|---|
-| `calles` | `x, to, name, ancho, plantas, tipo`: la calle que se pisa |
+| `calles` | `x, to, name, ancho, plantas, tipo`: la calle que se pisa. Si está descrita, también `edificios`, `tonos` y `tiendas` |
 | `cruces` | `x, w, lado, ang, prof, name, tipo, remate, plantas`: cada calle que se atraviesa |
 | `plazas` | `x, to, name`: donde la calle se abre |
 | `hitos` | `x, name, tipo, lado`: edificios reales con nombre. Los de lado `frente` quedan detrás de la cámara |
@@ -83,7 +84,7 @@ Ninguna de `src/trazado.js` ni de `src/ciudades.js` usa pantalla, red ni azar. L
 |---|---|
 | Simulación | `RUTAS` sigue igual y puede ignorar `via`. Las alternativas miden lo mismo que el tramo acordado, así que `x` es única |
 | WebGL | No pone casas en los cruces con `lado` `fondo` o `ambos`, y pinta ahí la calle alejándose hasta su remate |
-| Ciudad de papel | Elige casas por `plantas` y `tipo`, rotula las calles y hace piezas para los hitos |
+| Ciudad de papel | Elige casas por `edificios`, `plantas` y `tipo`, rotula las calles y hace piezas para los hitos |
 | Pantalla | Dibuja la ruta con `planoSvg`, que usa las clases de `rutaSvg` y añade `manzana`, `via` y `verde`. Devuelve texto vacío si no hay mapa |
 | Editor | Guarda `mapa` limpio con `sanearMapa`, monta `crearPlano`, rehace la ruta con `tramosDe` cuando cambia y llama a `vestir` al instalar la mani |
 

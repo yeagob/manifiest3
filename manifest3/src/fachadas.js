@@ -88,7 +88,7 @@ function remate(g,c,k){
   cut(g,[[-9,k-16],[W+8,-k*.4-19],[W+12,-k*.4+3],[-4,k+6]],shade(col,-.42),{seed:s+1,dots:.14,amp:1.6,shadow:4});
 }
 function* tienda(g,c,o){
-  const {W,H,col,th,seed,r,w}=c,y=H-3.05*PX,awn=o.awning??r()>.35,t=TIENDAS[seed*5%TIENDAS.length],nombre=o.name||t[0],color=o.sign||t[1],cerrada=!o.name&&!t[2];
+  const {W,H,col,th,seed,r,w}=c,y=H-3.05*PX,awn=o.awning??r()>.35,t=TIENDAS.find(q=>o.tienda&&q[2]===o.tienda)||TIENDAS[seed*5%TIENDAS.length],nombre=o.name||t[0],color=o.sign||t[1],cerrada=!o.name&&!t[2];
   cut(g,rect(W*.05,y+16,W*.9,3.05*PX-10,2),mix(shade(col,-.45),color,.12),{seed:seed+3,shadow:2,print:papel('tabla'),printScale:.5,printA:.7});yield;
   if(cerrada){cut(g,rect(W*.12,y+50,W*.4,2.2*PX,1),mix('#d8d2c4',col,.2),{seed:seed+4,shadow:1,print:foto(seed%2?'persiana':'oxido')||papel('chapa'),printScale:foto('persiana')?.7:.4});capas(g,W*.14,y+72,W*.36,104,seed);yield;}
   else {cut(g,rect(W*.12,y+56,W*.42,1.55*PX,1),mix(th.tint,'#7f9796',.35),{seed:seed+4,dots:.2,shadow:1});if(!o.name){if(ESCAPARATE[t[2]]&&foto(ESCAPARATE[t[2]]))pegado(g,ESCAPARATE[t[2]],W*.12+8,y+64,W*.42-16,1.55*PX-14,seed+8);else GENERO[t[2]](g,W*.12+18,y+56+1.5*PX);}else cartel(g,W*.2,y+74,54,70,seed,seed);cut(g,rect(W*.1,y+58+1.55*PX,W*.46,40,1),mix(shade(col,-.2),color,.3),{seed:seed+9,shadow:2,print:papel(F_BAJO[seed%F_BAJO.length]),printScale:.4});yield;}
@@ -104,7 +104,7 @@ export function fachada(seed,w,h,th,o={}){
   const W=w*PX,H=h*PX,tipo=o.tipo||tipoFachada(th,seed,h),F=FACHADAS[tipo];
   return {tipo,pw:W+30,ph:H+AZOTEA+10,w:(W+30)/PX,h:(H+AZOTEA+10)/PX,ox:12/PX,oy:(AZOTEA+H)/PX,pasos:function*(g){
     const r=seeded(seed);g.translate(12,AZOTEA);
-    const muro=th.walls[Math.floor(r()*th.walls.length)],base=o.color||(F.colores?mix(F.colores[Math.floor(r()*F.colores.length)],muro,.38):muro),col=F.remate==='sierra'?mix(base,'#8a8f8a',.4):base,k=(r()-.5)*14,nx=Math.max(2,Math.floor(w/1.75)),c={W,H,w,h,seed,col,th,F,nx,r};
+    const muro=th.walls[Math.floor(r()*th.walls.length)],base=o.tono?mix(o.tono,muro,.2):o.color||(F.colores?mix(F.colores[Math.floor(r()*F.colores.length)],muro,.38):muro),col=F.remate==='sierra'?mix(base,'#8a8f8a',.4):base,k=(r()-.5)*14,nx=Math.max(2,Math.floor(w/1.75)),c={W,H,w,h,seed,col,th,F,nx,r};
     const p=papel(F.papel);yield;
     if(!o.sinAzotea&&F.arriba.length){const n=w>7?2:1;for(let i=0;i<n;i++){const q=F.arriba[(seed+i)%F.arriba.length];ARRIBA[q](g,F.remate==='hastial'?W*.74:W*(.14+i*.52+r()*.1),c,r);yield;}}
     const cuerpo=F.remate==='hastial'?[[4,k+8],[W*.5,-62],[W-6,-k*.4+8],[W-2+r()*5,H+8],[r()*5,H+8]]:F.remate==='sierra'?[[4,0],...Array.from({length:3},(_,i)=>[[W*(i+.02)/3+4,-56],[W*(i+1)/3-4,-4]]).flat(),[W-3,H+8],[2,H+8]]:[[4,k],[W-6,-k*.4],[W-2+r()*5,H+8],[r()*5,H+8]];
