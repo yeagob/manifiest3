@@ -38,6 +38,7 @@ Con `Jugar.html#qa`, la consola tiene un objeto `qa` para ir directo a cualquier
 |---|---|
 | `npm test` | La simulación, todas las misiones, la mani final y las reglas de cada parte, sin navegador |
 | `npm run qa` | El juego compilado en Chrome: teclado, ventanas, todas las misiones, tamaños de móvil y editor |
+| `node qa/asambleas.mjs prueba.html` | Las [asambleas](../historia/asambleas.md) enteras en seis tamaños de pantalla |
 | `npm run entregar` | Compila aparte, prueba en Chrome y solo sustituye `Jugar.html` si todo pasa |
 | `node qa/capturas.mjs <sección>` | Rehace las capturas de la galería. Sin sección, las rehace todas |
 | `node tests/balance.mjs <estilos>` | Resultado de partidas automáticas, para ajustar la dificultad |

@@ -40,6 +40,7 @@ export function makePantalla({scene,estado,hacer,v,menu=()=>{},sonar=()=>{},cama
     switch(k){
       case 'close':if(vista==='ficha'||modal!=='x')cerrar();break;
       case 'ans':hacer('responder',+q);cerrar();evVisto=null;sonar('talk');break;
+      case 'dejar':hacer('dejar');cerrar();evVisto=null;break;
       case 'ficha':if(s.ev||s.ended||!get(s,q||lead(s)?.id))break;elegida='';vista='ficha';abrir(ficha(s,q||lead(s).id),'ficha');break;
       case 'obj':if(s.ev||s.ended||!get(s,u))break;{const y=modal==='ficha'?$('#modal').scrollTop:0;abrir(ficha(s,u,w),'ficha');$('#modal').scrollTop=y;$('#modal .detalle')?.scrollIntoView({block:'nearest'});}break;
       case 'dar':if(hacer('pasar',u,w))sonar('join');cerrar();break;
@@ -88,7 +89,7 @@ export function makePantalla({scene,estado,hacer,v,menu=()=>{},sonar=()=>{},cama
   }
   function teclaModal(e){
     const n=/^Digit([1-9])$/.exec(e.code);
-    if(modal==='ev'){if(n){const b=$('#modal').querySelectorAll('[data-a^="ans:"]')[+n[1]-1];if(b&&!b.disabled)accion(b.dataset.a);}return;}
+    if(modal==='ev'){if(e.code==='Escape'&&estado().ev?.k==='dialogo'){accion('dejar');return;}if(n){const b=$('#modal').querySelectorAll('[data-a^="ans:"]')[+n[1]-1];if(b&&!b.disabled)accion(b.dataset.a);}return;}
     if(e.code==='Escape'){if(['ficha','dni','dar','pausa','ayuda','movil','x'].includes(modal))cerrar();else menu('escape');}
     if(e.code==='KeyC'&&modal==='ficha')cerrar();
   }
@@ -124,7 +125,7 @@ export function makePantalla({scene,estado,hacer,v,menu=()=>{},sonar=()=>{},cama
     poner('#ritmo','×'+velocidad);$('#tension').hidden=s.tension<40;$('#tension i i').style.width=Math.round(s.tension)+'%';
     if(elegida&&!get(s,elegida))elegida='';
     pancarta();pintarMapa(s);senalar(g);
-    const h=s.ev&&s.ev!==evVisto&&!modal?suceso(s):'';if(h){evVisto=s.ev;pedir=false;if(mapaAbierto)mapa(false);abrir(h,'ev');}
+    const h=s.ev&&s.ev!==evVisto&&!modal?suceso(s):'';if(h){evVisto=s.ev;pedir=false;if(mapaAbierto)mapa(false);abrir(h,'ev',h.includes('class="habla"')?'dialogo':'');}
   }
   function pintarMapa(s){
     const e=$('#mapa'),W=Math.max(120,$('#rutas').clientWidth);

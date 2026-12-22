@@ -2,7 +2,7 @@ import {act} from './acciones.js';
 import {pasar,soltar} from './inventario.js';
 import {foto,elegirPortada} from './prensa.js';
 import {compartir} from './redes.js';
-import {grito,gente,volver,interact,answer,call,jump,takeControl,cycle,jumpTo,sync} from './sim.js';
+import {grito,gente,volver,interact,answer,call,jump,conversar,dejar,takeControl,cycle,jumpTo,sync} from './sim.js';
 import {clamp,LEN,lead} from './nucleo.js';
 export const ORDENES={
   accion:(s,id)=>{const p=lead(s);return !!p&&act(s,id,p);},
@@ -10,6 +10,8 @@ export const ORDENES={
   gente:(s,k)=>gente(s,k),
   volver:s=>volver(s),
   hablar:(s,id='')=>interact(s,id),
+  conversar:(s,id)=>conversar(s,id),
+  dejar:s=>dejar(s),
   responder:(s,i)=>answer(s,i),
   llamar:(s,id)=>call(s,id),
   saltar:s=>jump(s),

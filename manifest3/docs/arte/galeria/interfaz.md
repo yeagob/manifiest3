@@ -25,6 +25,8 @@ Estás en: [Documentación de Manifiest](../../INDICE.md) › [Arte](../INDICE.m
 - [La ficha en la segunda versión](#la-ficha-en-la-segunda-versión)
 - [Una duda en la segunda versión](#una-duda-en-la-segunda-versión)
 - [Pedir](#pedir)
+- [Una conversación](#una-conversación)
+- [La respuesta a lo que has dicho](#la-respuesta-a-lo-que-has-dicho)
 - [El mapa como línea](#el-mapa-como-línea)
 - [El mapa con calles reales](#el-mapa-con-calles-reales)
 - [Portada del juego](#portada-del-juego)
@@ -100,6 +102,18 @@ La misma escena con el dibujo nuevo.
 ![Panel con lo que se puede pedir a los tuyos o a la mani](../../capturas/interfaz/pedir.jpg)
 
 Todas las órdenes a voces están detrás de un solo botón.
+
+## Una conversación
+
+![Mónica habla en un bocadillo blanco, con un gesto en cursiva encima y tres respuestas debajo](../../capturas/interfaz/conversacion.jpg)
+
+Lo que dice va en el bocadillo; lo que se ve, en cursiva. Debajo, lo que se puede contestar.
+
+## La respuesta a lo que has dicho
+
+![Mónica contesta sobre Demian y se ve lo que ha dicho quien juega](../../capturas/interfaz/conversacion-respuesta.jpg)
+
+Tu última frase queda a la vista, marcada con «Tú».
 
 ## El mapa como línea
 
