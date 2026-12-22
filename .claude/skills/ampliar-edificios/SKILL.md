@@ -26,6 +26,7 @@ Cómo funciona: `manifest3/docs/arte/ciudad/edificios.md`. De qué está hecho: 
 1. Añádelo a `FACHADAS`, en `src/fachadas.js`, con `papel`, `fuerza`, `escala`, `ventana`, `remate`, `arriba` y `vida`. Usa un papel que no tenga ya otra fachada.
 2. Ponlo en los barrios donde deba salir, en `MEZCLA`. Si aguanta más de 12 metros, también en `TORRES`. Para calles de mapas reales, en `PORTE`, de `src/calle.js`.
 3. Míralo con `node qa/ciudad.mjs fachadas qa/ciudad`.
+4. Si debe salir en calles reales, añádelo a `EDIFICIOS`, en `src/sitio.js`, y explícalo en `TIPOS`, en `mapas/describir.mjs`. Una tienda nueva va en `TIENDAS_SITIO`. Los colores que puede elegir la descripción están en `TONOS`.
 
 ## Un edificio con nombre
 

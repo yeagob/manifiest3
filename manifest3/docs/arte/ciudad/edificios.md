@@ -45,7 +45,7 @@ Hay doce tipos en `FACHADAS`, de `src/fachadas.js`. Cada uno tiene su papel, su 
 | `medianera` | Las habitaciones de la casa derribada, con su papel pintado y la huella de la escalera |
 | `nave` | Chapa y tejado en sierra |
 
-`fachada(semilla, ancho, alto, barrio, opciones)` devuelve la pieza en metros. Con `tipo` se fuerza una; sin él, la elige el barrio. Las de más de 12 metros solo usan tipos que aguantan la altura.
+`fachada(semilla, ancho, alto, barrio, opciones)` devuelve la pieza en metros. Con `tipo` se fuerza una; sin él, la elige el barrio. `tono` le da un color, mezclado con el del barrio, y `tienda` elige el escaparate. Sin `tipo`, las de más de 12 metros solo usan tipos que aguantan la altura.
 
 ## Edificios con nombre
 
