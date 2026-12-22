@@ -54,5 +54,6 @@ Las decisiones de Santiago, que van en [Decisiones](../../vision/decisiones.md).
 | [Muros y carteles reales en la ciudad](2026-12-22-2302-muros-y-carteles-reales-en-la-ciudad.md) | Quince imágenes libres, reducidas a 63 KB, entran como recortes en las casas | hecho |
 | [Primera mani de cuatro gatos](2026-12-22-2303-primera-mani-de-cuatro-gatos.md) | Capturas de la primera partida, con diez personas y los controles presentados de uno en uno, y del comienzo de las misiones siguientes. | hecho |
 | [Madrid y Barcelona](2026-12-22-2306-madrid-y-barcelona.md) | Dos ciudades más para marcar rutas reales, y desvíos propuestos que no vuelven sobre sus pasos. | hecho |
+| [Paneles, DNI y cambio de persona](2026-12-22-2351-paneles-dni-y-cambio-de-persona.md) | El DNI y la ficha en un panel, el objetivo que destaca y el aviso de a quién se maneja. | hecho |
 
 <!-- arbol:fin -->

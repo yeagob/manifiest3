@@ -25,6 +25,7 @@ Durante las cinco misiones de la progresión, la pantalla enseña cada control c
 
 ## Qué se ve
 
+- **El panel del objetivo**, que parpadea en amarillo: doce segundos al empezar la mani y tres con cada objetivo nuevo. El tiempo no corre con un panel abierto. Quien pide menos movimiento lo ve en amarillo, sin parpadeo.
 - **La frase del gesto**, bajo el objetivo. Dice qué pulsar con ratón o qué tocar con el dedo.
 - **Una flecha amarilla** sobre la persona a la que hay que ir. Si está fuera de la pantalla, señala hacia su lado.
 - **El botón que toca**, en amarillo y moviéndose a saltitos. Si está dentro de un panel cerrado, se resalta antes el que lo abre.
@@ -40,7 +41,7 @@ Durante las cinco misiones de la progresión, la pantalla enseña cada control c
 | La víspera | Pon la mani en marcha | Energía y miedo |
 | | Pide a tu gente que venga contigo | Con quién viene cada persona y lo que se le pide a su grupo |
 | | Que toda la mani cante lo mismo | Las consignas |
-| Papel y cola | Pega dos carteles | Lo que lleva cada persona, su ficha, el móvil y los avisos de redes |
+| Papel y cola | Pega dos carteles | Lo que lleva cada persona, el móvil y los avisos de redes |
 | El compás | Abre el mapa | El mapa |
 | La fila azul | Sube al micro del camión | Los demás gritos: parad, corred, sentaos y ruido |
 
@@ -49,6 +50,8 @@ Lo que se abre sigue abierto en las misiones siguientes. En las misiones fuera d
 ## Cómo funciona
 
 Todo está en `src/guia.js`. `GUIAS` tiene la frase, el botón y la persona de cada objetivo. `ABRE` dice en qué objetivo se presenta cada pieza. `guia(s)` y `abierto(s,pieza)` son lo que lee `src/pantalla.js`, que dibuja la flecha y esconde lo cerrado. Las teclas de lo que está cerrado tampoco responden.
+
+El DNI no se cierra nunca: se abre desde la primera mani.
 
 Una pieza que no aparece en `ABRE` se ve siempre.
 

@@ -30,12 +30,15 @@ Se selecciona y se maneja a una sola persona. Todo lo que hace el ratón se pued
 | Caminar | Tocar el suelo | Clic en el suelo |
 | Correr | Tocar dos veces el suelo | Doble clic |
 | Ver quién es alguien | Tocarle | Pasar por encima, o clic para tener sus botones |
-| Llevar a alguien de tu grupo | Tocarle dos veces, o «Llevar» | Doble clic, o «Llevar» |
+| Manejar a alguien de tu grupo | Tocarle dos veces, o «Manejar a…» | Doble clic, o «Manejar a…» |
 | Mirar otra parte de la calle | Arrastrar | Arrastrar |
 | Acercar o alejar | Pellizcar | Rueda |
 | Dar algo a alguien de tu gente | Arrastrar el objeto desde la tarjeta hasta esa persona, y confirmarlo | Igual |
 | Leer la pancarta | Tocarla | Pasar por encima |
+| Cerrar lo que esté abierto | Tocar fuera | Clic fuera, o Escape |
 | Ampliar el mapa | Tocarlo | Pasar por encima, o clic |
+
+Con algo abierto, el primer clic en la calle solo lo cierra: no hace caminar. Tocar a otra persona sí la elige directamente.
 
 Al mirar a otro lado aparece un botón para volver con quien se maneja. La cámara no pasa de 24 metros por segundo al arrastrar; para ir lejos se salta desde el [mapa](mapa.md).
 
@@ -48,7 +51,7 @@ Al mirar a otro lado aparece un botón para volver con quien se maneja. La cáma
 | 1, 2, 3 | Las acciones de abajo |
 | G | Pedir |
 | F | Que venga o vuelva el grupo |
-| Q | Llevar a la siguiente persona del grupo |
+| Q | Manejar a la siguiente persona del grupo |
 | R | Volver al bloque |
 | C | DNI de quien se maneja |
 | M | Mapa |

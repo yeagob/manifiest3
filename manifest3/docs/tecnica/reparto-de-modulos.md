@@ -70,6 +70,7 @@ Cada archivo de `src` tiene un solo responsable, y las partes se hablan solo por
 | `volver` | | La persona regresa a su bloque |
 | `hablar` | id de la persona, opcional | Habla con esa persona o con lo que devuelve `near(s)` |
 | `responder` | número de opción | Contesta al suceso abierto `s.ev` |
+| `dejar` | | Cierra sin consecuencias la conversación abierta. Devuelve `false` si hace falta responder |
 | `llamar` | id de la llamada | Usa el móvil para pedir algo |
 | `saltar` | | Salta |
 | `controlar` | id de la persona | Pasa a manejarla |

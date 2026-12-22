@@ -3,7 +3,7 @@ titulo: Pantalla de juego
 resumen: Qué se ve por encima de la calle, dónde va cada cosa y qué hace que un botón aparezca o no.
 estado: hecho
 actualizado: 2026-12-22
-codigo: [src/pantalla.js, src/ui.js, src/index.html, src/style.css]
+codigo: [src/pantalla.js, src/ui.js, src/index.html, src/style.css, qa/paneles.mjs]
 skills: [mobile-friendly]
 ---
 # Pantalla de juego
@@ -15,8 +15,10 @@ Estás en: [Documentación de Manifiest](../INDICE.md) › [Interfaz](INDICE.md)
 **Contenido**
 
 - [Qué hay](#qué-hay)
+- [Cerrar un panel](#cerrar-un-panel)
 - [Pocos botones](#pocos-botones)
 - [Avisos de los demás](#avisos-de-los-demás)
+- [Al cambiar de persona](#al-cambiar-de-persona)
 - [Cómo funciona](#cómo-funciona)
 - [Relacionado](#relacionado)
 
@@ -35,7 +37,18 @@ La pantalla deja la calle libre y enseña solo lo que sirve para la persona que 
 | Abajo a la izquierda | La tarjeta de quien se maneja: estado, energía, miedo, lo que lleva y con quién viene |
 | Abajo | Las acciones de esa persona y «Pedir» |
 
-Todo lo demás se abre encima y para la partida: preguntas, [ficha y DNI](ficha.md), [teléfono](telefono.md), pausa y ayuda.
+Todo lo demás se abre encima y para la partida: preguntas, [DNI](ficha.md), [teléfono](telefono.md), pausa y ayuda.
+
+## Cerrar un panel
+
+Pinchar fuera de cualquier panel lo cierra y devuelve a la calle: el DNI, el teléfono, la pausa y lo que se abre desde ella, el mapa, «Pedir» y la etiqueta de una persona.
+
+| Caso | Qué pasa al pinchar fuera |
+|---|---|
+| Una conversación | Se deja, con la orden `dejar`, sin consecuencias. Escape hace lo mismo |
+| El lema de la pancarta, un cruce de la ruta y la escena final | El panel se mueve y sigue abierto, porque la partida necesita la respuesta |
+| Pantallas de después de la mani | Siguen abiertas: no hay calle a la que volver |
+| La introducción | Sigue abierta, para no saltársela sin querer |
 
 ## Pocos botones
 
@@ -50,6 +63,10 @@ La foto con el móvil no tiene botón propio en la calle. Está en el teléfono,
 ## Avisos de los demás
 
 Cuando otra persona publica algo, aparece ocho segundos su cara con lo que ha escrito. Tocarlo abre el teléfono. El icono del móvil lleva un contador con lo que falta por leer. Quien no lleva móvil no recibe avisos.
+
+## Al cambiar de persona
+
+Durante tres segundos y medio sale «Ahora manejas a…» con su cara, en el sitio de los avisos. La tarjeta de abajo dice siempre «Manejas a».
 
 ## Cómo funciona
 
