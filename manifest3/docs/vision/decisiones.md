@@ -40,17 +40,17 @@ Lo más reciente va arriba, agrupado por día. Cada fila dice qué se decidió y
 
 ### Tras jugar «Cuatro gatos»
 
-Santiago jugó la primera mani y encontró problemas graves para entender lo que pasa. Arreglar la jugabilidad es lo primero.
+Santiago jugó la primera mani y probó el editor. En la mani encontró problemas graves para entender lo que pasa. Arreglar la jugabilidad es lo primero.
 
 #### A quién se maneja y cómo se mueve
 
 | Decisión | Afecta a |
 |---|---|
 | La persona que se maneja se mueve con WASD y también con un clic | [Controles](../interfaz/controles.md) |
-| Su silueta se ve siempre, aunque tenga gente por delante, y lleva encima un indicador elegante, quizá de papel | [Interfaz](../interfaz/INDICE.md), [Personajes](../arte/personajes/INDICE.md) |
+| Su silueta se ve siempre, aunque tenga gente por delante, y lleva encima un indicador elegante, quizá de papel. El símbolo sobre la cabeza gusta, pero más grande y visible | [Interfaz](../interfaz/INDICE.md), [Personajes](../arte/personajes/INDICE.md) |
 | Cuando la mani echa a andar tras un «¡Vamos!», la persona que se maneja anda también, con una IA suave, sin tener que llevarla a mano | [Controles](../interfaz/controles.md), [Manifestación](../manifestacion/INDICE.md) |
 | Se empieza con muy poca gente: el grupo inicial son 2 personas y se maneja a una o a la otra. Llevar a más se abre poco a poco | [Personas](../personas/INDICE.md), [Misiones](../historia/misiones/INDICE.md) |
-| Solo se puede llevar a la gente del propio grupo, y solo de ella se ven el DNI y el móvil. Con los demás se puede hablar, nada más | [Trato](../personas/trato.md), [Ficha](../interfaz/ficha.md) |
+| Solo se puede llevar a la gente del propio grupo, y solo de ella se ven el DNI y el móvil. Con los demás se puede hablar, nada más. Después insiste: no le gusta poder ver el DNI de cualquiera | [Trato](../personas/trato.md), [Ficha](../interfaz/ficha.md) |
 
 #### Primera persona y conversaciones
 
@@ -76,7 +76,17 @@ Santiago jugó la primera mani y encontró problemas graves para entender lo que
 |---|---|
 | La pancarta no se puede atravesar, y siempre la llevan como mínimo 2 personas, una a cada lado | [Manifestación](../manifestacion/INDICE.md) |
 | Se puede interactuar con los comercios y los bancos, sobre todo en los disturbios | [Locales](../mundo/locales.md) |
-| Para atreverse a bailar, antes alguien tiene que poner música | [Acciones](../acciones/INDICE.md) |
+| La acción principal es protestar, cantar y gritar, más que bailar | [Acciones](../acciones/INDICE.md) |
+| Bailar es contextual: solo se puede si hay música cerca | [Acciones](../acciones/INDICE.md) |
+
+#### Mapa y editor
+
+| Decisión | Afecta a |
+|---|---|
+| El mapa tiene que verse como el recorrido por una ciudad, no como una línea recta | [Mapa](../interfaz/mapa.md) |
+| El editor es más visual y menos por secciones, con más respuesta a lo que se hace y quizá una vista previa. Poder configurar grupos y policía y probar la mani gusta | [Editor](../editor/INDICE.md) |
+| En el editor, la ruta se hace sobre un mapa. Es lo más importante del editor | [Editor](../editor/INDICE.md), [Niveles desde mapas reales](../mundo/niveles-desde-mapas.md) |
+| La ruta intenta recrear la ciudad: un agente con la API de Gemini saca información de la ruta, las distancias y las vistas de calle, y genera un JSON con el mapa y los tipos de edificios | [Editor](../editor/INDICE.md), [Niveles desde mapas reales](../mundo/niveles-desde-mapas.md) |
 
 #### Misiones e historia
 
