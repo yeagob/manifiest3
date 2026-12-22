@@ -1,0 +1,55 @@
+---
+titulo: Pasos
+resumen: Un documento por paso, del primero al último: qué se buscaba, cómo se hizo, qué cambió y sus imágenes.
+---
+# Pasos
+
+<!-- navegacion:inicio -->
+
+Estás en: [Documentación de Manifiest](../../INDICE.md) › [Proceso](../INDICE.md)
+
+<!-- navegacion:fin -->
+
+## Qué va aquí
+
+Un documento por paso. Su nombre empieza por la fecha y la hora, así que el orden de la lista es el orden en que ocurrió.
+
+## Qué no va aquí
+
+Las decisiones de Santiago, que van en [Decisiones](../../vision/decisiones.md).
+
+## Índice
+
+<!-- arbol:inicio -->
+
+| Documento | Qué encontrarás | Estado |
+|---|---|---|
+| [Primeras pantallas](2026-12-22-1040-primeras-pantallas.md) | Las primeras imágenes del juego en marcha: portada, prólogo, mercado, avenida, Casa de la Vila y paneles. | hecho |
+| [Primera tanda de capturas](2026-12-22-1045-primera-tanda-de-capturas.md) | Las primeras capturas que se enviaron a Santiago y las primeras hojas de la biblia de arte. | hecho |
+| [Sin la etiqueta amarilla](2026-12-22-1049-sin-la-etiqueta-amarilla.md) | Se quita la etiqueta de la acción que tapaba las pancartas y se rehacen las capturas y la biblia de arte. | hecho |
+| [Láminas en borrador](2026-12-22-1208-laminas-en-borrador.md) | La prueba que se conserva de las láminas de personajes, con sus recortes, y el atlas donde se guardan las piezas. | hecho |
+| [Láminas de personajes](2026-12-22-1302-laminas-de-personajes.md) | Las diecinueve láminas que entraron en la galería: trece tipos, cabezas, retratos, objetos, gigantes y vehículos. | hecho |
+| [Inventario, DNI e infiltrados](2026-12-22-1307-inventario-dni-e-infiltrados.md) | Del primer carnet sin foto al que se ve en el juego, y las pruebas de objetos, trato e infiltrados. | hecho |
+| [Prensa, fotos y redes](2026-12-22-1308-prensa-fotos-y-redes.md) | El visor, la foto, la redacción, la portada, el directo y el teléfono, en ordenador y en móvil. | hecho |
+| [La mani grande](2026-12-22-1309-la-mani-grande.md) | El juego con cientos de personas, bloques y pancarta superior, y las primeras capturas de cada bloque. | hecho |
+| [Primeras capturas del editor](2026-12-22-1310-primeras-capturas-del-editor.md) | El editor de manis y campañas en ordenador y en móvil, y una mani creada con él mientras se juega. | hecho |
+| [Personas de frente y de espaldas](2026-12-22-1311-personas-de-frente-y-de-espaldas.md) | Los personajes dibujados de frente, de espaldas y para un selfie, y el atlas con todas las piezas. | hecho |
+| [Pantalla en todos los tamaños](2026-12-22-1315-pantalla-en-todos-los-tamanos.md) | La pantalla de juego probada en ordenador, tableta y móvil, en dos vueltas. | hecho |
+| [Jugar en compañía](2026-12-22-1316-jugar-en-compania.md) | La maqueta de las pantallas del multijugador: perfil, convocatoria, tablón, portada común y errores. | hecho |
+| [Cientos de personas en WebGL](2026-12-22-1317-cientos-de-personas-en-webgl.md) | La calle con más de trescientas personas a la vez, la línea de policía y la vista de 360 grados. | hecho |
+| [Segunda iteración de personajes](2026-12-22-1317-segunda-iteracion-de-personajes.md) | Maestras y maestros como tipo propio, sesenta y seis pares de ojos y personas de frente, de espaldas y en selfie. | hecho |
+| [Segunda versión del editor](2026-12-22-1318-segunda-version-del-editor.md) | Las capturas del editor rehechas después de los últimos cambios del juego. | hecho |
+| [Ciudad en prueba](2026-12-22-1319-ciudad-en-prueba.md) | Fachadas, papeles, callejones y lugares de la ciudad dibujados fuera de la partida. | hecho |
+| [Cámara de 360 grados y portada](2026-12-22-1320-camara-de-360-grados-y-portada.md) | La cámara que mira alrededor, el selfi, la postal, el móvil y la portada rehecha. | hecho |
+| [Pantalla dentro del juego](2026-12-22-1321-pantalla-dentro-del-juego.md) | La pantalla ya montada en el juego, en ordenador y en móvil, con la etiqueta de cada persona y el bloque de maestros. | hecho |
+| [Movimiento a saltitos](2026-12-22-1814-movimiento-a-saltitos.md) | Los personajes dejan de deslizarse y pasan a moverse a saltos, como recortes. | hecho |
+| [Dar arrastrando](2026-12-22-1815-dar-arrastrando.md) | Dar un objeto arrastrándolo hasta alguien, con confirmación y sin menú intermedio. | hecho |
+| [La ruta sobre un mapa real](2026-12-22-1817-la-ruta-sobre-un-mapa-real.md) | La pestaña Ruta del editor con el plano de València, en ordenador y en móvil. | hecho |
+| [Locales en la prensa y avisos reales](2026-12-22-1820-locales-en-la-prensa-y-avisos-reales.md) | Fotos de locales rotos o ardiendo y el primer aviso de un compañero que decide solo. | hecho |
+| [Calles reales al fondo](2026-12-22-1822-calles-reales-al-fondo.md) | Primer nivel sobre calles reales de València: el mapa, el marcado de la ruta y los cruces que se abren. | hecho |
+| [Jugar en compañía dentro del juego](2026-12-22-1822-jugar-en-compania-dentro-del-juego.md) | Las pantallas del multijugador montadas en una copia del juego, con tres personas y servidor local. | hecho |
+| [Iconos de estado y calles reales en la pantalla](2026-12-22-1824-iconos-de-estado-y-calles-reales-en-la-pantalla.md) | La pantalla con los iconos de lo que hace cada persona y la ruta sobre las calles de Valencia. | hecho |
+| [La ciudad de papeles y recortes](2026-12-22-1824-la-ciudad-de-papeles-y-recortes.md) | Doce fachadas, casas que tapan el cielo, calles que se abren, bancos y multinacionales, y los personajes con la ciudad detrás. | hecho |
+| [Locales que se pueden atacar](2026-12-22-1833-locales-que-se-pueden-atacar.md) | Primeras capturas de la tienda Pera intacta, rota y ardiendo, y de la mani final ya sobre la ruta real de València. | hecho |
+| [Muros y carteles reales en la ciudad](2026-12-22-2302-muros-y-carteles-reales-en-la-ciudad.md) | Quince imágenes libres, reducidas a 63 KB, entran como recortes en las casas | hecho |
+| [Primera mani de c

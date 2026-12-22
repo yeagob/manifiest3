@@ -1,0 +1,34 @@
+.dni-doc{--dni-tinta:#25201f;--dni-crema:#efe2bd;--dni-rojo:#b7392f;--dni-oro:#e3b75c;--dni-azul:#2d5b80;--dni-kraft:#d8c79a;position:relative;display:grid;justify-items:center;gap:12px;width:100%;max-width:580px;margin:0 auto;color:var(--dni-tinta);font:16px/1.3 Arial,Helvetica,sans-serif}
+.dni-doc *{box-sizing:border-box}.dni-doc dl,.dni-doc dd{margin:0;max-width:none}
+.dni-gira{position:absolute;width:1px;height:1px;margin:0;opacity:0;pointer-events:none}
+.dni-carta{filter:drop-shadow(2px 4px 3px #25201f66);position:relative;width:100%;-webkit-perspective:1500px;perspective:1500px}
+.dni-vuelta{display:grid;transform-style:preserve-3d;-webkit-transform-style:preserve-3d;transition:transform .5s ease}
+.dni-cara{grid-area:1/1;min-width:0;min-height:310px;padding:18px 22px;display:flex;flex-direction:column;background:var(--dni-crema);-webkit-backface-visibility:hidden;backface-visibility:hidden;transition:visibility 0s .25s;clip-path:polygon(0 1%,24% 0,51% 1.2%,78% .2%,100% 1%,99.3% 34%,100% 67%,99.4% 99%,70% 100%,37% 98.8%,0 100%,.7% 58%)}
+.dni-anverso{background:linear-gradient(98deg,#0000 71%,#b7392f22 71.2%),repeating-linear-gradient(0deg,#25201f0d 0 1px,#0000 1px 6px),#fbf4de}
+.dni-reverso{transform:rotateY(180deg);visibility:hidden;background:repeating-linear-gradient(0deg,#25201f0d 0 1px,#0000 1px 6px),var(--dni-kraft)}
+.dni-gira:checked~.dni-carta .dni-vuelta{transform:rotateY(180deg)}
+.dni-gira:checked~.dni-carta .dni-anverso{visibility:hidden}.dni-gira:checked~.dni-carta .dni-reverso{visibility:visible}
+.dni-toque{position:absolute;inset:0;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.dni-cabeza{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 14px;padding-bottom:10px;border-bottom:4px double var(--dni-tinta)}
+.dni-rotulo{display:flex;align-items:center;gap:2px}.dni-letra{display:block;padding:3px 6px;font:900 21px/1.1 Arial,sans-serif}.dni-hueco{width:9px}
+.dni-l0{background:var(--dni-tinta);color:var(--dni-crema);transform:rotate(-3deg)}.dni-l1{background:var(--dni-oro);font-family:Georgia,serif;transform:rotate(2deg)}.dni-l2{background:var(--dni-rojo);color:#fff6dc;transform:translateY(-2px)}.dni-l3{background:var(--dni-kraft);font-family:Georgia,serif;transform:rotate(-2deg)}.dni-l4{background:var(--dni-azul);color:#fff6dc;transform:rotate(3deg)}
+.dni-lema{font:italic 700 15px/1.2 Georgia,serif}
+.dni-cuerpo{display:grid;grid-template-columns:140px minmax(0,1fr);gap:22px;align-items:center;flex:1;padding-top:14px}
+.dni-marco{position:relative;padding:7px;background:#fffbef;transform:rotate(-2deg);box-shadow:3px 4px 0 #25201f30}.dni-marco:before{content:"";position:absolute;z-index:1;left:33%;top:-9px;width:46px;height:18px;background:#d9b765d9;transform:rotate(4deg)}
+.dni-foto{display:block;width:100%;aspect-ratio:90/112;object-fit:cover;background:#b9a98a}.dni-silueta{fill:#4c4340}
+.dni-campos{display:grid;gap:9px;min-width:0}.dni-campo{min-width:0}.dni-campo dt{font:700 13px/1.2 Arial,sans-serif;color:#554840}.dni-campo dd{font:700 17px/1.25 Georgia,serif;overflow-wrap:anywhere}
+.dni-nombre dd{font:900 29px/1.05 Arial,sans-serif;letter-spacing:-.02em}.dni-numero dd{font:700 18px/1.25 "Courier New",monospace;color:#8f2219;white-space:nowrap}
+.dni-reverso .dni-campos{padding-top:14px}
+.dni-prensa{flex:none;height:42px;margin:-2px -8px 0;transform:rotate(-.7deg);background:linear-gradient(90deg,#0000 32%,#e9dfc6 32% 34%,#0000 34% 66%,#e9dfc6 66% 68%,#0000 68%),repeating-linear-gradient(0deg,#4c4340 0 2px,#e9dfc6 2px 7px)}
+.dni-pie{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-top:auto;padding-top:10px}
+.dni-firma{flex:1;min-width:0}.dni-firma span{display:block;padding:0 4px 2px;border-bottom:2px solid var(--dni-tinta);font:italic 25px/1.2 "Segoe Script","Bradley Hand","Snell Roundhand",cursive;color:#234a69;overflow:hidden}.dni-firma small{font-size:13px;color:#4c4038}
+.dni-sello{flex:none;display:grid;place-content:center;width:72px;height:72px;border:4px solid var(--dni-rojo);border-radius:50%;text-align:center;font:900 15px/1.05 Arial,sans-serif;color:#8f2219;transform:rotate(-13deg)}
+.dni-boton{display:grid;place-items:center;min-width:170px;min-height:48px;padding:10px 20px;background:var(--dni-tinta);color:var(--dni-crema);font-weight:800;cursor:pointer;touch-action:manipulation;clip-path:polygon(1% 3%,99% 0,100% 95%,2% 100%)}
+.dni-regreso{display:none}.dni-gira:checked~.dni-boton .dni-ida{display:none}.dni-gira:checked~.dni-boton .dni-regreso{display:inline}
+.dni-gira:focus-visible~.dni-boton{background:var(--dni-azul);color:#fff;text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:4px}.dni-gira:focus-visible~.dni-carta{outline:4px solid var(--dni-azul);outline-offset:3px}
+@media(hover:hover){.dni-boton:hover{background:var(--dni-rojo)}}
+@media(max-width:480px){.dni-cara{padding:16px 14px}.dni-letra{font-size:19px;padding:3px 5px}.dni-cuerpo{grid-template-columns:96px minmax(0,1fr);gap:14px;align-items:start}.dni-nombre dd{font-size:25px}.dni-boton{width:100%}}
+@media(max-width:360px){.dni-letra{font-size:17px;padding:3px 4px}.dni-cuerpo{grid-template-columns:78px minmax(0,1fr);gap:12px}.dni-numero dd{font-size:16px}.dni-campo dd{font-size:16px}.dni-nombre dd{font-size:23px}}
+@media(max-height:520px) and (orientation:landscape){.dni-doc{max-width:700px;grid-template-columns:minmax(0,1fr) 112px;align-items:center}.dni-cara{min-height:250px;padding:12px 18px}.dni-cabeza{padding-bottom:6px}.dni-cuerpo{grid-template-columns:112px minmax(0,1fr);padding-top:10px}.dni-campos{gap:5px}.dni-nombre dd{font-size:24px}.dni-boton{min-width:0;width:112px;min-height:72px;padding:8px;text-align:center}.dni-prensa{height:28px}.dni-reverso .dni-campos{padding-top:9px}.dni-sello{width:60px;height:60px;font-size:13px}}
+@media(max-height:520px) and (max-width:620px) and (orientation:landscape){.dni-doc{grid-template-columns:minmax(0,1fr) 84px}.dni-boton{width:84px}.dni-cuerpo{grid-template-columns:86px minmax(0,1fr);gap:14px}.dni-cara{padding:10px 14px;min-height:0}.dni-campos{gap:3px}.dni-letra{font-size:16px;padding:2px 4px}.dni-lema{font-size:14px}.dni-campo dd{font-size:16px}.dni-nombre dd{font-size:21px}}
+@media(prefers-reduced-motion:reduce){.dni-vuelta,.dni-cara{transition:none}}

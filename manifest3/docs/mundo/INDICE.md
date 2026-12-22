@@ -1,0 +1,32 @@
+---
+titulo: Mundo
+resumen: Lugares, rutas acordadas y alternativas, tráfico y objetos de la calle.
+---
+# Mundo
+
+<!-- navegacion:inicio -->
+
+Estás en: [Documentación de Manifiest](../INDICE.md)
+
+<!-- navegacion:fin -->
+
+## Qué va aquí
+
+Cada lugar, las rutas con sus objetivos, el recorrido acordado con las autoridades y los alternativos, los coches y lo que hay en la calle.
+
+## Qué no va aquí
+
+El dibujo de los escenarios, que va en [Arte](../arte/INDICE.md), y el mapa en pantalla, que va en [Interfaz](../interfaz/INDICE.md).
+
+## Índice
+
+<!-- arbol:inicio -->
+
+| Documento | Qué encontrarás | Estado |
+|---|---|---|
+| [Formato de los mapas](formato-de-mapas.md) | Qué datos da el generador de niveles desde mapas reales y cómo los usa cada parte del juego. | en-curso |
+| [Locales](locales.md) | Los bancos, multinacionales, inmobiliarias y comercios de la calle, cómo se atacan y qué cuesta cada uno. | hecho |
+| [Niveles desde mapas reales](niveles-desde-mapas.md) | Cómo una ruta marcada en una ciudad real se convierte en calles, cruces y desvíos, de dónde salen los datos y qué se puede hacer con ellos. | en-curso |
+| [Rutas](rutas.md) | El recorrido acordado, los desvíos, el objetivo y el premio de cada tramo, y el tráfico de la avenida. | hecho |
+
+<!-- arbol:fin -->

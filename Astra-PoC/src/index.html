@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#153935"><title>Manifiest · La última tirada</title><style>/*STYLE*/</style></head>
+<body>
+<svg style="display:none" xmlns="http://www.w3.org/2000/svg"><defs>
+ <symbol id="i-sound" viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3z M16 8q4 4 0 8 M19 5q7 7 0 14"/></symbol>
+ <symbol id="i-quiet" viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3z M16 9l6 6m0-6-6 6"/></symbol>
+ <symbol id="i-map" viewBox="0 0 24 24"><path d="M2 5l7-3 6 3 7-3v17l-7 3-6-3-7 3z M9 2v17 M15 5v17"/></symbol>
+ <symbol id="i-walk" viewBox="0 0 24 24"><circle cx="13" cy="4" r="2"/><path d="M6 13l1-4 5-2 2 6 4 1 M12 7l-2 8-4 7 M10 15l5 3 1 4"/></symbol>
+ <symbol id="i-phone" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M10 5h4 M11 19h2"/></symbol>
+ <symbol id="i-hand" viewBox="0 0 24 24"><path d="M7 12V6a1.5 1.5 0 1 1 3 0v5-8a1.5 1.5 0 1 1 3 0v8-6a1.5 1.5 0 1 1 3 0v7-4a1.5 1.5 0 1 1 3 0v7q0 7-7 7h-1q-3 0-5-4l-3-6q1-3 4 0z"/></symbol>
+ <symbol id="i-talk" viewBox="0 0 24 24"><path d="M21 12c0 4-4 7-9 7l-6 3 1-4c-3-1-5-4-5-7 0-5 4-8 10-8s9 4 9 9z M7 9h9 M7 13h6"/></symbol>
+ <symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 22V3h15l-4 5 4 5H5"/></symbol>
+ <symbol id="i-tune" viewBox="0 0 24 24"><path d="M9 17V5l11-2v12 M9 9l11-2"/><ellipse cx="6" cy="17" rx="3" ry="2.5"/><ellipse cx="17" cy="15" rx="3" ry="2.5"/></symbol>
+ <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14 M16 5v14" stroke-width="4"/></symbol>
+ <symbol id="i-forward" viewBox="0 0 24 24"><path d="M4 5v14l8-7z M13 5v14l8-7z"/></symbol>
+ <symbol id="i-play" viewBox="0 0 24 24"><path d="M6 4v16l14-8z"/></symbol>
+ <symbol id="i-group" viewBox="0 0 24 24"><circle cx="12" cy="7" r="3.5"/><path d="M5.5 22v-3a6.5 6.5 0 1 1 13 0v3 M18 6q6 3 0 6 4 1 4 6 M6 6q-6 3 0 6-4 1-4 6"/></symbol>
+ <symbol id="i-journal" viewBox="0 0 24 24"><path d="M4 3h16v18H4z M8 8h8 M8 12h8 M8 16h5"/></symbol>
+ <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M3 12h18 M14 5l7 7-7 7"/></symbol>
+ <symbol id="i-cross" viewBox="0 0 24 24"><path d="M5 5l14 14 M19 5 5 19"/></symbol>
+</defs></svg>
+<canvas id="city" aria-label="El barrio de San Telmo. Muévete con WASD, las flechas o haciendo clic."></canvas>
+<canvas id="marks" aria-hidden="true"></canvas><div class="grain"></div>
+<div id="boot">Imprimiendo el barrio…</div>
+<main id="title" hidden>
+ <section class="sheet">
+  <div class="edition"><span>EDICIÓN DE CALLE</span><span>N.º 01</span></div>
+  <div class="mast">MANIFIEST<span>!</span></div>
+  <div class="strap"><span>SAN TELMO</span><span>✳</span><span>UN BARRIO EN MARCHA</span></div>
+  <div class="story"><div class="headline">La última tirada</div>
+  <p>Hoy cierran la imprenta. Saca a tu gente a la calle y reúne a <b>10 personas</b> con las pancartas en alto frente al Ministerio.</p>
+  <div id="frontActions"><button id="resume" class="cut" hidden>Continuar <svg><use href="#i-arrow"/></svg></button>
+  <button id="start" class="cut">Salir a la calle <svg><use href="#i-arrow"/></svg></button></div></div>
+  <div class="byline"><span>UN JUGADOR</span><span>3 MIN 30 S</span><span>3D</span></div>
+ </section>
+ <div class="menuExtra"><button data-act="sound" class="circle" aria-label="Cambiar sonido"><svg><use href="#i-sound"/></svg></button><button data-act="help" class="circle" aria-label="Cómo jugar">?</button></div>
+</main>
+<section id="hud" hidden aria-label="Controles de juego">
+ <div class="tasks paper"><button id="mission" data-act="journal" title="Ver objetivos y diario"><span class="code" id="phase">01 / LA IMPRENTA</span><span id="objective"></span><span class="chev">›</span></button><div class="track"><div id="completion"></div></div></div>
+ <div id="meters" class="paper">
+  <span class="num"><svg><use href="#i-group"/></svg><b id="count">4</b></span>
+  <div><small>Ambiente</small><span class="bar"><i id="mood"></i></span></div>
+  <div><small>Conciencia</small><span class="bar"><i id="awake"></i></span></div>
+  <div><small>Repercusión</small><span class="bar"><i id="press"></i></span></div>
+ </div>
+ <div class="mapBox paper"><div class="mapLabel"><b id="clock">03:30</b><span> N ↑</span></div><canvas id="mini" width="200" height="244" title="Pulsa para situar la vista táctica"></canvas>
+  <div class="timeBar"><button data-act="pause" aria-label="Pausa"><svg><use href="#i-pause"/></svg></button><button data-act="speed" id="speed" title="Velocidad del tiempo">1×</button><button data-act="sound" aria-label="Cambiar sonido"><svg><use href="#i-sound"/></svg></button></div>
+ </div>
+ <div id="radioLine" aria-live="polite"></div>
+ <div id="guide" class="ink"></div>
+ <aside class="card paper" id="person">
+   <div class="face" id="avatar"></div><div class="bio"><small id="role"></small><b id="personName"></b><span id="state"></span><span class="bar"><i id="energy"></i></span></div>
+   <button id="inspect" data-act="inspect" aria-label="Ver ficha">›</button>
+ </aside>
+ <div class="dock" id="dock">
+  <button data-act="talk" id="interact"><svg><use href="#i-talk"/></svg><span>Hablar</span><kbd>E</kbd></button>
+  <button data-act="music" id="music"><svg><use href="#i-tune"/></svg><span>Música</span><kbd>Q</kbd></button>
+  <button data-act="phone" id="phone"><svg><use href="#i-phone"/></svg><span>Móvil</span><kbd>M</kbd><i class="dot"></i></button>
+  <button data-act="protest" id="raise"><svg><use href="#i-flag"/></svg><span>Protestar</span><kbd>F</kbd></button>
+  <button data-act="map" id="switch"><svg><use href="#i-map"/></svg><span>Táctica</span><kbd>TAB</kbd></button>
+ </div>
+ <div class="extras"><button data-act="regroup" class="ink" title="Llama a todo el grupo (R)" id="callBack"><svg><use href="#i-group"/></svg><span>Reagrupar</span><kbd>R</kbd></button>
+ <button data-act="help" class="circle" aria-label="Cómo jugar">?</button></div>
+</section>
+<div id="modal" hidden role="dialog" aria-modal="true" aria-labelledby="modalHeading"><section class="paper" id="dialog"></section></div>
+<noscript>Activa JavaScript para jugar a Manifiest.</noscript>
+<script>/*BUNDLE*/</script></body></html>

@@ -1,0 +1,29 @@
+---
+titulo: Producción
+resumen: Compilar, probar, publicar, plan de trabajo y resultados de las pruebas.
+---
+# Producción
+
+<!-- navegacion:inicio -->
+
+Estás en: [Documentación de Manifiest](../INDICE.md)
+
+<!-- navegacion:fin -->
+
+## Qué va aquí
+
+Las órdenes para construir y comprobar el juego, el despliegue, el orden de trabajo y lo aprendido en las partidas de prueba.
+
+## Qué no va aquí
+
+El diseño de lo que está por hacer, que va en su categoría con estado «propuesta».
+
+## Índice
+
+<!-- arbol:inicio -->
+
+| Documento | Qué encontrarás | Estado |
+|---|---|---|
+| [Compilar y probar](compilar-y-probar.md) | Órdenes para generar Jugar.html, pasar las pruebas, sacar capturas y rehacer la biblia de arte. | hecho |
+
+<!-- arbol:fin -->

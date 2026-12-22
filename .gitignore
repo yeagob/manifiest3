@@ -1,0 +1,9 @@
+.env
+.env.*
+node_modules/
+.vercel/
+.claude/worktrees/
+.claude/settings.local.json
+manifest3/datos/
+manifest3/publico/
+manifest3/prueba*.html

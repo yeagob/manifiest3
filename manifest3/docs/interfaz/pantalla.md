@@ -1,0 +1,63 @@
+---
+titulo: Pantalla de juego
+resumen: Qué se ve por encima de la calle, dónde va cada cosa y qué hace que un botón aparezca o no.
+estado: hecho
+actualizado: 2026-12-22
+codigo: [src/pantalla.js, src/ui.js, src/index.html, src/style.css]
+skills: [mobile-friendly]
+---
+# Pantalla de juego
+
+<!-- navegacion:inicio -->
+
+Estás en: [Documentación de Manifiest](../INDICE.md) › [Interfaz](INDICE.md)
+
+**Contenido**
+
+- [Qué hay](#qué-hay)
+- [Pocos botones](#pocos-botones)
+- [Avisos de los demás](#avisos-de-los-demás)
+- [Cómo funciona](#cómo-funciona)
+- [Relacionado](#relacionado)
+
+<!-- navegacion:fin -->
+
+La pantalla deja la calle libre y enseña solo lo que sirve para la persona que se maneja en ese momento.
+
+## Qué hay
+
+| Sitio | Qué enseña |
+|---|---|
+| Arriba, a todo lo ancho | La [pancarta](pancarta.md), si se lleva a alguien de la cabeza |
+| Arriba a la izquierda | El objetivo y su progreso |
+| Arriba en el centro | Lo último que ha pasado y las publicaciones de los demás. En móvil vertical va encima de los botones |
+| Arriba a la derecha | El [mapa](mapa.md) pequeño, el menú, la velocidad y la tensión cuando empieza a subir |
+| Abajo a la izquierda | La tarjeta de quien se maneja: estado, energía, miedo, lo que lleva y con quién viene |
+| Abajo | Las acciones de esa persona y «Pedir» |
+
+Todo lo demás se abre encima y para la partida: preguntas, [ficha y DNI](ficha.md), [teléfono](telefono.md), pausa y ayuda.
+
+## Pocos botones
+
+Las acciones dependen de la persona. Se enseñan las que puede hacer ahora mismo, tres como mucho y dos en móvil horizontal. Si no puede hacer ninguna, sale una apagada que dice qué le falta.
+
+«Pedir» reúne lo que se le pide a otra gente: a su grupo, a gritos a quien le oiga y las consignas. Encima de los gritos pone a quién llegan.
+
+La foto con el móvil no tiene botón propio en la calle. Está en el teléfono, que se abre tocando su icono en la tarjeta.
+
+## Avisos de los demás
+
+Cuando otra persona publica algo, aparece ocho segundos su cara con lo que ha escrito. Tocarlo abre el teléfono. El icono del móvil lleva un contador con lo que falta por leer. Quien no lleva móvil no recibe avisos.
+
+## Cómo funciona
+
+`makePantalla`, en `src/pantalla.js`, pinta unas ocho veces por segundo y solo cambia el HTML que ha variado. Lee la partida y la cambia únicamente con órdenes. Los botones llevan `data-a` y un solo escuchador los atiende. `src/ui.js` escribe los menús y las preguntas.
+
+La pantalla mide cuánto tapa por abajo y se lo dice a la escena en `v.abajo`, para que la calle quede por encima de los botones.
+
+## Relacionado
+
+- [Controles](controles.md)
+- [Requisitos de móvil](../tecnica/movil.md)
+- [Capturas de interfaz](../arte/galeria/interfaz.md)
+- [Capturas de móvil](../arte/galeria/movil.md)

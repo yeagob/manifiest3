@@ -1,0 +1,34 @@
+---
+titulo: Historia
+resumen: Capítulos, escenas, finales, portadas del periódico y qué se desbloquea en cada momento.
+---
+# Historia
+
+<!-- navegacion:inicio -->
+
+Estás en: [Documentación de Manifiest](../INDICE.md)
+
+<!-- navegacion:fin -->
+
+## Qué va aquí
+
+La trama, el orden en que se abre el juego, las consecuencias entre capítulos, los finales y lo que cuenta la prensa.
+
+## Qué no va aquí
+
+La biografía de cada personaje, que va en [Personas](../personas/INDICE.md).
+
+## Índice
+
+<!-- arbol:inicio -->
+
+| Carpeta | Qué encontrarás | Documentos |
+|---|---|---|
+| [Misiones](misiones/INDICE.md) | Qué grupo protagoniza cada misión, qué se aprende y qué se desbloquea hasta la mani gigante. | 2 |
+
+| Documento | Qué encontrarás | Estado |
+|---|---|---|
+| [Capítulos](capitulos.md) | Qué parte de la historia se puede jugar, cuál es propuesta y dónde está escrita cada una. | en-curso |
+| [Portada del día siguiente](portada-del-dia-siguiente.md) | Cómo se elige la foto real de la portada, de dónde salen el titular y el texto, y qué consecuencias tiene. | hecho |
+
+<!-- arbol:fin -->

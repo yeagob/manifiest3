@@ -1,0 +1,55 @@
+---
+titulo: Pilares
+resumen: Qué es Manifiest, qué quiere hacer sentir y los principios que ordenan su diseño.
+estado: hecho
+actualizado: 2026-12-22
+codigo: []
+skills: []
+---
+# Pilares
+
+<!-- navegacion:inicio -->
+
+Estás en: [Documentación de Manifiest](../INDICE.md) › [Visión](INDICE.md)
+
+**Contenido**
+
+- [Qué quiere hacer sentir](#qué-quiere-hacer-sentir)
+- [Cómo se maneja](#cómo-se-maneja)
+- [Cómo crece](#cómo-crece)
+- [Jugar con más gente](#jugar-con-más-gente)
+- [Dónde se juega](#dónde-se-juega)
+- [Relacionado](#relacionado)
+
+<!-- navegacion:fin -->
+
+Manifiest recrea el primer videojuego que hizo Santiago, hace unos quince años. Se vive una manifestación desde dentro, a pie de calle, en vista lateral y con estética de collage de prensa.
+
+## Qué quiere hacer sentir
+
+- **Que estás en una manifestación de verdad.** Mucha gente, mucha policía y una mani que se puede recorrer hacia atrás sin que se acabe.
+- **Que cada cual es alguien.** Las personas del reparto tienen vida, miedo concreto, motivo e historia.
+- **Que se va con gente.** Lo raro es marchar en soledad. Una persona mueve a su grupo, y a veces, gritando, a toda la mani.
+- **Que cada zona es distinta.** La cabeza, el cuerpo y la cola suenan, se mueven y se manejan de otra manera.
+- **Que bailar también es luchar.** Quien se atreve a bailar sube su energía.
+
+## Cómo se maneja
+
+Se lleva a una sola persona, con sus habilidades, sus rasgos y sus acciones propias. No hay selección de grupos. Lo que mueve a un grupo o a toda la mani es una acción de esa persona.
+
+## Cómo crece
+
+El juego aspira a ser grande, completo y con capas. Cada misión se centra en un grupo distinto, en pequeño, y con ella se desbloquean zonas, bloques y acciones. Solo al final se maneja una mani gigante, tipo 15M. Las reglas propuestas para los capítulos están en el [plan de evolución](../Plan-de-evolucion.md).
+
+## Jugar con más gente
+
+Habrá multijugador, en el que cada persona lleva un grupo o una zona con su propio carácter, perfiles de usuario y un editor para crear manifestaciones y campañas. Todavía no está construido, pero se tiene presente en cada parte del juego.
+
+## Dónde se juega
+
+En el navegador, con WebGL, y tiene que funcionar por completo en móvil.
+
+## Relacionado
+
+- [Decisiones](decisiones.md): cuándo se eligió cada cosa.
+- [Glosario](glosario.md): el vocabulario del juego.

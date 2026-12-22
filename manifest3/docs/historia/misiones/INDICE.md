@@ -1,0 +1,30 @@
+---
+titulo: Misiones
+resumen: Qué grupo protagoniza cada misión, qué se aprende y qué se desbloquea hasta la mani gigante.
+---
+# Misiones
+
+<!-- navegacion:inicio -->
+
+Estás en: [Documentación de Manifiest](../../INDICE.md) › [Historia](../INDICE.md)
+
+<!-- navegacion:fin -->
+
+## Qué va aquí
+
+Cada misión con su grupo, sus objetivos y lo que desbloquea, y el orden entre ellas.
+
+## Qué no va aquí
+
+Los rasgos de cada bloque, que van en [Manifestación](../../manifestacion/INDICE.md).
+
+## Índice
+
+<!-- arbol:inicio -->
+
+| Documento | Qué encontrarás | Estado |
+|---|---|---|
+| [Misiones por grupo](misiones-por-grupo.md) | Las diez misiones, qué grupo lleva cada una, qué enseña y cómo se define una nueva en el código. | en-curso |
+| [11N en Santa Maria de Palautordera](once-n-palautordera.md) | Una de las primeras misiones: la manifestación del 11N. Falta que Santiago dé la ruta y los detalles. | propuesta |
+
+<!-- arbol:fin -->

@@ -1,0 +1,26 @@
+import {act} from './acciones.js';
+import {pasar,soltar} from './inventario.js';
+import {foto,elegirPortada} from './prensa.js';
+import {compartir} from './redes.js';
+import {grito,gente,volver,interact,answer,call,jump,takeControl,cycle,jumpTo,sync} from './sim.js';
+import {clamp,LEN,lead} from './nucleo.js';
+export const ORDENES={
+  accion:(s,id)=>{const p=lead(s);return !!p&&act(s,id,p);},
+  grito:(s,k,n=-1)=>grito(s,k,n),
+  gente:(s,k)=>gente(s,k),
+  volver:s=>volver(s),
+  hablar:(s,id='')=>interact(s,id),
+  responder:(s,i)=>answer(s,i),
+  llamar:(s,id)=>call(s,id),
+  saltar:s=>jump(s),
+  controlar:(s,id)=>takeControl(s,id),
+  siguiente:s=>cycle(s),
+  zona:(s,id)=>{const ok=jumpTo(s,id);if(ok)s.flags.salto=true;return ok;},
+  pasar:(s,objeto,id)=>pasar(s,objeto,id),
+  foto:(s,ang,campo,selfie)=>foto(s,ang,campo,selfie),
+  portada:(s,n)=>elegirPortada(s,n),
+  compartir:(s,red,n,texto)=>compartir(s,red,n,texto),
+  soltar:(s,k)=>soltar(s,k),
+  mirar:(s,x)=>{s.eye=clamp(x,Math.min(-30,...s.blocks.map(b=>b.on?b.x-b.len-6:0)),LEN(s)+6);sync(s);}
+};
+export const ordenar=(s,o,...args)=>s&&ORDENES[o]?ORDENES[o](s,...args):false;

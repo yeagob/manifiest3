@@ -1,0 +1,116 @@
+---
+titulo: Capturas de interfaz
+resumen: Capturas de la pantalla de juego: fichas, preguntas y paneles.
+estado: en-curso
+actualizado: 2026-12-22
+codigo: []
+skills: []
+---
+# Capturas de interfaz
+
+<!-- navegacion:inicio -->
+
+Estás en: [Documentación de Manifiest](../../INDICE.md) › [Arte](../INDICE.md) › [Galería](INDICE.md)
+
+**Contenido**
+
+- [Una persona duda](#una-persona-duda)
+- [Ficha de una persona](#ficha-de-una-persona)
+- [Al frente de la mani](#al-frente-de-la-mani)
+- [En la calle](#en-la-calle)
+- [Elegir a alguien](#elegir-a-alguien)
+- [Lo que está haciendo](#lo-que-está-haciendo)
+- [Todos los iconos de estado](#todos-los-iconos-de-estado)
+- [El DNI](#el-dni)
+- [La ficha en la segunda versión](#la-ficha-en-la-segunda-versión)
+- [Una duda en la segunda versión](#una-duda-en-la-segunda-versión)
+- [Pedir](#pedir)
+- [El mapa como línea](#el-mapa-como-línea)
+- [El mapa con calles reales](#el-mapa-con-calles-reales)
+- [Relacionado](#relacionado)
+
+<!-- navegacion:fin -->
+
+Las dos primeras son de la primera versión jugable, anterior a la mani grande y a los bloques. Las demás son de la segunda. Cuando una pantalla cambia, su captura nueva se añade y la anterior se queda.
+
+## Una persona duda
+
+![Vicente duda por el ruido y se ofrecen tres respuestas](../../capturas/interfaz/duda.jpg)
+
+Vicente se agobia con el ruido. Solo una de las respuestas atiende a lo que teme.
+
+## Ficha de una persona
+
+![Ficha de Mónica, librera, con su motivo, su miedo y su historia](../../capturas/interfaz/ficha.jpg)
+
+Mónica: oficio, motivo, miedo, historia por descubrir y valores.
+
+## Al frente de la mani
+
+![La pancarta de cabeza cruza la parte alta de la pantalla](../../capturas/interfaz/cabeza.jpg)
+
+Al llevar a alguien de la cabeza, el lema se lee entero arriba. Debajo quedan el objetivo, el mapa y tres acciones.
+
+## En la calle
+
+![Manuel en su bloque, con sus acciones abajo](../../capturas/interfaz/calle.jpg)
+
+Lejos de la cabeza no hay pancarta y la calle queda libre.
+
+## Elegir a alguien
+
+![Etiqueta con el nombre y los botones de una persona](../../capturas/interfaz/etiqueta.jpg)
+
+Al tocar a alguien salen su nombre y lo que se puede hacer con esa persona.
+
+## Lo que está haciendo
+
+![Manuel baila y Celia agita su bandera, con sus iconos](../../capturas/interfaz/estados.jpg)
+
+Los iconos de estado, en la etiqueta y en la tarjeta. Celia prefiere no hablar y lo dice.
+
+## Todos los iconos de estado
+
+![Lámina con cada icono y su nombre, en grande y a su tamaño](../../capturas/interfaz/iconos.jpg)
+
+Se dibujan con pocos trazos para que se entiendan a 15 píxeles. Los rojos avisan de un problema.
+
+## El DNI
+
+![Documento de identidad de Manuel](../../capturas/interfaz/dni.jpg)
+
+La puerta a la ficha de cualquiera que lo lleve.
+
+## La ficha en la segunda versión
+
+![Ficha de Manuel con lo que lleva encima](../../capturas/interfaz/ficha-2.jpg)
+
+Suma el inventario y la gente con la que viene.
+
+## Una duda en la segunda versión
+
+![Una persona duda y se ofrecen respuestas](../../capturas/interfaz/duda-2.jpg)
+
+La misma escena con el dibujo nuevo.
+
+## Pedir
+
+![Panel con lo que se puede pedir a los tuyos o a la mani](../../capturas/interfaz/pedir.jpg)
+
+Todas las órdenes a voces están detrás de un solo botón.
+
+## El mapa como línea
+
+![Mapa ampliado con la ruta esquemática](../../capturas/interfaz/mapa.jpg)
+
+Primera versión del mapa. Sigue saliendo en las misiones que no tienen calles reales.
+
+## El mapa con calles reales
+
+![Mapa ampliado con la ruta sobre las calles de Valencia](../../capturas/interfaz/mapa-2.jpg)
+
+La mani final sobre el plano de Valencia: en negro la ruta acordada, en azul las alternativas y en rojo lo recorrido.
+
+## Relacionado
+
+- [Interfaz](../../interfaz/INDICE.md)

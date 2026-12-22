@@ -1,0 +1,155 @@
+---
+titulo: Decisiones
+resumen: Lo que Santiago ha pedido, elegido o descartado, con su fecha. Se lee antes de cambiar diseño.
+estado: hecho
+actualizado: 2026-12-22
+codigo: []
+skills: []
+---
+# Decisiones
+
+<!-- navegacion:inicio -->
+
+Estás en: [Documentación de Manifiest](../INDICE.md) › [Visión](INDICE.md)
+
+**Contenido**
+
+- [Cómo se apunta](#cómo-se-apunta)
+- [22 de diciembre de 2026](#22-de-diciembre-de-2026)
+  - [Manejo y grupos](#manejo-y-grupos)
+  - [La mani](#la-mani)
+  - [Acciones y papeles](#acciones-y-papeles)
+  - [Pancarta, prensa y mapa](#pancarta-prensa-y-mapa)
+  - [Personas, inventario y DNI](#personas-inventario-y-dni)
+  - [Progresión](#progresión)
+  - [Arte](#arte)
+  - [Multijugador, perfiles y editor](#multijugador-perfiles-y-editor)
+  - [Técnica y trabajo](#técnica-y-trabajo)
+- [Relacionado](#relacionado)
+
+<!-- navegacion:fin -->
+
+Registro de lo que Santiago ha decidido. Que algo esté aquí significa que lo quiere así, no que ya esté construido: eso lo dice el estado de cada documento.
+
+## Cómo se apunta
+
+Lo más reciente va arriba, agrupado por día. Cada fila dice qué se decidió y a qué carpeta afecta. Si una decisión cambia otra anterior, la nueva lo dice y la antigua se tacha. Las propuestas y suposiciones de Claude no van aquí hasta que Santiago las acepta.
+
+## 22 de diciembre de 2026
+
+### Manejo y grupos
+
+| Decisión | Afecta a |
+|---|---|
+| Se selecciona como mucho a una persona. Se elimina la selección grupal | [Interfaz](../interfaz/INDICE.md), [Acciones](../acciones/INDICE.md) |
+| Hay que reducir los botones de la parte inferior | [Interfaz](../interfaz/INDICE.md) |
+| Cada persona suele venir con un grupo; ir sola es raro. Puede separarse para ir a hacer algo | [Personas](../personas/INDICE.md) |
+| Una persona puede pedir a su grupo o a toda la mani que avance, pare o corra, sobre todo desde la cabeza | [Acciones](../acciones/INDICE.md) |
+
+### La mani
+
+| Decisión | Afecta a |
+|---|---|
+| Diez veces más personajes en pantalla, con mucha policía y coches de policía | [Técnica](../tecnica/INDICE.md), [Policía](../policia/INDICE.md) |
+| Hacia el final del juego se podrá ir hacia atrás y ver lo que representan 5.000 o 10.000 personas | [Manifestación](../manifestacion/INDICE.md), [Técnica](../tecnica/INDICE.md) |
+| Frente, cuerpo y cola son distintos, y cada zona tiene sus consignas. A veces toda la mani canta la misma | [Manifestación](../manifestacion/INDICE.md) |
+| Hay batucadas, camión con altavoz, gigantes, gente disfrazada, activistas a cara cubierta y, sobre todo en las manis pacíficas, niños | [Manifestación](../manifestacion/INDICE.md) |
+| Zonas y elementos se desbloquean poco a poco | [Historia](../historia/INDICE.md) |
+
+### Acciones y papeles
+
+| Decisión | Afecta a |
+|---|---|
+| Entre los comercios hay bancos y multinacionales, como la de la pera mordida. Son objetivos, y quien juega decide contra cuáles ejercer violencia | [Locales](../mundo/locales.md) |
+| Repartir panfletos, pegar carteles, hacer pintadas, hablar a la gente para que se una, parar el tráfico y pedir que piten, cacerolada, teatro, capoeira y quemar cosas | [Acciones](../acciones/INDICE.md) |
+| Quien baila o se atreve a bailar sube su energía. Los bailarines son clave | [Acciones](../acciones/INDICE.md), [Personas](../personas/INDICE.md) |
+| El periodista se puede manejar y hace fotos | [Personas](../personas/INDICE.md) |
+| Hay personas que comunican en redes. Los influencers son clave, y el móvil es importante | [Personas](../personas/INDICE.md) |
+| Entre los comercios hay bancos y multinacionales, como una con una pera mordida en el logotipo. Se puede ejercer violencia contra los locales; quien juega decide contra cuáles, y son objetivos | [Acciones](../acciones/INDICE.md), [Mundo](../mundo/INDICE.md) |
+
+### Pancarta, prensa y mapa
+
+| Decisión | Afecta a |
+|---|---|
+| La cabeza lleva una pancarta grande que mira al frente. Al pasar el ratón por encima se puede leer | [Manifestación](../manifestacion/INDICE.md) |
+| Su lema cruza la parte superior de la pantalla cuando se está en la cabeza, y cambia según la mani | [Interfaz](../interfaz/INDICE.md) |
+| La foto del periódico es una captura de un momento real de la partida | [Historia](../historia/INDICE.md) |
+| Al sacar una cámara se para el tiempo y se mira alrededor en 360 grados, con la gente mirando a quien hace la foto | [Fotografiar](../acciones/fotografiar.md) |
+| Cualquier persona adulta hace fotos con su móvil, desde su punto de vista | [Fotografiar](../acciones/fotografiar.md) |
+| Hay redes sociales inventadas para compartir fotos y textos, y avisan de lo que comparten los compañeros | [Comunicar en redes](../acciones/comunicar-en-redes.md) |
+| El mapa muestra la ruta acordada, la que se sigue y las alternativas con objetivos propios | [Interfaz](../interfaz/INDICE.md), [Mundo](../mundo/INDICE.md) |
+| El mapa no es lineal: las rutas se definen sobre ciudades reales, tienen sentido y generan el nivel | [Niveles desde mapas reales](../mundo/niveles-desde-mapas.md) |
+| Al atravesar una calle o una avenida se ve cómo se abre hacia el fondo | [Niveles desde mapas reales](../mundo/niveles-desde-mapas.md) |
+| El editor puede generar el escenario a partir del mapa, con una capa de IA si hace falta | [Editor](../editor/INDICE.md) |
+| Las siguientes ciudades son Madrid y Barcelona | [Niveles desde mapas reales](../mundo/niveles-desde-mapas.md) |
+| El mapa se ve en pequeño, se amplía al pasar el ratón y permite saltar a zonas de la mani | [Interfaz](../interfaz/INDICE.md) |
+| Al seleccionar a alguien, unos iconos pequeños dicen qué está haciendo en ese momento: cantar, levantar la pancarta, bailar | [Interfaz](../interfaz/INDICE.md) |
+
+### Personas, inventario y DNI
+
+| Decisión | Afecta a |
+|---|---|
+| Hay objetos de inventario que se pueden pasar de una persona a otra, y otros que no se dan | [Inventario](../acciones/inventario/INDICE.md) |
+| Objetos nombrados: panfletos, móvil, espray, cola y carteles, líquido incendiario, piedras, megáfono y bocina | [Inventario](../acciones/inventario/INDICE.md) |
+| Las piedras se cogen del escenario | [Inventario](../acciones/inventario/INDICE.md) |
+| Se da por hecho que todo el mundo lleva mochila o bolso. De momento no se dibuja ni es un objeto | [Inventario](../acciones/inventario/INDICE.md) |
+| Cada tipo de persona y cada grupo tiene su propio inventario | [Inventario](../acciones/inventario/INDICE.md) |
+| Todo el mundo lleva DNI, salvo quien no quiera llevarlo, como quizá los activistas. Al pinchar en él se ve | [Inventario](../acciones/inventario/INDICE.md) |
+| Todas las personas adultas llevan móvil | [Inventario](../acciones/inventario/INDICE.md) |
+| El carnet de identidad es la forma de entrar en la ficha de cada persona | [Interfaz](../interfaz/INDICE.md), [Inventario](../acciones/inventario/INDICE.md) |
+| Hay policía infiltrada | [Policía](../policia/INDICE.md) |
+| No todo el mundo está disponible: hay personas con las que no se puede interactuar | [Personas](../personas/INDICE.md) |
+| Puede haber grupos que se manejan solos | [Manifestación](../manifestacion/INDICE.md) |
+| Los miembros del grupo que no se manejan tienen una IA fuerte y propia. Todos los demás, una más blanda | [Compañeros](../personas/companeros.md), [Grupos autónomos](../manifestacion/grupos-autonomos.md) |
+
+### Progresión
+
+| Decisión | Afecta a |
+|---|---|
+| La primera partida es una mani pequeñita, de unas 10 personas, a la que no viene nadie. Se hace el recorrido y se aprende a manejar el juego, porque el comienzo anterior era muy difícil | [Misiones](../historia/misiones/INDICE.md), [Aprender a jugar](../interfaz/aprender-a-jugar.md) |
+| Hay que reducir y hacer una progresión pequeña para entender cómo funciona y mejorar los sistemas. Los niveles concretos se dejan para después y se revisará toda la progresión | [Misiones](../historia/misiones/INDICE.md) |
+| Cada misión se centra en un grupo concreto y distinto. El foco está en lo pequeño, no en toda la mani | [Misiones](../historia/misiones/INDICE.md) |
+| Lo demás se desbloquea poco a poco. Solo al final se maneja una mani gigante, tipo 15M | [Misiones](../historia/misiones/INDICE.md) |
+| La manifestación del 11N en Santa Maria de Palautordera será una de las primeras misiones. Santiago dará la ruta y los detalles | [11N en Santa Maria de Palautordera](../historia/misiones/once-n-palautordera.md) |
+| La primera partida es una mani pequeñita, de unas 10 personas, a la que no viene nadie. Se hace el recorrido y sirve de tutorial para aprender el manejo, porque lo que hay ahora es muy difícil | [Misiones](../historia/misiones/INDICE.md) |
+| Hay que replantear toda la progresión. Ahora toca reducir y hacer una progresión pequeña que permita entender cómo funciona el juego y mejorar los sistemas | [Misiones](../historia/misiones/INDICE.md) |
+| Los niveles concretos quedan para más adelante | [Misiones](../historia/misiones/INDICE.md) |
+
+### Arte
+
+| Decisión | Afecta a |
+|---|---|
+| Los edificios parecen hechos con manualidades: cada textura es un tipo de papel, de recorte o de revista, o trozos de muros, vallas y carteles reales, mezclando realidad y ficción | [Papeles de la ciudad](../arte/ciudad/papeles.md) |
+| Se descargan imágenes reales para los recortes y los muros, con la calidad reducida al máximo para que pesen lo mínimo | [Papeles de la ciudad](../arte/ciudad/papeles.md), [Personajes](../arte/personajes/INDICE.md) |
+| Las casas varían mucho de altura y de material. A veces cubren el cielo y salen por arriba, y hay huecos de calles para que respire | [Edificios](../arte/ciudad/edificios.md) |
+| Cada lámina de personajes tiene también su versión con la ciudad detrás, y la ciudad tiene láminas sola | [Láminas de la ciudad](../arte/galeria/ciudad.md) |
+| Las texturas de los personajes llevan recortes de revista y de periódico según su tipo y su grupo | [Personajes](../arte/personajes/INDICE.md) |
+| Cada tipo de personaje tiene identidad visual propia | [Personajes](../arte/personajes/INDICE.md) |
+| La documentación de arte explica los colores, las texturas y el porqué de cada forma y cada vestuario | [Personajes](../arte/personajes/INDICE.md) |
+| Las cabezas se generan de forma procedural, muy variadas y lo más optimizadas posible, salvo las tapadas | [Personajes](../arte/personajes/INDICE.md) |
+| Las maestras y los maestros tienen facción propia, como reconocimiento a quienes más se han manifestado en el último año | [Maestras y maestros](../manifestacion/maestros.md) |
+| Los personajes se mueven como recortes al estilo de South Park: a saltitos, torpes y bruscos, sin interpolaciones ni grandes animaciones. Cada persona camina con su cadencia y al correr va más rápido | [Arte](../arte/INDICE.md), [Técnica](../tecnica/INDICE.md) |
+
+### Multijugador, perfiles y editor
+
+| Decisión | Afecta a |
+|---|---|
+| El juego tendrá modo multijugador, y todo el trabajo debe tenerlo presente | [Multijugador](../multijugador/INDICE.md) |
+| Cada persona que se conecta lleva un grupo o una zona distinta, con rasgos, equipo e inventario únicos | [Multijugador](../multijugador/INDICE.md) |
+| El multijugador es asíncrono y se apoya exclusivamente en una base de datos | [Multijugador](../multijugador/INDICE.md), [API](../tecnica/api-del-multijugador.md) |
+| Se despliega en Vercel, siempre en capas gratuitas, tanto de Vercel como de la base de datos | [Base de datos](../tecnica/base-de-datos.md) |
+| Prefiere guardar la base de datos en el propio Vercel si se puede; si no, se buscan alternativas | [Base de datos](../tecnica/base-de-datos.md) |
+| La base de datos es Turso | [Base de datos](../tecnica/base-de-datos.md) |
+| La base de datos es Turso | [Base de datos](../tecnica/base-de-datos.md) |
+| Hay perfil de usuario y un fuerte componente social | [Multijugador](../multijugador/INDICE.md) |
+| Hay un editor para crear manifestaciones y campañas a medida, que se pueden jugar en multijugador | [Editor](../editor/INDICE.md) |
+
+### Técnica y trabajo
+
+| Decisión | Afecta a |
+|---|---|
+| Se despliega en WebGL y es totalmente apto para móvil | [Técnica](../tecnica/INDICE.md) |
+| Las zonas se cargan y descargan con precarga. La cámara puede limitar su velocidad, y los saltos pueden tener cargas breves | [Técnica](../tecnica/INDICE.md) |
+| Hay una skill de móvil y una por cada regla o elemento que se vaya a ampliar | [Técnica](../tecnica/INDICE.md) |
+| Todo se documenta en un árbol con índices, y todo trabajo empieza por la tabla de contenido | [Skill de documentación](../../../.claude/skills/documentacion/SKILL.md) |
+| El código no lleva comentarios | [Arquitectura](

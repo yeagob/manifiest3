@@ -1,0 +1,12 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "installCommand": "",
+  "buildCommand": "node servidor/publicar.mjs",
+  "outputDirectory": "publico",
+  "functions": {
+    "api/manifiest.mjs": {
+      "maxDuration": 15
+    }
+  }
+}

@@ -1,0 +1,131 @@
+---
+titulo: Capturas de móvil
+resumen: Capturas del juego en la pantalla de un móvil.
+estado: en-curso
+actualizado: 2026-12-22
+codigo: []
+skills: []
+---
+# Capturas de móvil
+
+<!-- navegacion:inicio -->
+
+Estás en: [Documentación de Manifiest](../../INDICE.md) › [Arte](../INDICE.md) › [Galería](INDICE.md)
+
+**Contenido**
+
+- [Inventario en vertical](#inventario-en-vertical)
+- [Pistas en vertical](#pistas-en-vertical)
+- [DNI en vertical](#dni-en-vertical)
+- [La mani grande en horizontal](#la-mani-grande-en-horizontal)
+- [Dar arrastrando con el dedo](#dar-arrastrando-con-el-dedo)
+- [Dar arrastrando en horizontal](#dar-arrastrando-en-horizontal)
+- [La calle en vertical](#la-calle-en-vertical)
+- [Iconos de estado en vertical](#iconos-de-estado-en-vertical)
+- [Pedir en vertical](#pedir-en-vertical)
+- [El mapa en vertical, como línea](#el-mapa-en-vertical-como-línea)
+- [El mapa en vertical, con calles](#el-mapa-en-vertical-con-calles)
+- [La cabeza en horizontal](#la-cabeza-en-horizontal)
+- [La cabeza en horizontal, con el plano](#la-cabeza-en-horizontal-con-el-plano)
+- [El mapa en horizontal](#el-mapa-en-horizontal)
+- [La pantalla más pequeña](#la-pantalla-más-pequeña)
+- [Calles al fondo en horizontal](#calles-al-fondo-en-horizontal)
+- [Relacionado](#relacionado)
+
+<!-- navegacion:fin -->
+
+## Inventario en vertical
+
+![La ficha de Manuel y su inventario en un móvil](../../capturas/movil/inventario-ficha.jpg)
+
+La misma ficha en una pantalla de 390 píxeles de ancho.
+
+## Pistas en vertical
+
+![Conversación con dos pistas de tres en un móvil](../../capturas/movil/infiltrado.jpg)
+
+La charla con la persona infiltrada, con dos pistas reunidas.
+
+## DNI en vertical
+
+![El DNI de Paloma en un móvil, con sus tres botones debajo](../../capturas/movil/dni.jpg)
+
+El documento de identidad en una pantalla de 390 píxeles de ancho.
+
+## La mani grande en horizontal
+
+![Trescientas ochenta y ocho personas en un móvil en horizontal](../../capturas/movil/mani-grande.jpg)
+
+## Dar arrastrando con el dedo
+
+![El espray arrastrado hasta Paloma en un móvil en vertical](../../capturas/movil/dar-arrastrando.jpg)
+
+En vertical, los botones de acción se esconden mientras se arrastra.
+
+## Dar arrastrando en horizontal
+
+![El espray arrastrado hasta Paloma en un móvil en horizontal](../../capturas/movil/dar-arrastrando-horizontal.jpg)
+
+En horizontal, «Viene con» aparece al empezar a arrastrar.
+
+## La calle en vertical
+
+![La mani en un móvil en vertical](../../capturas/movil/vertical-calle.jpg)
+
+Los botones quedan al alcance del pulgar y la calle, en medio.
+
+## Iconos de estado en vertical
+
+![Iconos de lo que hace cada persona en un móvil](../../capturas/movil/vertical-estados.jpg)
+
+La etiqueta de Celia y la tarjeta de Manuel, con sus iconos.
+
+## Pedir en vertical
+
+![Panel de órdenes en un móvil](../../capturas/movil/vertical-pedir.jpg)
+
+El panel sube desde abajo y se desplaza con el dedo.
+
+## El mapa en vertical, como línea
+
+![Mapa esquemático en un móvil](../../capturas/movil/vertical-mapa.jpg)
+
+Primera versión del mapa.
+
+## El mapa en vertical, con calles
+
+![Mapa de Valencia en un móvil](../../capturas/movil/vertical-mapa-2.jpg)
+
+El plano ocupa el ancho entero y los botones de salto quedan debajo.
+
+## La cabeza en horizontal
+
+![La pancarta en un móvil en horizontal](../../capturas/movil/horizontal-cabeza.jpg)
+
+La pancarta se estrecha para dejar sitio a la calle.
+
+## La cabeza en horizontal, con el plano
+
+![La pancarta y el mapa de calles pequeño](../../capturas/movil/horizontal-cabeza-2.jpg)
+
+La misma pantalla con las calles reales y los iconos de estado.
+
+## El mapa en horizontal
+
+![Mapa esquemático en horizontal](../../capturas/movil/horizontal-mapa.jpg)
+
+Se desplaza con el dedo si no cabe.
+
+## La pantalla más pequeña
+
+![El juego en 320 por 568 píxeles](../../capturas/movil/pequeno.jpg)
+
+El tamaño mínimo que se comprueba.
+
+## Calles al fondo en horizontal
+
+![La mani y las calles que se abren detrás, en un móvil horizontal](../../capturas/movil/calles-al-fondo.jpg)
+
+## Relacionado
+
+- [Interfaz](../../interfaz/INDICE.md)

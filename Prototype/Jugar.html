@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#161b29"><title>Manifiest · La marcha</title><style>*{box-sizing:border-box} :root{color-scheme:dark;--ink:#141824;--paper:#f4ead0;--accent:#efa876;--mint:#c9e39c;--edge:#565761;--muted:#c0bbc1} body{margin:0;background:#161b29;color:var(--paper);font:16px/1.48 system-ui,sans-serif} main{max-width:1280px;margin:auto;padding:0 clamp(16px,4vw,54px)} header{display:flex;align-items:center;gap:12px;border-bottom:1px solid var(--edge);padding:17px 0;font-weight:800;letter-spacing:.13em}.mark{background:var(--accent);color:var(--ink);font:900 19px/1 system-ui;padding:8px}.mark span{font-size:11px} small,.edition,.eyebrow,.caption,footer,.panel .label{font:700 11px/1.4 ui-monospace,monospace;letter-spacing:.13em} header small{display:block;color:var(--muted);margin-top:3px}.edition{margin-left:auto;color:var(--muted)}.hero{display:grid;grid-template-columns:1fr .54fr;align-items:end;column-gap:5%;padding:24px 0 25px}.eyebrow{grid-column:1/-1;color:var(--accent);margin:0 0 12px} h1{font:normal clamp(48px,7vw,104px)/.87 Georgia,serif;letter-spacing:-.06em;margin:0} h1 em{color:var(--mint);font-weight:normal}.intro{color:#e5ddcb;max-width:32ch;margin:0 0 3px}.layout{display:grid;grid-template-columns:minmax(0,2.1fr) minmax(255px,.86fr);gap:14px;align-items:start}.world{position:relative;background:#b8a483;border:1px solid var(--edge);overflow:hidden}canvas{display:block;width:100%;height:auto;aspect-ratio:30/17}.placard{position:absolute;top:15px;left:15px;background:#1a2030;color:#ffeecc;font:bold 10px ui-monospace,monospace;letter-spacing:.13em;padding:8px 10px;transform:rotate(-2deg)}.caption{display:flex;justify-content:space-between;gap:6px;background:#20283a;padding:12px}.track{height:4px;background:#343947}.track i{display:block;width:0;height:100%;background:var(--mint);transition:width .14s linear} aside{border:1px solid var(--edge);background:#202637}.meters{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1px solid var(--edge)}.meters div{padding:10px 8px;text-align:center}.meters div+div{border-left:1px solid var(--edge)}.meters strong{display:block;font:normal 27px/1.15 Georgia,serif;color:var(--mint)}.meters small{font-size:9px;color:#ddd4cb}.panel{padding:15px}.panel .label{color:var(--accent);margin-top:0} h2{font:normal 28px/1.04 Georgia,serif;margin:0 0 8px}.panel p{font-size:14px;margin:0 0 12px;color:#ece3d5} button{display:block;width:100%;margin:7px 0 0;padding:9px 10px;border:1px solid #767481;background:#292f42;color:var(--paper);font:700 13px/1.26 system-ui;text-align:left;cursor:pointer}button b{display:block;color:var(--mint);font:700 10px/1.3 ui-monospace,monospace;letter-spacing:.04em;margin-top:3px}button:hover,button:focus-visible{border-color:var(--mint);outline:2px solid transparent;background:#343b51}button.primary,button[aria-pressed=true]{background:var(--mint);color:var(--ink);border-color:var(--mint)}button:disabled{opacity:.55;cursor:default}#feedback{margin:0;padding:0 15px 12px;min-height:26px;font-size:12px;color:var(--muted)}footer{padding:14px 0;color:var(--muted)}@media(max-width:720px){.hero,.layout{grid-template-columns:1fr}.hero{gap:12px}.intro{max-width:52ch}.edition{display:none}.placard{top:8px;left:8px;font-size:8px}.layout .panel{min-height:0}}@media(prefers-reduced-motion:reduce){.track i{transition:none}}</style></head>
+<body><main><header><span class="mark">M<span>✳</span></span><div>MANIFIEST <small>PRUEBA JUGABLE / 01</small></div><span class="edition">CIUDAD FICTICIA · SIN CONEXIÓN</span></header>
+<section class="hero"><p class="eyebrow">01 / LA MARCHA</p><h1>Cada paso<br><em>hace plaza.</em></h1><p class="intro">Un huerto vecinal va a cerrar. Lleva la marcha hasta la plaza y consigue que el barrio llegue contigo. Llegar deprisa no es lo mismo que llegar juntos.</p></section>
+<div class="layout"><section class="world" aria-label="Vista de la marcha"><canvas width="900" height="510" aria-hidden="true"></canvas><div class="placard">✳ &nbsp; EL HUERTO SE QUEDA</div><div class="caption"><span id="district">01 · CALLE DEL MERCADO</span><span id="distance">0 / 72 pasos</span></div><div class="track" role="progressbar" aria-label="Ruta recorrida" aria-valuemin="0" aria-valuemax="72" aria-valuenow="0"><i></i></div></section>
+<aside aria-label="Controles de la marcha"><div class="meters"><div><strong id="people">8</strong><small>PERSONAS</small></div><div><strong id="energy">100%</strong><small>ENERGÍA</small></div><div><strong id="trust">20</strong><small>APOYO</small></div></div><div id="panel" class="panel"></div><p id="feedback" aria-live="polite"></p></aside></div>
+<footer>Prueba local · Todo el apoyo es simulado. No se piden permisos ni se envían datos.</footer></main><script type="module">const stages = [
+ {at:24, name:'CALLE DEL MERCADO', title:'Los puestos todavía están abiertos', text:'Algunos vecinos escuchan desde los puestos. ¿Qué hace la marcha?', options:[
+ {title:'Parar a escuchar', hint:'+10 personas · +12 apoyo · −8 energía', effect:[10,-8,12], note:'Diez vecinos se unen después de contarte qué perderían.'},
+ {title:'Repartir pancartas', hint:'+13 personas · +4 apoyo · −15 energía', effect:[13,-15,4], note:'Las pancartas llenan la calle. La cabecera acusa el esfuerzo.'},
+ {title:'Hacer una pausa', hint:'+3 personas · +24 energía', effect:[3,24,0], note:'La gente se reagrupa antes de llegar al cruce.'}]},
+ {at:48,name:'PUENTE DEL CANAL',title:'El grupo empieza a estirarse',text:'Desde la cabecera se oye mal a quienes se han quedado atrás.', options:[
+ {title:'Ceder la voz a los de atrás',hint:'+6 personas · +17 apoyo · −10 energía',effect:[6,-10,17],note:'La consigna cambia. Ahora también se oye desde la cola.'},
+ {title:'Marcar un ritmo común',hint:'+10 personas · +5 apoyo · −5 energía',effect:[10,-5,5],note:'La marcha encuentra un compás que más gente puede seguir.'},
+ {title:'Esperar en el puente',hint:'+25 energía · +5 apoyo',effect:[0,25,5],note:'Quienes se habían rezagado vuelven a alcanzar al grupo.'}]},
+ {at:72,name:'PLAZA DEL HUERTO',title:'La última esquina',text:'Ya se ve la plaza. Allí decidirán si el barrio tiene algo que decir.', options:[]}
+];
+const GOAL = {people:28, trust:52, energy:15};
+const clamp=(v,l,h)=>Math.max(l,Math.min(v,h));
+function start(){return {phase:'ready',stage:0,steps:0,people:8,energy:100,trust:20,pace:'walk',note:'',outcome:null};}
+function advance(s){
+ if(s.phase!=='march')return s;
+ const fast=s.pace==='fast'&&s.energy>=12;
+ const steps=Math.min(stages[s.stage].at,s.steps+(fast?2:1));
+ const delta=steps-s.steps; const energy=clamp(s.energy-(fast?1.8:.35)*delta,0,100);
+ const trust=clamp(s.trust+(fast?-.12:.25)*delta,0,100);
+ const people=Math.max(1,s.people-(fast&&energy<25&&Math.floor(steps/4)>Math.floor(s.steps/4)?1:0));
+ const next={...s,steps,energy,trust,people,pace:energy<12?'walk':s.pace};
+ if(steps<stages[s.stage].at)return next;
+ if(s.stage<2)return {...next,phase:'choice'};
+ const enoughPeople=people>=GOAL.people, enoughTrust=trust>=GOAL.trust, enoughEnergy=energy>=GOAL.energy;
+ return {...next,phase:'end',outcome:enoughPeople&&enoughTrust&&enoughEnergy?'win':enoughPeople||enoughTrust?'partial':'fallback'};
+}
+function act(s,type,index){
+ if(type==='reset')return start();
+ if(type==='start'&&s.phase==='ready')return {...s, phase:'march'};
+ if(type==='choose'&&s.phase==='choice'){
+   const item=stages[s.stage].options[index];if(!item)return s;
+   const [people,energy,trust]=item.effect;
+   return {...s,stage:s.stage+1,phase:'march',people:s.people+people,energy:clamp(s.energy+energy,0,100),trust:clamp(s.trust+trust,0,100),note:item.note};
+ }
+ if(type==='pace'&&['march'].includes(s.phase)&&['walk','fast'].includes(index))return {...s,pace:index==='fast'&&s.energy>=12?'fast':'walk'};
+ return s;
+}
+
+const W=900,H=510;
+const palette=[
+ ['#e1b481','#a65f58','#6e4d59','#4b4c5f','#c78665'],
+ ['#c5b5a2','#866576','#5a596f','#343f58','#a88486'],
+ ['#f0c992','#b57263','#796478','#51495d','#cc9273']
+];
+const bodies=['#b94b45','#eabb72','#d5d998','#725886','#e6a184','#345b72','#efccac'];
+function rect(c,x,y,w,h,fill){c.fillStyle=fill;c.fillRect(x,y,w,h);}
+function poly(c,points,fill){c.beginPath();c.moveTo(...points[0]);points.slice(1).forEach(p=>c.lineTo(...p));c.closePath();c.fillStyle=fill;c.fill();}
+function dot(c,x,y,r,color){c.beginPath();c.arc(x,y,r,0,Math.PI*2);c.fillStyle=color;c.fill();}
+function bg(c,id){
+ const [sky,warm,mid,deep,path]=palette[id];
+ rect(c,0,0,W,H,sky);dot(c,650,103,54,'#f8deb4');
+ poly(c,[[0,195],[113,119],[209,170],[331,106],[429,170],[540,126],[633,172],[745,122],[900,158],[900,320],[0,320]],mid);
+ rect(c,0,270,W,H-270,path);
+ poly(c,[[428,218],[539,218],[790,H],[120,H]],'#d6a584');
+ poly(c,[[0,312],[410,240],[170,H],[0,H]],'#b78a79');
+ poly(c,[[900,309],[553,242],[763,H],[900,H]],'#ac827a');
+ const buildings=[
+ [0,78,152,247],[126,125,110,162],[210,170,101,103],[293,182,87,74],
+ [900-140,94,140,231],[678,144,104,144],[593,170,107,103],[538,194,71,63]
+ ];
+ for(let i=0;i<buildings.length;i++){
+  const [x,y,w,h]=buildings[i]; const left=i<4;
+  const offset=(id*((i*17)%47))%48;
+  poly(c,[[x,y+offset],[x+w,y+offset+12],[x+w,y+h],[x,y+h+16]],i%2?mid:deep);
+  poly(c,[[x,y+offset],[x+(left?w:0),y+offset-12],[x+w,y+offset+12]],warm);
+  for(let j=0;j<Math.ceil((h-offset)/31)-1;j++)for(let k=0;k<Math.floor(w/25);k++){
+   if((j+2*k+i+id)%4===0)continue;
+   rect(c,x+10+k*23,y+offset+24+j*28,9,13,(j+k+i)%3?'#eccc9c':'#a97b78');
+  }
+  rect(c,x+w*.44,y+h-38,w*.16,38,'#352f42');
+ }
+ if(id===0){for(let i=0;i<3;i++){const x=28+80*i,y=337-i*18;rect(c,x,y,55,47,'#473c50');poly(c,[[x-9,y+8],[x+61,y+8],[x+52,y-15],[x+5,y-15]],i===1?'#e0c290':warm);}}
+ if(id===1){poly(c,[[0,361],[289,334],[258,376],[0,426]],'#68848a');poly(c,[[900,348],[647,325],[684,373],[900,415]],'#68848a');}
+ if(id===2){for(const [x,y] of [[52,378],[766,352],[820,402]]){rect(c,x+23,y,8,41,deep);dot(c,x+26,y-11,34,'#51695f');dot(c,x+15,y-19,18,'#73836b');}}
+ for(let i=0;i<120;i++){const x=(i*127)%W,y=276+(i*97)%230;rect(c,x,y,2+(i%6),1,'#e7b891');}
+ for(let i=0;i<8;i++){const v=i/7, y=263+v*v*233;rect(c,484-v*3,y,4+v*5,3+v*7,'#ebc4a0');}
+}
+let backdrop, index=-1;
+function person(c,x,y,i,t,walking,scale){
+ c.save();c.translate(x,y);c.scale(scale,scale);
+ const stride=walking?Math.sin(8*t+i*2.7)*3:0;
+ c.fillStyle='#504655';c.beginPath();c.ellipse(1,11,11,4,0,0,7);c.fill();
+ rect(c,-7,0,5,11+stride,'#343448');rect(c,3,0,5,11-stride,'#343448');
+ rect(c,-10,-20,20,22,bodies[i%bodies.length]);
+ rect(c,-9,-18,5,16,'#674b5a');rect(c,5,-18,5,16,'#674b5a');
+ dot(c,0,-25,7,['#e7ad89','#b97c63','#edc8a4','#935d52'][i%4]);
+ poly(c,[[-8,-24],[-7,-31],[2,-34],[7,-30],[6,-26]],'#392f42');
+ if(i===0||i%5===3){rect(c,10,-54,2,47,'#674454');rect(c,0,-54,25,15,i%2?'#f4cb97':'#b9434c');rect(c,4,-49,17,2,i%2?'#654551':'#ffdcac');rect(c,6,-45,10,1,i%2?'#654551':'#ffdcac');}
+ c.restore();
+}
+function draw(c,s,t,reduced){
+ if(index!==s.stage){
+  backdrop=document.createElement('canvas');backdrop.width=W;backdrop.height=H;
+  bg(backdrop.getContext('2d'),s.stage);index=s.stage;
+ }
+ c.drawImage(backdrop,0,0);
+ const walking=s.phase==='march'&&!reduced;
+ const progress=(s.steps-(s.stage*24))/24;
+ const count=Math.min(48,s.people);
+ for(let i=count-1;i>=0;i--){
+  const lane=(i*37)%11-5, depth=Math.floor(i/7);const bob=walking?Math.sin(t*7+i*2)*2:0;
+  const x=470+lane*(16+depth*2)+(walking?Math.sin(t*2+i)*3:0);
+  const y=433-depth*14-progress*48+bob;
+  person(c,x,y,i,t,walking,(1.25-depth*.083)*(1-progress*.2));
+ }
+}
+
+const $=s=>document.querySelector(s), panel=$('#panel'), cv=$('canvas'), ctx=cv.getContext('2d');
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let game=start(), timer=null, raf=0, shown=-1, previousPhase='';
+const btn=(label,action,hint='',extra='')=>`<button data-action="${action}" ${extra}>${label}${hint?`<b>${hint}</b>`:''}</button>`;
+function show(force=false){
+ const s=game;
+ $('#people').textContent=s.people; $('#energy').textContent=Math.round(s.energy)+'%'; $('#trust').textContent=Math.floor(s.trust);
+ $('#district').textContent=`0${s.stage+1} · ${stages[s.stage].name}`; $('#distance').textContent=`${s.steps} / 72 pasos`;
+ $('.track').setAttribute('aria-valuenow',s.steps);$('.track i').style.width=(s.steps/72*100)+'%';
+ if($('#feedback').textContent!==s.note)$('#feedback').textContent=s.note;
+ if(s.phase==='march'&&previousPhase==='march'&&!force){syncPace();return;}
+ previousPhase=s.phase;
+ const scene=stages[s.stage];
+ if(s.phase==='ready')panel.innerHTML=`<p class="label">TU OBJETIVO</p><h2>Que el barrio llegue contigo</h2><p>Alcanza la plaza con al menos ${GOAL.people} personas, ${GOAL.trust} de apoyo y ${GOAL.energy}% de energía.</p>${btn('Empezar la marcha →','start','','class="primary"')}`;
+ if(s.phase==='march')panel.innerHTML=`<p class="label">EN MARCHA · 0${s.stage+1}/03</p><h2>${s.stage===2?scene.title:'Encuentra tu paso'}</h2><p>Caminar suma apoyo. Acelerar recorre la calle antes, pero agota al grupo. También puedes pulsar 1 o 2.</p>${btn('1 · Caminar','walk','+ apoyo · poco desgaste','aria-pressed="false"')}${btn('2 · Acelerar','fast','+ velocidad · más desgaste','aria-pressed="false"')}`;
+ if(s.phase==='choice')panel.innerHTML=`<p class="label">DECISIÓN · 0${s.stage+1}/02</p><h2>${scene.title}</h2><p>${scene.text}</p>${scene.options.map((o,i)=>btn((i+1)+' · '+o.title,'pick'+i,o.hint)).join('')}`;
+ if(s.phase==='end'){
+   const [title,copy]={win:['El huerto sigue abierto','La asamblea ve cuánta gente llega y concede una temporada más para que el barrio gestione el huerto.'],partial:['La plaza os escucha','La asamblea abre un turno de palabra, pero aún no se compromete a mantener el huerto.'],fallback:['Una marcha no acaba aquí','La plaza se vacía antes de que podáis presentar la propuesta. Ya sabes dónde perdiste energía o apoyo.']}[s.outcome];
+   const missing=[s.people<GOAL.people?'personas':'',s.trust<GOAL.trust?'apoyo':'',s.energy<GOAL.energy?'energía':''].filter(Boolean).join(', ');
+   panel.innerHTML=`<p class="label">FINAL · PLAZA DEL HUERTO</p><h2>${title}</h2><p>${copy}${missing?' Para conseguir el acuerdo te faltó: '+missing+'.':''}</p>${btn('Volver a marchar ↻','reset','','class="primary"')}`;
+ }
+ syncPace();
+ if(s.phase==='choice'||s.phase==='end'||s.phase==='ready')panel.querySelector('button')?.focus({preventScroll:true});
+}
+function syncPace(){
+ if(game.phase!=='march')return;
+ panel.querySelector('[data-action=walk]').setAttribute('aria-pressed',String(game.pace==='walk'));
+ const fast=panel.querySelector('[data-action=fast]');fast.setAttribute('aria-pressed',String(game.pace==='fast'));fast.disabled=game.energy<12;
+}
+function execute(action){
+ if(action==='walk'||action==='fast'){game=act(game,'pace',action);show();return;}
+ if(action.startsWith('pick'))game=act(game,'choose',Number(action.slice(4)));
+ else game=act(game,action);
+ show(true);paint();
+}
+panel.addEventListener('click',e=>{const b=e.target.closest('button[data-action]');if(b)execute(b.dataset.action);});
+document.addEventListener('keydown',e=>{if(e.altKey||e.ctrlKey||e.metaKey||e.repeat)return; const n=Number(e.key);if(game.phase==='choice'&&n>=1&&n<=3)execute('pick'+(n-1));if(game.phase==='march'&&n>=1&&n<=2)execute(n===1?'walk':'fast');});
+function paint(t=performance.now()){
+ draw(ctx,game,reduced?0:t/1000,reduced);
+}
+function tick(t){
+ raf=requestAnimationFrame(tick);
+ if(t-shown>33){shown=t;paint(t);}
+}
+function syncVisibility(){
+ clearInterval(timer);cancelAnimationFrame(raf);
+ if(document.hidden)return;
+ timer=setInterval(()=>{if(game.phase==='march'){game=advance(game);show();if(reduced)paint();}},410);
+ if(!reduced)raf=requestAnimationFrame(tick);
+}
+document.addEventListener('visibilitychange',syncVisibility);
+show();paint();syncVisibility();</script></body></html>

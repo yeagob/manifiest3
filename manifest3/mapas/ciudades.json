@@ -1,0 +1,5 @@
+{
+  "valencia": {"nombre": "València", "sur": 39.464, "oeste": -0.3835, "norte": 39.4775, "este": -0.366},
+  "madrid": {"nombre": "Madrid", "sur": 40.4062, "oeste": -3.7085, "norte": 40.4207, "este": -3.6895},
+  "barcelona": {"nombre": "Barcelona", "sur": 41.3795, "oeste": 2.163, "norte": 41.393, "este": 2.185}
+}

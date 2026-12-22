@@ -1,0 +1,79 @@
+---
+titulo: Tipos de personaje
+resumen: Colores, recortes, formas y porqué de los catorce tipos de personaje, y cómo se reconoce cada grupo.
+estado: en-curso
+actualizado: 2026-12-22
+codigo: [src/vestuario.js, src/prendas.js, src/enseres.js]
+skills: [tipos-de-personaje]
+---
+# Tipos de personaje
+
+<!-- navegacion:inicio -->
+
+Estás en: [Documentación de Manifiest](../../INDICE.md) › [Arte](../INDICE.md) › [Personajes](INDICE.md)
+
+**Contenido**
+
+- [Los catorce tipos](#los-catorce-tipos)
+- [Maestras y maestros](#maestras-y-maestros)
+- [Dos capas de recorte](#dos-capas-de-recorte)
+- [Cómo se reconoce un grupo](#cómo-se-reconoce-un-grupo)
+- [Quien tiene nombre propio](#quien-tiene-nombre-propio)
+- [Gigantes](#gigantes)
+- [Vehículos](#vehículos)
+- [Relacionado](#relacionado)
+
+<!-- navegacion:fin -->
+
+Cada tipo se reconoce por tres cosas a la vez: su paleta, la publicación de la que está recortada su ropa y su silueta. Las catorce láminas están hechas con el dibujo real del juego. Falta verlas dentro de una partida.
+
+## Los catorce tipos
+
+| Tipo | Colores | Recorte | Forma | Por qué |
+|---|---|---|---|---|
+| [Cabecera](../../capturas/personajes/cabeza-2.jpg) | Rojo de portada, grises y crema | Titulares de portada | Hombros anchos y abrigos largos | Son la frase que mañana estará impresa |
+| [Batucada](../../capturas/personajes/batucada-2.jpg) | Ocres y rojo, el grupo más luminoso | Pentagramas y discos | Banda cruzada y caderas anchas | Tienen que verse antes de oírse; la banda marca el golpe del tambor |
+| [Familias](../../capturas/personajes/familias-2.jpg) | Verdes, amarillos y rosas suaves | Cuadernos infantiles: soles, estrellas y ceras | Bordes casi sin rasgar; las criaturas miden menos y tienen la cabeza mayor | Son lo que se protege |
+| [Vecindario](../../capturas/personajes/vecindario-2.jpg) | La mezcla más amplia, en tonos de casa | Anuncios de «se vende» y «se alquila», tachados | Ropa de diario, delantales y batas | Visten los anuncios que las echan de su casa |
+| [Gigantes y teatro](../../capturas/personajes/artistas-2.jpg) | Morado, naranja, turquesa y rojo | Rombos de arlequín y cartel de circo | Capas en triángulo, chisteras, cucuruchos y antifaz | Exageran para que el poder parezca de cartón |
+| [Sindicato](../../capturas/personajes/sindicato-2.jpg) | Naranja de obra, azul de trabajo y gris | Planos, cotas y engranajes | Rectángulos, monos y bandas reflectantes | Ropa de turno, de quien sabe cómo se hacen las cosas |
+| [Estudiantes](../../capturas/personajes/instituto-2.jpg) | Colores que chocan | Tebeo: trama gorda y onomatopeyas | Sudaderas, mochilas y mangas que sobran | Hacen más ruido de lo que ocupan |
+| [Maestras y maestros](../../capturas/personajes/maestros-2.jpg) | Verde de camiseta y amarillo de educadora infantil | Cuaderno de cuadrícula, caligrafía y rojo de corregir | Camiseta ancha puesta encima de la ropa y bolsa de exámenes cruzada | Llevan meses saliendo haga el tiempo que haga, y después de la mani toca corregir |
+| [Bloque tapado](../../capturas/personajes/tapados-2.jpg) | Casi negros | Fotocopia quemada y letras de anónimo | Un triángulo oscuro con una rendija para los ojos | Buscan que nadie los distinga, por eso no tienen cara propia |
+| [Gente del directo](../../capturas/personajes/seguidores-2.jpg) | Azul, rosa y verde de aviso de móvil | Píxeles, corazones y globos | Ropa ligera y el móvil en alto | Vienen de una pantalla y aún la llevan puesta |
+| [Cola y cuidados](../../capturas/personajes/cola-2.jpg) | Verdes y cremas claros con rojo | Plano del barrio con cruces | Petos claros | El peto con cruz tiene que encontrarse en medio segundo |
+| [Prensa](../../capturas/personajes/prensa-2.jpg) | Ocre de gabardina y negro | Hoja de contactos fotográficos | Bolsillos y correa cruzada | Cada prenda es una tira de fotos sin publicar |
+| [Gente de la acera](../../capturas/personajes/calle-2.jpg) | Los tonos más apagados | Bolsa y tiempo | Siluetas estrechas | Todavía están en la página de al lado |
+| [Policía](../../capturas/personajes/policia.jpg) | El único azul oscuro | Impresos oficiales, casillas y sellos | Rectángulos sin rasgar, todos iguales | El Estado se escribe en formularios |
+
+Los colores exactos, las prendas y la frecuencia de cada sombrero están en `TIPOS`, en `src/vestuario.js`.
+
+## Maestras y maestros
+
+Es el único grupo con uniforme elegido por su propia gente. El verde es el de las camisetas de sus marchas, y el amarillo, el de las [educadoras infantiles](https://www.infobae.com/espana/agencias/2026/12/13/la-marea-verde-vuelve-a-tomar-madrid-en-defensa-de-la-educacion-y-futuro-de-los-servicios/). La camiseta verde va encima del abrigo y por eso las mangas son de otro color. Sus pancartas son pizarras con marco de madera; los textos están en `PIZARRAS`, en `src/enseres.js`. Quiénes son y por qué tienen grupo propio está en [Maestras y maestros](../../manifestacion/maestros.md).
+
+## Dos capas de recorte
+
+La primera es el estampado, que cubre la prenda entera y se tiñe con ella. La segunda es un recorte suelto pegado al pecho, con tres versiones por tipo. La policía, las capas, los delantales y los petos no llevan recorte suelto.
+
+## Cómo se reconoce un grupo
+
+Quienes vienen juntos comparten un color, en un brazalete o en un pañuelo. Los ocho colores están en `GRUPOS`, en `src/figura.js`. No lo llevan el bloque tapado, la policía ni la gente de la acera.
+
+## Quien tiene nombre propio
+
+Las personas del reparto conservan su prenda, su color, su piel y su pelo, y toman el estampado de su tipo. La capitana Ferrer va a cara descubierta y con gorra; el resto de agentes lleva casco.
+
+## Gigantes
+
+Son tres: el alcalde de cartón, la tipógrafa y la vecina del cuarto. Quien los lleva va dentro y solo se le ven las piernas.
+
+## Vehículos
+
+El furgón, el coche patrulla y el camioncito del altavoz están en `src/vehiculos.js`. Los policiales tienen cortes limpios; el camioncito, bordes rasgados y una pancarta en el lateral.
+
+## Relacionado
+
+- [Cabezas](cabezas.md)
+- [Piezas y atlas](piezas.md)
+- [Galería](../galeria/personajes.md)

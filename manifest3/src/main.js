@@ -1,0 +1,119 @@
+import {textures,canvas} from './paper.js';
+import {crearEscena} from './escena.js';
+import {makeSound} from './sound.js';
+import {LEVELS,ORDEN} from './levels.js';
+import {newGame,carryFrom,step,save,load} from './sim.js';
+import {DT,lead,block} from './nucleo.js';
+import {stage} from './etapas.js';
+import {ordenar} from './ordenes.js';
+import {makePantalla} from './pantalla.js';
+import {crearCamara} from './camara.js';
+import {redaccion,portada as diario,candidatas,titular} from './portada.js';
+import {boton} from './ficha.js';
+import {empezar as empezarDoc,instalar} from './formato.js';
+import {abrirEditor,pasoTerminado} from './editor.js';
+import {retrato} from './figura.js';
+import {claveDe} from './perfil.js';
+import {MANIS} from './manis.js';
+import {manis as misManis,campanas as misCampanas} from './biblioteca.js';
+import {empezarParte,resumir} from './huellas.js';
+import {crearCompania,publicar} from './compania.js';
+import {abrirCompania} from './sala.js';
+import * as U from './ui.js';
+const $=q=>document.querySelector(q),KEY='manifest3:';
+const store={get(k,d){try{return JSON.parse(localStorage.getItem(KEY+k))??d;}catch{return d;}},set(k,v){try{localStorage.setItem(KEY+k,JSON.stringify(v));return true;}catch{return false;}}};
+const opt={music:.7,fx:.8,text:16,easy:false,calm:matchMedia('(prefers-reduced-motion:reduce)').matches,...store.get('opt',{})};
+const T=textures();
+{const n=canvas(640,520),c=n.getContext('2d');c.globalAlpha=.075;c.drawImage(T.news,0,0);document.documentElement.style.setProperty('--news','url('+n.toDataURL()+')');$('#grain').style.backgroundImage='url('+T.grain.toDataURL()+')';}
+let s=null,modo='menu',propia=null,intro=0,visto=false,ultimaPista=0,acc=0,antes=0,reloj=0,auto=0,red=null,sala=null,entrega=null;
+const v={zoom:1,mira:null,sobre:'',marca:null},sound=makeSound(),hacer=(o,...d)=>ordenar(s,o,...d);
+const escena=crearEscena($('#stage')),semilla=()=>Date.now()%99991+1;
+const camara=crearCamara({escena,hacer,v,alCerrar:()=>P.pintar(),calma:()=>opt.calm});
+const P=makePantalla({scene:escena,estado:()=>s,hacer,v,menu,sonar:k=>{sound.unlock();sound.cue(k);},camara});
+function aplicar(){document.documentElement.style.setProperty('--fs',opt.text+'px');sound.set({music:opt.music,fx:opt.fx});v.calma=opt.calm;if(s)s.easy=opt.easy;store.set('opt',opt);}
+function fondo(){s=newGame('grande',null,5);s.ev=null;s.pace=1;for(let i=0;i<240;i++)step(s);v.limpio=true;v.zoom=1;v.mira=block(s,'cabeza').x-5;escena.ir(v.mira);}
+function inicio(){modo='menu';propia=null;P.parar();fondo();P.abrir(U.portada(!!store.get('auto')),'menu','portada');}
+function jugar(state,de=null){s=state;propia=de;s.easy=opt.easy;modo='juego';visto=false;acc=0;v.limpio=false;ultimaPista=s.stamp;P.empezar();}
+const mision=(id,carry=store.get('carry'))=>jugar(newGame(id,id===ORDEN[0]?null:carry,semilla()));
+const ficha=()=>({data:save(s),propia});
+function persistir(){if(modo==='juego'&&s&&!s.ended)store.set('auto',ficha());}
+function retomar(q){
+  if(!q?.data)return false;if(q.propia)instalar(q.propia.doc,q.propia.equipo);
+  const g=load(q.data);if(!g)return false;jugar(g,q.propia);return true;
+}
+const siguiente=()=>propia?null:ORDEN[ORDEN.indexOf(s.level)+1]||null;
+function contar(){P.abrir('<p class="quote">'+U.INTRO[intro]+'</p><div class="choices row">'+boton('introNext','Seguir')+boton('introSkip','Saltar','','alt')+'</div>','intro');}
+function editor(ini=null){P.parar();P.cerrar();modo='editor';abrirEditor({inicio:ini,cerrar:inicio,publicar,jugar:(doc,equipo,ctx=null)=>jugar(empezarDoc(doc,equipo,ctx?.carry||null,semilla()),{doc,equipo,ctx})});}
+const parte=r=>jugar(empezarParte(r),r);
+function compania(codigo=''){
+  P.parar();P.cerrar();modo='editor';red??=crearCompania({clave:claveDe()});
+  const mias=[...misManis.lista(),...misCampanas.lista()].map(d=>({id:d.id,name:d.nivel?.name||d.name,text:'Creada por ti.',doc:d,mani:{doc:d}}));
+  sala=abrirCompania({compania:red,manis:[...MANIS,...mias],retrato,codigo,cerrar:inicio,jugar:parte});
+}
+async function regresar(){const c=propia.codigo;await Promise.race([entrega,new Promise(f=>setTimeout(f,4000))]);sala?sala.volver(c):compania(c);}
+function volver(){modo==='juego'?P.accion('pausa'):inicio();}
+function menu(a){
+  sound.unlock();const [k,q]=a.split(':');
+  switch(k){
+    case 'new':intro=0;contar();break;
+    case 'introNext':if(++intro<U.INTRO.length)contar();else {store.set('carry',null);mision(ORDEN[0]);}break;
+    case 'introSkip':store.set('carry',null);mision(ORDEN[0]);break;
+    case 'continue':if(!retomar(store.get('auto'))){store.set('auto',null);inicio();}break;
+    case 'misiones':P.abrir(U.misiones(store.get('hechas',[])),'misiones');break;
+    case 'mision':mision(q);break;
+    case 'slots':P.abrir(U.slots(store.get('partidas',[])),'slots');break;
+    case 'load':if(!retomar(store.get('partidas',[])[+q]))P.abrir('<h2>No se puede abrir</h2><p>Esta partida es de una versión anterior del juego.</p><div class="choices">'+boton('back','Volver')+'</div>','slots');break;
+    case 'save':{const l=store.get('partidas',[]);l.unshift({name:LEVELS[s.level].name+' · '+(stage(s)?.text||''),date:new Date().toLocaleString('es-ES'),...ficha()});const ok=store.set('partidas',l.slice(0,8));persistir();P.abrir('<h2>'+(ok?'Partida guardada':'No se ha podido guardar')+'</h2><p>'+(ok?'Queda en este navegador.':'El navegador no deja guardar más datos.')+'</p><div class="choices">'+boton('close','Seguir la marcha')+'</div>','guardada');break;}
+    case 'options':P.abrir(U.options(opt),'options');break;
+    case 'archive':P.abrir(U.archive(store.get('best',[])),'archive');break;
+    case 'credits':P.abrir(U.credits(),'credits');break;
+    case 'asamblea':P.abrir(U.asamblea(s),'asamblea','wide');break;
+    case 'editor':editor();break;
+    case 'compania':compania();break;
+    case 'sala':regresar();break;
+    case 'restart':{const p=propia;p?.codigo?parte(p):p?jugar(empezarDoc(p.doc,p.equipo,p.ctx?.carry||null,semilla()),p):mision(s.level);break;}
+    case 'next':{const n=siguiente();n?mision(n):menu('asamblea');break;}
+    case 'paso':{const n=pasoTerminado(propia?.ctx,s.ended.kind,carryFrom(s));n?jugar(empezarDoc(n.doc,n.equipo,n.ctx.carry,semilla()),n):editor(propia?.ctx?.campana?{campana:propia.ctx.campana}:{mani:propia?.doc.id});break;}
+    case 'portada':hacer('portada',+q);prensa();break;
+    case 'menu':persistir();inicio();break;
+    case 'back':volver();break;
+    case 'escape':if(P.modal==='guardada')P.cerrar();else if(P.modal==='intro')menu('introSkip');else if(['options','slots','archive','credits','misiones','compania'].includes(P.modal))volver();break;
+  }
+}
+function anotar(bien){
+  if(bien&&!propia){const h=store.get('hechas',[]);if(!h.includes(s.level))store.set('hechas',[...h,s.level]);store.set('carry',carryFrom(s));}
+  const l=store.get('best',[]);l.push({title:titular(s),score:s.ended.score,people:s.ended.standing,date:new Date().toLocaleDateString('es-ES')});l.sort((a,b)=>b.score-a.score);store.set('best',l.slice(0,12));
+}
+function prensa(){
+  const n=siguiente(),bien=s.ended.kind!=='disuelta';anotar(bien);
+  P.abrir(diario(s,camara.imagen,propia?.codigo?boton('sala','Volver con los demás'):(propia?boton('paso','Seguir'):bien&&n?boton('next','Siguiente: '+LEVELS[n].name):bien?boton('asamblea','Esa noche, en la imprenta'):'')+boton('restart','Repetir','','alt')+boton('menu','Portada','','alt')),'diario','wide');
+}
+function terminar(){
+  visto=true;store.set('auto',null);if(propia?.codigo){red??=crearCompania({clave:claveDe()});entrega=red.entregar({codigo:propia.codigo,jornada:propia.jornada,resultado:resumir(s)}).catch(()=>{});}camara.cierra();P.parar();sound.cue(s.ended.kind==='disuelta'?'bad':'done');
+  const cierre=!propia&&{gatos:U.gatos,vispera:U.vispera}[s.level];if(cierre&&s.ended.kind!=='disuelta'){anotar(true);P.abrir(cierre(),s.level);return;}
+  if(candidatas(s,camara.imagen).length)P.abrir(redaccion(s,camara.imagen),'redaccion','wide');else prensa();
+}
+document.addEventListener('input',e=>{const k=e.target.dataset?.o;if(!k)return;opt[k]=e.target.type==='checkbox'?e.target.checked:k==='text'?+e.target.value:e.target.value/100;aplicar();});
+document.addEventListener('pointerdown',()=>sound.unlock(),{once:true});
+addEventListener('resize',()=>escena.ajustar());
+document.addEventListener('visibilitychange',()=>{if(document.hidden)persistir();});
+addEventListener('pagehide',persistir);
+function fotograma(ahora){
+  requestAnimationFrame(fotograma);const dt=Math.min(.1,(ahora-antes)/1000||0);antes=ahora;if(modo==='editor'||!s)return;
+  const juego=modo==='juego',vivo=juego?P.activo():true;
+  if(vivo){
+    const i=juego?P.entrada(dt):{x:0,y:0,run:false};acc+=dt*(juego?P.velocidad:1);let n=0;while(acc>=DT&&n++<8){step(s,i);acc-=DT;}if(n>=8)acc=0;
+    reloj+=dt;if(!juego){s.ev=null;v.mira=block(s,'cabeza').x-5;if(s.ended||block(s,'cabeza').x>170)fondo();}
+    auto+=dt;if(auto>10){auto=0;persistir();}
+  }
+  escena.dibujar(s,v,reloj,dt);hacer('mirar',escena.cam.x);
+  if(juego){
+    camara.pinta(s);camara.revisa(s);P.fotograma(dt);
+    if(s.stamp!==ultimaPista){const l=s.log.find(l=>l.kind);if(l&&l.n>ultimaPista)sound.cue(l.text.startsWith('¡Carga')?'shield':l.kind);ultimaPista=s.stamp;}
+    if(s.ended&&!visto)terminar();
+  }
+  sound.play(s,vivo&&juego);
+}
+escena.ajustar();aplicar();inicio();requestAnimationFrame(fotograma);
+const invitacion=location.hash.match(/^#mani=([a-z]{5,7})$/i)?.[1];if(invitacion){history.replaceState(null,'',location.pathname);compania(invitacion);}
+if(location.hash==='#qa')window.qa={v,P,escena,camara,hacer,ordenar,lead,mision,jugar,menu,get s(){return s;},get modal(){return P.modal;},get modo(){return modo;}};

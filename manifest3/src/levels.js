@@ -1,0 +1,64 @@
+export const THEMES = {
+  solar: {sky:'#3c3a4e',sky2:'#514b66',far:'#453f55',ground:'#565e4a',ground2:'#666a52',walls:['#6a5a66','#574f68','#7a6a62','#4f5a66'],roof:'#2e2a33',tint:'#ded0b0'},
+  noche: {sky:'#3c3a4e',sky2:'#55506a',far:'#4a4458',ground:'#5a5468',ground2:'#6b6170',walls:['#6a5a66','#574f68','#7a6a62','#4f5a66'],roof:'#2e2a33',tint:'#ded0b0'},
+  manana: {sky:'#d9ab5b',sky2:'#cfa050',far:'#a8775a',ground:'#8f8458',ground2:'#a38d68',walls:['#c9b98d','#b06a41','#8a5a50','#7a7a48','#96603f'],roof:'#5c4630',tint:'#efe2bd'},
+  escuelas: {sky:'#c9c08a',sky2:'#b9b382',far:'#8f9a78',ground:'#7f8562',ground2:'#96926c',walls:['#b98a3a','#8f9a6a','#c9b98d','#a05a45'],roof:'#4a4a36',tint:'#f0e6c4'},
+  avenida: {sky:'#7f9796',sky2:'#a9ad9c',far:'#8f9689',ground:'#5b5d5a',ground2:'#75736a',walls:['#4f6a70','#a3987a','#6b7880','#7d7b66','#586c78'],roof:'#4a5458',tint:'#efe4c2'},
+  callejon: {sky:'#7a6a78',sky2:'#8f7a78',far:'#5d4f5d',ground:'#5d534f',ground2:'#6d605a',walls:['#7a5a50','#5a4a56','#8a6a50','#645a5a'],roof:'#3a2f30',tint:'#e6d2a8'},
+  cristal: {sky:'#8fa3a8',sky2:'#b3b5a8',far:'#7c8c92',ground:'#6a6d70',ground2:'#7d7f7c',walls:['#5f7f8a','#7f95a0','#9aa39a','#4f6a78'],roof:'#3d4a52',tint:'#eee6cc'},
+  plaza: {sky:'#8b332e',sky2:'#a24a3f',far:'#6d2c2c',ground:'#7d6c62',ground2:'#6a5663',walls:['#8c7a68','#5a4a56','#4c475c','#9a8a6d'],roof:'#3a2f30',tint:'#f0dcae'}
+};
+const B=(id,kind,n,o={})=>({id,kind,n,...o});
+const BARRIOS=['San Telmo','El Puerto','La Cantera','Las Eras','Vallehondo','El Carmen','Tejares','La Estación','Los Olmos','Barrionuevo','La Marina','El Molino','Santa Rita','Las Cocheras','El Ensanche','La Alameda'];
+const gran=[B('cabeza','cabeza',64,{named:['eli','monica','francisco','angel','felipe','miguel','carmen','lidia']}),B('batucada','batucada',52,{named:['bruno','yara'],name:'Batucada La Rotativa'}),
+  B('familias','familias',90,{named:['ines','luis','rosa']}),B('vecindario','vecindario',108,{named:['vicente','marcos','lola','pepa','mauricio','maria','samir','carlos','vera'],name:'Vecindario de San Telmo'}),
+  B('artistas','artistas',56,{named:['olga']}),B('sindicato','sindicato',108,{named:['ana','lia','leo','paco','jordi'],name:'Sindicato de Artes Gráficas'}),B('instituto','instituto',108,{named:['juan','nadia','alexis'],name:'Instituto San Telmo'}),B('maestros','maestros',108,{named:['consuelo','nil'],name:'Escuela pública de San Telmo'})];
+{const K=['vecindario','maestros','instituto','vecindario','familias','sindicato','vecindario','batucada','vecindario','artistas','vecindario','sindicato'];let i=0,t=gran.reduce((a,b)=>a+b.n,0);
+  while(t<9780){const k=K[i%K.length],z=BARRIOS[(i*5+1)%BARRIOS.length],n=k==='batucada'?48:k==='artistas'?54:108;gran.push(B('g'+i,k,n,{name:({vecindario:'Vecindario de ',instituto:'Estudiantes de ',maestros:'Escuelas de ',familias:'Familias de ',sindicato:'Trabajadores de ',batucada:'Batucada de ',artistas:'Gigantes de '})[k]+z}));t+=n;i++;}}
+gran.push(B('portales','vecindario',96,{name:'Vecinas de los portales',off:true}),B('tapados','tapados',84,{named:['sira','dani','manuel'],off:true}),B('seguidores','seguidores',90,{off:true}),B('cola','cola',90,{named:['noa','teo','ioana']}));
+const TODO=['eli','monica','francisco','angel','felipe','miguel','carmen'];
+const CAB=(n,o={})=>B('cabeza','cabeza',n,{named:TODO,...o}),COLA=(n,o={})=>B('cola','cola',n,{named:['noa','teo','ioana'],...o});
+const calle=(xs,k='contenedor')=>xs.map((x,i)=>({k:i%4===3?'escombros':k,x,y:.6}));
+const M=(id,name,foco,o)=>({id,name,kicker:'El primer día',foco,auto:true,length:230,start:58,cordon:0,objects:calle([64,84,104,124]),walls:[{x:70,w:6},{x:96,w:6},{x:122,w:6}],police:{flank:16,tail:10,reserve:12,rx:222,vans:[-5,-12],park:[216]},plaza:{x:196,to:226},peds:[20,200,34],calls:[],...o});
+export const LEVELS = {
+  gatos:{id:'gatos',calma:true,tension:0,name:'Cuatro gatos',kicker:'La última vez',group:'Los de siempre',text:'Una mani a la que no vino nadie.',foco:['cabeza'],length:92,start:16,lead:'eli',at:[7,3],cierre:'mision',
+    blocks:[B('cabeza','cabeza',10,{name:'los de siempre',named:[...TODO,'marcos','vicente','manuel']})],
+    objects:[{k:'contenedor',x:34,y:.7}],walls:[{x:28,w:5}],cordon:0,police:{flank:2,tail:0,reserve:0,rx:84,vans:[],park:[88]},plaza:{x:62,to:80},peds:[0,0,0],calls:[]},
+  vispera:{id:'vispera',calma:true,tension:6,name:'La víspera',kicker:'Prólogo',group:'Eli y su gente',text:'Esta vez ha venido alguien más.',foco:['cabeza','vecindario'],length:86,start:26,lead:'eli',at:[23.5,2.6],cierre:'vispera',
+    blocks:[CAB(16),B('vecindario','vecindario',24,{named:['vicente','marcos','manuel','yara'],name:'Vecindario de San Telmo'})],
+    objects:[{k:'contenedor',x:16,y:.7}],walls:[{x:40,w:5}],cordon:0,police:{flank:4,tail:0,reserve:4,rx:76,vans:[],park:[80]},plaza:{x:58,to:78},peds:[8,56,9],calls:[]},
+  papel:M('papel','Papel y cola',['vecindario'],{group:'La cuadrilla de Manuel',lead:'manuel',text:'Que el mercado amanezca empapelado.',theme:'manana',calma:true,police:{flank:6,tail:0,reserve:6,rx:222,vans:[-5],park:[216]},
+    blocks:[CAB(20),B('vecindario','vecindario',42,{named:['manuel','samir','maria','mauricio','lola','pepa'],name:'Vecindario de San Telmo'}),B('familias','familias',28,{named:['ines','luis','rosa']})],objects:[...calle([64,104]),{k:'puesto',x:84,y:.6},{k:'puesto',x:91,y:.6}]}),
+  compas:M('compas','El compás',['batucada'],{group:'Batucada La Rotativa',lead:'bruno',text:'Que toda la mani lleve el mismo pulso.',theme:'escuelas',calma:true,police:{flank:8,tail:0,reserve:8,rx:222,vans:[-5],park:[216]},
+    blocks:[CAB(24),B('vecindario','vecindario',50,{named:['vicente','lola','pepa'],name:'Vecindario de San Telmo'}),B('batucada','batucada',40,{named:['bruno','yara'],name:'Batucada La Rotativa'}),B('instituto','instituto',40,{named:['juan','nadia','alexis'],name:'Instituto San Telmo'}),B('familias','familias',26,{named:['ines','luis','rosa']})]}),
+  leccion:M('leccion','La lección de hoy',['maestros'],{group:'Maestras y maestros de San Telmo',lead:'consuelo',text:'Hoy la clase se da en la calle.',theme:'escuelas',
+    blocks:[CAB(44),B('familias','familias',72,{named:['ines','luis','rosa']}),B('maestros','maestros',96,{named:['consuelo','nil'],name:'Escuela pública de San Telmo'}),B('batucada','batucada',42,{named:['bruno','yara'],name:'Batucada La Rotativa'}),B('vecindario','vecindario',90,{named:['vicente','lola','pepa'],name:'Vecindario de San Telmo'}),B('instituto','instituto',98,{named:['juan','nadia','alexis'],name:'Instituto San Telmo',off:true,trae:{k:'clase',n:2,text:'El instituto entero ha salido por la puerta de atrás.'}}),COLA(50)]}),
+  corro:M('corro','El alcalde de cartón',['artistas'],{group:'Gigantes y teatro',lead:'olga',text:'Un teatro delante de quien compra el barrio.',theme:'cristal',
+    blocks:[CAB(44),B('familias','familias',60,{named:['ines','luis','rosa']}),B('artistas','artistas',64,{named:['olga'],name:'Taller de gigantes'}),B('batucada','batucada',46,{named:['bruno','yara'],name:'Batucada La Rotativa'}),B('vecindario','vecindario',96,{named:['vicente','lola','pepa'],name:'Vecindario de San Telmo'}),COLA(50)]}),
+  cuidar:M('cuidar','Que no se suelte nadie',['familias','cola'],{group:'Familias y cuidados',lead:'ines',text:'Llegar es importante. Llegar todos, más.',theme:'callejon',
+    blocks:[CAB(44),B('vecindario','vecindario',90,{named:['vicente','lola','pepa'],name:'Vecindario de San Telmo'}),B('familias','familias',84,{named:['ines','luis','rosa']}),B('sindicato','sindicato',92,{named:['ana','lia','leo','paco','jordi'],name:'Sindicato de Artes Gráficas'}),COLA(72)]}),
+  directo:M('directo','Lo que no se ve no ha pasado',['prensa'],{group:'Lidia, Vera y su gente',lead:'lidia',text:'Una foto, un directo y una avenida entera pitando.',theme:'avenida',cars:true,
+    blocks:[CAB(44),B('prensa','vecindario',34,{named:['lidia','vera'],name:'Prensa y redes'}),B('artistas','artistas',54,{named:['olga'],name:'Taller de gigantes'}),B('vecindario','vecindario',96,{named:['vicente','lola','pepa'],name:'Vecindario de San Telmo'}),B('batucada','batucada',42,{named:['bruno','yara'],name:'Batucada La Rotativa'}),B('seguidores','seguidores',70,{off:true}),COLA(50)]}),
+  tapadas:M('tapadas','Alguien pregunta demasiado',['tapados'],{group:'Bloque tapado',lead:'sira',text:'Proteger la cola y descubrir quién no es quien dice.',theme:'solar',infiltrado:'tapados',tension:46,
+    blocks:[CAB(44),B('vecindario','vecindario',96,{named:['vicente','lola','pepa'],name:'Vecindario de San Telmo'}),B('sindicato','sindicato',92,{named:['ana','lia','leo','paco','jordi'],name:'Sindicato de Artes Gráficas'}),B('tapados','tapados',64,{named:['sira','dani']}),COLA(40)],objects:calle([22,31,40,50,62,74,88,100]),police:{flank:20,tail:21,reserve:16,rx:222,vans:[-5,-12,-19],park:[216]}}),
+  cordon:M('cordon','La fila azul',['sindicato'],{group:'Sindicato de Artes Gráficas',lead:'ana',text:'Un camión, un micro y cuarenta escudos delante.',theme:'plaza',cordon:86,plaza:{x:100,to:126},length:142,police:{flank:10,tail:7,reserve:18,rx:130,line:20,vans:[-5],park:[91,98,136]},peds:[10,80,18],objects:calle([40,60,74]),walls:[{x:52,w:6}],
+    blocks:[CAB(34),B('sindicato','sindicato',90,{named:['ana','lia','leo','paco','jordi'],name:'Sindicato de Artes Gráficas'}),B('vecindario','vecindario',76,{named:['vicente','lola','pepa'],name:'Vecindario de San Telmo'}),B('batucada','batucada',40,{named:['bruno','yara'],name:'Batucada La Rotativa'}),B('instituto','instituto',60,{named:['juan','nadia','alexis'],name:'Instituto San Telmo'})]}),
+  grande:{id:'grande',name:'Diez mil',kicker:'Final',group:'Toda la mani',foco:null,text:'Ahora sí: todos los grupos a la vez.',length:262,start:44,lead:'eli',at:[42.4,3],blocks:gran,
+    objects:[{k:'escombros',x:57,y:.8},{k:'puesto',x:62,y:.7},{k:'contenedor',x:65,y:.6},{k:'puesto',x:85,y:.7},{k:'contenedor',x:126,y:.6},{k:'escombros',x:128.5,y:.8},{k:'contenedor',x:131,y:.6},{k:'escombros',x:145,y:.8},{k:'contenedor',x:151.5,y:.6},{k:'contenedor',x:161,y:.6}],
+    walls:[{x:36,w:5},{x:80.5,w:6},{x:121.5,w:6},{x:147,w:6},{x:160,w:3.6}],cordon:200,police:{flank:24,tail:21,reserve:45,rx:252,line:40,vans:[-5,-12,-19,-26],park:[204.5,212,256]},plaza:{x:220,to:246},peds:[4,216,44],
+    calls:[
+      {id:'colectivo',seg:0,from:'Colectivo La Mecha',title:'Convocar al bloque tapado',text:'Hacen lo que nadie más se atreve a hacer. La policía también lo sabe.',block:'tapados'},
+      {id:'asesoria',seg:0,from:'Asesoría legal',title:'Pedir asistencia legal',text:'Si detienen a alguien, pasará menos horas dentro.'},
+      {id:'radio',seg:1,from:'Radio San Telmo',title:'Conectar con la radio',text:'Todo lo que se cante en la calle se oirá en las casas.'}
+    ]}
+};
+export const ORDEN=['gatos','vispera','papel','compas','cordon'];
+export const APARTE=['leccion','corro','cuidar','directo','tapadas','grande'];
+export const GRAFFITI = [
+  {id:'tinta',lines:['LA TINTA','NO SE BORRA'],color:'#1f4f52'},
+  {id:'oye',lines:['SE NOS','OYE'],color:'#b7392f'},
+  {id:'barrio',lines:['BARRIO','EN PIE'],color:'#2d5b80'},
+  {id:'vuelta',lines:['VOLVEREMOS','A IMPRIMIR'],color:'#59405f'},
+  {id:'casa',lines:['ESTA ES','MI CASA'],color:'#5d7045'}
+];
+export const SIGNS = ['SE NOS OYE','EN LA CALLE','BARRIO','NO SE CIERRA','LA TINTA MANDA','AQUÍ VIVO','NI UN PISO MÁS','¿Y MI CASA?'];

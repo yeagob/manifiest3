@@ -1,0 +1,27 @@
+---
+name: ampliar-misiones
+description: Añadir, cambiar o reordenar misiones de Manifiest y sus objetivos. Úsala siempre que se hable de un nivel, una misión, un capítulo jugable o un objetivo nuevo.
+---
+
+# Ampliar misiones
+
+Todas las órdenes se ejecutan desde `D:\Projects\Manifiest 2\manifest3`. El código no lleva comentarios.
+
+Cada misión es de un solo grupo, pequeña y con una idea. Solo la última junta a toda la mani.
+
+## Pasos
+
+1. **Nivel.** Añádelo a `LEVELS` con `M(...)`, en `src/levels.js`: grupo, `foco` con los bloques que se manejan, persona inicial, ambiente y bloques. Entre 300 y 450 personas. Colócalo en `ORDEN`.
+2. **Ruta.** Pon el nombre del lugar en la tabla de `src/rutas.js`.
+3. **Objetivos.** Añádelos a `MISIONES`, en `src/misiones.js`. `H(hecho,veces,texto,ayuda)` pide repetir un hecho; `S(...)` admite una condición propia. Entre cuatro y cinco.
+4. **Que no se bloquee.** Si un objetivo depende de un objeto o de un papel, decláralo en `NEED`: si se pierde, otra persona toma el relevo.
+5. **Portada.** Escribe la frase del día siguiente en `MISION`, en `src/portada.js`.
+6. **Prueba.** Enseña a `tests/bot.js` a cumplir los objetivos nuevos. `tests/ruta.test.js` juega todas las misiones de `ORDEN`.
+7. **Documento.** Actualiza la tabla de `docs/historia/misiones/misiones-por-grupo.md`.
+
+## Comprobar
+
+1. `npm test`.
+2. `node build.mjs`, que falla si se importa un nombre que no se exporta. Cada `export const` declara un solo nombre.
+3. Abre `Jugar.html` y pruébalo con ratón y con pantalla de móvil. Con `Jugar.html#qa` hay un objeto `qa` para ir directo a una misión: `qa.mision('papel')`.
+4. Documenta con la skill `documentacion`.
