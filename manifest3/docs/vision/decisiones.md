@@ -86,7 +86,7 @@ Santiago jugó la primera mani y probó el editor. En la mani encontró problema
 | El mapa tiene que verse como el recorrido por una ciudad, no como una línea recta | [Mapa](../interfaz/mapa.md) |
 | El editor es más visual y menos por secciones, con más respuesta a lo que se hace y quizá una vista previa. Poder configurar grupos y policía y probar la mani gusta | [Editor](../editor/INDICE.md) |
 | En el editor, la ruta se hace sobre un mapa. Es lo más importante del editor | [Editor](../editor/INDICE.md), [Niveles desde mapas reales](../mundo/niveles-desde-mapas.md) |
-| La ruta intenta recrear la ciudad: un agente con la API de Gemini saca información de la ruta, las distancias y las vistas de calle, y genera un JSON con el mapa y los tipos de edificios | [Editor](../editor/INDICE.md), [Niveles desde mapas reales](../mundo/niveles-desde-mapas.md) |
+| La ruta intenta recrear la ciudad: un agente con la API de Gemini saca información de la ruta, las distancias y las vistas de calle, y genera un JSON con el mapa y los tipos de edificios. Las condiciones de Google no permiten usar Street View, así que las vistas son fotos libres | [Editor](../editor/INDICE.md), [Niveles desde mapas reales](../mundo/niveles-desde-mapas.md) |
 
 #### Misiones e historia
 

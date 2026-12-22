@@ -54,6 +54,7 @@ Las decisiones de Santiago, que van en [Decisiones](../../vision/decisiones.md).
 | [Muros y carteles reales en la ciudad](2026-12-22-2302-muros-y-carteles-reales-en-la-ciudad.md) | Quince imágenes libres, reducidas a 63 KB, entran como recortes en las casas | hecho |
 | [Primera mani de cuatro gatos](2026-12-22-2303-primera-mani-de-cuatro-gatos.md) | Capturas de la primera partida, con diez personas y los controles presentados de uno en uno, y del comienzo de las misiones siguientes. | hecho |
 | [Madrid y Barcelona](2026-12-22-2306-madrid-y-barcelona.md) | Dos ciudades más para marcar rutas reales, y desvíos propuestos que no vuelven sobre sus pasos. | hecho |
-| [Mirar alrededor en primera persona](2026-12-22-2348-mirar-alrededor-en-primera-persona.md) | La vista para elegir con quién hablar y la prueba de jugar todo el rato en primera persona. | hecho |
+| [El recorrido de ciudad en las primeras misiones](2026-12-22-2347-el-recorrido-de-ciudad-en-las-primeras-misiones.md) | Cada misión sigue calles reales con nombres de San Telmo, y el plano se ve desde Cuatro gatos. | hecho |
+| [Las calles se parecen a las de verdad](2026-12-23-0007-las-calles-se-parecen-a-las-de-verdad.md) | Gemini describe cada calle a partir de datos y fotos libres, y las casas, los tonos y las tiendas salen de ahí. | hecho |
 
 <!-- arbol:fin -->
