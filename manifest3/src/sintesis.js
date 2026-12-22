@@ -58,6 +58,8 @@ export const RECETAS={
   acople:pieza(.55,(b,r)=>{ruido(b,r,{dur:.04,a:.4,f:1800});tono(b,{t:.03,dur:.5,f:1480,hasta:1530,a:.3,ataque:.12,caida:3});}),
   megafono:pieza(.55,(b,r)=>{ruido(b,r,{dur:.04,a:.4,f:1800});tono(b,{t:.03,dur:.45,f:940,hasta:965,a:.3,onda:'triangulo',ataque:.08,caida:3});}),
   flor:pieza(.9,b=>notas([659.3,784,987.8],.13,.6,'seno')(b)),
+  pisoton:pieza(.32,(b,r)=>{for(let i=0;i<5;i++){const t=r()*.05;tono(b,{t,dur:.16,f:entre(r,70,105),hasta:48,a:.5});ruido(b,r,{t,dur:.05,a:.35,f:entre(r,300,800),q:.7});}},3),
+  aplauso:pieza(4.4,(b,r)=>{for(let i=0;i<420;i++){const t=Math.pow(r(),1.35)*4.1;palma(b,r,t,entre(r,.12,.5)*Math.min(1,t/.35+.2)*(1-t/4.6));}for(let i=0;i<4;i++){const t=entre(r,.3,2),f=entre(r,1900,2500);tono(b,{t,dur:.22,f,hasta:f*1.35,a:.22,ataque:.03,caida:1});tono(b,{t:t+.24,dur:.38,f:f*1.4,hasta:f*.85,a:.2,ataque:.03,caida:2});}}),
   palmas:pieza(.13,(b,r)=>palma(b,r,0),4),
   surdo:pieza(.75,(b,r)=>{tono(b,{dur:.7,f:84,hasta:56,a:.9,caida:3.6,ataque:.002});tono(b,{dur:.3,f:148,hasta:120,a:.25,caida:6});ruido(b,r,{dur:.03,a:.35,f:620,q:.7});},2),
   surdoAgudo:pieza(.6,(b,r)=>{tono(b,{dur:.55,f:112,hasta:78,a:.9,caida:4,ataque:.002});tono(b,{dur:.25,f:196,hasta:160,a:.25,caida:6});ruido(b,r,{dur:.03,a:.35,f:760,q:.7});},2),

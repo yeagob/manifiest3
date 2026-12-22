@@ -74,8 +74,8 @@ export const RITMOS={
   carga:{escudo:'x...x...x...x...'}
 };
 export const GOLPES={surdo:.85,surdoAgudo:.7,caja:.24,tamborim:.26,ganza:.12,cacerola:.3,palmas:.26,berimbau:.3,escudo:.55};
+export const ACTO={una:.36,pocas:.55,grupo:.85,multitud:1,ovacion:1,aplauso:.55,palmas:.4,pisoton:.6};
 export const TEMAS={
   portada:{musica:'portada',vol:1},
-  baile:{musica:'baile',vol:1.1,altavoz:true},
-  vila:{musica:'vila',vol:1.5}
+  baile:{musica:'baile',vol:1.1,altavoz:true}
 };

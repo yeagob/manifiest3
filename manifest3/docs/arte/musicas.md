@@ -1,8 +1,8 @@
 ---
 titulo: Músicas
-resumen: Las tres músicas del juego, cómo se pidieron a Gemini, cuánto pesan y qué condiciones de uso tienen.
+resumen: Las dos músicas del juego, cómo se pidieron a Gemini, cuánto pesan y qué condiciones de uso tienen.
 estado: en-curso
-actualizado: 2026-12-22
+actualizado: 2026-12-23
 codigo: [src/musicas.js, qa/musica.mjs]
 skills: [ampliar-sonido]
 ---
@@ -22,7 +22,7 @@ Estás en: [Documentación de Manifiest](../INDICE.md) › [Arte](INDICE.md)
 
 <!-- navegacion:fin -->
 
-Hay tres músicas, generadas con el modelo Lyria 4 de Gemini. En la calle no hay música de fondo: solo suena si alguien la pone o si la gente canta.
+Hay dos músicas, generadas con el modelo Lyria 4 de Gemini. En la calle no hay música de fondo: solo suena si alguien la pone. Los cánticos no son música: los sintetiza el juego, como explica [Sonido](sonido.md).
 
 ## Cuáles son
 
@@ -30,21 +30,16 @@ Hay tres músicas, generadas con el modelo Lyria 4 de Gemini. En la calle no hay
 |---|---|---|
 | `portada` | Portada, menús, editor y cierre de la misión | Banda pequeña con acordeón, clarinete y contrabajo, sobre el ritmo de una imprenta. Melancólica y terca. Se repite |
 | `baile` | Mientras alguien tiene música puesta, desde donde está y con sonido de altavoz | Rumba catalana con cumbia. Se repite |
-| `vila` | Al cantar ante la Casa de la Vila, al final del tutorial | Una mujer empieza sola, se suma el resto y acaban en una nota larga. Sin palabras, con palmas y tambor. Termina |
-
-El primer pedido de `vila` lo bloqueó el filtro de derechos de autor de Gemini. Se escribió de nuevo con una melodía descrita paso a paso.
 
 ## Archivos
 
-Los originales, a 192 kbps, están en `musica`, junto a `pedidos.json`, que guarda el texto exacto de cada pedido y por dónde se corta. `qa/musica.mjs` los recorta, los iguala y los deja en `src/musicas.js`, en MP3 mono de 40 kbps. Pesan 588 KB entre las tres, y van dentro de `Jugar.html` para que siga funcionando sin conexión.
-
-`vila` se acortó de 45 a 25 segundos, a petición de la parte del juego, saltando del momento en que se suman las voces al final. `DURACION` da a la simulación los segundos de cada una.
+Los originales, a 192 kbps, están en `musica`, junto a `pedidos.json`, que guarda el texto exacto de cada pedido y por dónde se corta. `qa/musica.mjs` los recorta, los iguala y los deja en `src/musicas.js`, en MP3 mono de 40 kbps. Pesan 464 KB entre las dos, y van dentro de `Jugar.html` para que siga funcionando sin conexión.
 
 ## Condiciones de uso
 
 Consultadas el 22 de diciembre de 2026:
 
-- Lyria 4 [cuesta 0,10 dólares por petición](https://ai.google.dev/gemini-api/docs/pricing) y no tiene nivel gratuito. Se hicieron tres peticiones cobrables y una bloqueada, que no se cobra.
+- Lyria 4 [cuesta 0,10 dólares por petición](https://ai.google.dev/gemini-api/docs/pricing) y no tiene nivel gratuito. Las dos músicas costaron una petición cada una.
 - Google [no reclama la propiedad](https://ai.google.dev/gemini-api/terms) de lo generado, avisa de que puede generar algo parecido para otras personas y hace responsable del uso a quien lo publica.
 - La [guía de música](https://ai.google.dev/gemini-api/docs/music-generation) pide decir que está hecho con IA y conservar los datos de procedencia. Los créditos lo dicen. Al aligerar los archivos esos datos se pierden, así que se conservan en los originales.
 
