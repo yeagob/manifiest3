@@ -152,4 +152,12 @@ Lo más reciente va arriba, agrupado por día. Cada fila dice qué se decidió y
 | Las zonas se cargan y descargan con precarga. La cámara puede limitar su velocidad, y los saltos pueden tener cargas breves | [Técnica](../tecnica/INDICE.md) |
 | Hay una skill de móvil y una por cada regla o elemento que se vaya a ampliar | [Técnica](../tecnica/INDICE.md) |
 | Todo se documenta en un árbol con índices, y todo trabajo empieza por la tabla de contenido | [Skill de documentación](../../../.claude/skills/documentacion/SKILL.md) |
-| El código no lleva comentarios | [Arquitectura](
+| El repositorio sigue Git Flow: `main` para los despliegues principales, `develop` para el desarrollo y una rama por issue. Las issues empiezan al terminar esta iteración | [Ramas y versiones](../produccion/ramas-y-versiones.md) |
+| El código no lleva comentarios | [Arquitectura](../tecnica/arquitectura.md) |
+| Se preparan capturas durante el desarrollo, de las distintas secciones y tipos de personaje, y se le van enviando | [Galería](../arte/galeria/INDICE.md) |
+| El README es el corazón del repositorio | [README](../../../README.md) |
+| Se guardan todas las iteraciones de todas las imágenes en un archivo del repositorio, con los pasos y cómo se hizo cada una | [Proceso](../proceso/INDICE.md) |
+
+## Relacionado
+
+- [Pilares](pilares.md): la idea del juego que resulta de estas decisiones.

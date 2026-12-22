@@ -40,7 +40,7 @@ Cuando alguien duda, hay que acercarse y entender qué le pasa. Si no, se va.
 
 ## Qué hay y qué viene
 
-**Ya se puede jugar:** el prólogo, «La víspera», y el capítulo 1, «El primer día», con dos recorridos, cuatro maneras de abrir el cordón policial y tres finales.
+**Ya se puede jugar:** una [progresión corta](manifest3/docs/historia/misiones/misiones-por-grupo.md) que empieza con diez personas y enseña a jugar, y aparte el resto de «El primer día», con la mani final de diez mil.
 
 **Ya se puede crear:** manifestaciones y campañas a medida, con el [editor](manifest3/docs/editor/diseno.md) que se abre desde la portada.
 
@@ -70,6 +70,8 @@ npm test
 ```
 
 El resto de órdenes está en [Compilar y probar](manifest3/docs/produccion/compilar-y-probar.md).
+
+El repositorio sigue Git Flow, con una rama por issue: [Ramas y versiones](manifest3/docs/produccion/ramas-y-versiones.md).
 
 Todo lo que se define o se construye queda documentado. Empieza siempre por el [índice de la documentación](manifest3/docs/INDICE.md); estos son buenos primeros pasos:
 

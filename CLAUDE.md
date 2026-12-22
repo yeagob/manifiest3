@@ -23,6 +23,10 @@ Suele haber varias sesiones a la vez. Las rutas son las carpetas, documentos y a
 
 Desde `manifest3`: el juego se publica con `npm run entregar`, que solo sustituye `Jugar.html` si pasa las pruebas. Las pruebas propias se compilan con `node build.mjs prueba.html`, sin tocar `Jugar.html`.
 
+## Git
+
+Esta carpeta se queda siempre en `develop` y la comparten varias sesiones: no cambies de rama en ella ni uses `git stash`, `git reset --hard`, `git clean` o `git add -A`. Antes de cualquier commit, rama o pull request, lee la skill `git-flow`.
+
 ## Reglas del proyecto
 
 - Se escribe en español.
