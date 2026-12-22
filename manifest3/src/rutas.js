@@ -1,5 +1,6 @@
 import {LEVELS} from './levels.js';
-import {vestir} from './trazado.js';
+import {vestir,apartar} from './trazado.js';
+import {bautizar} from './nombres.js';
 import {MAPAS} from './ciudades.js';
 export const RUTAS = {
   grande:[
@@ -28,4 +29,4 @@ export const segAt = (level,x) => {const l=RUTAS[level];let i=0;while(i<l.length
 export const optOf = (s,i) => {const g=RUTAS[s.level][i];return g.opts.find(o=>o.id===s.route[i])||g.opts[0];};
 export const placeAt = (s,x) => optOf(s,segAt(s.level,x));
 export const deviated = s => RUTAS[s.level].some((g,i)=>s.route[i]&&!optOf(s,i).ok);
-RUTAS.grande=vestir(RUTAS.grande,MAPAS.grande);
+for(const [id,mapa] of Object.entries(MAPAS)){RUTAS[id]=bautizar(vestir(RUTAS[id],mapa),mapa.ciudad);for(const w of LEVELS[id].walls)w.x=apartar(w.x,w.w,RUTAS[id]);}

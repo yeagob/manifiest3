@@ -46,5 +46,14 @@ try{
       await p.ev(`(()=>{const m=MAPA.sanearMapa({ciudad:'${id}',puntos:${JSON.stringify(puntos)}});m.desvios=MAPA.sugerirDesvios(m);const T=MAPA.tramosDe(m),k=T.map((g,i)=>i<T.length/2?g.opts[0].id:null);document.body.insertAdjacentHTML('beforeend','<div style="position:fixed;inset:0;z-index:9999;display:grid;place-items:center;background:#e9dcb6">'+MAPA.planoSvg(T,{ciudad:'${id}',eleccion:k,x:T[Math.floor(T.length/2)].x,W:1240,H:780})+'</div>');})()`);await sleep(200);await p.shot(cap+'/ruta-de-'+id+'.jpg');
     }
   }
+  if(solo==='todo'||solo==='misiones'){
+    for(const [id,foto] of [['gatos',true],['vispera'],['papel'],['compas',true],['cordon']]){
+      await p.size(1440,850);await p.open(tmp);await sleep(600);await p.ev("qa.mision('"+id+"')");await sleep(900);
+      await p.ev("(()=>{let n=0;while(qa.s.ev&&n++<4)qa.hacer('responder',0);document.querySelector('#modal [data-a]')?.click();})()");await p.ev("if(qa.s.level==='gatos')qa.s.stage=2");for(let i=0;i<80&&await p.ev('qa.escena.cargando!==false');i++)await sleep(150);await sleep(500);
+      if(foto)await p.shot(cap+'/jugando-'+id+'.jpg');await p.ev("qa.P.accion('mapa')");await sleep(500);
+      exige(id+': el mapa es un plano con calles de San Telmo',await p.ev("!!document.querySelector('svg.plano-real .nombre')&&!document.querySelector('svg.esquema')"));if(foto)await p.shot(cap+'/mapa-'+id+'.jpg');
+      await p.size(390,780,true);await sleep(400);exige(id+': cabe en un móvil',await p.ev('document.documentElement.scrollWidth<=390'));if(id==='gatos')await p.shot(cap+'/mapa-'+id+'-movil.jpg');
+    }
+  }
   exige('no pide nada a la red',!p.requests.length);if(p.errors.length){console.log(p.errors.slice(0,3));process.exitCode=1;}
 }finally{await p.close();await fs.rm(root+'/'+tmp,{force:true});}

@@ -25,7 +25,7 @@ Todas las órdenes se ejecutan desde `D:\Projects\Manifiest 2\manifest3`. El có
 6. Si la misión ya tiene ruta escrita, `vestir(ruta, mapa)` le pone las calles sin cambiar nombres ni objetivos. Si no, usa `tramosDe(mapa)`.
 7. Coloca muros y contenedores con `apartar(x, ancho, ruta)` para que no tapen las calles que se abren.
 
-`rutas.js` y `levels.js` son de la simulación. Pide allí el enganche.
+8. `rutas.js` viste solo toda misión que tenga semilla en `MAPAS` y aparta sus muros. Los nombres de las calles salen de `src/nombres.js`: pon a mano en `FIJOS` los que importen en la historia.
 
 ## Lo que no se puede hacer
 

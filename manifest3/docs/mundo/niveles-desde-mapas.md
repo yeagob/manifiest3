@@ -3,7 +3,7 @@ titulo: Niveles desde mapas reales
 resumen: Cómo una ruta marcada en una ciudad real se convierte en calles, cruces y desvíos, de dónde salen los datos y qué se puede hacer con ellos.
 estado: en-curso
 actualizado: 2026-12-22
-codigo: [src/callejero.js, src/ciudades.js, src/ciudad-valencia.js, src/ciudad-madrid.js, src/ciudad-barcelona.js, mapas/traer.mjs, mapas/ciudades.json, tests/mapas.test.js, qa/mapas.mjs]
+codigo: [src/callejero.js, src/ciudades.js, src/nombres.js, src/ciudad-valencia.js, src/ciudad-madrid.js, src/ciudad-barcelona.js, mapas/traer.mjs, mapas/ciudades.json, tests/mapas.test.js, qa/mapas.mjs]
 skills: [ampliar-mapas]
 ---
 # Niveles desde mapas reales
@@ -17,6 +17,8 @@ Estás en: [Documentación de Manifiest](../INDICE.md) › [Mundo](INDICE.md)
 - [Cómo funciona](#cómo-funciona)
 - [Las ciudades](#las-ciudades)
 - [La ruta de València](#la-ruta-de-valència)
+- [Las misiones](#las-misiones)
+- [Los nombres](#los-nombres)
 - [De dónde salen los datos](#de-dónde-salen-los-datos)
 - [Límites medidos](#límites-medidos)
 - [Lo que falta](#lo-que-falta)
@@ -51,7 +53,32 @@ Las tres se eligen en el editor, encima del mapa. Al cambiar de ciudad se empiez
 
 La mani final va de la Plaça d'Espanya a la Plaça de Tetuan. Pasa por Sant Agustí, sigue por el Mercat Central o por el institut Lluís Vives, cruza la Plaça de l'Ajuntament y llega a la Porta de la Mar. Para el último trecho se elige entre Colón, Ciutat Vella y Pintor Sorolla. Se eligió València porque en su centro están todos los lugares que la ruta ya tenía: mercado, instituto, avenida, callejones y oficinas. Además, es donde se han manifestado los docentes este año, con [salida desde Sant Agustí en febrero](https://www.elespanol.com/valencia/20260228/profesores-valencianos-salen-calle-exigir-mejores-condiciones-laborales-subida-salarial/1003744150255_0.html).
 
-Los nombres de los lugares del juego no cambian: la historia sigue en San Telmo. Los nombres reales de las calles solo aparecen en el mapa, a la espera de que Santiago decida cómo combinarlos. Se escriben a unos 10 píxeles de pantalla con cualquier ampliación: primero las calles de la ruta, luego avenidas y calles largas, y se omite el nombre que no cabe sin pisar otro.
+Los nombres de las calles en el plano se escriben a unos 10 píxeles de pantalla con cualquier ampliación: primero las calles de la ruta, luego avenidas y calles largas, y se omite el nombre que no cabe sin pisar otro.
+
+## Las misiones
+
+Todas las misiones siguen calles reales de València y terminan en el mismo sitio, la Casa de la Vila, salvo la víspera, que va del solar al Ministerio. Así el barrio es siempre el mismo y cada mani lo recorre por otro lado.
+
+| Misión | Recorrido, con los nombres de San Telmo |
+|---|---|
+| Cuatro gatos | Plaza y Calle de la Imprenta, Plaza del Reloj y las calles viejas |
+| La víspera | Del sur a la Avenida de San Telmo y la Plaza del Puerto |
+| Papel y cola | Del mercado, por la Plaza del Reloj y los callejones |
+| El compás | De la Calle de las Escuelas a la Avenida de San Telmo |
+| La fila azul | El final de la Avenida de San Telmo |
+| Misiones aparte | Cada una sale de un punto distinto y pasa por donde pide su historia |
+
+Los puntos están en `MAPAS`, en `ciudades.js`. Al arrancar, `rutas.js` viste cada misión y aparta sus muros para que no tapen las calles que se abren.
+
+## Los nombres
+
+Santiago aún no ha decidido cómo combinar los nombres reales con San Telmo. Mientras tanto, las misiones usan nombres inventados sobre el trazado real, en el plano y en las placas de las fachadas. Todo está en `src/nombres.js`:
+
+- `NOMBRES` vale `san-telmo`. Con `reales`, todas las misiones pasan a los nombres verdaderos.
+- `FIJOS` lleva los nombres elegidos a mano, como la Avenida de San Telmo.
+- El resto de calles recibe un nombre inventado y distinto, siempre el mismo.
+
+Las manis creadas en el editor conservan los nombres reales, porque quien las crea elige la ciudad.
 
 ## De dónde salen los datos
 
@@ -73,13 +100,12 @@ Medido el 22 de diciembre de 2026 en un ordenador de sobremesa, sin probar en un
 
 ## Lo que falta
 
-- Las misiones de grupo siguen con rutas inventadas. Solo la mani final lleva una real.
 - La misión del 11N en Santa Maria de Palautordera espera la ruta y los detalles de Santiago.
-- Algunos muros y contenedores de la mani final tapan calles que se abren. `apartar` calcula dónde ponerlos.
+- Algún contenedor puede tapar en parte una calle que se abre. Los muros ya se apartan solos.
 
 ## Cómo se comprueba
 
-`node --test tests/mapas.test.js` genera rutas al azar en cada ciudad. `node qa/mapas.mjs plano` maneja el mapa en Chrome, con ratón y en tamaño de móvil. `node qa/mapas.mjs escena` fotografía los cruces, y `node qa/mapas.mjs ciudades` marca una ruta en Madrid y otra en Barcelona desde el editor y las juega.
+`node --test tests/mapas.test.js` genera rutas al azar en cada ciudad. `node qa/mapas.mjs plano` maneja el mapa en Chrome, con ratón y en tamaño de móvil. `node qa/mapas.mjs escena` fotografía los cruces, y `node qa/mapas.mjs ciudades` marca una ruta en Madrid y otra en Barcelona desde el editor y las juega. `node qa/mapas.mjs misiones` abre el mapa en las cinco misiones de la progresión.
 
 ## Relacionado
 

@@ -1,5 +1,6 @@
 import {abrir,recorrer,lineaDe,cruceCerca,puntoEn} from './callejero.js';
 import {CIUDADES,listaCiudades,CREDITO,CREDITO_URL} from './ciudades.js';
+import {enSanTelmo} from './nombres.js';
 import {tramosDe,sanearMapa,sugerirDesvios,sueltos,TOPES} from './trazado.js';
 const esc=t=>String(t).replace(/[<>&"]/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;'}[c]));
 const lim=(v,a,b)=>Math.min(b,Math.max(a,v));
@@ -17,7 +18,7 @@ export function callejeroSvg(id){
 }
 const LETRA=10.5;
 const cada=(l,paso)=>{const s=[];for(let i=1;i<l.length;i++){const [a,b]=[l[i-1],l[i]],n=Math.max(1,Math.ceil(Math.hypot(b[0]-a[0],b[1]-a[1])/paso));for(let q=0;q<=n;q++)s.push([a[0]+(b[0]-a[0])*q/n,a[1]+(b[1]-a[1])*q/n]);}return s;};
-export function rotulosSvg(id,k,{rutas=[],marco=null,ocupado=[],tope=60}={}){
+export function rotulosSvg(id,k,{rutas=[],marco=null,ocupado=[],tope=60,inventada=false}={}){
   const g=abrir(id),v=marco||[-g.c.w,-g.c.h,g.c.w,g.c.h],camino=rutas.flatMap(l=>cada(l,6*k)),lleno=[...camino.map(([x,y])=>[x,y,3*k]),...ocupado],calles=new Map(),lejos=(x,y,l,d)=>l.every(q=>Math.hypot(q[0]-x,q[1]-y)>=d+(q[2]||0));
   for(const e of g.calles){
     if(e.tipo==='plaza'||!e.name)continue;const [x,y]=puntoEn(e.p,e.largo/2);if(x<v[0]||x>v[2]||y<v[1]||y>v[3])continue;
@@ -26,7 +27,7 @@ export function rotulosSvg(id,k,{rutas=[],marco=null,ocupado=[],tope=60}={}){
   }
   let t='',n=0;const f=LETRA*k;
   for(const c of [...calles.values()].sort((a,b)=>b.ruta-a.ruta||b.avenida-a.avenida||b.largo-a.largo)){
-    if(n>=tope)break;const medio=c.name.length*f*.27;if(!c.ruta&&c.largo<medio*1.6)continue;let puesto=false;
+    if(n>=tope)break;if(inventada)c.name=enSanTelmo(id,c.name);const medio=c.name.length*f*.27;if(!c.ruta&&c.largo<medio*1.6)continue;let puesto=false;
     for(const {e,ruta} of c.trozos.filter(q=>q.ruta||!c.ruta).sort((a,b)=>b.e.largo-a.e.largo).slice(0,6)){
       const [x,y]=puntoEn(e.p,e.largo/2),[a,b]=[puntoEn(e.p,e.largo*.3),puntoEn(e.p,e.largo*.7)];let r=Math.atan2(b[1]-a[1],b[0]-a[0]);if(r>Math.PI/2)r-=Math.PI;if(r<=-Math.PI/2)r+=Math.PI;
       for(const d of ruta?[-1.15*f,1.15*f]:[0]){
@@ -46,7 +47,7 @@ function marco(puntos,W,H,aire){
 }
 let puestos={clave:'',svg:''};
 export function planoSvg(ruta,{ciudad,eleccion=[],x=0,premios={},W=320,H=180,letras=true}={}){
-  if(!CIUDADES[ciudad]||!ruta?.every(g=>g.opts.some(o=>o.via)))return '';const lineas=ruta.flatMap(g=>g.opts.flatMap(o=>o.via?.linea||[])),{x:x0,y:y0,k}=marco(lineas,W,H,45),u=n=>+(n*k).toFixed(1);
+  if(!CIUDADES[ciudad]||!ruta?.every(g=>g.opts.some(o=>o.via)))return '';const inventada=ruta.some(g=>g.opts.some(o=>o.via?.inventada)),lineas=ruta.flatMap(g=>g.opts.flatMap(o=>o.via?.linea||[])),{x:x0,y:y0,k}=marco(lineas,W,H,45),u=n=>+(n*k).toFixed(1);
   let base='',roja='',marcas='',cabeza=null;const metas=[];
   ruta.forEach((g,i)=>{
     for(const o of [...g.opts].sort((a,b)=>(a.ok?1:0)-(b.ok?1:0))){if(!o.via)continue;const elegida=eleccion[i]===o.id;base+=via(o.via.linea,(o.ok?'acordada':'alterna')+(eleccion[i]&&!elegida?' pasada':''),o.ok?'#25201f':'#2d5b80',u(letras?5:3.4),o.ok?'':u(7)+' '+u(6));
@@ -56,9 +57,9 @@ export function planoSvg(ruta,{ciudad,eleccion=[],x=0,premios={},W=320,H=180,let
     roja+=via(l,'seguida','#b7392f',u(letras?6:4.4));if(x>=g.x||!i)cabeza=fin;
   });
   if(cabeza){const q=u(letras?9:6);marcas+='<path class="cabeza" d="M'+cabeza[0].toFixed(1)+' '+(cabeza[1]-q).toFixed(1)+'l'+q+' '+q+' '+-q+' '+q+' '+-q+' '+-q+'Z" fill="#b7392f" stroke="#efe2bd" stroke-width="'+u(2)+'"/>';}
-  const x1=x0+W*k,y1=y0+H*k,firma=cada([[x1-u(100),y1-u(9)],[x1,y1-u(9)]],u(8)).map(q=>[...q,u(7)]),clave=[ciudad,W,H,x0,y0,k].join('|');
-  if(letras&&clave!==puestos.clave)puestos={clave,svg:rotulosSvg(ciudad,k,{rutas:ruta.flatMap(g=>g.opts.flatMap(o=>o.via?[o.via.linea]:[])),marco:[x0,y0,x1,y1],ocupado:[...metas,...firma],tope:W<460?12:26})};
-  return '<svg class="ruta plano-real" viewBox="'+[x0,y0,W*k,H*k].map(n=>n.toFixed(1)).join(' ')+'" width="'+W+'" height="'+H+'" style="background:#d2c199" role="img" aria-label="Ruta de la mani en '+esc(CIUDADES[ciudad].nombre)+'">'+callejeroSvg(ciudad)+base+roja+(letras?puestos.svg:'')+marcas+(letras?'<text class="credito" x="'+(x0+W*k-u(6)).toFixed(1)+'" y="'+(y0+H*k-u(6)).toFixed(1)+'" style="text-anchor:end" font-size="'+u(10)+'" fill="#25201f">'+CREDITO+'</text>':'')+'</svg>';
+  const x1=x0+W*k,y1=y0+H*k,firma=cada([[x1-u(100),y1-u(9)],[x1,y1-u(9)]],u(8)).map(q=>[...q,u(7)]),clave=[ciudad,inventada,W,H,x0,y0,k].join('|');
+  if(letras&&clave!==puestos.clave)puestos={clave,svg:rotulosSvg(ciudad,k,{rutas:ruta.flatMap(g=>g.opts.flatMap(o=>o.via?[o.via.linea]:[])),marco:[x0,y0,x1,y1],ocupado:[...metas,...firma],tope:W<460?12:26,inventada})};
+  return '<svg class="ruta plano-real" viewBox="'+[x0,y0,W*k,H*k].map(n=>n.toFixed(1)).join(' ')+'" width="'+W+'" height="'+H+'" style="background:#d2c199" role="img" aria-label="Ruta de la mani en '+(inventada?'San Telmo':esc(CIUDADES[ciudad].nombre))+'">'+callejeroSvg(ciudad)+base+roja+(letras?puestos.svg:'')+marcas+(letras?'<text class="credito" x="'+(x0+W*k-u(6)).toFixed(1)+'" y="'+(y0+H*k-u(6)).toFixed(1)+'" style="text-anchor:end" font-size="'+u(10)+'" fill="#25201f">'+CREDITO+'</text>':'')+'</svg>';
 }
 const BOTON='min-height:44px;padding:0 14px;border:2px solid #25201f;background:#efe2bd;color:#25201f;font:700 15px Georgia,serif;cursor:pointer;';
 export function crearPlano(caja,{mapa=null,ciudad='',alCambiar=()=>{}}={}){

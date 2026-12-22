@@ -5795,5 +5795,40 @@
   "publicada": [
    "capturas/mapas/ruta-de-madrid.jpg"
   ]
+ },
+ "2026-12-22-2347-el-recorrido-de-ciudad-en-las-primeras-misiones/mapas-jugando-compas.jpg": {
+  "sha": "40fa833526735cb0340e89de5d78ed7ae0eaed08",
+  "fecha": "2026-12-22T22:47:06.096Z",
+  "publicada": [
+   "capturas/mapas/jugando-compas.jpg"
+  ]
+ },
+ "2026-12-22-2347-el-recorrido-de-ciudad-en-las-primeras-misiones/mapas-jugando-gatos.jpg": {
+  "sha": "743c411f7adfe64ecc67af6c21a8db9d0cee62ef",
+  "fecha": "2026-12-22T22:45:59.905Z",
+  "publicada": [
+   "capturas/mapas/jugando-gatos.jpg"
+  ]
+ },
+ "2026-12-22-2347-el-recorrido-de-ciudad-en-las-primeras-misiones/mapas-mapa-compas.jpg": {
+  "sha": "e2a659cd6e11d7710e5ae4346219e7b2e4771c64",
+  "fecha": "2026-12-22T22:47:06.804Z",
+  "publicada": [
+   "capturas/mapas/mapa-compas.jpg"
+  ]
+ },
+ "2026-12-22-2347-el-recorrido-de-ciudad-en-las-primeras-misiones/mapas-mapa-gatos-movil.jpg": {
+  "sha": "611b18f8e9bc8cb3791c8a88307bccbcbd6a886d",
+  "fecha": "2026-12-22T22:46:01.998Z",
+  "publicada": [
+   "capturas/mapas/mapa-gatos-movil.jpg"
+  ]
+ },
+ "2026-12-22-2347-el-recorrido-de-ciudad-en-las-primeras-misiones/mapas-mapa-gatos.jpg": {
+  "sha": "31aa42d2ce78a350903d957960e381c97ddaf13e",
+  "fecha": "2026-12-22T22:46:01.064Z",
+  "publicada": [
+   "capturas/mapas/mapa-gatos.jpg"
+  ]
  }
 }

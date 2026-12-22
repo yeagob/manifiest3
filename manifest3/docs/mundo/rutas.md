@@ -33,7 +33,7 @@ Una ruta es una lista de tramos. En algunos hay un cruce y la mani elige por dó
 | Segundo | Los callejones | No | Levantar una barricada | La cola queda protegida |
 | Segundo | La sede de Solaria | No | Teatro, gigantes o roda | Más apoyo y repercusión |
 
-El recorrido sigue calles reales de València, de Plaça d'Espanya a Plaça de Tetuan. `MAPAS`, en `ciudades.js`, guarda los puntos y `vestir` añade a cada opción sus calles y cruces, sin mover nada del nivel. Los nombres de los tramos siguen siendo los de San Telmo.
+El recorrido sigue calles reales de València, de Plaça d'Espanya a Plaça de Tetuan. `MAPAS`, en `ciudades.js`, guarda los puntos y `vestir` añade a cada opción sus calles y cruces, sin mover nada del nivel. Los nombres son los de San Telmo. Las demás misiones también siguen calles reales: están en [Niveles desde mapas](niveles-desde-mapas.md#las-misiones).
 
 Salirse de lo acordado sube la tensión y da repercusión. Los objetivos de tramo son opcionales. En las misiones de grupo hay un solo recorrido.
 
