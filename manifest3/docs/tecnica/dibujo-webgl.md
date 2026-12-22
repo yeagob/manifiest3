@@ -65,11 +65,11 @@ Quien ensambla copia `escena.cam.x` en `s.eye` en cada fotograma, para que la si
 
 | Archivo | Qué hace |
 |---|---|
-| `gl.js` | Lotes de recortes, polígonos con trama y paredes con perspectiva |
+| `gl.js` | Lotes de recortes, polígonos con trama, paredes con perspectiva y la silueta de [quien se lleva](../interfaz/a-quien-llevas.md) |
 | `escena.js` | Cámara, carga, orden de pintado, gente, avisos y qué hay bajo el dedo |
 | `calle.js` | Cielo, fachadas, suelo y qué edificios están cargados |
 | `edificios.js` | Cómo se recorta cada fachada, muro, mueble y árbol |
-| `marcas.js` | Hoja con sombras, humo, objetos y pintadas; rótulos, bocadillos y pancarta |
+| `marcas.js` | Hoja con sombras, humo, objetos, pintadas e indicador; rótulos, bocadillos y pancarta |
 | `giro.js` | Vista de 360 grados |
 | `fondos.js` | Calles que se abren entre las fachadas y se alejan |
 | `saltitos.js` | [Movimiento a saltitos](../arte/movimiento.md) de personas y vehículos |

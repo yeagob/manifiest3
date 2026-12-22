@@ -58,7 +58,7 @@ Aquí empieza cualquier trabajo sobre el juego. Elige la carpeta por lo que nece
 | [Editor](editor/INDICE.md) | Crear manifestaciones y campañas a medida: qué se puede cambiar, su formato y cómo se comparten. | 5 |
 | [Historia](historia/INDICE.md) | Capítulos, escenas, finales, portadas del periódico y qué se desbloquea en cada momento. | 4 |
 | &nbsp;&nbsp;↳ [Misiones](historia/misiones/INDICE.md) | Qué grupo protagoniza cada misión, qué se aprende y qué se desbloquea hasta la mani gigante. | 2 |
-| [Interfaz](interfaz/INDICE.md) | Pantalla, controles con ratón y táctiles, mapa, cámara, menús y accesibilidad. | 8 |
+| [Interfaz](interfaz/INDICE.md) | Pantalla, controles con ratón y táctiles, mapa, cámara, menús y accesibilidad. | 9 |
 | [Manifestación](manifestacion/INDICE.md) | Cómo es la mani por dentro: zonas, bloques, consignas, energía y movimiento del conjunto. | 6 |
 | [Multijugador](multijugador/INDICE.md) | Jugar con otras personas: partidas, quién lleva qué grupo, perfil de usuario y vida social. | 4 |
 | [Mundo](mundo/INDICE.md) | Lugares, rutas acordadas y alternativas, tráfico y objetos de la calle. | 4 |

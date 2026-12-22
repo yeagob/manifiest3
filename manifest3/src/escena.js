@@ -7,6 +7,7 @@ import {crearGL,num,SUELTA} from './gl.js';
 import {crearCalle} from './calle.js';
 import {hoja,rotulos,bocadillo,cinta,lona} from './marcas.js';
 import {crearSaltitos,golpe,BOTAN} from './saltitos.js';
+import {portadores,telaEn} from './pancarta.js';
 import {rasgos} from './infiltrado.js';
 import {atlasPasos,atlas} from './atlas.js';
 import {crearGiro} from './giro.js';
@@ -64,14 +65,20 @@ export function crearEscena(cv,{calidad=elegirCalidad()}={}){
     for(const o of s.objects)if(dentro(o.x,o.y,3))meter(o,3,o.y);for(const o of s.cars)if(dentro(o.x,o.y,4))meter(o,4,o.y);for(const o of s.vans)if(dentro(o.x,o.y,4))meter(o,5,o.y);for(const o of s.stones)meter(o,6,o.y);
     for(const b of s.blocks)if(b.on&&b.kind==='sindicato'&&dentro(b.x-3.6*b.len/b.full,4.5,4))meter(b,7,4.62);
     if(L.cordon&&dentro(L.cordon,3,10))for(let j=0;j<5;j++)if(!s.open||j!==2)meter({x:L.cordon+1.1+(s.open?6*Math.sign(j-2):0),y:.7+j*1.25,j},8,.7+j*1.25);
-    const c=s.blocks.find(b=>b.kind==='cabeza'&&b.on);if(c&&dentro(c.x,3,4))for(let i=0;i<LONAS;i++)meter({i,b:c},9,yLona(i+.5));
+    lleva=portadores(s);if(lleva&&(dentro(lleva.lejos.x,lleva.lejos.y,4)||dentro(lleva.cerca.x,lleva.cerca.y,4)))for(let i=0;i<LONAS;i++)meter({i},9,telaEn(lleva,(i+.5)/LONAS).y);
     for(const o of s.suelo||[])if(dentro(o.x,o.y,1))meter(o,10,o.y);
   }
-  const LONAS=26,yLona=i=>5.62-i/LONAS*4.85,xLona=(b,i)=>b.x+.05+i/LONAS*1.75;
+  const LONAS=26,SUBE=.3,BAJA=.68,ancla=[{x:0,y:0},{x:0,y:0}];let lleva=null;
+  const caza=q=>{const m=atlas().piezas['obj.mastil'];return (p,a,b,c,d,e,f)=>{if(p===m){q.x=eX+(e*eC-f*eS)*eK;q.y=eY+(e*eS+f*eC)*eK;}};};
+  function anclar(s,V,t,v,bloques){
+    if(!lleva)return;[lleva.lejos,lleva.cerca].forEach((p,i)=>{const j=saltitos.paso(p,reloj),q=ancla[i],k=V.ppm*V.sc(j.y);q.x=V.sx(j.x,j.y)+.5*k;q.y=V.sy(j.y)-1.16*k;const a=colocar(s,V,p,0,t,v,bloques,j);figura(caza(q),a,est,1);q.x-=V.sx(p.x+.53,p.y);q.y-=V.sy(p.y);eC=1;eS=0;eA=1;});
+  }
+  const borde={x:0,y:0,k:0};
+  function puntoLona(V,i){const u=i/LONAS,w=telaEn(lleva,u);borde.k=V.ppm*V.sc(w.y);borde.x=V.sx(w.x,w.y)+ancla[0].x+(ancla[1].x-ancla[0].x)*u;borde.y=V.sy(w.y)+ancla[0].y+(ancla[1].y-ancla[0].y)*u;return borde;}
   function trozoLona(o,V,s){
-    const p=lona(R,s.lemaTexto||lemaOf(s).text,Math.min(1.5,(Q.rot-8)/640)),i=o.i,y0=yLona(i),y1=yLona(i+1),X0=V.sx(xLona(o.b,i),y0),X1=V.sx(xLona(o.b,i+1),y1)+.6,k0=V.ppm*V.sc(y0),k1=V.ppm*V.sc(y1),on=Math.sin(i*.55+ahora*2.4)*.02;
-    const T0=V.sy(y0)-(1.42+on)*k0,T1=V.sy(y1)-(1.42+on)*k1,al=.98*(k0+k1)/2,w=p.w/LONAS,q=trozo;
-    q.pag=p.pag;q.u0=p.u0+(p.u1-p.u0)*i/LONAS;q.u1=p.u0+(p.u1-p.u0)*(i+1)/LONAS;q.v0=p.v0;q.v1=p.v1;q.w=w;q.h=p.h;q.ox=q.oy=0;G.pieza(q,(X1-X0)/w,(T1-T0+.98*(k1-k0)/2)/w,0,al/p.h,X0,T0-.98*(k1-k0)/4,BLANCO,1,false);
+    const p=lona(R,s.lemaTexto||lemaOf(s).text,Math.min(1.5,(Q.rot-8)/640)),{x:Xa}=puntoLona(V,0),{x:Xb}=puntoLona(V,LONAS),reves=Xa>Xb,i=reves?LONAS-1-o.i:o.i,{x:X0,y:Y0,k:k0}=puntoLona(V,reves?o.i+1:o.i),{x:Xf,y:Y1,k:k1}=puntoLona(V,reves?o.i:o.i+1),X1=Xf+.6,onda=n=>Math.sin(n*.55+ahora*2.4)*.02*Math.min(1,n/4,(LONAS-n)/4);
+    const T0=Y0-(SUBE+onda(i))*k0,T1=Y1-(SUBE+onda(i+1))*k1,al=(SUBE+BAJA)*(k0+k1)/2,w=p.w/LONAS,q=trozo;
+    q.pag=p.pag;q.u0=p.u0+(p.u1-p.u0)*i/LONAS;q.u1=p.u0+(p.u1-p.u0)*(i+1)/LONAS;q.v0=p.v0;q.v1=p.v1;q.w=w;q.h=p.h;q.ox=q.oy=0;G.pieza(q,(X1-X0)/w,(T1-T0)/w,0,al/p.h,X0,T0,BLANCO,1,false);
   }
   const trozo={pag:3,u0:0,u1:0,v0:0,v1:0,w:1,h:1,ox:0,oy:0};let ahora=0;
   const objeto=(p,pose)=>{
@@ -81,10 +88,11 @@ export function crearEscena(cv,{calidad=elegirCalidad()}={}){
   function poner(s,p,t,pose,item){
     est.pose=pose;est.walk=p.walk||0;est.v=p.v||0;est.t=t+(p.h||0)*.013;est.item=item;est.raised=!!p.raised||pose==='chant';est.id=p.id;est.jump=p.jump?[.3,.62,.62,.3][Math.min(3,Math.floor(p.jump/.62*4))]:0;est.k=p.act&&p.act.dur?p.act.t/p.act.dur:0;est.flip=p.dir<0;est.vista='';
   }
+  const alLado=p=>{const {lejos:a,cerca:z}=lleva,u=(p.y-a.y)/((z.y-a.y)||1),d=u>0&&u<1?telaEn(lleva,u).x-p.x:9;return d>.2&&d<.75;};
   function gesto(s,p,c,b,v){
     if(c===1){const q=p.mode==='carga'||p.mode==='persigue'?'push':p.mode==='linea'||p.mode==='corte'?'shield':'';return ['policia',q,q?'escudo':null];}
     if(c===2)return [p.id==='ferrer'?'policia':'','',p.id==='dario'&&!p.given?'panfleto':null];
-    const q=poseOf(s,p,b);if(b&&b.kind==='cabeza'&&p.sx<.5&&(q===''||q==='chant')&&who(p.id).tags.includes('cabecera'))return ['','push',null];return [p.role==='calle'?'calle':'',q,objeto(p,q)];
+    const q=poseOf(s,p,b);if(lleva&&(p===lleva.lejos||p===lleva.cerca)&&q!=='ko'&&q!=='held'&&q!=='doubt')return ['',q==='sit'?q:'porta','mastil'];if(b&&b.kind==='cabeza'&&(q===''||q==='chant')&&lleva&&alLado(p))return ['','push',null];return [p.role==='calle'?'calle':'',q,objeto(p,q)];
   }
   function figurar(s,p,c,X,Y,k,t,m){
     const [tipo,pose,item]=gesto(s,p,c==='policia'?1:c==='npc'?2:0,s.blocks.find(b=>b.id===p.b));poner(s,p,t,pose,item);est.vista=m.vista;est.flip=m.flip;eA=1;eK=k;eX=X;eY=Y;plano=-1;figura(emit,asp(p.id,tipo,c==='persona'&&calzado(s,p)),est,k<Q.lejos?1:0);est.vista='';
@@ -101,13 +109,21 @@ export function crearEscena(cv,{calidad=elegirCalidad()}={}){
     for(let i=0;i<n;i++)emit(p,c,q,-q,c,i*.14-(largo?p.h*.3:0),(largo?-p.w*.3:p.oy-p.h)-i*.05,o.k==='bandera'?ROJO:BLANCO);
   }
   function vehicular(tipo,X,Y,k,flip){eA=1;eK=k;eX=X;eY=Y;est.flip=flip;est.v=0;est.t=0;vehiculo(emit,tipo,est);}
-  function gente(s,V,p,c,t,v,bloques,j){
+  function colocar(s,V,p,c,t,v,bloques,j){
     const X=V.sx(j.x,j.y),k=V.ppm*V.sc(j.y);let Y=V.sy(j.y);const [tipo,pose,item]=gesto(s,p,c,bloques.get(p.b));
-    poner(s,p,saltitos.reloj(j,pose,reloj),pose,item);brinca(j,p,pose,v.calma);Y-=alza*k;const a=asp(p.id,tipo,!c&&calzado(s,p)),n=k<Q.lejos?1:0;eA=p.role==='gone'?.7:1;eK=k;
-    const cerco=v.limpio||c?0:p.id===yo?CREMA:p.id===v.sobre||p.id===v.sel?ORO:0;
+    poner(s,p,saltitos.reloj(j,pose,reloj),pose,item);brinca(j,p,pose,v.calma);if(item==='mastil')est.flip=false;Y-=alza*k;eA=p.role==='gone'?.7:1;eK=k;eX=X;eY=Y;plano=-1;return asp(p.id,tipo,!c&&calzado(s,p));
+  }
+  function gente(s,V,p,c,t,v,bloques,j){
+    const a=colocar(s,V,p,c,t,v,bloques,j),X=eX,Y=eY,n=eK<Q.lejos?1:0;
+    const cerco=v.limpio||c||p.id===yo?0:p.id===v.sobre||p.id===v.sel?ORO:0;
     if(cerco){plano=cerco;const g=2.6*V.D;for(let i=0;i<8;i++){eX=X+Math.cos(i*.7854)*g;eY=Y+Math.sin(i*.7854)*g;figura(emit,a,est,n);}plano=-1;}
     eX=X;eY=Y;figura(emit,a,est,n);eA=1;eC=1;eS=0;
   }
+  function resaltar(s,V,p,t,v,bloques){
+    const j=saltitos.paso(p,reloj),a=colocar(s,V,p,0,t,v,bloques,j),k=eK,X=eX,Y=eY,x=X-1.5*k,y=Y-3.5*k,n=k<Q.lejos?1:0;eA=1;
+    if(X>-2*k&&X<V.W+2*k)G.silueta(x,y,3*k,3.8*k,.85,Math.max(2.6*V.D,k*.022),CREMA,NEGRO,.8,e=>{eK=k*e;eX=(X-x)*e;eY=(Y-y)*e;figura(emit,a,est,n);});eC=1;eS=0;
+  }
+  const cima=(s,p)=>{const q=poseOf(s,p);return (q==='ko'?.75:q==='sit'?1.3:q==='suelo'?1.35:who(p.id)?.giant!==undefined&&who(p.id).tags.includes('gigante')?3.1:1.98)*(p.kid?.72:1);};
   let yo='';
   function fuego(o,V,t,k){
     const X=V.sx(o.x,o.y),Y=V.sy(o.y),q=v0.calma?0:Math.floor(t*10);
@@ -127,7 +143,7 @@ export function crearEscena(cv,{calidad=elegirCalidad()}={}){
     for(const q of s.shows)if(q.x>V.a-4&&q.x<V.b+4)pon(Z.marca,sx(q.x,q.y),sy(q.y),ppm*sc(q.y)*q.r/.44,V.G/6*q.r/1.25/.13,CREMA,.6);
     if(!limpio)for(const w of s.waves)if(w.r<26){const al=clamp(1-w.r/Math.min(26,w.max),0,1)*.75;pon(Z.marca,sx(w.x,w.y),sy(w.y),ppm*sc(w.y)*w.r/.44,V.G/6*Math.min(4,w.r)/.13,ORO,al);}
     if(!limpio&&v.marca&&v.marca.t>0){const r=1.7-v.marca.t;pon(Z.marca,sx(v.marca.x,v.marca.y),sy(v.marca.y),ppm*sc(v.marca.y)*r,ppm*sc(v.marca.y)*r,ORO);}
-    reunir(s,V);
+    reunir(s,V);anclar(s,V,t,v,bloques);
     for(let i=0;i<nEnt;i++){const c=cla[i],o=ent[i];if(c===6||c>8)continue;const j=c<3?sitios[i]:c===4||c===5?saltitos.rueda(o,reloj):o,y=c===7?4.62:j.y,x=c===7?o.x-3.6*o.len/o.full:j.x,k=ppm*sc(y),w=c===4||c===5||c===7?3.4:c===3?1.9:1;pon(Z.sombra,sx(x,y),sy(y),k*w,k*(w>1?1.5:1),NEGRO,.62);}
     for(let q=0;q<CUBOS;q++)for(let i=cab[q];i>=0;i=sig[i]){
       const o=ent[i],c=cla[i];if(c<3){gente(s,V,o,c,t,v,bloques,sitios[i]);continue;}
@@ -140,14 +156,23 @@ export function crearEscena(cv,{calidad=elegirCalidad()}={}){
       else if(c===8)pon(Z['valla'+o.j%2],X,Y,k);
       else if(c===10)tirado(o,X,Y,k);
     }
-    if(limpio)return;consignas(s,V,t,v);
+    if(limpio)return;const mio=get(s,yo);if(mio&&mio.role!=='arrested')resaltar(s,V,mio,t,v,bloques);consignas(s,V,t,v);
     for(const p of s.people){
       const j=saltitos.paso(p,reloj),X=sx(j.x,j.y);if(X<-60||X>V.W+60)continue;const Y=sy(j.y),k=ppm*sc(j.y);
       if(p.doubt>0){const y=Y-k*2.28+Math.sin(t*5)*3*d,g=Math.max(80*d,k);pon(Z.duda,X,y,g);barra(X-19*d,y+12*d,38*d,6*d,NEGRO,.75);barra(X-18*d,y+13*d,36*d*clamp(p.doubt/45,0,1),4*d,ORO);}
       if(p.held){barra(X-24*d,Y-k*2.2,48*d,8*d,NEGRO);barra(X-22*d,Y-k*2.2+2*d,44*d*clamp(p.held.t/7,0,1),4*d,AZUL);}
-      if(p.id===yo)pon(Z.flecha,X,Y-k*(p.pose==='sit'?1.35:2.05)+(v.calma?0:Math.sin(t*3)*2*d),Math.max(84*d,k*.8));
     }
-    for(const b of s.speech){const p=get(s,b.id)||s.npcs.find(p=>p.id===b.id);if(!p)continue;const j=saltitos.paso(p,reloj),X=sx(j.x,j.y);if(X<-40*d||X>V.W+40*d)continue;const q=bocadillo(R,d,b.text,Math.min(230,V.W/d-60)),w=q.w*d/2;pon(q,V.W>w*2?clamp(X,w,V.W-w):X,Math.max((q.oy+70)*d,sy(p.y)-ppm*sc(p.y)*2.1-(p.doubt?30*d:0)),d);}
+    const libre=mio&&mio.role!=='arrested'?hueco(s,V,mio):null;
+    for(const b of s.speech){const p=get(s,b.id)||s.npcs.find(p=>p.id===b.id);if(!p)continue;const j=saltitos.paso(p,reloj),X=sx(j.x,j.y);if(X<-40*d||X>V.W+40*d)continue;const q=bocadillo(R,d,b.text,Math.min(230,V.W/d-60)),w=q.w*d/2,x=V.W>w*2?clamp(X,w,V.W-w):X;let y=sy(p.y)-ppm*sc(p.y)*2.1-(p.doubt?30*d:0);
+      if(libre&&Math.abs(x-libre.x)<w+libre.w&&y>libre.arriba&&y-q.oy*d<libre.abajo)y=libre.arriba;pon(q,x,Math.max((q.oy+70)*d,y),d);
+    }
+    if(mio&&mio.role!=='arrested')senalar(s,V,mio,v);
+  }
+  const tamano=(V,k)=>Math.max(112*V.D,k*.95);
+  function hueco(s,V,p){const j=saltitos.paso(p,reloj),k=V.ppm*V.sc(j.y),Y=V.sy(j.y),alto=Y-k*cima(s,p);return {x:V.sx(j.x,j.y),w:k*.3,arriba:alto-.62*tamano(V,k),abajo:Y-k*.9};}
+  function senalar(s,V,p,v){
+    const j=saltitos.paso(p,reloj),d=V.D,X=V.sx(j.x,j.y),k=V.ppm*V.sc(j.y),n=v.calma?0:Math.floor(reloj*2.2)%4,e=tamano(V,k);
+    pon(Z.indicador,X,V.sy(j.y)-k*cima(s,p)-(n&1?5:1)*d,e,e,BLANCO,1,v.calma?0:[0,.07,0,-.07][n]);
   }
   function consignas(s,V,t,v){
     const d=V.D,f=Math.round(clamp(V.W/d*.022,14,26)*clamp(.45+V.z*.55,.62,1)),veces=new Map();let n=0;
@@ -201,7 +226,7 @@ export function crearEscena(cv,{calidad=elegirCalidad()}={}){
   function tocar(s,X,Y){
     if(!P.sx)return null;let b=null,m=1e9;
     for(const p of s.people){if(p.role==='gone'||p.role==='arrested')continue;const q=caja(p),g=v0.tactil?8:0;if(X<q.x0-g||X>q.x1+g||Y<q.y0-g||Y>q.y1+g)continue;const n=Math.abs(X-(q.x0+q.x1)/2)/(q.x1-q.x0)*1.6-p.y*(p.id===yo?.6:.5);if(n<m){m=n;b=p;}}
-    const c=s.blocks.find(b=>b.kind==='cabeza'&&b.on);if(c)for(let i=0;i<LONAS;i+=2){const y=yLona(i),k=P.ppm*P.sc(y)/D,[x,z]=pantalla(xLona(c,i),y);if(Math.abs(X-x)<k*.14+3&&Y>z-1.5*k&&Y<z-.4*k&&(!b||b.y<y))return {k:'pancarta'};}
+    if(lleva)for(let i=0;i<=LONAS;i+=2){const {x,y,k}=puntoLona(P,i);if(Math.abs(X*D-x)<k*.14+3&&Y*D>y-SUBE*k&&Y*D<y+BAJA*k&&(!b||b.y<telaEn(lleva,i/LONAS).y))return {k:'pancarta'};}
     if(b)return {k:'persona',p:b};
     for(const [l,k] of [[s.objects,'objeto'],[s.cars,'coche']])for(const o of l){const q=Z[k==='coche'?'coche':o.k];if(!q)continue;const e=P.ppm*P.sc(o.y)/D,[x,y]=pantalla(o.x,o.y);if(Math.abs(X-x)<q.w*e*.5&&Y<y+5&&Y>y-q.h*e)return {k,o};}
     const w=mundo(X,Y);return {k:'suelo',x:w.x,y:w.y};

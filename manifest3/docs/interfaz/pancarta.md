@@ -1,9 +1,9 @@
 ---
 titulo: Pancarta de cabecera
-resumen: Cuándo se ve arriba la pancarta de cabeza, qué dice, quién la sujeta en la calle y por qué no se atraviesa.
+resumen: Cuándo cruza la pancarta la parte de arriba de la pantalla, qué dice y cómo se lee en la calle.
 estado: hecho
 actualizado: 2026-12-22
-codigo: [src/pancarta.js, src/lona.js]
+codigo: [src/pancarta.js]
 skills: []
 ---
 # Pancarta de cabecera
@@ -37,9 +37,11 @@ El lema de esa mani. En las misiones se elige al salir, y en las manis creadas e
 
 ## En la calle
 
-La sujetan siempre dos personas, una a cada lado, y sus ids están en `s.porta`. Son de la cabeza y, si se puede, de fuera de tu grupo, para que tú te muevas con libertad. Si una cae, duda o se va, otra ocupa su sitio.
+La llevan dos personas, una junto a la acera y otra al otro lado, cada una con un palo. La tela se tensa entre sus manos: si una se adelanta o salta, su lado va con ella. La simulación dice quiénes son en `s.porta`. Si no lo dice, el dibujo elige a las dos personas de la primera fila que estén más a los lados. Sin dos personas, no hay tela.
 
-Nadie la atraviesa. Para pasar al otro lado se rodea por la acera, y con un clic la persona da la vuelta sola. A quien se queda delante, la pancarta lo empuja.
+El texto se lee siempre de izquierda a derecha en la vista de lado. En la de 360 grados se lee de frente y se ve del revés por detrás.
+
+`portadores` y `telaEn`, en `src/pancarta.js`, dicen quién la lleva y por dónde pasa la tela. `src/escena.js` y `src/giro.js` la pintan.
 
 ## Relacionado
 
