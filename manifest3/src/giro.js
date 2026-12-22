@@ -2,6 +2,7 @@ import {CREAM,RED,GOLD,seeded} from './paper.js';
 import {get,lemaOf,clamp} from './nucleo.js';
 import {num,tono,mezcla} from './gl.js';
 import {lona} from './marcas.js';
+import {portadores,telaEn} from './pancarta.js';
 import {casasDe} from './fondos.js';
 export const OJOS=1.9;
 export const CERCA=1.25;
@@ -70,13 +71,13 @@ export function crearGiro({G,Z,R,calle,figurar,vehicular,tirado}){
     for(const p of s.people)if(p.role!=='arrested'&&p!==yo)mete(p,'persona',p.x,p.y,q.selfie?2:CERCA);for(const p of s.cops)mete(p,'policia',p.x,p.y,1.3);for(const p of s.npcs)mete(p,'npc',p.x,p.y);
     for(const o of s.suelo||[])mete(o,'suelo',o.x,o.y);for(const o of s.objects)mete(o,'objeto',o.x,o.y,1.2);for(const o of s.cars)mete(o,'coche',o.x,o.y,2.6);for(const o of s.vans)mete(o,/[02468]$/.test(o.id)?'furgon':'patrulla',o.x,o.y,2.8);
     for(const b of s.blocks)if(b.on&&b.kind==='sindicato')mete(b,'camion',b.x-3.6*b.len/b.full,4.5,2.8);
-    const c=s.blocks.find(b=>b.kind==='cabeza'&&b.on),tela=i=>[c.x+.05+i/TIRAS*1.75,5.62-i/TIRAS*4.85];if(c&&Math.abs(c.x-C.x)<LEJOS)for(let i=0;i<TIRAS;i++){const m=tela(i+.5),z=hondo(...m);if(z>.4)l.push({k:'lona',i,z});}
+    const c=portadores(s),tela=i=>{const q=telaEn(c,i/TIRAS);return [q.x,q.y];};if(c&&Math.abs(c.lejos.x-C.x)<LEJOS)for(let i=0;i<TIRAS;i++){const m=tela(i+.5),z=hondo(...m);if(z>.4)l.push({k:'lona',i,z});}
     l.sort((a,b)=>b.z-a.z);G.empezar(w,h);calle.unir();cielo();suelo();casas(s);
     for(const a of calle.arboles()){const z=hondo(a.x,-.1);if(z>1&&z<LEJOS)G.pieza(Z['arbol'+a.i%4],C.F/z,0,0,C.F/z,X(lado(a.x,-.1),z),Y(0,z),BLANCO,1,false);}
     for(const o of l)if(o.k!=='lona'){const g=/^(coche|furgon|patrulla|camion)$/.test(o.k)?3.2:1;G.pieza(Z.sombra,o.e*g,0,0,o.e*g*.9,o.X,o.Y,NEGRO,.5,false);}
     const marca={flip:false,vista:''};
     for(const o of l){
-      if(o.k==='lona'){const p=lona(R,s.lemaTexto||lemaOf(s).text,1.4),a=tela(o.i),b=tela(o.i+1),v={pag:p.pag,v0:p.v0,v1:p.v1,u0:p.u0+(p.u1-p.u0)*o.i/TIRAS,u1:p.u0+(p.u1-p.u0)*(o.i+1)/TIRAS};pared(R.tex,v,a[0],b[0],a[1],b[1],.44,1.42);continue;}
+      if(o.k==='lona'){const p=lona(R,s.lemaTexto||lemaOf(s).text,1.4),a=tela(o.i),b=tela(o.i+1),v={pag:p.pag,v0:p.v0,v1:p.v1,u0:p.u0+(p.u1-p.u0)*o.i/TIRAS,u1:p.u0+(p.u1-p.u0)*(o.i+1)/TIRAS};pared(R.tex,v,a[0],b[0],a[1],b[1],.48,1.46);continue;}
       if(o.k==='objeto'||o.k==='coche'){const m=o.k==='coche'?Z.coche:Z[o.o.k+(o.o.dead||o.o.life<45?'!':'')];if(m)G.pieza(m,o.e,0,0,o.e,o.X,o.Y,BLANCO,1,false);
         if(o.o.fire>0)for(let i=0;i<9;i++){const r=seeded(i*13+(o.o.id||0));G.pieza(Z['llama'+i%4],o.e*(.8+r()*.5),0,0,o.e*(1+r()),o.X+((i/8-.5)*2.2)*o.e,o.Y-.25*o.e,[ROJO,0xd9702f,ORO][i%3],1,false);}continue;}
       if(o.k==='suelo'){tirado(o.o,o.X,o.Y,o.e);continue;}

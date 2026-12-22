@@ -83,6 +83,7 @@ function postura(a,o,pose,item,q){
     case 'held':W.lean=.35;W.aN=.7;W.aF=.6;W.fN=.1;W.fF=.1;W.nod=.2;break;
     case 'shield':W.aN=-.7;W.fN=-.75;W.aF=.1;break;
     case 'push':W.aN=-1.2;W.fN=-.35;W.lean=.2;break;
+    case 'porta':W.aN=-.9;W.fN=-.6;W.aF=-.8;W.fF=-.85;W.lean=.05;break;
     case 'ko':W.lean=0;W.tN=.25;W.tF=-.15;W.sN=.5;W.aN=-.6;W.aF=.4;W.fN=-.3;W.fF=-.2;W.bob=0;break;
   }
   if(o.raised&&item&&(item==='pancarta'||item==='bandera')){W.aN=-1.7;W.fN=-.75;}
