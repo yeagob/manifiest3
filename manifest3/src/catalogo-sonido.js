@@ -47,6 +47,7 @@ export const EVENTOS={
   empujar:E('golpeSeco',.6),
   alzar:E('tela',.4),
   bailar:E('palmas',.45),
+  cantar:VOZ('grito',.6,{frase:'¡A cantar!'}),
   cristal:E('cristal',.7,{alcance:45}),
   impacto:E('escudo',.6,{alcance:40}),
   llamas:E('llamarada',.75,{alcance:45}),
