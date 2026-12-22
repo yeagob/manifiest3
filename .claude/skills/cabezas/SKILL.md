@@ -10,13 +10,20 @@ Cómo funciona: `manifest3/docs/arte/personajes/cabezas.md`.
 ## Añadir una pieza
 
 1. En `src/cabezas.js`, dibuja la pieza en su familia: `FACE`, `HAIR`, `HATS`, o la función de `partes`. Va en blanco y gris si se tiñe.
-2. Cara y sombrero se cuentan solos. Un peinado se añade también a `HAIRS` y a las listas de `cabeza`. En ojos, bocas, gritos y narices, sube `EYES`, `MOUTHS`, `SHOUTS` o `NOSES`. En barbas y gafas, sube el número en `cabeza` y en `trazos`, de `src/atlas.js`.
+2. Cara y sombrero se cuentan solos. Un peinado se añade también a `HAIRS` y a las listas de `cabeza`. En bocas y narices, sube `MOUTHS` o `NOSES`. En barbas y gafas, sube el número en `cabeza` y en `trazos`, de `src/atlas.js`.
 3. Un sombrero sale solo si algún tipo lo tiene en `hats`, en `src/vestuario.js`.
 4. Desde `manifest3`, ejecuta `node qa/arte.mjs cabezas` y mira que encaje con caras, peinados y gafas distintos.
 
 ## Añadir una mirada
 
-Añade una línea a `MIRADAS`: `h` es la abertura, `gi` la inclinación, `ir` el tamaño del iris, `dx` y `dy` hacia dónde mira, `pa` el párpado, `fin` los ojos cerrados y `cj` las cejas. Suma dos a `EYES`, porque cada mirada sale dos veces, y mírala con `node qa/arte.mjs ojos`.
+Añade una línea a `MIRADAS`: `h` es la abertura, `gi` la inclinación, `ir` el tamaño del iris, `dx` y `dy` hacia dónde mira, `pa` el párpado, `rie` que sonríe al cerrarse, `gui` que cierra un solo ojo y `cj` las cejas. Ninguna mirada se define cerrada: el parpadeo la cierra solo.
+
+Cada mirada sale cinco veces. Suma cinco a `EYES` y uno a `CIERRES`, y cambia el 20 de `papelOjos`, `cierreDe` y `cierre` por el número nuevo de miradas. Compruébala con `node qa/arte.mjs ojos` y `node qa/arte.mjs parpadeo`.
+
+## Añadir un color
+
+- **Iris o papel:** añádelo a `IRIS` o `PAPELES`. No hay que tocar nada más.
+- **Labios:** añádelo a `LABIOS`, sube `MOUTHS` y cambia el 24 de `labio`. Su grito y su papel salen solos. Míralo con `node qa/arte.mjs bocas`.
 
 ## De frente y de espaldas
 

@@ -1550,7 +1550,10 @@
  },
  "2026-12-22-1311-personas-de-frente-y-de-espaldas/espalda.jpg": {
   "sha": "e95aad26bc89b80b98db2fe0022cb03e0d32145a",
-  "fecha": "2026-12-22T12:10:51.370Z"
+  "fecha": "2026-12-22T12:10:51.370Z",
+  "publicada": [
+   "capturas/personajes/espalda-3.jpg"
+  ]
  },
  "2026-12-22-1311-personas-de-frente-y-de-espaldas/frente.jpg": {
   "sha": "841851817df85887c05d4e09550a84774aec5a0a",
@@ -3068,7 +3071,8 @@
   "sha": "0a61a8126b9b70dcfb6c8ea648bd641bf32102b8",
   "fecha": "2026-12-22T12:17:36.928Z",
   "publicada": [
-   "capturas/personajes/tapados-2.jpg"
+   "capturas/personajes/tapados-2.jpg",
+   "capturas/personajes/tapados-3.jpg"
   ]
  },
  "2026-12-22-1317-segunda-iteracion-de-personajes/personajes-vecindario-2.jpg": {
@@ -5794,6 +5798,183 @@
   "fecha": "2026-12-22T22:05:43.729Z",
   "publicada": [
    "capturas/mapas/ruta-de-madrid.jpg"
+  ]
+ },
+ "2026-12-22-2344-parpadeo-y-colores-de-la-cara/bocas-3-2.jpg": {
+  "sha": "93d82b0c0bd1278d70cddbed1a3de4c86fa21f7e",
+  "fecha": "2026-12-22T22:39:47.328Z",
+  "publicada": [
+   "capturas/personajes/bocas-3.jpg"
+  ]
+ },
+ "2026-12-22-2344-parpadeo-y-colores-de-la-cara/bocas-3.jpg": {
+  "sha": "7f3e39a5c7639d54a3654161510926e78124fb6b",
+  "fecha": "2026-12-22T22:39:09.260Z"
+ },
+ "2026-12-22-2344-parpadeo-y-colores-de-la-cara/cabezas-vistas-3.jpg": {
+  "sha": "bc7acc9e3116cf09d2349530e7b5dbdf135195b3",
+  "fecha": "2026-12-22T22:40:15.344Z",
+  "publicada": [
+   "capturas/personajes/cabezas-vistas-3.jpg"
+  ]
+ },
+ "2026-12-22-2344-parpadeo-y-colores-de-la-cara/cierres-3.jpg": {
+  "sha": "c608c37593cf32d5dbfdf7663e914af438bfb7b7",
+  "fecha": "2026-12-22T22:39:21.542Z"
+ },
+ "2026-12-22-2344-parpadeo-y-colores-de-la-cara/mani-3.jpg": {
+  "sha": "37bacc9111aa0259b3d2b4715c6770ffc7e2ec31",
+  "fecha": "2026-12-22T22:40:00.790Z"
+ },
+ "2026-12-22-2344-parpadeo-y-colores-de-la-cara/ojos-3.jpg": {
+  "sha": "ec834e578b6ee2129a20e1880f5e4ac653a16a61",
+  "fecha": "2026-12-22T22:39:03.384Z",
+  "publicada": [
+   "capturas/personajes/ojos-3.jpg"
+  ]
+ },
+ "2026-12-22-2344-parpadeo-y-colores-de-la-cara/parpadeo-3-2.jpg": {
+  "sha": "c8a11bc04c71b5606a3adeb6ebac6df3a03812a7",
+  "fecha": "2026-12-22T22:39:53.952Z",
+  "publicada": [
+   "capturas/personajes/parpadeo-3.jpg"
+  ]
+ },
+ "2026-12-22-2344-parpadeo-y-colores-de-la-cara/parpadeo-3.jpg": {
+  "sha": "f96b9c877d1e8b27785e110ff8ec693b50c60319",
+  "fecha": "2026-12-22T22:39:15.101Z"
+ },
+ "2026-12-22-2344-parpadeo-y-colores-de-la-cara/personajes-artistas-3.jpg": {
+  "sha": "735deb8daa25f5fdee7ee9d430ef7f7b07961166",
+  "fecha": "2026-12-22T22:44:10.959Z",
+  "publicada": [
+   "capturas/personajes/artistas-3.jpg"
+  ]
+ },
+ "2026-12-22-2344-parpadeo-y-colores-de-la-cara/personajes-batucada-3.jpg": {
+  "sha": "705804aacdc529a992cc5a87dd616cd835c6b43a",
+  "fecha": "2026-12-22T22:44:10.314Z",
+  "publicada": [
+   "capturas/personajes/batucada-3.jpg"
+  ]
+ },
+ "2026-12-22-2344-parpadeo-y-colores-de-la-cara/personajes-cabeza-3.jpg": {
+  "sha": "108c6ab07efeefdb1e538233f3338fd69d58383a",
+  "fecha": "2026-12-22T22:44:10.092Z",
+  "publicada": [
+   "capturas/personajes/cabeza-3.jpg"
+  ]
+ },
+ "2026-12-22-2344-parpadeo-y-colores-de-la-cara/personajes-cabezas-3.jpg": {
+  "sha": "c7f2c98c571343716afbb19a04fd60bd20255e53",
+  "fecha": "2026-12-22T22:44:13.117Z",
+  "publicada": [
+   "capturas/personajes/cabezas-3.jpg"
+  ]
+ },
+ "2026-12-22-2344-parpadeo-y-colores-de-la-cara/personajes-calle-3.jpg": {
+  "sha": "e4b43bc0ef9beb5f7c8b2be76581e7aafd0d517f",
+  "fecha": "2026-12-22T22:44:12.698Z",
+  "publicada": [
+   "capturas/personajes/calle-3.jpg"
+  ]
+ },
+ "2026-12-22-2344-parpadeo-y-colores-de-la-cara/personajes-cola-3.jpg": {
+  "sha": "dcfda3525ab3b6fd7716b6bafaac45e93f8025b7",
+  "fecha": "2026-12-22T22:44:12.258Z",
+  "publicada": [
+   "capturas/personajes/cola-3.jpg"
+  ]
+ },
+ "2026-12-22-2344-parpadeo-y-colores-de-la-cara/personajes-familias-3.jpg": {
+  "sha": "c2873ef6ef27df9cc990136f287935a8d34c0f9a",
+  "fecha": "2026-12-22T22:44:10.542Z",
+  "publicada": [
+   "capturas/personajes/familias-3.jpg"
+  ]
+ },
+ "2026-12-22-2344-parpadeo-y-colores-de-la-cara/personajes-frente-3.jpg": {
+  "sha": "b4d48a2013fffc25c075456ac713dc687952ba2c",
+  "fecha": "2026-12-22T22:44:15.380Z",
+  "publicada": [
+   "capturas/personajes/frente-3.jpg"
+  ]
+ },
+ "2026-12-22-2344-parpadeo-y-colores-de-la-cara/personajes-gigantes-3.jpg": {
+  "sha": "f0c4ccc358cf35dba6653eddf060a0237d482060",
+  "fecha": "2026-12-22T22:44:13.528Z",
+  "publicada": [
+   "capturas/personajes/gigantes-3.jpg"
+  ]
+ },
+ "2026-12-22-2344-parpadeo-y-colores-de-la-cara/personajes-instituto-3.jpg": {
+  "sha": "a4ff4200ae5a97cec9f0fc95e44a162b4f3b2756",
+  "fecha": "2026-12-22T22:44:11.394Z",
+  "publicada": [
+   "capturas/personajes/instituto-3.jpg"
+  ]
+ },
+ "2026-12-22-2344-parpadeo-y-colores-de-la-cara/personajes-maestros-3.jpg": {
+  "sha": "9cba6f4ff3e7056475b75730b8e4eeaa18f0b649",
+  "fecha": "2026-12-22T22:44:11.632Z",
+  "publicada": [
+   "capturas/personajes/maestros-3.jpg"
+  ]
+ },
+ "2026-12-22-2344-parpadeo-y-colores-de-la-cara/personajes-mani-3.jpg": {
+  "sha": "3253fa402d4e6a568a6177a9eedc7e1ca227fbfe",
+  "fecha": "2026-12-22T22:44:14.288Z",
+  "publicada": [
+   "capturas/personajes/mani-3.jpg"
+  ]
+ },
+ "2026-12-22-2344-parpadeo-y-colores-de-la-cara/personajes-prensa-3.jpg": {
+  "sha": "af6cf5308985294941c8e72041facee4c8bfbd62",
+  "fecha": "2026-12-22T22:44:12.479Z",
+  "publicada": [
+   "capturas/personajes/prensa-3.jpg"
+  ]
+ },
+ "2026-12-22-2344-parpadeo-y-colores-de-la-cara/personajes-seguidores-3.jpg": {
+  "sha": "fdbafba42c04898406d4355b232284f9b676e4f8",
+  "fecha": "2026-12-22T22:44:12.046Z",
+  "publicada": [
+   "capturas/personajes/seguidores-3.jpg"
+  ]
+ },
+ "2026-12-22-2344-parpadeo-y-colores-de-la-cara/personajes-selfie-3.jpg": {
+  "sha": "dae78714f512b73e341c39b5f693393693337ff1",
+  "fecha": "2026-12-22T22:44:16.014Z",
+  "publicada": [
+   "capturas/personajes/selfie-3.jpg"
+  ]
+ },
+ "2026-12-22-2344-parpadeo-y-colores-de-la-cara/personajes-sindicato-3.jpg": {
+  "sha": "58efb1034214f814b71322d8edcdcfab0a75929f",
+  "fecha": "2026-12-22T22:44:11.163Z",
+  "publicada": [
+   "capturas/personajes/sindicato-3.jpg"
+  ]
+ },
+ "2026-12-22-2344-parpadeo-y-colores-de-la-cara/personajes-vecindario-3.jpg": {
+  "sha": "127a22f6d89770e0a39ff31d7c9ed956f2db9f32",
+  "fecha": "2026-12-22T22:44:10.765Z",
+  "publicada": [
+   "capturas/personajes/vecindario-3.jpg"
+  ]
+ },
+ "2026-12-22-2344-parpadeo-y-colores-de-la-cara/personajes-vehiculos-3.jpg": {
+  "sha": "e83e2738ede5a4ee76cac04357d3b5d3afacbd88",
+  "fecha": "2026-12-22T22:44:13.326Z",
+  "publicada": [
+   "capturas/personajes/vehiculos-3.jpg"
+  ]
+ },
+ "2026-12-22-2344-parpadeo-y-colores-de-la-cara/retratos-3.jpg": {
+  "sha": "96c7c9f84290c5eaad265977e3f518cb7e2a63bc",
+  "fecha": "2026-12-22T22:40:07.286Z",
+  "publicada": [
+   "capturas/personajes/retratos-3.jpg"
   ]
  }
 }
