@@ -135,9 +135,9 @@ La calle con los ojos de quien se maneja. Lo que no está al alcance queda oscur
 
 ## Tu grupo en primera persona
 
-![Celia elegida entre la batucada, con los botones de hablar, llevar y DNI](../../capturas/interfaz/primera-persona-grupo.jpg)
+![Celia elegida entre la batucada, con los botones de hablar, manejar y DNI](../../capturas/interfaz/primera-persona-grupo.jpg)
 
-Con la gente de tu grupo salen también «Llevar» y «DNI».
+Con la gente de tu grupo salen también «Manejar» y «DNI».
 
 ## Relacionado
 

@@ -23,7 +23,7 @@ export function crearOjos({escena,hacer,v,ocupado=()=>false,sonar=()=>{}}){
     const q=de(elige),p=q?.p,g=guia(s)?.quien;
     carta.innerHTML=!lista.length?'<div class="oj-quien"><b>No tienes a nadie cerca</b></div>':!q?'<div class="oj-quien"><b>¿Con quién quieres hablar?</b><small>Elige a alguien.</small></div>':
       '<div class="oj-quien"><b>'+esc(q.nombre)+'</b><small>'+(q.mio?'<i>De tu grupo</i>':esc(q.sitio.charAt(0).toUpperCase()+q.sitio.slice(1)))+(p?' · '+esc(estado(s,p)):'')+'</small>'+(p?iconosDe(s,p):'')+(q.motivo?'<q>'+esc(q.motivo.replace(/^«|»$/g,''))+'</q>':'')+'</div>'+
-      '<div class="oj-botones">'+(q.verbo?'<button class="main'+(g===q.id?' senalado':'')+'" data-a="ojos:habla:'+q.id+'">'+q.verbo+'<kbd>E</kbd></button>':'')+(q.llevar?'<button data-a="llevar:'+q.id+'">Llevar</button>':'')+(q.dni?'<button data-a="dni:'+q.id+'">DNI</button>':'')+'</div>';
+      '<div class="oj-botones">'+(q.verbo?'<button class="main'+(g===q.id?' senalado':'')+'" data-a="ojos:habla:'+q.id+'">'+q.verbo+'<kbd>E</kbd></button>':'')+(q.llevar?'<button data-a="llevar:'+q.id+'">Manejar</button>':'')+(q.dni?'<button data-a="ficha:'+q.id+'">DNI</button>':'')+'</div>';
     caras.innerHTML=lista.map(w=>'<button data-a="ojos:mira:'+w.id+'" class="'+(w.mio?'mio ':'')+(w.id===elige?'on ':'')+(w.urge?'urge ':'')+(g===w.id&&w.id!==elige?'senalado':'')+'" aria-pressed="'+(w.id===elige)+'">'+foto(w.cara)+'<span>'+esc(w.nombre)+'</span></button>').join('');
     caras.querySelector('.on')?.scrollIntoView({block:'nearest',inline:'center'});
   }
@@ -68,7 +68,7 @@ export function crearOjos({escena,hacer,v,ocupado=()=>false,sonar=()=>{}}){
     if(!dedo.mueve&&Math.hypot(q.clientX-dedo.X,q.clientY-dedo.Y)>(q.pointerType==='mouse'?7:12))dedo.mueve=true;
     if(dedo.mueve){r.meta=null;r.ang-=(q.clientX-dedo.x)/foco();r.alto+=(q.clientY-dedo.y)/foco();}dedo.x=q.clientX;dedo.y=q.clientY;
   });
-  const suelta=(q,vale)=>{if(dedo?.id!==q.pointerId)return;const d=dedo;dedo=null;if(vale&&!d.mueve)mira(toca(q.clientX,q.clientY),false);};
+  const suelta=(q,vale)=>{if(dedo?.id!==q.pointerId)return;const d=dedo;dedo=null;if(!vale||d.mueve||fase!=='mira')return;const id=toca(q.clientX,q.clientY);id?mira(id,false):cierra();};
   e.addEventListener('pointerup',q=>suelta(q,true));e.addEventListener('pointercancel',q=>suelta(q,false));
   addEventListener('blur',()=>{teclas.clear();dedo=null;});addEventListener('keyup',q=>teclas.delete(q.code));
   addEventListener('keydown',q=>{

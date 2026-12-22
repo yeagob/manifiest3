@@ -32,7 +32,7 @@ Quien está a menos de `ALREDEDOR` metros, hasta un máximo de catorce. Primero 
 
 | Quién | Cómo se distingue | Qué se puede hacer |
 |---|---|---|
-| Tu grupo | Contorno claro, nombre encima y «De tu grupo» | Hablar, llevar y ver el DNI |
+| Tu grupo | Contorno claro, nombre encima y «De tu grupo» | Hablar, manejar y ver el DNI con su ficha |
 | Los demás | Sin contorno ni nombre hasta que se eligen | Solo hablar |
 | Quien ha caído, duda o está detenido | Marco rojo en su cara | Ayudar, escuchar o rodear |
 | Quien no quiere hablar | Dice su frase, según el [trato](../personas/trato.md) | Nada |
@@ -49,11 +49,11 @@ La vista empieza con la persona que pide el [tutorial](aprender-a-jugar.md), si 
 | Elegir | Clic en la persona o en su cara | Tocar a la persona o su cara |
 | Pasar a la siguiente | Tabulador | Tocar su cara |
 | Hablar | E, Intro o el botón | El botón |
-| Salir | Escape o «Volver a la calle» | «Volver a la calle» |
+| Salir | Escape, clic donde no haya nadie a tu alcance o «Volver a la calle» | Tocar donde no haya nadie a tu alcance o «Volver a la calle» |
 
 La fila de caras gira la vista hacia cada persona. Hace falta porque en medio de la mani unas tapan a otras.
 
-El DNI se abre encima. Al cerrarlo se vuelve a la vista, no a la calle.
+El DNI, con su ficha, se abre encima. Al cerrarlo se vuelve a la vista, no a la calle.
 
 ## Entrar y salir
 
