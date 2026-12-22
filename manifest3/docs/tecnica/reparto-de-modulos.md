@@ -46,7 +46,7 @@ Cada archivo de `src` tiene un solo responsable, y las partes se hablan solo por
 | Multijugador y perfiles | Sus archivos nuevos | Transporte de órdenes y perfil |
 | IA de compañeros | `companeros`, `caracter`, `voces` | `companerosStep` e `intencion(s, id)` |
 | Mapas reales | `callejero`, `trazado`, `plano`, `ciudades`, `ciudad-*` y la carpeta `mapas` | Rutas sacadas de ciudades reales, con el campo opcional `via` |
-| Editor | `editor`, `formato`, `objetivos`, `biblioteca`, `editor.css` | Misiones y campañas como datos |
+| Editor | `editor`, `tablero`, `previa`, `formato`, `objetivos`, `biblioteca`, `editor.css` | Misiones y campañas como datos |
 
 `paper.js` es de lectura para todos. `puppet.js` y `scene.js` son de la primera versión: el juego ya no los usa. Quedan solo porque la biblia de arte aún se genera con ellos. Las hojas de estilo ajenas, como `prensa.css`, se unen al compilar.
 
