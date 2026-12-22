@@ -56,7 +56,7 @@ Santiago jugó la primera mani y probó el editor. En la mani encontró problema
 
 | Decisión | Afecta a |
 |---|---|
-| La E ya no habla con quien esté más cerca: abre una vista en primera persona para mirar alrededor y elegir con quién interactuar. Si se iba andando, se sigue andando, y el tiempo puede pararse un momento | [Controles](../interfaz/controles.md), [Interfaz](../interfaz/INDICE.md) |
+| La E ya no habla con quien esté más cerca: abre una vista en primera persona para mirar alrededor y elegir con quién interactuar. Si se iba andando, se sigue andando, y el tiempo puede pararse un momento | [Controles](../interfaz/controles.md), [Primera persona](../interfaz/primera-persona.md) |
 | Hay que cuidar el paso entre primera y tercera persona. Jugar siempre en primera persona queda por explorar, sin decidir | [Interfaz](../interfaz/INDICE.md) |
 | El sistema de diálogos se rehace: sin introducciones enormes, dejando claro qué dice la persona, con respuestas y varios hilos según lo que se conteste, aunque a veces la elección sea una ilusión | [Personas](../personas/INDICE.md) |
 | Los personajes tienen ideales y hablan de política y filosofía, con ideas como las de Hermann Hesse y Herbert Marcuse sobre la alienación y cómo puede liberarse el individuo | [Personas](../personas/INDICE.md) |
@@ -110,7 +110,6 @@ Santiago jugó la primera mani y probó el editor. En la mani encontró problema
 
 | Decisión | Afecta a |
 |---|---|
-| La E no habla con nadie automáticamente: abre una vista en primera persona de la gente de alrededor y ahí se elige con quién interactuar. El tiempo puede pararse un momento, y quien iba andando sigue andando | [Primera persona](../interfaz/primera-persona.md) |
 | Se selecciona como mucho a una persona. Se elimina la selección grupal | [Interfaz](../interfaz/INDICE.md), [Acciones](../acciones/INDICE.md) |
 | Hay que reducir los botones de la parte inferior | [Interfaz](../interfaz/INDICE.md) |
 | Cada persona suele venir con un grupo; ir sola es raro. Puede separarse para ir a hacer algo | [Personas](../personas/INDICE.md) |
