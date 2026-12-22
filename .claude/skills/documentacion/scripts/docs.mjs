@@ -8,6 +8,9 @@ const project = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../.
 const game = path.join(project, 'manifest3');
 const docs = path.join(game, 'docs');
 const skills = path.join(project, '.claude', 'skills');
+const agents = path.join(project, '.agents', 'skills');
+const guide = path.join(project, 'CLAUDE.md');
+const guideCopy = path.join(project, 'AGENTS.md');
 const readme = path.join(project, 'README.md');
 const shots = path.join(docs, 'capturas');
 const printed = path.join(docs, 'img');
@@ -179,12 +182,26 @@ function refresh(file) {
 
 function scope(paths) {
   const keys = paths.map(p => {
-    const key = slash(path.normalize(p)).replace(/^\.\//, '').replace(/^manifest3\//, '').replace(/^docs\//, '').replace(/^\.claude\//, '').replace(/\/$/, '');
+    const key = slash(path.normalize(p)).replace(/^\.\//, '').replace(/^manifest3\//, '').replace(/^docs\//, '').replace(/^\.(claude|agents)\//, '').replace(/\/$/, '');
     if (![docs, game, path.join(project, '.claude'), project].some(base => fs.existsSync(path.join(base, key)))) throw Error('No existe: ' + p);
     return key;
   });
   return key => !keys.length || keys.some(k => key === k || key.startsWith(k + '/'));
 }
+
+function mirrors() {
+  const out = [];
+  if (fs.existsSync(guide)) out.push({key: 'AGENTS.md', file: guideCopy, text: read(guide)});
+  if (fs.existsSync(skills)) for (const e of entries(skills)) {
+    const source = path.join(skills, e.name, 'SKILL.md');
+    if (!e.isDirectory() || !fs.existsSync(source)) continue;
+    const front = read(source).match(/^---\n[\s\S]*?\n---\n/)?.[0] || '';
+    out.push({key: 'skills/' + e.name, file: path.join(agents, e.name, 'SKILL.md'), text: front + '\nLas instrucciones de esta skill están en `.claude/skills/' + e.name + '/SKILL.md`, desde la raíz del proyecto. Lee ese archivo entero y síguelo. Este lo escribe `indices` y no se edita a mano.\n'});
+  }
+  return out;
+}
+
+const stale = m => !fs.existsSync(m.file) || read(m.file) !== m.text;
 
 function indices(...paths) {
   const mine = scope(paths);
@@ -192,6 +209,11 @@ function indices(...paths) {
   for (const file of scan().files) {
     if (path.basename(file) !== INDEX && !mine(rel(file))) continue;
     if (patient(() => refresh(file))) { n++; console.log('actualizado  ' + rel(file)); }
+  }
+  for (const m of mirrors()) if (stale(m)) {
+    fs.mkdirSync(path.dirname(m.file), {recursive: true});
+    fs.writeFileSync(m.file, m.text);
+    n++; console.log('actualizado  ' + slash(path.relative(project, m.file)));
   }
   console.log(n ? n + ' archivos puestos al día.' : 'Los índices ya estaban al día.');
 }
@@ -249,6 +271,12 @@ function check(...paths) {
   const inTree = new Set(linked);
   if (fs.existsSync(readme)) links(readme, read(readme));
   else add('README.md', 'no existe en la raíz del proyecto.');
+  const copies = mirrors(), expected = new Set(copies.map(m => m.file));
+  for (const m of copies) if (stale(m)) add(m.key, 'su copia para otros agentes no está al día. Ejecuta «indices».');
+  if (fs.existsSync(agents)) for (const f of fs.readdirSync(agents, {recursive: true})) {
+    const p = path.join(agents, f);
+    if (fs.statSync(p).isFile() && !expected.has(p)) add('skills/' + slash(f).split('/')[0], 'sobra .agents/skills/' + slash(f) + '. Ahí solo va lo que escribe «indices».');
+  }
   const src = path.join(game, 'src');
   if (fs.existsSync(src)) for (const f of fs.readdirSync(src, {recursive: true})) if (/\.(m?js|css|glsl|json)$/.test(f) && !code.has(path.resolve(src, f))) add('src/' + slash(f), 'ningún documento lo declara en «codigo».');
   if (fs.existsSync(skills)) for (const e of entries(skills)) if (e.isDirectory() && fs.existsSync(path.join(skills, e.name, 'SKILL.md')) && !named.has(e.name)) add('skills/' + e.name, 'ningún documento la declara en «skills».');

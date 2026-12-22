@@ -103,7 +103,8 @@ Santiago jugó la primera mani y probó el editor. En la mani encontró problema
 | Los ojos parpadean. No puede haber gente con los ojos fijos, unos abiertos y otros cerrados | [Personajes](../arte/personajes/INDICE.md) |
 | Los ojos y las bocas son de muchos colores, como el resto | [Personajes](../arte/personajes/INDICE.md) |
 | Los edificios gustan mucho como están | [Edificios](../arte/ciudad/edificios.md) |
-| Se rehace toda la capa de sonido, con un diseño sonoro de verdad: ambiente de muchedumbre, cánticos con voces abstractas, efectos sintetizados y música, que se puede pedir a Gemini | [Técnica](../tecnica/INDICE.md) |
+| Se rehace toda la capa de sonido, con un diseño sonoro de verdad: ambiente de muchedumbre, cánticos con voces abstractas, efectos sintetizados y música | [Técnica](../tecnica/INDICE.md) |
+| Gemini se usa para la música, no para los cánticos. Los cánticos abstractos se sintetizan | [Técnica](../tecnica/INDICE.md) |
 | Hay un sistema de sonido, quizá por eventos, que conecta sonidos, músicas y volúmenes, y una skill para añadirlos siempre igual | [Técnica](../tecnica/INDICE.md) |
 
 ### Manejo y grupos
@@ -227,6 +228,7 @@ Santiago jugó la primera mani y probó el editor. En la mani encontró problema
 | El README es el corazón del repositorio | [README](../../../README.md) |
 | Se guardan todas las iteraciones de todas las imágenes en un archivo del repositorio, con los pasos y cómo se hizo cada una | [Proceso](../proceso/INDICE.md) |
 | El proyecto está en GitHub con Git Flow: `main` para los despliegues, `develop` para el desarrollo y una rama por cada issue | [Ramas y versiones](../produccion/ramas-y-versiones.md) |
+| Las instrucciones y las skills para otros agentes, `AGENTS.md` y `.agents/skills`, están en el repositorio | [Skill de documentación](../../../.claude/skills/documentacion/SKILL.md) |
 | Se despliega en Vercel solo cuando Santiago lo pide | [Publicar en internet](../tecnica/publicar-en-internet.md) |
 | Gemini se puede usar para generar música e imágenes, también las de revista para los recortes en lugar de descargarlas | [Técnica](../tecnica/INDICE.md), [Papeles de la ciudad](../arte/ciudad/papeles.md) |
 
