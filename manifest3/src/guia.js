@@ -11,11 +11,11 @@ export const GUIAS={
   gatos:{
     andar:G('Pulsa en el suelo, junto a Mónica. También se camina con A, D, W y S.','Toca el suelo, junto a Mónica.',[],()=>'monica'),
     hablar:G('Pulsa el botón «Hablar» o la tecla E.','Toca el botón «Hablar».',['hablar'],()=>'monica'),
+    llevar:G('Mónica ha venido contigo: puedes ser cualquiera de las dos. Pulsa sobre ella y elige «Llevar», o usa la tecla Q.','Mónica ha venido contigo: puedes ser cualquiera de las dos. Tócala y elige «Llevar».',['llevar:'],s=>s.ctrl==='monica'?'eli':'monica'),
     vamos:VAMOS,
-    volver:G('Pulsa «Volver con los de siempre», en tu tarjeta.','Toca «Volver con los de siempre», en tu tarjeta.',['volver']),
-    llevar:G('Pulsa sobre cualquiera y elige «Llevar».','Toca a cualquiera y elige «Llevar».',['llevar:']),
-    llegar:G('La mani camina sola. Arrastra la calle para mirar alrededor.','La mani camina sola. Arrastra la calle con el dedo para mirar alrededor.'),
-    bailar:G('Pulsa «Atreverse a bailar». Se contagia.','Toca «Atreverse a bailar». Se contagia.',['hacer:bailar'])
+    llegar:G('Caminas con los demás sin pulsar nada. Arrastra la calle para mirar alrededor.','Caminas con los demás sin tocar nada. Arrastra la calle con el dedo para mirar alrededor.'),
+    cantar:G('Pulsa «Pedir» y elige qué vais a cantar.','Toca «Pedir» y elige qué vais a cantar.',['pedir','grito:consigna']),
+    cancion:G('Ya está. Cuando acabe la canción, habréis terminado.','Ya está. Cuando acabe la canción, habréis terminado.')
   },
   vispera:{
     vamos:VAMOS,
@@ -44,10 +44,9 @@ export const GUIAS={
   }
 };
 const ABRE={
-  gatos:{vamos:['pedir','grito:vamos'],volver:['volver'],llegar:['ritmo'],bailar:['acciones']},
-  vispera:{vamos:['medidas'],gente:['gente'],unisono:['consigna']},
-  papel:{cartel:['objetos','movil','ficha']},
-  compas:{pasear:['mapa']},
+  gatos:{vamos:['pedir','grito:vamos','mapa'],llegar:['ritmo','volver'],cantar:['consigna']},
+  vispera:{vamos:['medidas'],gente:['gente']},
+  papel:{cartel:['acciones','objetos','movil','ficha']},
   cordon:{micro:['grito:parad','grito:corred','grito:sentaos','grito:ruido']}
 };
 const CUANDO={};

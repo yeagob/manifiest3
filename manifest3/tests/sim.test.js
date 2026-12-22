@@ -42,7 +42,7 @@ test('gritar desde la cabeza mueve toda la mani y pararla la detiene',()=>{
   const h=G.headOf(s,block(s,'cabeza'));if(h.id!==s.ctrl)ordenar(s,'controlar',h.id);ordenar(s,'grito','parad');run(s,3);const y=block(s,'cabeza').x;run(s,3);assert(Math.abs(block(s,'cabeza').x-y)<.3);
 });
 test('quien lleva un grupo puede pedirle que le siga y que vuelva',()=>{
-  const s=nueva();const p=s.people.find(p=>p.b==='vecindario'&&G.leads(p)&&G.pandilla(p).length>2);assert(ordenar(s,'controlar',p.id));assert(ordenar(s,'gente','venid'));assert(G.following(s));
+  const s=nueva();assert(ordenar(s,'zona','vecindario'));assert(G.leads(lead(s))&&G.pandilla(lead(s)).length>2);assert(ordenar(s,'gente','venid'));assert(G.following(s));
   ordenar(s,'gente','volved');assert(!G.following(s));
 });
 test('en una misión solo se maneja a su grupo',()=>{const s=nueva('compas');const p=s.people.find(p=>p.b!=='batucada'&&p.role==='mani'&&able(p));assert.equal(ordenar(s,'controlar',p.id),false);assert.notEqual(s.ctrl,p.id);});

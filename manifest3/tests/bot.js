@@ -35,8 +35,9 @@ export function bot(s,style='calma',max=900,until=()=>false){
     else if(fallen&&style!=='frio'&&style!=='nada'&&(id!=='carga'||!s.charge||column(s).slice(0,4).every(b=>b.st==='sienta'))){if(go(fallen))G.interact(s);}
     else if(id==='andar')go(get(s,'monica'),1.4);
     else if(id==='hablar'){if(beat)G.interact(s);}
-    else if(id==='volver')G.volver(s);
-    else if(id==='llevar'){if(beat)be(p=>p.id!==s.ctrl);}
+    else if(id==='cantar'){if(beat)G.grito(s,'consigna',0);}
+    else if(id==='llegar'||id==='cancion'){}
+    else if(id==='llevar'){if(beat)G.cycle(s);}
     else if(id==='vamos'){if(beat)G.grito(s,'vamos');}
     else if(id==='gente'){if(beat){be(p=>p.b==='cabeza'&&G.leads(p));G.gente(s,'venid');}}
     else if(id==='bailar'){if(beat){be(p=>holds(p,'musica'));act(s,holds(lead(s),'musica')?'musica':'bailar',lead(s));}}

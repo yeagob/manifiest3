@@ -78,8 +78,9 @@ export function crew(d){
   const key=d.id+d.n;if(CREWS.has(key))return CREWS.get(key);
   const b=d.kind,named=d.named||[],r=seeded(code(d.id)),ids=[...named];let k=0;
   while(ids.length<d.n){const id=d.id+'.'+k,c=byId[id]||(byId[id]=make(id,b,seeded(code(id)),{kid:b==='familias'&&k%3===1,kit:d.kit,grupo:d.id}));if(c.extra)c.tags=[];ids.push(id);k++;}
-  const free=ids.filter(i=>byId[i].extra),out=[];let j=0,g=0;
-  for(const lead of named){const n=2+Math.floor(r()*4),l=[lead,...free.slice(j,j+n)];j+=n;pandilla(l,d.id+'-'+g++);out.push(...l);}
+  const free=ids.filter(i=>byId[i].extra),out=[];let j=0,g=0;const van=d.juntos||[];
+  if(van.length){const n=Math.max(0,(d.cuantos||0)-van.length),l=[...van,...free.slice(0,n)];j=n;pandilla(l,d.id+'-'+g++);out.push(...l);}
+  for(const lead of named.filter(i=>!van.includes(i))){const n=2+Math.floor(r()*4),l=[lead,...free.slice(j,j+n)];j+=n;pandilla(l,d.id+'-'+g++);out.push(...l);}
   while(j<free.length){const q=r(),n=q<.12?1:q<.4?2:q<.7?3:q<.88?4:5,l=free.slice(j,j+n).sort((x,y)=>(byId[x].kid?1:0)-(byId[y].kid?1:0));j+=l.length;pandilla(l,d.id+'-'+g++);out.push(...l);}
   out.forEach(i=>{const c=byId[i];if(c.extra)c.story[2]=c.mate?'Ha venido con '+byId[c.mate].name+'. '+(code(i)%2?'Llevan años sin faltar a una.':'Hacía meses que no se veían.'):'Ha venido por su cuenta. Se fija en quién más va sin compañía.';});
   const x=out.filter(i=>byId[i].extra);

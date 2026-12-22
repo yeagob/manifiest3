@@ -1,9 +1,8 @@
-import {block,holds} from './nucleo.js';
-import {who} from './gente.js';
+import {holds} from './nucleo.js';
 import {poseOf} from './sim.js';
 const en=(...l)=>(s,p,q)=>l.includes(q),hace=(...l)=>(s,p)=>!!p.act&&l.includes(p.act.k);
 const monta=k=>(s,p)=>s.shows.some(q=>q.k===k&&q.by===p.id);
-const abre=(s,p)=>{const b=block(s,p.b);return !!b&&b.kind==='cabeza'&&p.sx<.5&&p.ord==='fila'&&!!who(p.id).tags?.includes('cabecera');};
+const abre=(s,p)=>!!s.porta?.includes(p.id);
 export const ESTADOS=[
   {id:'suelo',name:'En el suelo',tono:'mal',si:en('ko'),dibujo:'<path d="M10 3v14M3 10h14"/>'},
   {id:'detencion',name:'Le están deteniendo',tono:'mal',si:en('held'),dibujo:'<circle cx="5.5" cy="11" r="3.5"/><circle cx="14.5" cy="11" r="3.5"/><path d="M9 11h2"/>'},

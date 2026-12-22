@@ -1,4 +1,4 @@
-import {lead,get,block,able,mine,nameOf,total,mid,atHead} from './nucleo.js';
+import {lead,get,block,able,mine,total,mid,atHead,separada,llegada} from './nucleo.js';
 import {who} from './gente.js';
 import {near,leads,following,chants} from './sim.js';
 import {actionsOf} from './acciones.js';
@@ -100,8 +100,8 @@ export function makePantalla({scene,estado,hacer,v,menu=()=>{},sonar=()=>{},cama
   function panelPedir(s,p){
     const l=leads(p),lejos=p.micro>0?'toda la mani':atHead(s,p)?'la cabeza, y con ella toda la mani':'quien tengas cerca',b=block(s,p.b),voz=s.voiceT>0;
     return (l&&abierto(s,'gente')?'<h4>A tu gente</h4><div class="fila">'+(following(s)?'<button data-a="gente:volved">Volved al sitio</button>':'<button data-a="gente:venid">Venid conmigo</button>')+'<button data-a="gente:bailad">Bailad</button></div>':'')+
-      '<h4>A gritos. Te oirá '+lejos+'</h4><div class="fila">'+GRITOS.filter(g=>g.id!=='consigna'&&abierto(s,'grito:'+g.id)).map(g=>'<button data-a="grito:'+g.id+'"'+(voz?' disabled':'')+'>'+g.name+'</button>').join('')+'</div>'+
-      (!abierto(s,'consigna')?'':'<h4>Lanza una consigna</h4><div class="fila larga">'+chants(s).map((t,i)=>'<button data-a="grito:consigna|'+i+'" class="'+(b.chant===t?'on':'')+'"'+(voz?' disabled':'')+'>'+esc(t)+'</button>').join('')+'</div>');
+      '<h4>A gritos. Te oirá '+lejos+'</h4><div class="fila">'+GRITOS.filter(g=>g.id!=='consigna'&&(g.id!=='vamos'||!llegada(s))&&abierto(s,'grito:'+g.id)).map(g=>'<button data-a="grito:'+g.id+'"'+(voz?' disabled':'')+'>'+g.name+'</button>').join('')+'</div>'+
+      (!abierto(s,'consigna')?'':'<h4>Pide que canten</h4><div class="fila larga">'+chants(s).map((t,i)=>'<button data-a="grito:consigna|'+i+'" class="'+(b.chant===t?'on':'')+'"'+(voz?' disabled':'')+'>'+esc(t)+'</button>').join('')+'</div>');
   }
   function senalar(g){
     const l=(g?.senala||[]).map(a=>[...document.querySelectorAll('#hud [data-a="'+a+'"],#hud [data-a^="'+a+(a.endsWith(':')?'':'|')+'"]')].filter(e=>e.offsetParent!==null&&!e.disabled&&!(a.startsWith('hacer:')&&e.classList.contains('on')))).filter(l=>l.length).pop()||[];
@@ -116,7 +116,7 @@ export function makePantalla({scene,estado,hacer,v,menu=()=>{},sonar=()=>{},cama
     poner('#aviso',corto?'<p class="'+corto.kind+'">'+esc(corto.text.replace(/^\[(.+?)\] /,'$1: '))+'</p>':'');
     const post=redes(s).posts[0],suyo=post&&abierto(s,'movil')&&s.time-post.t<8&&post.t>leidoHasta&&post.by!==p.id&&llevaMovil(s)&&cuenta(post.by).id;
     poner('#noticia',suyo?'<button data-a="movil:'+(post.red||'redes')+'"><img src="'+cara(suyo)+'" alt=""><span><b>'+esc(cuenta(post.by).name)+(post.foto?' ha subido una foto':'')+'</b><small>'+esc(post.text)+'</small></span></button>':'');
-    document.body.classList.toggle('separada',p.ord==='sola');poner('#yo',mini(s)+(p.ord==='sola'?'<button class="volver" data-a="volver">Volver con '+esc(nameOf(block(s,p.b)))+'</button>':''));
+    document.body.classList.toggle('separada',separada(s));poner('#yo',mini(s)+(separada(s)?'<button class="volver" data-a="volver">Volver con tu grupo</button>':''));
     const n=near(s),t=s.talk?'<button class="main" disabled>'+(s.talk.k==='help'?'Ayudando…':'Hablando…')+'</button>':n?'<button class="main" data-a="hablar">'+esc(n.label)+'<kbd>E</kbd></button>':'';
     poner('#acciones',t+acciones(s).map((a,i)=>'<button data-a="hacer:'+a.id+'" class="'+(a.live?'on':'')+'"'+(a.dis?' disabled':'')+'><span>'+a.name+(a.dis?'<small>'+esc(a.hint)+'</small>':'')+'</span><kbd>'+(i+1)+'</kbd></button>').join('')+(!abierto(s,'pedir')?'':'<button data-a="pedir" class="voz'+(pedir?' on':'')+'" aria-expanded="'+pedir+'">Pedir<kbd>G</kbd></button>'));
     $('#pedir').hidden=!pedir;if(pedir)poner('#pedir',panelPedir(s,p));
