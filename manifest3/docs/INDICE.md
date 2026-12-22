@@ -51,7 +51,7 @@ Aquí empieza cualquier trabajo sobre el juego. Elige la carpeta por lo que nece
 |---|---|---|
 | [Acciones](acciones/INDICE.md) | Lo que se puede hacer: solo, con tu grupo o gritando a toda la mani, y con qué objetos. | 6 |
 | &nbsp;&nbsp;↳ [Inventario](acciones/inventario/INDICE.md) | Objetos, qué lleva cada persona según su tipo y su grupo, qué se puede pasar y qué no. | 3 |
-| [Arte](arte/INDICE.md) | Estética de collage de prensa, personajes, escenarios, animación, música y sonido. | 24 |
+| [Arte](arte/INDICE.md) | Estética de collage de prensa, personajes, escenarios, animación, música y sonido. | 25 |
 | &nbsp;&nbsp;↳ [Ciudad](arte/ciudad/INDICE.md) | De qué papel está hecha cada fachada, calle y cielo, qué piezas hay y cómo se combinan. | 2 |
 | &nbsp;&nbsp;↳ [Galería](arte/galeria/INDICE.md) | Todas las capturas y láminas del juego por secciones, con lo que se ve en cada una. | 16 |
 | &nbsp;&nbsp;↳ [Personajes](arte/personajes/INDICE.md) | Vestuario, recortes, texturas, colores y cabezas de cada tipo de persona, y el porqué de cada elección. | 3 |

@@ -33,6 +33,7 @@ export const grupo=p=>PANDA[who(p.id).pan]||[p.id];
 export const lemaOf=s=>LEMAS.find(l=>l.id===s.lema)||LEMAS[0];
 export function log(s,text,kind=''){s.log.unshift({n:++s.stamp,t:Math.round(s.time),text,kind});if(s.log.length>40)s.log.length=40;}
 export function say(s,p,text,dur=3.4){s.speech=s.speech.filter(b=>b.id!==p.id);s.speech.push({id:p.id,text,t:dur});}
+export function suena(s,id,x=null,dato=''){const l=s.sonidos??=[];s.sonidoN=(s.sonidoN||0)+1;l.push({n:s.sonidoN,id,x,dato});if(l.length>12)l.shift();}
 export const bump=(s,k,n)=>{s[k]=clamp(s[k]+n,0,100);};
 export function deed(s,k,n=1){
   const first=!s.deeds[k];s.deeds[k]=(s.deeds[k]||0)+n;s.segDeeds[k]=(s.segDeeds[k]||0)+n;

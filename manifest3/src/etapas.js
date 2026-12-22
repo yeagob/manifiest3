@@ -3,11 +3,12 @@ import {LEVELS} from './levels.js';
 import {get,lead,gap,block,total,log,able,isActivist,lemaOf} from './nucleo.js';
 import {MISIONES,S,relevo} from './misiones.js';
 import {startCharge} from './policia.js';
+import {DURACION} from './musicas.js';
 const plaza=s=>LEVELS[s.level].plaza;
 export const inPlaza=(s,b)=>b.x>plaza(s).x+4;
 const head=s=>block(s,'cabeza').x,to=(s,x,from)=>(head(s)-from)/(x-from);
 const UNI=t=>[S('plaza','Lleva la cabeza a la plaza',s=>head(s)>=plaza(s).x+10,s=>to(s,plaza(s).x+10,plaza(s).x-20)),S('unisono','Que toda la mani cante lo mismo',s=>s.hold>=t,s=>s.hold/t)];
-export const CANCION=24;
+export const CANCION=DURACION.vila;
 export const STAGES={
   ...MISIONES,
   gatos:[

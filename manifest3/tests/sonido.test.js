@@ -1,0 +1,50 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import {RECETAS,SR,azar} from '../src/sintesis.js';
+import {silabas,cantico,habla,murmullo,PASO} from '../src/coro.js';
+import {EVENTOS,CAPAS,RITMOS,GOLPES,TEMAS,CANALES} from '../src/catalogo-sonido.js';
+import {MUSICAS,DURACION} from '../src/musicas.js';
+import {escuchar,cerca,lado} from '../src/oido.js';
+import {ACCIONES,act} from '../src/acciones.js';
+import {LEVELS} from '../src/levels.js';
+import {newGame,step,grito,save,load} from '../src/sim.js';
+import {suena,lead,block} from '../src/nucleo.js';
+import {startCharge} from '../src/policia.js';
+const src=new URL('../src/',import.meta.url),nivel=d=>{let m=0,e=0;for(const v of d){m=Math.max(m,Math.abs(v));e+=v*v;}return {pico:m,rms:20*Math.log10(Math.sqrt(e/d.length))};};
+test('todo evento lleva a un sonido que existe',()=>{
+  for(const [id,e] of Object.entries(EVENTOS)){assert.ok(e.voz||RECETAS[e.receta],id);assert.ok(CANALES[e.canal],id);assert.ok(e.vol>0&&e.vol<=1,id);}
+  for(const c of Object.values(CAPAS)){assert.ok(c.receta==='murmullo'||RECETAS[c.receta]?.bucle);assert.ok(CANALES[c.canal]);}
+  for(const t of Object.values(TEMAS))assert.ok(MUSICAS[t.musica]);
+  for(const q of [...RITMOS.batucada,...Object.entries(RITMOS).filter(([k])=>k!=='batucada').map(([,v])=>v)])for(const [g,l] of Object.entries(q)){assert.equal(l.length,16);assert.ok(RECETAS[g]&&GOLPES[g],g);}
+});
+test('toda acción suena y nadie pide un sonido que no está',()=>{
+  for(const a of ACCIONES)assert.ok(EVENTOS[a.id],'Falta el sonido de '+a.id);
+  for(const f of fs.readdirSync(src).filter(f=>f.endsWith('.js')&&f!=='musicas.js'&&f!=='recortes.js')){const t=fs.readFileSync(new URL(f,src),'utf8');for(const m of t.matchAll(/\b(?:sonar|suena)\((?:s,)?'(\w+)'/g))assert.ok(EVENTOS[m[1]],f+' pide '+m[1]);}
+});
+test('las recetas salen iguales, sin saturar ni callar',()=>{
+  for(const [k,q] of Object.entries(RECETAS)){const a=q.hacer(azar(5)),b=q.hacer(azar(5)),n=nivel(a);assert.ok(a.every(Number.isFinite),k);assert.ok(n.pico>.8&&n.pico<=.9,k);assert.ok(n.rms>-32,k+' '+n.rms);assert.deepEqual(a.slice(0,400),b.slice(0,400),k);if(q.bucle)assert.ok(Math.abs(a[0]-a.at(-1))<.35,k+' salta al repetirse');else assert.ok(Math.abs(a.at(-1))<.05,k+' se corta');}
+});
+test('las consignas se cantan sílaba a sílaba y a compás',()=>{
+  assert.deepEqual(silabas('¡BARRIO SÍ, HOTELES NO!').map(q=>q.fuerte),[true,false,true,false,true,false,true]);
+  assert.equal(silabas('¡QUEREMOS QUEDARNOS!').length,6);
+  for(const L of Object.values(LEVELS))assert.ok(L);
+  const c=cantico('¡SE NOS OYE!','grupo');for(const p of c.partes)p();const n=nivel(c.datos);assert.ok(n.pico>.8&&n.rms>-26);
+  assert.ok(Math.abs(c.datos.length/c.sr/(8*PASO)%1)<1e-3);
+  assert.ok(cantico('...').datos.length>0);assert.ok(habla('¡Hola!').datos.length>1000);assert.ok(murmullo(3,3).partes.length>3);
+});
+test('las músicas pesan poco y dicen cuánto duran',()=>{
+  let n=0;for(const [k,q] of Object.entries(MUSICAS)){n+=q.datos.length*.75;assert.equal(DURACION[k],q.dur);assert.ok(q.dur>10,k);}
+  assert.ok(n<700*1024,'Pesan '+Math.round(n/1024)+' KB');
+});
+test('se oye según la gente, la distancia y lo que pasa',()=>{
+  assert.equal(cerca(0,0),1);assert.equal(cerca(0,80),0);assert.ok(lado(0,-10)<0&&lado(0,10)>0);
+  const poca=escuchar(newGame('gatos')),mucha=escuchar(newGame('grande'));assert.ok(mucha.capas.murmullo>poca.capas.murmullo*2);assert.ok(poca.capas.ciudad>mucha.capas.ciudad);
+  for(const id of Object.keys(LEVELS)){const s=newGame(id);s.ev=null;for(let i=0;i<300;i++)step(s);const e=escuchar(s);for(const v of Object.values(e.capas))assert.ok(v>=0&&v<=1,id);assert.ok(e.coros.length<=3);for(const q of e.coros)assert.ok(q.vol>0&&q.vol<=1&&Math.abs(q.lado)<=1);}
+  const s=newGame('compas');s.ev=null;s.eye=block(s,'batucada').x;assert.equal(escuchar(s).ritmos.batucada.vol,1);startCharge(s);assert.equal(escuchar(s).capas.sirena,1);
+  const p=lead(s);p.pose='music';s.eye=p.x;assert.equal(escuchar(s).baile.vol,1);
+});
+test('la simulación avisa de lo que suena, sin crecer ni estorbar al guardar',()=>{
+  const s=newGame('gatos');s.ev=null;assert.ok(grito(s,'vamos'));assert.deepEqual([s.sonidos.at(-1).id,s.sonidos.at(-1).dato],['grito','¡VAMOS!']);
+  assert.ok(act(s,'bailar',lead(s)));assert.equal(s.sonidos.at(-1).id,'bailar');for(let i=0;i<40;i++)suena(s,'golpe',i);assert.equal(s.sonidos.length,12);assert.equal(load(save(s)).sonidoN,s.sonidoN);
+});

@@ -1,0 +1,33 @@
+{
+  "vila": {
+    "corte": {
+      "tramos": [
+        [
+          0,
+          13.649
+        ],
+        [
+          32.74,
+          44.4
+        ]
+      ]
+    },
+    "pedido": "An original 45-second wordless choral piece for a neighbourhood community choir of forty untrained adults, recorded outdoors in a stone square. D dorian, 88 BPM, 3/4 time. The choir sings only the open vowels ah, oh and eh, with no words. Newly composed melody: it climbs by step from D to A, leaps up to C, falls back slowly in uneven phrases of three and five bars, and is answered by a low drone from the men. Rough, warm, proud, slightly imperfect tuning. Accompanied only by foot stomps, hand claps and one deep frame drum.\n[0:00 - 0:07] One woman alone presents the first phrase.\n[0:07 - 0:15] More voices join over the low drone. Claps begin.\n[0:15 - 0:36] The whole choir with frame drum and stomps, in two-part harmony.\n[0:36 - 0:43] The tempo slows and everyone holds the final open chord.\n[0:43 - 0:45] Complete ending, silence."
+  },
+  "baile": {
+    "corte": {
+      "bucle": 11.529,
+      "compases": 16,
+      "bpm": 104
+    },
+    "pedido": "Create a 60-second instrumental street party track, 104 BPM exactly, in A minor. Catalan rumba meets cumbia: percussive nylon guitar strumming, hand claps, cajon, guiro, a round electric bass and a cheeky trumpet riff that repeats every four bars. It must work as a seamless loop: full groove from the very first beat, steady tempo and constant energy, no intro, no breakdown, no fade out and no ending. Instrumental only, no vocals."
+  },
+  "portada": {
+    "corte": {
+      "bucle": 0.708,
+      "compases": 20,
+      "bpm": 84
+    },
+    "pedido": "Create a 60-second instrumental theme for the title screen of a video game about a neighbourhood that goes out to protest because its last printing house is closing. 84 BPM exactly, in D minor with moments of F major. A small street band: accordion, clarinet, plucked upright bass, brushed snare and a soft mechanical rhythm that sounds like an old printing press. Melancholic but stubborn and hopeful, intimate, handmade, a little crooked. Steady tempo, it should be able to loop, no big climax and no fade out. Instrumental only, no vocals."
+  }
+}
