@@ -5796,271 +5796,32 @@
    "capturas/mapas/ruta-de-madrid.jpg"
   ]
  },
- "2026-12-22-2351-paneles-dni-y-cambio-de-persona/hor-aviso.jpg": {
-  "sha": "ec23a828bd72102b604d5a38e15db81d557a3135",
-  "fecha": "2026-12-22T22:47:52.046Z"
- },
- "2026-12-22-2351-paneles-dni-y-cambio-de-persona/hor-cabeza.jpg": {
-  "sha": "08e3b4aa1700e048ace66683e4764eab5887e0bc",
-  "fecha": "2026-12-22T22:47:45.914Z"
- },
- "2026-12-22-2351-paneles-dni-y-cambio-de-persona/hor-destaca.jpg": {
-  "sha": "0f918d997232b4d1cf14b70e9ef60e90d3647c79",
-  "fecha": "2026-12-22T22:50:48.295Z"
- },
- "2026-12-22-2351-paneles-dni-y-cambio-de-persona/hor-dni-2.jpg": {
-  "sha": "ec6e846487e40b1a06df17f3746a98a2af97d7d9",
-  "fecha": "2026-12-22T22:47:51.014Z"
- },
- "2026-12-22-2351-paneles-dni-y-cambio-de-persona/hor-dni.jpg": {
-  "sha": "0822f65cbd27f51622c2f17ee4b9cf615a1f41cc",
-  "fecha": "2026-12-22T22:50:49.586Z"
- },
- "2026-12-22-2351-paneles-dni-y-cambio-de-persona/hor-etiqueta-2.jpg": {
-  "sha": "134bb0509321edc855cd32caad8c5125b352eb81",
-  "fecha": "2026-12-22T22:47:51.534Z"
- },
- "2026-12-22-2351-paneles-dni-y-cambio-de-persona/hor-etiqueta.jpg": {
-  "sha": "3451144b9450253a2532994e9282f4694b399b6d",
-  "fecha": "2026-12-22T22:50:48.818Z"
- },
- "2026-12-22-2351-paneles-dni-y-cambio-de-persona/hor-ficha.jpg": {
-  "sha": "79b10327abbf593c94689f7c1c8faf169156b290",
-  "fecha": "2026-12-22T22:47:50.585Z"
- },
- "2026-12-22-2351-paneles-dni-y-cambio-de-persona/hor-lema.jpg": {
-  "sha": "4fa151d21d2f2f0e7f84765c807a01dc2c6d5193",
-  "fecha": "2026-12-22T22:47:41.057Z"
- },
- "2026-12-22-2351-paneles-dni-y-cambio-de-persona/hor-mapa.jpg": {
-  "sha": "7d0d33314895bb7b4a46b2951ece42f9c7c84cd9",
-  "fecha": "2026-12-22T22:47:46.995Z"
- },
- "2026-12-22-2351-paneles-dni-y-cambio-de-persona/hor-menu.jpg": {
-  "sha": "c4fb4735b1eb370fd0bf767782a6b6e1b913b3af",
-  "fecha": "2026-12-22T22:47:39.756Z"
- },
- "2026-12-22-2351-paneles-dni-y-cambio-de-persona/hor-papel.jpg": {
-  "sha": "d8b4be82821c229a3c1ef969f431553d2a7c09e8",
-  "fecha": "2026-12-22T22:47:50.129Z"
- },
- "2026-12-22-2351-paneles-dni-y-cambio-de-persona/hor-pedir.jpg": {
-  "sha": "81af63b6df3613e1c2c688293e1152b4c0bb1b0c",
-  "fecha": "2026-12-22T22:47:46.383Z"
- },
- "2026-12-22-2351-paneles-dni-y-cambio-de-persona/hor-relevo.jpg": {
-  "sha": "9352f3505bfe279779a1177008328c68e3d8c561",
-  "fecha": "2026-12-22T22:50:55.244Z"
- },
- "2026-12-22-2351-paneles-dni-y-cambio-de-persona/mini-aviso.jpg": {
-  "sha": "488f083a5a5f2838c84b81fee9eb67676368c590",
-  "fecha": "2026-12-22T22:48:12.296Z"
- },
- "2026-12-22-2351-paneles-dni-y-cambio-de-persona/mini-cabeza.jpg": {
-  "sha": "2d9ef02fa0b9b057b7428c364e80735983b6d2d5",
-  "fecha": "2026-12-22T22:48:05.987Z"
- },
- "2026-12-22-2351-paneles-dni-y-cambio-de-persona/mini-destaca.jpg": {
-  "sha": "8d31afb4d32d3c9f67116c601148b60b064eeaa5",
-  "fecha": "2026-12-22T22:51:12.020Z"
- },
- "2026-12-22-2351-paneles-dni-y-cambio-de-persona/mini-dni-2.jpg": {
-  "sha": "4a68000d29491e539fc3f782566d0add04028b4f",
-  "fecha": "2026-12-22T22:48:11.222Z"
- },
- "2026-12-22-2351-paneles-dni-y-cambio-de-persona/mini-dni.jpg": {
-  "sha": "e5dae5dcaa1ab55fe299c7fc6f6a80ee9239a937",
-  "fecha": "2026-12-22T22:51:13.264Z"
- },
- "2026-12-22-2351-paneles-dni-y-cambio-de-persona/mini-etiqueta-2.jpg": {
-  "sha": "ed66a6fcd1c090fc78ae28a7470fa33e01f53fa1",
-  "fecha": "2026-12-22T22:48:11.752Z"
- },
- "2026-12-22-2351-paneles-dni-y-cambio-de-persona/mini-etiqueta.jpg": {
-  "sha": "24bbcd7ae475b1bdda4f02ec719ce548e248b11a",
-  "fecha": "2026-12-22T22:51:12.545Z"
- },
- "2026-12-22-2351-paneles-dni-y-cambio-de-persona/mini-ficha.jpg": {
-  "sha": "b3bd57ff25d19ea5d68f92ea26cbd321bb5a3f9d",
-  "fecha": "2026-12-22T22:48:10.717Z"
- },
- "2026-12-22-2351-paneles-dni-y-cambio-de-persona/mini-lema.jpg": {
-  "sha": "a51d74829641979e34cb67f01ba50287da95933d",
-  "fecha": "2026-12-22T22:48:01.141Z"
- },
- "2026-12-22-2351-paneles-dni-y-cambio-de-persona/mini-mapa.jpg": {
-  "sha": "f252fb49588a5523795e8b870e5cb2af20ade73e",
-  "fecha": "2026-12-22T22:48:06.998Z"
- },
- "2026-12-22-2351-paneles-dni-y-cambio-de-persona/mini-menu.jpg": {
-  "sha": "7bdd23201d004fb3b5a0d32afc0f4ab83db9bb97",
-  "fecha": "2026-12-22T22:47:59.602Z"
- },
- "2026-12-22-2351-paneles-dni-y-cambio-de-persona/mini-papel.jpg": {
-  "sha": "f490cd27d48bd9a5743c0043817b52330bbc10a3",
-  "fecha": "2026-12-22T22:48:10.230Z"
- },
- "2026-12-22-2351-paneles-dni-y-cambio-de-persona/mini-pedir.jpg": {
-  "sha": "198b62d7a688e4b4462dfd6c97418430661b6321",
-  "fecha": "2026-12-22T22:48:06.367Z"
- },
- "2026-12-22-2351-paneles-dni-y-cambio-de-persona/mini-relevo.jpg": {
-  "sha": "97e22feff3b0b9b56d287fd33aace53382c2f29f",
-  "fecha": "2026-12-22T22:51:18.102Z"
- },
- "2026-12-22-2351-paneles-dni-y-cambio-de-persona/pc-aviso.jpg": {
-  "sha": "b41567b62f959a247c4509d8fc3b0ae9c2ca77bd",
-  "fecha": "2026-12-22T22:47:08.505Z"
- },
- "2026-12-22-2351-paneles-dni-y-cambio-de-persona/pc-cabeza.jpg": {
-  "sha": "6d005be4d316aded1e577288a6b77d7f4bdbdd62",
-  "fecha": "2026-12-22T22:47:02.148Z"
- },
- "2026-12-22-2351-paneles-dni-y-cambio-de-persona/pc-destaca.jpg": {
-  "sha": "dec06e0ccd4bd27116dace2186d0b44f91836bd6",
-  "fecha": "2026-12-22T22:49:54.841Z"
- },
- "2026-12-22-2351-paneles-dni-y-cambio-de-persona/pc-dni-2.jpg": {
-  "sha": "375d425ed5a9e3b80659e40df47b9a4fce1bd2a3",
-  "fecha": "2026-12-22T22:47:07.343Z"
- },
- "2026-12-22-2351-paneles-dni-y-cambio-de-persona/pc-dni.jpg": {
-  "sha": "4947b6fb7b552787e31ba872c3b9d18378f0859e",
-  "fecha": "2026-12-22T22:49:56.138Z",
+ "2026-12-22-2350-conversaciones-con-respuestas/interfaz-conversacion-respuesta.jpg": {
+  "sha": "cee598275df7780d54b048683bf35b1b0fd827cb",
+  "fecha": "2026-12-22T22:50:40.016Z",
   "publicada": [
-   "capturas/interfaz/dni-2.jpg"
+   "capturas/interfaz/conversacion-respuesta.jpg"
   ]
  },
- "2026-12-22-2351-paneles-dni-y-cambio-de-persona/pc-etiqueta-2.jpg": {
-  "sha": "0fb1fd9d53925275eb09791107cba62f26e3a9e2",
-  "fecha": "2026-12-22T22:47:07.931Z"
+ "2026-12-22-2350-conversaciones-con-respuestas/interfaz-conversacion.jpg": {
+  "sha": "0d2fd62a86b4d57464eddb15ce2cddb629c80c0e",
+  "fecha": "2026-12-22T22:50:39.965Z",
+  "publicada": [
+   "capturas/interfaz/conversacion.jpg"
+  ]
  },
- "2026-12-22-2351-paneles-dni-y-cambio-de-persona/pc-etiqueta.jpg": {
-  "sha": "ecc701e813d72aeea189acdeac8a39c6a6e6996e",
-  "fecha": "2026-12-22T22:49:55.394Z"
+ "2026-12-22-2350-conversaciones-con-respuestas/movil-conversacion-horizontal.jpg": {
+  "sha": "3fc359d8eda2d8d2cf877b9aba963a616c6dc0d8",
+  "fecha": "2026-12-22T22:50:40.105Z",
+  "publicada": [
+   "capturas/movil/conversacion-horizontal.jpg"
+  ]
  },
- "2026-12-22-2351-paneles-dni-y-cambio-de-persona/pc-ficha.jpg": {
-  "sha": "a3c6816b6095c4fd0279a2883e87604a4254cb0d",
-  "fecha": "2026-12-22T22:47:06.884Z"
- },
- "2026-12-22-2351-paneles-dni-y-cambio-de-persona/pc-lema.jpg": {
-  "sha": "11d8500163c194d7c184dce1710353a603b2cbcb",
-  "fecha": "2026-12-22T22:46:57.275Z"
- },
- "2026-12-22-2351-paneles-dni-y-cambio-de-persona/pc-mapa.jpg": {
-  "sha": "ceae95dc00388d8f2c4d0627f8b10fdd3297d618",
-  "fecha": "2026-12-22T22:47:03.283Z"
- },
- "2026-12-22-2351-paneles-dni-y-cambio-de-persona/pc-menu.jpg": {
-  "sha": "b62f2bd381ba17d55f321514b1ff48142c4b39d3",
-  "fecha": "2026-12-22T22:46:55.886Z"
- },
- "2026-12-22-2351-paneles-dni-y-cambio-de-persona/pc-papel.jpg": {
-  "sha": "ce5822a02b979527e0443a8decc1ce81e288ba12",
-  "fecha": "2026-12-22T22:47:06.384Z"
- },
- "2026-12-22-2351-paneles-dni-y-cambio-de-persona/pc-pedir.jpg": {
-  "sha": "c36f70c166fc820717a84204cd32acda6fc75868",
-  "fecha": "2026-12-22T22:47:02.574Z"
- },
- "2026-12-22-2351-paneles-dni-y-cambio-de-persona/pc-relevo.jpg": {
-  "sha": "46be95358c6e6d82d0df695a53702c22ad9b9919",
-  "fecha": "2026-12-22T22:50:00.659Z"
- },
- "2026-12-22-2351-paneles-dni-y-cambio-de-persona/tab-aviso.jpg": {
-  "sha": "eda80931aa002e68f42c171a39c036064ea4a539",
-  "fecha": "2026-12-22T22:48:41.276Z"
- },
- "2026-12-22-2351-paneles-dni-y-cambio-de-persona/tab-cabeza.jpg": {
-  "sha": "0fb4d00bf063d97bbbd164bff1adb70466849abf",
-  "fecha": "2026-12-22T22:48:31.177Z"
- },
- "2026-12-22-2351-paneles-dni-y-cambio-de-persona/tab-dni.jpg": {
-  "sha": "d6325859ed35b6c504a780efe27ce9d291813aa4",
-  "fecha": "2026-12-22T22:48:39.323Z"
- },
- "2026-12-22-2351-paneles-dni-y-cambio-de-persona/tab-etiqueta.jpg": {
-  "sha": "4dc7cda3cd58cc624b9539695b495c05cbc070da",
-  "fecha": "2026-12-22T22:48:40.322Z"
- },
- "2026-12-22-2351-paneles-dni-y-cambio-de-persona/tab-ficha.jpg": {
-  "sha": "7b7503ab881818447da66fd78800be49b0ea8502",
-  "fecha": "2026-12-22T22:48:38.442Z"
- },
- "2026-12-22-2351-paneles-dni-y-cambio-de-persona/tab-lema.jpg": {
-  "sha": "3d8fd09c7bb308ebe091bc0ea0b723febd7fae4d",
-  "fecha": "2026-12-22T22:48:25.645Z"
- },
- "2026-12-22-2351-paneles-dni-y-cambio-de-persona/tab-mapa.jpg": {
-  "sha": "f324577a9185e2ed03057b8a9fadb2293aebd502",
-  "fecha": "2026-12-22T22:48:32.598Z"
- },
- "2026-12-22-2351-paneles-dni-y-cambio-de-persona/tab-menu.jpg": {
-  "sha": "ce6aad8148e9d98366e24fa6bb3ca59045310190",
-  "fecha": "2026-12-22T22:48:23.261Z"
- },
- "2026-12-22-2351-paneles-dni-y-cambio-de-persona/tab-papel.jpg": {
-  "sha": "9892d2a64bc34c855b2c30c462598cae1cb33266",
-  "fecha": "2026-12-22T22:48:36.819Z"
- },
- "2026-12-22-2351-paneles-dni-y-cambio-de-persona/tab-pedir.jpg": {
-  "sha": "61eaecb7dcc5c8891451a1571c42ea77e180a034",
-  "fecha": "2026-12-22T22:48:31.664Z"
- },
- "2026-12-22-2351-paneles-dni-y-cambio-de-persona/vert-aviso.jpg": {
-  "sha": "2fde321ea603db63c7710a9098209dff6ceb6695",
-  "fecha": "2026-12-22T22:47:30.648Z"
- },
- "2026-12-22-2351-paneles-dni-y-cambio-de-persona/vert-cabeza.jpg": {
-  "sha": "64b17933f5587dc705ca2ca9f3aa6a02e1923815",
-  "fecha": "2026-12-22T22:47:24.126Z"
- },
- "2026-12-22-2351-paneles-dni-y-cambio-de-persona/vert-destaca.jpg": {
-  "sha": "74d43749c0f33604396b51f0722548efb0850753",
-  "fecha": "2026-12-22T22:50:17.179Z"
- },
- "2026-12-22-2351-paneles-dni-y-cambio-de-persona/vert-dni-2.jpg": {
-  "sha": "458104d666a1eb324b2d898f971080a2f6ccf24c",
-  "fecha": "2026-12-22T22:47:29.541Z"
- },
- "2026-12-22-2351-paneles-dni-y-cambio-de-persona/vert-dni.jpg": {
-  "sha": "ed9f08406a2f1e61b2c8ad3331c6a292f3edbbe3",
-  "fecha": "2026-12-22T22:50:18.686Z"
- },
- "2026-12-22-2351-paneles-dni-y-cambio-de-persona/vert-etiqueta-2.jpg": {
-  "sha": "04c11ddaa3233c771641f1cecf9121599275c316",
-  "fecha": "2026-12-22T22:47:30.089Z"
- },
- "2026-12-22-2351-paneles-dni-y-cambio-de-persona/vert-etiqueta.jpg": {
-  "sha": "5327f1c76c89accd900949f3880ddd49b44477c5",
-  "fecha": "2026-12-22T22:50:17.961Z"
- },
- "2026-12-22-2351-paneles-dni-y-cambio-de-persona/vert-ficha.jpg": {
-  "sha": "275809dada39ff159a230a3e6ad9bddd8b345796",
-  "fecha": "2026-12-22T22:47:29.092Z"
- },
- "2026-12-22-2351-paneles-dni-y-cambio-de-persona/vert-lema.jpg": {
-  "sha": "e4de631c214a005764564f5256cf05777412297f",
-  "fecha": "2026-12-22T22:47:19.046Z"
- },
- "2026-12-22-2351-paneles-dni-y-cambio-de-persona/vert-mapa.jpg": {
-  "sha": "eacbcbdbcd11978c56912f2fa03f47bfae125b5a",
-  "fecha": "2026-12-22T22:47:25.273Z"
- },
- "2026-12-22-2351-paneles-dni-y-cambio-de-persona/vert-menu.jpg": {
-  "sha": "5a3f2d9346fe876faa0433a1088e5fae2865e987",
-  "fecha": "2026-12-22T22:47:17.771Z"
- },
- "2026-12-22-2351-paneles-dni-y-cambio-de-persona/vert-papel.jpg": {
-  "sha": "fd41070ac69b160dfa756bc45c72e2d78761a36b",
-  "fecha": "2026-12-22T22:47:28.605Z"
- },
- "2026-12-22-2351-paneles-dni-y-cambio-de-persona/vert-pedir.jpg": {
-  "sha": "e72f118ed149d2c22ab021b27fdb5431b4ba2fea",
-  "fecha": "2026-12-22T22:47:24.578Z"
- },
- "2026-12-22-2351-paneles-dni-y-cambio-de-persona/vert-relevo.jpg": {
-  "sha": "ca4f49bfdb9125d456d794a9eb42b54df5d3a807",
-  "fecha": "2026-12-22T22:50:23.256Z"
+ "2026-12-22-2350-conversaciones-con-respuestas/movil-conversacion-vertical.jpg": {
+  "sha": "bc91c6fc1c0df3737f87609101f67dde0c287acf",
+  "fecha": "2026-12-22T22:50:40.061Z",
+  "publicada": [
+   "capturas/movil/conversacion-vertical.jpg"
+  ]
  }
 }

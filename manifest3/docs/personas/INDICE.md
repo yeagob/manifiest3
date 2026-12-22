@@ -25,6 +25,7 @@ Las acciones que tiene cada papel, que van en [Acciones](../acciones/INDICE.md),
 | Documento | Qué encontrarás | Estado |
 |---|---|---|
 | [Compañeros](companeros.md) | Cómo deciden por sí mismos los miembros del grupo cuando no los manejas, según su carácter, sus miedos y sus motivos. | hecho |
+| [Conversaciones](conversaciones.md) | Cómo se habla con cualquiera: hilos, respuestas, qué ideas tiene cada persona y qué recuerda de lo que ya le has dicho. | hecho |
 | [Influencer](influencer.md) | Las personas que comunican en redes: quiénes son, qué pueden hacer solo ellas y por qué son clave para la mani. | hecho |
 | [Periodista](periodista.md) | Quién es Lidia, qué la distingue, cómo se maneja y qué cambia en la mani cuando alguien lleva la cámara. | hecho |
 | [Reparto](reparto.md) | Qué define a cada persona con nombre, qué efecto tiene cada campo y dónde se guarda. | en-curso |

@@ -45,6 +45,7 @@ export function makePantalla({scene,estado,hacer,v,menu=()=>{},sonar=()=>{},cama
     switch(k){
       case 'close':if(vista==='ficha'||modal!=='x')cerrar();break;
       case 'ans':hacer('responder',+q);cerrar();evVisto=null;sonar('talk');break;
+      case 'dejar':salir();break;
       case 'ficha':if(s.ev||s.ended||!tuya(s,get(s,q||lead(s)?.id)))break;elegida='';vista='ficha';abrir(ficha(s,q||lead(s).id),'ficha');break;
       case 'obj':if(s.ev||s.ended||!tuya(s,get(s,u)))break;{const y=modal==='ficha'?$('#modal').scrollTop:0;abrir(ficha(s,u,w),'ficha');$('#modal').scrollTop=y;$('#modal .detalle')?.scrollIntoView({block:'nearest'});}break;
       case 'dar':if(hacer('pasar',u,w))sonar('join');cerrar();break;
@@ -132,7 +133,7 @@ export function makePantalla({scene,estado,hacer,v,menu=()=>{},sonar=()=>{},cama
     poner('#ritmo','×'+velocidad);$('#tension').hidden=s.tension<40;$('#tension i i').style.width=Math.round(s.tension)+'%';
     if(elegida&&!get(s,elegida))elegida='';
     pancarta();pintarMapa(s);senalar(g);
-    const h=s.ev&&s.ev!==evVisto&&!modal?suceso(s):'';if(h){evVisto=s.ev;pedir=false;if(mapaAbierto)mapa(false);abrir(h,'ev');}
+    const h=s.ev&&s.ev!==evVisto&&!modal?suceso(s):'';if(h){evVisto=s.ev;pedir=false;if(mapaAbierto)mapa(false);abrir(h,'ev',h.includes('class="habla"')?'dialogo':'');}
   }
   function pintarMapa(s){
     const e=$('#mapa'),W=Math.max(120,$('#rutas').clientWidth);

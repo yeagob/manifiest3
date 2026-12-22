@@ -39,5 +39,5 @@ test('los locales se atacan en los disturbios y no en las manis tranquilas',()=>
 });
 test('quien habla contigo te espera y la charla no se corta',()=>{
   const s=newGame('gatos'),a=lead(s),p=get(s,'monica');p.x-=8;Object.assign(a,{x:p.x-1.5,y:p.y,ord:'sola'});assert(ordenar(s,'hablar','monica'));const x=p.x;
-  for(let k=0;k<40&&!s.ev;k++)step(s,{x:0,y:0});assert.equal(s.ev?.k,'story');assert(Math.abs(p.x-x)<.1);
+  for(let k=0;k<40&&!s.ev;k++)step(s,{x:0,y:0});assert.equal(s.ev?.k,'dialogo');assert(Math.abs(p.x-x)<.1);
 });

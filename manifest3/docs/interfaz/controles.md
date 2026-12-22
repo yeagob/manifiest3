@@ -48,6 +48,7 @@ Al mirar a otro lado aparece un botón para volver con quien se maneja. La cáma
 |---|---|
 | WASD o flechas, con Mayúsculas para correr | Caminar |
 | E | Hablar o ayudar a quien está cerca |
+| 1 a 9 · Esc | En una conversación, elegir respuesta y dejarla |
 | 1, 2, 3 | Las acciones de abajo |
 | G | Pedir |
 | F | Que venga o vuelva el grupo |
