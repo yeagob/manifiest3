@@ -37,6 +37,8 @@ Tu grupo empieza con 2 personas, Eli y Mónica, y gana una en cada mani, hasta 6
 
 A «Cuatro gatos» no viene nadie: no hay gente en la acera ni nadie se suma. En las cuatro primeras nadie empieza a dudar por su cuenta y la policía no persigue a nadie. Es el campo `calma` del nivel. Cómo se enseña cada control está en [Aprender a jugar](../../interfaz/aprender-a-jugar.md).
 
+Tras «Cuatro gatos» se cuenta lo que pasa hasta «La víspera», con su [asamblea](../asambleas.md).
+
 Suposición: el tamaño, el orden y qué presenta cada una son una propuesta para probar los sistemas. Santiago quiere revisar toda la progresión más adelante.
 
 ## Para probar

@@ -55,5 +55,6 @@ Las decisiones de Santiago, que van en [Decisiones](../../vision/decisiones.md).
 | [Primera mani de cuatro gatos](2026-12-22-2303-primera-mani-de-cuatro-gatos.md) | Capturas de la primera partida, con diez personas y los controles presentados de uno en uno, y del comienzo de las misiones siguientes. | hecho |
 | [Madrid y Barcelona](2026-12-22-2306-madrid-y-barcelona.md) | Dos ciudades más para marcar rutas reales, y desvíos propuestos que no vuelven sobre sus pasos. | hecho |
 | [Conversaciones con respuestas](2026-12-22-2350-conversaciones-con-respuestas.md) | La ventana de diálogo separa lo que se dice de lo que se cuenta y deja elegir qué contestar. | hecho |
+| [Asambleas entre manis](2026-12-22-2354-asambleas-entre-manis.md) | Los escenarios, la gente sentada y la pantalla que cuenta los días entre dos manis. | hecho |
 
 <!-- arbol:fin -->

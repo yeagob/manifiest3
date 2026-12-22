@@ -36,6 +36,8 @@ Estás en: [Documentación de Manifiest](../../INDICE.md) › [Arte](../INDICE.m
 - [La batucada en horizontal](#la-batucada-en-horizontal)
 - [Una conversación en vertical](#una-conversación-en-vertical)
 - [Una conversación en horizontal](#una-conversación-en-horizontal)
+- [La asamblea en vertical](#la-asamblea-en-vertical)
+- [La asamblea en horizontal](#la-asamblea-en-horizontal)
 - [Inventario en vertical, versión anterior](#inventario-en-vertical-versión-anterior)
 - [A quién llevas en vertical](#a-quién-llevas-en-vertical)
 - [Relacionado](#relacionado)
@@ -169,6 +171,18 @@ La calle sigue viéndose arriba y las respuestas quedan junto al pulgar.
 ![La misma conversación con el móvil tumbado](../../capturas/movil/conversacion-horizontal.jpg)
 
 Las respuestas van en columnas para que quepa todo.
+
+## La asamblea en vertical
+
+![Asamblea en un móvil en vertical, con la escena arriba y tres respuestas abajo](../../capturas/movil/asamblea-vertical.jpg)
+
+La cámara sigue a quien habla y procura que se vea la pizarra.
+
+## La asamblea en horizontal
+
+![Asamblea con el móvil tumbado, con la escena a la izquierda y el texto a la derecha](../../capturas/movil/asamblea-horizontal.jpg)
+
+El texto pasa a un lado para no tapar a nadie.
 
 ## Inventario en vertical, versión anterior
 

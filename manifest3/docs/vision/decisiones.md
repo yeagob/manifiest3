@@ -94,7 +94,7 @@ Santiago jugó la primera mani y probó el editor. En la mani encontró problema
 |---|---|
 | La primera misión no acaba bailando sino cantando: se pide a todo el mundo que cante ante la Casa de la Vila, y al terminar la canción se completa | [Misiones](../historia/misiones/INDICE.md) |
 | Entre una mani y la siguiente hay una transición que cuenta lo que ha pasado de una fecha a otra | [Historia](../historia/INDICE.md) |
-| Hay asambleas, aunque sean solo para mirar: se revisa por qué la mani anterior no salió bien y se planifica la siguiente, cómo y por qué | [Historia](../historia/INDICE.md) |
+| Hay asambleas, aunque sean solo para mirar: se revisa por qué la mani anterior no salió bien y se planifica la siguiente, cómo y por qué | [Asambleas](../historia/asambleas.md) |
 
 #### Aspecto y sonido
 

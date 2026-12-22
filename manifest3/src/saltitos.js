@@ -1,6 +1,6 @@
 import {hash} from './paper.js';
 export const CORRE=3.7;
-export const RITMO={'':1.1,sit:.9,talk:3,doubt:2.4,held:4,record:1.2,music:3,poem:2,speech:3.4,paint:5,strike:4,throw:9,chant:3.6,grito:4,palmas:4.4,dance:4.2,capoeira:3.4,capoeira2:3.4,cacerola:6,tambor:6.5,ufo:3};
+export const RITMO={'':1.1,sit:.9,silla:.9,talk:3,doubt:2.4,held:4,record:1.2,music:3,poem:2,speech:3.4,paint:5,strike:4,throw:9,chant:3.6,grito:4,palmas:4.4,dance:4.2,capoeira:3.4,capoeira2:3.4,cacerola:6,tambor:6.5,ufo:3};
 export const BOTAN=new Set(['chant','grito','palmas','dance','cacerola','tambor','music','ufo']);
 export const CIERRA=.15;
 export const golpe=(t,veces)=>Math.floor(t*veces)/veces;
