@@ -43,7 +43,7 @@ function retomar(q){
 }
 const siguiente=()=>propia?null:ORDEN[ORDEN.indexOf(s.level)+1]||null;
 function contar(){P.abrir('<p class="quote">'+U.INTRO[intro]+'</p><div class="choices row">'+boton('introNext','Seguir')+boton('introSkip','Saltar','','alt')+'</div>','intro');}
-function editor(ini=null){P.parar();P.cerrar();modo='editor';abrirEditor({inicio:ini,cerrar:inicio,publicar,jugar:(doc,equipo,ctx=null)=>jugar(empezarDoc(doc,equipo,ctx?.carry||null,semilla()),{doc,equipo,ctx})});}
+function editor(ini=null){P.parar();P.cerrar();modo='editor';abrirEditor({inicio:ini,cerrar:inicio,publicar,escena,lienzo:$('#stage'),jugar:(doc,equipo,ctx=null)=>jugar(empezarDoc(doc,equipo,ctx?.carry||null,semilla()),{doc,equipo,ctx})});}
 const parte=r=>jugar(empezarParte(r),r);
 function compania(codigo=''){
   P.parar();P.cerrar();modo='editor';red??=crearCompania({clave:claveDe()});
