@@ -13,6 +13,7 @@ import {redaccion,portada as diario,candidatas,titular} from './portada.js';
 import {boton} from './ficha.js';
 import {empezar as empezarDoc,instalar} from './formato.js';
 import {abrirEditor,pasoTerminado} from './editor.js';
+import {hayDescriptor,pedirSitio} from './sitio.js';
 import {retrato} from './figura.js';
 import {claveDe} from './perfil.js';
 import {MANIS} from './manis.js';
@@ -51,7 +52,7 @@ function asamblea(id,indice=0){
   abrirAsamblea({id,indice,calma:()=>opt.calm,sonar:k=>sound.cue(k),guardar:escena=>store.set('auto',{asamblea:id,escena}),alSalir:()=>{store.set('auto',null);mision(ORDEN[ORDEN.indexOf(id)+1]);}});
 }
 function contar(){P.abrir('<p class="quote">'+U.INTRO[intro]+'</p><div class="choices row">'+boton('introNext','Seguir')+boton('introSkip','Saltar','','alt')+'</div>','intro');}
-function editor(ini=null){P.parar();P.cerrar();modo='editor';abrirEditor({inicio:ini,cerrar:inicio,publicar,escena,lienzo:$('#stage'),jugar:(doc,equipo,ctx=null)=>jugar(empezarDoc(doc,equipo,ctx?.carry||null,semilla()),{doc,equipo,ctx})});}
+function editor(ini=null){P.parar();P.cerrar();modo='editor';abrirEditor({inicio:ini,cerrar:inicio,publicar,describir:pedirSitio,puedeDescribir:hayDescriptor,escena,lienzo:$('#stage'),jugar:(doc,equipo,ctx=null)=>jugar(empezarDoc(doc,equipo,ctx?.carry||null,semilla()),{doc,equipo,ctx})});}
 const parte=r=>jugar(empezarParte(r),r);
 function compania(codigo=''){
   P.parar();P.cerrar();modo='editor';red??=crearCompania({clave:claveDe()});
