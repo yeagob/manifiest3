@@ -77,16 +77,18 @@ El sonido empieza con el primer toque o la primera tecla, porque los navegadores
 
 ## Límites medidos
 
-Medido el 22 de diciembre de 2026 en Chrome de escritorio con `qa/sonido.mjs`:
+Medido el 23 de diciembre de 2026 en Chrome de escritorio con `qa/sonido.mjs`:
 
 | Situación | Nivel de salida |
 |---|---|
-| Diez personas sin cantar | −24 dB |
+| Diez personas sin cantar | −23 dB |
 | Diez personas cantando | −21 dB |
 | Mani de miles | −18 dB |
-| Batucada y carga | −15 dB, con picos de 0,72 sobre 1 |
+| Batucada | −16 dB, con picos de 0,73 sobre 1 |
+| Carga policial | −15 dB, con picos de 0,74 |
+| Cántico final | −21 dB con una voz, −15 dB con todas |
 
-Con el procesador frenado a un cuarto, el sonido ocupa 0,4 ms por fotograma de media. Preparar los sonidos, al empezar, llega a ocupar 159 ms seguidos.
+Con el procesador frenado a un cuarto, el sonido ocupa 0,2 ms por fotograma de media. Preparar los sonidos, al empezar, llega a ocupar entre 90 y 160 ms seguidos.
 
 Nadie lo ha escuchado todavía: el timbre, la mezcla y si los cánticos emocionan los tiene que juzgar Santiago. Tampoco se ha probado en un teléfono real ni en Safari.
 
