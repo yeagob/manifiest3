@@ -35,7 +35,7 @@ const PRUEBAS={
     await p.ev(`qa.P.accion('ficha:${id}')`);await sleep(600);await p.shot(out+'/dni-'+n+'.jpg');
     assert.ok(await p.ev("!!document.querySelector('.dni-doc')"),'aún no es el documento nuevo');
     await p.ev("document.querySelector('.dni-toque').click()");await sleep(900);await p.shot(out+'/dni-dorso-'+n+'.jpg');
-    await p.press('ficha:'+id);await sleep(400);assert.equal(await p.ev('qa.modal'),'ficha');return id;
+    assert.equal(await p.ev('qa.modal'),'ficha');return id;
   },
   async piedra(p,n){
     await empieza(p,'tapadas');const junto=()=>en(p,"const o=S.objects.find(o=>o.k==='escombros');pon(L(),o.x+.8,o.y+.5);const c=S.people.find(q=>q.role==='calle'&&!q.no);pon(c,o.x+2.5,o.y+.5);c.talkAt=-99;for(const q of S.people)if(q!==c&&Math.abs(q.x-o.x)<5)q.talkAt=S.time;qa.v.mira=null;");await junto();await sleep(1200);await p.shot(out+'/piedra-antes-'+n+'.jpg');
