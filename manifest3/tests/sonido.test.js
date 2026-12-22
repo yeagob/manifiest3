@@ -46,5 +46,5 @@ test('se oye según la gente, la distancia y lo que pasa',()=>{
 });
 test('la simulación avisa de lo que suena, sin crecer ni estorbar al guardar',()=>{
   const s=newGame('gatos');s.ev=null;assert.ok(grito(s,'vamos'));assert.deepEqual([s.sonidos.at(-1).id,s.sonidos.at(-1).dato],['grito','¡VAMOS!']);
-  assert.ok(act(s,'bailar',lead(s)));assert.equal(s.sonidos.at(-1).id,'bailar');for(let i=0;i<40;i++)suena(s,'golpe',i);assert.equal(s.sonidos.length,12);assert.equal(load(save(s)).sonidoN,s.sonidoN);
+  assert.ok(act(s,'cantar',lead(s)));assert.equal(s.sonidos.at(-1).id,'cantar');for(let i=0;i<40;i++)suena(s,'golpe',i);assert.equal(s.sonidos.length,12);assert.equal(load(save(s)).sonidoN,s.sonidoN);
 });
