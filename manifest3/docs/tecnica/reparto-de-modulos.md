@@ -36,7 +36,7 @@ Cada archivo de `src` tiene un solo responsable, y las partes se hablan solo por
 
 | Parte | Archivos | Entrega a las demás |
 |---|---|---|
-| Simulación y ensamblaje | `sim`, `nucleo`, `ordenes`, `acciones`, `gritos`, `gente`, `cast`, `policia`, `rutas`, `levels`, `misiones`, `etapas`, `locales`, `main`, `sound`, `build.mjs`, `Jugar.html`, `tests/`, `qa/` | El estado `s`, `step` y `ordenar` |
+| Simulación y ensamblaje | `sim`, `nucleo`, `ordenes`, `acciones`, `gritos`, `gente`, `cast`, `policia`, `rutas`, `levels`, `misiones`, `etapas`, `locales`, `lona`, `main`, `sound`, `build.mjs`, `Jugar.html`, `tests/`, `qa/` | El estado `s`, `step` y `ordenar` |
 | Inventario, infiltrados y grupos autónomos | `objetos`, `inventario`, `infiltrado`, `trato`, `autonomia` | Catálogo de objetos, `ACC_OBJETOS`, DNI, reglas de quien no quiere hablar y bloques que se manejan solos |
 | Arte de personajes | `vestuario`, `cabezas`, `atlas`, `figura`, `vehiculos`, `prendas`, `enseres`, `laminas`, `vistas`, `documento` y la biblia de arte | Piezas y composición de cada figura |
 | Ciudad | `papeles`, `recortes`, `fachadas`, `singulares`, `comercios`, `edificios`, `calle`, `laminas-ciudad` | Edificios, locales, suelo y cielo, y su reparto por la calle |
@@ -96,6 +96,8 @@ Las distancias van en metros. `x` crece hacia la cabeza de la mani e `y` va de l
 | `s.objects`, `s.walls`, `s.marks`, `s.leaflets`, `s.stones`, `s.shows` | Mobiliario, muros, marcas en pared o suelo, papeles, piedras y corros |
 | `s.waves`, `s.speech` | Gritos que se propagan y globos de texto |
 | `s.ev` | Suceso que espera respuesta: `lema, brief, argue, calm, story, charla, pista, cruce, captain, after`. La partida se detiene mientras existe |
+| `s.porta` | Los dos ids de quienes sujetan la pancarta de cabeza: primero el lado de la acera |
+| `s.cancion` | `k, t, dur, ch` mientras suena la canción final del tutorial, y nulo si no |
 | `s.ended` | Final: `kind, score, standing, lost, reach` |
 | `s.ambient, s.local, s.media, s.tension` | Medidores de 0 a 100 |
 
@@ -135,7 +137,7 @@ El multijugador será asíncrono y se apoyará solo en una base de datos, por de
 
 Lo que la simulación ya permite:
 
-- Limitar a quien juega a su grupo: `foco`, en `LEVELS`, es la lista de bloques que puede manejar. El resto va por su cuenta.
+- Limitar a quien juega a su grupo: `foco`, en `LEVELS`, es la lista de bloques de su misión, y dentro de ellos lleva a su grupo. El resto va por su cuenta.
 - Guardar y retomar una partida como texto, con `save` y `load`.
 - Llevar lo ocurrido a la partida siguiente, con `carryFrom`, que recoge medidores y memoria de las personas con nombre.
 - Registrar las órdenes de una partida, porque todas pasan por `ordenar`.

@@ -1,9 +1,9 @@
 ---
 titulo: Pancarta de cabecera
-resumen: Cuándo cruza la pancarta la parte de arriba de la pantalla, qué dice y cómo se lee en la calle.
+resumen: Cuándo se ve arriba la pancarta de cabeza, qué dice, quién la sujeta en la calle y por qué no se atraviesa.
 estado: hecho
 actualizado: 2026-12-22
-codigo: [src/pancarta.js]
+codigo: [src/pancarta.js, src/lona.js]
 skills: []
 ---
 # Pancarta de cabecera
@@ -16,6 +16,7 @@ Estás en: [Documentación de Manifiest](../INDICE.md) › [Interfaz](INDICE.md)
 
 - [Cuándo se ve](#cuándo-se-ve)
 - [Qué dice](#qué-dice)
+- [En la calle](#en-la-calle)
 - [Relacionado](#relacionado)
 
 <!-- navegacion:fin -->
@@ -33,6 +34,12 @@ Se esconde mientras el mapa está ampliado.
 ## Qué dice
 
 El lema de esa mani. En las misiones se elige al salir, y en las manis creadas es el que haya escrito quien la hizo. Es una tela con letras recortadas que cambia de tamaño para que quepa en una línea en cualquier pantalla.
+
+## En la calle
+
+La sujetan siempre dos personas, una a cada lado, y sus ids están en `s.porta`. Son de la cabeza y, si se puede, de fuera de tu grupo, para que tú te muevas con libertad. Si una cae, duda o se va, otra ocupa su sitio.
+
+Nadie la atraviesa. Para pasar al otro lado se rodea por la acera, y con un clic la persona da la vuelta sola. A quien se queda delante, la pancarta lo empuja.
 
 ## Relacionado
 

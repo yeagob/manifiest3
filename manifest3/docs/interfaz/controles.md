@@ -3,7 +3,7 @@ titulo: Controles
 resumen: Cómo se maneja el juego con el dedo, el ratón y el teclado, y qué equivale a qué.
 estado: hecho
 actualizado: 2026-12-22
-codigo: [src/control.js]
+codigo: [src/control.js, src/sim.js, src/lona.js]
 skills: [mobile-friendly]
 ---
 # Controles
@@ -15,6 +15,7 @@ Estás en: [Documentación de Manifiest](../INDICE.md) › [Interfaz](INDICE.md)
 **Contenido**
 
 - [Dedo y ratón](#dedo-y-ratón)
+- [Caminar con la mani](#caminar-con-la-mani)
 - [Teclado](#teclado)
 - [Límites](#límites)
 - [Relacionado](#relacionado)
@@ -39,6 +40,12 @@ Se selecciona y se maneja a una sola persona. Todo lo que hace el ratón se pued
 
 Al mirar a otro lado aparece un botón para volver con quien se maneja. La cámara no pasa de 24 metros por segundo al arrastrar; para ir lejos se salta desde el [mapa](mapa.md).
 
+## Caminar con la mani
+
+Cuando la mani anda, quien se maneja anda con ella sin tocar nada y conserva su sitio. Un clic o una tecla mandan siempre: al soltar, espera `ESPERA` segundos y vuelve a acompañar. Tras gritar «¡Vamos!» no espera. No se mueve solo mientras habla, baila o pone música, ni si su bloque está parado.
+
+Si se aleja de su bloque, aparece «Volver con tu grupo».
+
 ## Teclado
 
 | Tecla | Qué hace |
@@ -49,7 +56,7 @@ Al mirar a otro lado aparece un botón para volver con quien se maneja. La cáma
 | G | Pedir |
 | F | Que venga o vuelva el grupo |
 | Q | Llevar a la siguiente persona del grupo |
-| R | Volver al bloque |
+| R | Volver con tu grupo |
 | C | DNI de quien se maneja |
 | M | Mapa |
 | Espacio | Saltar |

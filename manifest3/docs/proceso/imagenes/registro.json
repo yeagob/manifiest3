@@ -5795,5 +5795,93 @@
   "publicada": [
    "capturas/mapas/ruta-de-madrid.jpg"
   ]
+ },
+ "2026-12-22-2352-cantar-ante-la-casa-de-la-vila/andar.jpg": {
+  "sha": "37cbab428c74498a1848cef3ed940b32572b87b4",
+  "fecha": "2026-12-22T22:46:42.249Z"
+ },
+ "2026-12-22-2352-cantar-ante-la-casa-de-la-vila/progresion-andar.jpg": {
+  "sha": "b83e0f4c00873f35dac67991d4e1744b5333e8fe",
+  "fecha": "2026-12-22T22:51:25.789Z",
+  "publicada": [
+   "capturas/progresion/andar.jpg"
+  ]
+ },
+ "2026-12-22-2352-cantar-ante-la-casa-de-la-vila/progresion-cancion.jpg": {
+  "sha": "644fbce2156db2ef544fc792b361bc4e935ad57f",
+  "fecha": "2026-12-22T22:51:47.224Z",
+  "publicada": [
+   "capturas/progresion/cancion.jpg"
+  ]
+ },
+ "2026-12-22-2352-cantar-ante-la-casa-de-la-vila/progresion-cantar.jpg": {
+  "sha": "54b630b659cf8837d986e94ee5a5785564271cbb",
+  "fecha": "2026-12-22T22:51:42.593Z",
+  "publicada": [
+   "capturas/progresion/cantar.jpg"
+  ]
+ },
+ "2026-12-22-2352-cantar-ante-la-casa-de-la-vila/progresion-final.jpg": {
+  "sha": "9f15f140d126499a038dd30325a57e37ecf08381",
+  "fecha": "2026-12-22T22:52:10.356Z",
+  "publicada": [
+   "capturas/progresion/final.jpg"
+  ]
+ },
+ "2026-12-22-2352-cantar-ante-la-casa-de-la-vila/progresion-llegar.jpg": {
+  "sha": "89ae6d7ec9362d1b060117aad06f480e7d4dfb27",
+  "fecha": "2026-12-22T22:51:37.934Z",
+  "publicada": [
+   "capturas/progresion/llegar.jpg"
+  ]
+ },
+ "2026-12-22-2352-cantar-ante-la-casa-de-la-vila/progresion-llevar.jpg": {
+  "sha": "adf760c284e1fee1eb2775bb63ee769d3d213bd3",
+  "fecha": "2026-12-22T22:51:30.088Z",
+  "publicada": [
+   "capturas/progresion/llevar.jpg"
+  ]
+ },
+ "2026-12-22-2352-cantar-ante-la-casa-de-la-vila/progresion-misiones.jpg": {
+  "sha": "981d351d081c58079f76f159b09eb37a9a9c8759",
+  "fecha": "2026-12-22T22:52:14.010Z",
+  "publicada": [
+   "capturas/progresion/misiones.jpg"
+  ]
+ },
+ "2026-12-22-2352-cantar-ante-la-casa-de-la-vila/progresion-movil-compas.jpg": {
+  "sha": "d34bbaaf9e25898284dd0df26c4f7e3c5a4e0c0c",
+  "fecha": "2026-12-22T22:52:24.240Z",
+  "publicada": [
+   "capturas/progresion/movil-compas.jpg"
+  ]
+ },
+ "2026-12-22-2352-cantar-ante-la-casa-de-la-vila/progresion-movil-cordon.jpg": {
+  "sha": "22de186bb66d1938107a4564f93f335885cf8bff",
+  "fecha": "2026-12-22T22:52:27.333Z",
+  "publicada": [
+   "capturas/progresion/movil-cordon.jpg"
+  ]
+ },
+ "2026-12-22-2352-cantar-ante-la-casa-de-la-vila/progresion-movil-inicio.jpg": {
+  "sha": "64b0206628bb59af44b0db11537e7c9c3295ec89",
+  "fecha": "2026-12-22T22:52:17.779Z",
+  "publicada": [
+   "capturas/progresion/movil-inicio.jpg"
+  ]
+ },
+ "2026-12-22-2352-cantar-ante-la-casa-de-la-vila/progresion-movil-papel.jpg": {
+  "sha": "64fe33bef259cb1c57ef306f1b000a96dc143b65",
+  "fecha": "2026-12-22T22:52:20.929Z",
+  "publicada": [
+   "capturas/progresion/movil-papel.jpg"
+  ]
+ },
+ "2026-12-22-2352-cantar-ante-la-casa-de-la-vila/progresion-pedir.jpg": {
+  "sha": "81a34a0824f4adf09d16a79d7e7685a4c8254e8d",
+  "fecha": "2026-12-22T22:51:31.284Z",
+  "publicada": [
+   "capturas/progresion/pedir.jpg"
+  ]
  }
 }

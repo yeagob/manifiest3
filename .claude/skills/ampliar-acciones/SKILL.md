@@ -20,7 +20,7 @@ Se añade a `ACCIONES`, en `src/acciones.js`.
 | `pose`, `dur` | Postura y duración |
 | `start`, `done` | Qué ocurre al empezar y al acabar |
 
-1. Solo se muestran tres acciones: haz `who` estricto para no tapar otras.
+1. Se muestra «Cantar» y como mucho dos más: haz `who` estricto. Si depende del sitio, apunta su `id` en `AQUI` para que salga antes.
 2. Toda ventaja fuerte tiene un coste en tensión, energía, objetos o apoyo del barrio.
 3. Apunta el hecho con `deed(s,id)` y añádelo a `DEEDS`, en `src/nucleo.js`.
 4. El azar sale siempre de `rnd(s)`. Con `Math.random` se rompen las partidas guardadas.

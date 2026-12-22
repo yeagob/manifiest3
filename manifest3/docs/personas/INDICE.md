@@ -28,6 +28,6 @@ Las acciones que tiene cada papel, que van en [Acciones](../acciones/INDICE.md),
 | [Influencer](influencer.md) | Las personas que comunican en redes: quiénes son, qué pueden hacer solo ellas y por qué son clave para la mani. | hecho |
 | [Periodista](periodista.md) | Quién es Lidia, qué la distingue, cómo se maneja y qué cambia en la mani cuando alguien lleva la cámara. | hecho |
 | [Reparto](reparto.md) | Qué define a cada persona con nombre, qué efecto tiene cada campo y dónde se guarda. | en-curso |
-| [Trato](trato.md) | Por qué alguien no quiere o no puede hablar contigo, quién está siempre disponible y qué responde cada cual. | hecho |
+| [Trato](trato.md) | A quién se puede llevar, por qué alguien no quiere o no puede hablar contigo y qué responde cada cual. | hecho |
 
 <!-- arbol:fin -->
