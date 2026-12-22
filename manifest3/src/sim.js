@@ -182,6 +182,11 @@ function causa(s,p){
   p.activism=clamp(p.activism+(p.kid?2:9),0,100);p.fear=Math.max(0,p.fear-14);deed(s,'hablar');
   if(p.known<3){p.known++;s.ev={k:'story',id:p.id,n:p.known};}else say(s,p,who(p.id).hint);
 }
+const SIN_RESPUESTA=['argue','calm','story','charla','pista','brief','captain'];
+export function dejar(s){
+  const e=s.ev;if(!e||!SIN_RESPUESTA.includes(e.k))return false;const p=e.id&&get(s,e.id);
+  if(p)p.talkAt=s.time;if(e.k==='captain')s.npcs.find(n=>n.id==='ferrer').asked=s.time;s.ev=null;return true;
+}
 export function answer(s,i){
   const e=s.ev,a=lead(s);if(!e)return;const p=e.id?get(s,e.id):null;
   if(e.k==='lema'){const l=LEMAS[i];if(!l)return;s.lema=l.id;s.ev=null;if(l.id==='barrio')bump(s,'local',8);if(l.id==='gente')bump(s,'ambient',8);log(s,'La cabecera despliega la pancarta: «'+l.text+'».','goal');}

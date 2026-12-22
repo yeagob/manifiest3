@@ -17,6 +17,8 @@ Estás en: [Documentación de Manifiest](../../INDICE.md) › [Arte](../INDICE.m
 - [Inventario en vertical](#inventario-en-vertical)
 - [Pistas en vertical](#pistas-en-vertical)
 - [DNI en vertical](#dni-en-vertical)
+- [DNI y ficha en vertical](#dni-y-ficha-en-vertical)
+- [Cambio de persona en vertical](#cambio-de-persona-en-vertical)
 - [La mani grande en horizontal](#la-mani-grande-en-horizontal)
 - [Dar arrastrando con el dedo](#dar-arrastrando-con-el-dedo)
 - [Dar arrastrando en horizontal](#dar-arrastrando-en-horizontal)
@@ -55,6 +57,18 @@ La charla con la persona infiltrada, con dos pistas reunidas.
 ![El DNI de Paloma en un móvil, con sus tres botones debajo](../../capturas/movil/dni.jpg)
 
 El documento de identidad en una pantalla de 390 píxeles de ancho.
+
+## DNI y ficha en vertical
+
+![El panel de Mónica en un móvil, con los botones fijos abajo](../../capturas/movil/dni-2.jpg)
+
+Se desplaza con el dedo y los botones no se mueven.
+
+## Cambio de persona en vertical
+
+![Aviso «Ahora manejas a Mónica» encima de la tarjeta](../../capturas/movil/vertical-relevo.jpg)
+
+El aviso queda encima de la tarjeta.
 
 ## La mani grande en horizontal
 

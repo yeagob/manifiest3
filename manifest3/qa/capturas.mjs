@@ -14,7 +14,7 @@ const L=[
   ['zonas/multitud',async()=>{await b.ev("qa.v.mira=qa.s.blocks[4].x;qa.v.zoom=.4;qa.escena.ir(qa.v.mira)");await sleep(2500);}],
   ...['batucada','sindicato','artistas','tapados','familias','instituto','vecindario','maestros','cola'].map(k=>['bloques/'+k,()=>zona(k)]),
   ['personajes/ficha',async()=>{await mision('papel',800);await b.ev("qa.P.accion('ficha')");await sleep(400);},()=>b.ev('qa.P.cerrar()')],
-  ['personajes/dni',async()=>{await b.ev("qa.P.accion('dni:manuel')");await sleep(500);},()=>b.ev('qa.P.cerrar()')],
+  ['personajes/dni',async()=>{await b.ev("qa.P.accion('llevar:manuel');qa.P.accion('ficha:manuel')");await sleep(500);},()=>b.ev('qa.P.cerrar()')],
   ['acciones/pedir',async()=>{await b.ev("qa.P.accion('pedir')");await sleep(300);}],
   ['acciones/camara',async()=>{await mision('directo',1500);await b.ev('qa.camara.abre(qa.s)');await sleep(700);},()=>b.ev('qa.camara.cierra()')],
   ['acciones/movil',async()=>{await b.ev("qa.P.accion('movil:redes')");await sleep(400);},()=>b.ev('qa.P.cerrar()')],

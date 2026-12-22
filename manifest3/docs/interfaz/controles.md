@@ -3,7 +3,7 @@ titulo: Controles
 resumen: Cómo se maneja el juego con el dedo, el ratón y el teclado, y qué equivale a qué.
 estado: hecho
 actualizado: 2026-12-22
-codigo: [src/control.js, src/sim.js, src/lona.js]
+codigo: [src/control.js]
 skills: [mobile-friendly]
 ---
 # Controles
@@ -15,7 +15,6 @@ Estás en: [Documentación de Manifiest](../INDICE.md) › [Interfaz](INDICE.md)
 **Contenido**
 
 - [Dedo y ratón](#dedo-y-ratón)
-- [Caminar con la mani](#caminar-con-la-mani)
 - [Teclado](#teclado)
 - [Límites](#límites)
 - [Relacionado](#relacionado)
@@ -31,20 +30,17 @@ Se selecciona y se maneja a una sola persona. Todo lo que hace el ratón se pued
 | Caminar | Tocar el suelo | Clic en el suelo |
 | Correr | Tocar dos veces el suelo | Doble clic |
 | Ver quién es alguien | Tocarle | Pasar por encima, o clic para tener sus botones |
-| Llevar a alguien de tu grupo | Tocarle dos veces, o «Manejar a…» | Doble clic, o «Manejar a…» |
+| Manejar a alguien de tu grupo | Tocarle dos veces, o «Manejar a…» | Doble clic, o «Manejar a…» |
 | Mirar otra parte de la calle | Arrastrar | Arrastrar |
 | Acercar o alejar | Pellizcar | Rueda |
 | Dar algo a alguien de tu gente | Arrastrar el objeto desde la tarjeta hasta esa persona, y confirmarlo | Igual |
 | Leer la pancarta | Tocarla | Pasar por encima |
+| Cerrar lo que esté abierto | Tocar fuera | Clic fuera, o Escape |
 | Ampliar el mapa | Tocarlo | Pasar por encima, o clic |
 
+Con algo abierto, el primer clic en la calle solo lo cierra: no hace caminar. Tocar a otra persona sí la elige directamente.
+
 Al mirar a otro lado aparece un botón para volver con quien se maneja. La cámara no pasa de 24 metros por segundo al arrastrar; para ir lejos se salta desde el [mapa](mapa.md).
-
-## Caminar con la mani
-
-Cuando la mani anda, quien se maneja anda con ella sin tocar nada y conserva su sitio. Un clic o una tecla mandan siempre: al soltar, espera `ESPERA` segundos y vuelve a acompañar. Tras gritar «¡Vamos!» no espera. No se mueve solo mientras habla, baila o pone música, ni si su bloque está parado.
-
-Si se aleja de su bloque, aparece «Volver con tu grupo».
 
 ## Teclado
 
@@ -55,8 +51,8 @@ Si se aleja de su bloque, aparece «Volver con tu grupo».
 | 1, 2, 3 | Las acciones de abajo |
 | G | Pedir |
 | F | Que venga o vuelva el grupo |
-| Q | Llevar a la siguiente persona del grupo |
-| R | Volver con tu grupo |
+| Q | Manejar a la siguiente persona del grupo |
+| R | Volver al bloque |
 | C | DNI de quien se maneja |
 | M | Mapa |
 | Espacio | Saltar |

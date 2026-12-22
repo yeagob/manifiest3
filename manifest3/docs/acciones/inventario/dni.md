@@ -14,7 +14,7 @@ Estás en: [Documentación de Manifiest](../../INDICE.md) › [Acciones](../INDI
 
 **Contenido**
 
-- [La entrada a la ficha](#la-entrada-a-la-ficha)
+- [Dónde se ve](#dónde-se-ve)
 - [Quién lo lleva](#quién-lo-lleva)
 - [Qué se lee](#qué-se-lee)
 - [Qué pasa en una identificación](#qué-pasa-en-una-identificación)
@@ -24,13 +24,11 @@ Estás en: [Documentación de Manifiest](../../INDICE.md) › [Acciones](../INDI
 
 <!-- navegacion:fin -->
 
-El DNI es el documento de identidad de la ciudad de San Telmo. Es la entrada a la ficha de cada persona, tiene anverso y dorso, y cambia lo que ocurre cuando la policía retiene a alguien. Es personal: no se puede pasar a otra persona.
+El DNI es el documento de identidad de la ciudad de San Telmo. Tiene anverso y dorso, y cambia lo que ocurre cuando la policía retiene a alguien. Es personal: no se puede pasar a otra persona.
 
-## La entrada a la ficha
+## Dónde se ve
 
-Al pulsar sobre alguien, su etiqueta ofrece el botón «DNI», y desde el DNI se pasa a su ficha. Lo decide `entrada`, en `src/ficha.js`.
-
-Quien no lleva DNI enseña la ficha directamente solo si es la persona que manejas, alguien de su pandilla, alguien con quien ya has hablado o alguien en quien ya has visto alguna pista. Si no, su etiqueta dice «No lleva el DNI. Habla y sabrás quién es».
+Ocupa la parte de arriba del [panel de cada persona](../../interfaz/ficha.md), que se llama «DNI». Solo se abre con la gente de tu grupo. Quien no lo lleva tiene el mismo panel sin el documento.
 
 ## Quién lo lleva
 
@@ -51,7 +49,7 @@ En el bloque tapado, no llevar DNI no hace sospechoso a nadie, porque es lo norm
 
 El nombre, la edad y el oficio salen de la ficha de la persona. El número, el domicilio y las fechas los calcula `dni`, en `src/objetos.js`, a partir de su identificador. Por eso son siempre los mismos en todas las partidas y no hay que guardarlos.
 
-Hay una excepción: el DNI de la persona infiltrada puede llevar un nombre distinto del que ha dicho. Es una de sus pistas, y se comprueba abriéndolo.
+Hay una excepción: el DNI de la persona infiltrada puede llevar un nombre distinto del que ha dicho. Es una de sus pistas, y se comprueba abriéndolo si es de tu grupo. Si no lo es, la pista se lee al fijarse en esa persona mientras se habla con ella.
 
 Es un documento inventado. El rótulo está hecho con letras recortadas y el sello dice «Vive aquí». No imita ningún documento oficial.
 

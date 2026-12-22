@@ -22,6 +22,10 @@ Estás en: [Documentación de Manifiest](../../INDICE.md) › [Arte](../INDICE.m
 - [Lo que está haciendo](#lo-que-está-haciendo)
 - [Todos los iconos de estado](#todos-los-iconos-de-estado)
 - [El DNI](#el-dni)
+- [El DNI y la ficha en un solo panel](#el-dni-y-la-ficha-en-un-solo-panel)
+- [Manejar a otra persona](#manejar-a-otra-persona)
+- [Aviso del cambio](#aviso-del-cambio)
+- [El objetivo destaca](#el-objetivo-destaca)
 - [La ficha en la segunda versión](#la-ficha-en-la-segunda-versión)
 - [Una duda en la segunda versión](#una-duda-en-la-segunda-versión)
 - [Pedir](#pedir)
@@ -82,6 +86,30 @@ Se dibujan con pocos trazos para que se entiendan a 15 píxeles. Los rojos avisa
 ![Documento de identidad de Manuel](../../capturas/interfaz/dni.jpg)
 
 La puerta a la ficha de cualquiera que lo lleve.
+
+## El DNI y la ficha en un solo panel
+
+![El documento de Mónica con sus valores y lo que lleva debajo](../../capturas/interfaz/dni-2.jpg)
+
+Todo lo que se sabe de alguien está en el mismo sitio.
+
+## Manejar a otra persona
+
+![Etiqueta de Mónica con los botones Hablar, Manejar a Mónica y DNI](../../capturas/interfaz/etiqueta-2.jpg)
+
+El botón dice a quién se pasa a manejar. Solo sale con la gente del grupo.
+
+## Aviso del cambio
+
+![Aviso «Ahora manejas a Mónica» bajo la pancarta](../../capturas/interfaz/relevo.jpg)
+
+Confirma a quién se maneja. La tarjeta de abajo lo repite.
+
+## El objetivo destaca
+
+![El panel del objetivo en amarillo al empezar «Cuatro gatos»](../../capturas/interfaz/objetivo-destacado.jpg)
+
+Parpadea al empezar la mani.
 
 ## La ficha en la segunda versión
 
