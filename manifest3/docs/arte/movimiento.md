@@ -30,6 +30,7 @@ Los personajes son muñecos recortados y se mueven como tales: a saltitos, torpe
 | Andar | La persona está quieta, da un saltito al sitio siguiente con las piernas abiertas y cae con ellas juntas. Cada salto se inclina hacia un lado distinto |
 | Correr | Lo mismo, con saltos más largos, más altos y más seguidos |
 | Cantar, bailar, tocar | Dos o tres posturas que se turnan, y un bote en el sitio |
+| Parpadear | Los ojos cerrados sustituyen a los abiertos un instante. [Cómo se hace](personajes/cabezas.md#el-parpadeo) |
 | Estar quieto | Casi nada. La postura cambia muy de vez en cuando |
 | Vehículos y coches | Avanzan a tirones y cabecean |
 | Pancarta de cabeza | Cada extremo salta con la persona que lo sujeta, y la tela va detrás |
