@@ -54,7 +54,8 @@ Estás en: [Documentación de Manifiest](../INDICE.md) › [Técnica](INDICE.md)
 | `zoom` | De 0.3 a 1.35 |
 | `sobre` | Id de la persona bajo el ratón o el dedo |
 | `limpio` | Sin bocadillos, avisos ni contornos |
-| `giro` | `null`, o la vista de 360 grados: `{id, ang, alto, campo, selfie}` |
+| `giro` | `null`, o la vista de 360 grados: `{id, ang, alto, campo, selfie}`. La [primera persona](../interfaz/primera-persona.md) añade `ojos`, `elige`, `mios` y `foco` |
+| `asoma` | De 0 a 1: cuánto se acerca la cámara a quien se maneja antes de pasar a primera persona |
 | `abajo` | Píxeles tapados por los mandos en la parte baja |
 | `calma` | Sin temblores, para quien pide menos movimiento |
 | `marca` | `{x, y, t}`: señal en el suelo donde se ha pulsado |
@@ -65,11 +66,11 @@ Quien ensambla copia `escena.cam.x` en `s.eye` en cada fotograma, para que la si
 
 | Archivo | Qué hace |
 |---|---|
-| `gl.js` | Lotes de recortes, polígonos con trama y paredes con perspectiva |
+| `gl.js` | Lotes de recortes, polígonos con trama, paredes con perspectiva y la silueta de [quien se lleva](../interfaz/a-quien-llevas.md) |
 | `escena.js` | Cámara, carga, orden de pintado, gente, avisos y qué hay bajo el dedo |
 | `calle.js` | Cielo, fachadas, suelo y qué edificios están cargados |
 | `edificios.js` | Cómo se recorta cada fachada, muro, mueble y árbol |
-| `marcas.js` | Hoja con sombras, humo, objetos y pintadas; rótulos, bocadillos y pancarta |
+| `marcas.js` | Hoja con sombras, humo, objetos, pintadas e indicador; rótulos, bocadillos y pancarta |
 | `giro.js` | Vista de 360 grados |
 | `fondos.js` | Calles que se abren entre las fachadas y se alejan |
 | `saltitos.js` | [Movimiento a saltitos](../arte/movimiento.md) de personas y vehículos |
@@ -108,6 +109,8 @@ Se activa con `v.giro`. La cámara se pone en la posición de la persona `id`, a
 - `selfie`: la cámara se pone delante de la persona y mira hacia ella.
 
 La gente son figuras planas giradas hacia la cámara. Quien está a menos de 9 metros suele mirar a la cámara; el resto se ve de frente, de espaldas o de lado según camine. No se dibuja a quien está a menos de 1,25 metros, porque taparía la foto. La acera de enfrente repite las mismas fachadas desplazadas 17 metros.
+
+Con `ojos`, la vista cambia en cuatro cosas: lo que no está en `foco` se oscurece, quien está pegado se dibuja a 1,9 metros para que se le vea, la persona de `elige` se pinta encima de las demás con contorno, y no baja la cortina de papel al entrar. `mirados()` devuelve dónde ha quedado en pantalla cada persona de `foco`.
 
 El tiempo no lo para la escena. Lo hace quien activa el modo.
 

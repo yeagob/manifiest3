@@ -63,7 +63,7 @@ Santiago jugó la primera mani y probó el editor. En la mani encontró problema
 
 | Decisión | Afecta a |
 |---|---|
-| La E ya no habla con quien esté más cerca: abre una vista en primera persona para mirar alrededor y elegir con quién interactuar. Si se iba andando, se sigue andando, y el tiempo puede pararse un momento | [Controles](../interfaz/controles.md), [Interfaz](../interfaz/INDICE.md) |
+| La E ya no habla con quien esté más cerca: abre una vista en primera persona para mirar alrededor y elegir con quién interactuar. Si se iba andando, se sigue andando, y el tiempo puede pararse un momento | [Controles](../interfaz/controles.md), [Primera persona](../interfaz/primera-persona.md) |
 | Hay que cuidar el paso entre primera y tercera persona. Jugar siempre en primera persona queda por explorar, sin decidir | [Interfaz](../interfaz/INDICE.md) |
 | El sistema de diálogos se rehace: sin introducciones enormes, dejando claro qué dice la persona, con respuestas y varios hilos según lo que se conteste, aunque a veces la elección sea una ilusión | [Personas](../personas/INDICE.md) |
 | Los personajes tienen ideales y hablan de política y filosofía, con ideas como las de Hermann Hesse y Herbert Marcuse sobre la alienación y cómo puede liberarse el individuo | [Personas](../personas/INDICE.md) |
@@ -93,7 +93,7 @@ Santiago jugó la primera mani y probó el editor. En la mani encontró problema
 | El mapa tiene que verse como el recorrido por una ciudad, no como una línea recta | [Mapa](../interfaz/mapa.md) |
 | El editor es más visual y menos por secciones, con más respuesta a lo que se hace y quizá una vista previa. Poder configurar grupos y policía y probar la mani gusta | [Editor](../editor/INDICE.md) |
 | En el editor, la ruta se hace sobre un mapa. Es lo más importante del editor | [Editor](../editor/INDICE.md), [Niveles desde mapas reales](../mundo/niveles-desde-mapas.md) |
-| La ruta intenta recrear la ciudad: un agente con la API de Gemini saca información de la ruta, las distancias y las vistas de calle, y genera un JSON con el mapa y los tipos de edificios | [Editor](../editor/INDICE.md), [Niveles desde mapas reales](../mundo/niveles-desde-mapas.md) |
+| La ruta intenta recrear la ciudad: un agente con la API de Gemini saca información de la ruta, las distancias y las vistas de calle, y genera un JSON con el mapa y los tipos de edificios. Las condiciones de Google no permiten usar Street View, así que las vistas son fotos libres | [Editor](../editor/INDICE.md), [Niveles desde mapas reales](../mundo/niveles-desde-mapas.md) |
 
 #### Misiones e historia
 
@@ -101,7 +101,7 @@ Santiago jugó la primera mani y probó el editor. En la mani encontró problema
 |---|---|
 | La primera misión no acaba bailando sino cantando: se pide a todo el mundo que cante ante la Casa de la Vila, y al terminar la canción se completa | [Misiones](../historia/misiones/INDICE.md) |
 | Entre una mani y la siguiente hay una transición que cuenta lo que ha pasado de una fecha a otra | [Historia](../historia/INDICE.md) |
-| Hay asambleas, aunque sean solo para mirar: se revisa por qué la mani anterior no salió bien y se planifica la siguiente, cómo y por qué | [Historia](../historia/INDICE.md) |
+| Hay asambleas, aunque sean solo para mirar: se revisa por qué la mani anterior no salió bien y se planifica la siguiente, cómo y por qué | [Asambleas](../historia/asambleas.md) |
 
 #### Aspecto y sonido
 

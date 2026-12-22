@@ -8,6 +8,7 @@ export const PIZARRAS=[['Menos ratio,','más maestras'],['La pública','se defie
 export const ENSERES={
   ...Object.fromEntries(SIGNS.map((t,i)=>['pancarta'+i,pancarta(t,[CREAM,GOLD,'#f3dfd0',CREAM,RED,'#dbe4e0','#f0e0a8',CREAM][i%8],i%8===4?CREAM:INK)])),
   ...Object.fromEntries(PIZARRAS.map((t,i)=>['pizarra'+i,pizarra(t)])),
+  mastil:(g,R,put)=>{put(g,[[-.024,-.4],[.022,-.41],[.026,.92],[-.022,.93]],'#5a3a28',{shadow:1});put(g,[[-.034,-.43],[.034,-.44],[.036,-.37],[-.034,-.36]],RED,{shadow:1});},
   bandera:(g,R,put)=>{put(g,[[-.02,-1.5],[.02,-1.5],[.022,.08],[-.02,.08]],'#5a3a28',{shadow:1});put(g,[[.01,-1.48],[.4,-1.42],[.86,-1.49],[.8,-1.18],[.86,-.9],[.43,-.86],[.01,-.92]],'#ffffff',{text:.3,textScale:.7});put(g,[[.28,-1.3],[.5,-1.32],[.52,-1.06],[.3,-1.04]],'#e8dcc0',{shadow:1});},
   tambor:(g,R,put)=>{put(g,[[-.2,-.13],[.2,-.14],[.18,.17],[-.18,.18]],RED,{text:.25,textScale:.4});put(g,[[-.22,-.17],[.22,-.18],[.22,-.11],[-.22,-.1]],CREAM);put(g,[[-.21,.13],[.21,.12],[.2,.18],[-.2,.19]],GOLD,{shadow:1});g.strokeStyle=CREAM;g.lineWidth=.014*R;g.beginPath();for(let i=0;i<7;i++)g.lineTo((-.17+i*.056)*R,(i%2?.12:-.1)*R);g.stroke();},
   baqueta:(g,R,put)=>{put(g,[[-.012,-.02],[.014,-.02],[.012,.26],[-.01,.26]],'#8a5a34',{shadow:1});put(g,[[-.03,.24],[.03,.24],[.03,.3],[-.03,.3]],CREAM,{shadow:1});},

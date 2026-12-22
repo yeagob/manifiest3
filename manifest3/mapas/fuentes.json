@@ -1,0 +1,377 @@
+{
+ "valencia": {
+  "modelo": "gemini-3.8-flash",
+  "fecha": "2026-12-22",
+  "fotos": [
+   {
+    "calle": "Gran Via del Marqués del Túria",
+    "titulo": "Edificios de la Avenida Marqués del Turia 03",
+    "autor": "19Tarrestnom65",
+    "licencia": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Edificios_de_la_Avenida_Marqu%C3%A9s_del_Turia_03.jpg"
+   },
+   {
+    "calle": "Carrer de Colón",
+    "titulo": "Parroquia de San Andrés, calle Colón 8616",
+    "autor": "19Tarrestnom65",
+    "licencia": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Parroquia_de_San_Andr%C3%A9s,_calle_Col%C3%B3n_8616.jpg"
+   },
+   {
+    "calle": "Carrer de Sant Vicent Màrtir",
+    "titulo": "Edificio de la calle San Vicente nº22, Valencia 04",
+    "autor": "19Tarrestnom65",
+    "licencia": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Edificio_de_la_calle_San_Vicente_n%C2%BA22,_Valencia_04.jpg"
+   },
+   {
+    "calle": "Carrer de Xàtiva",
+    "titulo": "2020-02-27 Comptador de vehicles de mobilitat personal al carrer Xàtiva de València 05",
+    "autor": "Pacopac",
+    "licencia": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:2020-02-27_Comptador_de_vehicles_de_mobilitat_personal_al_carrer_X%C3%A0tiva_de_Val%C3%A8ncia_05.jpg"
+   },
+   {
+    "calle": "Plaça de l'Ajuntament",
+    "titulo": "Edificio de la calle San Vicente nº22, Valencia 03",
+    "autor": "19Tarrestnom65",
+    "licencia": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Edificio_de_la_calle_San_Vicente_n%C2%BA22,_Valencia_03.jpg"
+   },
+   {
+    "calle": "Plaça d'Espanya",
+    "titulo": "Boca de l'estació de la plaça d'Espanya, València",
+    "autor": "Joanbanjo",
+    "licencia": "CC BY-SA 3.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Boca_de_l%27estaci%C3%B3_de_la_pla%C3%A7a_d%27Espanya,_Val%C3%A8ncia.JPG"
+   },
+   {
+    "calle": "Avinguda de l'Oest",
+    "titulo": "Oest, 27 - Tejidos Marina",
+    "autor": "Francesc Fort",
+    "licencia": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Oest,_27_-_Tejidos_Marina.jpg"
+   },
+   {
+    "calle": "Carrer de la Mar",
+    "titulo": "Edificio en la calle del Mar",
+    "autor": "19Tarrestnom65",
+    "licencia": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Edificio_en_la_calle_del_Mar.jpg"
+   },
+   {
+    "calle": "Plaça de Tetuan",
+    "titulo": "Fachada del Pouet de Sant Vicent",
+    "autor": "19Tarrestnom65",
+    "licencia": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Fachada_del_Pouet_de_Sant_Vicent.jpg"
+   },
+   {
+    "calle": "Plaça d'Alfons el Magnànim",
+    "titulo": "Edifici Bolinches, Valencia, avril 2025",
+    "autor": "Artvill",
+    "licencia": "CC BY 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Edifici_Bolinches,_Valencia,_avril_2025.jpg"
+   },
+   {
+    "calle": "Avinguda del Marqués de Sotelo",
+    "titulo": "Valencia - Casa consistorial 002",
+    "autor": "Américo Toledano",
+    "licencia": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Valencia_-_Casa_consistorial_002.jpg"
+   },
+   {
+    "calle": "Carrer de Maldonado",
+    "titulo": "Carrer de Maldonado (València) 30",
+    "autor": "19Tarrestnom65",
+    "licencia": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Carrer_de_Maldonado_(Val%C3%A8ncia)_30.jpg"
+   },
+   {
+    "calle": "Plaça de la Ciutat de Bruges",
+    "titulo": "Edifici Torner",
+    "autor": "Francesc Fort",
+    "licencia": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Edifici_Torner.jpg"
+   },
+   {
+    "calle": "Carrer de Jesús",
+    "titulo": "Ninots en la calle Pare Jofré 01",
+    "autor": "19Tarrestnom65",
+    "licencia": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Ninots_en_la_calle_Pare_Jofr%C3%A9_01.jpg"
+   },
+   {
+    "calle": "Carrer de la Llanterna",
+    "titulo": "Edificio de la calle San Vicente nº22, Valencia 02",
+    "autor": "19Tarrestnom65",
+    "licencia": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Edificio_de_la_calle_San_Vicente_n%C2%BA22,_Valencia_02.jpg"
+   },
+   {
+    "calle": "Carrer del Pare Jofré",
+    "titulo": "Ninots en la calle Pare Jofré 02",
+    "autor": "19Tarrestnom65",
+    "licencia": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Ninots_en_la_calle_Pare_Jofr%C3%A9_02.jpg"
+   },
+   {
+    "calle": "Carrer de les Carabasses",
+    "titulo": "Carabasses-Itàlica",
+    "autor": "Francesc Fort",
+    "licencia": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Carabasses-It%C3%A0lica.jpg"
+   },
+   {
+    "calle": "Carrer del Periodista Azatti",
+    "titulo": "Streets with History and Fallera tradition",
+    "autor": "ANGEL-ROS-DIE",
+    "licencia": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Streets_with_History_and_Fallera_tradition.jpg"
+   }
+  ]
+ },
+ "madrid": {
+  "modelo": "gemini-3.8-flash",
+  "fecha": "2026-12-22",
+  "fotos": [
+   {
+    "calle": "Paseo del Prado",
+    "titulo": "Paseo del Prado, Madrid - 001",
+    "autor": "Nicolas Vigier",
+    "licencia": "CC0",
+    "url": "https://commons.wikimedia.org/wiki/File:Paseo_del_Prado,_Madrid_-_001.jpg"
+   },
+   {
+    "calle": "Ronda de Atocha",
+    "titulo": "Ronda de Atocha (Museo Reina Sofia) - panoramio",
+    "autor": "Ricardo Ricote Rodrí…",
+    "licencia": "CC BY 3.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Ronda_de_Atocha_(Museo_Reina_Sofia)_-_panoramio.jpg"
+   },
+   {
+    "calle": "Calle de Alcalá",
+    "titulo": "Calle de Alcalá, Madrid 2021-01-09",
+    "autor": "Nicolas Vigier",
+    "licencia": "CC0",
+    "url": "https://commons.wikimedia.org/wiki/File:Calle_de_Alcal%C3%A1,_Madrid_2021-01-09.jpg"
+   },
+   {
+    "calle": "Calle de Atocha",
+    "titulo": "View of Calle de Atocha, Madrid",
+    "autor": "Vasyatka1",
+    "licencia": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:View_of_Calle_de_Atocha,_Madrid.jpg"
+   },
+   {
+    "calle": "Plaza del Emperador Carlos V",
+    "titulo": "Paseo de las Delicias (Madrid) 01",
+    "autor": "Luis García (Zaqarbal)",
+    "licencia": "CC BY-SA 3.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Paseo_de_las_Delicias_(Madrid)_01.jpg"
+   },
+   {
+    "calle": "Gran Vía",
+    "titulo": "Gran Vía (Madrid) 1",
+    "autor": "Felipe Gabaldón",
+    "licencia": "CC BY 2.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Gran_V%C3%ADa_(Madrid)_1.jpg"
+   },
+   {
+    "calle": "Calle de Santa Isabel",
+    "titulo": "Madrid- Calle de Santa Isabel (33706150904)",
+    "autor": "David Short from Windsor, UK",
+    "licencia": "CC BY 2.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Madrid-_Calle_de_Santa_Isabel_(33706150904).jpg"
+   },
+   {
+    "calle": "Calle del Mesón de Paredes",
+    "titulo": "Nemo LKA - 2026 - Calle de Provisiones 18 - Madrid 03",
+    "autor": "Javier Perez Montes",
+    "licencia": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Nemo_LKA_-_2026_-_Calle_de_Provisiones_18_-_Madrid_03.jpg"
+   },
+   {
+    "calle": "Calle de Embajadores",
+    "titulo": "Mowcka - 2025 - Calle de Embajadores 41 - Madrid 01",
+    "autor": "Javier Pérez Montes",
+    "licencia": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Mowcka_-_2025_-_Calle_de_Embajadores_41_-_Madrid_01.jpg"
+   },
+   {
+    "calle": "Plaza de las Cortes",
+    "titulo": "Vista - Plaza de las Cortes - Madrid 01",
+    "autor": "Javier Perez Montes",
+    "licencia": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Vista_-_Plaza_de_las_Cortes_-_Madrid_01.jpg"
+   },
+   {
+    "calle": "Calle del Amparo",
+    "titulo": "Calle del Amparo - Una calle del barrio madrileño de Lavapiés (30637403722)",
+    "autor": "Manuel from Valdemoro, Spain",
+    "licencia": "CC BY 2.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Calle_del_Amparo_-_Una_calle_del_barrio_madrile%C3%B1o_de_Lavapi%C3%A9s_(30637403722).jpg"
+   },
+   {
+    "calle": "Calle de Argumosa",
+    "titulo": "Plaza Lavapies, Madrid, 13.08.14",
+    "autor": "Liberaler Humanist",
+    "licencia": "CC BY-SA 3.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Plaza_Lavapies,_Madrid,_13.08.14.jpg"
+   },
+   {
+    "calle": "Calle del Ave María",
+    "titulo": "Haizea Sayar - 2026 - Calle del Ave Maria 43 - Madrid 01",
+    "autor": "Javier Perez Montes",
+    "licencia": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Haizea_Sayar_-_2026_-_Calle_del_Ave_Maria_43_-_Madrid_01.jpg"
+   },
+   {
+    "calle": "Calle Preciados",
+    "titulo": "Calle Preciados - panoramio - Ricardo Ricote Rodrí… (1)",
+    "autor": "Ricardo Ricote Rodrí…",
+    "licencia": "CC BY 3.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Calle_Preciados_-_panoramio_-_Ricardo_Ricote_Rodr%C3%AD%E2%80%A6_(1).jpg"
+   },
+   {
+    "calle": "Calle de Lavapiés",
+    "titulo": "Tapapies 2025 - Calle de Lavapies - Madrid 02",
+    "autor": "Javier Perez Montes",
+    "licencia": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Tapapies_2025_-_Calle_de_Lavapies_-_Madrid_02.jpg"
+   },
+   {
+    "calle": "Calle de Cervantes",
+    "titulo": "Мадрид. Улица Сервантеса (Calle de Cervantes) - panoramio",
+    "autor": "tiger rus",
+    "licencia": "CC BY 3.0",
+    "url": "https://commons.wikimedia.org/wiki/File:%D0%9C%D0%B0%D0%B4%D1%80%D0%B8%D0%B4._%D0%A3%D0%BB%D0%B8%D1%86%D0%B0_%D0%A1%D0%B5%D1%80%D0%B2%D0%B0%D0%BD%D1%82%D0%B5%D1%81%D0%B0_(Calle_de_Cervantes)_-_panoramio.jpg"
+   },
+   {
+    "calle": "Calle del Salitre",
+    "titulo": "Inopia - 2025 - Calle de la Sombrereria 1 - Madrid 03",
+    "autor": "Javier Pérez Montes",
+    "licencia": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Inopia_-_2025_-_Calle_de_la_Sombrereria_1_-_Madrid_03.jpg"
+   },
+   {
+    "calle": "Plaza de Cánovas del Castillo",
+    "titulo": "® MADRID F.U.S. PLAZA DE LA FUENTE DE NEPTUNO - panoramio (9)",
+    "autor": "Concepcion AMAT ORTA…",
+    "licencia": "CC BY 3.0",
+    "url": "https://commons.wikimedia.org/wiki/File:%C2%AE_MADRID_F.U.S._PLAZA_DE_LA_FUENTE_DE_NEPTUNO_-_panoramio_(9).jpg"
+   }
+  ]
+ },
+ "barcelona": {
+  "modelo": "gemini-3.8-flash",
+  "fecha": "2026-12-22",
+  "fotos": [
+   {
+    "calle": "Via Laietana",
+    "titulo": "Barcelona, Via Laietana",
+    "autor": "07",
+    "licencia": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Barcelona,_Via_Laietana.jpg"
+   },
+   {
+    "calle": "La Rambla",
+    "titulo": "Carrer La Rambla, Barcelona",
+    "autor": "Jinx Vilhas",
+    "licencia": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Carrer_La_Rambla,_Barcelona.jpg"
+   },
+   {
+    "calle": "Ronda de Sant Pere",
+    "titulo": "Ronda de Sant Pere 62",
+    "autor": "Xavier Badia Castellà",
+    "licencia": "CC BY-SA 3.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Ronda_de_Sant_Pere_62.jpg"
+   },
+   {
+    "calle": "Plaça de Catalunya",
+    "titulo": "Dunkin' Coffee al metro de Plaça Catalunya",
+    "autor": "Brunnaiz",
+    "licencia": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Dunkin%27_Coffee_al_metro_de_Pla%C3%A7a_Catalunya.jpg"
+   },
+   {
+    "calle": "Passeig de Lluís Companys",
+    "titulo": "Barcelona - Passeig de Lluís Companys - View NNE towards Torre Agbar 2005 by Jean Nouvel & Estació del Nord",
+    "autor": "Txllxt TxllxT",
+    "licencia": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Barcelona_-_Passeig_de_Llu%C3%ADs_Companys_-_View_NNE_towards_Torre_Agbar_2005_by_Jean_Nouvel_%26_Estaci%C3%B3_del_Nord.jpg"
+   },
+   {
+    "calle": "Carrer de Trafalgar",
+    "titulo": "Casa Josep Barba Closa - Trafalgar 76 - 20240911 172254",
+    "autor": "Pere López Brosa",
+    "licencia": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Casa_Josep_Barba_Closa_-_Trafalgar_76_-_20240911_172254.jpg"
+   },
+   {
+    "calle": "Carrer de Roger de Llúria",
+    "titulo": "Casa Antoni Esteve - Roger de Llúria 2 - Ausiàs Marc 1 - 20240721 215239",
+    "autor": "Pere López Brosa",
+    "licencia": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Casa_Antoni_Esteve_-_Roger_de_Ll%C3%BAria_2_-_Ausi%C3%A0s_Marc_1_-_20240721_215239.jpg"
+   },
+   {
+    "calle": "Carrer de Pelai",
+    "titulo": "Plaça de Catalunya (2929336561)",
+    "autor": "Andy Mitchell from Glasgow, UK",
+    "licencia": "CC BY-SA 2.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Pla%C3%A7a_de_Catalunya_(2929336561).jpg"
+   },
+   {
+    "calle": "Carrer de Roger de Flor",
+    "titulo": "Avinguda Vilanova 3-11 - Roger de Flor 39-41 - 20240108 104225",
+    "autor": "Pere López Brosa",
+    "licencia": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Avinguda_Vilanova_3-11_-_Roger_de_Flor_39-41_-_20240108_104225.jpg"
+   },
+   {
+    "calle": "Plaça d'Urquinaona",
+    "titulo": "Plaça d'Urquinaona - 20240205 123115",
+    "autor": "Pere López Brosa",
+    "licencia": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Pla%C3%A7a_d%27Urquinaona_-_20240205_123115.jpg"
+   },
+   {
+    "calle": "Carrer de Casp",
+    "titulo": "081 Casa Enric Roger, c. Girona 24 (Barcelona)",
+    "autor": "Enric",
+    "licencia": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:081_Casa_Enric_Roger,_c._Girona_24_(Barcelona).jpg"
+   },
+   {
+    "calle": "Carrer dels Tallers",
+    "titulo": "Building in Rambla, 123",
+    "autor": "Pere prlpz",
+    "licencia": "CC BY-SA 3.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Building_in_Rambla,_123.jpg"
+   },
+   {
+    "calle": "Carrer del Bruc",
+    "titulo": "Casa Manuel Garcia",
+    "autor": "Alzinous",
+    "licencia": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Casa_Manuel_Garcia.jpg"
+   },
+   {
+    "calle": "Carrer de Sant Pere Més Baix",
+    "titulo": "Carrer de Sant Pere Més Baix - 20210729 141246",
+    "autor": "pere prlpz",
+    "licencia": "CC BY-SA 3.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Carrer_de_Sant_Pere_M%C3%A9s_Baix_-_20210729_141246.jpg"
+   },
+   {
+    "calle": "Carrer de Sant Pere Més Alt",
+    "titulo": "066 Carrer de Sant Pere Més Alt, Carmela de Jaume Plensa i Palau de la Música (Barcelona)",
+    "autor": "Enric",
+    "licencia": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:066_Carrer_de_Sant_Pere_M%C3%A9s_Alt,_Carmela_de_Jaume_Plensa_i_Palau_de_la_M%C3%BAsica_(Barcelona).jpg"
+   }
+  ]
+ }
+}

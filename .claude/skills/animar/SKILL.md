@@ -33,4 +33,6 @@ La regla y su porqué: `manifest3/docs/arte/movimiento.md`.
 
 Desde `manifest3`, ejecuta `node qa/webgl/movimiento.mjs <carpeta>`. Saca 72 fotogramas, a 24 por segundo, de gente que anda, corre y canta. Compara varios seguidos: la mayoría de la gente tiene que estar igual y unos pocos, en otro sitio. Con `v.calma` nadie bota ni se balancea.
 
+Para ver de cerca un gesto de la cara, usa `node qa/webgl/parpadeo.mjs <carpeta>`: 120 fotogramas de dieciséis personas quietas, a triple resolución.
+
 Después documenta el cambio con la skill `documentacion`.

@@ -13,6 +13,9 @@ test('las plantillas son válidas y se pueden empezar con cualquier grupo',()=>{
   for(const k of ['barrio','varios']){const d=F.nuevaMani(k),r=F.revisar(d);assert.deepEqual(r,[],k);
     for(const e of d.equipos){const s=F.empezar(d,e.id);s.ev=null;assert.equal(s.ctrl,e.lead);for(let i=0;i<300;i++)step(s);assert.ok(s.people.every(p=>Number.isFinite(p.x+p.y)));}}
 });
+test('una mani nueva empieza en una ruta real de cada ciudad',()=>{
+  for(const c of ['valencia','madrid','barcelona'])for(const k of ['barrio','varios']){const d=F.nuevaMani(k,c);assert.equal(d.mapa.ciudad,c);assert.deepEqual(F.revisar(d),[],c+' '+k);assert.deepEqual(F.sanear(JSON.parse(JSON.stringify(d))),d);assert.ok(d.ruta.some(g=>g.opts.length>1));}
+});
 test('sanear es estable y conserva una mani válida',()=>{const d=F.nuevaMani('varios');assert.deepEqual(F.sanear(JSON.parse(JSON.stringify(d))),d);});
 test('sanear aguanta basura y quita marcado',()=>{
   for(const q of [null,5,'x',[],{nivel:7,ruta:{},equipos:'a'},{nivel:{blocks:[null,{kind:'constructor'},{kind:'__proto__'}],police:{vans:[{}],flank:'NaN'}},ruta:[{opts:[{id:'plaza',theme:'toString'}]}],equipos:[{foco:[{}],objetivos:[{t:'constructor'},{t:'hacer',k:'valueOf',n:1e9}]}]}])assert.ok(F.sanear(q).nivel.blocks.length);

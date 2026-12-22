@@ -3,15 +3,17 @@ import {crearEscena} from './escena.js';
 import {crearSonido} from './sonido.js';
 import {LEVELS,ORDEN} from './levels.js';
 import {newGame,carryFrom,step,save,load} from './sim.js';
-import {DT,lead,block} from './nucleo.js';
+import {DT,lead,block,mine} from './nucleo.js';
 import {stage} from './etapas.js';
 import {ordenar} from './ordenes.js';
 import {makePantalla} from './pantalla.js';
 import {crearCamara} from './camara.js';
+import {crearOjos} from './ojos.js';
 import {redaccion,portada as diario,candidatas,titular} from './portada.js';
 import {boton} from './ficha.js';
 import {empezar as empezarDoc,instalar} from './formato.js';
 import {abrirEditor,pasoTerminado} from './editor.js';
+import {hayDescriptor,pedirSitio} from './sitio.js';
 import {retrato} from './figura.js';
 import {claveDe} from './perfil.js';
 import {MANIS} from './manis.js';
@@ -19,6 +21,8 @@ import {manis as misManis,campanas as misCampanas} from './biblioteca.js';
 import {empezarParte,resumir} from './huellas.js';
 import {crearCompania,publicar} from './compania.js';
 import {abrirCompania} from './sala.js';
+import {asambleaTras} from './asambleas.js';
+import {abrirAsamblea} from './asamblea.js';
 import * as U from './ui.js';
 const $=q=>document.querySelector(q),KEY='manifest3:';
 const store={get(k,d){try{return JSON.parse(localStorage.getItem(KEY+k))??d;}catch{return d;}},set(k,v){try{localStorage.setItem(KEY+k,JSON.stringify(v));return true;}catch{return false;}}};
@@ -29,7 +33,8 @@ let s=null,modo='menu',propia=null,intro=0,visto=false,ultimaPista=0,acc=0,antes
 const v={zoom:1,mira:null,sobre:'',marca:null},sonido=crearSonido(),hacer=(o,...d)=>ordenar(s,o,...d);
 const escena=crearEscena($('#stage')),semilla=()=>Date.now()%99991+1;
 const camara=crearCamara({escena,hacer,v,alCerrar:()=>P.pintar(),calma:()=>opt.calm});
-const P=makePantalla({scene:escena,estado:()=>s,hacer,v,menu,sonar:(k,d)=>{sonido.despertar();sonido.suena(k,d);},camara});
+const ojos=crearOjos({escena,hacer,v,ocupado:()=>!!P.modal,sonar:(k,d)=>{sonido.despertar();sonido.suena(k,d);}});
+const P=makePantalla({ojos,scene:escena,estado:()=>s,hacer,v,menu,sonar:(k,d)=>{sonido.despertar();sonido.suena(k,d);},camara});
 function aplicar(){document.documentElement.style.setProperty('--fs',opt.text+'px');sonido.poner({general:opt.general,musica:opt.music,gente:opt.gente,efectos:opt.fx});v.calma=opt.calm;if(s)s.easy=opt.easy;store.set('opt',opt);}
 function fondo(){s=newGame('grande',null,5);s.ev=null;s.pace=1;for(let i=0;i<240;i++)step(s);v.limpio=true;v.zoom=1;v.mira=block(s,'cabeza').x-5;escena.ir(v.mira);}
 function inicio(){modo='menu';propia=null;P.parar();fondo();P.abrir(U.portada(!!store.get('auto')),'menu','portada');}
@@ -38,12 +43,16 @@ const mision=(id,carry=store.get('carry'))=>jugar(newGame(id,id===ORDEN[0]?null:
 const ficha=()=>({data:save(s),propia});
 function persistir(){if(modo==='juego'&&s&&!s.ended)store.set('auto',ficha());}
 function retomar(q){
-  if(!q?.data)return false;if(q.propia)instalar(q.propia.doc,q.propia.equipo);
+  if(asambleaTras(q?.asamblea)){asamblea(q.asamblea,q.escena);return true;}if(!q?.data)return false;if(q.propia)instalar(q.propia.doc,q.propia.equipo);
   const g=load(q.data);if(!g)return false;jugar(g,q.propia);return true;
 }
 const siguiente=()=>propia?null:ORDEN[ORDEN.indexOf(s.level)+1]||null;
+function asamblea(id,indice=0){
+  P.parar();P.cerrar();modo='asamblea';
+  abrirAsamblea({id,indice,calma:()=>opt.calm,sonar:(k,d)=>sonido.suena(k,d),guardar:escena=>store.set('auto',{asamblea:id,escena}),alSalir:()=>{store.set('auto',null);mision(ORDEN[ORDEN.indexOf(id)+1]);}});
+}
 function contar(){P.abrir('<p class="quote">'+U.INTRO[intro]+'</p><div class="choices row">'+boton('introNext','Seguir')+boton('introSkip','Saltar','','alt')+'</div>','intro');}
-function editor(ini=null){P.parar();P.cerrar();modo='editor';abrirEditor({inicio:ini,cerrar:inicio,publicar,jugar:(doc,equipo,ctx=null)=>jugar(empezarDoc(doc,equipo,ctx?.carry||null,semilla()),{doc,equipo,ctx})});}
+function editor(ini=null){P.parar();P.cerrar();modo='editor';abrirEditor({inicio:ini,cerrar:inicio,publicar,describir:pedirSitio,puedeDescribir:hayDescriptor,escena,lienzo:$('#stage'),jugar:(doc,equipo,ctx=null)=>jugar(empezarDoc(doc,equipo,ctx?.carry||null,semilla()),{doc,equipo,ctx})});}
 const parte=r=>jugar(empezarParte(r),r);
 function compania(codigo=''){
   P.parar();P.cerrar();modo='editor';red??=crearCompania({clave:claveDe()});
@@ -72,7 +81,7 @@ function menu(a){
     case 'compania':compania();break;
     case 'sala':regresar();break;
     case 'restart':{const p=propia;p?.codigo?parte(p):p?jugar(empezarDoc(p.doc,p.equipo,p.ctx?.carry||null,semilla()),p):mision(s.level);break;}
-    case 'next':{const n=siguiente();n?mision(n):menu('asamblea');break;}
+    case 'next':{const n=siguiente();n&&asambleaTras(s.level)?asamblea(s.level):n?mision(n):menu('asamblea');break;}
     case 'paso':{const n=pasoTerminado(propia?.ctx,s.ended.kind,carryFrom(s));n?jugar(empezarDoc(n.doc,n.equipo,n.ctx.carry,semilla()),n):editor(propia?.ctx?.campana?{campana:propia.ctx.campana}:{mani:propia?.doc.id});break;}
     case 'portada':hacer('portada',+q);prensa();break;
     case 'menu':persistir();inicio();break;
@@ -89,7 +98,7 @@ function prensa(){
   P.abrir(diario(s,camara.imagen,propia?.codigo?boton('sala','Volver con los demás'):(propia?boton('paso','Seguir'):bien&&n?boton('next','Siguiente: '+LEVELS[n].name):bien?boton('asamblea','Esa noche, en la imprenta'):'')+boton('restart','Repetir','','alt')+boton('menu','Portada','','alt')),'diario','wide');
 }
 function terminar(){
-  visto=true;store.set('auto',null);if(propia?.codigo){red??=crearCompania({clave:claveDe()});entrega=red.entregar({codigo:propia.codigo,jornada:propia.jornada,resultado:resumir(s)}).catch(()=>{});}camara.cierra();P.parar();sonido.suena(s.ended.kind==='disuelta'?'bad':'done');
+  visto=true;store.set('auto',null);if(propia?.codigo){red??=crearCompania({clave:claveDe()});entrega=red.entregar({codigo:propia.codigo,jornada:propia.jornada,resultado:resumir(s)}).catch(()=>{});}camara.cierra();ojos.cierra(true);P.parar();sonido.suena(s.ended.kind==='disuelta'?'bad':'done');
   const cierre=!propia&&{gatos:U.gatos,vispera:U.vispera}[s.level];if(cierre&&s.ended.kind!=='disuelta'){anotar(true);P.abrir(cierre(),s.level);return;}
   if(candidatas(s,camara.imagen).length)P.abrir(redaccion(s,camara.imagen),'redaccion','wide');else prensa();
 }
@@ -99,14 +108,14 @@ addEventListener('resize',()=>escena.ajustar());
 document.addEventListener('visibilitychange',()=>{if(document.hidden){persistir();sonido.oir(s);}else sonido.despertar();});
 addEventListener('pagehide',persistir);
 function fotograma(ahora){
-  requestAnimationFrame(fotograma);const dt=Math.min(.1,(ahora-antes)/1000||0);antes=ahora;if(modo==='editor'||!s){sonido.oir(null,{menu:true});return;}
+  requestAnimationFrame(fotograma);const dt=Math.min(.1,(ahora-antes)/1000||0);antes=ahora;if(modo==='editor'||modo==='asamblea'||!s){sonido.oir(null,{menu:true});return;}
   const juego=modo==='juego',vivo=juego?P.activo():true;
   if(vivo){
     const i=juego?P.entrada(dt):{x:0,y:0,run:false};acc+=dt*(juego&&!s.cancion?P.velocidad:1);let n=0;while(acc>=DT&&n++<8){step(s,i);acc-=DT;}if(n>=8)acc=0;
     reloj+=dt;if(!juego){s.ev=null;v.mira=block(s,'cabeza').x-5;if(s.ended||block(s,'cabeza').x>170)fondo();}
     auto+=dt;if(auto>10){auto=0;persistir();}
   }
-  escena.dibujar(s,v,reloj,dt);hacer('mirar',escena.cam.x);
+  if(juego)ojos.pinta(s,dt);escena.dibujar(s,v,reloj,dt);hacer('mirar',escena.cam.x);
   if(juego){
     camara.pinta(s);camara.revisa(s);P.fotograma(dt);
     if(s.stamp!==ultimaPista){const l=s.log.find(l=>l.kind);if(l&&l.n>ultimaPista)sonido.suena(l.kind);ultimaPista=s.stamp;}
@@ -116,4 +125,4 @@ function fotograma(ahora){
 }
 escena.ajustar();aplicar();inicio();requestAnimationFrame(fotograma);
 const invitacion=location.hash.match(/^#mani=([a-z]{5,7})$/i)?.[1];if(invitacion){history.replaceState(null,'',location.pathname);compania(invitacion);}
-if(location.hash==='#qa')window.qa={v,P,sonido,escena,camara,hacer,ordenar,lead,mision,jugar,menu,get s(){return s;},get modal(){return P.modal;},get modo(){return modo;}};
+if(location.hash==='#qa')window.qa={v,P,sonido,escena,camara,ojos,hacer,ordenar,lead,mia:p=>mine(s,p),mision,jugar,menu,get s(){return s;},get modal(){return P.modal;},get modo(){return modo;}};

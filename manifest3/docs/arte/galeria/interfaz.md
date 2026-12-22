@@ -22,13 +22,21 @@ Estás en: [Documentación de Manifiest](../../INDICE.md) › [Arte](../INDICE.m
 - [Lo que está haciendo](#lo-que-está-haciendo)
 - [Todos los iconos de estado](#todos-los-iconos-de-estado)
 - [El DNI](#el-dni)
+- [El DNI y la ficha en un solo panel](#el-dni-y-la-ficha-en-un-solo-panel)
+- [Manejar a otra persona](#manejar-a-otra-persona)
+- [Aviso del cambio](#aviso-del-cambio)
+- [El objetivo destaca](#el-objetivo-destaca)
 - [La ficha en la segunda versión](#la-ficha-en-la-segunda-versión)
 - [Una duda en la segunda versión](#una-duda-en-la-segunda-versión)
 - [Pedir](#pedir)
+- [Una conversación](#una-conversación)
+- [La respuesta a lo que has dicho](#la-respuesta-a-lo-que-has-dicho)
 - [El mapa como línea](#el-mapa-como-línea)
 - [El mapa con calles reales](#el-mapa-con-calles-reales)
 - [Portada del juego](#portada-del-juego)
 - [Elegir misión](#elegir-misión)
+- [Elegir en primera persona](#elegir-en-primera-persona)
+- [Tu grupo en primera persona](#tu-grupo-en-primera-persona)
 - [Relacionado](#relacionado)
 
 <!-- navegacion:fin -->
@@ -83,6 +91,30 @@ Se dibujan con pocos trazos para que se entiendan a 15 píxeles. Los rojos avisa
 
 La puerta a la ficha de cualquiera que lo lleve.
 
+## El DNI y la ficha en un solo panel
+
+![El documento de Mónica con sus valores y lo que lleva debajo](../../capturas/interfaz/dni-2.jpg)
+
+Todo lo que se sabe de alguien está en el mismo sitio.
+
+## Manejar a otra persona
+
+![Etiqueta de Mónica con los botones Hablar, Manejar a Mónica y DNI](../../capturas/interfaz/etiqueta-2.jpg)
+
+El botón dice a quién se pasa a manejar. Solo sale con la gente del grupo.
+
+## Aviso del cambio
+
+![Aviso «Ahora manejas a Mónica» bajo la pancarta](../../capturas/interfaz/relevo.jpg)
+
+Confirma a quién se maneja. La tarjeta de abajo lo repite.
+
+## El objetivo destaca
+
+![El panel del objetivo en amarillo al empezar «Cuatro gatos»](../../capturas/interfaz/objetivo-destacado.jpg)
+
+Parpadea al empezar la mani.
+
 ## La ficha en la segunda versión
 
 ![Ficha de Manuel con lo que lleva encima](../../capturas/interfaz/ficha-2.jpg)
@@ -100,6 +132,18 @@ La misma escena con el dibujo nuevo.
 ![Panel con lo que se puede pedir a los tuyos o a la mani](../../capturas/interfaz/pedir.jpg)
 
 Todas las órdenes a voces están detrás de un solo botón.
+
+## Una conversación
+
+![Mónica habla en un bocadillo blanco, con un gesto en cursiva encima y tres respuestas debajo](../../capturas/interfaz/conversacion.jpg)
+
+Lo que dice va en el bocadillo; lo que se ve, en cursiva. Debajo, lo que se puede contestar.
+
+## La respuesta a lo que has dicho
+
+![Mónica contesta sobre Demian y se ve lo que ha dicho quien juega](../../capturas/interfaz/conversacion-respuesta.jpg)
+
+Tu última frase queda a la vista, marcada con «Tú».
 
 ## El mapa como línea
 
@@ -124,6 +168,18 @@ El menú principal, con la mani detrás.
 ![Lista de misiones con La víspera abierta y las demás cerradas](../../capturas/interfaz/misiones.jpg)
 
 Cada misión se abre al completar la anterior.
+
+## Elegir en primera persona
+
+![Mónica elegida, con contorno dorado y el botón de hablar](../../capturas/interfaz/primera-persona.jpg)
+
+La calle con los ojos de quien se maneja. Lo que no está al alcance queda oscurecido.
+
+## Tu grupo en primera persona
+
+![Celia elegida entre la batucada, con los botones de hablar, manejar y DNI](../../capturas/interfaz/primera-persona-grupo.jpg)
+
+Con la gente de tu grupo salen también «Manejar» y «DNI».
 
 ## Relacionado
 

@@ -14,64 +14,77 @@ Estás en: [Documentación de Manifiest](../../INDICE.md) › [Arte](../INDICE.m
 
 **Contenido**
 
-- [Biblioteca](#biblioteca)
-- [Bloques](#bloques)
+- [Elegir ciudad](#elegir-ciudad)
+- [El editor](#el-editor)
 - [Ruta](#ruta)
-- [Ruta en una ciudad real](#ruta-en-una-ciudad-real)
-- [Calle](#calle)
+- [Gente](#gente)
 - [Grupos](#grupos)
+- [Policía](#policía)
+- [Calle](#calle)
 - [Campaña](#campaña)
-- [Más de nueve mil personas](#más-de-nueve-mil-personas)
+- [En tamaño de móvil](#en-tamaño-de-móvil)
 - [Una mani creada, jugada](#una-mani-creada-jugada)
-- [Bloques en tamaño de móvil](#bloques-en-tamaño-de-móvil)
-- [Grupos en tamaño de móvil](#grupos-en-tamaño-de-móvil)
 - [Relacionado](#relacionado)
 
 <!-- navegacion:fin -->
 
-## Biblioteca
+## Elegir ciudad
 
-![Las manis creadas, con lo que se puede hacer con cada una](../../capturas/editor/biblioteca.jpg)
+![Las tres ciudades para empezar y las manis ya creadas](../../capturas/editor/biblioteca.jpg)
 
-Las manis creadas, con lo que se puede hacer con cada una.
+Las tres ciudades para empezar y las manis ya creadas.
 
-## Bloques
+## El editor
 
-![La gente con nombre y los objetos que lleva cada bloque](../../capturas/editor/bloques.jpg)
+![El mapa con la mani encima, la calle debajo y la ficha a la derecha](../../capturas/editor/mesa.jpg)
 
-La gente con nombre y los objetos que lleva cada bloque.
+El mapa con la mani encima, la calle debajo y la ficha a la derecha.
+
+![La misma mani, llevada a Madrid](../../capturas/editor/madrid.jpg)
+
+La misma mani, llevada a Madrid.
 
 ## Ruta
 
-![Cada tramo se elige por ambiente y puede tener alternativas en el cruce](../../capturas/editor/ruta.jpg)
+![La ruta se alarga tocando el mapa y se cambia arrastrando sus números](../../capturas/editor/ruta.jpg)
 
-Cada tramo se elige por ambiente y puede tener alternativas en el cruce.
+La ruta se alarga tocando el mapa y se cambia arrastrando sus números.
 
-## Ruta en una ciudad real
+![La ficha de un tramo, abierta tocándolo en el mapa](../../capturas/editor/tramo.jpg)
 
-![La ruta acordada en rojo y los desvíos en azul, sobre las calles de València](../../capturas/editor/ruta-real.jpg)
+La ficha de un tramo, abierta tocándolo en el mapa.
 
-La ruta acordada en rojo y los desvíos en azul, sobre las calles de València.
+## Gente
 
-![El mismo plano en tamaño de móvil](../../capturas/editor/movil-ruta-real.jpg)
+![Los bloques que se pueden añadir y la multitud de fondo](../../capturas/editor/gente.jpg)
 
-El mismo plano en tamaño de móvil.
+Los bloques que se pueden añadir y la multitud de fondo.
 
-![Una mani creada sobre calles reales, jugada](../../capturas/editor/jugando-ruta-real.jpg)
+![La ficha de un bloque, con su gente y sus objetos](../../capturas/editor/bloque.jpg)
 
-Una mani creada sobre calles reales, jugada.
+La ficha de un bloque, con su gente y sus objetos.
 
-## Calle
+![Más de nueve mil personas de fondo, vistas desde la cola](../../capturas/editor/diez-mil.jpg)
 
-![Se elige un objeto y se toca el plano para colocarlo](../../capturas/editor/calle.jpg)
-
-Se elige un objeto y se toca el plano para colocarlo.
+Más de nueve mil personas de fondo, vistas desde la cola.
 
 ## Grupos
 
-![Qué bloques lleva cada persona, quién empieza y sus objetivos](../../capturas/editor/grupos.jpg)
+![Qué bloques lleva cada persona, quién empieza y sus objetivos](../../capturas/editor/grupo.jpg)
 
 Qué bloques lleva cada persona, quién empieza y sus objetivos.
+
+## Policía
+
+![El cordón se ve en el mapa y en la calle al marcarlo](../../capturas/editor/policia.jpg)
+
+El cordón se ve en el mapa y en la calle al marcarlo.
+
+## Calle
+
+![Un puesto recién colocado tocando la ruta](../../capturas/editor/calle.jpg)
+
+Un puesto recién colocado tocando la ruta.
 
 ## Campaña
 
@@ -79,11 +92,23 @@ Qué bloques lleva cada persona, quién empieza y sus objetivos.
 
 Las manis en orden, cada una con su grupo y lo que se cuenta antes.
 
-## Más de nueve mil personas
+## En tamaño de móvil
 
-![La multitud de fondo se añade con un deslizador y el plano se recorre hasta la cola](../../capturas/editor/diez-mil.jpg)
+![El mapa arriba y la ficha debajo](../../capturas/editor/movil-mapa.jpg)
 
-La multitud de fondo se añade con un deslizador y el plano se recorre hasta la cola.
+El mapa arriba y la ficha debajo.
+
+![La vista previa de la calle](../../capturas/editor/movil-calle.jpg)
+
+La vista previa de la calle.
+
+![Marcar la ruta con el dedo](../../capturas/editor/movil-ruta.jpg)
+
+Marcar la ruta con el dedo.
+
+![El móvil tumbado, con el mapa y la ficha a la vez](../../capturas/editor/movil-tumbado.jpg)
+
+El móvil tumbado, con el mapa y la ficha a la vez.
 
 ## Una mani creada, jugada
 
@@ -91,17 +116,9 @@ La multitud de fondo se añade con un deslizador y el plano se recorre hasta la 
 
 La mani de tres grupos, llevando la batucada.
 
-## Bloques en tamaño de móvil
+![Una mani creada sobre una ruta marcada a mano, jugada](../../capturas/editor/jugando-ruta-real.jpg)
 
-![La misma pantalla, con controles para el dedo](../../capturas/editor/movil-bloques.jpg)
-
-La misma pantalla, con controles para el dedo.
-
-## Grupos en tamaño de móvil
-
-![Los objetivos de un grupo se editan con botones, sin arrastrar](../../capturas/editor/movil-grupos.jpg)
-
-Los objetivos de un grupo se editan con botones, sin arrastrar.
+Una mani creada sobre una ruta marcada a mano, jugada.
 
 ## Relacionado
 

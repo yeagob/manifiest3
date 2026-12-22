@@ -1,0 +1,12 @@
+#veil:has(.dialogo){place-items:end center;background:linear-gradient(0deg,rgba(30,22,24,.72),rgba(30,22,24,.12) 78%)}
+#modal.dialogo{position:relative;width:min(760px,100%);padding:20px 24px 22px}
+.habla{display:flex;gap:22px;align-items:flex-start}.habla>img{width:118px;flex:none}.texto{flex:1;min-width:0}
+#modal .nombre{margin:0 48px 6px 0;font-size:.9em}.nombre b{font-size:1.25em;margin-right:4px}
+#modal .tuyo{margin:0 0 6px;font-size:.9em;opacity:.8}.tuyo b{background:var(--ink);color:var(--cream);padding:1px 7px;margin-right:4px}
+#modal .acota{margin:0 0 8px;font:italic .95em/1.4 Georgia,serif;opacity:.78}
+#modal .dice{position:relative;margin:0;padding:13px 17px;max-width:none;background:#fffaf0;font:1.16em/1.42 Georgia,serif;clip-path:none;box-shadow:3px 4px 0 #25201f2e}
+.dice:before{content:'';position:absolute;left:-13px;top:16px;border:7px solid #0000;border-right-color:#fffaf0}
+.respuestas button b{font-weight:600}
+.dejar{position:absolute;right:8px;top:8px;width:var(--toque);height:var(--toque);background:none;color:var(--ink);font:700 1.6em/1 Arial,sans-serif;z-index:1}
+@media(max-width:760px) and (orientation:portrait){#modal.dialogo{padding:14px 14px 16px}.habla{gap:14px}.habla>img{width:70px}#modal .dice{padding:11px 13px;font-size:1.06em}}
+@media(max-height:520px) and (orientation:landscape){#modal.dialogo{width:min(860px,100%);padding:10px 16px 12px}.habla{gap:16px}.habla>img{width:72px}#modal .dice{padding:9px 13px;font-size:1em}#modal .acota,#modal .tuyo{margin-bottom:4px}.respuestas{grid-auto-flow:column;grid-auto-columns:1fr}}

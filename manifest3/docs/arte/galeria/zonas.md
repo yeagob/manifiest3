@@ -23,6 +23,7 @@ Estás en: [Documentación de Manifiest](../../INDICE.md) › [Arte](../INDICE.m
 - [Cola](#cola)
 - [Calles al fondo](#calles-al-fondo)
 - [Edificios altos](#edificios-altos)
+- [A quién llevas](#a-quién-llevas)
 - [Vista de 360 grados](#vista-de-360-grados)
 - [Selfie](#selfie)
 - [Relacionado](#relacionado)
@@ -76,6 +77,12 @@ La ciudad se abre en los cruces, con casas a los dos lados hasta donde acaba la 
 ## Edificios altos
 
 ![Bloques de pisos que salen por arriba de la pantalla](../../capturas/zonas/edificios-altos.jpg)
+
+## A quién llevas
+
+![Una persona tapada por la cabecera, con la silueta recortada y un indicador rojo](../../capturas/zonas/a-quien-llevas.jpg)
+
+La silueta y el indicador, en mitad de la cabecera.
 
 ## Vista de 360 grados
 

@@ -15,13 +15,26 @@ function reunirCuerpo(req){
     req.on('error',mal);
   });
 }
+const LOCAL=/^(127\.0\.0\.1|localhost)(:\d+)?$/,DESDE=/^(::1|::ffff:127\.|127\.)/;let ocupado=false;
+async function sitio(req,descriptor){
+  const dar=(http,d)=>[http,{'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store'},JSON.stringify(d)];
+  if(!DESDE.test(req.socket.remoteAddress||'')||!LOCAL.test(req.headers.host||'')||req.headers.origin&&req.headers.origin!=='http://'+req.headers.host)return dar(403,{error:'Solo se puede pedir desde este ordenador.'});
+  const d=descriptor||await import('../mapas/describir.mjs');
+  if(req.method==='GET')return dar(200,{hay:!!await d.clave()});
+  if(req.method!=='POST'||!/^application\/json/.test(req.headers['content-type']||''))return dar(405,{error:'Esa petición no vale.'});
+  const cuerpo=await reunirCuerpo(req);if(cuerpo.length>TOPE_CUERPO)return dar(413,{error:'La ruta es demasiado grande.'});
+  if(ocupado)return dar(429,{error:'Ya se está describiendo otra ruta.'});ocupado=true;
+  try{return dar(200,{sitio:(await d.describirRuta(JSON.parse(cuerpo.toString('utf8')))).sitio});}
+  catch(e){console.error('Sitio: '+e.message);return dar(502,{error:/responde 429/.test(e.message)?'Hoy no quedan descripciones gratis.':'No se ha podido describir la ruta.'});}
+  finally{ocupado=false;}
+}
 async function api(req,base,opciones){
   const headers={'content-type':'application/json','x-forwarded-for':req.socket.remoteAddress||''};
   if(req.headers.authorization)headers.authorization=req.headers.authorization;
   const body=req.method==='POST'?await reunirCuerpo(req):undefined;
   return atender(new Request('http://local/api/manifiest',{method:req.method,headers,body}),base,opciones);
 }
-export async function arrancar({puerto=8124,red=false,datos=join(RAIZ,'datos'),juego=join(RAIZ,'Jugar.html'),base=null,opciones}={}){
+export async function arrancar({puerto=8124,red=false,datos=join(RAIZ,'datos'),juego=join(RAIZ,'Jugar.html'),base=null,opciones,descriptor=null}={}){
   const propia=!base;
   base??=await abrirBase(process.env,join(resolve(datos),'manifiest.db'));
   const servidor=createServer(async(req,res)=>{
@@ -32,6 +45,7 @@ export async function arrancar({puerto=8124,red=false,datos=join(RAIZ,'datos'),j
         const r=await api(req,base,opciones),cuerpo=await r.text();
         return enviar(r.status,{...Object.fromEntries(r.headers),...(r.status===413?{Connection:'close'}:{})},cuerpo);
       }
+      if(ruta==='/api/sitio')return enviar(...await sitio(req,descriptor));
       if(ruta==='/'&&(req.method==='GET'||req.method==='HEAD'))return enviar(200,{'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-cache'},await readFile(juego));
       enviar(404,{'Content-Type':'text/plain; charset=utf-8'},'No hay nada aquí.');
     }catch(e){

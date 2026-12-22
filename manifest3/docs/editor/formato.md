@@ -2,7 +2,7 @@
 titulo: Formato de una mani
 resumen: Cómo se guarda una manifestación o campaña creada, cómo se valida y qué funciones la dejan jugable.
 estado: hecho
-actualizado: 2026-12-22
+actualizado: 2026-12-23
 codigo: [src/formato.js, tests/formato.test.js]
 skills: []
 ---
@@ -47,6 +47,7 @@ El inventario propio va en cada bloque, en `kit`. Los objetivos se explican en [
 
 | Función | Qué hace |
 |---|---|
+| `nuevaMani(plantilla, ciudad)` | Una mani de plantilla, `barrio` o `varios`. Con ciudad, empieza en la ruta de `rutaDe(ciudad)`, con sus desvíos |
 | `validar(raw)` | Devuelve `{doc, avisos, vale}`. Es la puerta de entrada de todo lo que llega de fuera |
 | `sanear(raw)` | Reconstruye la mani solo con campos conocidos, dentro de los límites y sin marcado en los textos |
 | `revisar(doc)` | Lista de avisos. Los graves impiden jugar |
