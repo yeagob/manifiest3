@@ -31,7 +31,7 @@ Crear, marcar la ruta en una ciudad real, revisar, jugar y compartir por código
 | 3. Campañas | Orden, grupo por paso, avance y copia propia | Hecha |
 | 4. Integración | Entrada desde la portada, partida y vuelta | Hecha |
 | 5. En compañía | Publicar y que cada persona lleve un grupo | El botón «Publicar» da un enlace que otra persona puede abrir, probado con el servidor local. Lo demás está en el [plan del multijugador](../multijugador/plan.md) |
-| 6. Mapa real | Marcar la ruta sobre el mapa de una ciudad en la pestaña «Ruta» y generar de ahí las calles y los cruces | Hecha, con València. Los datos se explican en [Formato de los mapas](../mundo/formato-de-mapas.md) |
+| 6. Mapa real | Marcar la ruta sobre el mapa de una ciudad en la pestaña «Ruta» y generar de ahí las calles y los cruces | Hecha, con València, Madrid y Barcelona. Los datos se explican en [Formato de los mapas](../mundo/formato-de-mapas.md) |
 | 7. Uso real | Que Santiago cree una mani y la pruebe en un móvil de verdad | Pendiente |
 
 ## Lo que falta en el juego

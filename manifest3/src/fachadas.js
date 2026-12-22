@@ -113,4 +113,11 @@ export function fachada(seed,w,h,th,o={}){
     remate(g,c,k);yield;
     const top=o.shop===false?H-20:H-3.4*PX,ny=Math.max(1,Math.floor((top-20)/(F.ventana==='huella'?161:147))),paso=F.ventana==='huella'?161:Math.min(190,(top-20)/ny);
     if(!o.blank)for(let j=0;j<ny;j++)for(let i=0;i<nx;i++){
-      const x=W*(i+.5)/nx-27,y=(F.ventana==='balcon'?42:36)+j*paso+r()*4,n=i+j*nx;if(o.shop===false&&F.ventana!=='huella'&&y>H-3.6*PX)contin
+      const x=W*(i+.5)/nx-27,y=(F.ventana==='balcon'?42:36)+j*paso+r()*4,n=i+j*nx;if(o.shop===false&&F.ventana!=='huella'&&y>H-3.6*PX)continue;
+      VENTANA[F.ventana](g,x,y,c,r,n,seed+i*7+j*3);if(F.vida.length&&r()>.68){VIDA[F.vida[Math.floor(r()*F.vida.length)]](g,x,y,c,r);}yield;
+    }
+    if(o.bajo)yield* o.bajo(g,c,o);else if(o.shop!==false)yield* tienda(g,c,o);else if(F.ventana!=='huella')portal(g,c);else {const z=Math.min(W*.42,150);pegado(g,ADS[seed%ADS.length],W*.08,H-z-14,z,z,seed+3,5);capas(g,W*.1+z,H-132,W*.86-z,112,seed);}
+    if(o.calle){const z=Math.min(W*.6,190,30+o.calle.length*9);label(g,o.calle,W-z/2-12,H-3.78*PX,z,32,{color:'#2d5b80',ink:CREAM,skew:.5});}
+    if(o.extra)o.extra(g,W,H);
+  }};
+}

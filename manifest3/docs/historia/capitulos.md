@@ -21,12 +21,13 @@ Estás en: [Documentación de Manifiest](../INDICE.md) › [Historia](INDICE.md)
 
 <!-- navegacion:fin -->
 
-Se puede jugar «El primer día» entero: un prólogo, ocho misiones de grupo y la mani final. Los capítulos 2 a 6 son una propuesta que Santiago todavía no ha confirmado.
+Se puede jugar una progresión corta de cinco misiones y, aparte, las demás de «El primer día», con la mani final. Los capítulos 2 a 6 son una propuesta que Santiago todavía no ha confirmado.
 
 ## Situación
 
 | Capítulo | Situación |
 |---|---|
+| La última vez. Cuatro gatos | En el juego |
 | Prólogo. La víspera | En el juego |
 | 1. El primer día | En el juego, repartido en misiones de grupo |
 | 2. El mercado no se vende | Propuesta |

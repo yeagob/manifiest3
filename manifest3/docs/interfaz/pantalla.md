@@ -39,6 +39,8 @@ Todo lo demás se abre encima y para la partida: preguntas, [ficha y DNI](ficha.
 
 ## Pocos botones
 
+En las primeras misiones hay todavía menos: cada pieza aparece cuando se enseña. Está en [Aprender a jugar](aprender-a-jugar.md).
+
 Las acciones dependen de la persona. Se enseñan las que puede hacer ahora mismo, tres como mucho y dos en móvil horizontal. Si no puede hacer ninguna, sale una apagada que dice qué le falta.
 
 «Pedir» reúne lo que se le pide a otra gente: a su grupo, a gritos a quien le oiga y las consignas. Encima de los gritos pone a quién llegan.

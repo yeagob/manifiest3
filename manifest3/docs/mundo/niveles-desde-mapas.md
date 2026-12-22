@@ -3,7 +3,7 @@ titulo: Niveles desde mapas reales
 resumen: Cómo una ruta marcada en una ciudad real se convierte en calles, cruces y desvíos, de dónde salen los datos y qué se puede hacer con ellos.
 estado: en-curso
 actualizado: 2026-12-22
-codigo: [src/callejero.js, src/ciudades.js, src/ciudad-valencia.js, mapas/traer.mjs, mapas/ciudades.json, tests/mapas.test.js, qa/mapas.mjs]
+codigo: [src/callejero.js, src/ciudades.js, src/ciudad-valencia.js, src/ciudad-madrid.js, src/ciudad-barcelona.js, mapas/traer.mjs, mapas/ciudades.json, tests/mapas.test.js, qa/mapas.mjs]
 skills: [ampliar-mapas]
 ---
 # Niveles desde mapas reales
@@ -15,6 +15,7 @@ Estás en: [Documentación de Manifiest](../INDICE.md) › [Mundo](INDICE.md)
 **Contenido**
 
 - [Cómo funciona](#cómo-funciona)
+- [Las ciudades](#las-ciudades)
 - [La ruta de València](#la-ruta-de-valència)
 - [De dónde salen los datos](#de-dónde-salen-los-datos)
 - [Límites medidos](#límites-medidos)
@@ -28,13 +29,23 @@ Una ruta se marca con unos pocos puntos sobre el plano de una ciudad real. El ju
 
 ## Cómo funciona
 
-1. **La ciudad.** Una herramienta descarga una vez las calles y los edificios y los reduce a un archivo de entre 20 y 60 KB que va dentro del juego. El ancho de cada calle se mide de fachada a fachada, y la altura sale de las plantas de sus casas.
+1. **La ciudad.** Una herramienta descarga una vez las calles y los edificios y los reduce a un archivo de entre 20 y 75 KB que va dentro del juego. El ancho de cada calle se mide de fachada a fachada, y la altura sale de las plantas de sus casas.
 2. **El camino.** Entre punto y punto se busca la ruta más corta, con preferencia por las avenidas y pocos giros. No se vuelve por la misma calle.
 3. **Los tramos.** El camino se parte donde hay un desvío y donde cambia la calle. Las distancias se comprimen para que quepan en el largo del nivel. El ancho de las calles que se cruzan se reduce menos.
 4. **Los cruces.** Las calles que quedan a la izquierda de la marcha se ven abrirse hacia el fondo, con su ángulo real y hasta donde giran o se cierran. Las de la derecha quedan detrás de la cámara. Si dos caen demasiado juntas, se queda la más importante.
 5. **El ambiente.** Un tramo con mercado, instituto, avenida, callejones o edificios altos recibe su aspecto y un objetivo opcional.
 
-Los desvíos se marcan a mano o los propone el juego: caminos por otras calles, de largo parecido, que salen de la ruta y vuelven a ella.
+Los desvíos se marcan a mano o los propone el juego: caminos por otras calles, de largo parecido, que salen de la ruta y vuelven a ella. No propone los que retroceden, tampoco por el otro lado de una avenida.
+
+## Las ciudades
+
+| Ciudad | Zona | Ruta de prueba |
+|---|---|---|
+| València | De la Gran Via de Ramón y Cajal a la Plaça de Tetuan | La de la mani final |
+| Madrid | De Atocha y Lavapiés a Cibeles, Sol y la Plaza Mayor | Atocha, Paseo del Prado, Cibeles, Alcalá y Sol |
+| Barcelona | De Universitat y el Raval al Born y el Pla de Palau | Universitat, Catalunya, Urquinaona, Via Laietana y Pla de Palau |
+
+Las tres se eligen en el editor, encima del mapa. Al cambiar de ciudad se empieza una ruta nueva. Las de Madrid y Barcelona solo sirven para las pruebas y las capturas: ninguna misión las usa. Santiago pidió estas dos ciudades el 22 de diciembre de 2026 y dejó los niveles concretos para más adelante.
 
 ## La ruta de València
 
@@ -57,7 +68,7 @@ Los nombres de los lugares del juego no cambian: la historia sigue en San Telmo.
 Medido el 22 de diciembre de 2026 en un ordenador de sobremesa, sin probar en un móvil real:
 
 - Generar una ruta tarda menos de 100 ms la primera vez.
-- València ocupa unos 60 KB, y un pueblo como Santa Maria de Palautordera, 18 KB.
+- València ocupa unos 60 KB, Madrid 54, Barcelona 73, y un pueblo como Santa Maria de Palautordera, 18 KB.
 - En Palautordera, 47 rutas al azar dieron 47 niveles válidos, y 36 tenían desvío. Solo es una prueba del generador: ese pueblo no está en el juego.
 
 ## Lo que falta
@@ -68,7 +79,7 @@ Medido el 22 de diciembre de 2026 en un ordenador de sobremesa, sin probar en un
 
 ## Cómo se comprueba
 
-`node --test tests/mapas.test.js` genera rutas al azar en cada ciudad. `node qa/mapas.mjs plano` maneja el mapa en Chrome, con ratón y en tamaño de móvil, y `node qa/mapas.mjs escena` fotografía los cruces.
+`node --test tests/mapas.test.js` genera rutas al azar en cada ciudad. `node qa/mapas.mjs plano` maneja el mapa en Chrome, con ratón y en tamaño de móvil. `node qa/mapas.mjs escena` fotografía los cruces, y `node qa/mapas.mjs ciudades` marca una ruta en Madrid y otra en Barcelona desde el editor y las juega.
 
 ## Relacionado
 

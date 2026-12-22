@@ -121,6 +121,14 @@ export function apartar(x,w,ruta,min=4,max=1e4){
 export function sueltos(raw){
   const m=sanearMapa(raw);if(!m)return [];const g=abrir(m.ciudad),N=new Set(cruces(recorrer(g,m.puntos)));return m.puntos.map((p,i)=>N.has(cruceCerca(g,p[0],p[1]))?-1:i).filter(i=>i>=0);
 }
+export function vuelve(pasos){
+  const l=lineaDe(pasos),largo=largoDe(pasos),p=[];for(let s=0;s<=largo;s+=10)p.push(puntoEn(l,s));
+  return new Set(pasos.map(q=>q.e.i)).size<pasos.length||p.some((a,i)=>p.some((b,j)=>j-i>5&&Math.hypot(a[0]-b[0],a[1]-b[1])<22));
+}
+function resumir(g,ruta){
+  const largo=ruta.length-1;for(const n of [4,5,6,3,2]){const p=[...new Set(Array.from({length:n},(_,i)=>ruta[Math.round(largo*i/(n-1))]))].map(k=>[g.nodos[k].x,g.nodos[k].y]),q=p.length>1&&recorrer(g,p);if(q&&!vuelve(q.pasos)&&new Set(cruces(q)).size===cruces(q).length)return p;}
+  return null;
+}
 export function sugerirDesvios(raw){
   const m=sanearMapa(raw);if(!m)return [];const g=abrir(m.ciudad),r=recorrer(g,m.puntos),P=r.pasos,N=cruces(r),S=acumular(P),largo=largoDe(P),en=i=>i<P.length?S[i].s:largo,lista=[],evita=new Set(P.map(p=>p.e.i));
   const codos=[];for(let i=1;i<P.length;i++)if(g.nodos[N[i]].sal.length>2)codos.push(i);
@@ -130,6 +138,6 @@ export function sugerirDesvios(raw){
     let n=N[i],giros=0,u='';const ruta=[n];for(const e of l){n=otro(e,n);ruta.push(n);if(e.name!==u){giros++;u=e.name;}}
     lista.push({i,j,ruta,nota:L-giros*22-Math.abs(1-q)*60});
   }
-  lista.sort((a,b)=>b.nota-a.nota);const v=[];for(const d of lista)if(v.length<2&&v.every(q=>d.i===q.j||d.j===q.i||en(d.i)-en(q.j)>90||en(q.i)-en(d.j)>90))v.push(d);
-  return v.sort((a,b)=>a.i-b.i).map(({ruta})=>{const p=[0,.34,.67,1].map(f=>ruta[Math.round((ruta.length-1)*f)]);return [...new Set(p)].map(n=>[g.nodos[n].x,g.nodos[n].y]);});
+  lista.sort((a,b)=>b.nota-a.nota);const v=[];for(const d of lista){if(v.length===2)break;if(v.every(q=>d.i===q.j||d.j===q.i||en(d.i)-en(q.j)>90||en(q.i)-en(d.j)>90)&&(d.puntos=resumir(g,d.ruta)))v.push(d);}
+  return v.sort((a,b)=>a.i-b.i).map(d=>d.puntos);
 }

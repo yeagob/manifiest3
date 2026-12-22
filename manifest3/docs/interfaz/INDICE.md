@@ -24,7 +24,7 @@ El efecto de una acción, que va en [Acciones](../acciones/INDICE.md), y los req
 
 | Documento | Qué encontrarás | Estado |
 |---|---|---|
-| [Aprender a jugar](aprender-a-jugar.md) | Cómo se enseña cada control en su momento: la guía de cada objetivo, la flecha, el botón resaltado y las piezas que se van abriendo. | propuesta |
+| [Aprender a jugar](aprender-a-jugar.md) | Cómo se enseña cada control en su momento: la guía de cada objetivo, la flecha, el botón resaltado y las piezas que se van abriendo. | hecho |
 | [Controles](controles.md) | Cómo se maneja el juego con el dedo, el ratón y el teclado, y qué equivale a qué. | hecho |
 | [Iconos de estado](estados.md) | Los iconos pequeños que dicen qué está haciendo una persona en ese momento y cómo se añade uno. | hecho |
 | [Ficha de una persona](ficha.md) | Cómo se llega a la ficha por el DNI, qué enseña y qué pasa con quien no lo lleva. | hecho |

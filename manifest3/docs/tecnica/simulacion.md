@@ -82,4 +82,4 @@ Cada objetivo puede declarar lo que necesita. Si nadie del grupo lo tiene, `rele
 
 - [Misiones por grupo](../historia/misiones/misiones-por-grupo.md)
 - [Glosario](../vision/glosario.md)
-- [Arquitectura](arquitectura.md
+- [Arquitectura](arquitectura.md)

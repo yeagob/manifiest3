@@ -1,7 +1,7 @@
 ---
 titulo: Capturas de la progresión
 resumen: La primera mani de diez personas paso a paso y el comienzo de las siguientes en móvil.
-estado: propuesta
+estado: hecho
 actualizado: 2026-12-22
 codigo: []
 skills: []
@@ -14,15 +14,59 @@ Estás en: [Documentación de Manifiest](../../INDICE.md) › [Arte](../INDICE.m
 
 **Contenido**
 
-- [Qué es](#qué-es)
+- [Cuatro gatos](#cuatro-gatos)
+- [Lista de misiones](#lista-de-misiones)
+- [En móvil](#en-móvil)
 - [Relacionado](#relacionado)
 
 <!-- navegacion:fin -->
 
-## Qué es
+## Cuatro gatos
 
-PENDIENTE DE ESCRIBIR
+![Eli sola ante la imprenta y una flecha sobre Mónica](../../capturas/progresion/andar.jpg)
+
+Al empezar solo hay un objetivo, la tarjeta de Eli y una flecha.
+
+![El panel de pedir con un único botón](../../capturas/progresion/pedir.jpg)
+
+«Pedir» se abre con «¡Vamos!» y nada más.
+
+![La etiqueta de Carmen con el botón Llevar resaltado](../../capturas/progresion/llevar.jpg)
+
+El botón que toca se resalta en amarillo.
+
+![Carmen baila ante la Casa de la Vila vacía](../../capturas/progresion/bailar.jpg)
+
+En la plaza no espera nadie.
+
+![Cierre de la primera mani](../../capturas/progresion/final.jpg)
+
+El cierre lleva a La víspera.
+
+## Lista de misiones
+
+![Las cinco misiones de la progresión y las que están para probar](../../capturas/progresion/misiones.jpg)
+
+Las cinco de la progresión se abren en orden. Las demás están abiertas.
+
+## En móvil
+
+![El comienzo de Cuatro gatos en vertical](../../capturas/progresion/movil-inicio.jpg)
+
+La frase cambia: con el dedo se toca, no se pulsa.
+
+![Papel y cola en vertical](../../capturas/progresion/movil-papel.jpg)
+
+Aparecen los objetos de cada persona.
+
+![El compás en vertical con el mapa resaltado](../../capturas/progresion/movil-compas.jpg)
+
+Aparece el mapa.
+
+![La fila azul en vertical](../../capturas/progresion/movil-cordon.jpg)
+
+La última mani de la progresión, con la pantalla completa.
 
 ## Relacionado
 
-PENDIENTE DE ESCRIBIR
+- [Aprender a jugar](../../interfaz/aprender-a-jugar.md)

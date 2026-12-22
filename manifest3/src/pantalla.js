@@ -156,4 +156,5 @@ export function makePantalla({scene,estado,hacer,v,menu=()=>{},sonar=()=>{},cama
   }
   function empezar(){juego=true;leidoHasta=-1;evVisto=null;elegida='';bloque='';pedir=false;leyendo=5;velocidad=1;v.mira=null;v.zoom=innerWidth<innerHeight?.8:1;$('#hud').hidden=false;cerrar();mapa(false);const s=estado();scene.ir?.(lead(s).x);pintar();}
   function parar(){juego=false;$('#hud').hidden=true;$('#pancarta').classList.remove('alzada');document.body.classList.remove('con-pancarta');}
-  return {pintar,fotograma,entrada:dt=>activo()?control.entrada(dt):{x:0,y:0,run:false},accion,abrir,cerrar,empezar,parar,activo,get modal()
+  return {pintar,fotograma,entrada:dt=>activo()?control.entrada(dt):{x:0,y:0,run:false},accion,abrir,cerrar,empezar,parar,activo,get modal(){return modal;},get velocidad(){return velocidad;}};
+}

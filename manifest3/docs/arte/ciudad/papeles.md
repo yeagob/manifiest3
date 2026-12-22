@@ -3,7 +3,7 @@ titulo: Papeles de la ciudad
 resumen: Los papeles dibujados que forman paredes, suelos y cielos, en qué se usa cada uno y por qué.
 estado: hecho
 actualizado: 2026-12-22
-codigo: [src/papeles.js]
+codigo: [src/papeles.js, src/recortes.js]
 skills: [ampliar-edificios]
 ---
 # Papeles de la ciudad
@@ -17,12 +17,15 @@ Estás en: [Documentación de Manifiest](../../INDICE.md) › [Arte](../INDICE.m
 - [Paredes](#paredes)
 - [Suelo y cielo](#suelo-y-cielo)
 - [Carteles](#carteles)
-- [Imágenes reales](#imágenes-reales)
+- [Recortes de fotos](#recortes-de-fotos)
+  - [Muros reales](#muros-reales)
+  - [Carteles antiguos](#carteles-antiguos)
+  - [Páginas de revista](#páginas-de-revista)
 - [Relacionado](#relacionado)
 
 <!-- navegacion:fin -->
 
-Cada material de la ciudad es un papel distinto, para que parezca hecha a mano con lo que había en casa. Todos los papeles están dibujados por código: no hay ninguna foto ni cartel real. Multiplican el color de debajo, así que el mismo papel sirve para una casa roja y una azul.
+Cada material de la ciudad es un papel distinto, para que parezca hecha a mano con lo que había en casa. Los papeles se dibujan por código y encima se pegan recortes de fotos: muros reales, carteles antiguos y páginas de revista. Los papeles multiplican el color de debajo, así que el mismo papel sirve para una casa roja y una azul.
 
 ## Paredes
 
@@ -54,9 +57,45 @@ El suelo alterna dos papeles según el barrio, en `SUELOS`, de `src/calle.js`: k
 
 `cartel` y `capas` pegan carteles inventados, unos encima de otros y rasgados. Están en muros, medianeras, portales y cierres.
 
-## Imágenes reales
+## Recortes de fotos
 
-Suposición: Santiago quiere mezclar trozos de muros y carteles reales, y falta su permiso para descargar los que se han encontrado. Son fotos de Poly Haven, con licencia CC0, y carteles de Wikimedia Commons en dominio público. Cuando entre alguno, aquí se anotan su autor, su fuente y su licencia.
+Son 31 imágenes y pesan 97 KB en total. Las reducidas están en `recortes/` y viajan dentro del juego en `src/recortes.js`, que genera `qa/recortes.py`: no se edita a mano. Los originales no se guardan en el proyecto. La calle espera a que estén abiertas antes de dibujar la primera casa, y si alguna no se abre se usa el papel dibujado.
+
+### Muros reales
+
+De [Poly Haven](https://polyhaven.com/textures), con licencia CC0. Se pegan como trozos rasgados con el color de la casa rebajado, para que el muro asome sin romper la paleta.
+
+| Recorte | Original | Dónde sale |
+|---|---|---|
+| `ladrillo` | [broken_brick_wall](https://polyhaven.com/a/broken_brick_wall) | Muros vecinales, tinta, retales, medianera |
+| `desconchado` | [worn_plaster_wall](https://polyhaven.com/a/worn_plaster_wall) | Vecinal, bloque, piedra, medianera |
+| `grietas` | [peeling_painted_wall](https://polyhaven.com/a/peeling_painted_wall) | Ensanche, tinta, colmena |
+| `enlucido` | [red_plaster_weathered](https://polyhaven.com/a/red_plaster_weathered) | Ensanche, estrecha, retales |
+| `empapelado` | [decrepit_wallpaper](https://polyhaven.com/a/decrepit_wallpaper) | Estrecha, medianera |
+| `hormigon` | [concrete_wall_008](https://polyhaven.com/a/concrete_wall_008) | Bloque, piedra, colmena |
+| `tablones` | [distressed_painted_planks](https://polyhaven.com/a/distressed_painted_planks) | Madera, retales |
+| `oxido` | [rusty_corrugated_iron](https://polyhaven.com/a/rusty_corrugated_iron) | Naves, retales, cierres de tienda |
+| `persiana` | [rusted_shutter](https://polyhaven.com/a/rusted_shutter) | Naves, cierres de tienda |
+| `asfalto` | [worn_asphalt](https://polyhaven.com/a/worn_asphalt) | Suelo de la avenida, de Solaria y de noche |
+
+### Carteles antiguos
+
+De Wikimedia Commons, donde constan en dominio público. Se mezclan con los inventados.
+
+| Recorte | Cartel | Autor |
+|---|---|---|
+| `primavera` | [Fiestas de Primavera, Sevilla, 1890](https://commons.wikimedia.org/wiki/File:Fiestas_de_Primavera_de_1890.jpg) | José García y Ramos |
+| `santander` | [Ferias y Fiestas, Santander, 1894](https://commons.wikimedia.org/wiki/File:Cartel_Ferias_y_Fiestas_Santander,_1894.jpg) | Mariano Pedrero |
+| `colombinas` | [Fiestas Colombinas, Huelva, 1892](https://commons.wikimedia.org/wiki/File:Cartel_Colombinas_Huelva_0002.jpg) | No consta. Lo conserva el Archivo Municipal de Huelva |
+| `jocs` | [Jocs Florals, Barcelona, 1908](https://commons.wikimedia.org/wiki/File:Ramon_Casas_Jocs_Florals_de_Barcelona_maig_1908_Festes_del_Cinquantenari_-_MNAC.jpg) | Ramon Casas |
+| `sombras` | [Sombras, Quatre Gats](https://commons.wikimedia.org/wiki/File:Sombras,_cartell_realitzat_per_Ramon_Casas_i_Miquel_Utrillo..JPG) | Ramon Casas y Miquel Utrillo |
+
+### Páginas de revista
+
+Generadas con Gemini, modelo Nano Banana 3, sin marcas ni personas reales.
+
+- **Revista**: `panes`, `radios`, `telas` y `botellas` llenan los escaparates. `salon`, `cocina` y `gato` se ven por algunas ventanas.
+- **Anuncios**: `torre`, `llaves`, `ladrillero`, `coche`, `pera`, `megafono`, `baile`, `monedas` y `casita`. Van entre los carteles, en grande sobre las medianeras y en las vallas de las azoteas.
 
 ## Relacionado
 

@@ -1,6 +1,6 @@
 ---
 titulo: Capturas de mapas
-resumen: Capturas de la ruta real de València, del mapa para marcarla y de las calles que se abren al fondo.
+resumen: Capturas de rutas reales en València, Madrid y Barcelona, del mapa para marcarla y de las calles que se abren al fondo.
 estado: hecho
 actualizado: 2026-12-22
 codigo: []
@@ -20,6 +20,10 @@ Estás en: [Documentación de Manifiest](../../INDICE.md) › [Arte](../INDICE.m
 - [Una calle que se abre en Colón](#una-calle-que-se-abre-en-colón)
 - [Marcar la ruta](#marcar-la-ruta)
 - [Marcar la ruta en tamaño de móvil](#marcar-la-ruta-en-tamaño-de-móvil)
+- [La ruta de Madrid](#la-ruta-de-madrid)
+- [La ruta de Barcelona](#la-ruta-de-barcelona)
+- [Calles que se abren en Madrid y Barcelona](#calles-que-se-abren-en-madrid-y-barcelona)
+- [Elegir Madrid o Barcelona en el editor](#elegir-madrid-o-barcelona-en-el-editor)
 - [Relacionado](#relacionado)
 
 <!-- navegacion:fin -->
@@ -59,6 +63,34 @@ Cada número es un punto que se puede arrastrar.
 ## Marcar la ruta en tamaño de móvil
 
 ![El mismo mapa en una pantalla vertical estrecha](../../capturas/mapas/marcar-la-ruta-movil.jpg)
+
+## La ruta de Madrid
+
+![Plano de Madrid con una ruta de Atocha a Sol por el Paseo del Prado y Alcalá](../../capturas/mapas/ruta-de-madrid.jpg)
+
+Es una ruta de prueba, igual que la de Barcelona.
+
+## La ruta de Barcelona
+
+![Plano de Barcelona con una ruta de Universitat al Pla de Palau por Via Laietana](../../capturas/mapas/ruta-de-barcelona.jpg)
+
+## Calles que se abren en Madrid y Barcelona
+
+![La Calle de Echegaray se abre junto a un teatro](../../capturas/mapas/calle-al-fondo-madrid.jpg)
+
+![La mani cruza La Rambla, que se aleja recta](../../capturas/mapas/calle-al-fondo-barcelona.jpg)
+
+Son manis creadas con el editor. Para la foto se quitan los muros.
+
+## Elegir Madrid o Barcelona en el editor
+
+![Ruta marcada en Madrid](../../capturas/mapas/editor-madrid.jpg)
+
+![Ruta marcada en Barcelona](../../capturas/mapas/editor-barcelona.jpg)
+
+![El editor con Madrid en tamaño de móvil](../../capturas/mapas/editor-madrid-movil.jpg)
+
+![El editor con Barcelona en tamaño de móvil](../../capturas/mapas/editor-barcelona-movil.jpg)
 
 ## Relacionado
 

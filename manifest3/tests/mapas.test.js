@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {CIUDADES,MAPAS} from '../src/ciudades.js';
 import {abrir,recorrer,largoDe} from '../src/callejero.js';
-import {apartar,sueltos,sanearMapa,tramosDe,vestir,viaDe,sugerirDesvios,TOPES} from '../src/trazado.js';
+import {apartar,sueltos,sanearMapa,tramosDe,vestir,viaDe,sugerirDesvios,vuelve,TOPES} from '../src/trazado.js';
 import {RUTAS} from '../src/rutas.js';
 import {THEMES} from '../src/levels.js';
 import {planoSvg} from '../src/plano.js';
@@ -18,7 +18,7 @@ function vale(R){
   }
 }
 for(const [id,c] of Object.entries(CIUDADES))test('en '+c.nombre+' cualquier par de puntos lejanos da una ruta jugable',()=>{
-  const r=azar(5);let n=0,desvios=0;for(let i=0;i<25;i++){const p=()=>[Math.round((r()-.5)*c.w*1.6),Math.round((r()-.5)*c.h*1.6)],m=sanearMapa({ciudad:id,puntos:[p(),p()]});if(!m)continue;const g=abrir(id);if(largoDe(recorrer(g,m.puntos).pasos)<350)continue;m.desvios=sugerirDesvios(m);const R=tramosDe(m);vale(R);desvios+=R.some(g=>g.opts.length>1);assert.deepEqual(tramosDe(structuredClone(m)),R);n++;}
+  const r=azar(5);let n=0,desvios=0;for(let i=0;i<25;i++){const p=()=>[Math.round((r()-.5)*c.w*1.6),Math.round((r()-.5)*c.h*1.6)],m=sanearMapa({ciudad:id,puntos:[p(),p()]});if(!m)continue;const g=abrir(id);if(largoDe(recorrer(g,m.puntos).pasos)<350)continue;m.desvios=sugerirDesvios(m);for(const l of m.desvios)assert(!vuelve(recorrer(g,l).pasos),'un desvío vuelve sobre sus pasos');const R=tramosDe(m);vale(R);desvios+=R.some(g=>g.opts.length>1);assert.deepEqual(tramosDe(structuredClone(m)),R);n++;}
   assert(n>12,'rutas '+n);assert(desvios>n*.5,'con desvío '+desvios+' de '+n);
 });
 const CLASICAS={madrid:[[[557,521],[453,-627],[-383,-377]],'Paseo del Prado','Calle de Alcalá'],barcelona:[[[-810,9],[-102,-246],[754,393]],'Ronda de la Universitat','Via Laietana']};

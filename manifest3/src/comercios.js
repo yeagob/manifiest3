@@ -1,6 +1,6 @@
 import {INK,CREAM,RED,GOLD,BLUE,seeded,shade,mix,cut,rect,label,sans} from './paper.js';
-import {papel,cartel} from './papeles.js';
-import {PX,GENERO,circ} from './fachadas.js';
+import {pegado,papel,cartel} from './papeles.js';
+import {PX,GENERO,ESCAPARATE,circ} from './fachadas.js';
 const letra=(g,t,x,y,z,color,ancho=1e4,peso='900')=>{g.fillStyle=color;g.textAlign='center';g.textBaseline='middle';g.font=sans(z,peso);const m=g.measureText(t).width;if(m>ancho)g.font=sans(z*ancho/m,peso);g.fillText(t,x,y);};
 const LOGO={
   pera(g,x,y,s,f){const p=[[0,-1],[.24,-.9],[.34,-.6],[.4,-.25],[.66,.1],[.78,.5],[.62,.86],[.25,1],[-.25,1],[-.62,.86],[-.78,.5],[-.66,.1],[-.4,-.25],[-.34,-.6],[-.24,-.9]].map(([a,b])=>[x+a*s,y+b*s]);cut(g,p,'#3b3d42',{seed:3,amp:.5,shadow:2});cut(g,circ(x+s*.82,y+s*.12,s*.36),f,{seed:4,amp:.6,shadow:0});cut(g,[[x+s*.04,y-s*1.02],[x+s*.22,y-s*1.5],[x+s*.62,y-s*1.58],[x+s*.44,y-s*1.14]],'#6f8f56',{seed:5,amp:.4,shadow:1});},
@@ -51,7 +51,7 @@ function estropear(g,c,m,v,d,y,l,estado){
 export const bajo=function*(g,c,o){
   const {W,H,seed}=c,l=o.local,m=TIPOS_LOCAL[l.marca]||{rotulo:(l.name||'TIENDA').toUpperCase(),fondo:c.col,color:CREAM,tinta:INK,papel:'tabla',toldo:'#5d6f86',nota:'ABIERTO'},y=H-3.4*PX,v={x:W*.09,y:y+66,w:W*.5,h:124},d={x:W*.67,y:y+64,w:W*.23,h:H-y-60},q=l.estado==='quemado',f=x=>q?mix(x,'#2a2423',.62):x,cristal=mix(c.th.tint,'#8fb0b0',.45);
   cut(g,rect(W*.03,y,W*.94,H-y+6,1),f(m.fondo),{seed:seed+2,shadow:4,print:papel(m.papel),printScale:.5,printA:m.lisa?.4:.7});yield;
-  cut(g,rect(v.x-6,v.y-6,v.w+12,v.h+12,1),f(shade(m.color,m.lisa?-.3:-.25)),{seed:seed+3,shadow:2});cut(g,rect(v.x,v.y,v.w,v.h,1),cristal,{seed:seed+4,shadow:0,dots:.12});if(!q){if(m.dentro)m.dentro(g,m.cajero?{...v,w:v.w-36}:v);else {if(m.genero)GENERO[m.genero](g,v.x+18,v.y+v.h-8);cartel(g,v.x+v.w-58,v.y+34,48,66,seed%10,seed);}}yield;
+  cut(g,rect(v.x-6,v.y-6,v.w+12,v.h+12,1),f(shade(m.color,m.lisa?-.3:-.25)),{seed:seed+3,shadow:2});cut(g,rect(v.x,v.y,v.w,v.h,1),cristal,{seed:seed+4,shadow:0,dots:.12});if(!q){if(m.dentro)m.dentro(g,m.cajero?{...v,w:v.w-36}:v);else {if(m.genero&&!(ESCAPARATE[m.genero]&&pegado(g,ESCAPARATE[m.genero],v.x+6,v.y+6,v.w-12,v.h-12,seed+8)))GENERO[m.genero](g,v.x+18,v.y+v.h-8);cartel(g,v.x+v.w-58,v.y+34,48,66,seed%10,seed);}}yield;
   cut(g,rect(d.x-5,d.y-5,d.w+10,d.h+5,1),f(shade(m.color,-.3)),{seed:seed+5,shadow:2});cut(g,rect(d.x,d.y,d.w,d.h,1),m.toldo?f('#5a3f30'):f('#3f4a50'),{seed:seed+6,shadow:0,print:papel(m.toldo?'tabla':'folleto'),printScale:.35,printA:.6});cut(g,rect(d.x+7,d.y+10,d.w-14,m.toldo?66:110,1),mix(cristal,'#3f4a50',q?.8:.2),{seed:seed+7,shadow:0});
   if(m.nota&&!q)label(g,m.nota,d.x+d.w/2,d.y+44,d.w-16,24,{color:CREAM,rot:-.06});if(m.cajero&&!q){const x=v.x+v.w-34;cut(g,rect(x,v.y+40,32,84,1),m.color,{seed:seed+8,shadow:3});cut(g,rect(x+5,v.y+48,22,18,1),'#a9d0c4',{seed:seed+9,shadow:0});cut(g,rect(x+6,v.y+74,20,14,1),CREAM,{seed:seed+10,shadow:0,text:.6,textScale:.3});}yield;
   if(m.toldo){const n=8,b=W*.94/n;for(let i=0;i<n;i++)cut(g,[[W*.03+i*b+3,y+42],[W*.03+(i+1)*b+3,y+41],[W*.03+(i+1)*b,y+74+(i%2)*4],[W*.03+i*b,y+73+(i%2)*3]],f(i%2?CREAM:m.toldo),{seed:seed+i,shadow:4,amp:.8});}

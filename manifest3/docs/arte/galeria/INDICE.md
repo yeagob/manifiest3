@@ -32,13 +32,13 @@ La explicación de cómo funciona lo que se ve, que va en su categoría. Las im�
 | [Capturas de interfaz](interfaz.md) | Capturas de la pantalla de juego: fichas, preguntas y paneles. | en-curso |
 | [Capturas de locales](locales.md) | Un local intacto, con el escaparate roto y ardiendo. | hecho |
 | [Capturas de lugares](lugares.md) | Capturas de cada lugar del recorrido, con lo que ocurre en él. | en-curso |
-| [Capturas de mapas](mapas.md) | Capturas de la ruta real de València, del mapa para marcarla y de las calles que se abren al fondo. | hecho |
+| [Capturas de mapas](mapas.md) | Capturas de rutas reales en València, Madrid y Barcelona, del mapa para marcarla y de las calles que se abren al fondo. | hecho |
 | [Capturas de móvil](movil.md) | Capturas del juego en la pantalla de un móvil. | en-curso |
 | [Galería del multijugador](multijugador.md) | Capturas de convocar, elegir grupo y ver la portada común, en escritorio y en móvil. | en-curso |
 | [Láminas de personajes](personajes.md) | Láminas de cada tipo de personaje, sus cabezas, retratos, objetos, gigantes y vehículos. | en-curso |
 | [Capturas de policía](policia.md) | Capturas de la policía y de las personas infiltradas. | en-curso |
 | [Capturas de prensa y redes](prensa.md) | La cámara de 360 grados, el selfi, las redes, los avisos y la portada con la foto de la partida. | hecho |
-| [Capturas de la progresión](progresion.md) | La primera mani de diez personas paso a paso y el comienzo de las siguientes en móvil. | propuesta |
+| [Capturas de la progresión](progresion.md) | La primera mani de diez personas paso a paso y el comienzo de las siguientes en móvil. | hecho |
 | [Capturas de zonas](zonas.md) | La cabeza, el mapa y la vista general de la mani de diez mil personas. | en-curso |
 
 <!-- arbol:fin -->

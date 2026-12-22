@@ -17,4 +17,6 @@ with open(os.path.join(RAIZ,'src','recortes.js'),'w',encoding='utf8',newline='\n
     for tipo in TIPOS:
         s.write('export const '+tipo.upper()+'={\n')
         for f in sorted(glob.glob(os.path.join(DESTINO,tipo,'*.webp'))):
-            b=open(f,'rb').read();total+=len(b);print(tipo,os.path.basename(f),len(b));s.write("  "+os.path.basename(f)[:-5]+":'
+            b=open(f,'rb').read();total+=len(b);print(tipo,os.path.basename(f),len(b));s.write("  "+os.path.basename(f)[:-5]+":'data:image/webp;base64,"+base64.b64encode(b).decode()+"',\n")
+        s.write('};\n')
+print('total',total)

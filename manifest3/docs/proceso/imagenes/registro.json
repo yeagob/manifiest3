@@ -5272,4 +5272,528 @@
    "capturas/zonas/cabeza.jpg"
   ]
  },
- 
+ "2026-12-22-2302-muros-y-carteles-reales-en-la-ciudad/avenida.jpg": {
+  "sha": "4c283f052d1e7c2b1811b99de968a7f5e32433d1",
+  "fecha": "2026-12-22T22:03:56.071Z"
+ },
+ "2026-12-22-2302-muros-y-carteles-reales-en-la-ciudad/bancos.jpg": {
+  "sha": "f377921d99bdbcf38c452ef726ffcf766ebf07ba",
+  "fecha": "2026-12-22T22:01:07.538Z"
+ },
+ "2026-12-22-2302-muros-y-carteles-reales-en-la-ciudad/callejones.jpg": {
+  "sha": "01ed1529b1c38e112f87f3b51b4faef0ede1c5b5",
+  "fecha": "2026-12-22T22:03:57.219Z"
+ },
+ "2026-12-22-2302-muros-y-carteles-reales-en-la-ciudad/ciudad-atacados.jpg": {
+  "sha": "bf6064962ab2f4d69e208f4a073cf505a7986e75",
+  "fecha": "2026-12-22T22:04:48.767Z",
+  "publicada": [
+   "capturas/ciudad/atacados.jpg"
+  ]
+ },
+ "2026-12-22-2302-muros-y-carteles-reales-en-la-ciudad/ciudad-avenida.jpg": {
+  "sha": "77c7abe55bd97c22285de83241e2d50e221700ff",
+  "fecha": "2026-12-22T22:05:05.037Z",
+  "publicada": [
+   "capturas/ciudad/avenida.jpg"
+  ]
+ },
+ "2026-12-22-2302-muros-y-carteles-reales-en-la-ciudad/ciudad-bancos.jpg": {
+  "sha": "cb0380d782a68077240d2ef1877e5c76b6577c41",
+  "fecha": "2026-12-22T22:04:58.381Z",
+  "publicada": [
+   "capturas/ciudad/bancos.jpg"
+  ]
+ },
+ "2026-12-22-2302-muros-y-carteles-reales-en-la-ciudad/ciudad-callejones.jpg": {
+  "sha": "3ad61c9996d727447691dab6595115fef93b095f",
+  "fecha": "2026-12-22T22:05:05.974Z",
+  "publicada": [
+   "capturas/ciudad/callejones.jpg"
+  ]
+ },
+ "2026-12-22-2302-muros-y-carteles-reales-en-la-ciudad/ciudad-comercios.jpg": {
+  "sha": "92e7a148d74c634b5dfb05e1f0b0dae18c6de5e2",
+  "fecha": "2026-12-22T22:04:57.936Z",
+  "publicada": [
+   "capturas/ciudad/comercios.jpg"
+  ]
+ },
+ "2026-12-22-2302-muros-y-carteles-reales-en-la-ciudad/ciudad-cruce.jpg": {
+  "sha": "9fcca860494ba619e0dc49b6e45fc7f65b7a5e2c",
+  "fecha": "2026-12-22T22:05:02.396Z",
+  "publicada": [
+   "capturas/ciudad/cruce.jpg"
+  ]
+ },
+ "2026-12-22-2302-muros-y-carteles-reales-en-la-ciudad/ciudad-disturbio.jpg": {
+  "sha": "9b0602cc10af560daec6bd1d522c80de7181962b",
+  "fecha": "2026-12-22T22:05:01.483Z",
+  "publicada": [
+   "capturas/ciudad/disturbio.jpg"
+  ]
+ },
+ "2026-12-22-2302-muros-y-carteles-reales-en-la-ciudad/ciudad-fachadas.jpg": {
+  "sha": "eb4075b1e83c00a753951eeb46aa1e7af8e03172",
+  "fecha": "2026-12-22T22:04:49.399Z",
+  "publicada": [
+   "capturas/ciudad/fachadas.jpg"
+  ]
+ },
+ "2026-12-22-2302-muros-y-carteles-reales-en-la-ciudad/ciudad-gente-artistas.jpg": {
+  "sha": "481bae2ad6db59b657c703909e42541719fc0033",
+  "fecha": "2026-12-22T22:05:58.329Z",
+  "publicada": [
+   "capturas/ciudad/gente-artistas.jpg"
+  ]
+ },
+ "2026-12-22-2302-muros-y-carteles-reales-en-la-ciudad/ciudad-gente-batucada.jpg": {
+  "sha": "bce3fb8669668f186f869c5b07841a5482441a17",
+  "fecha": "2026-12-22T22:05:57.636Z",
+  "publicada": [
+   "capturas/ciudad/gente-batucada.jpg"
+  ]
+ },
+ "2026-12-22-2302-muros-y-carteles-reales-en-la-ciudad/ciudad-gente-cabeza.jpg": {
+  "sha": "cf2db488a7cdfd74dd6edcfac23e9a7e21e26e0b",
+  "fecha": "2026-12-22T22:05:57.399Z",
+  "publicada": [
+   "capturas/ciudad/gente-cabeza.jpg"
+  ]
+ },
+ "2026-12-22-2302-muros-y-carteles-reales-en-la-ciudad/ciudad-gente-calle.jpg": {
+  "sha": "c3bafef7e04c9de9a86a2d9308c42f5798297080",
+  "fecha": "2026-12-22T22:06:00.192Z",
+  "publicada": [
+   "capturas/ciudad/gente-calle.jpg"
+  ]
+ },
+ "2026-12-22-2302-muros-y-carteles-reales-en-la-ciudad/ciudad-gente-cola.jpg": {
+  "sha": "d9c30c5187cb937b1a9ba05915ca0bca3368faa8",
+  "fecha": "2026-12-22T22:05:59.726Z",
+  "publicada": [
+   "capturas/ciudad/gente-cola.jpg"
+  ]
+ },
+ "2026-12-22-2302-muros-y-carteles-reales-en-la-ciudad/ciudad-gente-familias.jpg": {
+  "sha": "84a5a0c27704948aff74baf1bc7214f39c8ddb16",
+  "fecha": "2026-12-22T22:05:57.868Z",
+  "publicada": [
+   "capturas/ciudad/gente-familias.jpg"
+  ]
+ },
+ "2026-12-22-2302-muros-y-carteles-reales-en-la-ciudad/ciudad-gente-gigantes.jpg": {
+  "sha": "d56ec51ca2982581ccfa0cfaf87d7b1c30bebc4d",
+  "fecha": "2026-12-22T22:06:00.959Z",
+  "publicada": [
+   "capturas/ciudad/gente-gigantes.jpg"
+  ]
+ },
+ "2026-12-22-2302-muros-y-carteles-reales-en-la-ciudad/ciudad-gente-instituto.jpg": {
+  "sha": "e89be2395328c5bd2f0d20c2fc4a16ec0dba2a53",
+  "fecha": "2026-12-22T22:05:58.799Z",
+  "publicada": [
+   "capturas/ciudad/gente-instituto.jpg"
+  ]
+ },
+ "2026-12-22-2302-muros-y-carteles-reales-en-la-ciudad/ciudad-gente-maestros.jpg": {
+  "sha": "d39382fc701fbc47e46180e9d9457c0b79e3fb82",
+  "fecha": "2026-12-22T22:05:59.031Z",
+  "publicada": [
+   "capturas/ciudad/gente-maestros.jpg"
+  ]
+ },
+ "2026-12-22-2302-muros-y-carteles-reales-en-la-ciudad/ciudad-gente-mani.jpg": {
+  "sha": "9778474f40eb08c23512b81b7b048d26fefda3ee",
+  "fecha": "2026-12-22T22:06:01.393Z",
+  "publicada": [
+   "capturas/ciudad/gente-mani.jpg"
+  ]
+ },
+ "2026-12-22-2302-muros-y-carteles-reales-en-la-ciudad/ciudad-gente-policia.jpg": {
+  "sha": "dcbac1f649c322d9728af5eafd7c3f246127cd41",
+  "fecha": "2026-12-22T22:06:00.424Z",
+  "publicada": [
+   "capturas/ciudad/gente-policia.jpg"
+  ]
+ },
+ "2026-12-22-2302-muros-y-carteles-reales-en-la-ciudad/ciudad-gente-prensa.jpg": {
+  "sha": "6f2d1a8e08c65b9c68a76753d25adfe273c737a6",
+  "fecha": "2026-12-22T22:05:59.961Z",
+  "publicada": [
+   "capturas/ciudad/gente-prensa.jpg"
+  ]
+ },
+ "2026-12-22-2302-muros-y-carteles-reales-en-la-ciudad/ciudad-gente-seguidores.jpg": {
+  "sha": "7abbe269e69a231589104fae8ec16f2e62b8774d",
+  "fecha": "2026-12-22T22:05:59.496Z",
+  "publicada": [
+   "capturas/ciudad/gente-seguidores.jpg"
+  ]
+ },
+ "2026-12-22-2302-muros-y-carteles-reales-en-la-ciudad/ciudad-gente-selfie.jpg": {
+  "sha": "b204cf978bab00c4cb4b658bf226ca36c1820c0b",
+  "fecha": "2026-12-22T22:06:01.621Z",
+  "publicada": [
+   "capturas/ciudad/gente-selfie.jpg"
+  ]
+ },
+ "2026-12-22-2302-muros-y-carteles-reales-en-la-ciudad/ciudad-gente-sindicato.jpg": {
+  "sha": "cebedc87fad3b581a353dd8a7e939501b42f58d0",
+  "fecha": "2026-12-22T22:05:58.568Z",
+  "publicada": [
+   "capturas/ciudad/gente-sindicato.jpg"
+  ]
+ },
+ "2026-12-22-2302-muros-y-carteles-reales-en-la-ciudad/ciudad-gente-tapados.jpg": {
+  "sha": "b9b424c1d66aa43a645a614f91ba54e4b6661d0b",
+  "fecha": "2026-12-22T22:05:59.263Z",
+  "publicada": [
+   "capturas/ciudad/gente-tapados.jpg"
+  ]
+ },
+ "2026-12-22-2302-muros-y-carteles-reales-en-la-ciudad/ciudad-gente-vecindario.jpg": {
+  "sha": "a94588b0723ab8529dbf35fb6745105cc9ed60ea",
+  "fecha": "2026-12-22T22:05:58.099Z",
+  "publicada": [
+   "capturas/ciudad/gente-vecindario.jpg"
+  ]
+ },
+ "2026-12-22-2302-muros-y-carteles-reales-en-la-ciudad/ciudad-gente-vehiculos.jpg": {
+  "sha": "e13ab2ec32f65946b2761651550799ed68fe2ae9",
+  "fecha": "2026-12-22T22:06:00.657Z",
+  "publicada": [
+   "capturas/ciudad/gente-vehiculos.jpg"
+  ]
+ },
+ "2026-12-22-2302-muros-y-carteles-reales-en-la-ciudad/ciudad-imprenta.jpg": {
+  "sha": "e9550c9b7f6c9545a242da0ab035de7d7a86b063",
+  "fecha": "2026-12-22T22:05:09.451Z",
+  "publicada": [
+   "capturas/ciudad/imprenta.jpg"
+  ]
+ },
+ "2026-12-22-2302-muros-y-carteles-reales-en-la-ciudad/ciudad-instituto.jpg": {
+  "sha": "7eb2cb4c2b4bb4397f035a5acfe676bc8a429f18",
+  "fecha": "2026-12-22T22:05:08.327Z",
+  "publicada": [
+   "capturas/ciudad/instituto.jpg"
+  ]
+ },
+ "2026-12-22-2302-muros-y-carteles-reales-en-la-ciudad/ciudad-locales.jpg": {
+  "sha": "f4a16b34023c02fd658fba27a54abaa78d17ee12",
+  "fecha": "2026-12-22T22:04:48.445Z",
+  "publicada": [
+   "capturas/ciudad/locales.jpg"
+  ]
+ },
+ "2026-12-22-2302-muros-y-carteles-reales-en-la-ciudad/ciudad-lugares.jpg": {
+  "sha": "3c521d8ea70e3410c2b057be31c9d396be7e17a8",
+  "fecha": "2026-12-22T22:04:49.961Z",
+  "publicada": [
+   "capturas/ciudad/lugares.jpg"
+  ]
+ },
+ "2026-12-22-2302-muros-y-carteles-reales-en-la-ciudad/ciudad-mercado.jpg": {
+  "sha": "483eea8e76fba2a566e5abc3a44fdf9d621962d0",
+  "fecha": "2026-12-22T22:05:02.768Z",
+  "publicada": [
+   "capturas/ciudad/mercado.jpg"
+  ]
+ },
+ "2026-12-22-2302-muros-y-carteles-reales-en-la-ciudad/ciudad-ministerio.jpg": {
+  "sha": "983e579192113f7733628ade149195671702190e",
+  "fecha": "2026-12-22T22:05:12.252Z",
+  "publicada": [
+   "capturas/ciudad/ministerio.jpg"
+  ]
+ },
+ "2026-12-22-2302-muros-y-carteles-reales-en-la-ciudad/ciudad-multinacionales.jpg": {
+  "sha": "12e0d800e354e5158d48d325dcb20c6ec277133e",
+  "fecha": "2026-12-22T22:04:58.987Z",
+  "publicada": [
+   "capturas/ciudad/multinacionales.jpg"
+  ]
+ },
+ "2026-12-22-2302-muros-y-carteles-reales-en-la-ciudad/ciudad-solar.jpg": {
+  "sha": "86c01d296efa044d0749d76ac21e0f8062507497",
+  "fecha": "2026-12-22T22:05:11.246Z",
+  "publicada": [
+   "capturas/ciudad/solar.jpg"
+  ]
+ },
+ "2026-12-22-2302-muros-y-carteles-reales-en-la-ciudad/ciudad-solaria.jpg": {
+  "sha": "64edd5b24ae38f7d4f508686f885f9fb02165f07",
+  "fecha": "2026-12-22T22:05:06.241Z",
+  "publicada": [
+   "capturas/ciudad/solaria.jpg"
+  ]
+ },
+ "2026-12-22-2302-muros-y-carteles-reales-en-la-ciudad/ciudad-vila.jpg": {
+  "sha": "915261401e9594e663806870c090c26d46738f36",
+  "fecha": "2026-12-22T22:05:09.287Z",
+  "publicada": [
+   "capturas/ciudad/vila.jpg"
+  ]
+ },
+ "2026-12-22-2302-muros-y-carteles-reales-en-la-ciudad/disturbio.jpg": {
+  "sha": "f80e1b014a80e33a92c5778fde756e7d220ab842",
+  "fecha": "2026-12-22T22:01:09.760Z"
+ },
+ "2026-12-22-2302-muros-y-carteles-reales-en-la-ciudad/imprenta.jpg": {
+  "sha": "8d7c7faeb301409e8e2426d68aec54db98409fa2",
+  "fecha": "2026-12-22T22:01:17.341Z"
+ },
+ "2026-12-22-2302-muros-y-carteles-reales-en-la-ciudad/instituto.jpg": {
+  "sha": "dfbbaf364c1fb28ca570674a8ceecd3a1c10fa82",
+  "fecha": "2026-12-22T22:01:15.693Z"
+ },
+ "2026-12-22-2302-muros-y-carteles-reales-en-la-ciudad/locales.jpg": {
+  "sha": "0cc77c18a0dac84d1d6ebe9c481257c7176bf0dd",
+  "fecha": "2026-12-22T22:03:45.215Z"
+ },
+ "2026-12-22-2302-muros-y-carteles-reales-en-la-ciudad/lugares.jpg": {
+  "sha": "27effd1f367e067285b0934be5509f5e14dddc99",
+  "fecha": "2026-12-22T22:01:00.195Z"
+ },
+ "2026-12-22-2302-muros-y-carteles-reales-en-la-ciudad/ministerio.jpg": {
+  "sha": "96858a7faa09c5da0ef18b733b663803fa620981",
+  "fecha": "2026-12-22T22:01:19.602Z"
+ },
+ "2026-12-22-2302-muros-y-carteles-reales-en-la-ciudad/multinacionales.jpg": {
+  "sha": "ae1c9025ad96aab2f1e2d5fc4281ae790e3e13c0",
+  "fecha": "2026-12-22T22:01:08.178Z"
+ },
+ "2026-12-22-2302-muros-y-carteles-reales-en-la-ciudad/solaria.jpg": {
+  "sha": "19f3517ab1fd784a11fabe3fbb30a834adadc95a",
+  "fecha": "2026-12-22T22:01:14.440Z"
+ },
+ "2026-12-22-2302-muros-y-carteles-reales-en-la-ciudad/vila.jpg": {
+  "sha": "ab759328a71fae1833bd11f1113e55cc953c118c",
+  "fecha": "2026-12-22T22:01:16.962Z"
+ },
+ "2026-12-22-2303-primera-mani-de-cuatro-gatos/progresion-andar.jpg": {
+  "sha": "128aa30e1ef59182d6b6b6ea9f986a2d75ae41d2",
+  "fecha": "2026-12-22T22:02:50.991Z",
+  "publicada": [
+   "capturas/progresion/andar.jpg"
+  ]
+ },
+ "2026-12-22-2303-primera-mani-de-cuatro-gatos/progresion-bailar.jpg": {
+  "sha": "bf7f45d1e98a83efdbfa9a5fd0c74bb91e8e7bbd",
+  "fecha": "2026-12-22T22:02:51.054Z",
+  "publicada": [
+   "capturas/progresion/bailar.jpg"
+  ]
+ },
+ "2026-12-22-2303-primera-mani-de-cuatro-gatos/progresion-final.jpg": {
+  "sha": "1cfff732b2f000109d35056490cc046aa5c482e7",
+  "fecha": "2026-12-22T22:02:51.076Z",
+  "publicada": [
+   "capturas/progresion/final.jpg"
+  ]
+ },
+ "2026-12-22-2303-primera-mani-de-cuatro-gatos/progresion-llevar.jpg": {
+  "sha": "3812a4b43ed8274c38e70f2bb96f1199067e21c9",
+  "fecha": "2026-12-22T22:02:51.033Z",
+  "publicada": [
+   "capturas/progresion/llevar.jpg"
+  ]
+ },
+ "2026-12-22-2303-primera-mani-de-cuatro-gatos/progresion-misiones.jpg": {
+  "sha": "efc0966f1127d868486dcc7641ae19e09b005578",
+  "fecha": "2026-12-22T22:02:51.097Z",
+  "publicada": [
+   "capturas/progresion/misiones.jpg"
+  ]
+ },
+ "2026-12-22-2303-primera-mani-de-cuatro-gatos/progresion-movil-compas.jpg": {
+  "sha": "137bd934e4552fa8eec9ee650a75568f5bd26d75",
+  "fecha": "2026-12-22T22:02:51.161Z",
+  "publicada": [
+   "capturas/progresion/movil-compas.jpg"
+  ]
+ },
+ "2026-12-22-2303-primera-mani-de-cuatro-gatos/progresion-movil-cordon.jpg": {
+  "sha": "585e4e5c1f89305234ca947e666d428b9f68681e",
+  "fecha": "2026-12-22T22:02:51.182Z",
+  "publicada": [
+   "capturas/progresion/movil-cordon.jpg"
+  ]
+ },
+ "2026-12-22-2303-primera-mani-de-cuatro-gatos/progresion-movil-inicio.jpg": {
+  "sha": "50fe13965661926e9c26a21ce0b513f0f7b62fd4",
+  "fecha": "2026-12-22T22:02:51.120Z",
+  "publicada": [
+   "capturas/progresion/movil-inicio.jpg"
+  ]
+ },
+ "2026-12-22-2303-primera-mani-de-cuatro-gatos/progresion-movil-papel.jpg": {
+  "sha": "f4a054f2d3ffc802b5046fcef614b6c445905904",
+  "fecha": "2026-12-22T22:02:51.140Z",
+  "publicada": [
+   "capturas/progresion/movil-papel.jpg"
+  ]
+ },
+ "2026-12-22-2303-primera-mani-de-cuatro-gatos/progresion-pedir.jpg": {
+  "sha": "ce0fb2556ba8bd0014301d3feeefb5a8f1ce8dbb",
+  "fecha": "2026-12-22T22:02:51.012Z",
+  "publicada": [
+   "capturas/progresion/pedir.jpg"
+  ]
+ },
+ "2026-12-22-2306-madrid-y-barcelona/editor-diez-mil.jpg": {
+  "sha": "8ba83df45b74d41b4c0aa6178f51aef20abcfed3",
+  "fecha": "2026-12-22T22:05:42.690Z",
+  "publicada": [
+   "capturas/editor/diez-mil.jpg"
+  ]
+ },
+ "2026-12-22-2306-madrid-y-barcelona/editor-jugando-ruta-real.jpg": {
+  "sha": "d396bb475dd79eebd231ad8df46bf59d44769693",
+  "fecha": "2026-12-22T22:07:34.913Z",
+  "publicada": [
+   "capturas/editor/jugando-ruta-real.jpg"
+  ]
+ },
+ "2026-12-22-2306-madrid-y-barcelona/editor-jugando.jpg": {
+  "sha": "eb9556a3ea364bdfefe32fd500374e75e35a5a7e",
+  "fecha": "2026-12-22T22:07:29.039Z",
+  "publicada": [
+   "capturas/editor/jugando.jpg"
+  ]
+ },
+ "2026-12-22-2306-madrid-y-barcelona/editor-movil-ruta-real.jpg": {
+  "sha": "61770807a95442b31488bab703799590c522daf7",
+  "fecha": "2026-12-22T22:05:37.169Z",
+  "publicada": [
+   "capturas/editor/movil-ruta-real.jpg"
+  ]
+ },
+ "2026-12-22-2306-madrid-y-barcelona/editor-ruta-real.jpg": {
+  "sha": "e78df5080fde230d7509cc10061b83548855284a",
+  "fecha": "2026-12-22T22:05:36.661Z",
+  "publicada": [
+   "capturas/editor/ruta-real.jpg"
+  ]
+ },
+ "2026-12-22-2306-madrid-y-barcelona/mapas-calle-al-fondo-barcelona-2.jpg": {
+  "sha": "ca9b6514d29a6731a6adaa181b776e487253610d",
+  "fecha": "2026-12-22T22:06:56.852Z",
+  "publicada": [
+   "capturas/mapas/calle-al-fondo-barcelona.jpg"
+  ]
+ },
+ "2026-12-22-2306-madrid-y-barcelona/mapas-calle-al-fondo-barcelona.jpg": {
+  "sha": "b960259501e9e7969c638abdcb1bb1cd1778a43b",
+  "fecha": "2026-12-22T22:05:52.577Z",
+  "publicada": [
+   "capturas/mapas/calle-al-fondo-barcelona.jpg"
+  ]
+ },
+ "2026-12-22-2306-madrid-y-barcelona/mapas-calle-al-fondo-colon.jpg": {
+  "sha": "eea7b7c1b8269987592006b80dbdcfcf668cc810",
+  "fecha": "2026-12-22T22:05:46.946Z",
+  "publicada": [
+   "capturas/mapas/calle-al-fondo-colon.jpg"
+  ]
+ },
+ "2026-12-22-2306-madrid-y-barcelona/mapas-calle-al-fondo-madrid-2.jpg": {
+  "sha": "eeca71c63526e7ab151062a795deff2c81ddb8e4",
+  "fecha": "2026-12-22T22:06:47.835Z",
+  "publicada": [
+   "capturas/mapas/calle-al-fondo-madrid.jpg"
+  ]
+ },
+ "2026-12-22-2306-madrid-y-barcelona/mapas-calle-al-fondo-madrid.jpg": {
+  "sha": "6a9e570172e6014cb65bb101f406bccdcb3709e1",
+  "fecha": "2026-12-22T22:05:43.326Z",
+  "publicada": [
+   "capturas/mapas/calle-al-fondo-madrid.jpg"
+  ]
+ },
+ "2026-12-22-2306-madrid-y-barcelona/mapas-calle-al-fondo-mercado.jpg": {
+  "sha": "116fe9ed1766942bea859a282b401d3d0ec74ba2",
+  "fecha": "2026-12-22T22:05:44.571Z",
+  "publicada": [
+   "capturas/mapas/calle-al-fondo-mercado.jpg"
+  ]
+ },
+ "2026-12-22-2306-madrid-y-barcelona/mapas-calle-al-fondo-xativa.jpg": {
+  "sha": "718b9442faf8962e73122b6fd6c63fcf961123fc",
+  "fecha": "2026-12-22T22:05:42.277Z",
+  "publicada": [
+   "capturas/mapas/calle-al-fondo-xativa.jpg"
+  ]
+ },
+ "2026-12-22-2306-madrid-y-barcelona/mapas-editor-barcelona-movil.jpg": {
+  "sha": "a2b4eab0f028b1e10892afe2afa7bd10cbbc033a",
+  "fecha": "2026-12-22T22:05:47.001Z",
+  "publicada": [
+   "capturas/mapas/editor-barcelona-movil.jpg"
+  ]
+ },
+ "2026-12-22-2306-madrid-y-barcelona/mapas-editor-barcelona.jpg": {
+  "sha": "02ae837a1f9d76fe9f1723ad1aad20c15c746df3",
+  "fecha": "2026-12-22T22:05:46.601Z",
+  "publicada": [
+   "capturas/mapas/editor-barcelona.jpg"
+  ]
+ },
+ "2026-12-22-2306-madrid-y-barcelona/mapas-editor-madrid-2.jpg": {
+  "sha": "0ecabfbacd39455cb07aad4dfcc56edf897bf87f",
+  "fecha": "2026-12-22T22:06:41.304Z",
+  "publicada": [
+   "capturas/mapas/editor-madrid.jpg"
+  ]
+ },
+ "2026-12-22-2306-madrid-y-barcelona/mapas-editor-madrid-movil-2.jpg": {
+  "sha": "2de558f2b04bba9659db4fa12f28dada80782f29",
+  "fecha": "2026-12-22T22:06:41.699Z",
+  "publicada": [
+   "capturas/mapas/editor-madrid-movil.jpg"
+  ]
+ },
+ "2026-12-22-2306-madrid-y-barcelona/mapas-editor-madrid-movil.jpg": {
+  "sha": "6ffc44a7e27b2bb61ab9ad8eaecb094b7fdae5f8",
+  "fecha": "2026-12-22T22:05:35.585Z",
+  "publicada": [
+   "capturas/mapas/editor-madrid-movil.jpg"
+  ]
+ },
+ "2026-12-22-2306-madrid-y-barcelona/mapas-editor-madrid.jpg": {
+  "sha": "ef7e3defbdbaa5a2bc5e7eb56a36ff773fa80120",
+  "fecha": "2026-12-22T22:05:35.127Z",
+  "publicada": [
+   "capturas/mapas/editor-madrid.jpg"
+  ]
+ },
+ "2026-12-22-2306-madrid-y-barcelona/mapas-marcar-la-ruta-movil.jpg": {
+  "sha": "8b3539f36597cdc7eaeae24996322b68b51bc27e",
+  "fecha": "2026-12-22T22:05:36.167Z",
+  "publicada": [
+   "capturas/mapas/marcar-la-ruta-movil.jpg"
+  ]
+ },
+ "2026-12-22-2306-madrid-y-barcelona/mapas-marcar-la-ruta.jpg": {
+  "sha": "e2c1389a2b27a081d4966fef4356e31809e4fb2f",
+  "fecha": "2026-12-22T22:05:35.206Z",
+  "publicada": [
+   "capturas/mapas/marcar-la-ruta.jpg"
+  ]
+ },
+ "2026-12-22-2306-madrid-y-barcelona/mapas-ruta-de-barcelona.jpg": {
+  "sha": "fceb09f4e573b54d09a733fd4fc6cc8a2bdabe90",
+  "fecha": "2026-12-22T22:05:52.972Z",
+  "publicada": [
+   "capturas/mapas/ruta-de-barcelona.jpg"
+  ]
+ },
+ "2026-12-22-2306-madrid-y-barcelona/mapas-ruta-de-madrid.jpg": {
+  "sha": "f2c20372adc8739f4c20f740cfacd85cbc685aca",
+  "fecha": "2026-12-22T22:05:43.729Z",
+  "publicada": [
+   "capturas/mapas/ruta-de-madrid.jpg"
+  ]
+ }
+}

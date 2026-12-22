@@ -9,10 +9,10 @@ Todas las órdenes se ejecutan desde `D:\Projects\Manifiest 2\manifest3`. El có
 
 ## Añadir una ciudad
 
-1. Busca el lugar en openstreetmap.org y anota los cuatro bordes en grados. Kilómetro y medio de lado basta: cada ciudad pesa entre 20 y 60 KB dentro del juego.
+1. Busca el lugar en openstreetmap.org y anota los cuatro bordes en grados. Kilómetro y medio de lado basta: cada ciudad pesa entre 20 y 75 KB dentro del juego.
 2. Añádela a `mapas/ciudades.json` con `nombre`, `sur`, `oeste`, `norte` y `este`. El nombre, como lo escriben allí.
 3. Ejecuta `node mapas/traer.mjs <id>` una sola vez. Crea `src/ciudad-<id>.js`. Si el servidor falla, espera unos minutos y repite, sin bucles seguidos. `OVERPASS` permite indicar otro servidor.
-4. Impórtala en `src/ciudades.js` y añádela a `CIUDADES`.
+4. Impórtala en `src/ciudades.js` y añádela a `CIUDADES`. Con eso aparece en el editor.
 5. `node --test tests/mapas.test.js` prueba rutas al azar en todas las ciudades.
 
 ## Marcar una ruta para una misión
@@ -36,6 +36,6 @@ Todas las órdenes se ejecutan desde `D:\Projects\Manifiest 2\manifest3`. El có
 ## Comprobar
 
 1. `node --test tests/mapas.test.js`.
-2. `node qa/mapas.mjs plano` y `node qa/mapas.mjs escena`, que se pueden lanzar a la vez. Rehacen las capturas de `docs/capturas/mapas`.
+2. `node qa/mapas.mjs plano`, `node qa/mapas.mjs escena` y `node qa/mapas.mjs ciudades`, que se pueden lanzar a la vez. Rehacen las capturas de `docs/capturas/mapas`.
 3. Mira las capturas: la ruta sigue calles y las calles se abren al fondo.
 4. Documenta con la skill `documentacion`.

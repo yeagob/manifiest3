@@ -12,7 +12,14 @@ Cómo funciona: `manifest3/docs/arte/ciudad/edificios.md`. De qué está hecho: 
 1. Añádelo a `HACER`, en `src/papeles.js`: una función que dibuja un azulejo de 512 píxeles que se repite sin costuras.
 2. Dibújalo claro y con tinta oscura, porque multiplica el color de debajo.
 3. Míralo con `node qa/ciudad.mjs papeles qa/ciudad` y apunta en `papeles.md` qué es y por qué se usa donde se usa.
-4. Una foto o un cartel real solo entra si es libre para un juego publicado. Anota autor, fuente y licencia en `papeles.md`.
+4. Si lo que quieres es una foto, sigue «Un recorte de foto».
+
+## Un recorte de foto
+
+1. Para generarlo: `node qa/generar.mjs gemini-nano-banana-3 <salida> "<texto>"`. Lee la clave de `GEMINI_KEY`, en `.env`, y cada imagen cuesta dinero. Pide una hoja de 3 por 3 con separación blanca y sin letras ni marcas, y córtala con `python -I qa/trocear.py <hoja> <carpeta> <nueve nombres>`; un `-` descarta la celda.
+2. Deja los originales fuera del proyecto, en carpetas `muros`, `carteles`, `revista` y `anuncios`, y ejecuta `python -I qa/recortes.py <carpeta de originales>`. Reduce, guarda en `recortes/` y rehace `src/recortes.js`. El total debe quedar cerca de 100 KB.
+3. Úsalo con `pegote` (trozo de muro), `pegado` (foto entera) o en la lista `fotos` de una fachada. `foto(nombre)` puede no existir todavía: ten siempre un papel de reserva.
+4. Una foto o un cartel ajeno solo entra si es libre para un juego publicado. Anota autor, fuente y licencia en `papeles.md`.
 
 ## Un tipo de fachada
 

@@ -50,7 +50,7 @@ La multitud de fondo añade bloques de otros barrios hasta rondar las diez mil p
 - Los objetos, los muros y los bloques que esperan se recolocan en proporción al nuevo largo. Los objetos y los muros se apartan además de las calles que se abren, para no taparlas.
 - «Dejar de usar el mapa» conserva los tramos y vuelve a dejar cambiarlos a mano, ya sin las calles reales.
 
-Las ciudades van dentro del juego y no hace falta conexión. Ahora solo está València.
+Las ciudades van dentro del juego y no hace falta conexión. Están València, Madrid y Barcelona, y se cambia de una a otra en el propio plano. Al cambiar, la mani conserva la ruta anterior hasta que se marcan dos puntos nuevos.
 
 ## Un grupo por persona
 
