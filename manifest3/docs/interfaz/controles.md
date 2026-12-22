@@ -31,7 +31,7 @@ Se selecciona y se maneja a una sola persona. Todo lo que hace el ratón se pued
 | Caminar | Tocar el suelo | Clic en el suelo |
 | Correr | Tocar dos veces el suelo | Doble clic |
 | Ver quién es alguien | Tocarle | Pasar por encima, o clic para tener sus botones |
-| Llevar a alguien de tu grupo | Tocarle dos veces, o «Llevar» | Doble clic, o «Llevar» |
+| Llevar a alguien de tu grupo | Tocarle dos veces, o «Manejar a…» | Doble clic, o «Manejar a…» |
 | Mirar otra parte de la calle | Arrastrar | Arrastrar |
 | Acercar o alejar | Pellizcar | Rueda |
 | Dar algo a alguien de tu gente | Arrastrar el objeto desde la tarjeta hasta esa persona, y confirmarlo | Igual |

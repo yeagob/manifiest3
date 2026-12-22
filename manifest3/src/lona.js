@@ -5,7 +5,7 @@ export const FILO=.35;
 const BORDE=.7,PASO=.42;
 export const lonaX=(b,y)=>b.x+.05+(ALTO[1]-y)/(ALTO[1]-ALTO[0])*1.75;
 export const delante=(b,p)=>p.x>lonaX(b,Math.max(p.y,BORDE));
-export const puesto=(b,lado)=>{const y=lado?5.5:.85;return [lonaX(b,y)-.2,y];};
+export const puesto=(b,lado)=>{const y=lado?5.5:.85;return [lonaX(b,y)-.53,y];};
 export function rodeo(p,x,y,b){
   if(!b||!b.on||delante(b,p)===delante(b,{x,y}))return [x,y];
   const c=lonaX(b,BORDE);if(p.y<BORDE-.1)return [x>p.x?c+1:c-1,PASO];

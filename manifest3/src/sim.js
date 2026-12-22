@@ -291,7 +291,7 @@ function peopleStep(s,input,dt){
       else if(p===a)acompana(s,p,b,dt);
     } else if(p.ord==='sigue'){
       const q=byIdMap.get(s.ctrl),k=pandilla(p).indexOf(p.id);if(q){const tx=q.x-(.75+Math.floor(k/2)*.7)*q.dir,ty=clamp(q.y+(k%2?.65:-.6),Y0,Y1),d=Math.hypot(tx-p.x,ty-p.y);if(d>.4)ir(p,tx,ty,Math.min(5.3,1.2+d*1.5));else p.dir=q.dir;}
-    } else if(b&&!p.stay){
+    } else if(b&&!p.stay&&(s.talk?.id!==p.id||sitios?.includes(p.id))){
       let tx=b.x-p.sx*(b.len/b.full),ty=p.sy;
       if(b.aside){ty=.42+p.sy*.07;tx+=(p.sy-3)*.35;}
       const sh=b.act&&s.shows.find(q=>q.b===b.id&&q.k!=='gigantes');

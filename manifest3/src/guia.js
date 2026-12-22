@@ -11,7 +11,7 @@ export const GUIAS={
   gatos:{
     andar:G('Pulsa en el suelo, junto a Mónica. También se camina con A, D, W y S.','Toca el suelo, junto a Mónica.',[],()=>'monica'),
     hablar:G('Pulsa el botón «Hablar» o la tecla E.','Toca el botón «Hablar».',['hablar'],()=>'monica'),
-    llevar:G('Mónica ha venido contigo: puedes ser cualquiera de las dos. Pulsa sobre ella y elige «Llevar», o usa la tecla Q.','Mónica ha venido contigo: puedes ser cualquiera de las dos. Tócala y elige «Llevar».',['llevar:'],s=>s.ctrl==='monica'?'eli':'monica'),
+    llevar:G('Mónica ha venido contigo: puedes ser cualquiera de las dos. Pulsa sobre ella y elige «Manejar a Mónica», o usa la tecla Q.','Mónica ha venido contigo: puedes ser cualquiera de las dos. Tócala y elige «Manejar a Mónica».',['llevar:'],s=>s.ctrl==='monica'?'eli':'monica'),
     vamos:VAMOS,
     llegar:G('Caminas con los demás sin pulsar nada. Arrastra la calle para mirar alrededor.','Caminas con los demás sin tocar nada. Arrastra la calle con el dedo para mirar alrededor.'),
     cantar:G('Pulsa «Pedir» y elige qué vais a cantar.','Toca «Pedir» y elige qué vais a cantar.',['pedir','grito:consigna']),
@@ -27,17 +27,17 @@ export const GUIAS={
   papel:{
     cartel:G('Camina hasta la fachada y pulsa «Pegar un cartel».','Camina hasta la fachada y toca «Pegar un cartel».',['hacer:cartel'],lleva('cartel')),
     pasar:G('Arrastra un objeto de tu tarjeta hasta alguien que tengas al lado.','Arrastra un objeto de tu tarjeta hasta alguien que tengas al lado.',['obj:']),
-    pintada:G('Lleva a quien tenga un espray hasta la fachada.','Lleva a quien tenga un espray hasta la fachada.',['hacer:pintada','hacer:mural'],lleva('spray')),
-    panfletos:G('Lleva a quien tenga panfletos hasta la gente de la acera.','Lleva a quien tenga panfletos hasta la gente de la acera.',['hacer:panfletos'],lleva('panfleto'))
+    pintada:G('Maneja a quien tenga un espray y camina hasta la fachada.','Maneja a quien tenga un espray y camina hasta la fachada.',['hacer:pintada','hacer:mural'],lleva('spray')),
+    panfletos:G('Maneja a quien tenga panfletos y acércate a la gente de la acera.','Maneja a quien tenga panfletos y acércate a la gente de la acera.',['hacer:panfletos'],lleva('panfleto'))
   },
   compas:{
     pasear:G('Abre el mapa y pulsa otra zona de la mani.','Toca el mapa, elige otra zona de la mani y pulsa «Ir aquí».',['mapa','saltar:']),
-    tambor:G('Lleva a alguien con tambor y pulsa «Cambiar el ritmo».','Lleva a alguien con tambor y toca «Cambiar el ritmo».',['hacer:tambor'],lleva('tambor')),
+    tambor:G('Maneja a alguien con tambor y pulsa «Cambiar el ritmo».','Maneja a alguien con tambor y toca «Cambiar el ritmo».',['hacer:tambor'],lleva('tambor')),
     roda:G('Yara y su gente saben abrir una roda. El bloque se detiene mientras dura.','Yara y su gente saben abrir una roda. El bloque se detiene mientras dura.',['hacer:roda'],sabe('capoeira')),
     mitad:CONSIGNA
   },
   cordon:{
-    micro:G('Lleva a alguien del sindicato junto al camión y pulsa «Subir al micro».','Lleva a alguien del sindicato junto al camión y toca «Subir al micro».',['hacer:micro'],sabe('camion')),
+    micro:G('Maneja a alguien del sindicato, acércate al camión y pulsa «Subir al micro».','Maneja a alguien del sindicato, acércate al camión y toca «Subir al micro».',['hacer:micro'],sabe('camion')),
     consigna:CONSIGNA,
     cordon:G('La capitana escucha si hay poca tensión. Una sentada también abre el paso: «Pedir» y «¡Sentaos!».','La capitana escucha si hay poca tensión. Una sentada también abre el paso: «Pedir» y «¡Sentaos!».',['hablar'],()=>'ferrer'),
     entrar:VAMOS
@@ -46,7 +46,7 @@ export const GUIAS={
 const ABRE={
   gatos:{vamos:['pedir','grito:vamos','mapa'],llegar:['ritmo','volver'],cantar:['consigna']},
   vispera:{vamos:['medidas'],gente:['gente']},
-  papel:{cartel:['acciones','objetos','movil','ficha']},
+  papel:{cartel:['acciones','objetos','movil']},
   cordon:{micro:['grito:parad','grito:corred','grito:sentaos','grito:ruido']}
 };
 const CUANDO={};

@@ -33,7 +33,7 @@ El carnet de identidad es la puerta a la ficha: se toca a alguien, se abre su DN
 
 ## La etiqueta
 
-Al tocar a alguien sale una etiqueta sobre su cabeza con el nombre, los iconos y el texto de [lo que hace](estados.md) y sus botones: «Llevar», si es de los tuyos; «Hablar», que cambia a «Ayudar», «Escuchar» o «Rodear» según lo que le pase; y «DNI» o «Ficha».
+Al tocar a alguien sale una etiqueta sobre su cabeza con el nombre, los iconos y el texto de [lo que hace](estados.md) y sus botones: «Manejar a…», si es de los tuyos; «Hablar», que cambia a «Ayudar», «Escuchar» o «Rodear» según lo que le pase; y «DNI» o «Ficha».
 
 Si esa persona no quiere hablar ahora, la etiqueta lo dice con sus palabras y no sale el botón «Hablar». Los motivos están en `src/trato.js`. A la persona infiltrada no se la da por conocida por haber hablado con ella, para que nada la delate.
 

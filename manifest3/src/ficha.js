@@ -54,7 +54,7 @@ export function ficha(s,id,k=''){
     '<h3>Por qué lucha</h3><p>'+(!sabe?'<span class="locked">Habla para descubrirlo.</span>':c.why)+'</p>'+
     '<h3>Qué teme</h3><p>'+(sabe?'<b>'+FEARS[c.fear].name+'.</b> «'+c.fearText+'»'+(p.faced?' Hoy lo ha mirado de frente.':''):'<span class="locked">Aún no te lo ha contado.</span>')+'</p>'+
     '<h3>Su historia</h3>'+c.story.map((t,i)=>i<p.known?'<p class="frag">'+t+'</p>':'<p class="frag locked">Un recorte que aún no has leído.</p>').join('')+
-    '<div class="choices row pie">'+(id!==lead(s)?.id&&dentro&&able(p)&&mine(s,p)?boton('llevar:'+id,'Llevar a '+c.name):'')+boton('close','Volver a la calle','','alt')+'</div>';
+    '<div class="choices row pie">'+(id!==lead(s)?.id&&dentro&&able(p)&&mine(s,p)?boton('llevar:'+id,'Manejar a '+c.name):'')+boton('close','Volver a la calle','','alt')+'</div>';
 }
 export function dniHtml(s,id){
   const c=who(id),p=get(s,id);
@@ -62,5 +62,5 @@ export function dniHtml(s,id){
 }
 export function etiqueta(s,p){
   const c=who(p.id),yo=p.id===lead(s)?.id,ver=entrada(s,p),t=yo?null:trato(s,lead(s),p),mia=p.role==='mani'&&mine(s,p);
-  return '<b>'+c.name+'</b>'+iconosDe(s,p)+'<small>'+estado(s,p)+(p.role==='mani'&&!mia?' · va por su cuenta':'')+(ver?'':'<br>No lleva el DNI. Habla y sabrás quién es')+(t&&!t.ok?'<br><q>'+esc(t.frase)+'</q>':'')+'</small><div>'+(yo?'':(mia&&able(p)?'<button data-a="llevar:'+p.id+'">Llevar</button>':'')+(t&&!t.ok?'':'<button data-a="ir:'+p.id+'">'+(p.hurt?'Ayudar':p.doubt>0?'Escuchar':p.held?'Rodear':'Hablar')+'</button>'))+(ver?'<button data-a="'+ver+'">'+(ver.startsWith('dni')?'DNI':'Ficha')+'</button>':'')+'</div>';
+  return '<b>'+c.name+'</b>'+iconosDe(s,p)+'<small>'+estado(s,p)+(p.role==='mani'&&!mia?' · va por su cuenta':'')+(ver?'':'<br>No lleva el DNI. Habla y sabrás quién es')+(t&&!t.ok?'<br><q>'+esc(t.frase)+'</q>':'')+'</small><div>'+(yo?'':(mia&&able(p)?'<button data-a="llevar:'+p.id+'">Manejar a '+c.name+'</button>':'')+(t&&!t.ok?'':'<button data-a="ir:'+p.id+'">'+(p.hurt?'Ayudar':p.doubt>0?'Escuchar':p.held?'Rodear':'Hablar')+'</button>'))+(ver?'<button data-a="'+ver+'">'+(ver.startsWith('dni')?'DNI':'Ficha')+'</button>':'')+'</div>';
 }
