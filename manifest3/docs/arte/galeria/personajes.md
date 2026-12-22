@@ -39,11 +39,15 @@ Estás en: [Documentación de Manifiest](../../INDICE.md) › [Arte](../INDICE.m
 - [Vehículos](#vehículos)
 - [Retratos](#retratos)
 - [Objetos](#objetos)
+- [Cabezas, primera versión](#cabezas-primera-versión)
+- [Retratos, primera versión](#retratos-primera-versión)
+- [Ficha en la partida](#ficha-en-la-partida)
+- [DNI en la partida](#dni-en-la-partida)
 - [Relacionado](#relacionado)
 
 <!-- navegacion:fin -->
 
-Láminas hechas con el dibujo real de los personajes, fuera de la partida. Las que terminan en `-2` son la segunda iteración, con los ojos nuevos; las anteriores están en el [archivo del proceso](../../proceso/INDICE.md).
+Láminas hechas con el dibujo real de los personajes, fuera de la partida, salvo las dos últimas, que son del juego. Las que terminan en `-2` son la segunda iteración, con los ojos nuevos; las anteriores están en el [archivo del proceso](../../proceso/INDICE.md).
 
 ## Cabecera
 
@@ -194,6 +198,30 @@ Los retratos que usarán la ficha y el DNI.
 ![Los objetos del inventario](../../capturas/personajes/objetos.jpg)
 
 Los objetos del inventario.
+
+## Cabezas, primera versión
+
+![Ochenta y cuatro cabezas de la primera iteración](../../capturas/personajes/cabezas.jpg)
+
+Las cabezas antes de los ojos nuevos.
+
+## Retratos, primera versión
+
+![Retratos de la primera iteración](../../capturas/personajes/retratos.jpg)
+
+Los retratos antes de los ojos nuevos.
+
+## Ficha en la partida
+
+![Ficha de Manuel con sus valores, lo que lleva y su gente](../../capturas/personajes/ficha.jpg)
+
+El retrato de Manuel dentro de su ficha.
+
+## DNI en la partida
+
+![Documento de identidad de Manuel, con su retrato en gris](../../capturas/personajes/dni.jpg)
+
+El mismo retrato en el documento de identidad.
 
 ## Relacionado
 

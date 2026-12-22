@@ -30,6 +30,9 @@ Estás en: [Documentación de Manifiest](../../INDICE.md) › [Arte](../INDICE.m
 - [El mapa en horizontal](#el-mapa-en-horizontal)
 - [La pantalla más pequeña](#la-pantalla-más-pequeña)
 - [Calles al fondo en horizontal](#calles-al-fondo-en-horizontal)
+- [La batucada en vertical](#la-batucada-en-vertical)
+- [La batucada en horizontal](#la-batucada-en-horizontal)
+- [Inventario en vertical, versión anterior](#inventario-en-vertical-versión-anterior)
 - [Relacionado](#relacionado)
 
 <!-- navegacion:fin -->
@@ -125,6 +128,24 @@ El tamaño mínimo que se comprueba.
 ## Calles al fondo en horizontal
 
 ![La mani y las calles que se abren detrás, en un móvil horizontal](../../capturas/movil/calles-al-fondo.jpg)
+
+## La batucada en vertical
+
+![Bruno y la batucada en un móvil en vertical](../../capturas/movil/vertical.jpg)
+
+La misión de la batucada, con la tarjeta de Bruno abajo.
+
+## La batucada en horizontal
+
+![Bruno y la batucada en un móvil en horizontal](../../capturas/movil/horizontal.jpg)
+
+La misma misión con el móvil tumbado.
+
+## Inventario en vertical, versión anterior
+
+![La ficha de Manuel en un móvil, con cuatro personas a quienes dar el espray](../../capturas/movil/inventario.jpg)
+
+La ficha antes de poder dar los objetos arrastrándolos.
 
 ## Relacionado
 

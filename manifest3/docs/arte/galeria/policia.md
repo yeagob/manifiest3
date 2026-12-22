@@ -17,6 +17,7 @@ Estás en: [Documentación de Manifiest](../../INDICE.md) › [Arte](../INDICE.m
 - [Pistas de una persona infiltrada](#pistas-de-una-persona-infiltrada)
 - [Persona infiltrada descubierta](#persona-infiltrada-descubierta)
 - [Línea y furgón](#línea-y-furgón)
+- [El cordón](#el-cordón)
 - [Relacionado](#relacionado)
 
 <!-- navegacion:fin -->
@@ -38,6 +39,12 @@ Al descubrirla se marcha, y baja la tensión.
 ![Una línea de escudos con un furgón detrás](../../capturas/policia/linea-y-furgon.jpg)
 
 El cordón del final de la ruta, antes de la plaza.
+
+## El cordón
+
+![Una fila apretada de escudos corta la calle ante Ana](../../capturas/policia/cordon.jpg)
+
+La misión de la fila azul, con Ana frente al cordón.
 
 ## Relacionado
 

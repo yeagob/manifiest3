@@ -18,11 +18,12 @@ Estás en: [Documentación de Manifiest](../../INDICE.md) › [Arte](../INDICE.m
 - [El mercado](#el-mercado)
 - [La avenida](#la-avenida)
 - [Casa de la Vila](#casa-de-la-vila)
+- [La víspera](#la-víspera)
 - [Relacionado](#relacionado)
 
 <!-- navegacion:fin -->
 
-Son de la primera versión jugable, anterior a la mani grande y a los bloques.
+Son de la primera versión jugable, anterior a la mani grande y a los bloques, salvo la última, que es de la segunda.
 
 ## Ministerio de Trabajo
 
@@ -47,6 +48,12 @@ La marcha ocupa la calzada entre los coches. A la derecha, un muro libre para pi
 ![La marcha corea bajo un cielo rojo ante la Casa de la Vila](../../capturas/lugares/casa-de-la-vila.jpg)
 
 La plaza donde termina el primer día.
+
+## La víspera
+
+![La cabecera, con Eli, llega de noche a una plaza](../../capturas/lugares/vispera.jpg)
+
+La primera misión de la segunda versión, de noche.
 
 ## Relacionado
 

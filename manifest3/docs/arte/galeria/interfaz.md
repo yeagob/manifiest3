@@ -27,6 +27,8 @@ Estás en: [Documentación de Manifiest](../../INDICE.md) › [Arte](../INDICE.m
 - [Pedir](#pedir)
 - [El mapa como línea](#el-mapa-como-línea)
 - [El mapa con calles reales](#el-mapa-con-calles-reales)
+- [Portada del juego](#portada-del-juego)
+- [Elegir misión](#elegir-misión)
 - [Relacionado](#relacionado)
 
 <!-- navegacion:fin -->
@@ -110,6 +112,18 @@ Primera versión del mapa. Sigue saliendo en las misiones que no tienen calles r
 ![Mapa ampliado con la ruta sobre las calles de Valencia](../../capturas/interfaz/mapa-2.jpg)
 
 La mani final sobre el plano de Valencia: en negro la ruta acordada, en azul las alternativas y en rojo lo recorrido.
+
+## Portada del juego
+
+![Título Manifiest! sobre la mani, con los botones del menú principal](../../capturas/interfaz/portada.jpg)
+
+El menú principal, con la mani detrás.
+
+## Elegir misión
+
+![Lista de misiones con La víspera abierta y las demás cerradas](../../capturas/interfaz/misiones.jpg)
+
+Cada misión se abre al completar la anterior.
 
 ## Relacionado
 
