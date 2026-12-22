@@ -1,6 +1,6 @@
 ---
 name: ampliar-editor
-description: Cómo ampliar el editor de manifestaciones y campañas de Manifiest con un tipo de objetivo, una acción pedible, un campo, un lugar, un objeto de calle o una pestaña. Úsala al tocar src/objetivos.js, src/formato.js, src/biblioteca.js, src/editor.js o src/editor.css, y al crear una acción, un tipo de bloque o un lugar que se deba poder usar en manis creadas.
+description: Cómo ampliar el editor de manifestaciones y campañas de Manifiest con un tipo de objetivo, una acción pedible, un campo, un lugar, un objeto de calle, una ficha, una herramienta del mapa o la vista previa. Úsala al tocar src/objetivos.js, src/formato.js, src/biblioteca.js, src/editor.js, src/tablero.js, src/previa.js o src/editor.css, y al crear una acción, un tipo de bloque o un lugar que se deba poder usar en manis creadas.
 ---
 
 # Ampliar el editor
@@ -24,11 +24,23 @@ Lee antes `manifest3/docs/editor/formato.md` y, para objetivos, `manifest3/docs/
 1. Decide si es de `nivel`, de `ruta` o de `equipos`. Si la simulación ya lo lee con otro nombre, usa ese.
 2. Añádelo a `sanear` con `num`, `txt` o una lista cerrada. Lo que no pasa por ahí se pierde al guardar.
 3. Si depende del largo de la ruta, recalcúlalo en `ajustar`.
-4. Dibuja su control en el panel que le toque de `src/editor.js`. `data-c` con la ruta del campo lo guarda solo; si hace falta más, usa `@nombre` y una función en `ESPECIAL`.
+4. Dibuja su control en la ficha que le toque de `PANEL`, en `src/editor.js`. `data-c` con la ruta del campo lo guarda solo; si hace falta más, usa `@nombre` y una función en `ESPECIAL`.
 
 ## Bloques, lugares y objetos
 
-Los tipos de bloque salen de `KINDS` y los objetos de inventario de `OBJETOS`, sin hacer nada. Un tipo de bloque nuevo necesita su color en `COLOR`, en `src/editor.js`. Un ambiente va en `LUGARES` y un objeto de calle en `TIPOS_OBJETO`, en `src/formato.js`.
+Los tipos de bloque salen de `KINDS` y los objetos de inventario de `OBJETOS`, sin hacer nada. El color de un tipo de bloque sale de `colorDe`, en `src/mapa.js`. Un ambiente va en `LUGARES` y un objeto de calle en `TIPOS_OBJETO`, en `src/formato.js`. El objeto necesita además su color en `COLOR_OBJETO`, en `src/tablero.js`, y su botón junto al mapa.
+
+## Una ficha
+
+1. Añade su función a `PANEL` y su entrada en la ficha `inicio`. No hay pestañas: se ve una sola ficha a la vez y `irA('<ficha>')` la abre.
+2. Si se puede tocar en el mapa, dibújalo en `src/tablero.js` con `data-t="<ficha>"`. Con `data-x` también se arrastra.
+3. Si pasa en un punto de la calle, haz que `mirarPara` lleve allí la vista previa.
+
+## El mapa y la vista previa
+
+- Todo cambio pasa por `cambiar` y se tiene que ver en el mapa o en la calle sin pulsar nada más.
+- La vista previa usa niveles temporales `previa-N` y el mismo lienzo del juego. `quitar` lo devuelve a su sitio y borra esos niveles: hay que llamarla siempre al salir.
+- `reunir`, en `src/gente.js`, cambia datos comunes a todas las manis. La vista previa se vuelve a montar si le falta alguien.
 
 ## Reglas
 
@@ -36,7 +48,7 @@ Los tipos de bloque salen de `KINDS` y los objetos de inventario de `OBJETOS`, s
 - Lo que llega de fuera pasa por `validar`. Los textos se muestran con `esc`.
 - `formato.js` y `objetivos.js` no tocan la pantalla: también se ejecutan en un servidor.
 - Un `export` por instrucción, o el compilador pierde el segundo nombre.
-- Todo control mide al menos 44 píxeles y se puede usar con el dedo, sin arrastrar ni pasar el ratón.
+- Todo control mide al menos 44 píxeles y se puede usar con el dedo, sin pasar el ratón. Lo que se arrastra se cambia también desde su ficha.
 - El editor avisa de lo imposible antes de jugar. Si algo nuevo puede dejar una mani sin salida, se comprueba en `revisar`.
 
 ## Comprobar

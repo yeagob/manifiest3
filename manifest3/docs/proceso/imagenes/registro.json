@@ -5796,109 +5796,130 @@
    "capturas/mapas/ruta-de-madrid.jpg"
   ]
  },
- "2026-12-22-2347-el-recorrido-de-ciudad-en-las-primeras-misiones/mapas-jugando-compas.jpg": {
-  "sha": "40fa833526735cb0340e89de5d78ed7ae0eaed08",
-  "fecha": "2026-12-22T22:47:06.096Z",
+ "2026-12-22-2351-el-editor-alrededor-del-mapa/editor-biblioteca.jpg": {
+  "sha": "f915b6402baa952eaffba12ccbe63980704ea27b",
+  "fecha": "2026-12-22T23:06:39.225Z",
   "publicada": [
-   "capturas/mapas/jugando-compas.jpg"
+   "capturas/editor/biblioteca.jpg"
   ]
  },
- "2026-12-22-2347-el-recorrido-de-ciudad-en-las-primeras-misiones/mapas-jugando-gatos.jpg": {
-  "sha": "743c411f7adfe64ecc67af6c21a8db9d0cee62ef",
-  "fecha": "2026-12-22T22:45:59.905Z",
+ "2026-12-22-2351-el-editor-alrededor-del-mapa/editor-bloque.jpg": {
+  "sha": "623a5c7a1aa84892f6e7408c8ff538420a8b1491",
+  "fecha": "2026-12-22T23:06:23.387Z",
   "publicada": [
-   "capturas/mapas/jugando-gatos.jpg"
+   "capturas/editor/bloque.jpg"
   ]
  },
- "2026-12-22-2347-el-recorrido-de-ciudad-en-las-primeras-misiones/mapas-mapa-compas.jpg": {
-  "sha": "e2a659cd6e11d7710e5ae4346219e7b2e4771c64",
-  "fecha": "2026-12-22T22:47:06.804Z",
+ "2026-12-22-2351-el-editor-alrededor-del-mapa/editor-calle.jpg": {
+  "sha": "d299e3d38d952b157007502ec34f7feb7e71afac",
+  "fecha": "2026-12-22T23:06:27.130Z",
   "publicada": [
-   "capturas/mapas/mapa-compas.jpg"
+   "capturas/editor/calle.jpg"
   ]
  },
- "2026-12-22-2347-el-recorrido-de-ciudad-en-las-primeras-misiones/mapas-mapa-gatos-movil.jpg": {
-  "sha": "611b18f8e9bc8cb3791c8a88307bccbcbd6a886d",
-  "fecha": "2026-12-22T22:46:01.998Z",
+ "2026-12-22-2351-el-editor-alrededor-del-mapa/editor-campana.jpg": {
+  "sha": "62272a5eed3c28ce33ac4fa9bf1a4126088f4516",
+  "fecha": "2026-12-22T23:06:39.621Z",
   "publicada": [
-   "capturas/mapas/mapa-gatos-movil.jpg"
+   "capturas/editor/campana.jpg"
   ]
  },
- "2026-12-22-2347-el-recorrido-de-ciudad-en-las-primeras-misiones/mapas-mapa-gatos.jpg": {
-  "sha": "31aa42d2ce78a350903d957960e381c97ddaf13e",
-  "fecha": "2026-12-22T22:46:01.064Z",
+ "2026-12-22-2351-el-editor-alrededor-del-mapa/editor-diez-mil.jpg": {
+  "sha": "2f315ae474766e093778493837336f2997eb0280",
+  "fecha": "2026-12-22T23:06:42.679Z",
   "publicada": [
-   "capturas/mapas/mapa-gatos.jpg"
+   "capturas/editor/diez-mil.jpg"
   ]
  },
- "2026-12-23-0007-las-calles-se-parecen-a-las-de-verdad/mapas-calle-al-fondo-barcelona.jpg": {
-  "sha": "8f1aab19f301d05609fe453696e3a09c4dad1fa6",
-  "fecha": "2026-12-22T23:06:21.321Z",
+ "2026-12-22-2351-el-editor-alrededor-del-mapa/editor-gente.jpg": {
+  "sha": "7cf03536769b2120b730d7e4f986b15aefb17365",
+  "fecha": "2026-12-22T23:06:24.533Z",
   "publicada": [
-   "capturas/mapas/calle-al-fondo-barcelona.jpg"
+   "capturas/editor/gente.jpg"
   ]
  },
- "2026-12-23-0007-las-calles-se-parecen-a-las-de-verdad/mapas-calle-al-fondo-madrid.jpg": {
-  "sha": "5ccd69ffb3e897b98c3f11757c1ea9dcd42fa7b1",
-  "fecha": "2026-12-22T23:06:11.808Z",
+ "2026-12-22-2351-el-editor-alrededor-del-mapa/editor-grupo.jpg": {
+  "sha": "4fb67eacd27f259f764c84a766992159eea737c8",
+  "fecha": "2026-12-22T23:06:20.377Z",
   "publicada": [
-   "capturas/mapas/calle-al-fondo-madrid.jpg"
+   "capturas/editor/grupo.jpg"
   ]
  },
- "2026-12-23-0007-las-calles-se-parecen-a-las-de-verdad/mapas-calle-descrita.jpg": {
-  "sha": "29463cb6d68ef83e47e2c2c67f57388897d3d3c9",
-  "fecha": "2026-12-22T23:04:55.745Z",
+ "2026-12-22-2351-el-editor-alrededor-del-mapa/editor-jugando-ruta-real.jpg": {
+  "sha": "f9f2e3fc62c3a7d1ca575013a39a3d81f5466ace",
+  "fecha": "2026-12-22T23:07:14.238Z",
   "publicada": [
-   "capturas/mapas/calle-descrita.jpg"
+   "capturas/editor/jugando-ruta-real.jpg"
   ]
  },
- "2026-12-23-0007-las-calles-se-parecen-a-las-de-verdad/mapas-calle-sin-describir.jpg": {
-  "sha": "4a315bd1d91cc6578cfd4e41efdf90e6fbd21556",
-  "fecha": "2026-12-22T23:04:58.036Z",
+ "2026-12-22-2351-el-editor-alrededor-del-mapa/editor-jugando.jpg": {
+  "sha": "4bf1b80f5a4b2e698125d16c9e25515756e79079",
+  "fecha": "2026-12-22T23:07:07.650Z",
   "publicada": [
-   "capturas/mapas/calle-sin-describir.jpg"
+   "capturas/editor/jugando.jpg"
   ]
  },
- "2026-12-23-0007-las-calles-se-parecen-a-las-de-verdad/mapas-describir-el-sitio-movil.jpg": {
-  "sha": "57403cad2090935edaf2debc5fd2bd90c178cb61",
-  "fecha": "2026-12-22T23:05:53.752Z",
+ "2026-12-22-2351-el-editor-alrededor-del-mapa/editor-madrid.jpg": {
+  "sha": "a043dbfc41780aff1cb57f317d4102b599fff844",
+  "fecha": "2026-12-22T23:06:34.830Z",
   "publicada": [
-   "capturas/mapas/describir-el-sitio-movil.jpg"
+   "capturas/editor/madrid.jpg"
   ]
  },
- "2026-12-23-0007-las-calles-se-parecen-a-las-de-verdad/mapas-describir-el-sitio.jpg": {
-  "sha": "d97fb1efc5ac7937931763bde1f5c8bb940f16ff",
-  "fecha": "2026-12-22T23:05:53.266Z",
+ "2026-12-22-2351-el-editor-alrededor-del-mapa/editor-mesa.jpg": {
+  "sha": "bb8086dfdcb67a4b836900e88e5c9bd6c547dbf2",
+  "fecha": "2026-12-22T23:06:19.229Z",
   "publicada": [
-   "capturas/mapas/describir-el-sitio.jpg"
+   "capturas/editor/mesa.jpg"
   ]
  },
- "2026-12-23-0007-las-calles-se-parecen-a-las-de-verdad/mapas-editor-barcelona-movil.jpg": {
-  "sha": "8d914542b2f5a5233685be9cdfcdf983c7e7bae2",
-  "fecha": "2026-12-22T23:06:15.541Z",
+ "2026-12-22-2351-el-editor-alrededor-del-mapa/editor-movil-calle.jpg": {
+  "sha": "f84d9a316d31cd337b9739360d73f6bc57b97680",
+  "fecha": "2026-12-22T23:06:45.958Z",
   "publicada": [
-   "capturas/mapas/editor-barcelona-movil.jpg"
+   "capturas/editor/movil-calle.jpg"
   ]
  },
- "2026-12-23-0007-las-calles-se-parecen-a-las-de-verdad/mapas-editor-barcelona.jpg": {
-  "sha": "7a6803a74c8d9aed095ddc841c1f7d48bd98954d",
-  "fecha": "2026-12-22T23:06:15.141Z",
+ "2026-12-22-2351-el-editor-alrededor-del-mapa/editor-movil-mapa.jpg": {
+  "sha": "52d9a5e78fb90d33748812db835d7f9519ec4111",
+  "fecha": "2026-12-22T23:06:44.121Z",
   "publicada": [
-   "capturas/mapas/editor-barcelona.jpg"
+   "capturas/editor/movil-mapa.jpg"
   ]
  },
- "2026-12-23-0007-las-calles-se-parecen-a-las-de-verdad/mapas-editor-madrid-movil.jpg": {
-  "sha": "de988493932c6a2089aa288a80b7e2521b8c5050",
-  "fecha": "2026-12-22T23:06:05.690Z",
+ "2026-12-22-2351-el-editor-alrededor-del-mapa/editor-movil-ruta.jpg": {
+  "sha": "d86c36cbecd32bb79b154fd44c3eaf3ce4006e8a",
+  "fecha": "2026-12-22T23:06:47.210Z",
   "publicada": [
-   "capturas/mapas/editor-madrid-movil.jpg"
+   "capturas/editor/movil-ruta.jpg"
   ]
  },
- "2026-12-23-0007-las-calles-se-parecen-a-las-de-verdad/mapas-editor-madrid.jpg": {
-  "sha": "802ea65b76c726cf7582a4fd165436adbd441f02",
-  "fecha": "2026-12-22T23:06:05.287Z",
+ "2026-12-22-2351-el-editor-alrededor-del-mapa/editor-movil-tumbado.jpg": {
+  "sha": "cef85fbb230ebc8d7fb2729b2a315bbb6f8aec64",
+  "fecha": "2026-12-22T23:06:48.740Z",
   "publicada": [
-   "capturas/mapas/editor-madrid.jpg"
+   "capturas/editor/movil-tumbado.jpg"
+  ]
+ },
+ "2026-12-22-2351-el-editor-alrededor-del-mapa/editor-policia.jpg": {
+  "sha": "39db8d4bf830074f6ab57104c4d0b1c0d0ca6bd4",
+  "fecha": "2026-12-22T23:06:29.114Z",
+  "publicada": [
+   "capturas/editor/policia.jpg"
+  ]
+ },
+ "2026-12-22-2351-el-editor-alrededor-del-mapa/editor-ruta.jpg": {
+  "sha": "589614ecb3ced29cfe304edc78622502178f56af",
+  "fecha": "2026-12-22T23:06:31.927Z",
+  "publicada": [
+   "capturas/editor/ruta.jpg"
+  ]
+ },
+ "2026-12-22-2351-el-editor-alrededor-del-mapa/editor-tramo.jpg": {
+  "sha": "2644d427631916ea2fbab4e22f9d42ebc56ea6b9",
+  "fecha": "2026-12-22T23:06:21.534Z",
+  "publicada": [
+   "capturas/editor/tramo.jpg"
   ]
  }
 }

@@ -11,14 +11,14 @@ const texto=(p,q)=>p.ev(`document.querySelector(${JSON.stringify(q)})?.textConte
 const espera=async(p,x,t=6000)=>{const f=Date.now()+t;while(Date.now()<f){if(await p.ev(x))return true;await sleep(80);}return false;};
 const perfil=(p,apodo)=>p.ev(`fetch('/api/manifiest',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+localStorage['manifest3:clave']},body:JSON.stringify({o:'perfil',perfil:{apodo:${JSON.stringify(apodo)}}})}).then(r=>r.ok)`);
 try{
-  await ir(a,s.url+'/#qa');await pulsa(a,'[data-a=editor]');await sleep(200);await pulsa(a,'[data-e="nueva:varios"]');await pulsa(a,'[data-e="atras"]');
+  await ir(a,s.url+'/#qa');await pulsa(a,'[data-a=editor]');await sleep(200);await pulsa(a,'[data-e="nueva:varios:valencia"]');await pulsa(a,'[data-e="salir"]');
   await pulsa(a,'[data-e^="compartir:"]');exige('sale el botón de publicar',await a.ev("!!document.querySelector('[data-e^=\"publicar:\"]')"));
   await espera(a,"document.querySelector('#ed-codigo')?.value.startsWith('MANI1.')");await pulsa(a,'[data-e^="publicar:"]');
   exige('sin perfil lo explica',await espera(a,"/perfil/.test(document.querySelector('.nota')?.textContent)"));
   exige('se crea el perfil',await perfil(a,'Tinta'));await pulsa(a,'[data-e^="publicar:"]');
   exige('da un enlace',await espera(a,"/#mani=/.test(document.querySelector('#ed-codigo').value)"));
   const enlace=await a.ev("document.querySelector('#ed-codigo').value");console.log('  '+enlace.replace(s.url,''),'·',await texto(a,'.nota'));
-  await pulsa(a,'[data-e=cierra]');await pulsa(a,'[data-e="lugar:campanas"]');await pulsa(a,'[data-e=nuevaCampana]');await pulsa(a,'[data-e^="paso:c-"]');await pulsa(a,'[data-e=atras]');await pulsa(a,'[data-e^="compartir:"]');
+  await pulsa(a,'[data-e=cierra]');await pulsa(a,'[data-e="lugar:campanas"]');await pulsa(a,'[data-e=nuevaCampana]');await pulsa(a,'[data-e^="paso:c-"]');await pulsa(a,'[data-e=salir]');await pulsa(a,'[data-e^="compartir:"]');
   await espera(a,"document.querySelector('#ed-codigo')?.value.startsWith('MANI1.')");await pulsa(a,'[data-e^="publicar:"]');exige('publica también una campaña',await espera(a,"/#mani=/.test(document.querySelector('#ed-codigo').value)"));
   await b.size(390,844,true);await ir(b,s.url+'/');await ir(b,enlace);
   exige('quien llega nuevo elige antes su apodo',await b.ev("(()=>{const i=document.querySelector('input[type=text],input:not([type])');if(!i)return false;i.value='Rodillo';i.dispatchEvent(new Event('input',{bubbles:true}));i.dispatchEvent(new Event('change',{bubbles:true}));const k=[...document.querySelectorAll('button')].find(q=>q.textContent.trim()==='Continuar');k?.click();return !!k})()"));await espera(b,"/Tres grupos, una mani/.test(document.body.innerText)");

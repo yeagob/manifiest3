@@ -86,7 +86,7 @@ Ninguna de `src/trazado.js` ni de `src/ciudades.js` usa pantalla, red ni azar. L
 | WebGL | No pone casas en los cruces con `lado` `fondo` o `ambos`, y pinta ahí la calle alejándose hasta su remate |
 | Ciudad de papel | Elige casas por `edificios`, `plantas` y `tipo`, rotula las calles y hace piezas para los hitos |
 | Pantalla | Dibuja la ruta con `planoSvg`, que usa las clases de `rutaSvg` y añade `manzana`, `via` y `verde`. Devuelve texto vacío si no hay mapa |
-| Editor | Guarda `mapa` limpio con `sanearMapa`, monta `crearPlano`, rehace la ruta con `tramosDe` cuando cambia y llama a `vestir` al instalar la mani |
+| Editor | Guarda `mapa` limpio con `sanearMapa`, dibuja el mapa con `crearTablero`, en `src/tablero.js`, rehace la ruta con `tramosDe` cuando cambia y llama a `vestir` al instalar la mani |
 
 ## Relacionado
 
