@@ -80,7 +80,7 @@ Todo lo que se define o se construye queda documentado. Empieza siempre por el [
 - [Arquitectura](manifest3/docs/tecnica/arquitectura.md): cómo está hecho.
 - [Biblia de arte](manifest3/docs/Manifiest-biblia-de-arte.pdf): cómo se dibuja.
 
-Para trabajar con Claude, las reglas están en [`CLAUDE.md`](CLAUDE.md) y las skills en `.claude/skills`.
+Para trabajar con Claude, las reglas están en [`CLAUDE.md`](CLAUDE.md) y las skills en `.claude/skills`. Para otros agentes, como Codex, están [`AGENTS.md`](AGENTS.md) y `.agents/skills`, que se generan a partir de los de Claude.
 
 | Carpeta | Contiene |
 |---|---|
