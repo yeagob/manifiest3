@@ -55,6 +55,7 @@ Desde `manifest3`, después de `node build.mjs`:
 |---|---|
 | `node qa/tamanos.mjs <tamaño> <carpeta>` | Capturas de cada pantalla, desbordes y botones pequeños. Tamaños: `pc`, `vert`, `hor`, `mini`, `tab` |
 | `node qa/tactil.mjs` | Un recorrido con toques de verdad: caminar, arrastrar, pellizcar, DNI, ficha, mapa, saltos, gritos y teléfono |
+| `node qa/fijadas.mjs <tamaño> <carpeta>` | Fijar y quitar órdenes, que quepan y que se recuerden. Usa `prueba.html` |
 | `node qa/llegada.mjs <tamaño> <carpeta>` | La distancia, el final en el mapa y los botones de parar y seguir. Usa `prueba.html` |
 | `node qa/paneles.mjs <tamaño> <carpeta>` | Que todo se cierra al pinchar fuera sin caminar, el DNI, el cambio de persona y el objetivo destacado. Usa `prueba.html` |
 | `node qa/teclado.mjs` | Teclado, paso del ratón y dar un objeto |

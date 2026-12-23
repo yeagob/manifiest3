@@ -1,9 +1,8 @@
-import {lead,get,block,able,mine,total,mid,atHead,separada,llegada,meta} from './nucleo.js';
+import {lead,get,block,able,mine,total,mid,atHead,separada,meta} from './nucleo.js';
 import {who} from './gente.js';
 import {near,leads,following,chants} from './sim.js';
 import {hayGente} from './alrededor.js';
 import {actionsOf} from './acciones.js';
-import {GRITOS} from './gritos.js';
 import {stage} from './etapas.js';
 import {mini,ficha,tuya,etiqueta,esc} from './ficha.js';
 import {LEVELS} from './levels.js';
@@ -15,12 +14,13 @@ import {makeArrastre} from './arrastrar.js';
 import {suceso,pausa,ayuda} from './ui.js';
 import {movil} from './movil.js';
 import {guia,abierto} from './guia.js';
+import {sanear,fijar,orden,ordenes,DE_VOZ,DE_GRUPO,TOPE} from './fijadas.js';
 import {cara} from './ficha.js';
 import {leer as leerRedes,redes,cuenta,llevaMovil} from './redes.js';
 const $=q=>document.querySelector(q);
 const PIEZAS=['mapa','ritmo','objetos','medidas','gente','volver'],CIERRA={mapa:'mapa',saltar:'mapa',pedir:'pedir',gente:'gente',volver:'volver',movil:'movil'};
-export function makePantalla({scene,estado,hacer,v,menu=()=>{},sonar=()=>{},camara=null,ojos=null}){
-  const lienzo=$('#stage'),ultimo={};let modal='',vista='',juego=false,evVisto=null,elegida='',leyendo=0,sobreP=false,pedir=false,mapaAbierto=false,bloque='',velocidad=1,fijo=false,leidoHasta=-1,objetivo='',destaca=0,manejo='',cambio=0,fuera=false;
+export function makePantalla({scene,estado,hacer,v,menu=()=>{},sonar=()=>{},camara=null,ojos=null,recordar={get:()=>null,set:()=>{}}}){
+  const lienzo=$('#stage'),ultimo={};let modal='',vista='',juego=false,evVisto=null,elegida='',leyendo=0,sobreP=false,pedir=false,mapaAbierto=false,bloque='',velocidad=1,fijo=false,leidoHasta=-1,objetivo='',destaca=0,manejo='',cambio=0,fuera=false,fijadas=sanear(recordar.get('fijadas'));
   Object.assign(v,{zoom:v.zoom??1,mira:v.mira??null,sobre:'',marca:null,tactil:matchMedia('(pointer:coarse)').matches});
   const poner=(q,h)=>{if(ultimo[q]!==h){ultimo[q]=h;$(q).innerHTML=h;}};
   const activo=()=>juego&&!modal&&!camara?.abierta&&!ojos?.abierta&&!estado().ev&&!estado().ended;
@@ -64,6 +64,7 @@ export function makePantalla({scene,estado,hacer,v,menu=()=>{},sonar=()=>{},cama
       case 'coger':if(near(s)?.k==='pick')hacer('hablar');break;
       case 'hacer':pedir=false;if(q==='foto'&&camara){if(modal)cerrar();control.quieto();camara.abre(s);}else hacer('accion',q);break;
       case 'pedir':pedir=!pedir;break;
+      case 'fijar':fijadas=fijar(fijadas,q);recordar.set('fijadas',fijadas);sonar('paper');break;
       case 'grito':pedir=false;hacer('grito',u,w===undefined?-1:+w);break;
       case 'gente':pedir=false;hacer('gente',q);break;
       case 'volver':control.quieto();hacer('volver');break;
@@ -88,8 +89,8 @@ export function makePantalla({scene,estado,hacer,v,menu=()=>{},sonar=()=>{},cama
   tira.addEventListener('click',e=>{if(!activo())return;if(!mapaAbierto){mapa(true);fijo=true;return;}const s=estado(),b=bloqueEn(s,xEn(tira,s,e.clientX));if(!b)return;if(e.pointerType==='mouse')saltar(b.id);else {bloque=b.id;fijo=true;pintar();}});
   $('#rutas').addEventListener('click',()=>{if(!mapaAbierto&&activo()){mapa(true);fijo=true;}});
   function tecla(c){
-    const s=estado(),l=acciones(s),n=/^Digit([1-3])$/.exec(c);
-    if(n){const a=l[+n[1]-1];if(a)accion('hacer:'+a.id);return;}
+    const s=estado(),l=acciones(s),n=/^Digit([1-6])$/.exec(c);
+    if(n){const i=+n[1]-1,a=i<3?l[i]:ordenes(s,fijadas)[i-3];if(a)accion(i<3?'hacer:'+a.id:a.a);return;}
     const m={KeyE:'hablar',KeyX:'coger',KeyG:'pedir',KeyC:'ficha',KeyM:'mapa',KeyR:'volver',KeyH:'ayuda',KeyP:'pausa',Escape:'pausa'}[c];
     if(c==='Escape'&&(pedir||mapaAbierto||elegida)){pedir=false;elegida='';mapa(false);return;}
     if(c==='Space'){hacer('saltar');return;}
@@ -103,21 +104,28 @@ export function makePantalla({scene,estado,hacer,v,menu=()=>{},sonar=()=>{},cama
     if(e.code==='Escape'){if(['ficha','dar','pausa','ayuda','movil','x'].includes(modal))cerrar();else menu('escape');}
     if(e.code==='KeyC'&&modal==='ficha')cerrar();
   }
-  const acciones=s=>{if(!abierto(s,'acciones'))return [];const p=lead(s),l=p&&able(p)?actionsOf(s,p,2).filter(a=>a.id!=='foto'||!p.items.includes('movil')||p.items.includes('camara')):[],si=l.filter(a=>!a.dis);return si.length?si.slice(0,innerHeight<=520?2:3):l.slice(0,1);};
+  const caben=s=>{const n=ordenes(s,fijadas).length;return innerHeight<=520?Math.max(1,Math.min(2,4-n)):innerHeight<=640&&innerWidth<=760?Math.max(1,3-n):3;};
+  const acciones=s=>{if(!abierto(s,'acciones'))return [];const p=lead(s),l=p&&able(p)?actionsOf(s,p,2).filter(a=>a.id!=='foto'||!p.items.includes('movil')||p.items.includes('camara')):[],si=l.filter(a=>!a.dis);return si.length?si.slice(0,caben(s)):l.slice(0,1);};
   function voz(s,p){
     const L=LEVELS[s.level],b=block(s,'cabeza');if(!L.parar||s.ended||!abierto(s,'grito:parad'))return '';
+    if(fijadas.includes('parad')&&b.st==='anda'||fijadas.includes('vamos')&&b.st!=='anda')return '';
     const m=meta(s),lejos=!atHead(s,p),k=b.st==='anda'?m.faltan<=AVISO&&!m.pasada?'parad':'':b.x>L.start+2&&m.faltan>0?'vamos':'';
     return k?'<button data-a="grito:'+k+'" class="'+(k==='parad'?'alto'+(m.dentro?' ya':''):'main')+'"'+(s.voiceT>0||lejos?' disabled':'')+'><span>'+(k==='parad'?'¡Parad!':'¡Vamos!')+(lejos?'<small>Ponte delante, con la cabeza</small>':'')+'</span></button>':'';
   }
+  function rapidas(s){
+    const m=LEVELS[s.level].parar&&block(s,'cabeza').st==='anda'&&meta(s);
+    return ordenes(s,fijadas).map((o,i)=>'<button data-a="'+o.a+'" class="fija'+(o.k==='parad'&&m&&m.faltan<=AVISO&&!m.pasada?' alto'+(m.dentro?' ya':''):'')+'"'+(o.voz&&s.voiceT>0?' disabled':'')+'>'+o.name+'<kbd>'+(i+4)+'</kbd></button>').join('');
+  }
+  const conChincheta=(s,k,voz)=>{const o=orden(s,k),si=fijadas.includes(k);return o?'<span class="orden"><button data-a="'+o.a+'"'+(o.voz&&voz?' disabled':'')+'>'+o.name+'</button><button data-a="fijar:'+k+'" class="chincheta'+(si?' fijada':'')+'" aria-pressed="'+si+'" aria-label="'+(si?'Quitar del acceso rápido: ':'Fijar abajo: ')+o.name+'" title="'+(si?'Quitar de abajo':'Fijar abajo')+'"><svg viewBox="0 0 24 24"><path d="M8 3h8l-1.4 7 4 4H5.4l4-4zM12 14v8"/></svg></button></span>':'';};
   function pancarta(){
     const s=estado(),si=juego&&!mapaAbierto&&(enCabeza(s)||sobreP||leyendo>0),e=$('#pancarta');
     poner('#pancarta',pancartaHtml(lemaActual(s)));e.classList.toggle('alzada',si);document.body.classList.toggle('con-pancarta',si);
   }
   function panelPedir(s,p){
     const l=leads(p),lejos=p.micro>0?'toda la mani':atHead(s,p)?'la cabeza, y con ella toda la mani':'quien tengas cerca',b=block(s,p.b),voz=s.voiceT>0;
-    return (l&&abierto(s,'gente')?'<h4>A tu gente</h4><div class="fila">'+(following(s)?'<button data-a="gente:volved">Volved al sitio</button>':'<button data-a="gente:venid">Venid conmigo</button>')+'<button data-a="gente:bailad">Bailad</button></div>':'')+
-      '<h4>A gritos. Te oirá '+lejos+'</h4><div class="fila">'+GRITOS.filter(g=>g.id!=='consigna'&&(g.id!=='vamos'||!llegada(s))&&abierto(s,'grito:'+g.id)).map(g=>'<button data-a="grito:'+g.id+'"'+(voz?' disabled':'')+'>'+g.name+'</button>').join('')+'</div>'+
-      (!abierto(s,'consigna')?'':'<h4>Pide que canten</h4><div class="fila larga">'+chants(s).map((t,i)=>'<button data-a="grito:consigna|'+i+'" class="'+(b.chant===t?'on':'')+'"'+(voz?' disabled':'')+'>'+esc(t)+'</button>').join('')+'</div>');
+    return (l&&abierto(s,'gente')?'<h4>A tu gente</h4><div class="fila">'+DE_GRUPO.map(k=>conChincheta(s,k)).join('')+'</div>':'')+
+      '<h4>A gritos. Te oirá '+lejos+'</h4><div class="fila">'+DE_VOZ.map(k=>conChincheta(s,k,voz)).join('')+'</div>'+
+      (!abierto(s,'consigna')?'':'<h4>Pide que canten</h4><div class="fila larga">'+chants(s).map((t,i)=>'<button data-a="grito:consigna|'+i+'" class="'+(b.chant===t?'on':'')+'"'+(voz?' disabled':'')+'>'+esc(t)+'</button>').join('')+'</div>')+'<p class="pista-fija">La chincheta deja una orden siempre abajo. Caben '+TOPE+'.</p>';
   }
   function senalar(g){
     const l=(g?.senala||[]).map(a=>[...document.querySelectorAll('#hud [data-a="'+a+'"],#hud [data-a^="'+a+(a.endsWith(':')?'':'|')+'"]')].filter(e=>e.offsetParent!==null&&!e.disabled&&!(a.startsWith('hacer:')&&e.classList.contains('on')))).filter(l=>l.length).pop()||[];
@@ -136,7 +144,7 @@ export function makePantalla({scene,estado,hacer,v,menu=()=>{},sonar=()=>{},cama
     poner('#noticia',suyo?'<button data-a="movil:'+(post.red||'redes')+'"><img src="'+cara(suyo)+'" alt=""><span><b>'+esc(cuenta(post.by).name)+(post.foto?' ha subido una foto':'')+'</b><small>'+esc(post.text)+'</small></span></button>':'');
     document.body.classList.toggle('separada',separada(s));poner('#yo',mini(s)+(separada(s)?'<button class="volver" data-a="volver">Volver con tu grupo</button>':''));
     const n=near(s),t=s.talk?'<button class="main" disabled>'+(s.talk.k==='help'?'Ayudando…':'Hablando…')+'</button>':(hayGente(s)?'<button class="main" data-a="hablar">'+esc(!n||n.k==='pick'||n.k==='mani'||n.k==='calle'?'Hablar':n.label)+'<kbd>E</kbd></button>':'')+(n?.k==='pick'?'<button data-a="coger">'+esc(n.label)+'<kbd>X</kbd></button>':'');
-    poner('#acciones',t+voz(s,p)+acciones(s).map((a,i)=>'<button data-a="hacer:'+a.id+'" class="'+(a.live?'on':'')+'"'+(a.dis?' disabled':'')+'><span>'+a.name+(a.dis?'<small>'+esc(a.hint)+'</small>':'')+'</span><kbd>'+(i+1)+'</kbd></button>').join('')+(!abierto(s,'pedir')?'':'<button data-a="pedir" class="voz'+(pedir?' on':'')+'" aria-expanded="'+pedir+'">Pedir<kbd>G</kbd></button>'));
+    poner('#acciones',t+voz(s,p)+rapidas(s)+acciones(s).map((a,i)=>'<button data-a="hacer:'+a.id+'" class="'+(a.live?'on':'')+'"'+(a.dis?' disabled':'')+'><span>'+a.name+(a.dis?'<small>'+esc(a.hint)+'</small>':'')+'</span><kbd>'+(i+1)+'</kbd></button>').join('')+(!abierto(s,'pedir')?'':'<button data-a="pedir" class="voz'+(pedir?' on':'')+'" aria-expanded="'+pedir+'">Pedir<kbd>G</kbd></button>'));
     $('#pedir').hidden=!pedir;if(pedir)poner('#pedir',panelPedir(s,p));
     $('#regresar').hidden=v.mira===null||mapaAbierto;poner('#regresar','Volver con '+esc(who(p.id).name));
     poner('#ritmo','×'+velocidad);$('#tension').hidden=s.tension<40;$('#tension i i').style.width=Math.round(s.tension)+'%';

@@ -45,7 +45,7 @@ Ampliado, dice además el objetivo del tramo y lo que ofrece cada opción de la 
 
 `meta(s)`, de `src/nucleo.js`, dice el tramo de llegada y los metros que le quedan a la cabeza para entrar. El tramo es `parar` en los niveles donde la mani no se detiene sola, y la plaza en los demás. El mapa, la calle y la regla de la misión usan ese mismo dato.
 
-Debajo de la tira, y también con el mapa ampliado, se lee la distancia:
+Debajo de la tira, y también con el mapa ampliado, se lee la distancia. En los móviles más pequeños ocupa el sitio del número de personas, que se ve al ampliar.
 
 | Texto | Cuándo |
 |---|---|
