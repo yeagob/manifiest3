@@ -77,14 +77,15 @@ export function crearSonido({contexto=()=>new (window.AudioContext||window.webki
     if(!pistas[id]){const q=pistas[id]={bufer:null};const s=atob(MUSICAS[id].datos),d=new Uint8Array(s.length);for(let i=0;i<s.length;i++)d[i]=s.charCodeAt(i);x.decodeAudioData(d.buffer).then(b=>{q.bufer=b;},()=>{q.falla=true;});}
     return pistas[id].bufer;
   }
+  let cinta=Math.floor(Math.random()*TEMAS.baile.cintas.length);
   function tema(k,v,pan=0){
-    const c=TEMAS[k],m=MUSICAS[c.musica];let q=temas[k];
-    if(q&&v<=0){const {f,n}=q;n.g.gain.cancelScheduledValues(x.currentTime);ir(n.g.gain,0,.12);f.stop(x.currentTime+.8);f.onended=()=>n.p.disconnect();delete temas[k];delete pistas[c.musica];}
+    const c=TEMAS[k];let q=temas[k];
+    if(q&&(v<=0||x.currentTime>=q.acaba)){const {f,n}=q;n.g.gain.cancelScheduledValues(x.currentTime);ir(n.g.gain,0,.12);f.stop(x.currentTime+.8);f.onended=()=>n.p.disconnect();delete temas[k];delete pistas[q.id];q=null;if(c.cintas)cinta++;}
     if(v<=0)return;
     if(!q){
-      const b=pista(c.musica);if(!b)return;const f=x.createBufferSource(),n=nudo(canal.musica,0,pan);f.buffer=b;
-      f.loop=true;f.loopStart=m.desde;f.loopEnd=m.desde+m.dur;let a=f;for(const z of c.altavoz?[filtro('highpass',190),filtro('peaking',1300,.8),filtro('lowpass',5200)]:[]){a.connect(z);a=z;}a.connect(n.g);
-      f.start(0,m.desde);q=temas[k]={f,n};
+      const id=c.cintas?c.cintas[cinta%c.cintas.length]:c.musica,m=MUSICAS[id],b=pista(id);if(!b)return;const f=x.createBufferSource(),n=nudo(canal.musica,0,pan);f.buffer=b;
+      if(!m.entera){f.loop=true;f.loopStart=m.desde;f.loopEnd=m.desde+m.dur;}let a=f;for(const z of c.altavoz?[filtro('highpass',190),filtro('peaking',1300,.8),filtro('lowpass',5200)]:[]){a.connect(z);a=z;}a.connect(n.g);
+      f.start(0,m.desde||0);q=temas[k]={f,n,id,acaba:c.cintas?x.currentTime+m.dur*(m.entera?1:c.vueltas):Infinity};
     }
     ir(q.n.g.gain,c.vol*v,k==='portada'?.6:.12);ir(q.n.p.pan,pan);
   }
@@ -165,5 +166,5 @@ export function crearSonido({contexto=()=>new (window.AudioContext||window.webki
       return {nivel:m.nivel,cancela(){m.cancela();suelta();},async acaba(){try{const q=await m.acaba();return q&&limpia(q.datos,q.sr);}finally{suelta();}}};
     }catch(e){micro=null;throw e;}
   }
-  return {propias:propiasDe,ensaya,calla,graba,despertar,poner,suena,oir,estado:()=>({contexto:x,canal,vivas,capas:Object.keys(capas),temas:Object.keys(temas),funcion:funcion?.plan.length??-1,frases:[...frases].map(([k,q])=>[k,!!q.bufer]),pendientes:taller.length})};
+  return {propias:propiasDe,ensaya,calla,graba,despertar,poner,suena,oir,estado:()=>({contexto:x,canal,vivas,capas:Object.keys(capas),temas:Object.keys(temas),cinta:temas.baile?.id,funcion:funcion?.plan.length??-1,frases:[...frases].map(([k,q])=>[k,!!q.bufer]),pendientes:taller.length})};
 }

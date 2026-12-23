@@ -57,9 +57,9 @@ Se añade a `RECETAS` con `pieza(segundos, (b,r)=>{…}, variantes)`. Se compone
 1. Mira en la [documentación de Gemini](https://ai.google.dev/gemini-api/docs/music-generation) si el modelo, el precio y las condiciones siguen igual. Cada petición se cobra: pide lo justo y solo si Santiago ha pedido música.
 2. Añade el pedido, en inglés, a `musica/pedidos.json`: instrumentos, compás, tono, duración y si lleva voces. Describe un estilo, nunca a un artista ni una canción.
 3. `node --env-file="D:/Projects/Manifiest 2/manifest3/.env" qa/musica.mjs pedir <id>` guarda el original en `musica`. La clave no se escribe en ningún otro sitio. Si ya hay un original con ese nombre, guárdalo antes con otro.
-4. Pon el `corte`, con `bucle`, `compases` y `bpm`, para que se repita sin notarse.
-5. `node qa/musica.mjs empaquetar` recorta, nivela y escribe `src/musicas.js`, que no se edita a mano. Todas juntas no pueden pasar de 600 KB.
-6. Añádela a `TEMAS` y decide en `oir`, de `src/sonido.js`, cuándo suena.
+4. Si se repite, pon el `corte`, con `bucle`, `compases` y `bpm`, para que no se note. Si es una canción con principio y final para el radiocasete, pon `cinta: true` y su `titulo`.
+5. `node qa/musica.mjs empaquetar` recorta, nivela y escribe `src/musicas.js`, que no se edita a mano. Todas juntas no pueden pasar de 1400 KB. Mete en el juego todo lo que haya en `pedidos.json`: lo que no sea del juego va en otro sitio.
+6. Una canción del radiocasete se añade a `cintas`, en `TEMAS`, y ya suena. Para cualquier otra, añádela a `TEMAS` y decide en `oir`, de `src/sonido.js`, cuándo suena.
 
 La simulación nunca espera al audio: cuenta su tiempo en `step` y el sonido se ajusta a él.
 
