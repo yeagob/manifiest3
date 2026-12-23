@@ -5,9 +5,10 @@ const W=1920,H=1080,cv=document.querySelector('canvas'),c=cv.getContext('2d');
 const lim=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),sale=u=>1-Math.pow(1-lim(u),3),mez=(a,b,u)=>a+(b-a)*u;
 const golpe=t=>Math.floor(t*10);
 const cache=new Map();
+async function trae(k){for(let i=0;;i++)try{return await createImageBitmap(await (await fetch(k)).blob());}catch(e){if(i>5)throw e;await new Promise(r=>setTimeout(r,120*(i+1)));}}
 async function cuadro(id,seg){
   const n=Math.round(TOMAS[id].dur*60),i=lim(Math.floor(seg*60),0,n-1),k='/cuadros/'+id+'/'+String(i).padStart(4,'0')+'.jpg';
-  if(!cache.has(k)){if(cache.size>60){const v=cache.keys().next().value;cache.get(v).close();cache.delete(v);}cache.set(k,await createImageBitmap(await (await fetch(k)).blob()));}
+  if(!cache.has(k)){if(cache.size>60){const v=cache.keys().next().value;cache.get(v).close();cache.delete(v);}cache.set(k,await trae(k));}
   return cache.get(k);
 }
 const punto=canvas(8,8);{const g=punto.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,8,8);g.fillStyle='#6b6560';for(const [x,y] of [[2,2],[6,6]]){g.beginPath();g.arc(x,y,1.55,0,7);g.fill();}}

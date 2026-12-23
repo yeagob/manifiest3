@@ -22,4 +22,4 @@ try{
     ff.stdin.end();await new Promise(r=>ff.on('close',r));
   }
   console.log('hecho',b.errors[0]||'');
-}catch(e){console.log('FALLA',e.message,b.errors[0]||'');}finally{await b.close();srv.close();}
+}catch(e){console.log('FALLA',salida,e.message,b.errors[0]||'');process.exitCode=1;}finally{await b.close();srv.close();}
