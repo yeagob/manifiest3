@@ -10,7 +10,7 @@ const RAIZ=join(dirname(fileURLToPath(import.meta.url)),'..'),METODOS=['GET','HE
 function reunirCuerpo(req){
   return new Promise((bien,mal)=>{
     const trozos=[];let n=0;
-    req.on('data',t=>{if(n<=TOPE_CUERPO){trozos.push(t);n+=t.length;if(n>TOPE_CUERPO)bien(Buffer.concat(trozos));}});
+    req.on('data',t=>{if(n<=TOPE_CUERPO){trozos.push(t);n+=t.length;}});
     req.on('end',()=>bien(Buffer.concat(trozos)));
     req.on('error',mal);
   });
@@ -43,7 +43,7 @@ export async function arrancar({puerto=8124,red=false,datos=join(RAIZ,'datos'),j
       const ruta=req.url.split('?')[0];
       if(ruta==='/api/manifiest'&&METODOS.includes(req.method)){
         const r=await api(req,base,opciones),cuerpo=await r.text();
-        return enviar(r.status,{...Object.fromEntries(r.headers),...(r.status===413?{Connection:'close'}:{})},cuerpo);
+        return enviar(r.status,Object.fromEntries(r.headers),cuerpo);
       }
       if(ruta==='/api/sitio')return enviar(...await sitio(req,descriptor));
       if(ruta==='/'&&(req.method==='GET'||req.method==='HEAD'))return enviar(200,{'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-cache'},await readFile(juego));
