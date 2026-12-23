@@ -5,7 +5,7 @@ description: Cómo trabajar con Git en Manifiest siguiendo Git Flow, con main pa
 
 # Git Flow en Manifiest
 
-Repositorio: `yeagob/manifiest3`, privado. `gh` y `git` ya tienen la sesión iniciada en este ordenador.
+Repositorio: `yeagob/manifiest3`, público: todo lo que se sube, también issues y pull requests, lo puede ver cualquiera. `gh` y `git` ya tienen la sesión iniciada en este ordenador.
 
 | Rama | Sale de | Vuelve a | Para qué |
 |---|---|---|---|
@@ -106,7 +106,7 @@ Igual que una versión, pero la rama es `hotfix/0.4.1`, sale de `origin/main` y 
 
 ## Lo que nunca se sube
 
-`manifest3/.env`, `manifest3/datos`, `manifest3/publico`, `.vercel` y las compilaciones `prueba*.html`. Están en `.gitignore`; no se añaden con `git add -f`. Las claves tampoco se escriben en mensajes, issues ni pull requests.
+`Media Refs`, `manifest3/.env`, `manifest3/datos`, `manifest3/publico`, `.vercel` y las compilaciones `prueba*.html`. Están en `.gitignore`; no se añaden con `git add -f`. Las claves tampoco se escriben en mensajes, issues ni pull requests.
 
 Si una clave llega a GitHub, borrarla en otro commit no sirve: hay que avisar a Santiago para que la anule y cree otra.
 
