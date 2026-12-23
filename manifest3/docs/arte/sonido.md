@@ -64,9 +64,9 @@ Hay cinco: 1, 3, 5, 12 y 24 voces. Dependen de cuánta gente canta en el bloque,
 
 ### El final de la frase
 
-Con mucha gente, unas voces tapan el final de otras. Con una, 3 o 5 no, y se notaba un corte. Por eso en esos tamaños cada voz alarga la última sílaba y la apaga poco a poco, cada una en un momento distinto, y se añade el eco de una calle entre fachadas. Cuanta menos gente canta, más eco.
+Para que no se note un corte, cada voz alarga la última sílaba y la apaga poco a poco, cada una en un momento distinto, y se añade el eco de una calle entre fachadas. Cuanta menos gente canta, más eco.
 
-Esa cola dura hasta 1,3 segundos y suena por encima de lo que venga después, así que el compás no cambia. La hacen `apaga`, `COLA` y `AIRE`, en `src/coro.js`, y `aire`, en `src/sintesis.js`. Los [cánticos grabados](../editor/canticos.md) la usan cuando cantan una persona o unas pocas.
+Esa cola dura hasta 1,3 segundos y suena por encima de lo que venga después, así que el compás no cambia. La hacen `apaga`, `COLA` y `AIRE`, en `src/coro.js`, y `aire`, en `src/sintesis.js`. Los [cánticos grabados](../editor/canticos.md) también la llevan.
 
 En una mani creada, una consigna puede sonar con la voz de quien juega, multiplicada. Es lo que explica [Cánticos grabados](../editor/canticos.md). Esas consignas no llevan los golpes de su estilo, porque el ritmo es el de la grabación.
 

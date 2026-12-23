@@ -54,7 +54,7 @@ La consigna grabada la puede cantar cualquier bloque de esa mani y sale la prime
 2. **Desordena.** Cada una entra con su retraso, se adelanta y se atrasa por el camino y coge aire en sitios distintos.
 3. **Distorsiona.** Cuanta más gente, más forzada suena cada voz.
 4. **Abre.** Las voces se reparten a izquierda y derecha, y las lejanas llegan más tarde y más apagadas.
-5. **Junta.** Se añaden los ecos de la calle y se cierra el bucle a compás, para que se repita sin corte. Con la grabación sola o con unos pocos no se cierra: el final se deja apagar con más eco, por encima de la repetición siguiente. En el editor sí se cierra, porque la prueba se repite sin parar.
+5. **Junta.** Se añaden los ecos de la calle y se respeta el compás, para que se repita sin corte. En el juego, el final se deja apagar por encima de la repetición siguiente. En el editor se cierra, porque la prueba se repite sin parar.
 
 El azar sale de una semilla que depende de la grabación. Lo que cambia de un nivel a otro está en `NIVELES`.
 
