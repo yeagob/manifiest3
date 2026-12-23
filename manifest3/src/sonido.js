@@ -126,7 +126,7 @@ export function crearSonido({contexto=()=>new (window.AudioContext||window.webki
     const tallas=['una','unas','pocas','grupo','multitud'],tope=tallas.indexOf(parteDe(escena.parte)),cabe=k=>tallas[Math.min(tallas.indexOf(k),tope)];for(const k of new Set(['unas','pocas','grupo','multitud'].map(cabe)))for(const v of [0,1])frase(c.ch,k,undefined,v);muestra('ovacion');muestra('aplauso');
     while(funcion.plan.length&&funcion.plan[0].t<=c.t+ADELANTO){
       const p=funcion.plan.shift(),canta=tallas.includes(p.que),q=canta?{...p,que:cabe(p.que)}:p,t=x.currentTime+Math.max(0,q.t-c.t),o={t,vol:ACTO[q.que]*q.vol*(canta?1:.45+.55*escena.parte),tono:q.tono};
-      if(['palmas','pisoton'].includes(q.que)){golpean(q.que,funcion.talla,canal.acto,o);continue;}
+      if(q.que==='palmas'){golpean(q.que,funcion.talla,canal.acto,o);continue;}
       if(!canta){lanzar(muestra(q.que),canal.acto,o);continue;}
       funcion.vez++;const listas=[q.que,'pocas','unas','una'],k=listas.find(k=>propia||frase(c.ch,k)||frase(c.ch,k,undefined,1))||'una';funcion.talla=q.que;entona(c.ch,k,NIVEL[k],funcion.vez,canal.acto,o);
     }

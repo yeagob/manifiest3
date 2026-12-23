@@ -55,9 +55,9 @@ Para que una consigna se distinga de otra, cada una tiene un estilo. `estiloDe`,
 
 | Estilo | Cómo suena | En la plaza |
 |---|---|---|
-| `marcha` | Todo el mundo a la vez, con pisotón y palmada alternos | «¡De aquí no nos mueven!» |
+| `marcha` | Todo el mundo a la vez, con palmas | «¡De aquí no nos mueven!» |
 | `respuesta` | Una persona lanza la primera parte y el resto contesta, con palmas | «¡Esto no es el fin, es el principio!» |
-| `bote` | Sílabas cortas y más agudas, con pisotones seguidos | El lema de la pancarta |
+| `bote` | Sílabas cortas y más agudas, sin palmas | El lema de la pancarta |
 
 ### Tamaños
 
@@ -70,7 +70,7 @@ Santiago oía las voces «muy armonizadas y encajadas». Para que no suenen a co
 - **Cada persona es distinta.** `persona` elige al azar un tono de 98 a 335 Hz, la garganta, la fuerza, la aspereza y cuánto sube al acentuar. No hay notas fijas, así que no forman acordes.
 - **Cada una va a su aire.** `aSuAire` le da su velocidad, su retraso y una entonación propia, y adelanta o atrasa cada sílaba. `SUELTO` dice cuánto puede retrasarse: hasta un cuarto de segundo. En los grupos grandes, algunas entran con la frase empezada y otras se oyen lejos.
 - **Ninguna repetición es igual.** De cada cántico hay dos tomas que se alternan. Con mucha gente suenan las dos a la vez, una a cada lado.
-- **Las palmas y los pisotones son de varias personas,** de una a cinco, y no caen a la vez.
+- **Las palmas son de varias personas,** de una a cinco, y no caen a la vez. No hay pisotones: Santiago los oía como un golpeteo raro.
 
 ### El final de la frase
 
@@ -85,7 +85,7 @@ Son el final del tutorial. Son tres, cada uno con su consigna y su estilo, y cad
 `acto`, en `src/coro.js`, reparte la consigna en el tiempo que da la simulación:
 
 1. Una persona la canta sola.
-2. Responden unas pocas, y luego un grupo, con los golpes de su estilo.
+2. Responden unas pocas, y luego un grupo, con las palmas de su estilo.
 3. Canta todo el mundo, cada vez un poco más deprisa y más agudo.
 4. Los dos primeros acaban con un aplauso corto. El último, con cuatro segundos de gritos de alegría, aplausos y silbidos.
 

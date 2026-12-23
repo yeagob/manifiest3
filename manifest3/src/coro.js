@@ -1,7 +1,7 @@
 import {azar,entre,filtro,nivela,iguala,aire} from './sintesis.js';
 export const SRV=16000;
 export const PASO=.165;
-export const LLANO={alto:1,largo:.86,llama:false,golpes:{pisoton:'x.......x.......',palmas:'....x.......x...'}};
+export const LLANO={alto:1,largo:.86,llama:false,golpes:{palmas:'....x.......x...'}};
 const FORMANTES={a:[820,1280,2650],e:[520,1880,2600],i:[330,2280,3000],o:[520,960,2500],u:[360,780,2400]};
 const LLANA={á:'a',é:'e',í:'i',ó:'o',ú:'u',ü:'u'},V='aeiouáéíóúü',FUERTE='aeoáéóíú';
 export function silabas(texto){
