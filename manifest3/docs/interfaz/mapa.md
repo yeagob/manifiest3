@@ -1,9 +1,9 @@
 ---
 titulo: Mapa de la mani
-resumen: Qué enseñan la ruta y la tira de la mani, cómo se amplían y cómo se salta de una zona a otra.
+resumen: Qué enseñan la ruta y la tira de la mani, cómo se marca dónde hay que parar y cuánto falta, y cómo se salta de una zona a otra.
 estado: hecho
-actualizado: 2026-12-22
-codigo: [src/mapa.js, src/plano.js]
+actualizado: 2026-12-23
+codigo: [src/mapa.js, src/plano.js, src/nucleo.js, src/escena.js, qa/llegada.mjs]
 skills: [mobile-friendly]
 ---
 # Mapa de la mani
@@ -15,6 +15,7 @@ Estás en: [Documentación de Manifiest](../INDICE.md) › [Interfaz](INDICE.md)
 **Contenido**
 
 - [La ruta](#la-ruta)
+- [Dónde parar y cuánto falta](#dónde-parar-y-cuánto-falta)
 - [La tira](#la-tira)
 - [Saltar](#saltar)
 - [Límites](#límites)
@@ -36,8 +37,24 @@ Si la mani pasa por una ciudad real, se dibuja su recorrido sobre las calles de 
 | Círculo | Un tramo con objetivo. Se rellena de verde al conseguirlo |
 | Barra azul | El cordón policial, mientras esté cerrado. Solo en la línea esquemática |
 | Rombo | La cabeza |
+| Dorado, con una bandera a cuadros | El final de la ruta. Ampliado, el cartel dice «PARAD AQUÍ» si hay que parar a mano y «FINAL» si no |
 
 Ampliado, dice además el objetivo del tramo y lo que ofrece cada opción de la próxima bifurcación. Los tramos y sus objetivos están en `src/rutas.js`.
+
+## Dónde parar y cuánto falta
+
+`meta(s)`, de `src/nucleo.js`, dice el tramo de llegada y los metros que le quedan a la cabeza para entrar. El tramo es `parar` en los niveles donde la mani no se detiene sola, y la plaza en los demás. El mapa, la calle y la regla de la misión usan ese mismo dato.
+
+Debajo de la tira, y también con el mapa ampliado, se lee la distancia:
+
+| Texto | Cuándo |
+|---|---|
+| «Faltan 46 m» | De camino. Sobre dorado a partir de 25 metros, si hay que parar |
+| «¡Parad ya! 9 m» | Dentro del tramo y andando. Son los metros que quedan antes de pasarse |
+| «Habéis llegado» | Parada dentro del tramo, o dentro sin más si la mani se detiene sola |
+| «Os habéis pasado» | La cabeza ha salido del tramo |
+
+Donde hay que parar, además, la calle lo enseña: una línea a cuadros negros marca la entrada, otra a cuadros rojos el límite, el suelo entre las dos es dorado y un cartel dice «PARAD AQUÍ». No sale en las fotos.
 
 ## La tira
 

@@ -125,4 +125,4 @@ function fotograma(ahora){
 }
 escena.ajustar();aplicar();inicio();requestAnimationFrame(fotograma);
 const invitacion=location.hash.match(/^#mani=([a-z]{5,7})$/i)?.[1];if(invitacion){history.replaceState(null,'',location.pathname);compania(invitacion);}
-if(location.hash==='#qa')window.qa={v,P,sonido,escena,camara,ojos,hacer,ordenar,lead,mia:p=>mine(s,p),mision,jugar,menu,get s(){return s;},get modal(){return P.modal;},get modo(){return modo;}};
+if(location.hash==='#qa')window.qa={get parar(){return LEVELS[s?.level]?.parar;},v,P,sonido,escena,camara,ojos,hacer,ordenar,lead,mia:p=>mine(s,p),mision,jugar,menu,get s(){return s;},get modal(){return P.modal;},get modo(){return modo;}};

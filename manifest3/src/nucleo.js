@@ -59,6 +59,7 @@ export const edge=s=>{const L=LEVELS[s.level];return s.open||!L.cordon?L.length-
 export const headMax=s=>{const L=LEVELS[s.level];return s.open||!L.cordon?L.plaza.to:L.cordon-3.4;};
 export const llegada=s=>{const L=LEVELS[s.level],b=block(s,'cabeza');return (s.open||!L.cordon)&&!!b&&b.on&&b.x>=headMax(s)-.5;};
 export function crowdNear(s,x,r){let n=0;for(const b of s.blocks){if(!b.on)continue;const a=Math.max(b.x-b.len,x-r),c=Math.min(b.x,x+r);if(c>a)n+=b.n*(c-a)/b.len;}return Math.round(n);}
+export const meta=s=>{const L=LEVELS[s.level],{x,to}=L.parar||L.plaza,h=block(s,'cabeza').x;return {x,to,faltan:Math.max(0,x-h),dentro:h>=x&&h<=to,pasada:h>to};};
 export const atHead=(s,p)=>{const b=block(s,'cabeza');return !!p&&b&&p.b==='cabeza'&&Math.abs(p.x-(b.x-2))<6&&p.y>.7;};
 export const separada=s=>{const a=lead(s),b=a&&block(s,a.b);return !!b&&a.ord==='sola'&&(a.x>b.x+4||a.x<b.x-b.len-4);};
 export const haySon=(s,p)=>s.people.some(q=>q.pose==='music'&&gap(q,p)<7)||s.blocks.some(b=>b.on&&b.kind==='batucada'&&b.st!=='sienta'&&p.x<b.x+10&&p.x>b.x-b.len-10)||s.shows.some(q=>q.k==='roda'&&Math.abs(q.x-p.x)<q.r+4);

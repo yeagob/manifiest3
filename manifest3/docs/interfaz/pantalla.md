@@ -33,7 +33,7 @@ La pantalla deja la calle libre y enseña solo lo que sirve para la persona que 
 | Arriba, a todo lo ancho | La [pancarta](pancarta.md), si se lleva a alguien de la cabeza |
 | Arriba a la izquierda | El objetivo y su progreso |
 | Arriba en el centro | Lo último que ha pasado y las publicaciones de los demás. En móvil vertical va encima de los botones |
-| Arriba a la derecha | El [mapa](mapa.md) pequeño, el menú, la velocidad y la tensión cuando empieza a subir |
+| Arriba a la derecha | El [mapa](mapa.md) pequeño, con lo que [falta para llegar](mapa.md#dónde-parar-y-cuánto-falta), el menú, la velocidad y la tensión cuando empieza a subir |
 | Abajo a la izquierda | La tarjeta de quien se maneja: estado, energía, miedo, lo que lleva y con quién viene |
 | Abajo | «Hablar», que abre la [primera persona](primera-persona.md), las acciones de esa persona y «Pedir» |
 
@@ -55,6 +55,8 @@ Pinchar fuera de cualquier panel lo cierra y devuelve a la calle: el DNI, el tel
 En las primeras misiones hay todavía menos: cada pieza aparece cuando se enseña. Está en [Aprender a jugar](aprender-a-jugar.md).
 
 Las acciones dependen de la persona. Se enseñan las que puede hacer ahora mismo, tres como mucho y dos en móvil horizontal. Si no puede hacer ninguna, sale una apagada que dice qué le falta.
+
+Donde hay que parar la mani, sale un botón directo «¡Parad!» cuando la cabeza anda y faltan 25 metros o menos. Si se ha parado antes de llegar, en su sitio sale «¡Vamos!». Se apaga si quien se maneja no va con la cabeza, y dice «Ponte delante, con la cabeza». Los dos gritos siguen también en «Pedir».
 
 «Pedir» reúne lo que se le pide a otra gente: a su grupo, a gritos a quien le oiga y las consignas. Encima de los gritos pone a quién llegan.
 

@@ -1,6 +1,6 @@
 import {CREAM,RED,GOLD,canvas,seeded} from './paper.js';
 import {LEVELS} from './levels.js';
-import {get,lemaOf,clamp} from './nucleo.js';
+import {get,lemaOf,clamp,meta} from './nucleo.js';
 import {poseOf} from './sim.js';
 import {who} from './gente.js';
 import {crearGL,num,SUELTA} from './gl.js';
@@ -131,12 +131,23 @@ export function crearEscena(cv,{calidad=elegirCalidad()}={}){
     for(let i=0;i<9;i++){const u=(t*.2+i/9)%1;pon(Z['humo'+i%3],X+(u*2.2+Math.sin(i*4)*.4)*k,Y-(1.8+u*5.4)*k,k*(.6+u*2),k*(.6+u*2),i%2?0x4a4243:0x6d6562,(1-u)*.72);}
   }
   let v0={};
+  function parada(s,V){
+    const {sx,sy}=V,m=meta(s);if(sx(m.to,0)<-40||sx(m.x,0)>V.W+40)return;
+    const franja=(a,b,y0,y1,c,al)=>G.cuad([sx(a,y0),sy(y0),sx(b,y0),sy(y0),sx(b,y1),sy(y1),sx(a,y1),sy(y1)],c,al);
+    franja(m.x,m.to,.7,6,ORO,m.dentro?.42:.26);
+    for(const [a,c,d] of [[m.x,CREMA,NEGRO],[m.to-.9,CREMA,ROJO]])for(let j=0;j<8;j++)for(let i=0;i<2;i++){const y=.7+j*.6625;franja(a+i*.45,a+(i+1)*.45,y,y+.6625,(i+j)%2?c:d,.92);}
+  }
+  function cartelParada(s,V){
+    const {sx,sy,sc,ppm,D:d}=V,m=meta(s),b=s.blocks.find(b=>b.id==='cabeza'),lejos=!m.dentro&&!m.pasada,X=clamp(sx(m.to-1,0),0,V.W),q=cinta(R,d,m.pasada?'OS HABÉIS PASADO':b.st==='anda'||lejos?'PARAD AQUÍ':'HABÉIS LLEGADO',17,m.pasada?RED:GOLD,m.pasada?CREAM:LETRA);
+    if(sx(m.to,0)<0||sx(m.x,0)>V.W)return;const w=q.w*d/2;pon(q,V.W>w*2?clamp(X,w,V.W-w):X,sy(0)-ppm*sc(0)*1.7,d);
+  }
   function pintar(s,v,t,V,limpio){
     v0=v;reloj=t;ahora=v.calma?0:golpe(t,5);t=golpe(t,8);yo=v.yo||s.ctrl;const bloques=new Map(),{sx,sy,sc,ppm,D:d}=V;for(const b of s.blocks)bloques.set(b.id,b);
     G.empezar(V.W,V.H);calle.unir();calle.cielo(V);calle.casas(V,s);
     for(const a of calle.arboles())if(a.x>V.a-3&&a.x<V.b+3)pon(Z['arbol'+a.i%4],sx(a.x,-.1),sy(-.1),ppm*sc(0));
     for(const m of s.marks)if(m.k!=='tiza'&&m.x>V.a-2&&m.x<V.b+2){const p=Z[(m.k==='cartel'?'cartel':'pintada')+m.n%(m.k==='cartel'?4:6)];if(p)pon(p,sx(m.x,-.28),sy(-.28)-1.25*ppm*sc(0),ppm*sc(0));}
     calle.suelo(V);
+    if(!limpio&&LEVELS[s.level].parar)parada(s,V);
     for(const l of s.locales||[])if(l.fuego>0&&V.sx(l.x+l.w,0)>-40&&V.sx(l.x,0)<V.W+40)for(const f of [.2,.48])fuego({x:l.x+l.w*f,y:-.2,id:l.id*2+(f>.5?1:0)},V,t,V.ppm*V.sc(0)*1.15);
     for(const m of s.marks)if(m.k==='tiza'&&m.x>V.a-2&&m.x<V.b+2)pon(Z['tiza'+m.n%4],sx(m.x,m.y),sy(m.y),ppm*sc(m.y)*1.1,V.G/6*.8,BLANCO,.8);
     for(const l of s.leaflets)if(l.x>V.a&&l.x<V.b)pon(Z.papel,sx(l.x,l.y),sy(l.y),ppm*sc(l.y),ppm*sc(l.y),BLANCO,1,(l.x*3)%1-.5);
@@ -156,7 +167,7 @@ export function crearEscena(cv,{calidad=elegirCalidad()}={}){
       else if(c===8)pon(Z['valla'+o.j%2],X,Y,k);
       else if(c===10)tirado(o,X,Y,k);
     }
-    if(limpio)return;const mio=get(s,yo);if(mio&&mio.role!=='arrested')resaltar(s,V,mio,t,v,bloques);consignas(s,V,t,v);
+    if(limpio)return;if(LEVELS[s.level].parar)cartelParada(s,V);const mio=get(s,yo);if(mio&&mio.role!=='arrested')resaltar(s,V,mio,t,v,bloques);consignas(s,V,t,v);
     for(const p of s.people){
       const j=saltitos.paso(p,reloj),X=sx(j.x,j.y);if(X<-60||X>V.W+60)continue;const Y=sy(j.y),k=ppm*sc(j.y);
       if(p.doubt>0){const y=Y-k*2.28+Math.sin(t*5)*3*d,g=Math.max(80*d,k);pon(Z.duda,X,y,g);barra(X-19*d,y+12*d,38*d,6*d,NEGRO,.75);barra(X-18*d,y+13*d,36*d*clamp(p.doubt/45,0,1),4*d,ORO);}

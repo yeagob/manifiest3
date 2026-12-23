@@ -51,6 +51,7 @@ Desde `manifest3`, tras `node build.mjs`. Las órdenes son independientes y se p
     node qa/tactil.mjs
     node qa/teclado.mjs
     node qa/paneles.mjs vert <carpeta>
+    node qa/llegada.mjs vert <carpeta>
 
 - [ ] `ancho` es igual que `vista`: nada desborda.
 - [ ] `chicos` está vacío en todos los tamaños táctiles. En `pc` solo salen las caras de «Viene con».

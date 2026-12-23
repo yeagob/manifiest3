@@ -1,4 +1,4 @@
-import {lead,get,block,able,mine,total,mid,atHead,separada,llegada} from './nucleo.js';
+import {lead,get,block,able,mine,total,mid,atHead,separada,llegada,meta} from './nucleo.js';
 import {who} from './gente.js';
 import {near,leads,following,chants} from './sim.js';
 import {hayGente} from './alrededor.js';
@@ -6,7 +6,8 @@ import {actionsOf} from './acciones.js';
 import {GRITOS} from './gritos.js';
 import {stage} from './etapas.js';
 import {mini,ficha,tuya,etiqueta,esc} from './ficha.js';
-import {pintarMani,mapaGrande,rutaDibujada,tienePlano,bloqueEn,xEn} from './mapa.js';
+import {LEVELS} from './levels.js';
+import {pintarMani,mapaGrande,queda,AVISO,rutaDibujada,tienePlano,bloqueEn,xEn} from './mapa.js';
 import {enCabeza,pancartaHtml,lemaActual} from './pancarta.js';
 import {iconosDe} from './estados.js';
 import {makeControl} from './control.js';
@@ -103,6 +104,11 @@ export function makePantalla({scene,estado,hacer,v,menu=()=>{},sonar=()=>{},cama
     if(e.code==='KeyC'&&modal==='ficha')cerrar();
   }
   const acciones=s=>{if(!abierto(s,'acciones'))return [];const p=lead(s),l=p&&able(p)?actionsOf(s,p,2).filter(a=>a.id!=='foto'||!p.items.includes('movil')||p.items.includes('camara')):[],si=l.filter(a=>!a.dis);return si.length?si.slice(0,innerHeight<=520?2:3):l.slice(0,1);};
+  function voz(s,p){
+    const L=LEVELS[s.level],b=block(s,'cabeza');if(!L.parar||s.ended||!abierto(s,'grito:parad'))return '';
+    const m=meta(s),lejos=!atHead(s,p),k=b.st==='anda'?m.faltan<=AVISO&&!m.pasada?'parad':'':b.x>L.start+2&&m.faltan>0?'vamos':'';
+    return k?'<button data-a="grito:'+k+'" class="'+(k==='parad'?'alto'+(m.dentro?' ya':''):'main')+'"'+(s.voiceT>0||lejos?' disabled':'')+'><span>'+(k==='parad'?'¡Parad!':'¡Vamos!')+(lejos?'<small>Ponte delante, con la cabeza</small>':'')+'</span></button>':'';
+  }
   function pancarta(){
     const s=estado(),si=juego&&!mapaAbierto&&(enCabeza(s)||sobreP||leyendo>0),e=$('#pancarta');
     poner('#pancarta',pancartaHtml(lemaActual(s)));e.classList.toggle('alzada',si);document.body.classList.toggle('con-pancarta',si);
@@ -130,7 +136,7 @@ export function makePantalla({scene,estado,hacer,v,menu=()=>{},sonar=()=>{},cama
     poner('#noticia',suyo?'<button data-a="movil:'+(post.red||'redes')+'"><img src="'+cara(suyo)+'" alt=""><span><b>'+esc(cuenta(post.by).name)+(post.foto?' ha subido una foto':'')+'</b><small>'+esc(post.text)+'</small></span></button>':'');
     document.body.classList.toggle('separada',separada(s));poner('#yo',mini(s)+(separada(s)?'<button class="volver" data-a="volver">Volver con tu grupo</button>':''));
     const n=near(s),t=s.talk?'<button class="main" disabled>'+(s.talk.k==='help'?'Ayudando…':'Hablando…')+'</button>':(hayGente(s)?'<button class="main" data-a="hablar">'+esc(!n||n.k==='pick'||n.k==='mani'||n.k==='calle'?'Hablar':n.label)+'<kbd>E</kbd></button>':'')+(n?.k==='pick'?'<button data-a="coger">'+esc(n.label)+'<kbd>X</kbd></button>':'');
-    poner('#acciones',t+acciones(s).map((a,i)=>'<button data-a="hacer:'+a.id+'" class="'+(a.live?'on':'')+'"'+(a.dis?' disabled':'')+'><span>'+a.name+(a.dis?'<small>'+esc(a.hint)+'</small>':'')+'</span><kbd>'+(i+1)+'</kbd></button>').join('')+(!abierto(s,'pedir')?'':'<button data-a="pedir" class="voz'+(pedir?' on':'')+'" aria-expanded="'+pedir+'">Pedir<kbd>G</kbd></button>'));
+    poner('#acciones',t+voz(s,p)+acciones(s).map((a,i)=>'<button data-a="hacer:'+a.id+'" class="'+(a.live?'on':'')+'"'+(a.dis?' disabled':'')+'><span>'+a.name+(a.dis?'<small>'+esc(a.hint)+'</small>':'')+'</span><kbd>'+(i+1)+'</kbd></button>').join('')+(!abierto(s,'pedir')?'':'<button data-a="pedir" class="voz'+(pedir?' on':'')+'" aria-expanded="'+pedir+'">Pedir<kbd>G</kbd></button>'));
     $('#pedir').hidden=!pedir;if(pedir)poner('#pedir',panelPedir(s,p));
     $('#regresar').hidden=v.mira===null||mapaAbierto;poner('#regresar','Volver con '+esc(who(p.id).name));
     poner('#ritmo','×'+velocidad);$('#tension').hidden=s.tension<40;$('#tension i i').style.width=Math.round(s.tension)+'%';
@@ -141,7 +147,7 @@ export function makePantalla({scene,estado,hacer,v,menu=()=>{},sonar=()=>{},cama
   function pintarMapa(s){
     const e=$('#mapa'),W=Math.max(120,$('#rutas').clientWidth);
     if(mapaAbierto){const m=mapaGrande(s,W,bloque);poner('#rutas',m.ruta);poner('#claves',m.claves);poner('#metas',m.metas);poner('#bloque',m.bloque);poner('#saltos',m.saltos);poner('#calle',m.calle);}
-    else {document.body.classList.toggle('con-plano',tienePlano(s));poner('#rutas',rutaDibujada(s,W,innerHeight<=520?52:e.clientWidth<200?78:110,false,e.clientWidth<200?26:34));poner('#cuantas','<b>'+total(s).toLocaleString('es-ES')+'</b> personas');}
+    else {document.body.classList.toggle('con-plano',tienePlano(s));poner('#rutas',rutaDibujada(s,W,innerHeight<=520?52:e.clientWidth<200?78:110,false,e.clientWidth<200?26:34));const q=queda(s);poner('#cuantas','<strong class="queda-ruta '+q.k+'">'+q.t+'</strong><b>'+total(s).toLocaleString('es-ES')+'</b> personas');}
     pintarMani($('#mani'),s,v,bloque);
   }
   function flotante(){
