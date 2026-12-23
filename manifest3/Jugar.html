@@ -1361,6 +1361,8 @@ return {deploy,walkTo,pace,chase,witness,rescue,openLine,startCharge,stopCharge,
 const M_caracter_js=(()=>{
 const {who}=M_gente_js;
 const {clamp,has}=M_nucleo_js;
+
+
 const suerte=(p,k)=>(p.h*k%97)/96;
 const uno=n=>clamp(n,0,1);
 function caracter(p){
@@ -1479,6 +1481,8 @@ return {A_LA_VEZ,autonomo,DE_BLOQUE,DE_PANDILLA,autonomiaStep};})();
 const M_prensa_js=(()=>{
 const {get,lead,block,able,holds,has,log,bump,deed,clamp}=M_nucleo_js;
 const {who}=M_gente_js;
+
+
 const A=(id,puntos,pie,titular,efecto,ver)=>({id,puntos,pie,titular,efecto,ver});
 const Y={y:.2};
 const media=l=>l.length?{x:l.reduce((n,q)=>n+q.x,0)/l.length,y:l.reduce((n,q)=>n+(q.y??Y.y),0)/l.length}:null;
@@ -1581,6 +1585,9 @@ const M_redes_js=(()=>{
 const {lead,able,has,holds,block,gap,log,bump,deed,rnd,pick,clamp}=M_nucleo_js;
 const {directoStep,calor,encuadre,ojo}=M_prensa_js;
 const {who}=M_gente_js;
+
+
+
 const R=(id,name,lema,color,alcance,efecto)=>({id,name,lema,color,alcance,efecto});
 const REDES=[
   R('corrillo','Corrillo','Lo que se habla en el barrio','#2f6f6a',.7,{local:1}),
@@ -1875,6 +1882,7 @@ const CREDITO_URL='https://www.openstreetmap.org/copyright';
 return {CIUDADES,MAPAS,listaCiudades,CREDITO,CREDITO_URL};})();
 const M_callejero_js=(()=>{
 const {CIUDADES}=M_ciudades_js;
+
 const abiertos=new Map();
 const TIPO_CALLE=['avenida','calle','peatonal','plaza'];
 function abrir(id){
@@ -4256,6 +4264,9 @@ const M_fondos_js=(()=>{
 const {CREAM,seeded}=M_paper_js;
 const {RUTAS,optOf}=M_rutas_js;
 const {num,tono,mezcla}=M_gl_js;
+
+
+
 const BOCA=-.3;
 const HONDO=14,TINTA=0x261b20,CREMA=num(CREAM),SIN=new Set(['solar','plaza','ministerio']),REMATES=['edificio','edificio','plaza','sigue'];
 const limpio=(c,i)=>({x:c.x,w:Math.max(2.6,Math.min(11,c.w||5)),ang:Math.max(-40,Math.min(40,c.ang||0)),prof:Math.max(18,Math.min(120,c.prof||50)),remate:c.remate||'edificio',tipo:c.tipo||'calle',lado:c.lado||'ambos',name:c.name||'',i});
@@ -4346,6 +4357,8 @@ return {MUROS,CARTELES,REVISTA,ANUNCIOS};})();
 const M_papeles_js=(()=>{
 const {INK,CREAM,RED,GOLD,BLUE,canvas,seeded,hash,textures,cut,rect,sans}=M_paper_js;
 const {MUROS,CARTELES:REALES,REVISTA,ANUNCIOS}=M_recortes_js;
+
+
 const L=512,TAU=Math.PI*2;
 const serif=(z,b='bold')=>b+' '+z+'px Georgia, "Times New Roman", serif';
 const maquina=z=>z+'px "Courier New", monospace';
@@ -4628,6 +4641,9 @@ const M_singulares_js=(()=>{
 const {INK,CREAM,RED,GOLD,seeded,shade,mix,cut,rect,label,sans}=M_paper_js;
 const {papel,cartel,capas}=M_papeles_js;
 const {PX}=M_fachadas_js;
+
+
+
 const pieza=(W,H,arriba,lado,pasos)=>({pw:W+lado*2,ph:H+arriba+10,w:(W+lado*2)/PX,h:(H+arriba+10)/PX,ox:lado/PX,oy:(arriba+H)/PX,pasos:function*(g){g.translate(lado,arriba);yield* pasos(g);}});
 const hueco=(g,x,y,w,h,col,tint,seed,n=2)=>{cut(g,rect(x-5,y-5,w+10,h+10,1),shade(col,-.5),{seed,shadow:3});for(let i=0;i<n;i++)cut(g,rect(x+i*w/n+2,y+2,w/n-4,h-4,1),tint,{seed:seed+i,shadow:1,dots:.28});};
 const letras=(g,t,x,y,w,z,colores,seed)=>{const r=seeded(seed),n=t.length,p=w/n;[...t].forEach((l,i)=>{if(l===' ')return;const q=z*(.92+r()*.16);g.save();g.translate(x+(i+.5)*p,y+(r()-.5)*7);g.rotate((r()-.5)*.13);const c=colores[i%colores.length];cut(g,rect(-p*.46,-q*.62,p*.92,q*1.24,2),c,{seed:seed+i,shadow:3,amp:1});g.fillStyle=c===CREAM||c===GOLD?INK:CREAM;g.textAlign='center';g.textBaseline='middle';g.font=i%3===1?'bold '+q+'px Georgia, serif':sans(q*.86,'900');const m=g.measureText(l).width;g.scale(Math.min(1,p*.8/m),1);g.fillText(l,0,2);g.restore();});};
@@ -4741,6 +4757,9 @@ const M_comercios_js=(()=>{
 const {INK,CREAM,RED,GOLD,BLUE,seeded,shade,mix,cut,rect,label,sans}=M_paper_js;
 const {pegado,papel,cartel}=M_papeles_js;
 const {PX,GENERO,ESCAPARATE,circ}=M_fachadas_js;
+
+
+
 const letra=(g,t,x,y,z,color,ancho=1e4,peso='900')=>{g.fillStyle=color;g.textAlign='center';g.textBaseline='middle';g.font=sans(z,peso);const m=g.measureText(t).width;if(m>ancho)g.font=sans(z*ancho/m,peso);g.fillText(t,x,y);};
 const LOGO={
   pera(g,x,y,s,f){const p=[[0,-1],[.24,-.9],[.34,-.6],[.4,-.25],[.66,.1],[.78,.5],[.62,.86],[.25,1],[-.25,1],[-.62,.86],[-.78,.5],[-.66,.1],[-.4,-.25],[-.34,-.6],[-.24,-.9]].map(([a,b])=>[x+a*s,y+b*s]);cut(g,p,'#3b3d42',{seed:3,amp:.5,shadow:2});cut(g,circ(x+s*.82,y+s*.12,s*.36),f,{seed:4,amp:.6,shadow:0});cut(g,[[x+s*.04,y-s*1.02],[x+s*.22,y-s*1.5],[x+s*.62,y-s*1.58],[x+s*.44,y-s*1.14]],'#6f8f56',{seed:5,amp:.4,shadow:1});},
@@ -5365,6 +5384,8 @@ return {PIELES,PELOS,HAIRS,GORROS,CARAS,MOUTHS,NOSES,PAPELES,IRIS,LABIOS,EYES,SH
 const M_prendas_js=(()=>{
 const {INK,CREAM,RED,GOLD,BLUE,sans}=M_paper_js;
 const {TIPOS,print}=M_vestuario_js;
+
+
 const CORTE={cabeza:[1.14,1.04],batucada:[.96,1.22],familias:[.96,1.12],vecindario:[1,1.04],artistas:[.94,1.24],sindicato:[1.12,.94],instituto:[1.04,1.06],maestros:[1.1,1.14],tapados:[.9,1.3],seguidores:[.98,.98],cola:[1.02,1.08],prensa:[1.06,1],calle:[.92,.96],policia:[1.16,.98]};
 const LARGO={abrigo:.24,bata:.2,delantal:.17,vestido:.3,capa:.27,chubasquero:.16,mono:.1,camiseta:.03,marea:.1,sudadera:.05,petoorden:.06,reflectante:.04,uniforme:.03};
 const CORTAS=['camiseta','vestido','chaleco','peto'];
@@ -5581,6 +5602,8 @@ return {flecoDe,MASAS,masa,FLECOS,fleco,CARASF,caraF,narizF,nucaE,barbaF,gafasF,
 const M_vehiculos_js=(()=>{
 const {INK,CREAM,RED,GOLD,sans}=M_paper_js;
 const {print}=M_vestuario_js;
+
+
 const rueda=(g,R,put,x,r)=>{const p=k=>Array.from({length:14},(_,i)=>[x+Math.cos(i*.4488)*r*k,-r+Math.sin(i*.4488)*r*k]);put(g,p(1),INK);put(g,p(.55),'#8f8f86',{shadow:0});put(g,p(.2),INK,{shadow:0});};
 const caja=(x,y,w,h)=>[[x,y],[x+w,y],[x+w,y+h],[x,y+h]];
 const rotulo=(g,R,t,x,y,s,c)=>{g.fillStyle=c;g.font=sans(s*R,'900');g.textAlign='center';g.textBaseline='middle';g.fillText(t,x*R,y*R);};
@@ -7139,6 +7162,8 @@ return {sirve,opciones};})();
 const M_documento_js=(()=>{
 const {who}=M_gente_js;
 const {dni}=M_objetos_js;
+
+
 const MESES=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
 const esc=t=>String(t).replace(/[&<>"']/g,q=>'&#'+q.charCodeAt(0)+';');
 const fecha=t=>{const [d,m,a]=t.split(' · ');return d+' de '+MESES[m-1]+' de '+a;};
@@ -7751,6 +7776,10 @@ const {LEVELS}=M_levels_js;
 const {lead,get}=M_nucleo_js;
 const {REDES,AQUI,red,redes,cuenta,publica,quedan,llevaMovil,siguen,frases,sinLeer}=M_redes_js;
 const {firma}=M_prensa_js;
+
+
+
+
 const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
 const num=n=>Math.round(n).toLocaleString('es-ES');
 const hace=(s,t)=>{const d=Math.max(0,Math.round(s.time-t));return d<8?'ahora':d<60?d+' s':Math.floor(d/60)+' min';};
@@ -8028,6 +8057,9 @@ const M_camara_js=(()=>{
 const {canvas}=M_paper_js;
 const {encuadre,ojo,mejorAngulo,conCamara,CAMPO}=M_prensa_js;
 const {clamp,lead,holds}=M_nucleo_js;
+
+
+
 const FW=960,FH=640,CLAVE='manifest3:fotos',ROLLOS=3;
 function crearCamara({escena,hacer,v,alCerrar=()=>{},calma=()=>false}){
   const e=document.createElement('div');e.id='pr-visor';e.hidden=true;
@@ -8784,6 +8816,7 @@ function crearPrevia(caja,{escena=null,lienzo=null,alMirar=()=>{},alTocar=()=>{}
 return {crearPrevia};})();
 const M_biblioteca_js=(()=>{
 const {sanear,sanearCampana}=M_formato_js;
+
 const KEY='manifest3:',MAX=600000;
 const leer=(k,d)=>{try{return JSON.parse(localStorage.getItem(KEY+k))??d;}catch{return d;}};
 const poner=(k,v)=>{try{localStorage.setItem(KEY+k,JSON.stringify(v));return true;}catch{return false;}};
@@ -9283,6 +9316,7 @@ function borrarPerfil(almacen=local()){
 return {COLORES,FRASES,revisarApodo,nuevaCara,validar,publico,guardarPerfil,cargarPerfil,claveDe,apuntarMani,borrarPerfil};})();
 const M_manis_js=(()=>{
 const {sanear,nuevaMani,multitud}=M_formato_js;
+
 const b=(id,kind,n,named,name)=>({id,kind,n,...(named?{named}:{}),...(name?{name}:{})});
 const h=(k,n=1)=>({t:'hacer',k,n}),t=(t,o={})=>({t,...o}),e=(id,name,foco,lead,objetivos)=>({id,name,foco,lead,objetivos});
 const lugar=(id,name,theme,text='',ok=true)=>({id,name,theme,text,ok});
@@ -9304,6 +9338,11 @@ const {who,STREET}=M_gente_js;
 const {DEEDS,clamp,block}=M_nucleo_js;
 const {layout,sync,carryFrom}=M_sim_js;
 const {empezar}=M_formato_js;
+
+
+
+
+
 const DANOS=['pintado','roto','quemado'];
 const MEDIDORES=['ambient','local','media','tension'];
 const BASE={ambient:42,local:18,media:6},PARTE=.5,TOPE={ambient:85,local:85,media:85,tension:55};
@@ -9371,6 +9410,7 @@ function cerrarJornada(doc,jugadas,carry=null){
 return {MEDIDORES,heredar,empezarParte,resumir,limpiarResultado,limpiarCarry,cerrarJornada};})();
 const M_compania_js=(()=>{
 const {claveDe}=M_perfil_js;
+
 const RUTA='/api/manifiest',COLA='manifest3:entregas',ESPERA=15000,PAUSAS=[400,1500];
 const REPETIBLES=new Set(['perfil','yo','ver','sentarse','levantarse','jugar','entregar','salir','abrir']);
 const SIN_RED='No hay conexión con el servidor. Vuelve a intentarlo en un momento.';
@@ -9470,6 +9510,7 @@ const publicar=async doc=>crearCompania({clave:claveDe(),eventos:null}).publicar
 return {crearCompania,publicar};})();
 const M_sala_js=(()=>{
 const {COLORES,FRASES,apuntarMani,borrarPerfil,cargarPerfil,guardarPerfil,nuevaCara,publico,revisarApodo,validar}=M_perfil_js;
+
 const esc=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
 const PLAZOS=[[24,'1 día'],[72,'3 días'],[168,'7 días']],CADA=30000,APUNTADAS='manifest3:apuntadas';
 const OSCURO=['#e3b75c','#c8672a','#c7698a'];
