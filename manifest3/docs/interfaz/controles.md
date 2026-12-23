@@ -59,6 +59,7 @@ Si se aleja de su bloque, aparece «Volver con tu grupo».
 | E | [Mirar alrededor](primera-persona.md) y elegir con quién hablar o a quién ayudar |
 | X | Coger lo que haya en el suelo |
 | 1, 2, 3 | Las acciones de abajo |
+| 4, 5, 6 | Las [órdenes fijadas](pantalla.md#órdenes-a-mano) |
 | G | Pedir |
 | F | Que venga o vuelva el grupo |
 | R | Volver con tu grupo |

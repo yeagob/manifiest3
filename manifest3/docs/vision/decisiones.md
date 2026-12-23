@@ -48,6 +48,8 @@ Lo más reciente va arriba, agrupado por día. Cada fila dice qué se decidió y
 | Durante una conversación, los cánticos y el ambiente se amortiguan y bajan un poco | [Sonido](../arte/sonido.md) |
 | En la asamblea hay tres decisiones con cuatro opciones, de 100, 75, 50 y 25 % de acierto. Todas suman algo, se enseña al elegir y de ellas depende cuánta gente viene a la mani siguiente | [Asambleas](../historia/asambleas.md) |
 | Hay otros dos momentos en los que se contesta sin que cambie nada, para pensar qué se le diría a alguien. Uno es «¿y si solo vienen diez?» | [Asambleas](../historia/asambleas.md) |
+| El mapa indica con mucha claridad el final de la ruta, donde hay que parar, y cuánto falta | [Mapa](../interfaz/mapa.md) |
+| Se pueden fijar en cualquier momento órdenes como «¡Vamos!» y «¡Parad!» para tenerlas a mano. Es una prueba: se queda si se entiende bien | [Pantalla](../interfaz/pantalla.md) |
 
 ## 22 de diciembre de 2026
 

@@ -71,7 +71,7 @@ test('quien duda, quien mira y la capitana tienen su propia respuesta',()=>{
   const p=get(s,'felipe');p.doubt=40;p.doubtWhy='crowd';assert(ordenar(s,'conversar','felipe'));assert.equal(s.charla.k,'calm');assert.equal(ordenar(s,'dejar'),true);
 });
 test('la mani sigue mientras se habla y la charla va con ella',()=>{
-  const s=juego();s.stage=2;ordenar(s,'grito','vamos');for(let i=0;i<90;i++)step(s);const p=get(s,'monica');assert(ordenar(s,'conversar','monica'));const x=lead(s).x;
+  const s=juego(),p=get(s,'monica');s.stage=2;Object.assign(lead(s),{x:p.x-1.2,ox:p.x-1.2,y:p.y});ordenar(s,'grito','vamos');for(let i=0;i<90;i++)step(s);assert(ordenar(s,'conversar','monica'));const x=lead(s).x;
   for(let i=0;i<600;i++)step(s);assert(lead(s).x-x>8,'anda '+(lead(s).x-x));assert.equal(s.charla?.id,'monica');assert(gap(lead(s),p)<4);
 });
 test('si te alejas, la conversación se corta y se avisa',()=>{
