@@ -1,6 +1,6 @@
 ---
 titulo: Primera persona
-resumen: La vista en la que se elige con quién hablar y en la que se habla: qué se ve, quién sale, cuándo corre el tiempo, cómo se entra y se sale, y por qué no se juega siempre así.
+resumen: La vista en la que se elige con quién hablar y se habla: quién sale, cuándo corre el tiempo, cómo se entra y se sale, y por qué no se juega siempre así.
 estado: hecho
 actualizado: 2026-12-23
 codigo: [src/alrededor.js, src/ojos.js, src/ojos.css, qa/ojos.mjs, tests/alrededor.test.js]
