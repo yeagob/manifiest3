@@ -47,7 +47,7 @@ function clona(fuente,sale,{r,tono=0,retraso=0,baile=0,volumen=1,pan=0,brillo=60
   const salto=Math.round(retraso*sr)-W;for(let i=0;i<linea.length;i++){const k=i+salto;if(k<0||k>=L.length)continue;const x=cuerpo(tapa(Math.tanh(linea[i]*forzado)*suma))*curva(ga,(i-W)/sr);L[k]+=x*izq;R[k]+=x*der;}
 }
 export function gentio(grabada,nivel='todos',semilla=1){
-  const {datos,sr}=grabada,q=NIVELES[nivel],dur=largo(grabada),n=Math.round(dur*sr),abierto=!q||nivel==='pocos',cola=Math.round((abierto?COLA:1.2)*sr),L=new Float32Array(abierto?n+cola:n),R=new Float32Array(L.length),partes=[];
+  const {datos,sr}=grabada,q=NIVELES[nivel],dur=largo(grabada),n=Math.round(dur*sr),cola=Math.round(COLA*sr),L=new Float32Array(n+cola),R=new Float32Array(L.length),partes=[];
   if(!q){partes.push(()=>{const m=Math.min(n,datos.length),borde=.14*sr;for(let i=0;i<m;i++)L[i]=R[i]=Math.tanh(datos[i]*1.3)*Math.min(1,(m-i)/borde);aire(L,sr,AIRE.una);aire(R,sr,AIRE.una,1);ajusta([L,R],-13.5,n);});return {sr,dur,canales:[L,R],partes};}
   const r=azar(semilla*131+q.voces),cerca=[new Float32Array(n+cola),new Float32Array(n+cola)];
   for(let i=0;i<q.voces;i++){
@@ -59,13 +59,13 @@ export function gentio(grabada,nivel='todos',semilla=1){
     const o={r:azar(semilla*389+i*71),tono:[-1.4,.9,-.5,1.7][i%4],retraso:.07+.065*i,baile:q.baile*1.3,volumen:.62-.07*i,pan:[-.8,.8,-.35,.35][i%4],brillo:3600-520*i,forzado:1.4,respira:.2};
     partes.push(()=>{if(!mono){mono=new Float32Array(n);for(let k=0;k<n;k++)mono[k]=cerca[0][k]+cerca[1][k];nivela(mono);}clona(mono,masa,o);});
   }
-  if(abierto)partes.push(()=>{[L,R].forEach((s,c)=>{s.set(cerca[c]);aire(s,sr,AIRE.pocas,c);});ajusta([L,R],q.nivel,n);});else partes.push(()=>{
-    let a=0,b=0;for(let i=0;i<n;i++){a=Math.max(a,Math.abs(cerca[0][i]),Math.abs(cerca[1][i]));b=Math.max(b,Math.abs(masa[0][i]),Math.abs(masa[1][i]));}
+  if(nivel==='pocos')partes.push(()=>{[L,R].forEach((s,c)=>{s.set(cerca[c]);aire(s,sr,AIRE.pocas,c);});ajusta([L,R],q.nivel,n);});else partes.push(()=>{
+    let a=0,b=0;for(let i=0;i<n+cola;i++){a=Math.max(a,Math.abs(cerca[0][i]),Math.abs(cerca[1][i]));b=Math.max(b,Math.abs(masa[0][i]),Math.abs(masa[1][i]));}
     const junta=b?a/b*.75:0,toques=ECOS.map(([d,g])=>[Math.round(d*sr),g*q.eco]);
-    [L,R].forEach((s,c)=>{const x=cerca[c],y=masa[c],m=new Float32Array(n);for(let i=0;i<n+cola;i++)m[i%n]+=x[i]+y[i]*junta;
-      for(let i=0;i<n;i++){let e=0;for(const [d,g] of toques)e+=m[(i-d-c*11+n*2)%n]*g;s[i]=m[i]+e;}});
-    let m=0,e=0;for(let i=0;i<n;i++){m=Math.max(m,Math.abs(L[i]),Math.abs(R[i]));e+=L[i]*L[i]+R[i]*R[i];}
-    const fuerza=Math.min(q.forzado/m,q.forzado*.17/Math.sqrt(e/n/2));for(const s of [L,R])for(let i=0;i<n;i++)s[i]=Math.tanh(s[i]*fuerza);ajusta([L,R],q.nivel);
+    [L,R].forEach((s,c)=>{const x=cerca[c],y=masa[c],m=new Float32Array(n+cola);for(let i=0;i<n+cola;i++)m[i]=x[i]+y[i]*junta;
+      for(let i=0;i<n+cola;i++){let e=0;for(const [d,g] of toques)e+=(m[i-d-c*11]||0)*g;s[i]=m[i]+e;}});
+    let m=0,e=0;for(let i=0;i<n+cola;i++){m=Math.max(m,Math.abs(L[i]),Math.abs(R[i]));e+=L[i]*L[i]+R[i]*R[i];}
+    const fuerza=Math.min(q.forzado/m,q.forzado*.17/Math.sqrt(e/n/2));for(const s of [L,R])for(let i=0;i<n+cola;i++)s[i]=Math.tanh(s[i]*fuerza);aire(L,sr,AIRE.multitud);aire(R,sr,AIRE.multitud,1);ajusta([L,R],q.nivel,n);
   });
   return {sr,dur,canales:[L,R],partes};
 }
