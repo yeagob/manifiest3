@@ -3,7 +3,7 @@ titulo: Pantalla de juego
 resumen: Qué se ve por encima de la calle, dónde va cada cosa y qué hace que un botón aparezca o no.
 estado: hecho
 actualizado: 2026-12-23
-codigo: [src/pantalla.js, src/fijadas.js, tests/fijadas.test.js, qa/fijadas.mjs, src/ui.js, src/index.html, src/style.css, qa/paneles.mjs]
+codigo: [src/pantalla.js, src/fijadas.js, tests/fijadas.test.js, qa/fijadas.mjs, qa/tiempo.mjs, src/ui.js, src/index.html, src/style.css, qa/paneles.mjs]
 skills: [mobile-friendly]
 ---
 # Pantalla de juego
@@ -18,6 +18,7 @@ Estás en: [Documentación de Manifiest](../INDICE.md) › [Interfaz](INDICE.md)
 - [Cerrar un panel](#cerrar-un-panel)
 - [Pocos botones](#pocos-botones)
 - [Órdenes a mano](#órdenes-a-mano)
+- [Controles de tiempo](#controles-de-tiempo)
 - [Avisos de los demás](#avisos-de-los-demás)
 - [Al cambiar de persona](#al-cambiar-de-persona)
 - [Cómo funciona](#cómo-funciona)
@@ -34,7 +35,7 @@ La pantalla deja la calle libre y enseña solo lo que sirve para la persona que 
 | Arriba, a todo lo ancho | La [pancarta](pancarta.md), si se lleva a alguien de la cabeza |
 | Arriba a la izquierda | El objetivo y su progreso |
 | Arriba en el centro | Lo último que ha pasado y las publicaciones de los demás. En móvil vertical va encima de los botones |
-| Arriba a la derecha | El [mapa](mapa.md) pequeño, con lo que [falta para llegar](mapa.md#dónde-parar-y-cuánto-falta), el menú, la velocidad y la tensión cuando empieza a subir |
+| Arriba a la derecha | El [mapa](mapa.md) pequeño, con lo que [falta para llegar](mapa.md#dónde-parar-y-cuánto-falta), el menú, el reloj de los [controles de tiempo](#controles-de-tiempo) y la tensión cuando empieza a subir |
 | Abajo a la izquierda | La tarjeta de quien se maneja: estado, energía, miedo, lo que lleva y con quién viene |
 | Abajo | «Hablar», que abre la [primera persona](primera-persona.md), las acciones de esa persona y «Pedir» |
 
@@ -72,6 +73,18 @@ Donde hay que parar la mani, «¡Parad!» se pone rojo desde 25 metros antes. Si
 «Pedir» reúne lo que se le pide a otra gente: a su grupo, a gritos a quien le oiga, la música a quien lleve un radiocasete cerca y las consignas. Encima de los gritos pone a quién llegan.
 
 La foto con el móvil no tiene botón propio en la calle. Está en el teléfono, que se abre tocando su icono en la tarjeta.
+
+## Controles de tiempo
+
+El reloj que hay junto a «Menú» abre y cierra tres botones: pausa y seguir, que son el mismo, ×2 y ×3. Empiezan ocultos y el navegador recuerda cómo se dejaron. Con los botones ocultos, el reloj dice ×2 o ×3 si se va deprisa, y se pone rojo en pausa. Pulsar otra vez la velocidad activa vuelve a la normal. La canción final va siempre a su paso.
+
+En pausa la simulación no da ningún paso, así que no se mueve nada, y el sonido baja y se filtra como en el menú. Se puede:
+
+- Recorrer la mani arrastrando, con A y D o con el mapa.
+- Pinchar en cualquiera, ver el DNI y el inventario de la gente del propio grupo y manejar a otra persona.
+- Abrir el teléfono y la cámara.
+
+Lo que cambia la partida espera: caminar, hablar, gritar, actuar o pasar objetos. En el sitio de las acciones queda «En pausa» con el botón «Seguir», que parpadea si se intenta algo de eso. La lista es `PARADAS`, en `src/pantalla.js`: una orden nueva que cambie la partida se añade ahí.
 
 ## Avisos de los demás
 

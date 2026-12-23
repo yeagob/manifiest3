@@ -62,7 +62,7 @@ Tras «¡Vamos!», el grupo deja lo que estaba haciendo y se junta durante dos s
 | Cuatro gatos | Acércate a Mónica | Lo que lleva cada persona y la cacerola |
 | | Pide a tu gente que eche a andar | «Pedir», solo con «¡Vamos!» y la música |
 | | El mismo | El mapa, con el recorrido |
-| | Haced el recorrido hasta la plaza de la Vila | «¡Parad!», las consignas, la velocidad y «Volver con tu grupo», si te alejas |
+| | Haced el recorrido hasta la plaza de la Vila | «¡Parad!», las consignas, el reloj de los controles de tiempo y «Volver con tu grupo», si te alejas |
 | La víspera | Pon la mani en marcha | Energía y miedo |
 | | Pide a tu gente que venga contigo | Con quién viene cada persona y lo que se le pide a su grupo |
 | Papel y cola | Pega dos carteles | Las demás acciones de cada persona, el móvil y los avisos de redes |

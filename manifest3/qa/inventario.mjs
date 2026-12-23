@@ -46,10 +46,10 @@ const PRUEBAS={
     for(let i=0;i<14&&!await p.ev('qa.s.infil.found');i++){
       await p.until(`qa.s.people.find(p=>p.id==='${id}').v<2.2`,6000);
       await en(p,`const q=G('${id}'),a=L();for(const o of S.people)if(o!==q&&o!==a&&Math.abs(o.x-q.x)<3)o.talkAt=S.time;q.talkAt=-99;pon(a,q.x-.4,q.y);`);await p.ev("qa.hacer('hablar')");
-      await p.until("qa.s.ev?.k==='charla'",4000);await sleep(300);const e=await p.ev("qa.s.ev.id+' '+(qa.s.infil.vistas[qa.s.infil.id]||[]).length");r.push(e);const c=+e.split(' ')[1];
+      await p.until("qa.s.charla?.k==='charla'",4000);await sleep(300);const e=await p.ev("qa.s.charla.id+' '+(qa.s.infil.vistas[qa.s.infil.id]||[]).length");r.push(e);const c=+e.split(' ')[1];
       if(c===2&&!visto){visto=true;await p.shot(out+'/infiltrado-pistas-'+n+'.jpg');}
       if(c>=3){await p.shot(out+'/infiltrado-senalar-'+n+'.jpg');await p.press('ans:2');}
-      else {await p.press('ans:'+(i%2?0:1));await sleep(250);if(await p.ev("qa.s.ev?.k==='pista'")){if(!i)await p.shot(out+'/infiltrado-fijarse-'+n+'.jpg');await p.press('ans:0');}}
+      else {await p.press('ans:'+(i%2?0:1));await sleep(250);if(await p.ev("qa.s.charla?.k==='pista'")){if(!i)await p.shot(out+'/infiltrado-fijarse-'+n+'.jpg');await p.press('ans:0');}}
       await sleep(300);
     }
     assert.ok(await p.ev('qa.s.infil.found'),'no se descubre: '+r);await sleep(700);await p.shot(out+'/infiltrado-se-va-'+n+'.jpg');return r.length+' charlas';

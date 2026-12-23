@@ -111,12 +111,12 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden){persistir(
 addEventListener('pagehide',persistir);
 function fotograma(ahora){
   requestAnimationFrame(fotograma);const dt=Math.min(.1,(ahora-antes)/1000||0);antes=ahora;if(modo==='editor'||modo==='asamblea'||!s){sonido.oir(null,{menu:true});return;}
-  const juego=modo==='juego',vivo=juego?P.activo():true;
+  const juego=modo==='juego',vivo=juego?P.activo()&&!P.quieta:true;
   if(vivo){
-    const i=juego?P.entrada(dt):{x:0,y:0,run:false};acc+=dt*(juego&&!s.cancion?P.velocidad:1);let n=0;while(acc>=DT&&n++<8){step(s,i);acc-=DT;}if(n>=8)acc=0;
+    const i=juego?P.entrada(dt):{x:0,y:0,run:false};acc+=dt*(juego&&!s.cancion?P.velocidad:1);let n=0;while(acc>=DT&&n++<12){step(s,i);acc-=DT;}if(n>=12)acc=0;
     reloj+=dt;if(!juego){s.ev=null;v.mira=block(s,'cabeza').x-5;if(s.ended||block(s,'cabeza').x>170)fondo();}
     auto+=dt;if(auto>10){auto=0;persistir();}
-  }
+  }else if(juego)P.recorrer(dt);
   if(juego)ojos.pinta(s,dt);escena.dibujar(s,v,reloj,dt);hacer('mirar',escena.cam.x);
   if(juego){
     camara.pinta(s);camara.revisa(s);P.fotograma(dt);
