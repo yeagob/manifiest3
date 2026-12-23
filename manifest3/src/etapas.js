@@ -1,7 +1,7 @@
 import {who} from './gente.js';
 import {LEVELS} from './levels.js';
 import {get,lead,gap,block,total,log,able,isActivist,meta,enMeta} from './nucleo.js';
-import {MISIONES,S,relevo} from './misiones.js';
+import {MISIONES,S,H,relevo} from './misiones.js';
 import {startCharge} from './policia.js';
 const plaza=s=>LEVELS[s.level].plaza;
 export const inPlaza=(s,b)=>b.x>plaza(s).x+4;
@@ -21,8 +21,9 @@ export const STAGES={
   ],
   vispera:[
     S('vamos','Pon la mani en marcha',s=>s.flags.go),
-    S('gente','Pide a tu gente que venga contigo',s=>s.deeds.gente),
+    H('panfletos',2,'Reparte panfletos en la acera'),
     S('sumar','Convence a alguien de la acera',s=>s.deeds.sumar),
+    S('megafono','Pide un cántico con el megáfono',s=>s.flags.megafono),
     S('duda','Escucha a quien duda',s=>s.deeds.calmar||!s.people.some(p=>p.doubt>0)),
     ...UNI(5)
   ],

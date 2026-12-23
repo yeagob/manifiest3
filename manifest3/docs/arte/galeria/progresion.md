@@ -15,6 +15,7 @@ Estás en: [Documentación de Manifiest](../../INDICE.md) › [Arte](../INDICE.m
 **Contenido**
 
 - [Cuatro gatos](#cuatro-gatos)
+- [De La víspera a conseguirlo](#de-la-víspera-a-conseguirlo)
 - [Lista de misiones](#lista-de-misiones)
 - [En móvil](#en-móvil)
 - [Relacionado](#relacionado)
@@ -54,6 +55,24 @@ Todos rodean a Mónica. Al acabar el tercero, la misión termina.
 ![Cierre de la primera mani](../../capturas/progresion/final.jpg)
 
 El cierre lleva a La víspera.
+
+## De La víspera a conseguirlo
+
+![Diecisiete personas en el solar, con Eli y su megáfono](../../capturas/progresion/vispera.jpg)
+
+La segunda mani es solo un poco más grande.
+
+![Mónica junto a la acera con el botón de repartir panfletos](../../capturas/progresion/vispera-panfletos.jpg)
+
+Mónica lleva los panfletos.
+
+![El panel de pedir mientras se maneja a quien lleva el megáfono](../../capturas/progresion/vispera-megafono.jpg)
+
+El cántico se pide con el megáfono.
+
+![Portada de La Voz del Barrio con el titular La imprenta no se cierra](../../capturas/progresion/conseguido.jpg)
+
+La quinta mani termina consiguiéndolo.
 
 ## Lista de misiones
 

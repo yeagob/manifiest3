@@ -2,7 +2,7 @@ import {who} from './gente.js';
 import {LEVELS} from './levels.js';
 import {OBJETOS} from './objetos.js';
 import {lead,gap,block,column,able,log,mine,holds,has,dar,isActivist} from './nucleo.js';
-export const NEED={mural:{item:'spray'},musica:{item:'musica'},ovni:{item:'ovni'},discurso:{item:'megafono'},bocina:{item:'bocina'},ruido:{item:'cacerola'},barricada:{tag:'tapado'},fuego:{item:'mechero',fuerte:true},escaparate:{item:'piedra',fuerte:true},incendio:{item:'mechero',fuerte:true},cartel:{item:'cartel'},pintada:{item:'spray'},panfletos:{item:'panfleto'},pasar:{item:'cartel'},tambor:{item:'tambor'},tiza:{item:'tiza'},foto:{item:'camara'},poema:{item:'poema'},clase:{tag:'docente'},
+export const NEED={mural:{item:'spray'},musica:{item:'musica'},ovni:{item:'ovni'},discurso:{item:'megafono'},bocina:{item:'bocina'},ruido:{item:'cacerola'},barricada:{tag:'tapado'},fuego:{item:'mechero',fuerte:true},escaparate:{item:'piedra',fuerte:true},incendio:{item:'mechero',fuerte:true},cartel:{item:'cartel'},megafono:{item:'megafono'},pintada:{item:'spray'},panfletos:{item:'panfleto'},pasar:{item:'cartel'},tambor:{item:'tambor'},tiza:{item:'tiza'},foto:{item:'camara'},poema:{item:'poema'},clase:{tag:'docente'},
   roda:{tag:'capoeira'},gigantes:{tag:'gigante'},teatro:{tag:'teatro'},filas:{tag:'orden'},directo:{tag:'directo'},micro:{tag:'camion'},llegan:{tag:'directo'}};
 const RELEVO={docente:'recoge la tiza y sigue la clase',capoeira:'se sabe los pasos. Puede abrir la roda',gigante:'se mete dentro del gigante',teatro:'se pone la careta del alcalde',orden:'se pone un peto',directo:'saca el móvil y sigue el directo',camion:'se queda a cargo del camión',tapado:'se cubre la cara'};
 export function relevo(s,n){
@@ -11,7 +11,7 @@ export function relevo(s,n){
   if(n.fuerte)q.activism=Math.max(70,q.activism);if(n.item){dar(q,n.item);log(s,q.name+' llevaba en la mochila: '+OBJETOS[n.item].name.toLowerCase()+'.','goal');}else {q.tag=n.tag;log(s,q.name+' '+RELEVO[n.tag]+'.','goal');}
 }
 export const S=(id,text,done,prog,enter,guide)=>({id,text,done,prog,enter,guide,need:NEED[id]});
-const H=(k,n,text,guide,enter)=>S(k,text,s=>(s.deeds[k]||0)>=n,s=>(s.deeds[k]||0)/n,enter,guide);
+export const H=(k,n,text,guide,enter)=>S(k,text,s=>(s.deeds[k]||0)>=n,s=>(s.deeds[k]||0)/n,enter,guide);
 const focus=s=>s.people.filter(p=>LEVELS[s.level].foco.includes(p.b)&&able(p)&&p.id!==s.ctrl);
 export function duda(s,p,t=90){p.doubt=t;p.doubtWhy=who(p.id).fear;p.pose='';p.raised=false;s.speech.push({id:p.id,text:who(p.id).fearText,t:9});log(s,p.name+' duda. Acércate y escucha.','bad');}
 const cerca=(s,f)=>focus(s).filter(f).sort((a,b)=>gap(a,lead(s))-gap(b,lead(s)))[0];
@@ -20,7 +20,7 @@ export const MISIONES={
     H('cartel',2,'Pega dos carteles','Camina hasta la fachada y pega los carteles. Llevas unos cuantos y se gastan.'),
     H('pasar',1,'Pasa un objeto a alguien de tu gente','Abre tu ficha, elige un objeto y dáselo a quien tengas al lado.'),
     S('pintada','Haced una pintada o un mural',s=>s.deeds.pintada||s.deeds.mural,null,null,'Quien lleve el espray, junto a la pared.'),
-    H('panfletos',2,'Reparte panfletos en la acera','Samir lleva un taco. Acércate a quien mira desde la acera.')
+    S('gente','Pide a tu gente que venga contigo',s=>s.deeds.gente)
   ],
   compas:[
     S('pasear','Abre el mapa y mira otra zona de la mani',s=>s.flags.salto),

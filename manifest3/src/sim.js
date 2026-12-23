@@ -136,7 +136,7 @@ export const following=s=>{const a=lead(s);return !!a&&pandilla(a).some(i=>get(s
 export function grito(s,k,n=-1){
   const a=lead(s),g=GRITOS.find(g=>g.id===k);if(!a||!g||!able(a)||s.ev||s.ended||s.voiceT>0)return false;
   const b=block(s,a.b);let ch='';
-  if(k==='consigna'){if(s.cancion){log(s,'Dejad que acabe este cántico.','');return false;}ch=canto(s,b,n);if(!ch){log(s,'Ese ya lo habéis cantado. Elige otro.','');return false;}}
+  if(k==='consigna'){if(s.cancion){log(s,'Dejad que acabe este cántico.','');return false;}ch=canto(s,b,n);if(!ch){log(s,'Ese ya lo habéis cantado. Elige otro.','');return false;}if(holds(a,'megafono'))s.flags.megafono=true;}
   if(k==='vamos'){a.quieto=99;if(llegada(s))log(s,'Ya habéis llegado.','');}
   s.voiceT=2;say(s,a,ch||g.say,2.4);suena(s,'grito',a.x,ch||g.say);s.waves.push({k,ch,x:a.x,y:a.y,r:0,max:voice(s,a),n:0,head:atHead(s,a),done:[]});a.energy=Math.max(4,a.energy-2);return true;
 }

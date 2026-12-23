@@ -21,7 +21,8 @@ export const GUIAS={
   },
   vispera:{
     vamos:VAMOS,
-    gente:G('Pulsa «Pedir» y elige «Venid conmigo».','Toca «Pedir» y elige «Venid conmigo».',['pedir','gente:venid']),
+    panfletos:G('Maneja a quien tenga panfletos y acércate a la gente de la acera.','Maneja a quien tenga panfletos y acércate a la gente de la acera.',['hacer:panfletos'],lleva('panfleto')),
+    megafono:G('Maneja a quien tenga el megáfono, pulsa «Pedir» y elige un cántico: se te oye el doble de lejos.','Maneja a quien tenga el megáfono, toca «Pedir» y elige un cántico: se te oye el doble de lejos.',['pedir','grito:consigna'],lleva('megafono')),
     sumar:G('Acércate a alguien de la acera y habla. Lo que diga da la pista del motivo que le mueve.','Acércate a alguien de la acera y habla. Lo que diga da la pista del motivo que le mueve.',['hablar'],s=>cerca(s,p=>p.role==='calle'&&!p.no&&s.time-p.talkAt>6)),
     duda:G('Acércate a quien duda y elige la frase que calma su miedo.','Acércate a quien duda y elige la frase que calma su miedo.',['hablar'],s=>cerca(s,p=>p.role==='mani'&&p.doubt>0)),
     unisono:CONSIGNA
@@ -30,7 +31,7 @@ export const GUIAS={
     cartel:G('Camina hasta la fachada y pulsa «Pegar un cartel».','Camina hasta la fachada y toca «Pegar un cartel».',['hacer:cartel'],lleva('cartel')),
     pasar:G('Arrastra un objeto de tu tarjeta hasta alguien que tengas al lado.','Arrastra un objeto de tu tarjeta hasta alguien que tengas al lado.',['obj:']),
     pintada:G('Maneja a quien tenga un espray y camina hasta la fachada.','Maneja a quien tenga un espray y camina hasta la fachada.',['hacer:pintada','hacer:mural'],lleva('spray')),
-    panfletos:G('Maneja a quien tenga panfletos y acércate a la gente de la acera.','Maneja a quien tenga panfletos y acércate a la gente de la acera.',['hacer:panfletos'],lleva('panfleto'))
+    gente:G('Pulsa «Pedir» y elige «Venid conmigo».','Toca «Pedir» y elige «Venid conmigo».',['pedir','gente:venid'])
   },
   compas:{
     pasear:G('Abre el mapa y pulsa otra zona de la mani.','Toca el mapa, elige otra zona de la mani y pulsa «Ir aquí».',['mapa','saltar:']),
@@ -47,9 +48,10 @@ export const GUIAS={
 };
 const ABRE={
   gatos:{andar:['objetos','hacer:cacerola'],vamos:['pedir','grito:vamos','mapa'],llegar:['ritmo','volver','consigna','grito:parad']},
-  vispera:{vamos:['medidas'],gente:['gente']},
-  papel:{cartel:['acciones','movil']},
-  cordon:{micro:['grito:corred','grito:sentaos','grito:ruido']}
+  vispera:{vamos:['medidas'],panfletos:['hacer:panfletos']},
+  papel:{cartel:['acciones','movil'],gente:['gente']},
+  compas:{tambor:['grito:ruido']},
+  cordon:{micro:['grito:corred','grito:sentaos']}
 };
 const CUANDO={};
 for(const [l,e] of Object.entries(ABRE))for(const [id,claves] of Object.entries(e))for(const k of claves)CUANDO[k]=[ORDEN.indexOf(l),STAGES[l].findIndex(q=>q.id===id)];

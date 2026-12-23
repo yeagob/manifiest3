@@ -37,6 +37,7 @@ export function bot(s,style='calma',max=900,until=()=>false){
     else if(id==='andar')go(get(s,'monica'),1.4);
     else if(id==='hablar'){if(beat)G.interact(s);}
     else if(id==='cantar'){if(beat&&!s.cancion)G.grito(s,'consigna');}
+    else if(id==='megafono'){if(beat){be(p=>holds(p,'megafono'));G.grito(s,'consigna');}}
     else if(id==='parar'){if(beat)G.grito(s,'parad');}
     else if(id==='llegar'){if(beat&&style!=='callado'&&h.x>30&&!h.chant)G.grito(s,'consigna');}
     else if(id==='llevar'){if(beat)G.cycle(s);}

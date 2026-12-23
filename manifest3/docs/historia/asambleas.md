@@ -24,7 +24,7 @@ Estás en: [Documentación de Manifiest](../INDICE.md) › [Historia](INDICE.md)
 
 <!-- navegacion:fin -->
 
-Entre una mani y la siguiente se cuenta lo que ha pasado en esos días y se asiste a la asamblea que la prepara. De momento existe la que va de «Cuatro gatos» a «La víspera». Las demás manis de la progresión siguen pasando de una a otra sin contar nada.
+Entre una mani y la siguiente se cuenta lo que ha pasado en esos días y se asiste a la asamblea que la prepara. De momento existe la que va de «Cuatro gatos» a «La víspera». Las tres últimas de la progresión ocurren el mismo día, el del cierre, y pasan de una a otra sin contar nada.
 
 ## Qué es
 
