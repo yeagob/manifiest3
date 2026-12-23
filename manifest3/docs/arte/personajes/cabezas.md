@@ -27,7 +27,7 @@ Estás en: [Documentación de Manifiest](../../INDICE.md) › [Arte](../INDICE.m
 
 Cada cabeza se monta con piezas recortadas: cara, ojos, nariz, boca y pelo, y a veces barba, gafas, sombrero, antifaz o auriculares. El identificador de la persona decide la combinación, así que siempre tiene la misma cabeza, también en otro ordenador.
 
-![Ochenta y cuatro cabezas generadas](../../capturas/personajes/cabezas-3.jpg)
+![Ochenta y cuatro cabezas generadas](../../capturas/personajes/cabezas-4.jpg)
 
 ## Por qué no pesa
 
@@ -49,7 +49,7 @@ A tamaño de multitud la mirada se lee sobre todo por la ceja y el párpado. Por
 
 Todo el mundo tiene los ojos abiertos y los cierra un instante cada pocos segundos. No hay nadie con los ojos cerrados siempre. El párpado no baja: los ojos cerrados sustituyen a los abiertos de golpe, como manda la regla de [movimiento](../movimiento.md).
 
-![Cuarenta y dos cabezas con los ojos abiertos y, debajo, cerrados](../../capturas/personajes/parpadeo-3.jpg)
+![Cuarenta y dos cabezas con los ojos abiertos y, debajo, cerrados](../../capturas/personajes/parpadeo-4.jpg)
 
 [Vídeo de cinco segundos](../../capturas/movimiento/parpadeo.mp4), de cerca y en la calle.
 
@@ -69,7 +69,7 @@ Hay 48 bocas: seis formas y 24 colores de labios, en `LABIOS`. Cada color tiene 
 
 ## Qué influye
 
-La edad, el género y el tipo cambian las probabilidades: canas desde los 60 años, colores de fantasía por debajo de los 34, cascos en el sindicato y coronas de papel en las familias. Ojos y boca van sobre trozos de papel de otro color, como pegados de otra revista.
+La edad, el género y el tipo cambian las probabilidades: canas desde los 60 años, colores de fantasía por debajo de los 34 y cascos en el sindicato. Ojos y boca van sobre trozos de papel de otro color, como pegados de otra revista.
 
 ## Quién queda fuera
 
@@ -79,7 +79,7 @@ El bloque tapado y los agentes con casco llevan una cabeza única a propósito.
 
 La foto 360 necesita la misma persona vista por delante y por detrás. Se conservan ojos, boca, piel, colores, peinado y sombrero, y se cambian la cara, la nariz, el pelo y el gorro por los de `src/vistas.js`.
 
-![Las mismas cabezas de frente y de espaldas](../../capturas/personajes/cabezas-vistas-3.jpg)
+![Las mismas cabezas de frente y de espaldas](../../capturas/personajes/cabezas-vistas-4.jpg)
 
 ## Relacionado
 

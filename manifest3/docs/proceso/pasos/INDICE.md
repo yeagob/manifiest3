@@ -74,5 +74,6 @@ Las decisiones de Santiago, que van en [Decisiones](../../vision/decisiones.md).
 | [El desalojo](2026-12-23-1535-el-desalojo.md) | La primera misión de disturbios: cargas ante la imprenta, banco, salida y portada, en ordenador y en móvil. | hecho |
 | [Contenedores y vallas de obra](2026-12-23-1620-contenedores-y-vallas-de-obra.md) | Capturas de rebuscar en un contenedor, empujarlo, hacer una barricada con vallas y quemarla. | hecho |
 | [Barra de cinco botones](2026-12-23-1710-barra-de-cinco-botones.md) | La barra de abajo con «Pedir», lo fijado y lo último que se ha hecho, e «Interactuar» al pinchar en alguien o en algo. | hecho |
+| [Familias sin corona](2026-12-23-1942-familias-sin-corona.md) | Se quita la corona de papel que llevaban algunas personas de las familias. | hecho |
 
 <!-- arbol:fin -->

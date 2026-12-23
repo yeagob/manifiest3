@@ -132,6 +132,7 @@ Santiago jugó la primera mani y probó el editor. En la mani encontró problema
 |---|---|
 | Los ojos parpadean. No puede haber gente con los ojos fijos, unos abiertos y otros cerrados | [Personajes](../arte/personajes/INDICE.md) |
 | Los ojos y las bocas son de muchos colores, como el resto | [Personajes](../arte/personajes/INDICE.md) |
+| Ninguna facción lleva coronas. No se entendía quiénes eran (23-12-2026) | [Personajes](../arte/personajes/INDICE.md) |
 | Los edificios gustan mucho como están | [Edificios](../arte/ciudad/edificios.md) |
 | Se rehace toda la capa de sonido, con un diseño sonoro de verdad: ambiente de muchedumbre, cánticos con voces abstractas, efectos sintetizados y música | [Técnica](../tecnica/INDICE.md) |
 | Gemini se usa para la música, no para los cánticos. Los cánticos abstractos se sintetizan | [Técnica](../tecnica/INDICE.md) |

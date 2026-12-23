@@ -33,7 +33,7 @@ Cada tipo se reconoce por tres cosas a la vez: su paleta, la publicación de la 
 |---|---|---|---|---|
 | [Cabecera](../../capturas/personajes/cabeza-3.jpg) | Rojo de portada, grises y crema | Titulares de portada | Hombros anchos y abrigos largos | Son la frase que mañana estará impresa |
 | [Batucada](../../capturas/personajes/batucada-3.jpg) | Ocres y rojo, el grupo más luminoso | Pentagramas y discos | Banda cruzada y caderas anchas | Tienen que verse antes de oírse; la banda marca el golpe del tambor |
-| [Familias](../../capturas/personajes/familias-3.jpg) | Verdes, amarillos y rosas suaves | Cuadernos infantiles: soles, estrellas y ceras | Bordes casi sin rasgar; las criaturas miden menos y tienen la cabeza mayor | Son lo que se protege |
+| [Familias](../../capturas/personajes/familias-4.jpg) | Verdes, amarillos y rosas suaves | Cuadernos infantiles: soles, estrellas y ceras | Bordes casi sin rasgar; las criaturas miden menos y tienen la cabeza mayor | Son lo que se protege |
 | [Vecindario](../../capturas/personajes/vecindario-3.jpg) | La mezcla más amplia, en tonos de casa | Anuncios de «se vende» y «se alquila», tachados | Ropa de diario, delantales y batas | Visten los anuncios que las echan de su casa |
 | [Gigantes y teatro](../../capturas/personajes/artistas-3.jpg) | Morado, naranja, turquesa y rojo | Rombos de arlequín y cartel de circo | Capas en triángulo, chisteras, cucuruchos y antifaz | Exageran para que el poder parezca de cartón |
 | [Sindicato](../../capturas/personajes/sindicato-3.jpg) | Naranja de obra, azul de trabajo y gris | Planos, cotas y engranajes | Rectángulos, monos y bandas reflectantes | Ropa de turno, de quien sabe cómo se hacen las cosas |
