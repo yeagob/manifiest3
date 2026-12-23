@@ -29,7 +29,7 @@ Estás en: [Documentación de Manifiest](../INDICE.md) › [Arte](INDICE.md)
 
 <!-- navegacion:fin -->
 
-El juego dice qué ha pasado y un catálogo decide cómo suena. Las voces, el ambiente y los efectos los sintetiza el propio juego al empezar; solo las dos [músicas](musicas.md) son archivos.
+El juego dice qué ha pasado y un catálogo decide cómo suena. Las voces, el ambiente y los efectos los sintetiza el propio juego al empezar; solo las [músicas](musicas.md) son archivos.
 
 ## Qué se oye
 
@@ -101,7 +101,7 @@ Si una sola persona le da a la cacerola, se oye una sola, siempre con el mismo t
 4. `src/catalogo-sonido.js` dice para cada suceso su receta, su volumen, su canal y su alcance.
 5. `src/sonido.js` es el único que toca el audio. Prepara los sonidos en tandas cortas, los reparte por canales y limita a 26 los que suenan a la vez.
 
-Hay momentos que no son sucesos sino estados. Mientras existe `s.cancion` suena un cántico de la plaza con la consigna `ch`, ajustado a la duración `dur` y siguiendo el tiempo `t`; con `fin` acaba en ovación. Mientras existe `s.charla`, la calle se aleja. Mientras alguien tiene la pose `cacerola` se oye la suya, y con `noise` en un bloque, la del grupo. Mientras alguien tiene la pose `music` suena la música para bailar desde donde está. La simulación decide cuándo empiezan y terminan.
+Hay momentos que no son sucesos sino estados. Mientras existe `s.cancion` suena un cántico de la plaza con la consigna `ch`, ajustado a la duración `dur` y siguiendo el tiempo `t`; con `fin` acaba en ovación. Mientras existe `s.charla`, la calle se aleja. Mientras alguien tiene la pose `cacerola` se oye la suya, y con `noise` en un bloque, la del grupo. Mientras alguien tiene la pose `music` suena su radiocasete desde donde está, con una canción detrás de otra. La simulación decide cuándo empiezan y terminan.
 
 ## Volúmenes
 

@@ -92,5 +92,5 @@ export const estiloDe=t=>reparto.get(t)||(t.includes(',')?'respuesta':lista[[...
 export const ACTO={una:.36,unas:.45,pocas:.55,grupo:.85,multitud:1,ovacion:1,aplauso:.55,palmas:.4};
 export const TEMAS={
   portada:{musica:'portada',vol:1},
-  baile:{musica:'baile',vol:1.1,altavoz:true}
+  baile:{cintas:['baile','tinta','pijama','verbena','despacio'],vueltas:2,vol:1.1,altavoz:true}
 };
