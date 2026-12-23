@@ -23,7 +23,7 @@ Estás en: [Documentación de Manifiest](../INDICE.md) › [Personas](INDICE.md)
 
 <!-- navegacion:fin -->
 
-No todo el mundo está disponible. `trato(s, yo, persona)`, en `src/trato.js`, dice antes de acercarse si alguien va a hablar contigo, por qué no y con qué frase responde. La simulación lo aplica al hablar y la etiqueta de cada persona y la [primera persona](../interfaz/primera-persona.md) lo avisan antes. Mientras empieza una charla, la otra persona te espera quieta.
+No todo el mundo está disponible. `trato(s, yo, persona)`, en `src/trato.js`, dice antes de acercarse si alguien va a hablar contigo, por qué no y con qué frase responde. La simulación lo aplica al hablar y la etiqueta de cada persona lo avisa antes. En [primera persona](../interfaz/primera-persona.md) se puede hablar con cualquiera, y quien no quiere lo dice al intentarlo. Mientras empieza una charla, la otra persona te espera quieta.
 
 ## Tu grupo y los demás
 

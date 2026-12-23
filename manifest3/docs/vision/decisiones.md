@@ -65,6 +65,8 @@ Santiago jugó la primera mani y probó el editor. En la mani encontró problema
 | Decisión | Afecta a |
 |---|---|
 | La E ya no habla con quien esté más cerca: abre una vista en primera persona para mirar alrededor y elegir con quién interactuar. Si se iba andando, se sigue andando, y el tiempo puede pararse un momento | [Controles](../interfaz/controles.md), [Primera persona](../interfaz/primera-persona.md) |
+| Al entrar en primera persona, el tiempo se para y la gente mira hacia ti. Si se elige hablar, se sigue en primera persona y la acción continúa | [Primera persona](../interfaz/primera-persona.md) |
+| Desde la primera persona se puede hablar con cualquiera. Manejar y ver el DNI, solo con tu grupo | [Primera persona](../interfaz/primera-persona.md), [Trato](../personas/trato.md) |
 | Hay que cuidar el paso entre primera y tercera persona. Jugar siempre en primera persona queda por explorar, sin decidir | [Interfaz](../interfaz/INDICE.md) |
 | El sistema de diálogos se rehace: sin introducciones enormes, dejando claro qué dice la persona, con respuestas y varios hilos según lo que se conteste, aunque a veces la elección sea una ilusión | [Personas](../personas/INDICE.md) |
 | Los personajes tienen ideales y hablan de política y filosofía, con ideas como las de Hermann Hesse y Herbert Marcuse sobre la alienación y cómo puede liberarse el individuo | [Personas](../personas/INDICE.md) |

@@ -1,8 +1,8 @@
 ---
 titulo: Primera persona
-resumen: La vista en la que se elige con quién hablar: qué se ve, quién sale, cómo se entra y se sale, y por qué no se juega siempre así.
+resumen: La vista en la que se elige con quién hablar y en la que se habla: qué se ve, quién sale, cuándo corre el tiempo, cómo se entra y se sale, y por qué no se juega siempre así.
 estado: hecho
-actualizado: 2026-12-22
+actualizado: 2026-12-23
 codigo: [src/alrededor.js, src/ojos.js, src/ojos.css, qa/ojos.mjs, tests/alrededor.test.js]
 skills: [mobile-friendly]
 ---
@@ -16,6 +16,7 @@ Estás en: [Documentación de Manifiest](../INDICE.md) › [Interfaz](INDICE.md)
 
 - [Quién sale](#quién-sale)
 - [Cómo se maneja](#cómo-se-maneja)
+- [Mientras se habla](#mientras-se-habla)
 - [Entrar y salir](#entrar-y-salir)
 - [Cómo funciona](#cómo-funciona)
 - [Por qué no se juega siempre así](#por-qué-no-se-juega-siempre-así)
@@ -24,18 +25,18 @@ Estás en: [Documentación de Manifiest](../INDICE.md) › [Interfaz](INDICE.md)
 
 <!-- navegacion:fin -->
 
-La primera persona es la calle vista con los ojos de quien se maneja, con el tiempo parado, para elegir con quién hablar. Se abre con «Hablar» o con la E. Nunca se habla con nadie que no se haya elegido.
+La primera persona es la calle vista con los ojos de quien se maneja, para elegir con quién hablar y para hablar. Se abre con «Hablar» o con la E. Al entrar, el tiempo se para y la gente te mira. Al empezar a hablar, el tiempo vuelve a correr y la mani sigue. Nunca se habla con nadie que no se haya elegido.
 
 ## Quién sale
 
-Quien está a menos de `ALREDEDOR` metros, hasta un máximo de catorce. Primero va quien necesita ayuda, después tu grupo y después los demás, por cercanía. Las reglas están en `src/alrededor.js`, que no dibuja nada ni cambia la partida.
+Quien está a menos de `A_VOCES` metros, hasta un máximo de catorce. Primero va quien necesita ayuda, después tu grupo y después los demás, por cercanía. Las reglas están en `src/alrededor.js`, que no dibuja nada ni cambia la partida.
 
 | Quién | Cómo se distingue | Qué se puede hacer |
 |---|---|---|
 | Tu grupo | Contorno claro, nombre encima y «De tu grupo» | Hablar, manejar y ver el DNI con su ficha |
-| Los demás | Sin contorno ni nombre hasta que se eligen | Solo hablar |
+| Los demás, en la mani o en la acera | Sin contorno ni nombre hasta que se eligen | Solo hablar |
 | Quien ha caído, duda o está detenido | Marco rojo en su cara | Ayudar, escuchar o rodear |
-| Quien no quiere hablar | Dice su frase, según el [trato](../personas/trato.md) | Nada |
+| Quien no quiere hablar | No se distingue | Hablar: responde con su frase, según el [trato](../personas/trato.md), y se sigue eligiendo |
 
 Lo que queda fuera del alcance se ve oscurecido. La persona elegida lleva contorno dorado y se dibuja delante de las demás, aunque esté detrás.
 
@@ -55,6 +56,20 @@ La fila de caras gira la vista hacia cada persona. Hace falta porque en medio de
 
 El DNI, con su ficha, se abre encima desde la primera mani, lleve o no la persona el documento. Al cerrarlo se vuelve a la vista, no a la calle.
 
+## Mientras se habla
+
+La vista sigue a la persona con quien se habla, que es la única que te mira y lleva el contorno claro. Las demás siguen a lo suyo. El [diálogo](../personas/conversaciones.md) va en la parte de arriba.
+
+| | Ratón y teclado | Táctil |
+|---|---|---|
+| Mirar a otro lado | Arrastrar o flechas | Arrastrar |
+| Caminar | W, A, S y D, según hacia dónde se mira | Volver a la calle y caminar |
+| Volver a la calle sin cortar la conversación | Escape o «Volver a la calle» | «Volver a la calle» |
+
+Con la conversación abierta, «Hablar» o la E devuelven a la primera persona. Cuando la conversación acaba o se corta, la vista vuelve sola a la calle.
+
+Sin tocar nada, quien se maneja sigue el paso de la mani.
+
 ## Entrar y salir
 
 La cámara de la calle se acerca a quien se maneja, se abren sus ojos mirando a la fachada, que es hacia donde miraba la cámara, y la vista gira hasta la persona elegida. Al salir, la cámara se aleja y la acción sigue en ese momento. Con «Reducir movimiento» el cambio es directo.
@@ -63,11 +78,15 @@ Hablar no obliga a caminar ni a salirse de la fila. Si se iba andando hacia un s
 
 ## Cómo funciona
 
-`src/ojos.js` pone `v.giro` con `ojos` activo y la escena pinta la [vista de 360 grados](../tecnica/dibujo-webgl.md#vista-de-360-grados), la misma de la cámara de fotos. `main.js` no avanza la partida mientras está abierta.
+`src/ojos.js` pone `v.giro` con `ojos` activo y la escena pinta la [vista de 360 grados](../tecnica/dibujo-webgl.md#vista-de-360-grados), la misma de la cámara de fotos. La partida no avanza mientras `ojos.para` es cierto, es decir, al entrar y al elegir.
 
-Al elegir se envía la orden `conversar` con el id de la persona, si existe, y si no `hablar`. Ayudar, rodear, pedir panfletos y hablar con quien conduce usan siempre `hablar`. Con un id, `hablar` no cambia a otra persona si la elegida no puede.
+Al elegir se envía la orden `conversar` con el id de la persona. Si aparece `s.charla`, la vista pasa a la fase `habla` y se queda hasta que `s.charla` se vacía. Si no aparece y tampoco pasa nada más, la persona ha dicho que no y se enseña su frase. Pedir panfletos usa `hablar`.
 
-Suposición: los 4 metros y el máximo de catorce son una propuesta.
+`v.giro.miran` pone de frente a toda la gente. Mientras se habla está apagado y `v.giro.foco` solo lleva a la otra persona.
+
+Ayudar y rodear siguen necesitando estar a `ALREDEDOR` metros.
+
+Suposición: los 6 metros y el máximo de catorce son una propuesta.
 
 ## Por qué no se juega siempre así
 
