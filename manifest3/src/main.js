@@ -1,7 +1,7 @@
 import {textures,canvas} from './paper.js';
 import {crearEscena} from './escena.js';
 import {crearSonido} from './sonido.js';
-import {LEVELS,ORDEN} from './levels.js';
+import {LEVELS,ORDEN,personasDe} from './levels.js';
 import {newGame,carryFrom,step,save,load} from './sim.js';
 import {DT,lead,block,mine} from './nucleo.js';
 import {stage} from './etapas.js';
@@ -43,13 +43,13 @@ const mision=(id,carry=store.get('carry'))=>jugar(newGame(id,id===ORDEN[0]?null:
 const ficha=()=>({data:save(s),propia});
 function persistir(){if(modo==='juego'&&s&&!s.ended)store.set('auto',ficha());}
 function retomar(q){
-  if(asambleaTras(q?.asamblea)){asamblea(q.asamblea,q.escena);return true;}if(!q?.data)return false;if(q.propia)instalar(q.propia.doc,q.propia.equipo);
+  if(asambleaTras(q?.asamblea)){asamblea(q.asamblea,q.escena,q.refuerzo);return true;}if(!q?.data)return false;if(q.propia)instalar(q.propia.doc,q.propia.equipo);
   const g=load(q.data);if(!g)return false;jugar(g,q.propia);return true;
 }
 const siguiente=()=>propia?null:ORDEN[ORDEN.indexOf(s.level)+1]||null;
-function asamblea(id,indice=0){
-  P.parar();P.cerrar();modo='asamblea';
-  abrirAsamblea({id,indice,calma:()=>opt.calm,sonar:(k,d)=>sonido.suena(k,d),guardar:escena=>store.set('auto',{asamblea:id,escena}),alSalir:()=>{store.set('auto',null);mision(ORDEN[ORDEN.indexOf(id)+1]);}});
+function asamblea(id,indice=0,refuerzo=0){
+  const para=ORDEN[ORDEN.indexOf(id)+1];P.parar();P.cerrar();modo='asamblea';
+  abrirAsamblea({id,indice,refuerzo,base:personasDe(para),calma:()=>opt.calm,sonar:(k,d)=>sonido.suena(k,d),guardar:(escena,n)=>store.set('auto',{asamblea:id,escena,refuerzo:n}),alSalir:n=>{store.set('auto',null);store.set('carry',{...store.get('carry'),refuerzo:{para,n}});mision(para);}});
 }
 function contar(){P.abrir('<p class="quote">'+U.INTRO[intro]+'</p><div class="choices row">'+boton('introNext','Seguir')+boton('introSkip','Saltar','','alt')+'</div>','intro');}
 function editor(ini=null){P.parar();P.cerrar();modo='editor';abrirEditor({inicio:ini,cerrar:inicio,publicar,describir:pedirSitio,puedeDescribir:hayDescriptor,escena,lienzo:$('#stage'),jugar:(doc,equipo,ctx=null)=>jugar(empezarDoc(doc,equipo,ctx?.carry||null,semilla()),{doc,equipo,ctx})});}

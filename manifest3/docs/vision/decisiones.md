@@ -46,6 +46,8 @@ Lo más reciente va arriba, agrupado por día. Cada fila dice qué se decidió y
 | La capa de sonido se queda como está en esta etapa | [Sonido](../arte/sonido.md) |
 | Al principio del tutorial solo se oye murmullo: nadie canta si no se pide | [Sonido](../arte/sonido.md) |
 | Durante una conversación, los cánticos y el ambiente se amortiguan y bajan un poco | [Sonido](../arte/sonido.md) |
+| En la asamblea hay tres decisiones con cuatro opciones, de 100, 75, 50 y 25 % de acierto. Todas suman algo, se enseña al elegir y de ellas depende cuánta gente viene a la mani siguiente | [Asambleas](../historia/asambleas.md) |
+| Hay otros dos momentos en los que se contesta sin que cambie nada, para pensar qué se le diría a alguien. Uno es «¿y si solo vienen diez?» | [Asambleas](../historia/asambleas.md) |
 
 ## 22 de diciembre de 2026
 

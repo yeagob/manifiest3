@@ -18,7 +18,8 @@ Estás en: [Documentación de Manifiest](../../INDICE.md) › [Arte](../INDICE.m
 - [Puerta a puerta](#puerta-a-puerta)
 - [La pizarra de la asamblea](#la-pizarra-de-la-asamblea)
 - [Contestar en la asamblea](#contestar-en-la-asamblea)
-- [Las cuarenta personas](#las-cuarenta-personas)
+- [El acierto de una decisión](#el-acierto-de-una-decisión)
+- [La gente que llega](#la-gente-que-llega)
 - [Relacionado](#relacionado)
 
 <!-- navegacion:fin -->
@@ -39,17 +40,23 @@ Uno de los días entre «Cuatro gatos» y «La víspera», con su hoja de calend
 
 ## La pizarra de la asamblea
 
-![Carmen habla de pie bajo la lámpara, con la pizarra de lo que falló y lo que harán](../../capturas/historia/asamblea-pizarra.jpg)
+![La asamblea, con la pizarra de lo que falló y lo que harán](../../capturas/historia/asamblea-pizarra.jpg)
 
 La pizarra se va llenando con lo que dice la gente. La silla roja está vacía a propósito.
 
 ## Contestar en la asamblea
 
-![Vicente habla y debajo hay tres respuestas posibles](../../capturas/historia/asamblea-responder.jpg)
+![Mónica pregunta cómo llamar a la gente y debajo hay cuatro respuestas](../../capturas/historia/asamblea-responder.jpg)
 
-Quien juega elige qué dice Eli.
+Quien juega elige qué dice Eli. Las cuatro respuestas son posibles y no se sabe cuánto vale cada una.
 
-## Las cuarenta personas
+## El acierto de una decisión
+
+![Manuel contesta y un sello amarillo dice 50 % de acierto, dos personas más](../../capturas/historia/asamblea-acierto.jpg)
+
+El sello sale justo después de elegir, y la decisión se apunta en la pizarra.
+
+## La gente que llega
 
 ![La gente llega de noche al solar, con dos banderas y un megáfono](../../capturas/historia/transicion-solar.jpg)
 

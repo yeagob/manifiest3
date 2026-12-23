@@ -24,8 +24,8 @@ export const LEVELS = {
   gatos:{id:'gatos',calma:true,tension:0,name:'Cuatro gatos',kicker:'La última vez',group:'Los de siempre',text:'Una mani a la que no vino nadie.',foco:['cabeza'],length:92,start:16,lead:'eli',at:[7,3],cierre:'mision',parar:{x:64,to:82},canto:14,oyentes:2,centro:'monica',paseo:true,lleva:{eli:['cacerola']},
     blocks:[B('cabeza','cabeza',10,{name:'los de siempre',named:[...TODO,'marcos','vicente','manuel'],juntos:['eli','monica']})],
     objects:[{k:'contenedor',x:34,y:.7}],walls:[{x:28,w:5}],cordon:0,police:{flank:1,lado:1,tail:0,reserve:0,rx:84,vans:[],park:[88]},plaza:{x:62,to:80},peds:[18,80,9],calls:[]},
-  vispera:{id:'vispera',calma:true,tension:6,name:'La víspera',kicker:'Prólogo',group:'Eli y su gente',text:'Esta vez ha venido alguien más.',foco:['cabeza','vecindario'],length:86,start:26,lead:'eli',at:[23.5,2.6],cierre:'vispera',
-    blocks:[CAB(16,{juntos:['eli','monica','miguel']}),B('vecindario','vecindario',24,{named:['vicente','marcos','manuel','yara'],name:'Vecindario de San Telmo'})],
+  vispera:{id:'vispera',calma:true,tension:6,name:'La víspera',kicker:'Prólogo',group:'Eli y su gente',text:'Esta vez ha venido alguien más.',refuerzo:6,foco:['cabeza','vecindario'],length:86,start:26,lead:'eli',at:[23.5,2.6],cierre:'vispera',
+    blocks:[CAB(7,{juntos:['eli','monica','miguel']}),B('vecindario','vecindario',4,{named:['vicente','marcos','manuel','yara'],name:'Vecindario de San Telmo'})],
     objects:[{k:'contenedor',x:16,y:.7}],walls:[{x:40,w:5}],cordon:0,police:{flank:4,tail:0,reserve:4,rx:76,vans:[],park:[80]},plaza:{x:58,to:78},peds:[8,56,9],calls:[]},
   papel:M('papel','Papel y cola',['vecindario'],{group:'La cuadrilla de Manuel',lead:'manuel',text:'Que el mercado amanezca empapelado.',theme:'manana',calma:true,police:{flank:6,tail:0,reserve:6,rx:222,vans:[-5],park:[216]},
     blocks:[CAB(20),B('vecindario','vecindario',42,{juntos:['manuel','samir','maria','mauricio'],named:['manuel','samir','maria','mauricio','lola','pepa'],name:'Vecindario de San Telmo'}),B('familias','familias',28,{named:['ines','luis','rosa']})],objects:[...calle([64,104]),{k:'puesto',x:84,y:.6},{k:'puesto',x:91,y:.6}]}),
@@ -52,6 +52,12 @@ export const LEVELS = {
       {id:'radio',seg:1,from:'Radio San Telmo',title:'Conectar con la radio',text:'Todo lo que se cante en la calle se oirá en las casas.'}
     ]}
 };
+const reforzados=new Map();
+export const bloquesDe=(id,n=0)=>{
+  const l=LEVELS[id].blocks;if(!n)return l;const k=id+n;if(reforzados.get(k)?.de!==l){const i=l.findIndex(b=>b.refuerza),j=i<0?l.findLastIndex(b=>!b.off&&!b.wait):i;reforzados.set(k,{de:l,blocks:l.map((b,q)=>q===j?{...b,n:b.n+n}:b)});}
+  return reforzados.get(k).blocks;
+};
+export const personasDe=id=>LEVELS[id].blocks.reduce((n,b)=>n+(b.off||b.wait?0:b.n),0);
 export const ORDEN=['gatos','vispera','papel','compas','cordon'];
 export const APARTE=['leccion','corro','cuidar','directo','tapadas','grande'];
 export const GRAFFITI = [

@@ -28,7 +28,7 @@ Se empieza con diez personas y cada mani es algo mayor que la anterior. Cada una
 | Orden | Misión | Personas | Grupo | Qué presenta |
 |---|---|---|---|---|
 | 1 | Cuatro gatos | 10 | Los de siempre | Andar, hablar, llevar a la otra persona de tu grupo, «¡Vamos!», cantar y «¡Parad!» |
-| 2 | La víspera | 40 | Eli y su gente | Tu grupo, la gente de la acera, el miedo y una consigna para toda la mani |
+| 2 | La víspera | De 14 a 23, según la [asamblea](../asambleas.md) | Eli y su gente | Tu grupo, la gente de la acera, el miedo y una consigna para toda la mani |
 | 3 | Papel y cola | 90 | La cuadrilla de Manuel | Objetos: usarlos y pasarlos |
 | 4 | El compás | 180 | Batucada La Rotativa | Saltar desde el mapa, los bloques y cómo se contagia una consigna |
 | 5 | La fila azul | 300 | Sindicato de Artes Gráficas | Policía, tensión y cordón |

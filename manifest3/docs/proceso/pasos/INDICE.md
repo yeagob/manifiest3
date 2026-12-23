@@ -64,6 +64,6 @@ Las decisiones de Santiago, que van en [Decisiones](../../vision/decisiones.md).
 | [Cantar ante la Casa de la Vila](2026-12-22-2352-cantar-ante-la-casa-de-la-vila.md) | La primera mani tras jugarla Santiago: grupo de dos, pancarta sujeta por dos personas y final cantando. | hecho |
 | [Asambleas entre manis](2026-12-22-2354-asambleas-entre-manis.md) | Los escenarios, la gente sentada y la pantalla que cuenta los días entre dos manis. | hecho |
 | [Las calles se parecen a las de verdad](2026-12-23-0007-las-calles-se-parecen-a-las-de-verdad.md) | Gemini describe cada calle a partir de datos y fotos libres, y las casas, los tonos y las tiendas salen de ahí. | hecho |
-| [La plaza y los tres cánticos](2026-12-23-0825-la-plaza-y-los-tres-canticos.md) | Capturas del tutorial con la parada en la plaza, el círculo alrededor de Mónica y gente en la acera. | hecho |
+| [Decisiones de la asamblea](2026-12-23-0816-decisiones-de-la-asamblea.md) | Las cuatro respuestas, el sello con el acierto y la pizarra con lo decidido. | hecho |
 
 <!-- arbol:fin -->

@@ -59,7 +59,7 @@ test('cuando ya se ha dicho todo queda un saludo, no una ventana',()=>{
   s.charla=null;s.speech=[];assert.equal(conversacionDe(p),null);assert.equal(ordenar(s,'conversar',p.id),false);assert.equal(s.speech[0].id,p.id);
 });
 test('se puede conversar con gente sin nombre propio y no quedan huecos por rellenar',()=>{
-  const s=juego('vispera');let n=0;
+  const s=juego('papel');let n=0;
   for(const p of s.people.filter(p=>p.role==='mani'&&who(p.id).extra).slice(0,30)){if(!ordenar(s,'conversar',p.id)){s.charla=null;continue;}n++;for(let k=0;k<30&&s.charla;k++){const v=vista(s.charla,datosDe(p.id));assert(!/[{}]/.test(v.dice+v.opciones.join()),v.dice);answer(s,k%v.opciones.length);}assert.equal(s.charla,null);}
   assert(n>5);
 });

@@ -7,7 +7,7 @@ import {recogible,recoger} from './inventario.js';
 import {infiltrar,infilStep,esquiva,charlar,oculto} from './infiltrado.js';
 import {prensaStep} from './prensa.js';
 import {redesStep} from './redes.js';
-import {LEVELS,ORDEN} from './levels.js';
+import {LEVELS,ORDEN,bloquesDe} from './levels.js';
 import {RUTAS,PRIZES,segAt,optOf,deviated} from './rutas.js';
 import {DT,VERSION,Y0,Y1,ALREDEDOR,CORTE,clamp,gap,rnd,pick,get,lead,block,column,total,kindOf,nameOf,mid,able,holds,has,lemaOf,log,say,bump,deed,edge,headMax,crowdNear,atHead,voice,LEN,mine,deMision,grupo,haySon,disturbio,llegada,dar,queda,suena,meta,enMeta,canta,coro,hablando} from './nucleo.js';
 import {GRITOS,chantsOf,canto,obey,finishWave} from './gritos.js';
@@ -19,7 +19,7 @@ import {empezar,responder} from './dialogo.js';
 import {conversacionDe,deLaAcera} from './conversaciones.js';
 export const WINDOW=30;
 for(const L of Object.values(LEVELS))register(L.blocks);
-const defs=s=>LEVELS[s.level].blocks;
+const defs=s=>bloquesDe(s.level,s.refuerzo);
 const cache=new Map();
 const montar=b=>{cache.clear();reunir(b);};
 export function layout(d,b){const n=b.extra.length,k=s=>s+d.n+'+'+n,q=k(d.id);if(!cache.has(q)){if(cache.size>400)cache.clear();cache.set(q,slots(d,n));}return cache.get(q);}
@@ -57,8 +57,8 @@ export function jumpTo(s,id){const b=block(s,id);if(!b||!b.on)return false;s.eye
 export const headOf=(s,b)=>{const l=s.people.filter(p=>p.b===b.id&&able(p)),n=defs(s).find(d=>d.id===b.id).named?.[0];return l.find(p=>p.id===n)||l.find(p=>who(p.id).lid)||l[0];};
 
 export function newGame(level=ORDEN[0],carry=null,seed=7){
-  const L=LEVELS[level];montar(L.blocks);
-  const s={version:VERSION,level,seed,time:0,ctrl:'',eye:L.start-6,stage:0,stageT:0,stamp:0,log:[],speech:[],ev:null,charla:null,ended:null,easy:false,
+  const L=LEVELS[level],refuerzo=carry?.refuerzo?.para===level?carry.refuerzo.n:L.refuerzo||0,blocks=bloquesDe(level,refuerzo);montar(blocks);
+  const s={version:VERSION,level,refuerzo,seed,time:0,ctrl:'',eye:L.start-6,stage:0,stageT:0,stamp:0,log:[],speech:[],ev:null,charla:null,ended:null,easy:false,
     lema:L.lema||'imprenta',route:RUTAS[level].map((g,i)=>g.opts.length===1?g.opts[0].id:null),seg:0,segDeeds:{},prize:{},deeds:{},flags:{},
     ambient:carry?.ambient??42,local:carry?.local??18,media:carry?.media??6,tension:L.tension??14,
     pace:L.auto?1:0,paceT:0,infil:null,red:null,portada:null,momentos:null,autoFoto:0,rollo:'',horn:0,hornT:0,blocks:[],people:[],out:{},mem:{...(carry?.mem||{})},cops:[],vans:[],npcs:[],objects:[],walls:[],locales:localesDe(level),suelo:[],cars:[],stones:[],marks:[],leaflets:[],shows:[],waves:[],photos:[],porta:null,cancion:null,cantados:[],rueda:null,arranque:0,unidas:0,unidaT:0,
@@ -66,7 +66,7 @@ export function newGame(level=ORDEN[0],carry=null,seed=7){
     charge:null,cut:null,cutCool:12,gapT:0,guard:!!L.auto&&!L.infiltrado,final:null,hold:0,sitT:0,traffic:0,gate:0,uni:{ch:'',share:0,best:0},open:!L.cordon,tick:0,
     stats:{joined:0,left:[],hurt:[],helped:[],arrested:[],rescued:0,walls:0,burned:0,stones:0,talks:0,faced:[],peak:0,honks:0}};
   let x=L.start;
-  for(const d of L.blocks){
+  for(const d of blocks){
     const on=!d.off&&!d.wait,b={id:d.id,kind:d.kind,on,n:d.n,extra:[],x,len:1,full:1,v:0,st:on&&!L.auto?'para':'anda',run:0,noise:0,chant:'',ct:2+rnd(s)*10,act:null,en:82,in:false,fresh:false,aside:false};
     s.blocks.push(b);if(!on)continue;b.full=b.len=layout(d,b).len;x-=b.len+.8;
   }
@@ -456,6 +456,6 @@ function routeStep(s){
 export const goalNow=s=>{const g=optOf(s,s.seg).goal;if(!g)return [0,1];if(g.join)return [block(s,g.join).on?1:0,1];return [Math.min(g.n,g.deeds.reduce((n,k)=>n+(s.segDeeds[k]||0),0)),g.n];};
 export const save=s=>JSON.stringify(s);
 export function load(txt){
-  try{const s=JSON.parse(txt);if(s.version!==VERSION||!LEVELS[s.level])return null;montar(LEVELS[s.level].blocks);if(s.ended||!STAGES[s.level][s.stage]||!Array.isArray(s.people)||!s.people.every(p=>who(p.id)&&Number.isFinite(p.x+p.y+p.energy+p.fear))||!get(s,s.ctrl))return null;return s;}catch{return null;}
+  try{const s=JSON.parse(txt);if(s.version!==VERSION||!LEVELS[s.level])return null;montar(defs(s));if(s.ended||!STAGES[s.level][s.stage]||!Array.isArray(s.people)||!s.people.every(p=>who(p.id)&&Number.isFinite(p.x+p.y+p.energy+p.fear))||!get(s,s.ctrl))return null;return s;}catch{return null;}
 }
 export const chants=s=>chantsOf(s,block(s,lead(s).b));

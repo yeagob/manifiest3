@@ -14,7 +14,8 @@ Contesta a estas preguntas con lo que ya cuentan `docs/historia` y las dos misio
 1. ¿Qué salió mal en la mani anterior? De dos a cinco motivos concretos, que se puedan haber visto al jugarla.
 2. ¿Qué cambia en la siguiente? De dos a cinco decisiones. Cada una responde a un fallo o explica algo que se verá al jugar.
 3. ¿Por qué hay más gente? La diferencia de personas entre las dos manis necesita una causa que se pueda contar.
-4. ¿Quién duda y qué le contestan? Alguien tiene que preguntar si servirá de algo.
+4. ¿Qué se puede decidir? Tres preguntas con cuatro respuestas razonables cada una. Ninguna es una tontería: la de 25 % también trae a alguien, y la réplica explica por qué trae a menos.
+5. ¿Quién duda y qué le contestan? Alguien tiene que preguntar si servirá de algo.
 
 Lo que inventes y Santiago no haya confirmado se marca como suposición en el documento.
 
@@ -43,10 +44,16 @@ Deja 110 puntos entre personas de la misma fila. La pizarra ocupa de 690 a 1250:
 
 ### La charla
 
-- `T(quien,dice,{…})` es un turno. Admite `acota`, lo que se ve; `falla` y `haremos`, notas para cada mitad de la pizarra, de 25 letras como mucho; `llega`, quien entra en ese momento; y `todos`, una postura para el resto.
-- `ELIGE([respuesta,T(…)],…)` va justo detrás de un turno y ofrece de dos a tres respuestas. Cada una tiene su réplica y luego sigue la charla.
+- `T(quien,dice,{…})` es un turno. Admite `acota`, lo que se ve; `falla` y `haremos`, notas para cada mitad de la pizarra, de 25 letras como mucho y no más de cinco por mitad, contando las tres decisiones; `llega`, quien entra en ese momento; y `todos`, una postura para el resto.
+- `ELIGE([respuesta,T(…)],…)` va justo detrás de un turno. Son las preguntas para pensar: dos por asamblea, con cuatro respuestas que solo cambian la réplica.
+- `DECIDE([respuesta,acierto,nota,T(…)],…)` son las decisiones: tres por asamblea, con aciertos de 100, 75, 50 y 25 en un orden distinto cada vez. La nota va a la pizarra. Quien contesta no dice el porcentaje, porque lo enseña el sello.
 - Frases cortas, dichas por alguien que tiene un motivo para decirlas. Las ideas políticas salen de lo que le pasa a esa persona, no de una cita.
+- Las respuestas, de 42 letras como mucho, para que quepan en dos columnas en el móvil.
 - De quince a veinticinco turnos. Lee también la skill `ampliar-conversaciones`.
+
+### Cuánta gente suma
+
+Cada decisión suma una persona por cada 25 % de acierto. Con `paso:2` junto a `escenas`, suma el doble. En `src/levels.js`, la misión siguiente guarda la gente que va seguro, un `refuerzo` por defecto, que es lo que darían tres aciertos del 50 %, y puede marcar con `refuerza:true` el bloque que crece. En un texto de escena, `{n}` es el total de personas.
 
 ### Un lugar nuevo
 
