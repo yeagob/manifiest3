@@ -77,6 +77,7 @@ Todo lo que se define o se construye queda documentado. Empieza siempre por el [
 
 - [Pilares](manifest3/docs/vision/pilares.md): qué quiere ser el juego.
 - [Decisiones](manifest3/docs/vision/decisiones.md): qué se ha elegido y cuándo.
+- [Futuras versiones](manifest3/docs/vision/futuras-versiones.md): ideas y pendientes para más adelante.
 - [Arquitectura](manifest3/docs/tecnica/arquitectura.md): cómo está hecho.
 - [Biblia de arte](manifest3/docs/Manifiest-biblia-de-arte.pdf): cómo se dibuja.
 

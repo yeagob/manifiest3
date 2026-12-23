@@ -18,6 +18,7 @@ Aquí empieza cualquier trabajo sobre el juego. Elige la carpeta por lo que nece
 |---|---|
 | Conocer el proyecto | [Pilares](vision/pilares.md) y [Glosario](vision/glosario.md) |
 | Cambiar o proponer diseño | [Decisiones](vision/decisiones.md) |
+| Apuntar o buscar ideas para más adelante | [Futuras versiones](vision/futuras-versiones.md) |
 | Trabajar en la mani, sus zonas, sus bloques o sus consignas | [Manifestación](manifestacion/INDICE.md) |
 | Añadir o cambiar a alguien | [Personas](personas/INDICE.md) |
 | Añadir algo que se pueda hacer | [Acciones](acciones/INDICE.md) |
@@ -68,6 +69,6 @@ Aquí empieza cualquier trabajo sobre el juego. Elige la carpeta por lo que nece
 | &nbsp;&nbsp;↳ [Pasos](proceso/pasos/INDICE.md) | Un documento por paso, del primero al último: qué se buscaba, cómo se hizo, qué cambió y sus imágenes. | 49 |
 | [Producción](produccion/INDICE.md) | Compilar, probar, publicar, plan de trabajo y resultados de las pruebas. | 2 |
 | [Técnica](tecnica/INDICE.md) | Arquitectura, simulación, rendimiento, carga por zonas, móvil, WebGL y guardado. | 9 |
-| [Visión](vision/INDICE.md) | Qué juego es, qué ha decidido Santiago y qué significa cada palabra propia. | 4 |
+| [Visión](vision/INDICE.md) | Qué juego es, qué ha decidido Santiago, qué deja para más adelante y qué significa cada palabra propia. | 5 |
 
 <!-- arbol:fin -->
