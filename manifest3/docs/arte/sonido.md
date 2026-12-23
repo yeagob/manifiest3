@@ -90,7 +90,7 @@ Medido el 23 de diciembre de 2026 en Chrome de escritorio con `qa/sonido.mjs`:
 
 Con el procesador frenado a un cuarto, el sonido ocupa 0,2 ms por fotograma de media. Preparar los sonidos, al empezar, llega a ocupar entre 90 y 160 ms seguidos.
 
-Nadie lo ha escuchado todavía: el timbre, la mezcla y si los cánticos emocionan los tiene que juzgar Santiago. Tampoco se ha probado en un teléfono real ni en Safari.
+Santiago ha escuchado dos muestras de los cánticos, hechas fuera del juego, y los da por buenos de momento. El resto de los sonidos y la mezcla dentro del juego los tiene que juzgar todavía. Tampoco se ha probado en un teléfono real ni en Safari.
 
 ## Relacionado
 

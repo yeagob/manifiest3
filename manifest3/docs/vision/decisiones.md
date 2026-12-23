@@ -42,6 +42,7 @@ Lo más reciente va arriba, agrupado por día. Cada fila dice qué se decidió y
 | Decisión | Afecta a |
 |---|---|
 | Los cánticos no pueden ser música generada: se sintetizan como voces abstractas | [Sonido](../arte/sonido.md) |
+| Los cánticos sintetizados sirven de momento como gente coreando. No son los definitivos | [Sonido](../arte/sonido.md) |
 
 ## 22 de diciembre de 2026
 
