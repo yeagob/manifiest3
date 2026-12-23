@@ -25,6 +25,7 @@ export function ruido(b,r,{t=0,dur=.2,a=.5,f=2000,hasta=f,q=.8,tipo='banda',ataq
 }
 export function golpe(b,r,{t=0,modos,a=.5,suelto=.02}){for(const [f,v,d] of modos)tono(b,{t,dur:d,f:f*entre(r,1-suelto,1+suelto),a:a*v,caida:6,ataque:.0008});}
 export function nivela(b,pico=.89){let m=0;for(let i=0;i<b.length;i++)m=Math.max(m,Math.abs(b[i]));if(m)for(let i=0;i<b.length;i++)b[i]*=pico/m;return b;}
+export function iguala(b,db,n=b.length){let m=0,e=0;for(const v of b){m=Math.max(m,Math.abs(v));e+=v*v;}const g=m?Math.min(.95/m,Math.pow(10,db/20)/Math.sqrt(e/n)):0;for(let i=0;i<b.length;i++)b[i]*=g;return b;}
 const pieza=(dur,f,variantes=1)=>({dur,variantes,hacer:r=>{const b=lienzo(dur);f(b,r);return nivela(b);}});
 const notas=(l,paso,dur,onda='triangulo')=>b=>l.forEach((f,i)=>{tono(b,{t:i*paso,dur,f,a:.5,onda,caida:5});tono(b,{t:i*paso,dur:dur*.6,f:f*2.01,a:.12,caida:7});});
 const tipo=(b,r,t,a=.6)=>{ruido(b,r,{t,dur:.03,a,f:2600,q:1.2});tono(b,{t,dur:.06,f:190,hasta:120,a:a*.7,caida:5});};
@@ -58,7 +59,6 @@ export const RECETAS={
   acople:pieza(.55,(b,r)=>{ruido(b,r,{dur:.04,a:.4,f:1800});tono(b,{t:.03,dur:.5,f:1480,hasta:1530,a:.3,ataque:.12,caida:3});}),
   megafono:pieza(.55,(b,r)=>{ruido(b,r,{dur:.04,a:.4,f:1800});tono(b,{t:.03,dur:.45,f:940,hasta:965,a:.3,onda:'triangulo',ataque:.08,caida:3});}),
   flor:pieza(.9,b=>notas([659.3,784,987.8],.13,.6,'seno')(b)),
-  pisoton:pieza(.32,(b,r)=>{for(let i=0;i<5;i++){const t=r()*.05;tono(b,{t,dur:.16,f:entre(r,70,105),hasta:48,a:.5});ruido(b,r,{t,dur:.05,a:.35,f:entre(r,300,800),q:.7});}},3),
   aplauso:pieza(4.4,(b,r)=>{for(let i=0;i<420;i++){const t=Math.pow(r(),1.35)*4.1;palma(b,r,t,entre(r,.12,.5)*Math.min(1,t/.35+.2)*(1-t/4.6));}for(let i=0;i<4;i++){const t=entre(r,.3,2),f=entre(r,1900,2500);tono(b,{t,dur:.22,f,hasta:f*1.35,a:.22,ataque:.03,caida:1});tono(b,{t:t+.24,dur:.38,f:f*1.4,hasta:f*.85,a:.2,ataque:.03,caida:2});}}),
   palmas:pieza(.13,(b,r)=>palma(b,r,0),4),
   surdo:pieza(.75,(b,r)=>{tono(b,{dur:.7,f:84,hasta:56,a:.9,caida:3.6,ataque:.002});tono(b,{dur:.3,f:148,hasta:120,a:.25,caida:6});ruido(b,r,{dur:.03,a:.35,f:620,q:.7});},2),

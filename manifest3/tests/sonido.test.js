@@ -67,7 +67,7 @@ test('se oye a quien canta: tres o cuatro al principio y más según se suman',(
 const caida=(d,sr)=>{const k=Math.round(sr*.02),l=[];for(let i=0;i+k<=d.length;i+=k){let e=0;for(let j=i;j<i+k;j++)e+=d[j]*d[j];l.push(10*Math.log10(e/k+1e-9));}const m=Math.max(...l);let u=l.length-1;while(l[u]<=m-10)u--;let f=u;while(f<l.length&&l[f]>m-40)f++;return (f-u)*.02;};
 test('el final de un cántico se apaga despacio y no se corta',()=>{
   for(const texto of ['¡LA IMPRENTA NO SE CIERRA!',...KINDS.cabeza.chants])for(const talla of Object.keys(ACTO).filter(k=>k in CALLE)){
-    const c=cantico(texto,talla,7,ESTILOS[estiloDe(texto)]);for(const p of c.partes)p();assert.ok(c.datos.every(Number.isFinite)&&nivel(c.datos).pico<=.9);assert.ok(caida(c.datos,c.sr)>=.3,texto+' '+talla+' '+caida(c.datos,c.sr));assert.equal(c.dur,compas(texto).dur);assert.ok(c.datos.length/c.sr>c.dur+1&&Math.abs(c.datos.at(-1))<.002);
+    const c=cantico(texto,talla,7,ESTILOS[estiloDe(texto)]);for(const p of c.partes)p();assert.ok(c.datos.every(Number.isFinite)&&nivel(c.datos).pico<=.951);assert.ok(caida(c.datos,c.sr)>=.3,texto+' '+talla+' '+caida(c.datos,c.sr));assert.equal(c.dur,compas(texto).dur);assert.ok(c.datos.length/c.sr>c.dur+1&&Math.abs(c.datos.at(-1))<.002);
   }
 });
 test('hablar con alguien aleja la calle y al acabar vuelve',()=>{
