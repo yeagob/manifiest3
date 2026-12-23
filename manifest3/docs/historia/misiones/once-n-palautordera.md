@@ -38,6 +38,7 @@ Todo esto lo dará Santiago. Hasta entonces no se inventa nada:
 
 ## Relacionado
 
+- [Futuras versiones](../../vision/futuras-versiones.md)
 - [Misiones por grupo](misiones-por-grupo.md)
 - [Rutas](../../mundo/rutas.md)
 - [Formato de mapas](../../mundo/formato-de-mapas.md)
