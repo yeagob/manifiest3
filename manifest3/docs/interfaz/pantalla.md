@@ -46,7 +46,7 @@ Pinchar fuera de cualquier panel lo cierra y devuelve a la calle: el DNI, el tel
 
 | Caso | Qué pasa al pinchar fuera |
 |---|---|
-| Una conversación | Se deja, con la orden `dejar`, sin consecuencias. Escape hace lo mismo |
+| Una [conversación](../personas/conversaciones.md) | Sigue abierta: no tapa la calle y pinchar fuera sirve para caminar. Se deja con la × o con Escape, o alejándose |
 | El lema de la pancarta, un cruce de la ruta y la escena final | El panel se mueve y sigue abierto, porque la partida necesita la respuesta |
 | Pantallas de después de la mani | Siguen abiertas: no hay calle a la que volver |
 | La introducción | Sigue abierta, para no saltársela sin querer |

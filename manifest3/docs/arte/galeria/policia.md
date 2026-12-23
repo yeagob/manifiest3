@@ -2,7 +2,7 @@
 titulo: Capturas de policía
 resumen: Capturas de la policía y de las personas infiltradas.
 estado: en-curso
-actualizado: 2026-12-22
+actualizado: 2026-12-23
 codigo: []
 skills: []
 ---
@@ -24,7 +24,7 @@ Estás en: [Documentación de Manifiest](../../INDICE.md) › [Arte](../INDICE.m
 
 ## Pistas de una persona infiltrada
 
-![Conversación con Tomás y tres pistas de tres](../../capturas/policia/infiltrado-pistas.jpg)
+![Conversación con tres pistas de tres sobre la misma persona](../../capturas/policia/infiltrado-charla.jpg)
 
 Con tres pistas de la misma persona ya se puede señalar.
 

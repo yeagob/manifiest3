@@ -2,8 +2,8 @@
 titulo: Conversaciones
 resumen: Cómo se habla con cualquiera: hilos, respuestas, qué ideas tiene cada persona y qué recuerda de lo que ya le has dicho.
 estado: hecho
-actualizado: 2026-12-22
-codigo: [src/dialogo.js, src/conversaciones.js, src/ficha-dialogo.js, src/dialogo.css, src/charlas-cabeza.js, src/charlas-barrio.js, src/charlas-trabajo.js, src/charlas-calle.js, src/charlas-comunes.js, src/charlas-miedos.js]
+actualizado: 2026-12-23
+codigo: [src/dialogo.js, src/conversaciones.js, src/ficha-dialogo.js, src/dialogo.css, src/charlas-cabeza.js, src/charlas-barrio.js, src/charlas-trabajo.js, src/charlas-calle.js, src/charlas-comunes.js, src/charlas-acera.js, qa/charla.mjs, src/charlas-miedos.js]
 skills: [ampliar-conversaciones]
 ---
 # Conversaciones
@@ -16,6 +16,8 @@ Estás en: [Documentación de Manifiest](../INDICE.md) › [Personas](INDICE.md)
 
 - [Qué es](#qué-es)
 - [Cómo se ve](#cómo-se-ve)
+- [Mientras se habla](#mientras-se-habla)
+- [Con quien mira desde la acera](#con-quien-mira-desde-la-acera)
 - [Cómo avanza](#cómo-avanza)
 - [Qué provoca](#qué-provoca)
 - [De qué hablan](#de-qué-hablan)
@@ -28,18 +30,34 @@ Estás en: [Documentación de Manifiest](../INDICE.md) › [Personas](INDICE.md)
 
 ## Qué es
 
-Hablar con alguien abre una conversación con varios hilos. Quien juega elige qué contestar y cada respuesta lleva a un sitio distinto. El tiempo se para mientras dura.
+Hablar con alguien abre una conversación con varios hilos. Quien juega elige qué contestar y cada respuesta lleva a un sitio distinto. El tiempo no se para: la mani sigue andando mientras se habla.
 
 ## Cómo se ve
+
+Un panel en la parte alta de la pantalla, con la cara de quien habla arriba y la tuya junto a lo que puedes contestar. La calle queda libre debajo.
 
 | Elemento | Qué es |
 |---|---|
 | Bocadillo blanco con la punta hacia la foto | Lo que dice esa persona, y nada más |
 | Línea en cursiva | Lo que se ve: un gesto o una situación. Nadie lo dice |
 | «Tú» | Lo que acabas de contestar |
-| Botones oscuros | Lo que puedes contestar ahora |
+| Botones oscuros | Lo que puedes contestar ahora, también con los números del teclado |
 
-La misma presentación sirve para quien duda, quien mira desde la acera, la capitana y la persona infiltrada. Se deja con la × o con Escape. En un móvil tumbado, las respuestas van en columnas.
+La misma presentación sirve para quien duda, quien mira desde la acera, quien conduce, la capitana y la persona infiltrada. Mientras se habla se recoge la pancarta de arriba, para dejar más calle a la vista. En un móvil en vertical el panel ocupa el sitio del objetivo y del mapa; tumbado, las respuestas van en columnas y el mapa se queda.
+
+## Mientras se habla
+
+- **Se puede hacer todo lo demás:** caminar, pedir, cantar o abrir el mapa.
+- **La otra persona te acompaña.** Si no te mueves, camina a tu lado con la mani, también por la acera. Con la capitana o con alguien al volante es tu personaje quien se queda parado.
+- **Si te alejas, se corta.** A partir de `CORTE` metros, en `src/nucleo.js`, la conversación se queda a medias y se avisa. También se corta al pasar a manejar a otra persona, al hablar con alguien más o si detienen o hieren a una de las dos.
+- **Quien duda no se marcha** mientras le escuchas.
+- **Se deja** con la × o con Escape. Pinchar la calle no la cierra: sirve para caminar.
+
+Un cruce de la ruta sí para el tiempo. Al contestarlo, la conversación sigue donde estaba.
+
+## Con quien mira desde la acera
+
+Primero dice algo que da una pista de lo que le mueve y se le contesta con uno de los tres motivos. Si se acierta, se suma. Si no, cuenta por qué no viene, con las conversaciones de `src/charlas-acera.js`: cada hilo le acerca un poco y se le puede convencer hablando. Si se suma en mitad de la charla, la charla sigue.
 
 ## Cómo avanza
 
@@ -51,7 +69,7 @@ La misma presentación sirve para quien duda, quien mira desde la acera, la capi
 
 ## Qué provoca
 
-Empezar a hablar sube el activismo y baja el miedo, y solo cuenta otra vez pasados unos segundos. Algunas respuestas añaden calma, valor o activismo. Las confidencias destapan los recortes de su historia en la [ficha](../interfaz/ficha.md).
+Empezar a hablar sube el activismo y baja el miedo, y solo cuenta otra vez pasados unos segundos. Algunas respuestas añaden calma, valor o activismo, y en la acera, apoyo a la mani. Las confidencias destapan los recortes de su historia en la [ficha](../interfaz/ficha.md).
 
 ## De qué hablan
 
@@ -77,15 +95,16 @@ También hay información real: la huelga minera asturiana de 1962 la cuenta Fra
 
 ## Cómo se usa desde otra parte
 
-- **En la calle:** `hacer('conversar', id)`. Devuelve `false` si esa persona no quiere o no puede, y entonces lo dice en la calle. Quién quiere hablar lo decide el [trato](trato.md).
-- **Fuera de la partida:** `src/dialogo.js` no conoce la simulación. `empezar` crea el diálogo, `vista` dice quién habla, qué dice y qué se puede contestar, y `responder` avanza. Cada nodo puede tener otra voz con `quien`. `dialogoHtml`, en `src/ficha-dialogo.js`, lo pinta.
+- **En la calle:** `hacer('conversar', id)`. La conversación abierta está en `s.charla`, que vale `null` cuando no hay ninguna. `hablando(s, id)`, en `src/nucleo.js`, dice si alguien está en ella. Devuelve `false` si esa persona no quiere o no puede, y entonces lo dice en la calle. Quién quiere hablar lo decide el [trato](trato.md).
+- **Fuera de la partida:** `src/dialogo.js` no conoce la simulación. `empezar` crea el diálogo, `vista` dice quién habla, qué dice y qué se puede contestar, y `responder` avanza. Cada nodo puede tener otra voz con `quien`. En la calle lo pinta `charlaHtml`, en `src/ficha-dialogo.js`; una asamblea usa `bocadillo` y pone sus propios botones.
 
 ## Límites
 
 - Las respuestas valen para cualquiera a quien se lleve; todavía no cambian según quién habla, salvo cuando esa persona sale nombrada.
-- A quien se intenta sumar desde la acera se le sigue convenciendo con uno de los tres motivos, sin más hilos.
+- Con quien conduce solo se elige un motivo, sin más hilos.
+- En un móvil en vertical no se ven el objetivo ni el mapa mientras se habla. Los avisos sí.
 
-`tests/dialogo.test.js` comprueba que no hay hilos rotos, que las frases son cortas y que toda conversación termina.
+`tests/dialogo.test.js` comprueba que no hay hilos rotos, que las frases son cortas, que toda conversación termina, que la mani sigue y que alejarse la corta. `node qa/charla.mjs <carpeta>` lo prueba en la pantalla, en cinco tamaños.
 
 ## Cómo se añade otra
 

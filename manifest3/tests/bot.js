@@ -10,7 +10,7 @@ const M=Object.keys(MOTIVES);
 const MIS={cartel:['cartel',p=>holds(p,'cartel')],pintada:['pintada',p=>holds(p,'spray')],panfletos:['panfletos',p=>holds(p,'panfleto')],tambor:['tambor',p=>holds(p,'tambor')],roda:['roda',p=>has(p,'capoeira')],gigantes:['gigantes',p=>has(p,'gigante')],teatro:['teatro',p=>has(p,'teatro')],poema:['poema',p=>holds(p,'poema')],
   clase:['clase',p=>has(p,'docente')],alumnado:['clase',p=>has(p,'docente')],tiza:['tiza',p=>holds(p,'tiza')],filas:['filas',p=>has(p,'orden'),'cola'],foto:['foto',p=>holds(p,'camara')],directo:['directo',p=>has(p,'directo')],micro:['micro',p=>has(p,'camion')]};
 export const wise=(s,style='')=>{
-  const e=s.ev;if(!e)return -1;
+  const e=s.ev||s.charla;if(!e)return -1;
   if(e.k==='argue')return M.indexOf(who(e.car||e.id).motive);
   if(e.k==='calm')return e.opts.indexOf(get(s,e.id).doubtWhy);
   if(e.k==='charla')return s.infil.mirada?.t===s.time?(sospecha(s,{id:e.id}).seguro&&e.id===s.infil.id?2:0):sospecha(s,{id:e.id}).seguro&&e.id===s.infil.id?2:1;
@@ -21,7 +21,8 @@ export function bot(s,style='calma',max=900,until=()=>false){
   const trace=[];let last=-1;
   while(!s.ended&&s.time<max&&!until(s)){
     if(s.stage!==last){last=s.stage;trace.push([stage(s)?.id,Math.round(s.time),column(s).reduce((n,b)=>n+b.n,0),Math.round(s.tension)]);}
-    if(s.ev){G.answer(s,wise(s,style));continue;}
+    if(s.charla?.k==='dialogo'){G.dejar(s);continue;}
+    if(s.ev||s.charla){G.answer(s,wise(s,style));continue;}
     let inp={x:0,y:0};const a=lead(s),id=stage(s)?.id,beat=s.tick%45===0,h=block(s,'cabeza');
     if(!a||s.talk||a.act){G.step(s);continue;}
     const go=(t,r=1.5)=>{const q=lead(s);if(gap(t,q)<r)return true;inp={x:t.x-q.x,y:(t.y-q.y)*1.6,run:true};return false;};

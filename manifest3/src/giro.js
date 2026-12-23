@@ -79,14 +79,14 @@ export function crearGiro({G,Z,R,calle,figurar,vehicular,tirado}){
     for(const o of l)if(o.k!=='lona'){const g=/^(coche|furgon|patrulla|camion)$/.test(o.k)?3.2:1;G.pieza(Z.sombra,o.e*g,0,0,o.e*g*.9,o.X,o.Y,NEGRO,.5,false);}
     const marca={flip:false,vista:'',cerco:0,grosor:0},dentro=o=>o.k==='lona'?o.z<4:!!q.foco?.has(o.o.id),orden=q.ojos?[...l.filter(o=>!dentro(o)),null,...l.filter(o=>dentro(o)&&o.o?.id!==q.elige),...l.filter(o=>dentro(o)&&o.o?.id===q.elige)]:l;if(q.ojos)vistos=[];
     for(const o of orden){
-      if(!o){G.cuad([0,0,w,0,w,h,0,h],NEGRO,.38);continue;}
+      if(!o){if(q.miran)G.cuad([0,0,w,0,w,h,0,h],NEGRO,.38);continue;}
       const cerca=q.ojos&&o.k!=='lona'&&dentro(o);if(cerca)vistos.push({id:o.o.id,X:o.X,Y:o.Y,k:o.e,z:o.z});marca.cerco=!cerca?0:o.o.id===q.elige?ORO:q.mios.has(o.o.id)?PAPEL:0;marca.grosor=marca.cerco===ORO?5*d:2.6*d;
       if(o.k==='lona'){const p=lona(R,s.lemaTexto||lemaOf(s).text,1.4),a=tela(o.i),b=tela(o.i+1),v={pag:p.pag,v0:p.v0,v1:p.v1,u0:p.u0+(p.u1-p.u0)*o.i/TIRAS,u1:p.u0+(p.u1-p.u0)*(o.i+1)/TIRAS};pared(R.tex,v,a[0],b[0],a[1],b[1],.48,1.46);continue;}
       if(o.k==='objeto'||o.k==='coche'){const m=o.k==='coche'?Z.coche:Z[o.o.k+(o.o.dead||o.o.life<45?'!':'')];if(m)G.pieza(m,o.e,0,0,o.e,o.X,o.Y,BLANCO,1,false);
         if(o.o.fire>0)for(let i=0;i<9;i++){const r=seeded(i*13+(o.o.id||0));G.pieza(Z['llama'+i%4],o.e*(.8+r()*.5),0,0,o.e*(1+r()),o.X+((i/8-.5)*2.2)*o.e,o.Y-.25*o.e,[ROJO,0xd9702f,ORO][i%3],1,false);}continue;}
       if(o.k==='suelo'){tirado(o.o,o.X,o.Y,o.e);continue;}
       if(o.k==='furgon'||o.k==='patrulla'||o.k==='camion'){vehicular(o.k,o.X,o.Y,o.e,-C.s<0);continue;}
-      const sen=(o.o.dir||1)*-C.s,atras=(o.o.dir||1)*C.c;if(cerca||o.n<9&&(o.o.h||0)%6||atras<-.55){marca.vista='frente';marca.flip=o.X>w/2;}else if(atras>.55){marca.vista='espalda';marca.flip=sen<0;}else {marca.vista='';marca.flip=sen<0;}
+      const sen=(o.o.dir||1)*-C.s,atras=(o.o.dir||1)*C.c;if(cerca||q.miran&&(o.k==='persona'||o.k==='npc')||(!q.ojos||q.miran)&&o.n<9&&(o.o.h||0)%6||atras<-.55){marca.vista='frente';marca.flip=o.X>w/2;}else if(atras>.55){marca.vista='espalda';marca.flip=sen<0;}else {marca.vista='';marca.flip=sen<0;}
       figurar(s,o.o,o.k,o.X,o.Y,o.e,t,marca);
     }
     if(q.selfie){const z=BRAZO;marca.vista='frente';marca.flip=false;marca.cerco=0;figurar(s,yo,'persona',X(lado(yo.x,yo.y),z),Y(0,z),C.F/z,t,marca);}

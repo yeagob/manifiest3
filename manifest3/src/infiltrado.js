@@ -94,7 +94,7 @@ function fijarse(s,p){
     f.mirada={id:p.id,t:s.time};const id=rasgos(s,p).find(i=>pista(i).tipo!=='conversacion'&&!vistas(s,p).includes(i));
     if(id)anotar(s,p,id);text=id?pista(id).texto:NORMAL[p.h%NORMAL.length];
   }
-  s.ev={k:'pista',id:p.id,text};
+  s.charla={k:'pista',id:p.id,text,lleva:s.ctrl};
 }
 function preguntar(s,p){
   const id=rasgos(s,p).find(i=>pista(i).tipo==='conversacion');p.talkAt=s.time-9;
@@ -114,7 +114,7 @@ function senalar(s,p){
 }
 export function charlar(s,e,i,p){
   if(i!==0&&i!==1&&i!==2)return false;
-  s.ev=null;if(!p)return false;
+  s.charla=null;if(!p)return false;
   if(i===0)return preguntar(s,p);
   if(i===1)fijarse(s,p);else senalar(s,p);
   return false;

@@ -67,8 +67,12 @@ Santiago jugó la primera mani y probó el editor. En la mani encontró problema
 | Decisión | Afecta a |
 |---|---|
 | La E ya no habla con quien esté más cerca: abre una vista en primera persona para mirar alrededor y elegir con quién interactuar. Si se iba andando, se sigue andando, y el tiempo puede pararse un momento | [Controles](../interfaz/controles.md), [Primera persona](../interfaz/primera-persona.md) |
+| Al entrar en primera persona, el tiempo se para y la gente mira hacia ti. Si se elige hablar, se sigue en primera persona y la acción continúa | [Primera persona](../interfaz/primera-persona.md) |
+| Desde la primera persona se puede hablar con cualquiera. Manejar y ver el DNI, solo con tu grupo | [Primera persona](../interfaz/primera-persona.md), [Trato](../personas/trato.md) |
 | Hay que cuidar el paso entre primera y tercera persona. Jugar siempre en primera persona queda por explorar, sin decidir | [Interfaz](../interfaz/INDICE.md) |
 | El sistema de diálogos se rehace: sin introducciones enormes, dejando claro qué dice la persona, con respuestas y varios hilos según lo que se conteste, aunque a veces la elección sea una ilusión | [Personas](../personas/INDICE.md) |
+| Hablar no para el tiempo. El panel va en la zona superior, con las caras de quienes hablan, los diálogos y las opciones, y si tu personaje se aleja la conversación se corta | [Conversaciones](../personas/conversaciones.md) |
+| Se puede hablar con cualquiera, aunque no se le pueda manejar ni ver el DNI. Sustituye a que hubiera gente con la que no se puede hablar | [Trato](../personas/trato.md) |
 | Los personajes tienen ideales y hablan de política y filosofía, con ideas como las de Hermann Hesse y Herbert Marcuse sobre la alienación y cómo puede liberarse el individuo | [Personas](../personas/INDICE.md) |
 
 #### Pantalla y tutorial
@@ -178,7 +182,7 @@ Santiago jugó la primera mani y probó el editor. En la mani encontró problema
 | Todas las personas adultas llevan móvil | [Inventario](../acciones/inventario/INDICE.md) |
 | El carnet de identidad es la forma de entrar en la ficha de cada persona | [Interfaz](../interfaz/INDICE.md), [Inventario](../acciones/inventario/INDICE.md) |
 | Hay policía infiltrada | [Policía](../policia/INDICE.md) |
-| No todo el mundo está disponible: hay personas con las que no se puede interactuar | [Personas](../personas/INDICE.md) |
+| No todo el mundo está disponible: hay personas con las que no se puede interactuar. Cambiado el 23 de diciembre de 2026: se puede hablar con cualquiera | [Trato](../personas/trato.md) |
 | Puede haber grupos que se manejan solos | [Manifestación](../manifestacion/INDICE.md) |
 | Los miembros del grupo que no se manejan tienen una IA fuerte y propia. Todos los demás, una más blanda | [Compañeros](../personas/companeros.md), [Grupos autónomos](../manifestacion/grupos-autonomos.md) |
 

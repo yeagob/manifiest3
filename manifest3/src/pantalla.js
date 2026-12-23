@@ -11,7 +11,7 @@ import {enCabeza,pancartaHtml,lemaActual} from './pancarta.js';
 import {iconosDe} from './estados.js';
 import {makeControl} from './control.js';
 import {makeArrastre} from './arrastrar.js';
-import {suceso,pausa,ayuda} from './ui.js';
+import {suceso,charla,pausa,ayuda} from './ui.js';
 import {movil} from './movil.js';
 import {guia,abierto} from './guia.js';
 import {sanear,fijar,orden,ordenes,DE_VOZ,DE_GRUPO,TOPE} from './fijadas.js';
@@ -20,10 +20,10 @@ import {leer as leerRedes,redes,cuenta,llevaMovil} from './redes.js';
 const $=q=>document.querySelector(q);
 const PIEZAS=['mapa','ritmo','objetos','medidas','gente','volver'],CIERRA={mapa:'mapa',saltar:'mapa',pedir:'pedir',gente:'gente',volver:'volver',movil:'movil'};
 export function makePantalla({scene,estado,hacer,v,menu=()=>{},sonar=()=>{},camara=null,ojos=null,recordar={get:()=>null,set:()=>{}}}){
-  const lienzo=$('#stage'),ultimo={};let modal='',vista='',juego=false,evVisto=null,elegida='',leyendo=0,sobreP=false,pedir=false,mapaAbierto=false,bloque='',velocidad=1,fijo=false,leidoHasta=-1,objetivo='',destaca=0,manejo='',cambio=0,fuera=false,fijadas=sanear(recordar.get('fijadas'));
+  const lienzo=$('#stage'),ultimo={};let modal='',vista='',juego=false,evVisto=null,elegida='',leyendo=0,sobreP=false,pedir=false,mapaAbierto=false,bloque='',velocidad=1,fijo=false,leidoHasta=-1,objetivo='',destaca=0,manejo='',cambio=0,fuera=false,dicho='',fijadas=sanear(recordar.get('fijadas'));
   Object.assign(v,{zoom:v.zoom??1,mira:v.mira??null,sobre:'',marca:null,tactil:matchMedia('(pointer:coarse)').matches});
   const poner=(q,h)=>{if(ultimo[q]!==h){ultimo[q]=h;$(q).innerHTML=h;}};
-  const activo=()=>juego&&!modal&&!camara?.abierta&&!ojos?.abierta&&!estado().ev&&!estado().ended;
+  const activo=()=>juego&&!modal&&!camara?.abierta&&!ojos?.para&&!estado().ev&&!estado().ended;
   const control=makeControl({lienzo,scene,estado,hacer,v,activo,al:{elegir,leer,llevar,tecla,teclaModal,tocado:despejar,soltar(){const si=!!elegida;elegida='';if(si)pintar();return si;}}});
   makeArrastre({raiz:$('#yo'),lienzo,scene,estado,activo,abrir:(h,n,c)=>abrir(h,n,c)});
   function abrir(html,nombre='x',css=''){modal=nombre;$('#modal').innerHTML=html;$('#modal').className=css;$('#veil').className=css.includes('portada')?'portada':'';$('#veil').hidden=false;$('#modal').scrollTop=0;control.quieto();sonar('paper');$('#modal button:not([disabled])')?.focus({preventScroll:true});}
@@ -46,8 +46,8 @@ export function makePantalla({scene,estado,hacer,v,menu=()=>{},sonar=()=>{},cama
     const s=estado(),[k,...r]=a.split(':'),q=r.join(':'),[u,w]=q.split('|');if(juego&&s&&CIERRA[k]&&!abierto(s,CIERRA[k]))return;
     switch(k){
       case 'close':if(vista==='ficha'||modal!=='x')cerrar();break;
-      case 'ans':hacer('responder',+q);cerrar();evVisto=null;sonar('talk');break;
-      case 'dejar':salir();break;
+      case 'ans':hacer('responder',+q);if(modal==='ev'){cerrar();evVisto=null;sonar('talk');}break;
+      case 'dejar':if(modal==='ev')salir();else if(hacer('dejar'))sonar('paper');break;
       case 'ficha':if(s.ev||s.ended||!tuya(s,get(s,q||lead(s)?.id)))break;elegida='';vista='ficha';abrir(ficha(s,q||lead(s).id),'ficha');break;
       case 'obj':if(s.ev||s.ended||!tuya(s,get(s,u)))break;{const y=modal==='ficha'?$('#modal').scrollTop:0;abrir(ficha(s,u,w),'ficha');$('#modal').scrollTop=y;$('#modal .detalle')?.scrollIntoView({block:'nearest'});}break;
       case 'dar':if(hacer('pasar',u,w))sonar('join');cerrar();break;
@@ -90,9 +90,11 @@ export function makePantalla({scene,estado,hacer,v,menu=()=>{},sonar=()=>{},cama
   $('#rutas').addEventListener('click',()=>{if(!mapaAbierto&&activo()){mapa(true);fijo=true;}});
   function tecla(c){
     const s=estado(),l=acciones(s),n=/^Digit([1-6])$/.exec(c);
+    const d=/^Digit([1-9])$/.exec(c);if(d&&s.charla){const b=$('#charla [data-a="ans:'+(d[1]-1)+'"]');if(b&&!b.disabled)accion(b.dataset.a);return;}
     if(n){const i=+n[1]-1,a=i<3?l[i]:ordenes(s,fijadas)[i-3];if(a)accion(i<3?'hacer:'+a.id:a.a);return;}
     const m={KeyE:'hablar',KeyX:'coger',KeyG:'pedir',KeyC:'ficha',KeyM:'mapa',KeyR:'volver',KeyH:'ayuda',KeyP:'pausa',Escape:'pausa'}[c];
     if(c==='Escape'&&(pedir||mapaAbierto||elegida)){pedir=false;elegida='';mapa(false);return;}
+    if(c==='Escape'&&s.charla){accion('dejar');return;}
     if(c==='Space'){hacer('saltar');return;}
     if(c==='KeyQ'){hacer('siguiente');v.mira=null;pintar();return;}
     if(c==='KeyF'){if(leads(lead(s))&&abierto(s,'gente'))accion('gente:'+(following(s)?'volved':'venid'));return;}
@@ -150,7 +152,12 @@ export function makePantalla({scene,estado,hacer,v,menu=()=>{},sonar=()=>{},cama
     poner('#ritmo','×'+velocidad);$('#tension').hidden=s.tension<40;$('#tension i i').style.width=Math.round(s.tension)+'%';
     if(elegida&&!get(s,elegida))elegida='';
     pancarta();pintarMapa(s);senalar(g);
+    hablar(s);
     const h=s.ev&&s.ev!==evVisto&&!modal?suceso(s):'';if(h){evVisto=s.ev;pedir=false;if(mapaAbierto)mapa(false);abrir(h,'ev',h.includes('class="habla"')?'dialogo':'');}
+  }
+  function hablar(s){
+    const c=charla(s),e=$('#charla');e.hidden=!c;document.body.classList.toggle('con-charla',!!c);if(!c){dicho='';return;}
+    poner('#charla',c.html);if(c.texto&&c.texto!==dicho){sonar('talk',{dato:c.texto});e.scrollTop=0;}dicho=c.texto;
   }
   function pintarMapa(s){
     const e=$('#mapa'),W=Math.max(120,$('#rutas').clientWidth);
@@ -181,6 +188,6 @@ export function makePantalla({scene,estado,hacer,v,menu=()=>{},sonar=()=>{},cama
     if(activo()){destaca=Math.max(0,destaca-dt);cambio=Math.max(0,cambio-dt);}pulso+=dt;if(pulso>.12){pulso=0;pintar();pie();}const q=hueco-(v.abajo||0);v.abajo=Math.abs(q)<1?hueco:(v.abajo||0)+q*Math.min(1,dt*6);flotante();flecha();
   }
   function empezar(){ojos?.cierra(true);juego=true;leidoHasta=-1;objetivo=manejo='';cambio=0;evVisto=null;elegida='';bloque='';pedir=false;leyendo=5;velocidad=1;v.mira=null;v.zoom=innerWidth<innerHeight?.8:1;$('#hud').hidden=false;cerrar();mapa(false);const s=estado();scene.ir?.(lead(s).x);pintar();}
-  function parar(){ojos?.cierra(true);juego=false;$('#hud').hidden=true;$('#pancarta').classList.remove('alzada');document.body.classList.remove('con-pancarta');}
-  return {pintar,fotograma,entrada:dt=>activo()?control.entrada(dt):{x:0,y:0,run:false},accion,abrir,cerrar,empezar,parar,activo,get modal(){return modal;},get velocidad(){return velocidad;}};
+  function parar(){ojos?.cierra(true);juego=false;$('#charla').hidden=true;document.body.classList.remove('con-charla');$('#hud').hidden=true;$('#pancarta').classList.remove('alzada');document.body.classList.remove('con-pancarta');}
+  return {pintar,fotograma,entrada:dt=>activo()?ojos?.hablando?ojos.entrada():control.entrada(dt):{x:0,y:0,run:false},accion,abrir,cerrar,empezar,parar,activo,get modal(){return modal;},get velocidad(){return velocidad;}};
 }

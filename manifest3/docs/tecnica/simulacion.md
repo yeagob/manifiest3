@@ -2,7 +2,7 @@
 titulo: Simulación
 resumen: Cómo avanza la partida con hasta diez mil personas: bloques, carga por zonas, miedo, policía, objetivos y final.
 estado: en-curso
-actualizado: 2026-12-22
+actualizado: 2026-12-23
 codigo: [src/sim.js, src/nucleo.js, src/gente.js, src/acciones.js, src/gritos.js, src/policia.js, src/rutas.js, src/etapas.js]
 skills: []
 ---
@@ -25,7 +25,7 @@ Estás en: [Documentación de Manifiest](../INDICE.md) › [Técnica](INDICE.md)
 
 <!-- navegacion:fin -->
 
-`src/sim.js` crea la partida con `newGame` y la hace avanzar con `step`, a treinta pasos por segundo. Mientras hay una pregunta abierta en `s.ev`, o la partida ha terminado en `s.ended`, el tiempo no corre. Los datos que ofrece a las demás partes están en [Reparto de módulos](reparto-de-modulos.md).
+`src/sim.js` crea la partida con `newGame` y la hace avanzar con `step`, a treinta pasos por segundo. Mientras hay una pregunta abierta en `s.ev`, o la partida ha terminado en `s.ended`, el tiempo no corre. Una conversación, en `s.charla`, no lo para. Los datos que ofrece a las demás partes están en [Reparto de módulos](reparto-de-modulos.md).
 
 ## Qué hace cada archivo
 

@@ -2,7 +2,7 @@
 titulo: Capturas de interfaz
 resumen: Capturas de la pantalla de juego: fichas, preguntas y paneles.
 estado: en-curso
-actualizado: 2026-12-22
+actualizado: 2026-12-23
 codigo: []
 skills: []
 ---
@@ -30,13 +30,15 @@ Estás en: [Documentación de Manifiest](../../INDICE.md) › [Arte](../INDICE.m
 - [Una duda en la segunda versión](#una-duda-en-la-segunda-versión)
 - [Pedir](#pedir)
 - [Una conversación](#una-conversación)
-- [La respuesta a lo que has dicho](#la-respuesta-a-lo-que-has-dicho)
+- [Una conversación con alguien de la acera](#una-conversación-con-alguien-de-la-acera)
 - [El mapa como línea](#el-mapa-como-línea)
 - [El mapa con calles reales](#el-mapa-con-calles-reales)
 - [Portada del juego](#portada-del-juego)
 - [Elegir misión](#elegir-misión)
 - [Elegir en primera persona](#elegir-en-primera-persona)
 - [Tu grupo en primera persona](#tu-grupo-en-primera-persona)
+- [La gente te mira](#la-gente-te-mira)
+- [Hablar en primera persona](#hablar-en-primera-persona)
 - [Relacionado](#relacionado)
 
 <!-- navegacion:fin -->
@@ -135,15 +137,15 @@ Todas las órdenes a voces están detrás de un solo botón.
 
 ## Una conversación
 
-![Mónica habla en un bocadillo blanco, con un gesto en cursiva encima y tres respuestas debajo](../../capturas/interfaz/conversacion.jpg)
+![Mónica habla en un panel arriba y la mani sigue andando debajo](../../capturas/interfaz/charla-en-marcha.jpg)
 
-Lo que dice va en el bocadillo; lo que se ve, en cursiva. Debajo, lo que se puede contestar.
+Lo que dice va en el bocadillo; lo que se ve, en cursiva. Tu última frase queda a la vista, marcada con «Tú», y tu cara está junto a lo que puedes contestar. El tiempo no se para.
 
-## La respuesta a lo que has dicho
+## Una conversación con alguien de la acera
 
-![Mónica contesta sobre Demian y se ve lo que ha dicho quien juega](../../capturas/interfaz/conversacion-respuesta.jpg)
+![Un hombre de la acera habla y se le puede contestar con tres motivos](../../capturas/interfaz/charla-acera.jpg)
 
-Tu última frase queda a la vista, marcada con «Tú».
+Lo que dice da la pista de qué le mueve.
 
 ## El mapa como línea
 
@@ -180,6 +182,18 @@ La calle con los ojos de quien se maneja. Lo que no está al alcance queda oscur
 ![Celia elegida entre la batucada, con los botones de hablar, manejar y DNI](../../capturas/interfaz/primera-persona-grupo.jpg)
 
 Con la gente de tu grupo salen también «Manejar» y «DNI».
+
+## La gente te mira
+
+![La batucada entera de frente, mirando a quien se maneja](../../capturas/interfaz/primera-persona-miran.jpg)
+
+Al entrar, el tiempo se para y todo el mundo se gira hacia ti.
+
+## Hablar en primera persona
+
+![Mónica de frente, con el diálogo en la parte de arriba](../../capturas/interfaz/primera-persona-hablando.jpg)
+
+La mani sigue mientras se habla. Solo te mira la persona con quien hablas.
 
 ## Relacionado
 
