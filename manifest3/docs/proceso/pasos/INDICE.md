@@ -76,5 +76,6 @@ Las decisiones de Santiago, que van en [Decisiones](../../vision/decisiones.md).
 | [Barra de cinco botones](2026-12-23-1710-barra-de-cinco-botones.md) | La barra de abajo con «Pedir», lo fijado y lo último que se ha hecho, e «Interactuar» al pinchar en alguien o en algo. | hecho |
 | [Familias sin corona](2026-12-23-1942-familias-sin-corona.md) | Se quita la corona de papel que llevaban algunas personas de las familias. | hecho |
 | [Juguetes y niños a hombros](2026-12-23-2207-juguetes-y-ninos-a-hombros.md) | Las familias llevan molinillos, ositos y globos, y algunos adultos van con una criatura a hombros. | hecho |
+| [Paredes laterales de papel roto](2026-12-24-0002-paredes-laterales-de-papel-roto.md) | Las casas doblan la esquina con una pared que acaba en papel roto, y se cierran las rendijas entre fachadas. | hecho |
 
 <!-- arbol:fin -->
