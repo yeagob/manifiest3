@@ -2,7 +2,7 @@
 titulo: Dibujo en WebGL
 resumen: Cómo se pinta la calle con miles de personas, qué ofrece escena.js a los demás y cómo se carga cada zona.
 estado: en-curso
-actualizado: 2026-12-22
+actualizado: 2026-12-23
 codigo: [src/escena.js, src/giro.js, src/calle.js, src/edificios.js, src/marcas.js, src/gl.js, src/fondos.js]
 skills: []
 ---
@@ -133,7 +133,7 @@ Medido el 22 de diciembre de 2026 con el nivel `grande` en Chrome, en un ordenad
 | Móvil vertical, procesador 4 veces más lento | 223 | 60 | 6 a 8 ms | 104 a 131 MB |
 | Calidad baja, procesador 6 veces más lento | 444 | 39 a 53 | 15 a 18 ms | 111 a 125 MB |
 
-Con las calles al fondo, los saltitos y la ciudad nueva, el ordenador a 1920×1080 y doble resolución pinta 350 personas a 56 fotogramas por segundo, con 3 a 4 ms de dibujo. El móvil simulado, con 383 personas, llegó a 54 y 56 en las mejores vueltas. En otras bajó hasta 11, con el ordenador ocupado en otras pruebas, así que falta repetirlo con el equipo libre.
+Medido otra vez el 23 de diciembre de 2026, con las calles al fondo, los saltitos, la ciudad nueva y la silueta. El móvil simulado en horizontal, con el procesador 4 veces más lento, pinta 383 personas a 60 fotogramas por segundo, con 7,7 ms de dibujo y 140 MB. El ordenador a 1920×1080 y doble resolución pinta 374 personas a 60, con 2,2 ms y 245 MB. Son medidas con el equipo libre. El día anterior, con el ordenador ocupado en otras pruebas, el móvil simulado llegó a bajar a 11.
 
 Después de la última prueba de la tabla se redujo cuánto puede alejarse la cámara en calidad baja; no se ha vuelto a medir. El móvil es simulado: frena el procesador, pero no la tarjeta gráfica. Falta probarlo en un teléfono real.
 
