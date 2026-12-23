@@ -13,6 +13,8 @@ import {redaccion,portada as diario,candidatas,titular} from './portada.js';
 import {boton} from './ficha.js';
 import {empezar as empezarDoc,instalar} from './formato.js';
 import {abrirEditor,pasoTerminado} from './editor.js';
+import {leer as leerVoz} from './grabaciones.js';
+import {consignaDe} from './gritos.js';
 import {hayDescriptor,pedirSitio} from './sitio.js';
 import {retrato} from './figura.js';
 import {claveDe} from './perfil.js';
@@ -38,7 +40,11 @@ const P=makePantalla({ojos,recordar:store,scene:escena,estado:()=>s,hacer,v,menu
 function aplicar(){document.documentElement.style.setProperty('--fs',opt.text+'px');sonido.poner({general:opt.general,musica:opt.music,gente:opt.gente,efectos:opt.fx});v.calma=opt.calm;if(s)s.easy=opt.easy;store.set('opt',opt);}
 function fondo(){s=newGame('grande',null,5);s.ev=null;s.pace=1;for(let i=0;i<240;i++)step(s);v.limpio=true;v.zoom=1;v.mira=block(s,'cabeza').x-5;escena.ir(v.mira);}
 function inicio(){modo='menu';propia=null;P.parar();fondo();P.abrir(U.portada(!!store.get('auto')),'menu','portada');}
-function jugar(state,de=null){s=state;propia=de;s.easy=opt.easy;modo='juego';visto=false;acc=0;v.limpio=false;ultimaPista=s.stamp;P.empezar();}
+async function voces(doc){
+  sonido.propias([]);const l=[];for(const q of doc?.nivel?.canticos||[]){const g=await leerVoz(q.voz);if(g)l.push({...g,voz:q.voz,texto:consignaDe(q)});}
+  if(l.length&&propia?.doc===doc)sonido.propias(l);
+}
+function jugar(state,de=null){s=state;propia=de;voces(de?.doc);s.easy=opt.easy;modo='juego';visto=false;acc=0;v.limpio=false;ultimaPista=s.stamp;P.empezar();}
 const mision=(id,carry=store.get('carry'))=>jugar(newGame(id,id===ORDEN[0]?null:carry,semilla()));
 const ficha=()=>({data:save(s),propia});
 function persistir(){if(modo==='juego'&&s&&!s.ended)store.set('auto',ficha());}
@@ -52,7 +58,7 @@ function asamblea(id,indice=0,refuerzo=0){
   abrirAsamblea({id,indice,refuerzo,base:personasDe(para),calma:()=>opt.calm,sonar:(k,d)=>sonido.suena(k,d),guardar:(escena,n)=>store.set('auto',{asamblea:id,escena,refuerzo:n}),alSalir:n=>{store.set('auto',null);store.set('carry',{...store.get('carry'),refuerzo:{para,n}});mision(para);}});
 }
 function contar(){P.abrir('<p class="quote">'+U.INTRO[intro]+'</p><div class="choices row">'+boton('introNext','Seguir')+boton('introSkip','Saltar','','alt')+'</div>','intro');}
-function editor(ini=null){P.parar();P.cerrar();modo='editor';abrirEditor({inicio:ini,cerrar:inicio,publicar,describir:pedirSitio,puedeDescribir:hayDescriptor,escena,lienzo:$('#stage'),jugar:(doc,equipo,ctx=null)=>jugar(empezarDoc(doc,equipo,ctx?.carry||null,semilla()),{doc,equipo,ctx})});}
+function editor(ini=null){P.parar();P.cerrar();modo='editor';abrirEditor({sonido,inicio:ini,cerrar:inicio,publicar,describir:pedirSitio,puedeDescribir:hayDescriptor,escena,lienzo:$('#stage'),jugar:(doc,equipo,ctx=null)=>jugar(empezarDoc(doc,equipo,ctx?.carry||null,semilla()),{doc,equipo,ctx})});}
 const parte=r=>jugar(empezarParte(r),r);
 function compania(codigo=''){
   P.parar();P.cerrar();modo='editor';red??=crearCompania({clave:claveDe()});

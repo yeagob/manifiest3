@@ -7218,5 +7218,33 @@
   "2026-12-23-0841-dar-objetos-y-cambiar-de-persona-en-primera-persona/vuelo4-horizontal.jpg": {
     "sha": "59a4cbfa38276b873113125dbde3bc01c1aba382",
     "fecha": "2026-12-23T07:41:50.485Z"
+  },
+  "2026-12-23-0849-grabar-un-cantico-en-el-editor/editor-cantico.jpg": {
+    "sha": "3b7931daf480a1a87caedfc009b4396856c54e61",
+    "fecha": "2026-12-23T07:49:04.913Z",
+    "publicada": [
+      "capturas/editor/cantico.jpg"
+    ]
+  },
+  "2026-12-23-0849-grabar-un-cantico-en-el-editor/editor-grabar.jpg": {
+    "sha": "70362a54dd0e248b549dbf810a75c2bb670373e4",
+    "fecha": "2026-12-23T07:48:45.329Z",
+    "publicada": [
+      "capturas/editor/grabar.jpg"
+    ]
+  },
+  "2026-12-23-0849-grabar-un-cantico-en-el-editor/editor-movil-cantico.jpg": {
+    "sha": "b5b8a7b9dbaaffa077d9a0463a1b61c5b3ea3342",
+    "fecha": "2026-12-23T07:49:04.597Z",
+    "publicada": [
+      "capturas/editor/movil-cantico.jpg"
+    ]
+  },
+  "2026-12-23-0849-grabar-un-cantico-en-el-editor/editor-movil-grabar.jpg": {
+    "sha": "0f1284f07c1f67ac1da5510e406e895868eacf40",
+    "fecha": "2026-12-23T07:48:45.083Z",
+    "publicada": [
+      "capturas/editor/movil-grabar.jpg"
+    ]
   }
 }

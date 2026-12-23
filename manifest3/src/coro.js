@@ -74,10 +74,16 @@ export function ovacion(dur=4.2,voces=22,semilla=23){
   for(let i=0;i<voces;i++){const v='eeoaa'[Math.floor(r()*5)],t=r()*r()*.7,d=entre(r,.9,dur-t-.5),l=[{de:v,a:'eoa'[Math.floor(r()*3)],golpe:false,soplo:false,fuerte:true,t,d,fin:true}];partes.push(()=>voz(b,l,{...garganta(i,r,entre(r,1.15,1.6)),a:entre(r,.4,1),salto:entre(r,2,6),esfuerzo:1.1,r:azar(semilla*13+i)}));}
   partes.push(()=>{for(let i=0;i<b.length;i++)b[i]*=Math.min(1,(1-i/b.length)*2.2);nivela(b);});return {sr:SRV,datos:b,partes};
 }
-export function acto(texto,dur,{estilo=LLANO,cierra=true}={}){
-  const d=compas(texto).dur,fin=Math.max(d,dur-(cierra?4.2:1.4)),n=Math.max(1,Math.round(fin/d)),l=[],base=Array.from({length:n},(_,i)=>1+.09*i/Math.max(1,n-1)),k=base.reduce((s,v)=>s+d/v,0)/fin;let t=0;
+const TRAMOS=u=>u<.3?'pocas':u<.65?'grupo':'multitud';
+function actoGrabado(dur,d,cierra){
+  const fin=dur-(cierra?4.2:1.4),n=Math.max(1,Math.floor(fin/d*1.02)),l=[];
+  for(let i=0;i<n;i++){const u=n<2?1:i/(n-1);l.push({t:i*fin/n,que:i===0&&n>2?'una':TRAMOS(u),tono:1+.04*u,vol:.75+.25*u});}
+  if(cierra)l.push({t:fin,que:'ovacion',tono:1,vol:1});l.push({t:fin+(cierra?.15:0),que:'aplauso',tono:1,vol:cierra?1:.8});return l;
+}
+export function acto(texto,dur,{estilo=LLANO,cierra=true,largo=0}={}){
+  if(largo)return actoGrabado(dur,largo,cierra);const d=compas(texto).dur,fin=Math.max(d,dur-(cierra?4.2:1.4)),n=Math.max(1,Math.round(fin/d)),l=[],base=Array.from({length:n},(_,i)=>1+.09*i/Math.max(1,n-1)),k=base.reduce((s,v)=>s+d/v,0)/fin;let t=0;
   base.forEach((v,i)=>{
-    const tono=v*k,u=n<2?1:i/(n-1),talla=i===0&&n>2?'una':u<.3?'pocas':u<.65?'grupo':'multitud',paso=PASO/tono;l.push({t,que:talla,tono,vol:.75+.25*u});
+    const tono=v*k,u=n<2?1:i/(n-1),talla=i===0&&n>2?'una':TRAMOS(u),paso=PASO/tono;l.push({t,que:talla,tono,vol:.75+.25*u});
     if(i>=Math.min(2,n-1))for(let j=0;j<Math.round(d/PASO);j++)for(const [que,p] of Object.entries(estilo.golpes))if(p[j%16]==='x')l.push({t:t+j*paso,que,tono:1,vol:.6+.4*u});t+=d/tono;
   });
   if(cierra)l.push({t:fin,que:'ovacion',tono:1,vol:1});l.push({t:fin+(cierra?.15:0),que:'aplauso',tono:1,vol:cierra?1:.8});return l.sort((a,b)=>a.t-b.t);

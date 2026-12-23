@@ -53,6 +53,8 @@ Los bloques que lleva quien juega no cantan si no se les pide. En la mani final,
 
 La consigna de la cabeza es siempre el lema de la pancarta.
 
+En una mani creada, los [cánticos grabados](../editor/canticos.md) los puede cantar cualquier bloque.
+
 ## Relacionado
 
 - [Bloques](bloques.md)

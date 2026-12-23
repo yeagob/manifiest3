@@ -2,7 +2,7 @@
 titulo: Capturas del editor
 resumen: Capturas del editor de manis y campañas, y de una mani creada mientras se juega.
 estado: hecho
-actualizado: 2026-12-22
+actualizado: 2026-12-23
 codigo: []
 skills: []
 ---
@@ -21,6 +21,7 @@ Estás en: [Documentación de Manifiest](../../INDICE.md) › [Arte](../INDICE.m
 - [Grupos](#grupos)
 - [Policía](#policía)
 - [Calle](#calle)
+- [Cánticos](#cánticos)
 - [Campaña](#campaña)
 - [En tamaño de móvil](#en-tamaño-de-móvil)
 - [Una mani creada, jugada](#una-mani-creada-jugada)
@@ -86,6 +87,16 @@ El cordón se ve en el mapa y en la calle al marcarlo.
 
 Un puesto recién colocado tocando la ruta.
 
+## Cánticos
+
+![Grabando un cántico, con la barra que enseña que el micrófono oye](../../capturas/editor/grabar.jpg)
+
+Grabando un cántico, con la barra que enseña que el micrófono oye.
+
+![Con la voz grabada, se escucha con poca, mucha o toda la gente](../../capturas/editor/cantico.jpg)
+
+Con la voz grabada, se escucha con poca, mucha o toda la gente.
+
 ## Campaña
 
 ![Las manis en orden, cada una con su grupo y lo que se cuenta antes](../../capturas/editor/campana.jpg)
@@ -109,6 +120,14 @@ Marcar la ruta con el dedo.
 ![El móvil tumbado, con el mapa y la ficha a la vez](../../capturas/editor/movil-tumbado.jpg)
 
 El móvil tumbado, con el mapa y la ficha a la vez.
+
+![Grabar un cántico en el móvil](../../capturas/editor/movil-grabar.jpg)
+
+Grabar un cántico en el móvil.
+
+![Los tres niveles del cántico en el móvil](../../capturas/editor/movil-cantico.jpg)
+
+Los tres niveles del cántico en el móvil.
 
 ## Una mani creada, jugada
 

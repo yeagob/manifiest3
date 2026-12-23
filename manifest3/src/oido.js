@@ -14,6 +14,7 @@ function cazuelas(s,eye,ruido){
   return {vol,lado:l,cuantas:ruido.vol>.04?Math.max(1,Math.round(n)):n};
 }
 const cantan=b=>b.coro??b.n*.6;
+export const nivelDe=(talla,bloques,animo)=>['una','unas','pocas'].includes(talla)?'pocos':bloques>=.85&&animo>=.5?'todos':'muchos';
 export const parteDe=k=>k<.45?'unas':k<.7?'pocas':k<.9?'grupo':'multitud';
 export function escuchar(s){
   const eye=s.eye,col=s.blocks.filter(b=>b.on),c={ciudad:0,murmullo:0,pasos:0,brasa:0,sirena:0};let gente=0,anda=0;
@@ -22,9 +23,10 @@ export function escuchar(s){
   const arde=(x,k)=>{c.brasa=Math.max(c.brasa,k*cerca(eye,x,20));};
   for(const o of s.objects)if(o.fire>0)arde(o.x,1);for(const l of s.locales||[])if(l.fuego>0)arde(l.x,1);
   if(s.charge)c.sirena=1;
-  const coros=col.filter(b=>b.chant).map(b=>({id:b.id,texto:b.chant,vol:oidos(eye,b),x:orilla(eye,b),n:cantan(b)})).filter(q=>q.vol>.04&&q.n>0).sort((a,b)=>b.vol*Math.sqrt(b.n)-a.vol*Math.sqrt(a.n)||(a.id<b.id?-1:1)),juntos=[];
-  for(const q of coros){const i=juntos.find(j=>j.texto===q.texto);if(i){i.n+=q.n;i.vol=Math.max(i.vol,q.vol);}else if(juntos.length<3)juntos.push({...q});}
-  for(const q of juntos){q.talla=tallaDe(q.n);q.lado=lado(eye,q.x);}
+  const coros=col.filter(b=>b.chant).map(b=>({id:b.id,texto:b.chant,vol:oidos(eye,b),x:orilla(eye,b),n:cantan(b),gente:b.n,peso:b.n*oidos(eye,b)})).filter(q=>q.vol>.04&&q.n>0).sort((a,b)=>b.vol*Math.sqrt(b.n)-a.vol*Math.sqrt(a.n)||(a.id<b.id?-1:1)),juntos=[];
+  for(const q of coros){const i=juntos.find(j=>j.texto===q.texto);if(i){i.n+=q.n;i.gente+=q.gente;i.peso+=q.peso;i.vol=Math.max(i.vol,q.vol);}else if(juntos.length<3)juntos.push({...q});}
+  const oyen=col.reduce((a,b)=>a+b.n*oidos(eye,b),0)||1;
+  for(const q of juntos){q.talla=tallaDe(q.n);q.nivel=nivelDe(q.talla,q.peso/oyen,q.n/q.gente);q.lado=lado(eye,q.x);}
   const mejor=f=>col.reduce((m,b)=>{if(!f(b))return m;const v=oidos(eye,b);return v>m.vol?{vol:v,lado:lado(eye,orilla(eye,b))}:m;},{vol:0,lado:0});
   const ritmos={batucada:{...mejor(b=>b.kind==='batucada'&&b.st!=='sienta'),n:(s.beat||0)%4},cacerolada:cazuelas(s,eye,mejor(b=>b.noise>0)),palmas:mejor(b=>b.noise>0),roda:{vol:0,lado:0},carga:{vol:0,lado:0}};
   for(const q of s.shows)if(q.k==='roda'&&cerca(eye,q.x)>ritmos.roda.vol)ritmos.roda={vol:cerca(eye,q.x),lado:lado(eye,q.x)};

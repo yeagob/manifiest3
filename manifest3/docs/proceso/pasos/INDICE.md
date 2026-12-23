@@ -64,8 +64,6 @@ Las decisiones de Santiago, que van en [Decisiones](../../vision/decisiones.md).
 | [Cantar ante la Casa de la Vila](2026-12-22-2352-cantar-ante-la-casa-de-la-vila.md) | La primera mani tras jugarla Santiago: grupo de dos, pancarta sujeta por dos personas y final cantando. | hecho |
 | [Asambleas entre manis](2026-12-22-2354-asambleas-entre-manis.md) | Los escenarios, la gente sentada y la pantalla que cuenta los días entre dos manis. | hecho |
 | [Las calles se parecen a las de verdad](2026-12-23-0007-las-calles-se-parecen-a-las-de-verdad.md) | Gemini describe cada calle a partir de datos y fotos libres, y las casas, los tonos y las tiendas salen de ahí. | hecho |
-| [Hablar en primera persona con la mani en marcha](2026-12-23-0815-hablar-en-primera-persona-con-la-mani-en-marcha.md) | La gente te mira al entrar y, al hablar, se sigue en primera persona mientras la mani continúa. | hecho |
-| [Conversar sin parar la mani](2026-12-23-0818-conversar-sin-parar-la-mani.md) | El diálogo sube a la parte alta, con las dos caras, y la calle sigue viva debajo. | hecho |
-| [Dar objetos y cambiar de persona en primera persona](2026-12-23-0841-dar-objetos-y-cambiar-de-persona-en-primera-persona.md) | El inventario a mano en la vista y el paneo de cámara al pasar de una persona a otra. | hecho |
+| [Grabar un cántico en el editor](2026-12-23-0849-grabar-un-cantico-en-el-editor.md) | La ficha donde se graba la voz y se escucha con poca, mucha y toda la gente, en ordenador y en móvil. | hecho |
 
 <!-- arbol:fin -->
