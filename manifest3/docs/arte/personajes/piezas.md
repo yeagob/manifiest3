@@ -2,7 +2,7 @@
 titulo: Piezas y atlas
 resumen: Formato de las piezas de papel, cómo se tiñen y se montan en una figura, y cómo se sacan las láminas.
 estado: en-curso
-actualizado: 2026-12-22
+actualizado: 2026-12-23
 codigo: [src/atlas.js, src/figura.js, src/vistas.js, src/vehiculos.js, src/laminas.js, qa/arte.mjs]
 skills: [tipos-de-personaje, cabezas]
 ---

@@ -71,15 +71,7 @@ Bordes casi sin rasgar; las criaturas miden menos y tienen la cabeza mayor.
 
 ![Juguetes y criaturas a hombros, de perfil, de frente y de espaldas](../../capturas/personajes/criaturas-5.jpg)
 
-Molinillo, globo, osito y criaturas a hombros.
-
-![Un bloque de familias en la calle](../../capturas/personajes/familias-en-la-calle-5.jpg)
-
-En la mani, mezcladas con el resto.
-
-![Nueve personas de las familias, colocadas para verlas de cerca](../../capturas/personajes/familias-de-cerca-5.jpg)
-
-Las mismas personas del juego, colocadas aparte para verlas bien.
+Molinillo, globo, osito y criaturas a hombros. También están [en la calle](../../capturas/personajes/familias-en-la-calle-5.jpg) y [de cerca](../../capturas/personajes/familias-de-cerca-5.jpg), con nueve personas del juego colocadas aparte.
 
 ## Vecindario
 

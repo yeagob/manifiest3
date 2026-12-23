@@ -2,7 +2,7 @@
 titulo: Tipos de personaje
 resumen: Colores, recortes, formas y porqué de los catorce tipos de personaje, y cómo se reconoce cada grupo.
 estado: en-curso
-actualizado: 2026-12-22
+actualizado: 2026-12-23
 codigo: [src/vestuario.js, src/prendas.js, src/enseres.js, src/figura.js]
 skills: [tipos-de-personaje]
 ---

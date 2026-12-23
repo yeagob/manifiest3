@@ -2,7 +2,7 @@
 titulo: Cabezas
 resumen: Cómo se genera una cabeza distinta para cada persona a partir de piezas de papel, y quién queda fuera.
 estado: en-curso
-actualizado: 2026-12-22
+actualizado: 2026-12-23
 codigo: [src/cabezas.js, src/vistas.js, src/saltitos.js]
 skills: [cabezas]
 ---
