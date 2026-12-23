@@ -176,7 +176,7 @@ Las respuestas van en columnas para que quepa todo.
 
 ## La asamblea en vertical
 
-![Asamblea en un móvil en vertical, con la escena arriba y tres respuestas abajo](../../capturas/movil/asamblea-vertical.jpg)
+![Asamblea en un móvil en vertical, con la escena arriba y cuatro respuestas abajo](../../capturas/movil/asamblea-vertical.jpg)
 
 La cámara sigue a quien habla y procura que se vea la pizarra.
 

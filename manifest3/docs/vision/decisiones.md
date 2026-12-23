@@ -43,6 +43,9 @@ Lo más reciente va arriba, agrupado por día. Cada fila dice qué se decidió y
 |---|---|
 | Los cánticos no pueden ser música generada: se sintetizan como voces abstractas | [Sonido](../arte/sonido.md) |
 | Los cánticos sintetizados sirven de momento como gente coreando. No son los definitivos | [Sonido](../arte/sonido.md) |
+| En la asamblea hay tres decisiones con cuatro opciones, de 100, 75, 50 y 25 % de acierto. Todas suman algo, se enseña al elegir y de ellas depende cuánta gente viene a la mani siguiente | [Asambleas](../historia/asambleas.md) |
+| Hay otros dos momentos en los que se contesta sin que cambie nada, para pensar qué se le diría a alguien. Uno es «¿y si solo vienen diez?» | [Asambleas](../historia/asambleas.md) |
+| La segunda mani es solo un poco más grande que la primera, y la progresión sigue la lucha de la imprenta con manis cada vez mayores | [Misiones](../historia/misiones/INDICE.md) |
 
 ## 22 de diciembre de 2026
 
