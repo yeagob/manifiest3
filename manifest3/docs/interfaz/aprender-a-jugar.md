@@ -2,7 +2,7 @@
 titulo: Aprender a jugar
 resumen: Cómo se enseña cada control en su momento: la guía de cada objetivo, la flecha, el botón resaltado y las piezas que se van abriendo.
 estado: hecho
-actualizado: 2026-12-22
+actualizado: 2026-12-23
 codigo: [src/guia.js, src/pantalla.js, src/style.css]
 skills: [ampliar-misiones, mobile-friendly]
 ---
@@ -41,7 +41,7 @@ Al llegar a la Casa de la Vila hay que pedir que cante todo el mundo. La mani en
 |---|---|---|
 | Cuatro gatos | Pide a tu gente que eche a andar | «Pedir», solo con «¡Vamos!» |
 | | El mismo | El mapa, con el recorrido |
-| | Haced el recorrido hasta la Casa de la Vila | La velocidad y «Volver con tu grupo», si te alejas |
+| | Haced el recorrido hasta la Casa de la Vila | El reloj de los controles de tiempo y «Volver con tu grupo», si te alejas |
 | | Pide que cante todo el mundo | Las consignas |
 | La víspera | Pon la mani en marcha | Energía y miedo |
 | | Pide a tu gente que venga contigo | Con quién viene cada persona y lo que se le pide a su grupo |

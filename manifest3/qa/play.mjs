@@ -8,7 +8,7 @@ await tramo('partida nueva',async()=>{
   const a=await x();await b.down('KeyD');await sleep(900);await b.up('KeyD');ok('se camina con el teclado',await x()>a+1);
 });
 await tramo('ventanas',async()=>{
-  await b.tap('KeyP');await sleep(200);ok('pausa',await modal()==='pausa');await b.press('save');await sleep(200);await b.press('close');await sleep(100);ok('guardar y seguir',!await modal());
+  await b.tap('Escape');await sleep(200);ok('pausa',await modal()==='pausa');await b.press('save');await sleep(200);await b.press('close');await sleep(100);ok('guardar y seguir',!await modal());
   await b.ev('qa.menu("menu")');await sleep(400);await b.press('slots');await sleep(200);await b.press('load:0');await sleep(500);ok('cargar',await b.ev('qa.modo+qa.s.level')==='juegogatos');
 });
 await tramo('todas las misiones',async()=>{for(const id of ['vispera','papel','compas','leccion','corro','cuidar','directo','tapadas','cordon','grande']){

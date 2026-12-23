@@ -2,7 +2,7 @@
 titulo: Controles
 resumen: Cómo se maneja el juego con el dedo, el ratón y el teclado, y qué equivale a qué.
 estado: hecho
-actualizado: 2026-12-22
+actualizado: 2026-12-23
 codigo: [src/control.js, src/sim.js, src/lona.js]
 skills: [mobile-friendly]
 ---
@@ -67,7 +67,8 @@ Si se aleja de su bloque, aparece «Volver con tu grupo».
 | C | DNI de quien se maneja |
 | M | Mapa |
 | Espacio | Saltar |
-| P o Escape | Pausa. Escape cierra antes lo que haya abierto |
+| P | [Parar el tiempo](pantalla.md#controles-de-tiempo) para mirar, y seguir |
+| Escape | Cerrar lo que haya abierto y, si no hay nada, el menú |
 | H | Ayuda |
 
 Saltar no tiene gesto táctil. Es un adorno y no cambia nada de la partida.

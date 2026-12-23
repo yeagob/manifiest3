@@ -45,6 +45,7 @@ Lo más reciente va arriba, agrupado por día. Cada fila dice qué se decidió y
 | Los cánticos sintetizados sirven de momento como gente coreando. No son los definitivos | [Sonido](../arte/sonido.md) |
 | El mapa indica con mucha claridad el final de la ruta, donde hay que parar, y cuánto falta | [Mapa](../interfaz/mapa.md) |
 | Se pueden fijar en cualquier momento órdenes como «¡Vamos!» y «¡Parad!» para tenerlas a mano. Es una prueba: se queda si se entiende bien | [Pantalla](../interfaz/pantalla.md) |
+| Los controles de tiempo se pueden ocultar y tienen pausa y seguir en un botón, ×2 y ×3. En pausa se congela todo, pero se recorre la mani, se pincha en la gente y se ven inventarios | [Pantalla](../interfaz/pantalla.md) |
 
 ## 22 de diciembre de 2026
 
@@ -190,12 +191,10 @@ Santiago jugó la primera mani y probó el editor. En la mani encontró problema
 
 | Decisión | Afecta a |
 |---|---|
-| La primera partida es una mani pequeñita, de unas 10 personas, a la que no viene nadie. Se hace el recorrido y se aprende a manejar el juego, porque el comienzo anterior era muy difícil | [Misiones](../historia/misiones/INDICE.md), [Aprender a jugar](../interfaz/aprender-a-jugar.md) |
 | Hay que reducir y hacer una progresión pequeña para entender cómo funciona y mejorar los sistemas. Los niveles concretos se dejan para después y se revisará toda la progresión | [Misiones](../historia/misiones/INDICE.md) |
 | Cada misión se centra en un grupo concreto y distinto. El foco está en lo pequeño, no en toda la mani | [Misiones](../historia/misiones/INDICE.md) |
 | Lo demás se desbloquea poco a poco. Solo al final se maneja una mani gigante, tipo 15M | [Misiones](../historia/misiones/INDICE.md) |
 | La manifestación del 11N en Santa Maria de Palautordera será una de las primeras misiones. Santiago dará la ruta y los detalles | [11N en Santa Maria de Palautordera](../historia/misiones/once-n-palautordera.md) |
-| La primera partida es una mani pequeñita, de unas 10 personas, a la que no viene nadie. Se hace el recorrido y sirve de tutorial para aprender el manejo, porque lo que hay ahora es muy difícil | [Misiones](../historia/misiones/INDICE.md) |
 | Hay que replantear toda la progresión. Ahora toca reducir y hacer una progresión pequeña que permita entender cómo funciona el juego y mejorar los sistemas | [Misiones](../historia/misiones/INDICE.md) |
 | Los niveles concretos quedan para más adelante | [Misiones](../historia/misiones/INDICE.md) |
 
@@ -223,8 +222,6 @@ Santiago jugó la primera mani y probó el editor. En la mani encontró problema
 | El multijugador es asíncrono y se apoya exclusivamente en una base de datos | [Multijugador](../multijugador/INDICE.md), [API](../tecnica/api-del-multijugador.md) |
 | Se despliega en Vercel, siempre en capas gratuitas, tanto de Vercel como de la base de datos | [Base de datos](../tecnica/base-de-datos.md) |
 | Prefiere guardar la base de datos en el propio Vercel si se puede; si no, se buscan alternativas | [Base de datos](../tecnica/base-de-datos.md) |
-| La base de datos es Turso | [Base de datos](../tecnica/base-de-datos.md) |
-| La base de datos es Turso | [Base de datos](../tecnica/base-de-datos.md) |
 | Hay perfil de usuario y un fuerte componente social | [Multijugador](../multijugador/INDICE.md) |
 | Hay un editor para crear manifestaciones y campañas a medida, que se pueden jugar en multijugador | [Editor](../editor/INDICE.md) |
 
@@ -241,7 +238,6 @@ Santiago jugó la primera mani y probó el editor. En la mani encontró problema
 | Se preparan capturas durante el desarrollo, de las distintas secciones y tipos de personaje, y se le van enviando | [Galería](../arte/galeria/INDICE.md) |
 | El README es el corazón del repositorio | [README](../../../README.md) |
 | Se guardan todas las iteraciones de todas las imágenes en un archivo del repositorio, con los pasos y cómo se hizo cada una | [Proceso](../proceso/INDICE.md) |
-| El proyecto está en GitHub con Git Flow: `main` para los despliegues, `develop` para el desarrollo y una rama por cada issue | [Ramas y versiones](../produccion/ramas-y-versiones.md) |
 | Las instrucciones y las skills para otros agentes, `AGENTS.md` y `.agents/skills`, están en el repositorio | [Skill de documentación](../../../.claude/skills/documentacion/SKILL.md) |
 | Se despliega en Vercel solo cuando Santiago lo pide | [Publicar en internet](../tecnica/publicar-en-internet.md) |
 | Gemini se puede usar para generar música e imágenes, también las de revista para los recortes en lugar de descargarlas | [Técnica](../tecnica/INDICE.md), [Papeles de la ciudad](../arte/ciudad/papeles.md) |
