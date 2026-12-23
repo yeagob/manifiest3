@@ -68,7 +68,7 @@ Hay cinco: 1, 3, 5, 12 y 24 voces. Dependen de cuánta gente canta en el bloque,
 Santiago oía las voces «muy armonizadas y encajadas». Para que no suenen a coro ensayado:
 
 - **Cada persona es distinta.** `persona` elige al azar un tono de 98 a 335 Hz, la garganta, la fuerza, la aspereza y cuánto sube al acentuar. No hay notas fijas, así que no forman acordes.
-- **Cada una va a su aire.** `aSuAire` le da su velocidad, su retraso y una entonación propia, y adelanta o atrasa cada sílaba. `SUELTO` dice cuánto puede retrasarse: hasta 0,2 segundos. En los grupos grandes, algunas entran con la frase empezada y otras se oyen lejos.
+- **Cada una va a su aire.** `aSuAire` le da su velocidad, su retraso y una entonación propia, y adelanta o atrasa cada sílaba. `SUELTO` dice cuánto puede retrasarse: hasta un cuarto de segundo. En los grupos grandes, algunas entran con la frase empezada y otras se oyen lejos.
 - **Ninguna repetición es igual.** De cada cántico hay dos tomas que se alternan. Con mucha gente suenan las dos a la vez, una a cada lado.
 - **Las palmas y los pisotones son de varias personas,** de una a cinco, y no caen a la vez.
 
