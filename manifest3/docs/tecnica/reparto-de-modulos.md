@@ -2,7 +2,7 @@
 titulo: Reparto de módulos
 resumen: Qué archivo es de quién, qué expone la simulación, cómo se engancha cada parte y qué exige el multijugador.
 estado: en-curso
-actualizado: 2026-12-22
+actualizado: 2026-12-23
 codigo: [src/ordenes.js]
 skills: []
 ---
@@ -72,8 +72,7 @@ Cada archivo de `src` tiene un solo responsable, y las partes se hablan solo por
 | `volver` | | La persona regresa a su bloque |
 | `hablar` | id de la persona, opcional | Habla con esa persona o con lo que devuelve `near(s)` |
 | `conversar` | id de la persona | Abre al momento la [conversación](../personas/conversaciones.md) con esa persona, sin caminar hasta ella |
-| `dejar` | | Cierra la conversación abierta |
-| `responder` | número de opción | Contesta al suceso abierto `s.ev` |
+| `responder` | número de opción | Contesta al suceso abierto `s.ev` o, si no hay, a la conversación `s.charla` |
 | `dejar` | | Cierra sin consecuencias la conversación abierta. Devuelve `false` si hace falta responder |
 | `llamar` | id de la llamada | Usa el móvil para pedir algo |
 | `saltar` | | Salta |
@@ -100,19 +99,20 @@ Las distancias van en metros. `x` crece hacia la cabeza de la mani e `y` va de l
 | `s.cops`, `s.vans`, `s.cars`, `s.npcs` | Policía, furgones, coches y personajes de la calle |
 | `s.objects`, `s.walls`, `s.marks`, `s.leaflets`, `s.stones`, `s.shows` | Mobiliario, muros, marcas en pared o suelo, papeles, piedras y corros |
 | `s.waves`, `s.speech` | Gritos que se propagan y globos de texto |
-| `s.ev` | Suceso que espera respuesta: `lema, brief, argue, calm, story, charla, pista, cruce, captain, after`. La partida se detiene mientras existe |
+| `s.ev` | Suceso que espera respuesta: `lema, brief, cruce, after`. La partida se detiene mientras existe |
+| `s.charla` | [Conversación](../personas/conversaciones.md) abierta, con `k` (`dialogo, argue, calm, charla, pista, captain`) e `id`. No detiene la partida. Vale `null` si no hay |
 | `s.porta` | Los dos ids de quienes sujetan la pancarta de cabeza: primero el lado de la acera |
 | `s.cancion` | `k, t, dur, ch` mientras suena la canción final del tutorial, y nulo si no |
 | `s.ended` | Final: `kind, score, standing, lost, reach` |
 | `s.ambient, s.local, s.media, s.tension` | Medidores de 0 a 100 |
 
-La identidad no está en la persona de `s`, sino en `who(id)`: nombre, edad, trabajo, motivo, miedo, historia, `tags`, `cerrado`, `lid` y, si tiene nombre propio, `look`. Las lecturas útiles son `lead`, `block`, `column`, `total`, `able`, `mine`, `atHead`, `lemaOf` en `nucleo.js`; `near`, `poseOf`, `leads`, `following`, `chants`, `goalNow`, `pandilla` en `sim.js`; `actionsOf` en `acciones.js`; `GRITOS` en `gritos.js`; `stage` y `stages` en `etapas.js`, y `segAt`, `optOf`, `deviated` en `rutas.js`.
+La identidad no está en la persona de `s`, sino en `who(id)`: nombre, edad, trabajo, motivo, miedo, historia, `tags`, `lid` y, si tiene nombre propio, `look`. Las lecturas útiles son `lead`, `block`, `column`, `total`, `able`, `mine`, `atHead`, `lemaOf` en `nucleo.js`; `near`, `poseOf`, `leads`, `following`, `chants`, `goalNow`, `pandilla` en `sim.js`; `actionsOf` en `acciones.js`; `GRITOS` en `gritos.js`; `stage` y `stages` en `etapas.js`, y `segAt`, `optOf`, `deviated` en `rutas.js`.
 
 ## Enganche de cada parte
 
 ### Inventario e infiltrados
 
-`sim.js` llama a `infiltrar(s, bloque)` al empezar, `infilStep(s, dt)` en cada paso, `esquiva(s, yo, persona)` antes de una charla y `charlar(s, suceso, opción, persona)` al contestar. Si `charlar` devuelve verdadero, sigue una conversación normal. `acciones.js` incorpora la lista `ACC_OBJETOS`. Los objetos con gasto usan `gastar`, `dar` y `queda`, de `nucleo.js`. El equipo de cada tipo está en `EQUIPO` y lo reparte `gente.js`.
+`sim.js` llama a `infiltrar(s, bloque)` al empezar, `infilStep(s, dt)` en cada paso, `esquiva(s, yo, persona)` antes de una charla y `charlar(s, charla, opción, persona)` al contestar. Si `charlar` devuelve verdadero, sigue una conversación normal. `acciones.js` incorpora la lista `ACC_OBJETOS`. Los objetos con gasto usan `gastar`, `dar` y `queda`, de `nucleo.js`. El equipo de cada tipo está en `EQUIPO` y lo reparte `gente.js`.
 
 ### Arte de personajes
 

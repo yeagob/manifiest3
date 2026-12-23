@@ -16,6 +16,7 @@ Lee antes `manifest3/docs/personas/conversaciones.md`, que explica cómo avanza 
 | Sindicato, oficios, estudios y cuidados | `src/charlas-trabajo.js` |
 | Calle, escuela, arte y prensa | `src/charlas-calle.js` |
 | Gente sin nombre propio | `src/charlas-comunes.js` |
+| Quien mira desde la acera y no se ha convencido | `src/charlas-acera.js` |
 | Lo que se dice de cada miedo | `src/charlas-miedos.js` |
 
 ## Forma
@@ -37,6 +38,7 @@ Cada nodo es `[lo que dice, respuestas, extras]`. Una respuesta es `[texto, nodo
 | `quien` | Id de otra persona que dice este nodo |
 | `cuenta` | Hasta qué recorte de su historia destapa, de 1 a 3 |
 | `calma`, `valor`, `activa` | Cuánto baja su miedo o sube su valor o su activismo |
+| `apoyo` | Solo en la acera: cuánto acerca a esa persona. Se suma al llegar a 80 y empieza entre 44 y 70. De 8 a 28 por hilo |
 | `fin` | La conversación acaba aquí, sin ofrecer más hilos |
 
 Un tercer dato de `C` admite `id`, si no es el de la persona; `adios`, para otra despedida; `para`, en las comunes, con un motivo o `peques`; y `aparte:true`, para que no salga en la calle.
@@ -53,7 +55,7 @@ En las comunes se puede usar `{pista}`, `{miedo}`, `{con}` y `{nombre}`.
 4. El personaje no sermonea ni da siempre la razón. Vale dudar, bromear y equivocarse.
 5. Con Hesse, Marcuse o quien sea: palabras propias, «viene a decir que», y solo ideas que estén en su obra. Nada de citas literales ni inventadas.
 6. Un dato real se comprueba antes de escribirlo.
-7. Límites: 260 caracteres por frase, 60 por respuesta, 70 por acotación y tres respuestas como mucho. En un móvil no cabe más.
+7. Límites: 260 caracteres por frase, 60 por respuesta, 70 por acotación y tres respuestas como mucho. En un móvil no cabe más. El tiempo corre mientras se lee: cuanto más corto, mejor.
 
 ## Un diálogo fuera de la calle
 
@@ -61,8 +63,8 @@ Para una asamblea u otra escena, en tu propio archivo:
 
 1. `registrar([C('ana',{…},{id:'asamblea-1',aparte:true})])`, con `quien` en los nodos de las demás voces.
 2. `const d=empezar('asamblea-1','ana')`.
-3. Pinta `dialogoHtml(vista(d))` en una ventana con la clase `dialogo`.
-4. Con cada botón `ans:n`, `responder(d,n)`. Cuando `sigue` es `false`, ha terminado. El botón × manda la acción `dejar`.
+3. Pinta `bocadillo(vista(d))` y un botón por cada una de sus `opciones`.
+4. Con cada botón `ans:n`, `responder(d,n)`. Cuando `sigue` es `false`, ha terminado.
 
 ## Comprobar
 
@@ -70,6 +72,7 @@ Desde `manifest3`:
 
     node --test tests/dialogo.test.js
     node build.mjs prueba.html
+    node qa/charla.mjs <carpeta>
 
 Las pruebas detectan hilos rotos o sueltos, frases largas y personas nombradas estando delante. Lee la conversación entera en el juego, en vertical también. Con `prueba.html#qa`, en la consola: `qa.hacer('conversar','leo')`.
 

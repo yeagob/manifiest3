@@ -6919,5 +6919,55 @@
  "2026-12-23-0815-hablar-en-primera-persona-con-la-mani-en-marcha/hablando-vertical.jpg": {
   "sha": "880690f5c8b3f7bd4db9c1554980318ed48bcd1c",
   "fecha": "2026-12-23T07:15:04.418Z"
+ },
+ "2026-12-23-0818-conversar-sin-parar-la-mani/charla-acera-horizontal.jpg": {
+  "sha": "8b994af5b54a7d801a2b31d261856bbeebc40357",
+  "fecha": "2026-12-23T07:18:56.054Z"
+ },
+ "2026-12-23-0818-conversar-sin-parar-la-mani/charla-acera-vertical.jpg": {
+  "sha": "dfc086940a2763bd7e4e42c6b189c089854b01b4",
+  "fecha": "2026-12-23T07:18:56.059Z"
+ },
+ "2026-12-23-0818-conversar-sin-parar-la-mani/interfaz-charla-acera.jpg": {
+  "sha": "e2c74337539e94f2aee39aee4e1873979424e601",
+  "fecha": "2026-12-23T07:18:27.570Z",
+  "publicada": [
+   "capturas/interfaz/charla-acera.jpg"
+  ]
+ },
+ "2026-12-23-0818-conversar-sin-parar-la-mani/interfaz-charla-en-marcha.jpg": {
+  "sha": "0a76a2cbbdd4295866eca5de863311c1526c29a1",
+  "fecha": "2026-12-23T07:18:27.537Z",
+  "publicada": [
+   "capturas/interfaz/charla-en-marcha.jpg"
+  ]
+ },
+ "2026-12-23-0818-conversar-sin-parar-la-mani/movil-charla-horizontal.jpg": {
+  "sha": "39258fd7c32a1545a11bba66a7f80f7fd08eab81",
+  "fecha": "2026-12-23T07:18:27.653Z",
+  "publicada": [
+   "capturas/movil/charla-horizontal.jpg"
+  ]
+ },
+ "2026-12-23-0818-conversar-sin-parar-la-mani/movil-charla-vertical.jpg": {
+  "sha": "8b654862474c10eab1593b4127d373bf312bcba7",
+  "fecha": "2026-12-23T07:18:27.611Z",
+  "publicada": [
+   "capturas/movil/charla-vertical.jpg"
+  ]
+ },
+ "2026-12-23-0818-conversar-sin-parar-la-mani/movil-infiltrado-charla.jpg": {
+  "sha": "41fbfec80511c70ce6660d802a9846629bbdefea",
+  "fecha": "2026-12-23T07:18:27.726Z",
+  "publicada": [
+   "capturas/movil/infiltrado-charla.jpg"
+  ]
+ },
+ "2026-12-23-0818-conversar-sin-parar-la-mani/policia-infiltrado-charla.jpg": {
+  "sha": "1d61ddf2fdcbfdadfea9bb9327139e71fbf46b33",
+  "fecha": "2026-12-23T07:18:27.690Z",
+  "publicada": [
+   "capturas/policia/infiltrado-charla.jpg"
+  ]
  }
 }
