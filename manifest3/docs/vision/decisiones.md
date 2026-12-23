@@ -40,6 +40,9 @@ Lo más reciente va arriba, agrupado por día. Cada fila dice qué se decidió y
 
 | Decisión | Afecta a |
 |---|---|
+| Hay contenedores durante el recorrido. En un momento dado se sacan de ellos palos y objetos arrojadizos, y se pueden quemar y empujar para hacer barricadas | [Contenedores y vallas de obra](../mundo/mobiliario.md) |
+| En algunas zonas hay vallas de obra que también sirven para hacer barricadas | [Contenedores y vallas de obra](../mundo/mobiliario.md) |
+| Las macetas y la decoración de la calle ante los grandes edificios se moverán entre varias personas para lo mismo. Queda para una iteración posterior | [Contenedores y vallas de obra](../mundo/mobiliario.md) |
 | Los cánticos no pueden ser música generada: se sintetizan como voces abstractas | [Sonido](../arte/sonido.md) |
 | Los cánticos sintetizados sirven de momento como gente coreando. No son los definitivos | [Sonido](../arte/sonido.md) |
 | La capa de sonido se queda como está en esta etapa | [Sonido](../arte/sonido.md) |

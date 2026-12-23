@@ -117,7 +117,7 @@ export function makePantalla({scene,estado,hacer,v,menu=()=>{},sonar=()=>{},cama
     if(e.code==='KeyC'&&modal==='ficha')cerrar();
   }
   const caben=s=>{const n=ordenes(s,fijadas).length;return innerHeight<=520?Math.max(1,Math.min(2,4-n)):innerHeight<=640&&innerWidth<=760?Math.max(1,3-n):3;};
-  const DE_MUEBLE=['arrastrar','rebuscar','fuego'],ofrecidas=(s,p)=>{const l=actionsOf(s,p,3);return l.some(a=>a.id==='arrastrar')?l:l.slice(0,3);};
+  const DE_MUEBLE=['arrastrar','rebuscar','fuego','piedra'],ofrecidas=(s,p)=>{const l=actionsOf(s,p,4);return l.some(a=>a.id==='arrastrar')?l:l.slice(0,3);};
   const acciones=s=>{const todas=abierto(s,'acciones'),p=lead(s),l=p&&able(p)?ofrecidas(s,p).filter(a=>todas||suelta(s,'hacer:'+a.id)).filter(a=>a.id!=='foto'||!p.items.includes('movil')||p.items.includes('camara')):[],si=l.filter(a=>!a.dis);if(!si.length)return l.slice(0,1);const n=caben(s),junto=si.some(a=>a.id==='arrastrar');return si.filter((a,i)=>i<n||junto&&DE_MUEBLE.includes(a.id));};
   function voz(s,p){
     const L=LEVELS[s.level],b=block(s,'cabeza');if(!L.parar||s.ended||!abierto(s,'grito:parad'))return '';
