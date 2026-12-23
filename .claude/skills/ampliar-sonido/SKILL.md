@@ -22,8 +22,9 @@ Qué hay y por qué: `manifest3/docs/arte/sonido.md` y `manifest3/docs/arte/musi
 | Algo que ocurre una vez | `EVENTOS` |
 | Un fondo que sube y baja | `CAPAS`, y su nivel de 0 a 1 en `escuchar`, de `src/oido.js` |
 | Un ritmo a compás | `RITMOS` y `GOLPES`, y su volumen en `escuchar` |
-| Una consigna | Nada: se canta sola a partir de su texto |
-| Un cántico con principio y final | `s.cancion={k,t:0,dur,ch}` en la simulación. Lo reparte `acto`, de `src/coro.js` |
+| Una consigna | Nada: se canta sola a partir de su texto, con el estilo que le da `estiloDe` |
+| Un estilo de cántico | `ESTILOS`: `alto`, `largo` de la sílaba, `llama` si lanza una persona y contesta el resto, y `golpes` |
+| Un cántico con principio y final | `s.cancion={k,t:0,dur,ch,fin}` en la simulación. Lo reparte `acto`, de `src/coro.js` |
 | Una música | `musica/pedidos.json` y `TEMAS` |
 
 ## Un suceso

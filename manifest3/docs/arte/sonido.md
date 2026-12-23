@@ -16,7 +16,10 @@ Estás en: [Documentación de Manifiest](../INDICE.md) › [Arte](INDICE.md)
 
 - [Qué se oye](#qué-se-oye)
 - [Las voces](#las-voces)
-- [El cántico ante la Casa de la Vila](#el-cántico-ante-la-casa-de-la-vila)
+  - [Estilos](#estilos)
+  - [Tamaños](#tamaños)
+- [Los cánticos de la plaza](#los-cánticos-de-la-plaza)
+- [La cacerolada](#la-cacerolada)
 - [Cómo se conecta](#cómo-se-conecta)
 - [Volúmenes](#volúmenes)
 - [Límites medidos](#límites-medidos)
@@ -33,31 +36,47 @@ El juego dice qué ha pasado y un catálogo decide cómo suena. Las voces, el am
 | Ciudad | Rumor lejano. Se oye más cuanta menos gente hay, para que diez personas suenen a diez personas |
 | Muchedumbre | Voces que hablan a la vez, sin palabras reconocibles. Crece con la gente que hay alrededor de la cámara |
 | Pasos | La gente cercana que está andando |
-| Cánticos | Cada bloque canta su consigna. Se oyen hasta tres a la vez, los más cercanos |
+| Cánticos | Suenan mientras un bloque tiene consigna. Si no la tiene, solo se oye el murmullo. Se oyen hasta tres a la vez, los más cercanos |
 | Ritmos | Batucada con cuatro ritmos, cacerolada, palmas, roda y escudos en una carga |
 | Fuego y sirena | Lo que arde cerca, y la carga policial |
 | Sucesos | Gritos, acciones, golpes, avisos e interfaz |
 
-Todo lo que ocurre en la calle se oye según la distancia y el lado, con un eco corto de calle. Con una ventana abierta, la calle sigue sonando baja y apagada.
+Todo lo que ocurre en la calle se oye según la distancia y el lado, con un eco corto de calle. Con una ventana abierta, la calle sigue sonando baja y apagada. Durante una conversación se amortigua menos y baja unos 5 dB, como al acercarse a alguien para oírle. Vuelve a su nivel al terminar o al alejarse.
 
 ## Las voces
 
 `src/coro.js` canta con una voz abstracta. Parte el texto de la consigna en sílabas, alarga y sube las acentuadas y convierte cada vocal en su timbre. Se reconoce el ritmo de la frase, no las palabras. Un cántico no es una melodía: es gente que grita a la vez. Por eso cada voz tiene su tono, su garganta, su retraso y su aspereza, entra desde abajo, se va de tono y se cae al final de la frase. No hay acordes ni instrumentos.
 
-Hay tres tamaños: 5, 12 y 24 voces. Todas las consignas van al mismo compás que la batucada.
+### Estilos
+
+Para que una consigna se distinga de otra, cada una tiene un estilo. `estiloDe`, en `src/catalogo-sonido.js`, lo reparte por el texto, y dos consignas del mismo bloque nunca comparten el suyo.
+
+| Estilo | Cómo suena | En la plaza |
+|---|---|---|
+| `marcha` | Todo el mundo a la vez, con pisotón y palmada alternos | «¡De aquí no nos mueven!» |
+| `respuesta` | Una persona lanza la primera parte y el resto contesta, con palmas | «¡Esto no es el fin, es el principio!» |
+| `bote` | Sílabas cortas y más agudas, con pisotones seguidos | El lema de la pancarta |
+
+### Tamaños
+
+Hay cinco: 1, 3, 5, 12 y 24 voces. Dependen de cuánta gente canta en el bloque, `b.coro`, no de cuánta hay: al principio se oye a tres o cuatro personas y el coro crece según se animan. En los cánticos de la plaza el tamaño depende de qué parte de la mani canta, y quien no canta tampoco da palmas ni aplaude. Todas las consignas van al mismo compás que la batucada.
 
 Los gritos y las conversaciones usan la misma voz, con una sola persona. Quien habla por megáfono suena por un altavoz.
 
-## El cántico ante la Casa de la Vila
+## Los cánticos de la plaza
 
-Es el final del tutorial, y lo canta el grupo con la consigna que se ha elegido. No es una pista grabada: Santiago descartó que los cánticos sean música generada.
+Son el final del tutorial. Son tres, cada uno con su consigna y su estilo, y cada uno empieza cuando se pide. No son una pista grabada: Santiago descartó que los cánticos sean música generada.
 
 `acto`, en `src/coro.js`, reparte la consigna en el tiempo que da la simulación:
 
 1. Una persona la canta sola.
-2. Responden unas pocas, y luego un grupo, con palmas y pisotones.
+2. Responden unas pocas, y luego un grupo, con los golpes de su estilo.
 3. Canta todo el mundo, cada vez un poco más deprisa y más agudo.
-4. En los últimos cuatro segundos, gritos de alegría, aplausos y silbidos.
+4. Los dos primeros acaban con un aplauso corto. El último, con cuatro segundos de gritos de alegría, aplausos y silbidos.
+
+## La cacerolada
+
+Si una sola persona le da a la cacerola, se oye una sola, siempre con el mismo timbre. Con el grupo entero se suman las de quienes llevan una, cada una con el suyo, y las palmas del resto.
 
 ## Cómo se conecta
 
@@ -67,7 +86,7 @@ Es el final del tutorial, y lo canta el grupo con la consigna que se ha elegido.
 4. `src/catalogo-sonido.js` dice para cada suceso su receta, su volumen, su canal y su alcance.
 5. `src/sonido.js` es el único que toca el audio. Prepara los sonidos en tandas cortas, los reparte por canales y limita a 26 los que suenan a la vez.
 
-Dos momentos no son sucesos sino estados: mientras existe `s.cancion` suena el cántico final con la consigna `ch`, ajustado a la duración `dur` y siguiendo el tiempo `t`, y mientras alguien tiene la pose `music` suena la música para bailar desde donde está. La simulación decide cuándo empiezan y terminan.
+Hay momentos que no son sucesos sino estados. Mientras existe `s.cancion` suena un cántico de la plaza con la consigna `ch`, ajustado a la duración `dur` y siguiendo el tiempo `t`; con `fin` acaba en ovación. Mientras existe `s.charla`, la calle se aleja. Mientras alguien tiene la pose `cacerola` se oye la suya, y con `noise` en un bloque, la del grupo. Mientras alguien tiene la pose `music` suena la música para bailar desde donde está. La simulación decide cuándo empiezan y terminan.
 
 ## Volúmenes
 
@@ -90,7 +109,7 @@ Medido el 23 de diciembre de 2026 en Chrome de escritorio con `qa/sonido.mjs`:
 
 Con el procesador frenado a un cuarto, el sonido ocupa 0,2 ms por fotograma de media. Preparar los sonidos, al empezar, llega a ocupar entre 90 y 160 ms seguidos.
 
-Santiago ha escuchado dos muestras de los cánticos, hechas fuera del juego, y los da por buenos de momento. El resto de los sonidos y la mezcla dentro del juego los tiene que juzgar todavía. Tampoco se ha probado en un teléfono real ni en Safari.
+Santiago ha jugado con el sonido y lo da por bueno para esta etapa. Los estilos de los cánticos, la cacerolada y el nivel durante una conversación son posteriores y los tiene que juzgar todavía. Tampoco se ha probado en un teléfono real ni en Safari.
 
 ## Relacionado
 
