@@ -1,9 +1,9 @@
 ---
 titulo: Publicar en internet
 resumen: Qué cuentas hacen falta y qué pasos siguen para poner el juego en Vercel con Turso.
-estado: propuesta
-actualizado: 2026-12-22
-codigo: []
+estado: en-curso
+actualizado: 2026-12-23
+codigo: [servidor/publicar.mjs]
 skills: [ampliar-multijugador]
 ---
 # Publicar en internet
@@ -14,35 +14,42 @@ Estás en: [Documentación de Manifiest](../INDICE.md) › [Técnica](INDICE.md)
 
 **Contenido**
 
-- [Cuentas y claves](#cuentas-y-claves)
-- [Pasos, cuando lo pida](#pasos-cuando-lo-pida)
+- [Cuenta, proyecto y clave](#cuenta-proyecto-y-clave)
+- [Publicar una versión](#publicar-una-versión)
+- [La base de datos](#la-base-de-datos)
 - [Qué se sube](#qué-se-sube)
 - [Sin comprobar](#sin-comprobar)
 - [Relacionado](#relacionado)
 
 <!-- navegacion:fin -->
 
-No se ha publicado nada. Se despliega solo cuando Santiago lo pide. Los pasos salen de la documentación oficial, consultada el 22 de diciembre de 2026, y no se han probado.
+El juego está publicado en **[manifiest3.vercel.app](https://manifiest3.vercel.app)** desde el 23 de diciembre de 2026, en la capa gratuita de Vercel. «Jugar en compañía» usa allí una base de datos de Turso, también gratuita, que Santiago autorizó ese mismo día.
 
-## Cuentas y claves
+## Cuenta, proyecto y clave
 
-Santiago ya tiene cuenta de Vercel, con el plan gratuito Hobby, y ha dejado una clave en `manifest3/.env`, con el nombre `VERCEL_TOKEN`. El 22 de diciembre de 2026 se comprobó que es válida, solo leyendo. Con ella no hace falta iniciar sesión.
+La cuenta de Vercel es la de Santiago, con el plan gratuito Hobby. El proyecto se llama `manifiest3`. En la misma cuenta está `manifiest2`, que no se toca.
 
-- La clave no se escribe en ningún otro archivo, orden, mensaje ni captura. La herramienta de Vercel la lee de la variable de entorno.
-- `.env` no se sube ni a Vercel ni al repositorio.
-- Turso se añade desde Vercel. Puede que Santiago tenga que aceptar antes sus condiciones en la web.
+La clave está en `manifest3/.env`, con el nombre `VERCEL_TOKEN`. No se escribe en ningún otro archivo, orden, mensaje ni captura: la herramienta la lee de la variable de entorno.
 
-## Pasos, cuando lo pida
+## Publicar una versión
 
-En esa cuenta ya hay un proyecto llamado `manifiest2`, que no se toca. Este necesita uno nuevo, por ejemplo `manifiest3`. Desde `manifest3`, con `VERCEL_TOKEN` cargada en el entorno:
+Solo cuando Santiago lo pide, y siempre desde una versión etiquetada en `main`:
 
-1. `npx vercel link` crea el proyecto nuevo y lo une a esta carpeta, sin subir el juego. Hay que comprobar el nombre antes de aceptar.
-2. `npx vercel install tursocloud` añade [Turso desde Vercel](https://vercel.com/marketplace/tursocloud). Hay que elegir el plan gratuito y una región europea si la ofrece. Deja puestas `TURSO_DATABASE_URL` y `TURSO_AUTH_TOKEN`, las dos que lee `servidor/base.mjs`.
-3. `npx vercel deploy --dry` enseña qué archivos se subirían.
-4. `npx vercel --prod` publica. El [primer despliegue de un proyecto](https://vercel.com/docs/cli/deploy) siempre es el definitivo, aunque no se ponga `--prod`.
-5. Comprobar con dos dispositivos en redes distintas que se comparte una mani.
+1. Copia la versión a una carpeta temporal, para no subir cambios a medias: `git archive v0.4.2 manifest3`.
+2. En esa copia, con `VERCEL_TOKEN` cargada en el entorno, únela al proyecto: `npx vercel link --yes --project manifiest3 --scope yeagobs-projects`.
+3. Mira qué se subiría: `npx vercel deploy --dry --json`.
+4. Publica: `npx vercel deploy --prod --yes`.
+5. Abre la dirección en un navegador sin sesión de Vercel, en escritorio y en tamaño de móvil, y comprueba que no hay errores en la consola.
 
-Las tablas se crean solas con la primera petición. Quien tenga la dirección podrá abrir el juego.
+Vercel ejecuta `servidor/publicar.mjs`, que prepara la página. La API corre en Dublín, según `regions` en `vercel.json`.
+
+## La base de datos
+
+La base se llama `manifiest3`, está en Dublín y tiene el plan `starter`, de 0 $. Se añadió desde Vercel con `npx vercel integration add tursocloud --name manifiest3 --billing-plan starter --meta region=dub1 -e production --no-env-pull`, después de que Santiago aceptara las condiciones de Turso en la web. No hay que repetirlo en cada versión.
+
+Vercel guarda `TURSO_DATABASE_URL` y `TURSO_AUTH_TOKEN` en el proyecto, solo para producción. Las tablas se crean solas con la primera petición.
+
+Si al publicar falta alguna de las dos, `servidor/publicar.mjs` marca la página con `data-compania="no"`. Entonces el menú no enseña «Jugar en compañía», el editor no ofrece «Publicar» y los enlaces `#mani=` abren el menú.
 
 ## Qué se sube
 
@@ -52,9 +59,9 @@ Las partidas de prueba no pasan a internet: allí se empieza con la base vacía.
 
 ## Sin comprobar
 
-- Que la base que crea Vercel responda como la imitación con la que se ha probado.
-- Qué regiones europeas ofrece Turso.
-- Si Vercel pide iniciar sesión para ver algunas direcciones. Según su [documentación](https://vercel.com/docs/deployment-protection), la dirección principal de producción queda fuera de esa protección.
+- El juego publicado en un móvil de verdad.
+
+La dirección principal se abre sin iniciar sesión. Las direcciones propias de cada despliegue sí piden la cuenta de Santiago.
 
 ## Relacionado
 
