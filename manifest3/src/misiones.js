@@ -17,8 +17,8 @@ export function duda(s,p,t=90){p.doubt=t;p.doubtWhy=who(p.id).fear;p.pose='';p.r
 const cerca=(s,f)=>focus(s).filter(f).sort((a,b)=>gap(a,lead(s))-gap(b,lead(s)))[0];
 export const MISIONES={
   papel:[
-    H('cartel',2,'Pega dos carteles','Camina hasta la fachada y pega los carteles. Llevas unos cuantos y se gastan.'),
-    H('pasar',1,'Pasa un objeto a alguien de tu gente','Abre tu ficha, elige un objeto y dáselo a quien tengas al lado.'),
+    H('cartel',2,'Pega dos carteles','Pulsa los carteles en tu tarjeta y elige dónde. Llevas unos cuantos y se gastan.'),
+    H('pasar',1,'Pasa un objeto a alguien de tu gente','Arrástralo desde tu tarjeta hasta quien tengas al lado.'),
     S('pintada','Haced una pintada o un mural',s=>s.deeds.pintada||s.deeds.mural,null,null,'Quien lleve el espray, junto a la pared.'),
     S('gente','Pide a tu gente que venga contigo',s=>s.deeds.gente)
   ],

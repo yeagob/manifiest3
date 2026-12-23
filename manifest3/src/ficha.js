@@ -7,6 +7,7 @@ import {get,lead,block,able,isActivist,mine,nameOf,queda,grupo,animo} from './nu
 import {ficha as inventario} from './inventario.js';
 import {pistasDe,nombreDni} from './infiltrado.js';
 import {trato} from './trato.js';
+import {puedeUsar} from './usos.js';
 import {estadosDe,iconosDe} from './estados.js';
 import {retrato,icono as pintarIcono} from './figura.js';
 export const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
@@ -17,7 +18,7 @@ export function cara(id){
   const u=retrato(id,180,204,id==='ferrer'?'policia':'',{fondo:FONDO[id.length%5]}).toDataURL('image/png');
   caras.set(id,u);if(caras.size>120)caras.delete(caras.keys().next().value);return u;
 }
-const icono=k=>{if(!dibujos.has(k))dibujos.set(k,'<img class="icono" alt="" src="'+pintarIcono(k,96).toDataURL('image/png')+'">');return dibujos.get(k);};
+export const icono=k=>{if(!dibujos.has(k))dibujos.set(k,'<img class="icono" alt="" src="'+pintarIcono(k,96).toDataURL('image/png')+'">');return dibujos.get(k);};
 export const foto=(id,n='')=>'<img src="'+cara(id)+'" alt="'+esc(n)+'">';
 const barra=(n,v,css)=>'<span>'+n+'</span><i class="meter '+css+'"><i style="width:'+Math.round(v)+'%"></i></i>';
 export function estado(s,p){
@@ -26,13 +27,13 @@ export function estado(s,p){
 }
 const objeto=(p,k,on)=>'<button data-a="obj:'+p.id+'|'+k+'" class="objeto'+(on?' on':'')+'">'+icono(k)+'<span>'+OBJETOS[k].name+'</span>'+(OBJETOS[k].uses>1?'<i class="queda">'+queda(p,k)+'</i>':'')+'</button>';
 export const tuya=(s,p)=>!!p&&(p.id===lead(s)?.id||p.role==='mani'&&mine(s,p));
-const abre=(p,k)=>k==='movil'?'movil:redes':k==='dni'?'ficha:'+p.id:'obj:'+p.id+'|'+k;
-export const llevaHtml=(s,p)=>p.items.map(k=>'<button data-a="'+abre(p,k)+'" title="'+OBJETOS[k].name+'" aria-label="'+OBJETOS[k].name+'">'+icono(k)+(OBJETOS[k].uses>1?'<i class="queda">'+queda(p,k)+'</i>':'')+(k==='movil'&&sinLeer(s)>0?'<i class="queda nuevo">'+Math.min(99,sinLeer(s))+'</i>':'')+'</button>').join('');
-export function mini(s){
+const abre=(p,k)=>k==='movil'?'movil:redes':k==='dni'?'ficha:'+p.id:'usar:'+p.id+'|'+k;
+export const llevaHtml=(s,p,usando='')=>p.items.map(k=>'<button data-a="'+abre(p,k)+'"'+(k===usando?' class="usando"':'')+' title="'+OBJETOS[k].name+'" aria-label="'+OBJETOS[k].name+'">'+icono(k)+(OBJETOS[k].uses>1?'<i class="queda">'+queda(p,k)+'</i>':'')+(k==='movil'&&sinLeer(s)>0?'<i class="queda nuevo">'+Math.min(99,sinLeer(s))+'</i>':'')+'</button>').join('');
+export function mini(s,usando=''){
   const p=lead(s),c=who(p.id),b=block(s,p.b),g=grupo(p).filter(i=>i!==p.id).map(i=>get(s,i)).filter(q=>q&&q.role==='mani');
   return '<button class="yo" data-a="ficha:'+p.id+'" aria-label="Ver el DNI de '+c.name+'">'+foto(p.id)+'<span class="quien"><i>Manejas a</i><b>'+c.name+'</b><small>'+(b?nameOf(b):'')+'</small><em>'+iconosDe(s,p)+'<span>'+estado(s,p)+'</span></em></span></button>'+
     '<div class="stats">'+barra('Energía',p.energy,'a')+barra('Miedo',p.fear,'d')+'</div>'+
-    '<div class="lleva" aria-label="Lo que lleva">'+llevaHtml(s,p)+'</div>'+
+    '<div class="lleva" aria-label="Lo que lleva">'+llevaHtml(s,p,usando)+'</div>'+
     (g.length?'<div class="gente"><small>Viene con</small>'+g.slice(0,5).map(q=>'<button data-a="tocar:'+q.id+'" title="'+q.name+'" aria-label="'+q.name+'" class="'+(q.doubt>0?'duda':'')+'">'+foto(q.id)+'</button>').join('')+'</div>':'<div class="gente sola"><small>Ha venido por su cuenta</small></div>');
 }
 function detalle(s,p,k){
@@ -40,7 +41,7 @@ function detalle(s,p,k){
   if(k==='movil'&&yo)t+='<div class="choices row">'+boton('movil:redes','Abrir el móvil')+'</div>';
   if(yo&&able(p)&&compartible(k))t+='<p class="paso">Para dárselo a alguien, arrástralo desde la calle hasta esa persona.</p>';
   else t+='<p class="locked">'+o.motivo+'.</p>';
-  if(yo&&able(p)&&compartible(k))t+='<div class="choices row">'+boton('soltar:'+k,'Dejar en el suelo','','alt')+'</div>';
+  const usa=yo&&able(p)&&puedeUsar(s,k,p),suelta=yo&&able(p)&&compartible(k);if(usa||suelta)t+='<div class="choices row">'+(usa?boton('usar:'+p.id+'|'+k,'Usar'):'')+(suelta?boton('soltar:'+k,'Dejar en el suelo','','alt'):'')+'</div>';
   return t+'</div></div>';
 }
 export function ficha(s,id,k=''){

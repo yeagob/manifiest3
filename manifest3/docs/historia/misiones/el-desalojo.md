@@ -16,6 +16,7 @@ Estás en: [Documentación de Manifiest](../../INDICE.md) › [Historia](../INDI
 
 - [Cómo transcurre](#cómo-transcurre)
 - [Las tres decisiones](#las-tres-decisiones)
+- [Qué hay en la calle](#qué-hay-en-la-calle)
 - [Quien tiene miedo](#quien-tiene-miedo)
 - [Qué se ve](#qué-se-ve)
 - [La portada](#la-portada)
@@ -32,7 +33,7 @@ La policía viene a cerrar la imprenta y vosotros estáis delante. El disturbio 
 2. **Cuatro cargas**, con un respiro entre una y otra para levantar a quien ha caído y sacar a quien tiene miedo.
 3. **El final.** Si la puerta aguanta las cuatro, los furgones se marchan. Si cede, la policía entra, se lleva a quien tiene más cerca y la imprenta se cierra.
 
-Aquí la mani no avanza. La tensión no baja de la marca de disturbio en toda la misión y no llega la carga automática que hay en las demás.
+Aquí la mani no avanza: se guarda una puerta. La primera frase lo dice, «¡Vamos!» no sale en «Pedir» y el [mapa](../../interfaz/mapa.md) no enseña una ruta, sino «VUESTRA PUERTA» y el camino a la salida. La tensión no baja de la marca de disturbio en toda la misión y no llega la carga automática que hay en las demás.
 
 ## Las tres decisiones
 
@@ -45,6 +46,12 @@ Aquí la mani no avanza. La tensión no baja de la marca de disturbio en toda la
 Nadie obliga a elegir solo una. Las cifras están al principio de `desalojo.js`.
 
 Los bots de prueba dan una idea del equilibrio. Quien defiende la puerta y atiende a la gente llega al final con cerca de un tercio de la puerta. Quien va primero a por el banco llega justo. Quien solo se dedica a sacar gente pierde la imprenta, y quien no hace nada también, con más detenciones. Falta que lo juegue una persona.
+
+## Qué hay en la calle
+
+Cerca de la puerta hay contenedores, palés, papeleras, vallas de obra y escombros de los que coger piedras. Todo se usa [pinchando encima](../../interfaz/cosas-de-la-calle.md), sin tener que avanzar.
+
+El grupo de Eli lleva entre todos el mechero, el líquido inflamable y el espray. Si quien se maneja no lleva lo que hace falta, el botón dice quién sí, como «Quemar con Leo».
 
 ## Quien tiene miedo
 

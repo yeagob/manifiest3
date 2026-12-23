@@ -32,7 +32,9 @@ Se selecciona y se maneja a una sola persona. Todo lo que hace el ratón se pued
 | Correr | Tocar dos veces el suelo | Doble clic |
 | Ver quién es alguien | Tocarle | Pasar por encima, o clic para tener sus botones |
 | Manejar a alguien de tu grupo | Tocarle dos veces, o «Manejar a…» | Doble clic, o «Manejar a…» |
-| Interactuar con alguien o con algo | Tocarlo y elegir «Interactuar» | Clic y «Interactuar» |
+| Interactuar con alguien | Tocarle y elegir «Interactuar» | Clic y «Interactuar» |
+| Hacer algo con una [cosa de la calle](cosas-de-la-calle.md) | Tocarla, o tocar su marca, y elegir | Igual, con clic |
+| [Usar](cosas-de-la-calle.md#usar-lo-que-se-lleva) lo que se lleva | Tocar el objeto en la tarjeta y, si hace falta, elegir dónde | Igual, con clic |
 | Mirar en [primera persona](primera-persona.md) | Tocar a quien se maneja y elegir «Primera persona» | Igual |
 | [Fijar](pantalla.md#órdenes-a-mano) un botón de abajo | Dejarlo apretado | Su chincheta |
 | Mirar otra parte de la calle | Arrastrar | Arrastrar |
@@ -60,7 +62,7 @@ Si se aleja de su bloque, aparece «Volver con tu grupo».
 | 1 a 9 · Esc | En una conversación, elegir respuesta y dejarla |
 | E | Interactuar con lo elegido. Sin nada elegido, [primera persona](primera-persona.md) |
 | X | Coger lo que haya en el suelo |
-| 1, 2, 3, 4 | Los botones de la [barra](pantalla.md#pocos-botones), por orden |
+| 1, 2, 3, 4 | Los botones de la [barra](pantalla.md#pocos-botones), por orden. Al elegir dónde usar algo, los tres primeros sitios |
 | G | Pedir |
 | F | Que venga o vuelva el grupo |
 | R | Volver con tu grupo |
@@ -69,7 +71,7 @@ Si se aleja de su bloque, aparece «Volver con tu grupo».
 | M | Mapa |
 | Espacio | Saltar |
 | P | [Parar el tiempo](pantalla.md#controles-de-tiempo) para mirar, y seguir |
-| Escape | Cerrar lo que haya abierto y, si no hay nada, el menú |
+| Escape | Cancelar lo que se está eligiendo, cerrar lo que haya abierto y, si no hay nada, el menú |
 | H | Ayuda |
 
 Saltar no tiene gesto táctil. Es un adorno y no cambia nada de la partida.

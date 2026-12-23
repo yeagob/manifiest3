@@ -15,6 +15,7 @@ Estás en: [Documentación de Manifiest](../INDICE.md) › [Interfaz](INDICE.md)
 **Contenido**
 
 - [Qué se ve](#qué-se-ve)
+- [Qué se aprende haciendo](#qué-se-aprende-haciendo)
 - [Cómo acaba la primera mani](#cómo-acaba-la-primera-mani)
 - [Qué es opcional](#qué-es-opcional)
 - [Cómo echa a andar](#cómo-echa-a-andar)
@@ -32,6 +33,22 @@ Durante las cinco misiones de la progresión, la pantalla enseña cada control c
 - **La frase del gesto**, bajo el objetivo. Dice qué pulsar con ratón o qué tocar con el dedo.
 - **Una flecha amarilla** sobre la persona a la que hay que ir. Si está fuera de la pantalla, señala hacia su lado.
 - **El botón que toca**, en amarillo y moviéndose a saltitos. Si está dentro de un panel cerrado, se resalta antes el que lo abre.
+- **El objeto que toca**, en la tarjeta. Pincharlo lo [usa](cosas-de-la-calle.md#usar-lo-que-se-lleva): el personaje va solo hasta el sitio.
+- **Las marcas** sobre lo que se puede usar en la calle. Valen en todas las misiones, también fuera del tutorial.
+
+## Qué se aprende haciendo
+
+Cada objetivo enseña un gesto que después sirve para todo.
+
+| Misión | Gesto |
+|---|---|
+| La víspera | Pinchar en los panfletos: el personaje va a la acera y los reparte |
+| Papel y cola | Pinchar en los carteles y elegir una pared. El segundo invita a probar otro sitio, como un contenedor o una valla |
+| El compás | Pinchar en el tambor cambia el ritmo |
+| La fila azul | Arrastrar un objeto hasta alguien se lo da |
+| [El desalojo](../historia/misiones/el-desalojo.md) | La primera frase dice que no se avanza y que lo marcado se puede usar |
+
+Si quien se maneja no lleva lo que hace falta, la flecha señala a alguien de su grupo que sí lo lleva y la frase dice que se pase a manejarle.
 
 ## Cómo acaba la primera mani
 
@@ -83,5 +100,6 @@ Una pieza que no aparece en `ABRE` se ve siempre.
 ## Relacionado
 
 - [Misiones por grupo](../historia/misiones/misiones-por-grupo.md)
+- [Cosas de la calle](cosas-de-la-calle.md)
 - [Pantalla de juego](pantalla.md)
 - [Capturas de la progresión](../arte/galeria/progresion.md)

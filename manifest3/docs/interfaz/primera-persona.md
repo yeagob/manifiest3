@@ -17,6 +17,7 @@ Estás en: [Documentación de Manifiest](../INDICE.md) › [Interfaz](INDICE.md)
 - [Quién sale](#quién-sale)
 - [Cómo se maneja](#cómo-se-maneja)
 - [Dar algo](#dar-algo)
+- [Usar una cosa](#usar-una-cosa)
 - [Pasar a otra persona](#pasar-a-otra-persona)
 - [Mientras se habla](#mientras-se-habla)
 - [Entrar y salir](#entrar-y-salir)
@@ -27,7 +28,7 @@ Estás en: [Documentación de Manifiest](../INDICE.md) › [Interfaz](INDICE.md)
 
 <!-- navegacion:fin -->
 
-La primera persona es la calle vista con los ojos de quien se maneja, para elegir con quién hablar y para hablar. Se abre pinchando en quien se maneja y eligiendo «Primera persona», o con la E si no hay nada elegido. Al entrar, el tiempo se para y la gente te mira. Al empezar a hablar, el tiempo vuelve a correr y la mani sigue. Nunca se habla con nadie que no se haya elegido.
+La primera persona es la calle vista con los ojos de quien se maneja, para elegir con quién hablar o qué usar, y para hablar. Se abre pinchando en quien se maneja y eligiendo «Primera persona», o con la E si no hay nada elegido. Al entrar, el tiempo se para y la gente te mira. Al empezar a hablar, el tiempo vuelve a correr y la mani sigue. Nunca se habla con nadie que no se haya elegido.
 
 ## Quién sale
 
@@ -42,6 +43,8 @@ Quien está a menos de `A_VOCES` metros, hasta un máximo de catorce. Primero va
 
 Lo que queda fuera del alcance se ve oscurecido. La persona elegida lleva contorno dorado y se dibuja delante de las demás, aunque esté detrás.
 
+Las [cosas de la calle](cosas-de-la-calle.md) que se pueden usar salen también: contenedores, vallas, palés, papeleras, muros, locales, piedras y lo que alguien soltó. Llevan contorno y nombre, y en la fila, el icono de lo que se haría con ellas, justo detrás de tu grupo.
+
 La vista empieza con la persona que pide el [tutorial](aprender-a-jugar.md), si está cerca y se puede hacer algo con ella, o con la primera de la lista.
 
 ## Cómo se maneja
@@ -49,9 +52,10 @@ La vista empieza con la persona que pide el [tutorial](aprender-a-jugar.md), si 
 | | Ratón y teclado | Táctil |
 |---|---|---|
 | Mirar alrededor | Arrastrar, A y D o flechas | Arrastrar |
-| Elegir | Clic en la persona o en su cara | Tocar a la persona o su cara |
+| Elegir | Clic en la persona o la cosa, o en la fila | Tocar a la persona o la cosa, o la fila |
 | Pasar a la siguiente | Tabulador | Tocar su cara |
 | Interactuar | E, Intro o el botón | El botón |
+| Usar una cosa | Elegirla y pulsar lo que se quiere hacer | Igual |
 | Salir | Escape, clic donde no haya nadie a tu alcance o «Volver a la calle» | Tocar donde no haya nadie a tu alcance o «Volver a la calle» |
 
 La fila de caras gira la vista hacia cada persona. Hace falta porque en medio de la mani unas tapan a otras.
@@ -64,7 +68,11 @@ La tarjeta de quien se maneja enseña su cara y lo que lleva. Está siempre a la
 
 Para dar un objeto se arrastra hasta la persona o hasta su cara, y se confirma. Mientras se arrastra, las caras de quien no puede recibirlo se apagan y un letrero dice a quién se le daría o por qué no. Son las [mismas reglas](../acciones/inventario/objetos.md) que en la calle: solo a gente de la mani y a menos de 4 metros.
 
-Al elegir, la persona contesta al recibirlo. Tocar un objeto sin arrastrarlo abre la ficha.
+Al elegir, la persona contesta al recibirlo. Tocar un objeto sin arrastrarlo lo [usa](cosas-de-la-calle.md#usar-lo-que-se-lleva).
+
+## Usar una cosa
+
+Al elegirla salen sus botones, los mismos que en la calle. Al pulsar uno se vuelve a la calle, el personaje va hasta ella y lo hace.
 
 ## Pasar a otra persona
 
@@ -128,6 +136,7 @@ Desde `manifest3`, `node --test tests/alrededor.test.js` prueba las reglas. Tras
 
 ## Relacionado
 
+- [Cosas de la calle](cosas-de-la-calle.md)
 - [Controles](controles.md)
 - [Fotografiar](../acciones/fotografiar.md): la otra vista en primera persona.
 - [Capturas de interfaz](../arte/galeria/interfaz.md)

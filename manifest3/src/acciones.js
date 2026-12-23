@@ -1,20 +1,32 @@
 
 import {who} from './gente.js';
 import {LEVELS,GRAFFITI} from './levels.js';
-import {rnd,clamp,gap,block,mid,holds,has,able,isActivist,log,say,bump,deed,nearTruck,crowdNear,gastar,haySon,disturbio,voice,atHead,suena,enMeta,puedeAtacar} from './nucleo.js';
+import {rnd,clamp,gap,block,mid,holds,has,able,isActivist,log,say,bump,deed,nearTruck,crowdNear,gastar,haySon,disturbio,voice,atHead,suena,enMeta,puedeAtacar,enFachada,elegido} from './nucleo.js';
 import {ACC_PRENSA} from './prensa.js';
 import {ACC_OBJETOS} from './inventario.js';
-import {ACC_MOBILIARIO,arrojadizo} from './mobiliario.js';
+import {ACC_MOBILIARIO,ARDE,arrojadizo} from './mobiliario.js';
 import {witness,openLine,chase} from './policia.js';
 import {ACC_DESALOJO} from './desalojo.js';
 import {canto,chantsOf} from './gritos.js';
 import {localEn,nombreLocal,pintarLocal,romperLocal,quemarLocal} from './locales.js';
 const face=(s,p)=>p.y<2.3;
 export const wallAt=(s,p)=>s.walls.find(w=>Math.abs(w.x-p.x)<w.w/2+.4);
-const free=(s,p,r=1.1)=>!s.marks.some(m=>Math.abs(m.x-p.x)<r&&m.k!=='tiza');
-export const fuel=(s,p,r=2.6)=>s.objects.find(o=>!['escombros','obra'].includes(o.k)&&!o.dead&&!o.fire&&Math.hypot(o.x-p.x,(o.y-p.y)*.8)<r);
+const free=(s,p,r=1.1)=>!s.marks.some(m=>enFachada(m)&&Math.abs(m.x-p.x)<r);
+const lejos=(o,p)=>Math.hypot(o.x-p.x,(o.y-p.y)*.8);
+const junto=(s,p,r,f)=>s.objects.filter(o=>f(o)&&!o.dead&&!o.fire&&lejos(o,p)<r).sort((a,b)=>(b===elegido(s,p))-(a===elegido(s,p))||lejos(a,p)-lejos(b,p))[0];
+export const fuel=(s,p,r=2.6)=>junto(s,p,r,o=>!!ARDE[o.k]);
+const SOPORTES=['contenedor','obra'],CABEN=2;
+const pegadas=(s,o)=>{const i=s.objects.indexOf(o);return s.marks.filter(m=>m.o===i).length;};
+function soporte(s,p,k){
+  const pared=face(s,p),r=k==='cartel'?.7:1.1,quiere=p.en?.[0]||'',o=junto(s,p,2.4,o=>SOPORTES.includes(o.k)&&pegadas(s,o)<CABEN&&(quiere!=='o'||o===elegido(s,p)));
+  const mueble=o&&{o:s.objects.indexOf(o),x:o.x,y:o.y},suelo=k==='pintada'&&!s.marks.some(m=>m.k==='suelo'&&gap(m,p)<1.6)&&{k:'suelo',x:p.x+p.dir*.5,y:p.y};
+  if(quiere==='o')return mueble||{no:'Ahí ya no cabe nada'};if(quiere==='g')return suelo||{no:'Busca un trozo limpio'};
+  if(pared&&free(s,p,r))return {x:p.x};if(mueble&&!quiere)return mueble;
+  if(pared)return {no:k==='cartel'?'Aquí ya hay uno':'Aquí ya no cabe nada'};if(quiere)return {no:'Acércate a la fachada'};
+  return suelo||{no:k==='cartel'?'Acércate a una pared, un contenedor o una valla':'Busca un trozo limpio'};
+}
 const street=(s,p,r)=>s.people.filter(q=>q.role==='calle'&&gap(q,p)<r);
-const mates=(s,p,r,f)=>s.people.filter(q=>q!==p&&able(q)&&gap(q,p)<r&&f(q));
+const mates=(s,p,r,f)=>s.people.filter(q=>q.id!==p.id&&able(q)&&gap(q,p)<r&&f(q));
 const mark=(s,m)=>{s.marks.push(m);if(s.marks.length>160)s.marks.shift();};
 function show(s,p,k,dur,r){
   const b=block(s,p.b),x=clamp(p.x,b.x-b.len+r,b.x-r);
@@ -45,16 +57,16 @@ export const ACCIONES=[
     done(s,p){const l=localEn(s,p);if(!l||l.roto)return;if(holds(p,'piedra')){gastar(s,p,'piedra');s.stats.stones++;s.stones.push({x:p.x,y:p.y,x0:p.x,y0:p.y,tx:l.x+l.w/2,ty:.1,t:0,by:p.id,local:l.id});}else {if(holds(p,'palo'))gastar(s,p,'palo');romperLocal(s,p.id,l);}}},
   {id:'incendio',name:'Quemar el local',nombre:(s,p)=>'Quemar '+nombreLocal(localEn(s,p)),hint:'Hay casas encima. No tiene vuelta atrás.',who:(s,p)=>puedeAtacar(s,p)&&holds(p,'mechero')&&!!localEn(s,p)?.roto&&!localEn(s,p).fuego&&!localEn(s,p).quemado,can:(s,p)=>holds(p,'liquido')?'':'Hace falta líquido inflamable',pose:'paint',dur:1.6,
     done(s,p){const l=localEn(s,p);if(!l?.roto||l.fuego||l.quemado)return;gastar(s,p,'liquido');quemarLocal(s,p,l);}},
-  {id:'fuego',name:'Quemar',hint:'Se ve desde muy lejos y el barrio no lo perdona fácil.',who:(s,p)=>puedeAtacar(s,p)&&holds(p,'mechero'),can:(s,p)=>fuel(s,p)?'':'Busca un contenedor',pose:'paint',dur:1.4,
-    done(s,p){const o=fuel(s,p),liq=holds(p,'liquido');if(!o)return;o.fire=liq?60:30;if(liq){gastar(s,p,'liquido');bump(s,'tension',6);}const bar=o.bar;s.stats.burned++;deed(s,'fuego');bump(s,'tension',o.k==='puesto'?28:20);bump(s,'media',12);bump(s,'local',o.k==='puesto'?-24:-11);log(s,o.k==='puesto'?'Arde un puesto del mercado.':bar?'Arde la barricada. Mientras queme, no hay quien la aparte.':'Arde un contenedor.','bad');witness(s,p,16);}},
+  {id:'fuego',name:'Quemar',hint:'Se ve desde muy lejos y el barrio no lo perdona fácil.',who:(s,p)=>puedeAtacar(s,p)&&holds(p,'mechero'),can:(s,p)=>fuel(s,p)?'':'Busca algo que arda',pose:'paint',dur:1.4,
+    done(s,p){const o=fuel(s,p),liq=holds(p,'liquido');if(!o)return;const A=ARDE[o.k];o.fire=liq?A.dura*2:A.dura;if(liq){gastar(s,p,'liquido');bump(s,'tension',6);}const bar=o.bar;s.stats.burned++;deed(s,'fuego');for(const q of ['tension','media','local'])bump(s,q,A[q]);log(s,bar?'Arde la barricada. Mientras queme, no hay quien la aparte.':'Arde '+A.name+'.','bad');witness(s,p,16);}},
   {id:'piedra',name:'Tirar la piedra',nombre:(s,p)=>arrojadizo(p)==='trasto'?'Tirar una botella':'Tirar la piedra',hint:'No tiene vuelta atrás.',who:(s,p)=>!p.kid&&!!arrojadizo(p),pose:'throw',dur:.5,
-    done(s,p){const c=s.cops.filter(c=>Math.abs(c.x-p.x)<15).sort((a,b)=>gap(a,p)-gap(b,p))[0],k=arrojadizo(p);if(!k)return;gastar(s,p,k);s.stats.stones++;s.stones.push({k,x:p.x,y:p.y,x0:p.x,y0:p.y,tx:c?c.x:p.x+9,ty:c?c.y:p.y,t:0,who:c?.id,by:p.id});}},
+    done(s,p){const c=p.en?.[0]==='c'&&s.cops.find(c=>'c'+c.id===p.en)||s.cops.filter(c=>Math.abs(c.x-p.x)<15).sort((a,b)=>gap(a,p)-gap(b,p))[0],k=arrojadizo(p);if(!k)return;gastar(s,p,k);s.stats.stones++;s.stones.push({k,x:p.x,y:p.y,x0:p.x,y0:p.y,tx:c?c.x:p.x+9,ty:c?c.y:p.y,t:0,who:c?.id,by:p.id});}},
   {id:'mural',name:'Pintar el muro',hint:'Un mural entero. Se queda para siempre.',who:(s,p)=>holds(p,'spray')&&!!wallAt(s,p)&&wallAt(s,p).art<0,can:(s,p)=>face(s,p)?'':'Acércate a la fachada',pose:'paint',dur:3,
     done(s,p){gastar(s,p,'spray');const w=wallAt(s,p);w.art=s.stats.walls++%GRAFFITI.length;deed(s,'mural');bump(s,'local',10);bump(s,'tension',3);log(s,p.name+' termina el mural: «'+GRAFFITI[w.art].lines.join(' ').toLowerCase()+'».','join');witness(s,p,10);}},
-  {id:'pintada',name:'Hacer una pintada',hint:'Rápida, en cualquier fachada.',who:(s,p)=>holds(p,'spray'),can:(s,p)=>!face(s,p)?'Acércate a la fachada':free(s,p)?'':'Aquí ya no cabe nada',pose:'paint',dur:1.4,
-    done(s,p){gastar(s,p,'spray');mark(s,{k:'pintada',x:p.x,n:Math.floor(rnd(s)*6)});deed(s,'pintada');const l=localEn(s,p);if(l)pintarLocal(s,p,l);else {bump(s,'local',2);bump(s,'tension',2);}witness(s,p,9);}},
-  {id:'cartel',name:'Pegar un cartel',hint:'Cola, brocha y a la pared.',who:(s,p)=>holds(p,'cartel'),can:(s,p)=>!face(s,p)?'Acércate a la fachada':free(s,p,.7)?'':'Aquí ya hay uno',pose:'paint',dur:1.1,
-    done(s,p){gastar(s,p,'cartel');mark(s,{k:'cartel',x:p.x,n:Math.floor(rnd(s)*4)});deed(s,'cartel');bump(s,'local',2.2);}},
+  {id:'pintada',name:'Hacer una pintada',hint:'Rápida: en una pared, un contenedor o el suelo.',who:(s,p)=>holds(p,'spray'),can:(s,p)=>soporte(s,p,'pintada').no||'',pose:'paint',dur:1.4,
+    done(s,p){const w=soporte(s,p,'pintada');if(w.no)return;gastar(s,p,'spray');mark(s,{k:'pintada',...w,n:Math.floor(rnd(s)*6)});deed(s,'pintada');const l=w.y===undefined&&localEn(s,p);if(l)pintarLocal(s,p,l);else {bump(s,'local',2);bump(s,'tension',2);}witness(s,p,9);}},
+  {id:'cartel',name:'Pegar un cartel',hint:'En una pared, un contenedor o una valla.',who:(s,p)=>holds(p,'cartel'),can:(s,p)=>soporte(s,p,'cartel').no||'',pose:'paint',dur:1.1,
+    done(s,p){const w=soporte(s,p,'cartel');if(w.no)return;gastar(s,p,'cartel');mark(s,{k:'cartel',...w,n:Math.floor(rnd(s)*4)});deed(s,'cartel');bump(s,'local',2.2);}},
   {id:'tiza',name:'Pintar con tiza',hint:'En el suelo, donde pisará toda la mani.',who:(s,p)=>holds(p,'tiza'),can:(s,p)=>s.marks.some(m=>m.k==='tiza'&&gap(m,p)<1.2)?'Busca un trozo limpio':'',pose:'suelo',dur:1.8,
     done(s,p){gastar(s,p,'tiza');mark(s,{k:'tiza',x:p.x+p.dir*.5,y:p.y,n:Math.floor(rnd(s)*4)});deed(s,'tiza');bump(s,'ambient',3);bump(s,'tension',-2);}},
   {id:'panfletos',name:'Repartir panfletos',hint:'A quien mira desde la acera.',who:(s,p)=>holds(p,'panfleto'),pose:'talk',dur:.7,
@@ -89,15 +101,15 @@ export function actionsOf(s,p,max=3){
   const l=[];for(const a of ACCIONES){if(!a.who(s,p))continue;const live=a.live?.(s,p),why=live?'':a.can?.(s,p)||'';l.push({id:a.id,name:live&&a.on?a.on:a.nombre?.(s,p)||a.name,hint:why||a.hint,dis:!!why,live:!!live});}
   const canta=l.pop(),peso=a=>(a.dis?2:0)+(AQUI.includes(a.id)?0:1);return [canta,...l.sort((a,b)=>peso(a)-peso(b)).slice(0,max)];
 }
-export function act(s,id,p){
-  const a=accion(id);if(!a||s.ev||s.ended||!able(p)||p.act||s.talk||!a.who(s,p))return false;
-  const why=!a.live?.(s,p)&&a.can?.(s,p);if(why){log(s,why+'.','');return false;}
+export function act(s,id,p,en=''){
+  const a=accion(id);if(!a||s.ev||s.ended||!able(p)||p.act||s.talk)return false;p.en=en;if(!a.who(s,p)){p.en='';return false;}
+  const why=!a.live?.(s,p)&&a.can?.(s,p);if(why){p.en='';log(s,why+'.','');return false;}
   if(p.pose==='dance'&&id!=='bailar')p.pose='';
   if(!a.live?.(s,p))suena(s,id,p.x);
   a.start?.(s,p);p.act={k:id,t:0,dur:a.dur};return true;
 }
 export function actStep(s,p,dt){
-  const a=p.act,d=accion(a.k);a.t+=dt;if(a.t<a.dur)return;p.act=null;d.done(s,p);
+  const a=p.act,d=accion(a.k);a.t+=dt;if(a.t<a.dur)return;p.act=null;d.done(s,p);p.en='';
 }
 export const poseAct=k=>accion(k)?.pose||'';
 

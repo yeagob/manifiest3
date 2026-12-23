@@ -11,7 +11,7 @@ export const ALCANCE=30;
 export const ENFRENTE=8.3;
 export const HOLGURA=1.9;
 const FONDO=-.3,DESFASE=17,BRAZO=1.45,CORTE=.3,TIRAS=12,BLANCO=0xffffff,NEGRO=0x261b20,ROJO=num(RED),ORO=num(GOLD),PAPEL=num(CREAM);
-export function crearGiro({G,Z,R,calle,figurar,vehicular,tirado}){
+export function crearGiro({G,Z,R,calle,figurar,vehicular,tirado,pegadas=()=>{}}){
   const C={x:0,y:0,c:1,s:0,F:1,W:1,H:1,hor:0,alto:OJOS,D:1};
   let vistos=[];
   const hondo=(x,y)=>(x-C.x)*C.c+(y-C.y)*C.s,lado=(x,y)=>(y-C.y)*C.c-(x-C.x)*C.s;
@@ -69,7 +69,8 @@ export function crearGiro({G,Z,R,calle,figurar,vehicular,tirado}){
     }
   }
   function pinta(s,q,t,w,h,d){
-    const yo=camara(s,q,w,h,d),oculta=q.oculta??yo.id,l=[],mete=(o,k,x,y,m=CERCA)=>{let z=hondo(x,y),r=lado(x,y),n=Math.hypot(z,r);if(q.ojos&&(k==='persona'||k==='npc')&&n<HOLGURA&&n>.05){const g=HOLGURA/n;z*=g;r*=g;n=HOLGURA;}if(z<.5||n<m||n>LEJOS||Math.abs(r)*C.F/z>w/2+C.F*3.4/z)return;l.push({o,k,z,n,X:X(r,z),Y:Y(0,z),e:C.F/z});};
+    const clave=o=>o.k==='objeto'?'o'+s.objects.indexOf(o.o):o.k==='suelo'?'s'+s.suelo.indexOf(o.o):o.o?.id;
+    const yo=camara(s,q,w,h,d),oculta=q.oculta??yo.id,l=[],mete=(o,k,x,y,m=CERCA)=>{let z=hondo(x,y),r=lado(x,y),n=Math.hypot(z,r);if(q.ojos&&(k==='persona'||k==='npc'||k==='objeto'&&q.foco?.has('o'+s.objects.indexOf(o)))&&n<HOLGURA&&n>.05){const g=HOLGURA/n;z*=g;r*=g;n=HOLGURA;}if(z<.5||n<m||n>LEJOS||Math.abs(r)*C.F/z>w/2+C.F*3.4/z)return;l.push({o,k,z,n,X:X(r,z),Y:Y(0,z),e:C.F/z});};
     for(const p of s.people)if(p.role!=='arrested'&&p.id!==oculta)mete(p,'persona',p.x,p.y,q.selfie?2:CERCA);for(const p of s.cops)mete(p,'policia',p.x,p.y,1.3);for(const p of s.npcs)mete(p,'npc',p.x,p.y);
     for(const o of s.suelo||[])mete(o,'suelo',o.x,o.y);for(const o of s.objects)mete(o,'objeto',o.x,o.y,1.2);for(const o of s.cars)mete(o,'coche',o.x,o.y,2.6);for(const o of s.vans)mete(o,/[02468]$/.test(o.id)?'furgon':'patrulla',o.x,o.y,2.8);
     for(const b of s.blocks)if(b.on&&b.kind==='sindicato')mete(b,'camion',b.x-3.6*b.len/b.full,4.5,2.8);
@@ -77,18 +78,19 @@ export function crearGiro({G,Z,R,calle,figurar,vehicular,tirado}){
     l.sort((a,b)=>b.z-a.z);G.empezar(w,h);calle.unir();cielo();suelo();casas(s);
     for(const a of calle.arboles()){const z=hondo(a.x,-.1);if(z>1&&z<LEJOS)G.pieza(Z['arbol'+a.i%4],C.F/z,0,0,C.F/z,X(lado(a.x,-.1),z),Y(0,z),BLANCO,1,false);}
     for(const o of l)if(o.k!=='lona'){const g=/^(coche|furgon|patrulla|camion)$/.test(o.k)?3.2:1;G.pieza(Z.sombra,o.e*g,0,0,o.e*g*.9,o.X,o.Y,NEGRO,.5,false);}
-    const marca={flip:false,vista:'',cerco:0,grosor:0},dentro=o=>o.k==='lona'?o.z<4:!!q.foco?.has(o.o.id),orden=q.ojos?[...l.filter(o=>!dentro(o)),null,...l.filter(o=>dentro(o)&&o.o?.id!==q.elige),...l.filter(o=>dentro(o)&&o.o?.id===q.elige)]:l;if(q.ojos)vistos=[];
+    const marca={flip:false,vista:'',cerco:0,grosor:0},dentro=o=>o.k==='lona'?o.z<4:!!q.foco?.has(clave(o)),orden=q.ojos?[...l.filter(o=>!dentro(o)),null,...l.filter(o=>dentro(o)&&clave(o)!==q.elige),...l.filter(o=>dentro(o)&&clave(o)===q.elige)]:l;if(q.ojos)vistos=[];
     for(const o of orden){
       if(!o){if(q.miran)G.cuad([0,0,w,0,w,h,0,h],NEGRO,.38);continue;}
-      const cerca=q.ojos&&o.k!=='lona'&&dentro(o);if(q.ojos&&(cerca||o.k==='persona'))vistos.push({id:o.o.id,X:o.X,Y:o.Y,k:o.e,z:o.z});marca.cerco=!cerca?0:o.o.id===q.elige?ORO:q.mios.has(o.o.id)?PAPEL:0;marca.grosor=marca.cerco===ORO?5*d:2.6*d;
+      const cerca=q.ojos&&o.k!=='lona'&&dentro(o);if(q.ojos&&(cerca||o.k==='persona'))vistos.push({id:clave(o),X:o.X,Y:o.Y,k:o.e,z:o.z});marca.cerco=!cerca?0:clave(o)===q.elige?ORO:o.k==='objeto'||q.mios.has(o.o.id)?PAPEL:0;marca.grosor=marca.cerco===ORO?5*d:2.6*d;
       if(o.k==='lona'){const p=lona(R,s.lemaTexto||lemaOf(s).text,1.4),a=tela(o.i),b=tela(o.i+1),v={pag:p.pag,v0:p.v0,v1:p.v1,u0:p.u0+(p.u1-p.u0)*o.i/TIRAS,u1:p.u0+(p.u1-p.u0)*(o.i+1)/TIRAS};pared(R.tex,v,a[0],b[0],a[1],b[1],.48,1.46);continue;}
-      if(o.k==='objeto'||o.k==='coche'){const m=o.k==='coche'?Z.coche:Z[o.o.k+(o.o.dead||o.o.life<45?'!':'')];if(m)G.pieza(m,o.e,0,0,o.e,o.X,o.Y,BLANCO,1,false);
+      if(o.k==='objeto'||o.k==='coche'){const m=o.k==='coche'?Z.coche:Z[o.o.k+(o.o.dead||o.o.life<45?'!':'')];if(m&&marca.cerco&&o.k==='objeto')for(let i=0;i<8;i++)G.pieza(m,o.e,0,0,o.e,o.X+Math.cos(i*.7854)*marca.grosor,o.Y+Math.sin(i*.7854)*marca.grosor,marca.cerco,1,true);if(m)G.pieza(m,o.e,0,0,o.e,o.X,o.Y,BLANCO,1,false);if(m&&o.k==='objeto'&&!o.o.dead)pegadas(s,s.objects.indexOf(o.o),(p,x,y,e)=>G.pieza(p,o.e*e,0,0,o.e*e,o.X+x*o.e,o.Y-y*o.e,BLANCO,1,false));
         if(o.o.fire>0)for(let i=0;i<9;i++){const r=seeded(i*13+(o.o.id||0));G.pieza(Z['llama'+i%4],o.e*(.8+r()*.5),0,0,o.e*(1+r()),o.X+((i/8-.5)*2.2)*o.e,o.Y-.25*o.e,[ROJO,0xd9702f,ORO][i%3],1,false);}continue;}
       if(o.k==='suelo'){tirado(o.o,o.X,o.Y,o.e);continue;}
       if(o.k==='furgon'||o.k==='patrulla'||o.k==='camion'){vehicular(o.k,o.X,o.Y,o.e,-C.s<0);continue;}
       const sen=(o.o.dir||1)*-C.s,atras=(o.o.dir||1)*C.c;if(cerca||q.miran&&(o.k==='persona'||o.k==='npc')||(!q.ojos||q.miran)&&o.n<9&&(o.o.h||0)%6||atras<-.55){marca.vista='frente';marca.flip=o.X>w/2;}else if(atras>.55){marca.vista='espalda';marca.flip=sen<0;}else {marca.vista='';marca.flip=sen<0;}
       figurar(s,o.o,o.k,o.X,o.Y,o.e,t,marca);
     }
+    if(q.ojos)for(const u of q.puntos||[]){const z=hondo(u.x,u.y);if(z>.5)vistos.push({id:u.id,X:X(lado(u.x,u.y),z),Y:Y(0,z),k:C.F/z,z});}
     if(q.selfie){const z=BRAZO;marca.vista='frente';marca.flip=false;marca.cerco=0;figurar(s,yo,'persona',X(lado(yo.x,yo.y),z),Y(0,z),C.F/z,t,marca);}
     G.volcar();
   }

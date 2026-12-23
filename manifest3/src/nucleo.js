@@ -26,6 +26,8 @@ export const mid=b=>b.x-b.len/2;
 export const free=p=>p.role==='mani'&&!p.held&&!p.hurt;
 export const able=p=>free(p)&&!p.doubt;
 export const isActivist=p=>p.activism>=70;
+export const enFachada=m=>m.k!=='tiza'&&m.k!=='suelo'&&m.o===undefined;
+export const elegido=(s,p)=>p.en?.[0]==='o'?s.objects[+p.en.slice(1)]:null;
 export const holds=(p,k)=>p.items.includes(k);
 export const has=(p,t)=>who(p.id).tags.includes(t)||p.tag===t;
 export const deMision=(s,p)=>{const f=LEVELS[s.level].foco;return !f||f.includes(p.b);};
@@ -50,12 +52,12 @@ export const DEEDS={
   publicar:{name:'Compartir en las redes',how:'Desde el móvil de cualquier persona adulta.'},convocar:{name:'Llamar a la gente desde las redes',how:'Desde el móvil, con «Estamos aquí».'},
   pasar:{name:'Pasar un objeto',how:'Desde tu ficha, a quien tengas al lado.'},bocina:{name:'Tocar la bocina',how:'Un toque y mira todo el mundo.'},filas:{name:'Cerrar filas',how:'Quien lleva peto avisa de bloque en bloque.'},infiltrado:{name:'Descubrir a alguien infiltrado',how:'Fíjate en quién no canta.'},
   bailar:{name:'Atreverse a bailar',how:'Con música cerca. Se contagia.'},ruido:{name:'Una cacerolada',how:'Grita «¡Ruido!» o usa una cacerola.'},tambor:{name:'Cambiar el ritmo de la batucada',how:'Camina como alguien con tambor.'},
-  panfletos:{name:'Repartir panfletos',how:'Cerca de la acera, a quien mira.'},cartel:{name:'Pegar un cartel',how:'Junto a una fachada.'},pintada:{name:'Hacer una pintada',how:'Con espray, junto a cualquier fachada.'},mural:{name:'Pintar un mural',how:'Con espray, en un muro libre.'},tiza:{name:'Pintar el suelo con tiza',how:'Las criaturas llevan tizas.'},
+  panfletos:{name:'Repartir panfletos',how:'Cerca de la acera, a quien mira.'},cartel:{name:'Pegar un cartel',how:'En una fachada, un contenedor o una valla.'},pintada:{name:'Hacer una pintada',how:'Con espray, en una fachada, un contenedor o el suelo.'},mural:{name:'Pintar un mural',how:'Con espray, en un muro libre.'},tiza:{name:'Pintar el suelo con tiza',how:'Las criaturas llevan tizas.'},
   trafico:{name:'Parar el tráfico',how:'En la avenida, alguien tiene que ponerse delante.'},
   pitada:{name:'Que pite un coche',how:'Habla con quien conduce en el atasco.'},clase:{name:'Una clase en la calle',how:'Cualquiera de la escuela pública puede darla.'},teatro:{name:'Teatro en mitad de la calle',how:'El bloque de artistas sabe abrir corro.'},roda:{name:'Una roda de capoeira',how:'Yara y su gente.'},gigantes:{name:'Bailar un gigante',how:'Alguien tiene que ir dentro.'},
   micro:{name:'Hablar desde el camión',how:'Alguien del sindicato, cerca del camión.'},foto:{name:'Hacer una foto',how:'Con el móvil de cualquiera o con la cámara de Lidia.'},directo:{name:'Emitir en directo',how:'Vera sabe cómo.'},sentada:{name:'Una sentada',how:'Grita «¡Sentaos!».'},
   flor:{name:'Dar una flor a un agente',how:'Ángel la compró esta mañana.'},poema:{name:'Leer un poema',how:'Olga lleva un cuaderno.'},ovni:{name:'Hacer volar un OVNI',how:'Es de cartón. Pregunta en el instituto.'},discurso:{name:'Dar un discurso',how:'Con un megáfono.'},musica:{name:'Poner música',how:'Con un radiocasete.'},
-  barricada:{name:'Levantar una barricada',how:'Empuja dos contenedores o vallas de obra a la calzada, uno junto a otro.'},rebuscar:{name:'Rebuscar en un contenedor',how:'Con la calle revuelta, junto a un contenedor.'},escaparate:{name:'Romper un escaparate',how:'Con una piedra, o con el palo de una pancarta.'},incendio:{name:'Quemar un local',how:'Con el cristal roto, mechero y líquido.'},fuego:{name:'Quemar un contenedor',how:'Solo quien tiene mucho activismo. Tiene un precio.'},rescate:{name:'Rodear a quien detienen',how:'Con tres personas al lado.'},cuidar:{name:'Levantar a quien cae',how:'Acércate y ayuda.'},sacar:{name:'Sacar a alguien del peligro',how:'En un desalojo, acompaña a quien tiene miedo hasta la salida.'}
+  barricada:{name:'Levantar una barricada',how:'Empuja dos contenedores o vallas de obra a la calzada, uno junto a otro.'},rebuscar:{name:'Rebuscar en un contenedor',how:'Con la calle revuelta, junto a un contenedor.'},escaparate:{name:'Romper un escaparate',how:'Con una piedra, o con el palo de una pancarta.'},incendio:{name:'Quemar un local',how:'Con el cristal roto, mechero y líquido.'},fuego:{name:'Quemar algo en la calle',how:'Solo quien tiene mucho activismo. Tiene un precio.'},rescate:{name:'Rodear a quien detienen',how:'Con tres personas al lado.'},cuidar:{name:'Levantar a quien cae',how:'Acércate y ayuda.'},sacar:{name:'Sacar a alguien del peligro',how:'En un desalojo, acompaña a quien tiene miedo hasta la salida.'}
 };
 export const LEN=s=>LEVELS[s.level].length;
 export const edge=s=>{const L=LEVELS[s.level];return s.open||!L.cordon?L.length-2:L.cordon-1;};

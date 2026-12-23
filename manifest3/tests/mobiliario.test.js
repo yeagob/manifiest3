@@ -43,8 +43,8 @@ test('la barricada frena a quien persigue hasta que la aparta',()=>{
 test('una barricada ardiendo no se aparta',()=>{
   const {s}=nueva(),o=pieza(s,'contenedor');o.x=0;o.y=3;o.bar=1;o.aguante=.1;o.fire=5;for(let i=0;i<60;i++){tope(s,-5,5);step(s);}assert(o.bar);
 });
-test('las vallas no arden y los contenedores sí, también los de una barricada',()=>{
-  const {s,p}=nueva();p.items=['mechero'];const v=pieza(s,'obra',1);junto(p,v,0);s.objects.filter(o=>o.k!=='obra').forEach(o=>o.dead=true);assert.equal(act(s,'fuego',p),false);
+test('arde todo lo que puede arder, y las piedras no',()=>{
+  const {s,p}=nueva();for(const k of ['obra','pales','papelera']){const v=pieza(s,k);s.charge=null;s.tension=60;p.items=['mechero'];junto(p,v);assert(act(s,'fuego',p,'o'+s.objects.indexOf(v)),k);while(p.act)step(s);assert(v.fire>0,k);}const e={id:99,k:'escombros',x:p.x+1,y:.8,life:100,fire:0};s.objects.push(e);junto(p,e);s.objects.filter(o=>o!==e).forEach(o=>o.dead=true);assert.equal(act(s,'fuego',p),false);
   const t=nueva();t.p.items=['mechero'];const o=pieza(t.s,'contenedor');o.y=3;o.bar=1;junto(t.p,o);hace(t.s,t.p,'fuego');assert(o.fire>0&&o.bar);
 });
 test('con un palo se rompe un escaparate y el palo se gasta',()=>{

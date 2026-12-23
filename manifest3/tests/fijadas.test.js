@@ -12,10 +12,9 @@ test('nunca hay más de cuatro además de «Pedir», y lo fijado no se pierde',(
   for(const n of ['gatos','vispera','papel','compas','cordon','leccion']){const s=newGame(n,null,3);const l=barra(s,['vamos','parad'],usa('ruido','sentaos','hacer:cantar','corred'));assert(l.length<=HUECOS,n);assert.equal(new Set(ks(l)).size,l.length);if(orden(s,'vamos'))assert(ks(l).includes('vamos'),n);}
 });
 test('una orden fijada no sale antes de que el juego la abra',()=>{const s=newGame('gatos',null,3);assert(!ks(barra(s,['vamos','ruido'],[])).some(k=>['vamos','ruido'].includes(k)));});
-test('del contenedor se elige qué hacer estando al lado, y lejos solo acercarse',()=>{
+test('del contenedor se elige qué hacer igual de cerca que de lejos',()=>{
   const s=newGame('cordon',null,3),p=lead(s),o=s.objects.find(o=>o.k==='contenedor'),q={k:'objeto',o};s.stage=9;s.tension=70;p.activism=80;
-  p.x=o.x-20;p.y=o.y;assert(sirve(s,q));assert.deepEqual(opciones(s,q).ops.map(a=>a.a),['acercar']);
-  p.x=o.x-1;const l=opciones(s,q).ops.map(a=>a.a);assert(l.includes('hacer:rebuscar')&&l.includes('hacer:arrastrar'),l.join());assert(!ks(barra(s,[],[])).includes('hacer:rebuscar'));
+  p.y=o.y;for(const d of [20,1]){p.x=o.x-d;assert(sirve(s,q));const l=opciones(s,q).ops.map(a=>a.id);assert(l.includes('rebuscar')&&l.includes('arrastrar'),l.join());}assert(!ks(barra(s,[],[])).includes('hacer:rebuscar'));
   p.empuja=s.objects.indexOf(o)+1;o.por=p.id;assert(ks(barra(s,['vamos','parad','ruido','sentaos'],[])).includes('hacer:arrastrar'));
 });
 test('en una mani tranquila los contenedores son decorado',()=>{const s=newGame('gatos',null,3),o=s.objects.find(o=>o.k==='contenedor');assert(o&&!sirve(s,{k:'objeto',o}));});
