@@ -39,6 +39,8 @@ Estás en: [Documentación de Manifiest](../../INDICE.md) › [Arte](../INDICE.m
 - [Tu grupo en primera persona](#tu-grupo-en-primera-persona)
 - [La gente te mira](#la-gente-te-mira)
 - [Hablar en primera persona](#hablar-en-primera-persona)
+- [Dar algo en primera persona](#dar-algo-en-primera-persona)
+- [Paneo al cambiar de persona](#paneo-al-cambiar-de-persona)
 - [Relacionado](#relacionado)
 
 <!-- navegacion:fin -->
@@ -194,6 +196,18 @@ Al entrar, el tiempo se para y todo el mundo se gira hacia ti.
 ![Mónica de frente, con el diálogo en la parte de arriba](../../capturas/interfaz/primera-persona-hablando.jpg)
 
 La mani sigue mientras se habla. Solo te mira la persona con quien hablas.
+
+## Dar algo en primera persona
+
+![Unos panfletos arrastrados hasta Celia, con el letrero «Dárselo a Celia»](../../capturas/interfaz/primera-persona-dar.jpg)
+
+Lo que se lleva está en la tarjeta de la izquierda.
+
+## Paneo al cambiar de persona
+
+![Seis momentos del paneo: la cámara sube, gira sobre la mani y baja a los ojos de Celia](../../capturas/interfaz/primera-persona-paneo.jpg)
+
+De Bruno a Celia. Al acabar, Celia mira a Bruno.
 
 ## Relacionado
 

@@ -27,11 +27,12 @@ export function estado(s,p){
 const objeto=(p,k,on)=>'<button data-a="obj:'+p.id+'|'+k+'" class="objeto'+(on?' on':'')+'">'+icono(k)+'<span>'+OBJETOS[k].name+'</span>'+(OBJETOS[k].uses>1?'<i class="queda">'+queda(p,k)+'</i>':'')+'</button>';
 export const tuya=(s,p)=>!!p&&(p.id===lead(s)?.id||p.role==='mani'&&mine(s,p));
 const abre=(p,k)=>k==='movil'?'movil:redes':k==='dni'?'ficha:'+p.id:'obj:'+p.id+'|'+k;
+export const llevaHtml=(s,p)=>p.items.map(k=>'<button data-a="'+abre(p,k)+'" title="'+OBJETOS[k].name+'" aria-label="'+OBJETOS[k].name+'">'+icono(k)+(OBJETOS[k].uses>1?'<i class="queda">'+queda(p,k)+'</i>':'')+(k==='movil'&&sinLeer(s)>0?'<i class="queda nuevo">'+Math.min(99,sinLeer(s))+'</i>':'')+'</button>').join('');
 export function mini(s){
   const p=lead(s),c=who(p.id),b=block(s,p.b),g=grupo(p).filter(i=>i!==p.id).map(i=>get(s,i)).filter(q=>q&&q.role==='mani');
   return '<button class="yo" data-a="ficha:'+p.id+'" aria-label="Ver el DNI de '+c.name+'">'+foto(p.id)+'<span class="quien"><i>Manejas a</i><b>'+c.name+'</b><small>'+(b?nameOf(b):'')+'</small><em>'+iconosDe(s,p)+'<span>'+estado(s,p)+'</span></em></span></button>'+
     '<div class="stats">'+barra('Energía',p.energy,'a')+barra('Miedo',p.fear,'d')+'</div>'+
-    '<div class="lleva" aria-label="Lo que lleva">'+p.items.map(k=>'<button data-a="'+abre(p,k)+'" title="'+OBJETOS[k].name+'" aria-label="'+OBJETOS[k].name+'">'+icono(k)+(OBJETOS[k].uses>1?'<i class="queda">'+queda(p,k)+'</i>':'')+(k==='movil'&&sinLeer(s)>0?'<i class="queda nuevo">'+Math.min(99,sinLeer(s))+'</i>':'')+'</button>').join('')+'</div>'+
+    '<div class="lleva" aria-label="Lo que lleva">'+llevaHtml(s,p)+'</div>'+
     (g.length?'<div class="gente"><small>Viene con</small>'+g.slice(0,5).map(q=>'<button data-a="tocar:'+q.id+'" title="'+q.name+'" aria-label="'+q.name+'" class="'+(q.doubt>0?'duda':'')+'">'+foto(q.id)+'</button>').join('')+'</div>':'<div class="gente sola"><small>Ha venido por su cuenta</small></div>');
 }
 function detalle(s,p,k){

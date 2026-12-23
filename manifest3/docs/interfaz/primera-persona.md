@@ -16,6 +16,8 @@ Estás en: [Documentación de Manifiest](../INDICE.md) › [Interfaz](INDICE.md)
 
 - [Quién sale](#quién-sale)
 - [Cómo se maneja](#cómo-se-maneja)
+- [Dar algo](#dar-algo)
+- [Pasar a otra persona](#pasar-a-otra-persona)
 - [Mientras se habla](#mientras-se-habla)
 - [Entrar y salir](#entrar-y-salir)
 - [Cómo funciona](#cómo-funciona)
@@ -56,6 +58,18 @@ La fila de caras gira la vista hacia cada persona. Hace falta porque en medio de
 
 El DNI, con su ficha, se abre encima desde la primera mani, lleve o no la persona el documento. Al cerrarlo se vuelve a la vista, no a la calle.
 
+## Dar algo
+
+La tarjeta de quien se maneja enseña su cara y lo que lleva. Está siempre a la vista, al elegir y al hablar.
+
+Para dar un objeto se arrastra hasta la persona o hasta su cara, y se confirma. Mientras se arrastra, las caras de quien no puede recibirlo se apagan y un letrero dice a quién se le daría o por qué no. Son las [mismas reglas](../acciones/inventario/objetos.md) que en la calle: solo a gente de la mani y a menos de 4 metros.
+
+Al elegir, la persona contesta al recibirlo. Tocar un objeto sin arrastrarlo abre la ficha.
+
+## Pasar a otra persona
+
+«Manejar» no saca de la vista. La cámara se levanta por encima de la gente, gira hasta el otro lado de la calle y baja a los ojos de la nueva persona, que mira hacia quien se manejaba antes. Dura `VUELO` segundos, 1,25, con el tiempo parado. Con «Reducir movimiento» el cambio es directo.
+
 ## Mientras se habla
 
 La vista sigue a la persona con quien se habla, que es la única que te mira y lleva el contorno claro. Las demás siguen a lo suyo. El [diálogo](../personas/conversaciones.md) va en la parte de arriba.
@@ -83,6 +97,10 @@ Hablar no obliga a caminar ni a salirse de la fila. Si se iba andando hacia un s
 Al elegir se envía la orden `conversar` con el id de la persona. Si aparece `s.charla`, la vista pasa a la fase `habla` y se queda hasta que `s.charla` se vacía. Si no aparece y tampoco pasa nada más, la persona ha dicho que no y se enseña su frase. Pedir panfletos usa `hablar`.
 
 `v.giro.miran` pone de frente a toda la gente. Mientras se habla está apagado y `v.giro.foco` solo lleva a la otra persona.
+
+El arrastre es el mismo de la calle, `src/arrastrar.js`, con otra raíz y otra forma de saber sobre quién se suelta. Durante el paneo, `v.giro` lleva la posición (`x`, `y`), la altura (`sube`) y a quién no dibujar (`oculta`).
+
+La altura de la mirada se ajusta al hueco que dejan los paneles, para que las caras no queden tapadas en pantallas pequeñas.
 
 Ayudar y rodear siguen necesitando estar a `ALREDEDOR` metros.
 

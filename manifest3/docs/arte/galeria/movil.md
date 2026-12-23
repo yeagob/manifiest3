@@ -43,6 +43,7 @@ Estás en: [Documentación de Manifiest](../../INDICE.md) › [Arte](../INDICE.m
 - [Elegir en primera persona](#elegir-en-primera-persona)
 - [Primera persona en horizontal](#primera-persona-en-horizontal)
 - [Hablar en primera persona](#hablar-en-primera-persona)
+- [Dar algo en primera persona](#dar-algo-en-primera-persona)
 - [Relacionado](#relacionado)
 
 <!-- navegacion:fin -->
@@ -215,6 +216,12 @@ Las caras y los botones comparten una sola fila para dejar sitio a la gente.
 ![Mónica de frente y el diálogo arriba, en un móvil vertical](../../capturas/movil/primera-persona-hablando.jpg)
 
 El diálogo va arriba, la persona en medio y el botón para volver a la calle, abajo.
+
+## Dar algo en primera persona
+
+![Unos panfletos arrastrados con el dedo hasta Celia](../../capturas/movil/primera-persona-dar.jpg)
+
+La tarjeta con lo que se lleva queda encima de las caras.
 
 ## Relacionado
 
