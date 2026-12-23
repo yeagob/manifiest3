@@ -5,7 +5,7 @@ const POST=4.6;
 const cop=(id,mode,x,y,o={})=>({id,mode,base:mode,x,y,hx:x,hy:y,ox:x,oy:y,dir:-1,v:0,walk:0,cool:0,t:0,target:null,calm:false,...o});
 export function deploy(s){
   const P=LEVELS[s.level].police,L=LEVELS[s.level],l=s.cops=[];
-  for(let i=0;i<P.flank;i++)l.push(cop('f'+i,'poste',-99,i%2?.42:5.95,{n:i}));
+  for(let i=0;i<P.flank;i++)l.push(cop('f'+i,'poste',-99,(i+(P.lado||0))%2?.42:5.95,{n:i}));
   for(let i=0;i<P.tail;i++)l.push(cop('t'+i,'cola',-99,.9+(i%7)*.75,{n:i}));
   for(let i=0;i<P.reserve;i++)l.push(cop('r'+i,'reserva',P.rx+Math.floor(i/9)*1.05,.75+(i%9)*.6));
   for(let i=0;i<(P.line||0);i++)l.push(cop('c'+i,'linea',L.cordon+Math.floor(i/10)*.95+(i%2)*.2,.75+(i%10)*.54));

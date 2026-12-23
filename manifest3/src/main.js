@@ -89,17 +89,19 @@ function menu(a){
     case 'escape':if(P.modal==='guardada')P.cerrar();else if(P.modal==='intro')menu('introSkip');else if(['options','slots','archive','credits','misiones','compania'].includes(P.modal))volver();break;
   }
 }
+const FALLO=['disuelta','largo'];
 function anotar(bien){
   if(bien&&!propia){const h=store.get('hechas',[]);if(!h.includes(s.level))store.set('hechas',[...h,s.level]);store.set('carry',carryFrom(s));}
   const l=store.get('best',[]);l.push({title:titular(s),score:s.ended.score,people:s.ended.standing,date:new Date().toLocaleDateString('es-ES')});l.sort((a,b)=>b.score-a.score);store.set('best',l.slice(0,12));
 }
 function prensa(){
-  const n=siguiente(),bien=s.ended.kind!=='disuelta';anotar(bien);
+  const n=siguiente(),bien=!FALLO.includes(s.ended.kind);anotar(bien);
   P.abrir(diario(s,camara.imagen,propia?.codigo?boton('sala','Volver con los demás'):(propia?boton('paso','Seguir'):bien&&n?boton('next','Siguiente: '+LEVELS[n].name):bien?boton('asamblea','Esa noche, en la imprenta'):'')+boton('restart','Repetir','','alt')+boton('menu','Portada','','alt')),'diario','wide');
 }
 function terminar(){
-  visto=true;store.set('auto',null);if(propia?.codigo){red??=crearCompania({clave:claveDe()});entrega=red.entregar({codigo:propia.codigo,jornada:propia.jornada,resultado:resumir(s)}).catch(()=>{});}camara.cierra();ojos.cierra(true);P.parar();sonido.suena(s.ended.kind==='disuelta'?'bad':'done');
-  const cierre=!propia&&{gatos:U.gatos,vispera:U.vispera}[s.level];if(cierre&&s.ended.kind!=='disuelta'){anotar(true);P.abrir(cierre(),s.level);return;}
+  visto=true;store.set('auto',null);if(propia?.codigo){red??=crearCompania({clave:claveDe()});entrega=red.entregar({codigo:propia.codigo,jornada:propia.jornada,resultado:resumir(s)}).catch(()=>{});}camara.cierra();ojos.cierra(true);P.parar();sonido.suena(FALLO.includes(s.ended.kind)?'bad':'done');
+  if(s.ended.kind==='largo'){P.abrir(U.largo(),'largo');return;}
+  const cierre=!propia&&{gatos:U.gatos,vispera:U.vispera}[s.level];if(cierre&&s.ended.kind!=='disuelta'){anotar(true);P.abrir(cierre(s),s.level);return;}
   if(candidatas(s,camara.imagen).length)P.abrir(redaccion(s,camara.imagen),'redaccion','wide');else prensa();
 }
 document.addEventListener('input',e=>{const k=e.target.dataset?.o;if(!k)return;opt[k]=e.target.type==='checkbox'?e.target.checked:k==='text'?+e.target.value:e.target.value/100;aplicar();});

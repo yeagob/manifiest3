@@ -23,7 +23,7 @@ export function portaStep(s){
   const antes=s.porta||[],l=[0,1].map(i=>{const p=s.people.find(p=>p.id===antes[i]);return vale(p)&&!mio.includes(p.id)?p:null;});
   if(l[0]&&l[1])return s.porta;
   for(const i of [0,1])if(!l[i]){
-    const [x,y]=puesto(b,i),pega=p=>mio.includes(p.id)?100:who(p.id).tags.includes('cabecera')?0:4;let m=1e9;
+    const [x,y]=puesto(b,i),pega=p=>mio.includes(p.id)?100:p.items.includes('musica')?20:who(p.id).tags.includes('cabecera')?0:4;let m=1e9;
     for(const p of s.people){if(!vale(p)||l.includes(p))continue;const d=Math.hypot(p.x-x,p.y-y)+pega(p);if(d<m){m=d;l[i]=p;}}
     if(l[i]){l[i].pose='';l[i].stay=false;if(!s.porta)[l[i].x,l[i].y]=[l[i].ox,l[i].oy]=[x,y];}
   }

@@ -21,9 +21,9 @@ const CAB=(n,o={})=>B('cabeza','cabeza',n,{named:TODO,...o}),COLA=(n,o={})=>B('c
 const calle=(xs,k='contenedor')=>xs.map((x,i)=>({k:i%4===3?'escombros':k,x,y:.6}));
 const M=(id,name,foco,o)=>({id,name,kicker:'El primer día',foco,auto:true,length:230,start:58,cordon:0,objects:calle([64,84,104,124]),walls:[{x:70,w:6},{x:96,w:6},{x:122,w:6}],police:{flank:16,tail:10,reserve:12,rx:222,vans:[-5,-12],park:[216]},plaza:{x:196,to:226},peds:[20,200,34],calls:[],...o});
 export const LEVELS = {
-  gatos:{id:'gatos',calma:true,tension:0,name:'Cuatro gatos',kicker:'La última vez',group:'Los de siempre',text:'Una mani a la que no vino nadie.',foco:['cabeza'],length:92,start:16,lead:'eli',at:[7,3],cierre:'mision',
+  gatos:{id:'gatos',calma:true,tension:0,name:'Cuatro gatos',kicker:'La última vez',group:'Los de siempre',text:'Una mani a la que no vino nadie.',foco:['cabeza'],length:92,start:16,lead:'eli',at:[7,3],cierre:'mision',parar:{x:64,to:82},canto:14,oyentes:2,centro:'monica',paseo:true,lleva:{eli:['cacerola']},
     blocks:[B('cabeza','cabeza',10,{name:'los de siempre',named:[...TODO,'marcos','vicente','manuel'],juntos:['eli','monica']})],
-    objects:[{k:'contenedor',x:34,y:.7}],walls:[{x:28,w:5}],cordon:0,police:{flank:2,tail:0,reserve:0,rx:84,vans:[],park:[88]},plaza:{x:62,to:80},peds:[0,0,0],calls:[]},
+    objects:[{k:'contenedor',x:34,y:.7}],walls:[{x:28,w:5}],cordon:0,police:{flank:1,lado:1,tail:0,reserve:0,rx:84,vans:[],park:[88]},plaza:{x:62,to:80},peds:[18,80,9],calls:[]},
   vispera:{id:'vispera',calma:true,tension:6,name:'La víspera',kicker:'Prólogo',group:'Eli y su gente',text:'Esta vez ha venido alguien más.',foco:['cabeza','vecindario'],length:86,start:26,lead:'eli',at:[23.5,2.6],cierre:'vispera',
     blocks:[CAB(16,{juntos:['eli','monica','miguel']}),B('vecindario','vecindario',24,{named:['vicente','marcos','manuel','yara'],name:'Vecindario de San Telmo'})],
     objects:[{k:'contenedor',x:16,y:.7}],walls:[{x:40,w:5}],cordon:0,police:{flank:4,tail:0,reserve:4,rx:76,vans:[],park:[80]},plaza:{x:58,to:78},peds:[8,56,9],calls:[]},

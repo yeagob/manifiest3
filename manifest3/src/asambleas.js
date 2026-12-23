@@ -16,11 +16,11 @@ export const ASAMBLEAS={
         listas:['QUÉ FALLÓ','QUÉ HAREMOS'],
         gente:[{id:'monica',x:450,fila:2,silla:true},{id:'eli',x:590,fila:0},{id:'felipe',x:690,fila:2,silla:true},{id:'vicente',x:820,fila:1,silla:true},{id:'carmen',x:940,fila:2,silla:true},{id:'francisco',x:1060,fila:1,silla:true,izquierda:true},{id:'angel',x:1290,fila:0,izquierda:true},{id:'miguel',x:1190,fila:2,silla:true,izquierda:true},{id:'manuel',x:1400,fila:0,izquierda:true},{id:'marcos',x:1510,fila:0,izquierda:true},{id:'yara',x:1380,fila:2,silla:true,izquierda:true,llega:true}],
         charla:[
-          T('eli','Fuimos diez. Quiero saber por qué. Y no me vale que la gente no quiere.',{acota:'Eli ha puesto una silla de más. Dice que es costumbre en el sindicato.'}),
+          T('eli','Salimos diez. Quiero saber por qué. Y no me vale que la gente no quiere.',{acota:'Eli ha puesto una silla de más. Dice que es costumbre en el sindicato.'}),
           T('felipe','Yo me enteré la noche de antes. Con una noche no te cambian ni un turno.',{falla:'Se avisó tarde'}),
           T('monica','El cartel decía la hora y el sitio. No decía para qué.',{falla:'No se dijo para qué'}),
           T('vicente','Y era domingo. En la Casa de la Vila no había nadie. Le gritamos a una persiana.',{falla:'Nadie nos escuchaba'}),
-          ELIGE(['Fue culpa mía. Quise hacerlo deprisa.',T('carmen','La culpa no reúne a nadie, hija. Las tareas, sí.')],['A lo mejor es que la gente ya no se mueve por nada.',T('miguel','A mí me movió que me lo pidieras a la cara.')],['Yo volvería a salir, aunque fuéramos diez.',T('angel','Y yo contigo. Pero prefiero que esta vez alguien se entere.')]),
+          ELIGE(['Fue culpa mía. Quise hacerlo deprisa.',T('carmen','La culpa no reúne a nadie, hija. Las tareas, sí.')],['A lo mejor es que la gente ya no se mueve por nada.',T('miguel','A mí me movió que me lo pidieras a la cara.')],['Yo volvería a salir, aunque saliéramos diez.',T('angel','Y yo contigo. Pero prefiero que esta vez alguien se entere.')]),
           T('felipe','No es que no quieran. Llegas a casa vacío. Lo poco que te queda se lo das a la tele, que para eso la ponen: para que no pienses en el turno.'),
           T('monica','Pues a quien llega vacío no se le puede dejar un papel en el buzón. Hay que llamar a su puerta.',{falla:'No llamamos a las puertas'}),
           T('miguel','Cierran el jueves 21. Queda una semana.',{acota:'Eli pasa a la otra mitad de la pizarra.'}),
