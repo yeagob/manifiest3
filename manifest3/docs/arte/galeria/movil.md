@@ -42,6 +42,7 @@ Estás en: [Documentación de Manifiest](../../INDICE.md) › [Arte](../INDICE.m
 - [A quién llevas en vertical](#a-quién-llevas-en-vertical)
 - [Elegir en primera persona](#elegir-en-primera-persona)
 - [Primera persona en horizontal](#primera-persona-en-horizontal)
+- [Hablar en primera persona](#hablar-en-primera-persona)
 - [Relacionado](#relacionado)
 
 <!-- navegacion:fin -->
@@ -208,6 +209,12 @@ Los botones ocupan todo el ancho y las caras se deslizan con el dedo.
 ![La vista en primera persona en un móvil horizontal](../../capturas/movil/primera-persona-horizontal.jpg)
 
 Las caras y los botones comparten una sola fila para dejar sitio a la gente.
+
+## Hablar en primera persona
+
+![Mónica de frente y el diálogo arriba, en un móvil vertical](../../capturas/movil/primera-persona-hablando.jpg)
+
+El diálogo va arriba, la persona en medio y el botón para volver a la calle, abajo.
 
 ## Relacionado
 

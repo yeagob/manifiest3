@@ -37,6 +37,8 @@ Estás en: [Documentación de Manifiest](../../INDICE.md) › [Arte](../INDICE.m
 - [Elegir misión](#elegir-misión)
 - [Elegir en primera persona](#elegir-en-primera-persona)
 - [Tu grupo en primera persona](#tu-grupo-en-primera-persona)
+- [La gente te mira](#la-gente-te-mira)
+- [Hablar en primera persona](#hablar-en-primera-persona)
 - [Relacionado](#relacionado)
 
 <!-- navegacion:fin -->
@@ -180,6 +182,18 @@ La calle con los ojos de quien se maneja. Lo que no está al alcance queda oscur
 ![Celia elegida entre la batucada, con los botones de hablar, manejar y DNI](../../capturas/interfaz/primera-persona-grupo.jpg)
 
 Con la gente de tu grupo salen también «Manejar» y «DNI».
+
+## La gente te mira
+
+![La batucada entera de frente, mirando a quien se maneja](../../capturas/interfaz/primera-persona-miran.jpg)
+
+Al entrar, el tiempo se para y todo el mundo se gira hacia ti.
+
+## Hablar en primera persona
+
+![Mónica de frente, con el diálogo en la parte de arriba](../../capturas/interfaz/primera-persona-hablando.jpg)
+
+La mani sigue mientras se habla. Solo te mira la persona con quien hablas.
 
 ## Relacionado
 
