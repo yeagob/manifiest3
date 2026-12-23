@@ -44,6 +44,8 @@ Estás en: [Documentación de Manifiest](../../INDICE.md) › [Arte](../INDICE.m
 - [Primera persona en horizontal](#primera-persona-en-horizontal)
 - [Hablar en primera persona](#hablar-en-primera-persona)
 - [Dar algo en primera persona](#dar-algo-en-primera-persona)
+- [Rebuscar en horizontal](#rebuscar-en-horizontal)
+- [Una barricada en vertical](#una-barricada-en-vertical)
 - [Relacionado](#relacionado)
 
 <!-- navegacion:fin -->
@@ -222,6 +224,18 @@ El diálogo va arriba, la persona en medio y el botón para volver a la calle, a
 ![Unos panfletos arrastrados con el dedo hasta Celia](../../capturas/movil/primera-persona-dar.jpg)
 
 La tarjeta con lo que se lleva queda encima de las caras.
+
+## Rebuscar en horizontal
+
+![Empujar y Rebuscar en la fila de botones de un móvil horizontal](../../capturas/movil/rebuscar-horizontal.jpg)
+
+Las dos acciones caben en la fila de siempre.
+
+## Una barricada en vertical
+
+![Un contenedor y una valla frenan a los agentes en un móvil vertical](../../capturas/movil/barricada-vertical.jpg)
+
+El aviso queda sobre los botones y no tapa la barricada.
 
 ## Relacionado
 

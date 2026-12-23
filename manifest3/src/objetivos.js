@@ -10,7 +10,7 @@ export const HACER={
   tambor:{text:'Cambia el ritmo de la batucada',puede:lleva('tambor')},roda:{text:'Abre una roda',puede:es('capoeira')},teatro:{text:'Abre un teatro en la calle',puede:es('teatro')},gigantes:{text:'Haz bailar a un gigante',puede:es('gigante')},
   poema:{text:'Lee un poema',puede:lleva('poema')},discurso:{text:'Da un discurso',puede:lleva('megafono')},musica:{text:'Pon música',puede:lleva('musica')},ovni:{text:'Haz volar el OVNI',puede:lleva('ovni')},
   foto:{text:'Haz fotos',puede:lleva('camara')},directo:{text:'Emite en directo',puede:es('directo')},micro:{text:'Sube al micro del camión',puede:es('camion'),pide:'sindicato'},pitada:{text:'Que piten los coches',pide:'trafico'},
-  bocina:{text:'Toca la bocina',puede:lleva('bocina')},pasar:{text:'Pasa un objeto a alguien'},filas:{text:'Cierra filas',puede:es('orden')},barricada:{text:'Levanta una barricada',puede:es('tapado'),pide:'contenedor'},
+  bocina:{text:'Toca la bocina',puede:lleva('bocina')},pasar:{text:'Pasa un objeto a alguien'},filas:{text:'Cierra filas',puede:es('orden')},barricada:{text:'Levanta una barricada',puede:c=>c.tags.includes('tapado')||c.activism>=70,pide:'contenedor'},
   fuego:{text:'Quema un contenedor',puede:lleva('mechero'),pide:'contenedor'},infiltrado:{text:'Descubre a la persona infiltrada',pide:'infiltrado'},
   escaparate:{text:'Rompe un escaparate',puede:c=>c.activism>=70&&lleva('piedra','pancarta','bandera')(c)},incendio:{text:'Quema un local',puede:c=>c.activism>=70&&lleva('mechero')(c)}
 };

@@ -55,7 +55,7 @@ export const DEEDS={
   pitada:{name:'Que pite un coche',how:'Habla con quien conduce en el atasco.'},clase:{name:'Una clase en la calle',how:'Cualquiera de la escuela pública puede darla.'},teatro:{name:'Teatro en mitad de la calle',how:'El bloque de artistas sabe abrir corro.'},roda:{name:'Una roda de capoeira',how:'Yara y su gente.'},gigantes:{name:'Bailar un gigante',how:'Alguien tiene que ir dentro.'},
   micro:{name:'Hablar desde el camión',how:'Alguien del sindicato, cerca del camión.'},foto:{name:'Hacer una foto',how:'Con el móvil de cualquiera o con la cámara de Lidia.'},directo:{name:'Emitir en directo',how:'Vera sabe cómo.'},sentada:{name:'Una sentada',how:'Grita «¡Sentaos!».'},
   flor:{name:'Dar una flor a un agente',how:'Ángel la compró esta mañana.'},poema:{name:'Leer un poema',how:'Olga lleva un cuaderno.'},ovni:{name:'Hacer volar un OVNI',how:'Es de cartón. Pregunta en el instituto.'},discurso:{name:'Dar un discurso',how:'Con un megáfono.'},musica:{name:'Poner música',how:'Con un radiocasete.'},
-  barricada:{name:'Levantar una barricada',how:'El bloque tapado, junto a un contenedor.'},escaparate:{name:'Romper un escaparate',how:'Con una piedra, o con el palo de una pancarta.'},incendio:{name:'Quemar un local',how:'Con el cristal roto, mechero y líquido.'},fuego:{name:'Quemar un contenedor',how:'Solo quien tiene mucho activismo. Tiene un precio.'},rescate:{name:'Rodear a quien detienen',how:'Con tres personas al lado.'},cuidar:{name:'Levantar a quien cae',how:'Acércate y ayuda.'}
+  barricada:{name:'Levantar una barricada',how:'Empuja dos contenedores o vallas de obra a la calzada, uno junto a otro.'},rebuscar:{name:'Rebuscar en un contenedor',how:'Con la calle revuelta, junto a un contenedor.'},escaparate:{name:'Romper un escaparate',how:'Con una piedra, o con el palo de una pancarta.'},incendio:{name:'Quemar un local',how:'Con el cristal roto, mechero y líquido.'},fuego:{name:'Quemar un contenedor',how:'Solo quien tiene mucho activismo. Tiene un precio.'},rescate:{name:'Rodear a quien detienen',how:'Con tres personas al lado.'},cuidar:{name:'Levantar a quien cae',how:'Acércate y ayuda.'}
 };
 export const LEN=s=>LEVELS[s.level].length;
 export const edge=s=>{const L=LEVELS[s.level];return s.open||!L.cordon?L.length-2:L.cordon-1;};
@@ -73,6 +73,7 @@ export const atHead=(s,p)=>{const b=block(s,'cabeza');return !!p&&b&&p.b==='cabe
 export const separada=s=>{const a=lead(s),b=a&&block(s,a.b);return !!b&&a.ord==='sola'&&(a.x>b.x+4||a.x<b.x-b.len-4);};
 export const haySon=(s,p)=>s.people.some(q=>q.pose==='music'&&gap(q,p)<7)||s.blocks.some(b=>b.on&&b.kind==='batucada'&&b.st!=='sienta'&&p.x<b.x+10&&p.x>b.x-b.len-10)||s.shows.some(q=>q.k==='roda'&&Math.abs(q.x-p.x)<q.r+4);
 export const disturbio=s=>!LEVELS[s.level].calma&&(!!s.charge||s.tension>=45);
+export const puedeAtacar=(s,p)=>!p.kid&&!LEVELS[s.level].calma&&(isActivist(p)||disturbio(s)&&p.activism>=45);
 export const nearTruck=(s,p)=>s.blocks.some(b=>b.on&&b.kind==='sindicato'&&p.x>b.x-b.len-1&&p.x<b.x+2);
 export function voice(s,p){
   let r=5+p.activism*.05+p.valor*.02;if(holds(p,'megafono'))r*=2.3;if(atHead(s,p))r+=7;

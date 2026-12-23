@@ -10,7 +10,7 @@ import {sanearMapa,tramosDe,sinVias,vestir,apartar,sugerirDesvios} from './traza
 export const FORMATO=1;
 export const LIMITES={gente:12000,bloque:[8,120],bloques:130,tramos:6,alternativas:3,equipos:8,objetivos:12,pasos:20,largo:[40,160],objetos:40,muros:16,policia:60,furgones:6,acera:44,canticos:6};
 export const LUGARES={manana:'El mercado',escuelas:'Calle de las Escuelas',avenida:'La avenida',callejon:'Los callejones',cristal:'La sede de Solaria',solar:'El solar',noche:'La calle de noche'};
-export const TIPOS_OBJETO={contenedor:'Contenedor',escombros:'Escombros',puesto:'Puesto de mercado'};
+export const TIPOS_OBJETO={contenedor:'Contenedor',escombros:'Escombros',puesto:'Puesto de mercado',obra:'Valla de obra'};
 export const REPARTO=CAST.map(c=>c.id);
 export const FIJOS=['cabeza','cola','seguidores','portales'];
 const num=(v,a,b,d)=>{const n=Math.round(Number(v));return Number.isFinite(n)?Math.min(b,Math.max(a,n)):d;};

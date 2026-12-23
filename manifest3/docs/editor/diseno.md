@@ -69,7 +69,7 @@ El editor sabe pedir una descripción de las calles y guardarla en `mapa.sitio`.
 | Gente y bloque | Qué bloques hay, en qué orden, con cuánta gente, quién va con nombre propio, qué objetos llevan, si se suman por el camino y la multitud de fondo |
 | Grupos | Los grupos que se pueden llevar, quién empieza en cada uno y sus objetivos en orden |
 | Policía | Agentes a los lados, detrás y en reserva, furgones, cordón, persona infiltrada y tensión inicial |
-| Calle | Contenedores, escombros, puestos, muros para pintar y gente en la acera |
+| Calle | Contenedores, escombros, puestos, vallas de obra, muros para pintar y gente en la acera |
 | Cánticos | Los que se graban con la propia voz, como explica [Cánticos grabados](canticos.md) |
 | Nombre y pancarta | Nombre, presentación y lema |
 
@@ -83,7 +83,7 @@ La mani se reparte en grupos. Cada uno tiene sus bloques, su gente, sus objetos 
 
 - **El mapa y la calle cambian mientras se mueve un deslizador.** La calle se va sola a lo que se está cambiando. También se arrastra, y «Cola», «Cabeza» y «Llegada» saltan a cada sitio.
 - **La vista previa es el juego de verdad**, con el mismo dibujo y la mani parada. No guarda nada ni cuenta como partida.
-- **Contenedores, escombros, puestos y muros** se eligen junto al mapa y se colocan tocando la ruta. Con «Mirar» se arrastran, igual que el punto donde espera un bloque.
+- **Contenedores, escombros, puestos, vallas de obra y muros** se eligen junto al mapa y se colocan tocando la ruta. Con «Mirar» se arrastran, igual que el punto donde espera un bloque.
 - **Todo se guarda solo** en el dispositivo y «Deshacer» recupera los últimos cuarenta cambios. `Ctrl+Z` hace lo mismo.
 - **Probar** arranca la partida. Al terminar, se vuelve a la mani que se estaba editando.
 - **Lo que no puede funcionar no se puede jugar.** Si se pide tocar el tambor y nadie del grupo lo lleva, lo dice antes de empezar.

@@ -26,6 +26,8 @@ export const EVENTOS={
   roda:E('berimbau',.5),
   gigantes:E('tela',.6),
   filas:E('silbato',.4),
+  arrastrar:E('contenedor',.45,{alcance:34}),
+  rebuscar:E('contenedor',.3),
   barricada:E('contenedor',.75,{alcance:40}),
   escaparate:E('lanzar',.4),
   incendio:E('lanzar',.4),
