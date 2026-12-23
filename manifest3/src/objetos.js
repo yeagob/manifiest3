@@ -20,10 +20,12 @@ export const OBJETOS=Object.fromEntries([
   O('mechero','Mechero','reparto','Pequeño y con consecuencias.'),
   O('liquido','Líquido inflamable','reparto','Un fuego prende antes y dura más. También se ve antes.',2),
   O('piedra','Piedras','reparto','Salen de los escombros de la calle.',1),
+  O('palo','Palo','reparto','Una pata de silla que alguien tiró anoche. Aguanta pocos golpes.',3),
+  O('trasto','Botellas y latas','reparto','Salen de los contenedores. Hacen más ruido que daño.',2),
   O('botiquin','Botiquín','reparto','Vendas, suero y agua. Atiende sin tener que cargar con nadie.',4)
 ].map(o=>[o.id,o]));
 export const compartible=k=>OBJETOS[k].kind==='reparto';
-export const PELIGROSOS=['mechero','liquido','piedra','spray'];
+export const PELIGROSOS=['mechero','liquido','piedra','spray','palo','trasto'];
 const FUEGO=['mechero','liquido','piedra'];
 export const DOTACION={
   cabeza:{siempre:[],posibles:{pancarta:3,megafono:2,bandera:3},reparto:.56,nunca:FUEGO,infancia:{},dni:.94},

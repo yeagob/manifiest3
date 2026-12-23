@@ -26,9 +26,9 @@ const si=(k,v,t,ayuda='')=>'<label class="si"><input type="checkbox" data-c="'+k
 const ficha=(a,t,on)=>b(a,esc(t),'ficha'+(on?' on':''));
 const ICONO={
   mirar:'<path d="M6 3l12 9-6 1 4 7-3 1-3-7-4 4z"/>',ruta:'<path d="M5 19c0-7 14-5 14-12" fill="none" stroke-width="2.4"/><circle cx="5" cy="19" r="2.6"/><circle cx="19" cy="6" r="2.6"/>',desvio:'<path d="M4 18h16" fill="none" stroke-width="2.4"/><path d="M5 17c1-12 13-12 14 0" fill="none" stroke-width="2.4" stroke-dasharray="3.4 2.6"/>',
-  contenedor:'<path d="M3 8h18l-2 11H5z"/><path d="M3 5h18v2H3z"/>',escombros:'<path d="M2 20l5-8 4 4 4-8 7 12z"/>',puesto:'<path d="M3 4h18l1 6H2z"/><path d="M4 12v8M20 12v8M4 15h16" fill="none" stroke-width="2"/>',cantico:'<rect x="8.5" y="2" width="7" height="12" rx="3.5"/><path d="M5 11c0 9 14 9 14 0M12 18v4M8 22h8" fill="none" stroke-width="2"/>',muro:'<path d="M2 5h9v4H2zM13 5h9v4h-9zM2 11h5v4H2zM9 11h8v4H9zM19 11h3v4h-3zM2 17h9v4H2zM13 17h9v4h-9z"/>'
+  contenedor:'<path d="M3 8h18l-2 11H5z"/><path d="M3 5h18v2H3z"/>',escombros:'<path d="M2 20l5-8 4 4 4-8 7 12z"/>',puesto:'<path d="M3 4h18l1 6H2z"/><path d="M4 12v8M20 12v8M4 15h16" fill="none" stroke-width="2"/>',obra:'<path d="M2 6h20v4H2zM2 12h20v3H2z"/><path d="M5 4v16M19 4v16" fill="none" stroke-width="2"/>',cantico:'<rect x="8.5" y="2" width="7" height="12" rx="3.5"/><path d="M5 11c0 9 14 9 14 0M12 18v4M8 22h8" fill="none" stroke-width="2"/>',muro:'<path d="M2 5h9v4H2zM13 5h9v4h-9zM2 11h5v4H2zM9 11h8v4H9zM19 11h3v4h-3zM2 17h9v4H2zM13 17h9v4h-9z"/>'
 };
-const HERRAMIENTAS=[['mirar','Mirar'],['ruta','Ruta'],['desvio','Desvío'],['contenedor','Contenedor'],['escombros','Escombros'],['puesto','Puesto'],['muro','Muro']];
+const HERRAMIENTAS=[['mirar','Mirar'],['ruta','Ruta'],['desvio','Desvío'],['contenedor','Contenedor'],['escombros','Escombros'],['puesto','Puesto'],['obra','Valla de obra'],['muro','Muro']];
 const AMBIENTES={manana:'Mercado y vecindario',escuelas:'Escuelas',avenida:'Avenida',callejon:'Callejones',cristal:'Oficinas',solar:'Solar',noche:'De noche'};
 const dibujo=k=>'<svg viewBox="0 0 24 24" aria-hidden="true">'+ICONO[k]+'</svg>';
 const cara=(id,tipo='')=>'<img class="cara" data-cara="'+id+'|'+tipo+'" alt="">';
