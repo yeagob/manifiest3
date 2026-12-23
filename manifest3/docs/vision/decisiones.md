@@ -40,6 +40,8 @@ Lo más reciente va arriba, agrupado por día. Cada fila dice qué se decidió y
 
 | Decisión | Afecta a |
 |---|---|
+| Hay un tráiler hecho con imágenes reales del juego, con guion, narración y una música propia generadas con Gemini, y acabado profesional | [Tráiler](../produccion/trailer.md) |
+| La banda sonora del juego es la música que se pone dentro de la mani. La del tráiler es otra, solo para él | [Tráiler](../produccion/trailer.md), [Músicas](../arte/musicas.md) |
 | Hay una misión para probar cómo se viven los disturbios, «El desalojo»: la policía viene a cerrar la imprenta y el disturbio llega seguro. Se puede aguantar el cordón, ir contra el banco que se queda con el local o sacar a quien tiene miedo, y el final cuenta si la imprenta resiste, cuánta gente vuelve a casa y qué dice la portada | [El desalojo](../historia/misiones/el-desalojo.md) |
 | Hay contenedores durante el recorrido. En un momento dado se sacan de ellos palos y objetos arrojadizos, y se pueden quemar y empujar para hacer barricadas | [Contenedores y vallas de obra](../mundo/mobiliario.md) |
 | En algunas zonas hay vallas de obra que también sirven para hacer barricadas | [Contenedores y vallas de obra](../mundo/mobiliario.md) |
