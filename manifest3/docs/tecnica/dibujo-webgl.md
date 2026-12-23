@@ -54,7 +54,7 @@ Estás en: [Documentación de Manifiest](../INDICE.md) › [Técnica](INDICE.md)
 | `zoom` | De 0.3 a 1.35 |
 | `sobre` | Id de la persona bajo el ratón o el dedo |
 | `limpio` | Sin bocadillos, avisos ni contornos |
-| `giro` | `null`, o la vista de 360 grados: `{id, ang, alto, campo, selfie}`. La [primera persona](../interfaz/primera-persona.md) añade `ojos`, `miran`, `elige`, `mios` y `foco` |
+| `giro` | `null`, o la vista de 360 grados: `{id, ang, alto, campo, selfie}`. La [primera persona](../interfaz/primera-persona.md) añade `ojos`, `miran`, `elige`, `mios` y `foco`, y durante el paneo `x`, `y`, `sube` y `oculta` |
 | `asoma` | De 0 a 1: cuánto se acerca la cámara a quien se maneja antes de pasar a primera persona |
 | `abajo` | Píxeles tapados por los mandos en la parte baja |
 | `calma` | Sin temblores, para quien pide menos movimiento |

@@ -17,7 +17,7 @@ export function crearGiro({G,Z,R,calle,figurar,vehicular,tirado}){
   const hondo=(x,y)=>(x-C.x)*C.c+(y-C.y)*C.s,lado=(x,y)=>(y-C.y)*C.c-(x-C.x)*C.s;
   const X=(r,z)=>C.W/2+C.F*r/z,Y=(h,z)=>C.hor+C.F*(C.alto-h)/z;
   function camara(s,q,w,h,d){
-    const p=get(s,q.id)||get(s,s.ctrl),a=q.ang||0,campo=clamp(q.campo||1.2,.3,2);C.W=w;C.H=h;C.D=d;C.c=Math.cos(a);C.s=Math.sin(a);C.F=w/2/Math.tan(campo/2);C.hor=h/2+C.F*Math.tan(clamp(q.alto||0,-.6,.6));C.alto=OJOS;C.x=p.x;C.y=p.y;
+    const p=get(s,q.id)||get(s,s.ctrl),a=q.ang||0,campo=clamp(q.campo||1.2,.3,2);C.W=w;C.H=h;C.D=d;C.c=Math.cos(a);C.s=Math.sin(a);C.F=w/2/Math.tan(campo/2);C.hor=h/2+C.F*Math.tan(clamp(q.alto||0,-.6,.6));C.alto=OJOS+(q.sube||0);C.x=q.x??p.x;C.y=q.y??p.y;
     if(q.selfie){const r=-.15*w*BRAZO/C.F;C.alto=p.kid?1.15:1.62;C.x=p.x-C.c*BRAZO+C.s*r;C.y=p.y-C.s*BRAZO-C.c*r;}return p;
   }
   function plano(l,c,al=1){
@@ -69,8 +69,8 @@ export function crearGiro({G,Z,R,calle,figurar,vehicular,tirado}){
     }
   }
   function pinta(s,q,t,w,h,d){
-    const yo=camara(s,q,w,h,d),l=[],mete=(o,k,x,y,m=CERCA)=>{let z=hondo(x,y),r=lado(x,y),n=Math.hypot(z,r);if(q.ojos&&(k==='persona'||k==='npc')&&n<HOLGURA&&n>.05){const g=HOLGURA/n;z*=g;r*=g;n=HOLGURA;}if(z<.5||n<m||n>LEJOS||Math.abs(r)*C.F/z>w/2+C.F*3.4/z)return;l.push({o,k,z,n,X:X(r,z),Y:Y(0,z),e:C.F/z});};
-    for(const p of s.people)if(p.role!=='arrested'&&p!==yo)mete(p,'persona',p.x,p.y,q.selfie?2:CERCA);for(const p of s.cops)mete(p,'policia',p.x,p.y,1.3);for(const p of s.npcs)mete(p,'npc',p.x,p.y);
+    const yo=camara(s,q,w,h,d),oculta=q.oculta??yo.id,l=[],mete=(o,k,x,y,m=CERCA)=>{let z=hondo(x,y),r=lado(x,y),n=Math.hypot(z,r);if(q.ojos&&(k==='persona'||k==='npc')&&n<HOLGURA&&n>.05){const g=HOLGURA/n;z*=g;r*=g;n=HOLGURA;}if(z<.5||n<m||n>LEJOS||Math.abs(r)*C.F/z>w/2+C.F*3.4/z)return;l.push({o,k,z,n,X:X(r,z),Y:Y(0,z),e:C.F/z});};
+    for(const p of s.people)if(p.role!=='arrested'&&p.id!==oculta)mete(p,'persona',p.x,p.y,q.selfie?2:CERCA);for(const p of s.cops)mete(p,'policia',p.x,p.y,1.3);for(const p of s.npcs)mete(p,'npc',p.x,p.y);
     for(const o of s.suelo||[])mete(o,'suelo',o.x,o.y);for(const o of s.objects)mete(o,'objeto',o.x,o.y,1.2);for(const o of s.cars)mete(o,'coche',o.x,o.y,2.6);for(const o of s.vans)mete(o,/[02468]$/.test(o.id)?'furgon':'patrulla',o.x,o.y,2.8);
     for(const b of s.blocks)if(b.on&&b.kind==='sindicato')mete(b,'camion',b.x-3.6*b.len/b.full,4.5,2.8);
     const c=portadores(s),tela=i=>{const q=telaEn(c,1-i/TIRAS);return [q.x,q.y];};if(c&&Math.abs(c.lejos.x-C.x)<LEJOS)for(let i=0;i<TIRAS;i++){const m=tela(i+.5),z=hondo(...m);if(z>.4)l.push({k:'lona',i,z});}
@@ -80,7 +80,7 @@ export function crearGiro({G,Z,R,calle,figurar,vehicular,tirado}){
     const marca={flip:false,vista:'',cerco:0,grosor:0},dentro=o=>o.k==='lona'?o.z<4:!!q.foco?.has(o.o.id),orden=q.ojos?[...l.filter(o=>!dentro(o)),null,...l.filter(o=>dentro(o)&&o.o?.id!==q.elige),...l.filter(o=>dentro(o)&&o.o?.id===q.elige)]:l;if(q.ojos)vistos=[];
     for(const o of orden){
       if(!o){if(q.miran)G.cuad([0,0,w,0,w,h,0,h],NEGRO,.38);continue;}
-      const cerca=q.ojos&&o.k!=='lona'&&dentro(o);if(cerca)vistos.push({id:o.o.id,X:o.X,Y:o.Y,k:o.e,z:o.z});marca.cerco=!cerca?0:o.o.id===q.elige?ORO:q.mios.has(o.o.id)?PAPEL:0;marca.grosor=marca.cerco===ORO?5*d:2.6*d;
+      const cerca=q.ojos&&o.k!=='lona'&&dentro(o);if(q.ojos&&(cerca||o.k==='persona'))vistos.push({id:o.o.id,X:o.X,Y:o.Y,k:o.e,z:o.z});marca.cerco=!cerca?0:o.o.id===q.elige?ORO:q.mios.has(o.o.id)?PAPEL:0;marca.grosor=marca.cerco===ORO?5*d:2.6*d;
       if(o.k==='lona'){const p=lona(R,s.lemaTexto||lemaOf(s).text,1.4),a=tela(o.i),b=tela(o.i+1),v={pag:p.pag,v0:p.v0,v1:p.v1,u0:p.u0+(p.u1-p.u0)*o.i/TIRAS,u1:p.u0+(p.u1-p.u0)*(o.i+1)/TIRAS};pared(R.tex,v,a[0],b[0],a[1],b[1],.48,1.46);continue;}
       if(o.k==='objeto'||o.k==='coche'){const m=o.k==='coche'?Z.coche:Z[o.o.k+(o.o.dead||o.o.life<45?'!':'')];if(m)G.pieza(m,o.e,0,0,o.e,o.X,o.Y,BLANCO,1,false);
         if(o.o.fire>0)for(let i=0;i<9;i++){const r=seeded(i*13+(o.o.id||0));G.pieza(Z['llama'+i%4],o.e*(.8+r()*.5),0,0,o.e*(1+r()),o.X+((i/8-.5)*2.2)*o.e,o.Y-.25*o.e,[ROJO,0xd9702f,ORO][i%3],1,false);}continue;}
