@@ -23,5 +23,5 @@ export function vista(d,pon={}){
 export function responder(d,i){
   const r=respuestas(d)[i];if(!r)return null;const [t,a]=r;if(!a)return {sigue:false,efecto:{}};
   const c=conversacion(d.conv),m=marca(c,a);d.nodo=a;d.yo=t;if(!d.dicho.includes(m))d.dicho.push(m);
-  const {cuenta=0,calma=0,valor=0,activa=0}=nodo(c,a);return {sigue:true,efecto:{cuenta,calma,valor,activa}};
+  const {cuenta=0,calma=0,valor=0,activa=0,apoyo=0}=nodo(c,a);return {sigue:true,efecto:{cuenta,calma,valor,activa,apoyo}};
 }

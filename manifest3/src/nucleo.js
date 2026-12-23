@@ -8,6 +8,7 @@ export const Y0=.75;
 export const Y1=5.6;
 export const ALREDEDOR=4;
 export const A_VOCES=6;
+export const CORTE=8;
 export const clamp=(n,a,b)=>Math.min(b,Math.max(a,n));
 export const gap=(a,b)=>Math.hypot(a.x-b.x,(a.y-b.y)*1.1);
 export function rnd(s){s.seed=(s.seed*1664525+1013904223)>>>0;return s.seed/4294967296;}
@@ -20,6 +21,7 @@ export const column=s=>s.blocks.filter(b=>b.on);
 export const total=s=>s.blocks.reduce((n,b)=>n+(b.on?b.n:0),0);
 export const kindOf=b=>KINDS[b.kind];
 export const nameOf=b=>defOf(b.id).name||KINDS[b.kind].name;
+export const hablando=(s,id)=>s.talk?.id===id||s.charla?.id===id;
 export const mid=b=>b.x-b.len/2;
 export const free=p=>p.role==='mani'&&!p.held&&!p.hurt;
 export const able=p=>free(p)&&!p.doubt;
