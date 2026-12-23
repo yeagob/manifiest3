@@ -89,6 +89,10 @@ Para trabajar con Claude, las reglas están en [`CLAUDE.md`](CLAUDE.md) y las sk
 | `Astra-Nivel1`, `Astra-PoC`, `Prototype` | Versiones anteriores, como referencia |
 | `Media Refs` | Vídeos del juego original |
 
+## Licencia
+
+Manifiest es software libre, creado por [Santiago Dopazo](https://github.com/yeagob) y publicado con la [GNU GPL v3](LICENSE). Puedes usarlo, cambiarlo y compartirlo; si distribuyes tu versión, su código tiene que ser abierto y llevar la misma licencia. Los vídeos de `Media Refs` quedan fuera. El detalle está en [Licencia](manifest3/docs/produccion/licencia.md).
+
 ## De dónde viene
 
 Manifiest es el primer videojuego que creó Santiago, hace unos quince años. Lo hizo en Unity y en enero de 2015 publicó su código para que cualquiera pudiera continuarlo. Esta versión lo recrea y conserva a parte de su reparto: Eli, Mónica, Marcos, Vicente, Manuel, Felipe, Francisco y Ángel ya marchaban entonces.
