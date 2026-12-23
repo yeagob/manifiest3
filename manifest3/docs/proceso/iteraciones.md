@@ -160,7 +160,7 @@ El archivo se montó el 22 de diciembre de 2026 a las 13:15. Hasta entonces cada
 - Las láminas de personajes anteriores a las 12:08 y las intermedias entre las 12:08 y las 13:02. Quien las hizo confirma que las borró.
 - Las páginas de la biblia anteriores a las 10:49 solo se conservan reducidas, en hojas de revisión.
 
-Los vídeos y las imágenes del juego original y de los primeros prototipos no se copian aquí. Siguen en `Media Refs`, `Prototype`, `Astra-PoC` y `Astra-Nivel1`.
+Los vídeos y las imágenes del juego original y de los primeros prototipos no se copian aquí. Los vídeos están en YouTube: [primero](https://youtu.be/7WNl2SlQjFE) y [segundo](https://youtu.be/tfZtwnblw9Q). Lo demás sigue en `Prototype`, `Astra-PoC` y `Astra-Nivel1`.
 
 ## Relacionado
 

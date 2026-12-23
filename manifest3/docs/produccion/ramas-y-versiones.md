@@ -41,7 +41,7 @@ La carpeta `D:\Projects\Manifiest 2` se queda siempre en `develop`, porque cambi
 
 ## Qué no se sube
 
-`.gitignore` deja fuera las claves de `manifest3/.env`, las partidas de este ordenador en `manifest3/datos`, lo que se genera al publicar y las compilaciones de prueba. Todo lo demás está en el repositorio, también las versiones anteriores, los vídeos de `Media Refs` y el archivo de imágenes. Ningún archivo supera los 100 MB que admite GitHub.
+`.gitignore` deja fuera las claves de `manifest3/.env`, las partidas de este ordenador en `manifest3/datos`, lo que se genera al publicar, las compilaciones de prueba y `Media Refs`, con los vídeos del juego original. Esos vídeos están en YouTube: [primero](https://youtu.be/7WNl2SlQjFE) y [segundo](https://youtu.be/tfZtwnblw9Q). Todo lo demás está en el repositorio, también las versiones anteriores y el archivo de imágenes. Ningún archivo supera los 100 MB que admite GitHub.
 
 ## Relacionado
 
