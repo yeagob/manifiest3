@@ -1,4 +1,4 @@
-import {azar,entre,filtro,nivela} from './sintesis.js';
+import {azar,entre,filtro,nivela,aire} from './sintesis.js';
 export const SRV=16000;
 export const PASO=.165;
 export const LLANO={alto:1,largo:.86,llama:false,golpes:{pisoton:'x.......x.......',palmas:'....x.......x...'}};
@@ -28,18 +28,18 @@ export function compas(texto,paso=PASO){
   s.forEach((q,i)=>{const fin=i===s.length-1,n=fin?3:q.fuerte?2:1;l.push({...q,t:t*paso,d:n*paso,fin:q.pausa||fin});t+=n+(q.pausa&&!fin?1:0);});
   return {l,dur:Math.max(8,Math.ceil((t+1)/8)*8)*paso};
 }
-export function voz(b,l,{f0=200,garganta=1,desfase=0,a=.5,r=azar(1),salto=3.4,esfuerzo=1,largo=.86,sr=SRV}){
+export function voz(b,l,{f0=200,garganta=1,desfase=0,a=.5,r=azar(1),salto=3.4,esfuerzo=1,largo=.86,apaga=0,sr=SRV}){
   const n=b.length,F=[0,1,2].map(k=>filtro('banda',FORMANTES.a[k]*garganta,[5,8,9][k],sr)),siseo=filtro('agudos',3000,.7,sr),tapa=filtro('graves',1500+2600*esfuerzo,.6,sr);
   const grito=entre(r,.4,2.2),aspero=entre(r,.05,.3)*esfuerzo,suelta=entre(r,1.5,5);let paseo=0,brillo=1;
   const vib=entre(r,4.6,6.2),fase=r()*6,deriva=entre(r,-.35,.35);let par=false,p=r(),amp=0,sop=0,tonoAhora=f0,G=[1,1,1].map((_,k)=>FORMANTES[l[0].de][k]);
-  const ini=Math.round((l[0].t+desfase)*sr),fin=Math.round((l.at(-1).t+l.at(-1).d+desfase+.12)*sr);let k=0;
+  const ini=Math.round((l[0].t+desfase)*sr),fin=Math.round((l.at(-1).t+l.at(-1).d+desfase+.12+apaga)*sr);let k=0;
   for(let i=ini;i<fin;i++){
     if((i-ini)%32===0){
       const t=i/sr-desfase;while(k<l.length-1&&t>=l[k+1].t)k++;const q=l[k],u=(t-q.t)/q.d,dt=t-q.t;
       const va=u>.45?FORMANTES[q.a]:FORMANTES[q.de];for(let j=0;j<3;j++){G[j]+=(va[j]-G[j])*.09;F[j].pon(G[j]*garganta,[5,8,9][j]);}
-      const fuera=dt<0||u>1?0:q.golpe&&dt<.028?0:u>largo?(q.fin||largo<.8?0:.45):q.fuerte?1:.74;amp+=(fuera-amp)*(fuera>amp?.13:.08);
+      const baja=apaga&&q.fin?Math.min(1,Math.max(0,(dt-q.d*.45)/(q.d*.55+apaga))):0,fuera=dt<0||u>1&&!baja?0:baja?(q.fuerte?1:.74)*(.5+.5*Math.cos(Math.PI*baja))*(1-.35*baja):q.golpe&&dt<.028?0:u>largo?(q.fin||largo<.8?0:.45):q.fuerte?1:.74;amp+=(fuera-amp)*(fuera>amp?.13:.08);
       sop+=((q.soplo&&dt>=-.02&&dt<.055?1:q.golpe&&dt>.02&&dt<.04?.8:0)-sop)*.4;
-      paseo+=(r()-.5)*.24-paseo*.03;brillo+=((r()-.5)*.5+1-brillo)*.2;const sem=(q.fuerte?salto:0)-grito*Math.exp(-Math.max(0,dt)/.05)-(q.fin?suelta*Math.max(0,u-.35):0)+deriva+paseo+.12*Math.sin(vib*6.283*t+fase);tonoAhora+=(f0*Math.pow(2,sem/12)-tonoAhora)*.12;
+      paseo+=(r()-.5)*.24-paseo*.03;brillo+=((r()-.5)*.5+1-brillo)*.2;const sem=(q.fuerte?salto:0)-grito*Math.exp(-Math.max(0,dt)/.05)-(q.fin?suelta*Math.max(0,Math.min(1.5,u)-.35):0)+deriva+paseo+.12*Math.sin(vib*6.283*t+fase);tonoAhora+=(f0*Math.pow(2,sem/12)-tonoAhora)*.12;
     }
     const d=tonoAhora/sr;p+=d*(1+(r()-.5)*.09);if(p>=1){p-=1;par=!par;}
     let s=2*p-1;if(p<d){const q=p/d;s-=q+q-q*q-1;}else if(p>1-d){const q=(p-1)/d;s-=q*q+q+q+1;}
@@ -51,11 +51,13 @@ const tandas=l=>{const s=[[]];for(const q of l){s.at(-1).push(q);if(q.fin)s.push
 const REGISTROS=[[128,.98],[176,1.02],[236,1.14],[288,1.18],[150,1],[262,1.16]];
 const garganta=(i,r,alto)=>{const [f,g]=REGISTROS[i%REGISTROS.length];return {f0:f*alto*entre(r,.95,1.06),garganta:g*entre(r,.96,1.05)};};
 export const TALLAS={una:1,unas:3,pocas:5,grupo:12,multitud:24};
+export const COLA=1.3;
+export const AIRE={una:.42,unas:.36,pocas:.26};
 export function cantico(texto,talla='grupo',semilla=1,estilo=LLANO){
-  const {l,dur}=compas(texto),n=TALLAS[talla],r=azar(semilla),b=new Float32Array(Math.round(dur*SRV)),holgura=talla==='una'?0:talla==='multitud'?.065:.04;
-  if(!l.length)return {sr:SRV,datos:b,partes:[]};
-  const partes=[];for(let i=0;i<n;i++){const o={...garganta(i+(talla==='una'?semilla:0),r,1.12*estilo.alto),largo:estilo.largo,desfase:.01+Math.abs(r()+r()-1)*holgura*2,a:entre(r,.45,1),salto:entre(r,1.6,4.6),esfuerzo:entre(r,.75,1.2)};const frases=tandas(l),llama=estilo.llama&&n>1&&frases.length>1;frases.forEach((q,k)=>{if(llama&&k===0&&i)return;partes.push(()=>voz(b,q,{...o,a:llama&&k===0?2.6:o.a,r:azar(semilla*97+i*7+k)}));});}
-  partes.push(()=>nivela(b));return {sr:SRV,datos:b,partes};
+  const {l,dur}=compas(texto),n=TALLAS[talla],r=azar(semilla),suave=AIRE[talla]||0,b=new Float32Array(Math.round((dur+(suave?COLA:0))*SRV)),holgura=talla==='una'?0:talla==='multitud'?.065:.04;
+  if(!l.length)return {sr:SRV,dur,datos:b,partes:[]};
+  const partes=[];for(let i=0;i<n;i++){const o={...garganta(i+(talla==='una'?semilla:0),r,1.12*estilo.alto),largo:estilo.largo,desfase:.01+Math.abs(r()+r()-1)*holgura*2,a:entre(r,.45,1),salto:entre(r,1.6,4.6),esfuerzo:entre(r,.75,1.2)};const alarga=suave?entre(azar(semilla*61+i*19),.16,.5):0,frases=tandas(l),llama=estilo.llama&&n>1&&frases.length>1;frases.forEach((q,k)=>{if(llama&&k===0&&i)return;partes.push(()=>voz(b,q,{...o,a:llama&&k===0?2.6:o.a,apaga:k<frases.length-1?Math.min(.16,alarga):alarga,r:azar(semilla*97+i*7+k)}));});}
+  partes.push(()=>{if(suave)aire(b,SRV,suave);nivela(b);});return {sr:SRV,dur,datos:b,partes};
 }
 export function habla(texto,semilla=1,alto=1){
   const {l}=compas(texto,.098),r=azar(semilla),g=garganta(semilla,r,alto*.92),b=new Float32Array(Math.round((l.length?l.at(-1).t+l.at(-1).d+.2:.1)*SRV));

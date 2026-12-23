@@ -76,7 +76,7 @@ export const RITMOS={
   carga:{escudo:'x...x...x...x...'}
 };
 export const GOLPES={surdo:.85,surdoAgudo:.7,caja:.24,tamborim:.26,ganza:.12,cacerola:.36,palmas:.26,berimbau:.3,escudo:.55};
-export const CALLE={una:.34,unas:.42,pocas:.6,grupo:.8,multitud:.85};
+export const CALLE={una:.34,unas:.42,pocas:.7,grupo:.8,multitud:.85};
 export const ESTILOS={
   marcha:{alto:1,largo:.86,golpes:{pisoton:'x.......x.......',palmas:'....x.......x...'}},
   respuesta:{alto:1,largo:.86,llama:true,golpes:{palmas:'x...x.x.x...x.x.'}},

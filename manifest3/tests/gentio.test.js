@@ -24,6 +24,10 @@ test('la misma grabación da siempre la misma multitud, a compás y sin saturar'
   for(const k of Object.keys(NIVELES)){const a=hace(k),b=hace(k);assert.deepEqual(a.canales[0].slice(9000,9400),b.canales[0].slice(9000,9400),k);for(const c of a.canales)for(const v of c)if(!(Math.abs(v)<=.951))assert.fail(k+' '+v);const n=a.dur/(4*PASO);assert.ok(Math.abs(n-Math.round(n))<1e-9);assert.ok(a.dur>=grabada.datos.length/SRG);}
   assert.notDeepEqual(hace('pocos',5).canales[0].slice(9000,9400),hace('pocos',6).canales[0].slice(9000,9400));assert.equal(largo(grabada),hace('sola').dur);
 });
+test('con pocas voces la grabación deja sonar su cola, y con muchas se repite a compás',()=>{
+  for(const k of ['sola','pocos']){const q=hace(k),n=Math.round(q.dur*SRG),c=q.canales[0];assert.ok(c.length>n+SRG,k);assert.ok(Math.abs(c.at(-1))<.002);const l=trozos(c),m=Math.max(...l);let u=l.length-1;while(l[u]<m*.32)u--;let f=u;while(f<l.length&&l[f]>m*.01)f++;assert.ok((f-u)*.02>=.2,k+' '+(f-u)*.02);}
+  for(const k of ['muchos','todos']){const q=hace(k);assert.equal(q.canales[0].length,Math.round(q.dur*SRG));}
+});
 test('cada nivel suena a más gente que el anterior',()=>{
   const l=Object.keys(NIVELES).map(k=>{const q=hace(k),t=trozos(q.canales[0]).sort((a,b)=>a-b);return {k,rms:fuerza(q.canales[0]),ancho:junto(...q.canales),hueco:t[Math.floor(t.length*.08)]/t.at(-1)};});
   for(let i=1;i<l.length;i++){assert.ok(l[i].rms>l[i-1].rms,l[i].k+' más fuerte');assert.ok(l[i].ancho<l[i-1].ancho-.05,l[i].k+' más abierto');assert.ok(l[i].hueco>l[i-1].hueco,l[i].k+' más continuo '+l[i].hueco);}

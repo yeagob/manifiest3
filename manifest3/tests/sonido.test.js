@@ -64,6 +64,13 @@ test('se oye a quien canta: tres o cuatro al principio y más según se suman',(
   const con=n=>{b.coro=n;return escuchar(s).coros[0]?.talla;};assert.deepEqual([0,1,3,4,6,10].map(con),[undefined,'una','unas','unas','pocas','grupo']);assert.equal(tallaDe(900),'multitud');
   s.cancion={k:'plaza',ch:b.chant,t:0,dur:12};assert.deepEqual([3,6,8,10].map(n=>{b.coro=n;return parteDe(escuchar(s).parte);}),['unas','pocas','grupo','multitud']);delete b.coro;assert.equal(escuchar(s).parte,1);
 });
+const caida=(d,sr)=>{const k=Math.round(sr*.02),l=[];for(let i=0;i+k<=d.length;i+=k){let e=0;for(let j=i;j<i+k;j++)e+=d[j]*d[j];l.push(10*Math.log10(e/k+1e-9));}const m=Math.max(...l);let u=l.length-1;while(l[u]<=m-10)u--;let f=u;while(f<l.length&&l[f]>m-40)f++;return (f-u)*.02;};
+test('con una o pocas voces el final se apaga despacio y no se corta',()=>{
+  for(const texto of ['¡LA IMPRENTA NO SE CIERRA!',...KINDS.cabeza.chants])for(const talla of ['una','unas','pocas']){
+    const c=cantico(texto,talla,7,ESTILOS[estiloDe(texto)]);for(const p of c.partes)p();assert.ok(c.datos.every(Number.isFinite)&&nivel(c.datos).pico<=.9);assert.ok(caida(c.datos,c.sr)>=.3,texto+' '+talla+' '+caida(c.datos,c.sr));assert.equal(c.dur,compas(texto).dur);assert.ok(c.datos.length/c.sr>c.dur+1&&Math.abs(c.datos.at(-1))<.002);
+  }
+  const c=cantico('¡SE NOS OYE!','grupo');assert.ok(Math.abs(c.datos.length/c.sr-c.dur)<1e-3);
+});
 test('hablar con alguien aleja la calle y al acabar vuelve',()=>{
   const s=newGame('gatos');assert.equal(escuchar(s).charla,false);s.charla={id:'monica'};assert.equal(escuchar(s).charla,true);s.charla=null;assert.equal(escuchar(s).charla,false);
 });

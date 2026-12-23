@@ -18,6 +18,7 @@ Estás en: [Documentación de Manifiest](../INDICE.md) › [Arte](INDICE.md)
 - [Las voces](#las-voces)
   - [Estilos](#estilos)
   - [Tamaños](#tamaños)
+  - [El final de la frase](#el-final-de-la-frase)
 - [Los cánticos de la plaza](#los-cánticos-de-la-plaza)
 - [La cacerolada](#la-cacerolada)
 - [Cómo se conecta](#cómo-se-conecta)
@@ -60,6 +61,12 @@ Para que una consigna se distinga de otra, cada una tiene un estilo. `estiloDe`,
 ### Tamaños
 
 Hay cinco: 1, 3, 5, 12 y 24 voces. Dependen de cuánta gente canta en el bloque, `b.coro`, no de cuánta hay: al principio se oye a tres o cuatro personas y el coro crece según se animan. En los cánticos de la plaza el tamaño depende de qué parte de la mani canta, y quien no canta tampoco da palmas ni aplaude. Todas las consignas van al mismo compás que la batucada.
+
+### El final de la frase
+
+Con mucha gente, unas voces tapan el final de otras. Con una, 3 o 5 no, y se notaba un corte. Por eso en esos tamaños cada voz alarga la última sílaba y la apaga poco a poco, cada una en un momento distinto, y se añade el eco de una calle entre fachadas. Cuanta menos gente canta, más eco.
+
+Esa cola dura hasta 1,3 segundos y suena por encima de lo que venga después, así que el compás no cambia. La hacen `apaga`, `COLA` y `AIRE`, en `src/coro.js`, y `aire`, en `src/sintesis.js`. Los [cánticos grabados](../editor/canticos.md) la usan cuando cantan una persona o unas pocas.
 
 En una mani creada, una consigna puede sonar con la voz de quien juega, multiplicada. Es lo que explica [Cánticos grabados](../editor/canticos.md). Esas consignas no llevan los golpes de su estilo, porque el ritmo es el de la grabación.
 
