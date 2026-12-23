@@ -25,6 +25,7 @@ export function ruido(b,r,{t=0,dur=.2,a=.5,f=2000,hasta=f,q=.8,tipo='banda',ataq
 }
 export function golpe(b,r,{t=0,modos,a=.5,suelto=.02}){for(const [f,v,d] of modos)tono(b,{t,dur:d,f:f*entre(r,1-suelto,1+suelto),a:a*v,caida:6,ataque:.0008});}
 export function nivela(b,pico=.89){let m=0;for(let i=0;i<b.length;i++)m=Math.max(m,Math.abs(b[i]));if(m)for(let i=0;i<b.length;i++)b[i]*=pico/m;return b;}
+export function iguala(b,db,n=b.length){let m=0,e=0;for(const v of b){m=Math.max(m,Math.abs(v));e+=v*v;}const g=m?Math.min(.95/m,Math.pow(10,db/20)/Math.sqrt(e/n)):0;for(let i=0;i<b.length;i++)b[i]*=g;return b;}
 const pieza=(dur,f,variantes=1)=>({dur,variantes,hacer:r=>{const b=lienzo(dur);f(b,r);return nivela(b);}});
 const notas=(l,paso,dur,onda='triangulo')=>b=>l.forEach((f,i)=>{tono(b,{t:i*paso,dur,f,a:.5,onda,caida:5});tono(b,{t:i*paso,dur:dur*.6,f:f*2.01,a:.12,caida:7});});
 const tipo=(b,r,t,a=.6)=>{ruido(b,r,{t,dur:.03,a,f:2600,q:1.2});tono(b,{t,dur:.06,f:190,hasta:120,a:a*.7,caida:5});};
