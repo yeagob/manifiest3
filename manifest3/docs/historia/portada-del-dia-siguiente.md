@@ -2,7 +2,7 @@
 titulo: Portada del día siguiente
 resumen: Cómo se elige la foto real de la portada, de dónde salen el titular y el texto, y qué consecuencias tiene.
 estado: hecho
-actualizado: 2026-12-22
+actualizado: 2026-12-23
 codigo: [src/portada.js]
 skills: [ampliar-prensa]
 ---
@@ -33,7 +33,7 @@ Se muestran todas las que se guardan, también las de compañeros, de mejor a pe
 | Parte | Sale de |
 |---|---|
 | Foto | La elegida |
-| Titular | El asunto de la foto. Si la mani acabó mal, el titular lo decide ese final |
+| Titular | El asunto de la foto. Si la mani acabó mal, el titular lo decide ese final. [El desalojo](misiones/el-desalojo.md) tiene los suyos |
 | Pie | Qué se ve, quién la firma y qué personas con nombre salen |
 | Texto | Cómo terminó la misión y lo que pasó: quién se sumó, cómo se abrió el cordón, murales, incendios, detenciones |
 | Cifras | Las cuentas de la partida |

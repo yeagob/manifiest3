@@ -109,3 +109,4 @@ kbd{font:700 .78em Arial,sans-serif;background:var(--ink);color:var(--cream);pad
 #hud .senalado{outline:4px solid var(--gold);outline-offset:-4px;animation:senalado .7s steps(1) infinite}#hud #acciones .senalado,#hud #pedir .senalado{background:var(--gold);color:var(--ink)}@keyframes senalado{0%,100%{rotate:0deg}50%{rotate:-1.6deg}}
 .sin-mapa #mapa,.sin-ritmo #ritmo,.sin-objetos .lleva,.sin-medidas #yo .stats,.sin-gente #yo .gente,.sin-volver .volver{display:none}.sin-mapa #sistema{top:calc(var(--st) + var(--m) + var(--tela))}
 @media(prefers-reduced-motion:reduce){#senal svg,#hud .senalado,#acciones .ya,#objetivo.destaca,#modal.responde{animation:none}}
+.frentes{list-style:none;margin:8px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,auto);gap:2px 10px;font-size:.7em;line-height:1.2}.frentes b{display:block;font-size:1.3em;white-space:nowrap}.frentes .mal b{color:var(--red)}.frentes .bien b{color:#2f6a4c}

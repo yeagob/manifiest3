@@ -70,5 +70,6 @@ export function fate(s,p){
   if(st.arrested.includes(id))return s.legal?'Salió esa misma noche, con asistencia legal.':'Ha pasado la noche en comisaría.';
   if(st.hurt.includes(id))return st.helped.includes(id)?'Alguien le acompañó a casa.':'Volvió a casa sin ayuda.';
   if(st.left.includes(id))return 'Se fue antes de llegar. Ha escrito para preguntar.';
+  if(s.desalojo?.salvadas.includes(id))return 'Salió de allí del brazo de alguien.';
   if(p.faced)return 'Se quedó hasta el final, con su miedo al lado.';return isActivist(p)?'Ya pregunta por la próxima.':'Estuvo hasta el final.';
 }

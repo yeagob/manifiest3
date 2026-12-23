@@ -1,7 +1,7 @@
 import {LEVELS} from './levels.js';
 import {rnd,clamp,gap,get,block,column,log,bump,able,holds,LEN,suena} from './nucleo.js';
 import {soltar} from './inventario.js';
-const POST=4.6;
+const POST=4.6,AGUANTE=.88;
 const cop=(id,mode,x,y,o={})=>({id,mode,base:mode,x,y,hx:x,hy:y,ox:x,oy:y,dir:-1,v:0,walk:0,cool:0,t:0,target:null,calm:false,...o});
 export function deploy(s){
   const P=LEVELS[s.level].police,L=LEVELS[s.level],l=s.cops=[];
@@ -43,9 +43,9 @@ export function openLine(s,how){
   s.pace=1;const f=s.npcs.find(n=>n.id==='ferrer');if(f){f.tx=f.x+2;f.ty=.6;}
   log(s,how==='fuerza'?'El cordón se rompe a empujones.':how==='sentada'?'Nadie se mueve. El cordón se abre.':'La fila se abre en silencio.','goal');
 }
-export function startCharge(s,dur=13,scripted=false){
+export function startCharge(s,dur=13,scripted=false,{x=scripted?block(s,'cabeza').x:s.eye,n=scripted?16:12}={}){
   if(s.charge)return;
-  const at=clamp(scripted?block(s,'cabeza').x:s.eye,-900,LEN(s)),l=s.cops.filter(c=>c.base!=='linea').sort((a,b)=>Math.abs(a.x-at)-Math.abs(b.x-at)).slice(0,scripted?16:12);
+  const at=clamp(x,-900,LEN(s)),l=s.cops.filter(c=>c.base!=='linea').sort((a,b)=>Math.abs(a.x-at)-Math.abs(b.x-at)).slice(0,n);
   l.forEach((c,i)=>{if(Math.abs(c.x-at)>19){c.x=c.ox=at+17+(i%4);c.y=c.oy=.8+(i%9)*.55;}c.mode='carga';c.target=null;c.t=0;c.calm=false;});
   s.charge={t:0,dur,scripted,sat:0,x:at};s.flags.charge=true;suena(s,'shield',at+6);log(s,'¡Carga policial!','bad');
 }
@@ -83,7 +83,7 @@ export function copsStep(s,dt,near){
       else {
         const sit=block(s,b.b)?.st==='sienta'&&b.ord==='fila',d=gap(b,c);
         if(d>(sit?1.5:.8))walkTo(c,b.x,b.y,s.charge.scripted?2.6:3.2,dt);
-        else if(!sit&&!c.cool){c.cool=5.5;if(b.jump||rnd(s)<.58)b.fear=clamp(b.fear+16,0,100);else wound(s,b);}
+        else if(!sit&&!c.cool){c.cool=5.5;if(b.jump||rnd(s)<(s.desalojo?b.doubt>0?0:AGUANTE:.58))b.fear=clamp(b.fear+16,0,100);else wound(s,b);}
       }
     }
     c.x=Math.min(c.x,LEN(s)+8);c.y=clamp(c.y,.3,6.1);pace(c,dt);

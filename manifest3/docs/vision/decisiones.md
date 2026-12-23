@@ -40,6 +40,7 @@ Lo más reciente va arriba, agrupado por día. Cada fila dice qué se decidió y
 
 | Decisión | Afecta a |
 |---|---|
+| Hay una misión para probar cómo se viven los disturbios, «El desalojo»: la policía viene a cerrar la imprenta y el disturbio llega seguro. Se puede aguantar el cordón, ir contra el banco que se queda con el local o sacar a quien tiene miedo, y el final cuenta si la imprenta resiste, cuánta gente vuelve a casa y qué dice la portada | [El desalojo](../historia/misiones/el-desalojo.md) |
 | Los cánticos no pueden ser música generada: se sintetizan como voces abstractas | [Sonido](../arte/sonido.md) |
 | Los cánticos sintetizados sirven de momento como gente coreando. No son los definitivos | [Sonido](../arte/sonido.md) |
 | La capa de sonido se queda como está en esta etapa | [Sonido](../arte/sonido.md) |

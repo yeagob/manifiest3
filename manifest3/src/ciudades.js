@@ -8,6 +8,7 @@ export const MAPAS={
   papel:{ciudad:'valencia',puntos:[[-431,-217],[-46,-380],[420,-466]],largo:230},
   compas:{ciudad:'valencia',puntos:[[-177,357],[85,317],[540,-148],[420,-466]],largo:230},
   cordon:{ciudad:'valencia',puntos:[[230,150],[540,-148],[420,-466]],largo:142},
+  desalojo:{ciudad:'valencia',puntos:[[-431,-217],[230,150],[420,-466]],largo:142},
   leccion:{ciudad:'valencia',puntos:[[-431,281],[-177,357],[-96,45],[300,-60],[540,-148],[420,-466]],largo:230},
   corro:{ciudad:'valencia',puntos:[[-96,45],[300,-60],[540,-148],[420,-466]],largo:230},
   cuidar:{ciudad:'valencia',puntos:[[-700,-100],[-431,-217],[-46,-380],[420,-466]],largo:230},

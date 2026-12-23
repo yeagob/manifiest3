@@ -2,7 +2,7 @@
 titulo: Táctica policial
 resumen: Dónde se coloca la policía, cuándo persigue, detiene, corta la mani o carga, y cómo se evita cada cosa.
 estado: hecho
-actualizado: 2026-12-22
+actualizado: 2026-12-23
 codigo: [src/policia.js]
 skills: [ampliar-policia]
 ---
@@ -37,7 +37,7 @@ La policía acompaña la mani por los lados y por detrás. Lo que hace depende s
 
 - **Persecución y detención.** Un agente que ve a alguien pintar o quemar puede ir a por esa persona. Si la alcanza, hay siete segundos para rodearla entre tres. Con DNI y poca tensión, la primera vez la identifica y la suelta.
 - **Corte.** Si queda un hueco grande y nadie lo cierra, los agentes se meten en medio. Se deshace gritando «¡Vamos!» desde el bloque de atrás o cerrando filas.
-- **Carga.** Llega cuando la tensión se dispara. Quien está de pie puede caer; quien está sentado queda protegido. Una sentada grande la detiene.
+- **Carga.** Llega cuando la tensión se dispara. Quien está de pie puede caer; quien está sentado queda protegido. Una sentada grande la detiene. En [El desalojo](../historia/misiones/el-desalojo.md) hay cuatro seguidas contra una puerta, y entre una y otra los agentes van a por quien se ha quedado en blanco o sentado.
 
 ## Cómo se abre el cordón
 

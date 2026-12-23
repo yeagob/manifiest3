@@ -42,6 +42,7 @@ Cantar es la acción principal: va siempre la primera. Detrás salen como mucho 
 | Barricada | Bloque tapado, tres personas y un contenedor | Impide que los furgones corten la cola |
 | Fuego, piedra | Quien tiene mechero y mucho activismo, o una piedra | Se ve lejos, sube la tensión y cuesta apoyo del barrio |
 | Romper o quemar un local | Sobre todo en los disturbios, junto a [un local](../mundo/locales.md) | Depende de [qué local sea](../mundo/locales.md) |
+| Sacar de aquí | Cualquier persona adulta junto a alguien con miedo, en [El desalojo](../historia/misiones/el-desalojo.md) | Esa persona te sigue hasta la salida y vuelve a casa |
 | Empujar el cordón | Seis activistas juntos | Lo rompe por la fuerza |
 
 En las misiones donde no se maneja la cabecera, si nadie detiene el tráfico al cabo de un rato, lo hace la propia cabecera.

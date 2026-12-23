@@ -8,6 +8,13 @@ const G=(raton,dedo,senala=[],quien=null)=>({raton,dedo,senala,quien});
 const VAMOS=G('Pulsa «Pedir» y elige «¡Vamos!».','Toca «Pedir» y elige «¡Vamos!».',['pedir','grito:vamos']);
 const PARAD=G('Pulsa «¡Parad!» antes de pasaros de la plaza.','Toca «¡Parad!» antes de pasaros de la plaza.',['pedir','grito:parad']);
 const CONSIGNA=G('Pulsa «Pedir» y elige una consigna. Repite la misma hasta que la cante toda la mani.','Toca «Pedir» y elige una consigna. Repite la misma hasta que la cante toda la mani.',['pedir','grito:consigna']);
+const ELIGE={
+  escolta:G('Te sigue alguien con miedo. La salida está calle atrás, a la izquierda.','Te sigue alguien con miedo. La salida está calle atrás, a la izquierda.'),
+  carga:G('Con tu gente delante, la puerta aguanta más. Romper el banco aleja a media fila.','Con tu gente delante, la puerta aguanta más. Romper el banco aleja a media fila.'),
+  respiro:G('Levanta a quien ha caído y acompaña a la salida a quien tiene miedo antes de que vuelvan.','Levanta a quien ha caído y acompaña a la salida a quien tiene miedo antes de que vuelvan.'),
+  retirada:G('Se marchan. Mira quién queda en el suelo.','Se marchan. Mira quién queda en el suelo.'),
+  cae:G('Han entrado en la imprenta.','Han entrado en la imprenta.')
+};
 export const GUIAS={
   gatos:{
     andar:G('Pulsa en el suelo, junto a Mónica. También se camina con A, D, W y S.','Toca el suelo, junto a Mónica.',[],()=>'monica'),
@@ -38,6 +45,10 @@ export const GUIAS={
     tambor:G('Maneja a alguien con tambor y pulsa «Cambiar el ritmo».','Maneja a alguien con tambor y toca «Cambiar el ritmo».',['hacer:tambor'],lleva('tambor')),
     roda:G('Yara y su gente saben abrir una roda. El bloque se detiene mientras dura.','Yara y su gente saben abrir una roda. El bloque se detiene mientras dura.',['hacer:roda'],sabe('capoeira')),
     mitad:CONSIGNA
+  },
+  desalojo:{
+    reunir:G('Pulsa «Pedir» y elige «Venid conmigo». Podéis quedaros en la puerta, ir contra el banco o sacar a quien tiene miedo.','Toca «Pedir» y elige «Venid conmigo». Podéis quedaros en la puerta, ir contra el banco o sacar a quien tiene miedo.',['pedir','gente:venid']),
+    ...Object.fromEntries([1,2,3,4].map(n=>['puerta'+n,s=>s.people.some(p=>p.fuera)?ELIGE.escolta:ELIGE[s.desalojo.fase]||ELIGE.carga]))
   },
   cordon:{
     micro:G('Maneja a alguien del sindicato, acércate al camión y pulsa «Subir al micro».','Maneja a alguien del sindicato, acércate al camión y toca «Subir al micro».',['hacer:micro'],sabe('camion')),
