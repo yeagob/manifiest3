@@ -134,6 +134,7 @@ Santiago jugó la primera mani y probó el editor. En la mani encontró problema
 | Los ojos y las bocas son de muchos colores, como el resto | [Personajes](../arte/personajes/INDICE.md) |
 | Los edificios gustan mucho como están | [Edificios](../arte/ciudad/edificios.md) |
 | Se rehace toda la capa de sonido, con un diseño sonoro de verdad: ambiente de muchedumbre, cánticos con voces abstractas, efectos sintetizados y música | [Técnica](../tecnica/INDICE.md) |
+| La banda sonora del juego es la música que se pone dentro de la mani: varias canciones, generadas con Gemini | [Músicas](../arte/musicas.md) |
 | Gemini se usa para la música, no para los cánticos. Los cánticos abstractos se sintetizan | [Técnica](../tecnica/INDICE.md) |
 | Hay un sistema de sonido, quizá por eventos, que conecta sonidos, músicas y volúmenes, y una skill para añadirlos siempre igual | [Técnica](../tecnica/INDICE.md) |
 
