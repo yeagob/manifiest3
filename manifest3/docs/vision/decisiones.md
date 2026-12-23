@@ -194,7 +194,6 @@ Santiago jugó la primera mani y probó el editor. En la mani encontró problema
 | Cada misión se centra en un grupo concreto y distinto. El foco está en lo pequeño, no en toda la mani | [Misiones](../historia/misiones/INDICE.md) |
 | Lo demás se desbloquea poco a poco. Solo al final se maneja una mani gigante, tipo 15M | [Misiones](../historia/misiones/INDICE.md) |
 | La manifestación del 11N en Santa Maria de Palautordera será una de las primeras misiones. Santiago dará la ruta y los detalles | [11N en Santa Maria de Palautordera](../historia/misiones/once-n-palautordera.md) |
-| La primera partida es una mani pequeñita, de unas 10 personas, a la que no viene nadie. Se hace el recorrido y sirve de tutorial para aprender el manejo, porque lo que hay ahora es muy difícil | [Misiones](../historia/misiones/INDICE.md) |
 | Hay que replantear toda la progresión. Ahora toca reducir y hacer una progresión pequeña que permita entender cómo funciona el juego y mejorar los sistemas | [Misiones](../historia/misiones/INDICE.md) |
 | Los niveles concretos quedan para más adelante | [Misiones](../historia/misiones/INDICE.md) |
 
@@ -222,7 +221,6 @@ Santiago jugó la primera mani y probó el editor. En la mani encontró problema
 | El multijugador es asíncrono y se apoya exclusivamente en una base de datos | [Multijugador](../multijugador/INDICE.md), [API](../tecnica/api-del-multijugador.md) |
 | Se despliega en Vercel, siempre en capas gratuitas, tanto de Vercel como de la base de datos | [Base de datos](../tecnica/base-de-datos.md) |
 | Prefiere guardar la base de datos en el propio Vercel si se puede; si no, se buscan alternativas | [Base de datos](../tecnica/base-de-datos.md) |
-| La base de datos es Turso | [Base de datos](../tecnica/base-de-datos.md) |
 | La base de datos es Turso | [Base de datos](../tecnica/base-de-datos.md) |
 | Hay perfil de usuario y un fuerte componente social | [Multijugador](../multijugador/INDICE.md) |
 | Hay un editor para crear manifestaciones y campañas a medida, que se pueden jugar en multijugador | [Editor](../editor/INDICE.md) |
