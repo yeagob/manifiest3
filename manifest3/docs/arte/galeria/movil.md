@@ -2,7 +2,7 @@
 titulo: Capturas de móvil
 resumen: Capturas del juego en la pantalla de un móvil.
 estado: en-curso
-actualizado: 2026-12-22
+actualizado: 2026-12-23
 codigo: []
 skills: []
 ---
@@ -54,7 +54,7 @@ La misma ficha en una pantalla de 390 píxeles de ancho.
 
 ## Pistas en vertical
 
-![Conversación con dos pistas de tres en un móvil](../../capturas/movil/infiltrado.jpg)
+![Conversación con tres pistas de tres en un móvil](../../capturas/movil/infiltrado-charla.jpg)
 
 La charla con la persona infiltrada, con dos pistas reunidas.
 
@@ -164,13 +164,13 @@ La misma misión con el móvil tumbado.
 
 ## Una conversación en vertical
 
-![Mónica habla en la parte baja de un móvil en vertical](../../capturas/movil/conversacion-vertical.jpg)
+![Mónica habla en la parte alta de un móvil en vertical](../../capturas/movil/charla-vertical.jpg)
 
-La calle sigue viéndose arriba y las respuestas quedan junto al pulgar.
+El panel ocupa el sitio del objetivo y del mapa, y la mani se ve entera debajo.
 
 ## Una conversación en horizontal
 
-![La misma conversación con el móvil tumbado](../../capturas/movil/conversacion-horizontal.jpg)
+![La misma conversación con el móvil tumbado](../../capturas/movil/charla-horizontal.jpg)
 
 Las respuestas van en columnas para que quepa todo.
 

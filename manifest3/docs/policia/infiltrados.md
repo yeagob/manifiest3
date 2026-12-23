@@ -2,7 +2,7 @@
 titulo: Infiltrados
 resumen: Cómo se esconde un agente en un bloque, qué pistas deja, cuándo se le puede señalar y qué cuesta equivocarse.
 estado: en-curso
-actualizado: 2026-12-22
+actualizado: 2026-12-23
 codigo: [src/infiltrado.js]
 skills: [ampliar-infiltrados]
 ---
@@ -72,7 +72,7 @@ Con tres pistas, se quita la capucha y se va hacia los furgones. Baja la tensió
 
 Sin las tres pistas el bloque no te sigue. Baja el ambiente, la persona se enfada durante un minuto y, si es inocente, pasa miedo. Repetir el error también sube la tensión. La respuesta es la misma acierte o no, para que señalar al azar no sirva de prueba.
 
-![Conversación con tres pistas reunidas](../capturas/policia/infiltrado-pistas.jpg)
+![Conversación con tres pistas reunidas, con la mani andando debajo](../capturas/policia/infiltrado-charla.jpg)
 
 ## Datos para la pantalla
 
