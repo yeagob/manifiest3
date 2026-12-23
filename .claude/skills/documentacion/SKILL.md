@@ -43,6 +43,7 @@ Es lo normal que varias sesiones documenten al mismo tiempo. Las órdenes se esp
 2. **Elige el sitio** con la tabla de abajo.
 3. **Escribe** siguiendo las reglas del documento.
 4. **Apunta la decisión** en `vision/decisiones.md` si Santiago ha elegido o descartado algo.
+   Si lo deja para más adelante, va en `vision/futuras-versiones.md`.
 5. **Actualiza lo afectado.** Busca en el árbol el nombre de lo que has cambiado. Dos documentos que se contradicen son un error.
 6. Ejecuta `indices` y después `comprobar`, con tus rutas. Corrige todos los errores. Lee los avisos: señalan código que ha cambiado después que su documento.
 
@@ -50,7 +51,7 @@ Es lo normal que varias sesiones documenten al mismo tiempo. Las órdenes se esp
 
 | Lo que has definido | Carpeta |
 |---|---|
-| Principios, decisiones de Santiago, palabras propias del juego | `vision` |
+| Principios, decisiones de Santiago, ideas para más adelante, palabras propias del juego | `vision` |
 | Zonas, bloques, consignas y comportamiento de la mani como conjunto; investigación sobre manifestaciones | `manifestacion` |
 | Quién es alguien: reparto, grupos, rasgos, miedos, motivos, oficios | `personas` |
 | Lo que alguien puede hacer: acciones, gritos, condiciones y efectos | `acciones` |
