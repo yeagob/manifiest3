@@ -3,9 +3,9 @@ import {PASO,COLA,AIRE} from './coro.js';
 export const SRG=24000;
 export const TOPE=10;
 export const NIVELES={
-  pocos:{name:'Unos pocos',voces:4,tono:2.4,retraso:.05,baile:.022,lejos:.15,forzado:1.5,abre:.35,masa:0,nivel:-18},
-  muchos:{name:'Muchos',voces:14,tono:4,retraso:.11,baile:.034,lejos:.45,forzado:2.2,abre:.7,masa:0,eco:.22,nivel:-17.5},
-  todos:{name:'Todos',voces:22,tono:5,retraso:.17,baile:.045,lejos:.7,forzado:3,abre:1,masa:4,eco:.38,nivel:-13}
+  pocos:{name:'Unos pocos',voces:4,tono:3.4,retraso:.11,baile:.036,lejos:.15,forzado:1.5,abre:.35,masa:0,nivel:-18},
+  muchos:{name:'Muchos',voces:14,tono:5,retraso:.18,baile:.05,lejos:.45,forzado:2.2,abre:.7,masa:0,eco:.22,nivel:-17.5},
+  todos:{name:'Todos',voces:22,tono:6,retraso:.25,baile:.062,lejos:.7,forzado:3,abre:1,masa:4,eco:.38,nivel:-13}
 };
 const ECOS=[[.023,.8],[.041,-.65],[.067,.55],[.098,-.45],[.139,.36],[.187,-.28],[.241,.2]];
 const ajusta=(l,db,n=l[0].length)=>{let m=0,e=0;for(const s of l)for(const v of s){m=Math.max(m,Math.abs(v));e+=v*v;}if(!m)return;const g=Math.min(.95/m,Math.pow(10,db/20)/Math.sqrt(e/l.length/n));for(const s of l)for(let i=0;i<s.length;i++)s[i]*=g;};
@@ -51,7 +51,7 @@ export function gentio(grabada,nivel='todos',semilla=1){
   if(!q){partes.push(()=>{const m=Math.min(n,datos.length),borde=.14*sr;for(let i=0;i<m;i++)L[i]=R[i]=Math.tanh(datos[i]*1.3)*Math.min(1,(m-i)/borde);aire(L,sr,AIRE.una);aire(R,sr,AIRE.una,1);ajusta([L,R],-13.5,n);});return {sr,dur,canales:[L,R],partes};}
   const r=azar(semilla*131+q.voces),cerca=[new Float32Array(n+cola),new Float32Array(n+cola)];
   for(let i=0;i<q.voces;i++){
-    const u=(i+.5)/q.voces,lejos=i<3?0:q.lejos*r(),primera=i===0,o={r:azar(semilla*977+i*53+q.voces),tono:primera?0:((i*7)%q.voces/(q.voces-1)*2-1)*q.tono+entre(r,-.35,.35),retraso:primera?.012:.004+q.retraso*Math.abs(r()+r()-1)*1.5+lejos*.05,baile:q.baile,volumen:entre(r,.6,1)*(1-lejos*.55),pan:(i%2?1:-1)*q.abre*u,brillo:entre(r,5200,8600)*(1-lejos*.6),forzado:q.forzado*entre(r,.7,1.3),respira:primera?.1:.45};
+    const u=(i+.5)/q.voces,lejos=i<3?0:q.lejos*r(),primera=i===0,o={r:azar(semilla*977+i*53+q.voces),tono:primera?0:((i*7)%q.voces/(q.voces-1)*2-1)*q.tono+entre(r,-1.1,1.1),retraso:primera?.012:.004+q.retraso*Math.abs(r()+r()-1)*1.5+lejos*.05,baile:q.baile,volumen:entre(r,.6,1)*(1-lejos*.55),pan:(i%2?1:-1)*q.abre*u,brillo:entre(r,5200,8600)*(1-lejos*.6),forzado:q.forzado*entre(r,.7,1.3),respira:primera?.1:.45};
     partes.push(()=>clona(datos,cerca,o));
   }
   const masa=[new Float32Array(n+cola),new Float32Array(n+cola)];let mono=null;
