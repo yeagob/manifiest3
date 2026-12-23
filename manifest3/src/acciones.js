@@ -1,11 +1,11 @@
 
 import {who} from './gente.js';
 import {LEVELS,GRAFFITI} from './levels.js';
-import {rnd,clamp,gap,block,mid,holds,has,able,isActivist,log,say,bump,deed,nearTruck,crowdNear,gastar,haySon,disturbio,voice,atHead,suena} from './nucleo.js';
+import {rnd,clamp,gap,block,mid,holds,has,able,isActivist,log,say,bump,deed,nearTruck,crowdNear,gastar,haySon,disturbio,voice,atHead,suena,enMeta} from './nucleo.js';
 import {ACC_PRENSA} from './prensa.js';
 import {ACC_OBJETOS} from './inventario.js';
 import {witness,openLine,chase} from './policia.js';
-import {chantsOf} from './gritos.js';
+import {canto,chantsOf} from './gritos.js';
 import {localEn,nombreLocal,pintarLocal,romperLocal,quemarLocal} from './locales.js';
 const face=(s,p)=>p.y<2.3;
 export const wallAt=(s,p)=>s.walls.find(w=>Math.abs(w.x-p.x)<w.w/2+.4);
@@ -77,8 +77,8 @@ export const ACCIONES=[
     done(s,p){p.raised=!p.raised;if(p.raised)bump(s,'local',.6);}},
   {id:'bailar',name:'Atreverse a bailar',on:'Dejar de bailar',hint:'Recuperas energía y se contagia.',who:(s,p)=>p.pose==='dance'||haySon(s,p),live:(s,p)=>p.pose==='dance',dur:.1,
     done(s,p){p.pose=p.pose==='dance'?'':'dance';if(p.pose){deed(s,'bailar');p.valor=clamp(p.valor+1,0,100);p.stay=true;}}},
-  {id:'cantar',name:'Cantar',hint:'Quien tengas cerca se une a tu consigna.',who:()=>true,can:s=>s.voiceT>0?'Coge aire':'',pose:'chant',dur:.5,
-    start(s,p){const b=block(s,p.b),l=chantsOf(s,b),ch=l.includes(b.chant)?b.chant:l[0];s.voiceT=2;say(s,p,ch,2.4);s.waves.push({k:'consigna',ch,x:p.x,y:p.y,r:0,max:voice(s,p),n:0,head:atHead(s,p),done:[]});},done(s,p){p.energy=Math.max(4,p.energy-1);}}
+  {id:'cantar',name:'Cantar',hint:'Quien tengas cerca se une a tu consigna.',who:()=>true,can:s=>s.voiceT>0?'Coge aire':s.cancion?'Deja que acabe este':'',pose:'chant',dur:.5,
+    start(s,p){const b=block(s,p.b),l=chantsOf(s,b),ch=!enMeta(s)&&l.includes(b.chant)?b.chant:canto(s,b)||l[0];s.voiceT=2;say(s,p,ch,2.4);s.waves.push({k:'consigna',ch,x:p.x,y:p.y,r:0,max:voice(s,p),n:0,head:atHead(s,p),done:[]});},done(s,p){p.energy=Math.max(4,p.energy-1);}}
 ];
 const AQUI=['parar','barricada','escaparate','incendio','fuego','mural','flor','empujar','botiquin','panfletos','micro'];
 export const accion=id=>ACCIONES.find(a=>a.id===id);

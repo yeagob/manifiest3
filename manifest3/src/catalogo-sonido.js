@@ -1,3 +1,4 @@
+import {KINDS,LEMAS,COMMON} from './gente.js';
 const E=(receta,vol=.5,o={})=>({receta,vol,canal:'efectos',tono:.05,espera:.06,alcance:26,...o});
 const VOZ=(modo,vol,o={})=>E(null,vol,{voz:modo,canal:'gente',tono:0,...o});
 export const CANALES={
@@ -61,6 +62,7 @@ export const CAPAS={
   brasa:{receta:'brasa',canal:'efectos',vol:.5},
   sirena:{receta:'sirena',canal:'efectos',vol:.12}
 };
+export const CHARLA={vol:.55,filtro:1500};
 export const RITMOS={
   batucada:[
     {surdo:'x.......x.......',surdoAgudo:'....x.......x.x.',caja:'xoxxoxoxxoxoxxox',tamborim:'x.x..x.x.x.xx.x.',ganza:'xooxxooxxooxxoox'},
@@ -73,8 +75,18 @@ export const RITMOS={
   roda:{berimbau:'xx.x..x.xx.x..x.',palmas:'..x...x...x...xx'},
   carga:{escudo:'x...x...x...x...'}
 };
-export const GOLPES={surdo:.85,surdoAgudo:.7,caja:.24,tamborim:.26,ganza:.12,cacerola:.3,palmas:.26,berimbau:.3,escudo:.55};
-export const ACTO={una:.36,pocas:.55,grupo:.85,multitud:1,ovacion:1,aplauso:.55,palmas:.4,pisoton:.6};
+export const GOLPES={surdo:.85,surdoAgudo:.7,caja:.24,tamborim:.26,ganza:.12,cacerola:.36,palmas:.26,berimbau:.3,escudo:.55};
+export const CALLE={una:.34,unas:.42,pocas:.6,grupo:.8,multitud:.85};
+export const ESTILOS={
+  marcha:{alto:1,largo:.86,golpes:{pisoton:'x.......x.......',palmas:'....x.......x...'}},
+  respuesta:{alto:1,largo:.86,llama:true,golpes:{palmas:'x...x.x.x...x.x.'}},
+  bote:{alto:1.14,largo:.5,golpes:{pisoton:'x.x.x.x.x.x.x.x.'}}
+};
+const lista=Object.keys(ESTILOS),reparto=new Map();
+for(const l of LEMAS)reparto.set('¡'+l.text+'!','bote');
+for(const l of [KINDS.cabeza.chants,...Object.entries(KINDS).filter(([k])=>k!=='cabeza').map(([,b])=>b.chants),COMMON]){const usados=l===KINDS.cabeza.chants?['bote']:[];for(const t of l){const e=t.includes(',')&&!usados.includes('respuesta')?'respuesta':['marcha','bote','respuesta'].find(k=>!usados.includes(k));usados.push(e);if(!reparto.has(t))reparto.set(t,e);}}
+export const estiloDe=t=>reparto.get(t)||(t.includes(',')?'respuesta':lista[[...t].reduce((a,c)=>(a*31+c.charCodeAt(0))>>>0,7)%lista.length]);
+export const ACTO={una:.36,unas:.45,pocas:.55,grupo:.85,multitud:1,ovacion:1,aplauso:.55,palmas:.4,pisoton:.6};
 export const TEMAS={
   portada:{musica:'portada',vol:1},
   baile:{musica:'baile',vol:1.1,altavoz:true}

@@ -27,7 +27,7 @@ Cantar es la acción principal: va siempre la primera. Detrás salen como mucho 
 | Acción | Quién puede | Qué provoca |
 |---|---|---|
 | Cantar | Cualquiera | Quien está cerca canta la consigna del bloque |
-| Bailar | Cualquiera con música cerca: un radiocasete, una batucada o una roda | Recupera energía y se contagia. Para si se acaba la música |
+| Bailar | Cualquiera con música cerca: un radiocasete, una batucada o una roda. A quien lleva el radiocasete se le pide desde «Pedir» | Recupera energía y se contagia. Para si se acaba la música |
 | Teatro, roda, gigantes | Artistas y capoeira | Abren corro: el bloque se detiene y se recupera |
 | Clase en la calle | [La escuela pública](../manifestacion/maestros.md) | Abre corro, baja la tensión y acerca al barrio |
 | Cambiar el ritmo | Quien lleva tambor | Da energía a los bloques cercanos |

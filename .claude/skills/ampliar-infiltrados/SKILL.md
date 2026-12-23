@@ -37,10 +37,9 @@ Se añade a `MOTIVOS_TRATO`, en `src/trato.js`, por orden de prioridad.
 | `id` | Único. Lo usará la pantalla para el icono |
 | `si(s, yo, p)` | Cuándo se cumple. No cambia `s` ni usa `rnd` |
 | `frases` | Al menos dos respuestas |
-| `frase(s, p)` | Opcional. Respuesta que depende del momento |
 | `dura` | `true` solo si no merece la pena volver a preguntar |
 
-Cada motivo tiene que poder resolverse o evitarse, y no puede dejar una misión sin nadie con quien hablar. Si afecta al bloque donde se busca a la persona infiltrada, exclúyelo con `sospechoso(s, p)`.
+Santiago quiere poder hablar con cualquiera: un motivo nuevo tiene que ser pasajero. Cada motivo tiene que poder resolverse o evitarse, y no puede dejar una misión sin nadie con quien hablar. Si afecta al bloque donde se busca a la persona infiltrada, exclúyelo con `sospechoso(s, p)`.
 
 ## Poner una persona infiltrada en una misión
 

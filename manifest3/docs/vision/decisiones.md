@@ -2,7 +2,7 @@
 titulo: Decisiones
 resumen: Lo que Santiago ha pedido, elegido o descartado, con su fecha. Se lee antes de cambiar diseño.
 estado: hecho
-actualizado: 2026-12-22
+actualizado: 2026-12-23
 codigo: []
 skills: []
 ---
@@ -25,8 +25,7 @@ Estás en: [Documentación de Manifiest](../INDICE.md) › [Visión](INDICE.md)
   - [Personas, inventario y DNI](#personas-inventario-y-dni)
   - [Progresión](#progresión)
   - [Arte](#arte)
-  - [Multijugador, perfiles y editor](#multijugador-perfiles-y-editor)
-  - [Técnica y trabajo](#técnica-y-trabajo)
+  - [Multijugador, editor, técnica y forma de trabajar](#multijugador-editor-técnica-y-forma-de-trabajar)
 - [Relacionado](#relacionado)
 
 <!-- navegacion:fin -->
@@ -43,6 +42,15 @@ Lo más reciente va arriba, agrupado por día. Cada fila dice qué se decidió y
 |---|---|
 | Los cánticos no pueden ser música generada: se sintetizan como voces abstractas | [Sonido](../arte/sonido.md) |
 | Los cánticos sintetizados sirven de momento como gente coreando. No son los definitivos | [Sonido](../arte/sonido.md) |
+| La capa de sonido se queda como está en esta etapa | [Sonido](../arte/sonido.md) |
+| Al principio del tutorial solo se oye murmullo: nadie canta si no se pide | [Sonido](../arte/sonido.md) |
+| En el editor se puede grabar un cántico propio. Un proceso determinista lo distorsiona y lo multiplica hasta que parece el de una multitud, con tres niveles: cantan unos pocos, muchos o todos | [Cánticos grabados](../editor/canticos.md) |
+| Durante una conversación, los cánticos y el ambiente se amortiguan y bajan un poco | [Sonido](../arte/sonido.md) |
+| En la asamblea hay tres decisiones con cuatro opciones, de 100, 75, 50 y 25 % de acierto. Todas suman algo, se enseña al elegir y de ellas depende cuánta gente viene a la mani siguiente | [Asambleas](../historia/asambleas.md) |
+| Hay otros dos momentos en los que se contesta sin que cambie nada, para pensar qué se le diría a alguien. Uno es «¿y si solo vienen diez?» | [Asambleas](../historia/asambleas.md) |
+| El mapa indica con mucha claridad el final de la ruta, donde hay que parar, y cuánto falta | [Mapa](../interfaz/mapa.md) |
+| Se pueden fijar en cualquier momento órdenes como «¡Vamos!» y «¡Parad!» para tenerlas a mano. Es una prueba: se queda si se entiende bien | [Pantalla](../interfaz/pantalla.md) |
+| Los controles de tiempo se pueden ocultar y tienen pausa y seguir en un botón, ×2 y ×3. En pausa se congela todo, pero se recorre la mani, se pincha en la gente y se ven inventarios | [Pantalla](../interfaz/pantalla.md) |
 
 ## 22 de diciembre de 2026
 
@@ -65,8 +73,13 @@ Santiago jugó la primera mani y probó el editor. En la mani encontró problema
 | Decisión | Afecta a |
 |---|---|
 | La E ya no habla con quien esté más cerca: abre una vista en primera persona para mirar alrededor y elegir con quién interactuar. Si se iba andando, se sigue andando, y el tiempo puede pararse un momento | [Controles](../interfaz/controles.md), [Primera persona](../interfaz/primera-persona.md) |
+| Al entrar en primera persona, el tiempo se para y la gente mira hacia ti. Si se elige hablar, se sigue en primera persona y la acción continúa | [Primera persona](../interfaz/primera-persona.md) |
+| Desde la primera persona se puede hablar con cualquiera. Manejar y ver el DNI, solo con tu grupo | [Primera persona](../interfaz/primera-persona.md), [Trato](../personas/trato.md) |
+| En primera persona se tiene a mano el inventario, para dar objetos a la gente de alrededor. Al cambiar de persona se sigue en primera persona, con un paneo de cámara | [Primera persona](../interfaz/primera-persona.md) |
 | Hay que cuidar el paso entre primera y tercera persona. Jugar siempre en primera persona queda por explorar, sin decidir | [Interfaz](../interfaz/INDICE.md) |
 | El sistema de diálogos se rehace: sin introducciones enormes, dejando claro qué dice la persona, con respuestas y varios hilos según lo que se conteste, aunque a veces la elección sea una ilusión | [Personas](../personas/INDICE.md) |
+| Hablar no para el tiempo. El panel va en la zona superior, con las caras de quienes hablan, los diálogos y las opciones, y si tu personaje se aleja la conversación se corta | [Conversaciones](../personas/conversaciones.md) |
+| Se puede hablar con cualquiera, aunque no se le pueda manejar ni ver el DNI. Sustituye a que hubiera gente con la que no se puede hablar | [Trato](../personas/trato.md) |
 | Los personajes tienen ideales y hablan de política y filosofía, con ideas como las de Hermann Hesse y Herbert Marcuse sobre la alienación y cómo puede liberarse el individuo | [Personas](../personas/INDICE.md) |
 
 #### Pantalla y tutorial
@@ -176,7 +189,7 @@ Santiago jugó la primera mani y probó el editor. En la mani encontró problema
 | Todas las personas adultas llevan móvil | [Inventario](../acciones/inventario/INDICE.md) |
 | El carnet de identidad es la forma de entrar en la ficha de cada persona | [Interfaz](../interfaz/INDICE.md), [Inventario](../acciones/inventario/INDICE.md) |
 | Hay policía infiltrada | [Policía](../policia/INDICE.md) |
-| No todo el mundo está disponible: hay personas con las que no se puede interactuar | [Personas](../personas/INDICE.md) |
+| No todo el mundo está disponible: hay personas con las que no se puede interactuar. Cambiado el 23 de diciembre de 2026: se puede hablar con cualquiera | [Trato](../personas/trato.md) |
 | Puede haber grupos que se manejan solos | [Manifestación](../manifestacion/INDICE.md) |
 | Los miembros del grupo que no se manejan tienen una IA fuerte y propia. Todos los demás, una más blanda | [Compañeros](../personas/companeros.md), [Grupos autónomos](../manifestacion/grupos-autonomos.md) |
 
@@ -186,10 +199,14 @@ Santiago jugó la primera mani y probó el editor. En la mani encontró problema
 |---|---|
 | La primera partida es una mani pequeñita, de unas 10 personas, a la que no viene nadie. Se hace el recorrido y se aprende a manejar el juego, porque el comienzo anterior era muy difícil | [Misiones](../historia/misiones/INDICE.md), [Aprender a jugar](../interfaz/aprender-a-jugar.md) |
 | Hay que reducir y hacer una progresión pequeña para entender cómo funciona y mejorar los sistemas. Los niveles concretos se dejan para después y se revisará toda la progresión | [Misiones](../historia/misiones/INDICE.md) |
+| Cantar es posiblemente la segunda mecánica más importante. Al principio solo hay murmullo y nadie canta si no se pide | [Consignas y gritos](../manifestacion/consignas-y-gritos.md) |
+| Primero cantan tres o cuatro, los más concienciados. Al repetir consignas cerca del grupo principal sube el activismo y se une el resto | [Consignas y gritos](../manifestacion/consignas-y-gritos.md) |
+| El tutorial termina al parar la mani en la plaza de la Vila y hacer allí tres cánticos, con todos en círculo alrededor de Mónica. Si se pasa de largo, se repite | [Aprender a jugar](../interfaz/aprender-a-jugar.md) |
+| En el tutorial son opcionales los cánticos del camino, la cacerola de Eli y la música de Marcos. Al cantar se unen una o dos personas de la calle | [Aprender a jugar](../interfaz/aprender-a-jugar.md) |
+| La segunda mani es solo un poco más grande que la primera. Crecen poco a poco sobre la misma idea, la imprenta, hasta que al final del tutorial se consigue y están presentados los recursos principales | [Misiones](../historia/misiones/INDICE.md) |
 | Cada misión se centra en un grupo concreto y distinto. El foco está en lo pequeño, no en toda la mani | [Misiones](../historia/misiones/INDICE.md) |
 | Lo demás se desbloquea poco a poco. Solo al final se maneja una mani gigante, tipo 15M | [Misiones](../historia/misiones/INDICE.md) |
 | La manifestación del 11N en Santa Maria de Palautordera será una de las primeras misiones. Santiago dará la ruta y los detalles | [11N en Santa Maria de Palautordera](../historia/misiones/once-n-palautordera.md) |
-| La primera partida es una mani pequeñita, de unas 10 personas, a la que no viene nadie. Se hace el recorrido y sirve de tutorial para aprender el manejo, porque lo que hay ahora es muy difícil | [Misiones](../historia/misiones/INDICE.md) |
 | Hay que replantear toda la progresión. Ahora toca reducir y hacer una progresión pequeña que permita entender cómo funciona el juego y mejorar los sistemas | [Misiones](../historia/misiones/INDICE.md) |
 | Los niveles concretos quedan para más adelante | [Misiones](../historia/misiones/INDICE.md) |
 
@@ -208,38 +225,11 @@ Santiago jugó la primera mani y probó el editor. En la mani encontró problema
 | Las maestras y los maestros tienen facción propia, como reconocimiento a quienes más se han manifestado en el último año | [Maestras y maestros](../manifestacion/maestros.md) |
 | Los personajes se mueven como recortes al estilo de South Park: a saltitos, torpes y bruscos, sin interpolaciones ni grandes animaciones. Cada persona camina con su cadencia y al correr va más rápido | [Arte](../arte/INDICE.md), [Técnica](../tecnica/INDICE.md) |
 
-### Multijugador, perfiles y editor
+### Multijugador, editor, técnica y forma de trabajar
 
-| Decisión | Afecta a |
-|---|---|
-| El juego tendrá modo multijugador, y todo el trabajo debe tenerlo presente | [Multijugador](../multijugador/INDICE.md) |
-| Cada persona que se conecta lleva un grupo o una zona distinta, con rasgos, equipo e inventario únicos | [Multijugador](../multijugador/INDICE.md) |
-| El multijugador es asíncrono y se apoya exclusivamente en una base de datos | [Multijugador](../multijugador/INDICE.md), [API](../tecnica/api-del-multijugador.md) |
-| Se despliega en Vercel, siempre en capas gratuitas, tanto de Vercel como de la base de datos | [Base de datos](../tecnica/base-de-datos.md) |
-| Prefiere guardar la base de datos en el propio Vercel si se puede; si no, se buscan alternativas | [Base de datos](../tecnica/base-de-datos.md) |
-| La base de datos es Turso | [Base de datos](../tecnica/base-de-datos.md) |
-| La base de datos es Turso | [Base de datos](../tecnica/base-de-datos.md) |
-| Hay perfil de usuario y un fuerte componente social | [Multijugador](../multijugador/INDICE.md) |
-| Hay un editor para crear manifestaciones y campañas a medida, que se pueden jugar en multijugador | [Editor](../editor/INDICE.md) |
-
-### Técnica y trabajo
-
-| Decisión | Afecta a |
-|---|---|
-| Se despliega en WebGL y es totalmente apto para móvil | [Técnica](../tecnica/INDICE.md) |
-| Las zonas se cargan y descargan con precarga. La cámara puede limitar su velocidad, y los saltos pueden tener cargas breves | [Técnica](../tecnica/INDICE.md) |
-| Hay una skill de móvil y una por cada regla o elemento que se vaya a ampliar | [Técnica](../tecnica/INDICE.md) |
-| Todo se documenta en un árbol con índices, y todo trabajo empieza por la tabla de contenido | [Skill de documentación](../../../.claude/skills/documentacion/SKILL.md) |
-| El repositorio sigue Git Flow: `main` para los despliegues principales, `develop` para el desarrollo y una rama por issue. Las issues empiezan al terminar esta iteración | [Ramas y versiones](../produccion/ramas-y-versiones.md) |
-| El código no lleva comentarios | [Arquitectura](../tecnica/arquitectura.md) |
-| Se preparan capturas durante el desarrollo, de las distintas secciones y tipos de personaje, y se le van enviando | [Galería](../arte/galeria/INDICE.md) |
-| El README es el corazón del repositorio | [README](../../../README.md) |
-| Se guardan todas las iteraciones de todas las imágenes en un archivo del repositorio, con los pasos y cómo se hizo cada una | [Proceso](../proceso/INDICE.md) |
-| El proyecto está en GitHub con Git Flow: `main` para los despliegues, `develop` para el desarrollo y una rama por cada issue | [Ramas y versiones](../produccion/ramas-y-versiones.md) |
-| Las instrucciones y las skills para otros agentes, `AGENTS.md` y `.agents/skills`, están en el repositorio | [Skill de documentación](../../../.claude/skills/documentacion/SKILL.md) |
-| Se despliega en Vercel solo cuando Santiago lo pide | [Publicar en internet](../tecnica/publicar-en-internet.md) |
-| Gemini se puede usar para generar música e imágenes, también las de revista para los recortes en lugar de descargarlas | [Técnica](../tecnica/INDICE.md), [Papeles de la ciudad](../arte/ciudad/papeles.md) |
+Están en [Decisiones técnicas](decisiones-tecnicas.md).
 
 ## Relacionado
 
+- [Decisiones técnicas](decisiones-tecnicas.md): multijugador, editor, código y forma de trabajar.
 - [Pilares](pilares.md): la idea del juego que resulta de estas decisiones.

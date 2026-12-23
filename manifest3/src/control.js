@@ -2,6 +2,7 @@ import {lead,get,clamp,gap,edge,block} from './nucleo.js';
 import {near} from './sim.js';
 import {sobrePancarta} from './pancarta.js';
 import {rodeo} from './lona.js';
+import {extremos} from './mapa.js';
 const LENTO=24;
 export function makeControl({lienzo,scene,estado,hacer,v,activo,al}){
   const dedos=new Map(),teclas=new Set();let gesto=null,meta=null,pinza=null,ultimo=null,arrastre=null;
@@ -11,6 +12,7 @@ export function makeControl({lienzo,scene,estado,hacer,v,activo,al}){
   function andar(w,run){v.mira=null;meta={x:clamp(w.x,-400,edge(estado())),y:clamp(w.y,.35,5.6),run,t:0};v.marca={x:meta.x,y:meta.y,t:1};}
   function irA(id){v.mira=null;meta={id,t:0,cerca:0};}
   function toque(X,Y,tipo){
+    if(al.quieta?.()){const q=que(X,Y);if(q.k==='persona')al.elegir(q.p.id);else if(q.k==='pancarta')al.leer(tipo!=='mouse');else al.soltar?.();return;}
     const s=estado(),q=que(X,Y),ahora=performance.now(),doble=ultimo&&ahora-ultimo.t<330&&Math.hypot(X-ultimo.X,Y-ultimo.Y)<30;ultimo={t:ahora,X,Y};
     if(q.k==='persona'){if(doble)al.llevar(q.p.id);else al.elegir(q.p.id);return;}
     if(q.k==='pancarta'){al.leer(tipo!=='mouse');return;}
@@ -48,9 +50,14 @@ export function makeControl({lienzo,scene,estado,hacer,v,activo,al}){
     teclas.add(c);if(!e.repeat)al.tecla(c,e);
   });
   addEventListener('keyup',e=>teclas.delete(e.code));
+  const k=(...l)=>l.some(c=>teclas.has(c))?1:0;
+  function arrastra(dt){if(arrastre!==null){const d=arrastre-(v.mira??scene.cam.x),m=LENTO*dt;v.mira=(v.mira??scene.cam.x)+clamp(d,-m,m);}}
+  function recorrer(dt){
+    arrastra(dt);const x=k('KeyD','ArrowRight')-k('KeyA','ArrowLeft');if(!x)return;
+    const [a,b]=extremos(estado());v.mira=clamp((v.mira??scene.cam.x)+x*dt*(k('ShiftLeft','ShiftRight')?LENTO:LENTO/2),a-6,b+6);
+  }
   function entrada(dt){
-    const s=estado(),a=lead(s),k=(...l)=>l.some(c=>teclas.has(c))?1:0;
-    if(arrastre!==null){const d=arrastre-(v.mira??scene.cam.x),m=LENTO*dt;v.mira=(v.mira??scene.cam.x)+clamp(d,-m,m);}
+    const s=estado(),a=lead(s);arrastra(dt);
     const x=k('KeyD','ArrowRight')-k('KeyA','ArrowLeft'),y=k('KeyS','ArrowDown')-k('KeyW','ArrowUp'),run=!!k('ShiftLeft','ShiftRight');
     if(x||y){meta=null;v.mira=null;return {x,y,run};}
     if(!meta||!a)return {x:0,y:0,run:false};
@@ -63,5 +70,5 @@ export function makeControl({lienzo,scene,estado,hacer,v,activo,al}){
     if(Math.hypot(meta.x-a.x,meta.y-a.y)<.35){meta=null;return {x:0,y:0,run:false};}
     const [mx,my]=rodeo(a,meta.x,meta.y,block(s,'cabeza'));return {x:mx-a.x,y:(my-a.y)*1.6,run:meta.run};
   }
-  return {entrada,irA,andar,quieto,get arrastrando(){return arrastre!==null;},get andando(){return !!meta;}};
+  return {entrada,recorrer,irA,andar,quieto,get arrastrando(){return arrastre!==null;},get andando(){return !!meta;}};
 }

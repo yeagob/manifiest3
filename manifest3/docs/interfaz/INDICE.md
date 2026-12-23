@@ -29,10 +29,10 @@ El efecto de una acción, que va en [Acciones](../acciones/INDICE.md), y los req
 | [Controles](controles.md) | Cómo se maneja el juego con el dedo, el ratón y el teclado, y qué equivale a qué. | hecho |
 | [Iconos de estado](estados.md) | Los iconos pequeños que dicen qué está haciendo una persona en ese momento y cómo se añade uno. | hecho |
 | [DNI de una persona](ficha.md) | El único panel que cuenta quién es alguien. Quién lo enseña, qué se lee y qué pasa con quien no lleva el documento. | hecho |
-| [Mapa de la mani](mapa.md) | Qué enseñan la ruta y la tira de la mani, cómo se amplían y cómo se salta de una zona a otra. | hecho |
+| [Mapa de la mani](mapa.md) | Qué enseñan la ruta y la tira de la mani, cómo se marca dónde hay que parar y cuánto falta, y cómo se salta de una zona a otra. | hecho |
 | [Pancarta de cabecera](pancarta.md) | Cuándo se ve arriba la pancarta de cabeza, qué dice, quién la sujeta en la calle y por qué no se atraviesa. | hecho |
 | [Pantalla de juego](pantalla.md) | Qué se ve por encima de la calle, dónde va cada cosa y qué hace que un botón aparezca o no. | hecho |
-| [Primera persona](primera-persona.md) | La vista en la que se elige con quién hablar: qué se ve, quién sale, cómo se entra y se sale, y por qué no se juega siempre así. | hecho |
+| [Primera persona](primera-persona.md) | La vista en la que se elige con quién hablar y se habla: quién sale, cuándo corre el tiempo, cómo se entra y se sale, y por qué no se juega siempre así. | hecho |
 | [Teléfono](telefono.md) | Qué muestra el móvil de quien se maneja: las tres redes, compartir y llamar, y cómo se adapta a cada pantalla. | hecho |
 
 <!-- arbol:fin -->

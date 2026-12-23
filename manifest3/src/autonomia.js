@@ -8,7 +8,7 @@ import {caracter} from './caracter.js';
 import {rnd,clamp,gap,get,lead,block,column,mid,able,holds,grupo,dar,queda,gastar,bump,say,pick,haySon} from './nucleo.js';
 const FACHADA=1.1,ALCANCE=24;
 export const A_LA_VEZ=4;
-const puestos=s=>s.asientos||[{ctrl:s.ctrl,eye:s.eye,talk:s.talk}];
+const puestos=s=>s.asientos||[{ctrl:s.ctrl,eye:s.eye,talk:s.talk||s.charla}];
 export function autonomo(s,id,llevados=s.asientos?.flatMap(a=>a.foco||[])){
   const l=llevados||LEVELS[s.level].foco;return l?!l.includes(id):id!==lead(s)?.b;
 }

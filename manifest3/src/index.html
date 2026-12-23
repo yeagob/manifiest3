@@ -9,9 +9,10 @@
     <div id="bloque" class="solo"></div><div id="saltos" class="solo"></div><div id="metas" class="solo"></div><div id="calle" class="solo"></div>
     <button id="ampliar" data-a="mapa" aria-label="Ampliar o reducir el mapa"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 8V3h5M17 12v5h-5M3 3l5 5M17 17l-5-5"/></svg></button>
   </section>
-  <div id="sistema"><button data-a="pausa" aria-label="Pausa y menú">Menú</button><button id="ritmo" data-a="ritmo" aria-label="Velocidad"></button><label id="tension" hidden>Tensión<i class="meter d"><i></i></i></label></div>
+  <div id="sistema"><button data-a="pausa" aria-label="Pausa y menú">Menú</button><button id="ritmo" data-a="ritmo" aria-label="Controles de tiempo" aria-controls="tiempo"></button><div id="tiempo" hidden></div><label id="tension" hidden>Tensión<i class="meter d"><i></i></i></label></div>
   <section id="yo" class="papel"></section><section id="pedir" class="papel" hidden></section><nav id="acciones" aria-label="Acciones"></nav>
   <button id="regresar" data-a="conmigo" hidden></button><div id="etiqueta" class="papel" hidden></div><div id="senal" hidden aria-hidden="true"><svg viewBox="0 0 40 46"><path d="M12 3l17 1-1 20 9-1-18 20L3 22l10 1z"/></svg></div>
 </div>
+<section id="charla" class="papel" aria-label="Conversación" aria-live="polite" hidden></section>
 <div id="veil" hidden><div id="modal" role="dialog" aria-modal="true"></div></div>
 <script>/*BUNDLE*/</script></body></html>

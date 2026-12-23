@@ -3,7 +3,7 @@ import {who} from './gente.js';
 import {OBJETOS,compartible} from './objetos.js';
 import {documentoHtml,puedeAbrir} from './documento.js';
 import {sinLeer} from './redes.js';
-import {get,lead,block,able,isActivist,mine,nameOf,queda,grupo} from './nucleo.js';
+import {get,lead,block,able,isActivist,mine,nameOf,queda,grupo,animo} from './nucleo.js';
 import {ficha as inventario} from './inventario.js';
 import {pistasDe,nombreDni} from './infiltrado.js';
 import {trato} from './trato.js';
@@ -27,11 +27,12 @@ export function estado(s,p){
 const objeto=(p,k,on)=>'<button data-a="obj:'+p.id+'|'+k+'" class="objeto'+(on?' on':'')+'">'+icono(k)+'<span>'+OBJETOS[k].name+'</span>'+(OBJETOS[k].uses>1?'<i class="queda">'+queda(p,k)+'</i>':'')+'</button>';
 export const tuya=(s,p)=>!!p&&(p.id===lead(s)?.id||p.role==='mani'&&mine(s,p));
 const abre=(p,k)=>k==='movil'?'movil:redes':k==='dni'?'ficha:'+p.id:'obj:'+p.id+'|'+k;
+export const llevaHtml=(s,p)=>p.items.map(k=>'<button data-a="'+abre(p,k)+'" title="'+OBJETOS[k].name+'" aria-label="'+OBJETOS[k].name+'">'+icono(k)+(OBJETOS[k].uses>1?'<i class="queda">'+queda(p,k)+'</i>':'')+(k==='movil'&&sinLeer(s)>0?'<i class="queda nuevo">'+Math.min(99,sinLeer(s))+'</i>':'')+'</button>').join('');
 export function mini(s){
   const p=lead(s),c=who(p.id),b=block(s,p.b),g=grupo(p).filter(i=>i!==p.id).map(i=>get(s,i)).filter(q=>q&&q.role==='mani');
   return '<button class="yo" data-a="ficha:'+p.id+'" aria-label="Ver el DNI de '+c.name+'">'+foto(p.id)+'<span class="quien"><i>Manejas a</i><b>'+c.name+'</b><small>'+(b?nameOf(b):'')+'</small><em>'+iconosDe(s,p)+'<span>'+estado(s,p)+'</span></em></span></button>'+
     '<div class="stats">'+barra('Energía',p.energy,'a')+barra('Miedo',p.fear,'d')+'</div>'+
-    '<div class="lleva" aria-label="Lo que lleva">'+p.items.map(k=>'<button data-a="'+abre(p,k)+'" title="'+OBJETOS[k].name+'" aria-label="'+OBJETOS[k].name+'">'+icono(k)+(OBJETOS[k].uses>1?'<i class="queda">'+queda(p,k)+'</i>':'')+(k==='movil'&&sinLeer(s)>0?'<i class="queda nuevo">'+Math.min(99,sinLeer(s))+'</i>':'')+'</button>').join('')+'</div>'+
+    '<div class="lleva" aria-label="Lo que lleva">'+llevaHtml(s,p)+'</div>'+
     (g.length?'<div class="gente"><small>Viene con</small>'+g.slice(0,5).map(q=>'<button data-a="tocar:'+q.id+'" title="'+q.name+'" aria-label="'+q.name+'" class="'+(q.doubt>0?'duda':'')+'">'+foto(q.id)+'</button>').join('')+'</div>':'<div class="gente sola"><small>Ha venido por su cuenta</small></div>');
 }
 function detalle(s,p,k){
@@ -46,7 +47,7 @@ export function ficha(s,id,k=''){
   const p=get(s,id),c=who(id),b=block(s,p.b),g=grupo(p).filter(i=>i!==id),sabe=p.known>0||p.faced||p.doubt>0,dentro=p.role==='mani',item=k&&p.items.includes(k)?k:'';
   const cabeza=puedeAbrir(s,p)?documentoHtml(id,{foto:cara(id),nombre:nombreDni(s,p)}):'<div class="who">'+foto(id,c.name)+'<div><h2>'+c.name+', '+c.age+'</h2><p class="linea">'+c.job+'</p><p class="linea">No lleva el DNI encima.</p></div></div>';
   return cabeza+'<div class="ahora"><p class="linea">'+(b?'<b>'+nameOf(b)+'</b> · ':'')+estado(s,p)+(c.salary?' · '+c.salary+' € al mes':'')+(isActivist(p)?' · activista':'')+(p.fichado?' · tiene ficha policial':'')+'</p>'+
-    (dentro?'<div class="stats">'+barra('Energía',p.energy,'a')+barra('Valor',p.valor,'c')+barra('Activismo',p.activism,'b')+barra('Miedo',p.fear,'d')+'</div>':'')+'</div>'+
+    (dentro?'<div class="stats">'+barra('Energía',p.energy,'a')+barra('Valor',p.valor,'c')+barra('Activismo',animo(p),'b')+barra('Miedo',p.fear,'d')+'</div>':'')+'</div>'+
     (dentro?'<h3>Lleva encima</h3>'+(p.items.length?'<div class="inventario">'+p.items.map(q=>objeto(p,q,q===item)).join('')+'</div>':'<p>Nada que se vea.</p>')+(item?detalle(s,p,item):''):'')+
     (pistasDe(s,p).length?'<h3>En lo que te has fijado</h3>'+pistasDe(s,p).map(q=>'<p class="frag">'+q.texto+'</p>').join(''):'')+
     '<h3>Viene con</h3>'+(g.length?'<div class="dar">'+g.map(i=>{const q=get(s,i);return '<button data-a="ficha:'+i+'"'+(tuya(s,q)?'':' disabled')+'>'+foto(i,who(i).name)+'<span>'+who(i).name+'</span></button>';}).join('')+'</div>':'<p>Ha venido por su cuenta.</p>')+

@@ -24,6 +24,7 @@ Cómo funciona una mecánica concreta: va en su categoría, y aquí solo se apun
 
 | Documento | Qué encontrarás | Estado |
 |---|---|---|
+| [Decisiones técnicas](decisiones-tecnicas.md) | Lo que Santiago ha decidido sobre multijugador, perfiles, editor, código, repositorio y forma de trabajar. | hecho |
 | [Decisiones](decisiones.md) | Lo que Santiago ha pedido, elegido o descartado, con su fecha. Se lee antes de cambiar diseño. | hecho |
 | [Glosario](glosario.md) | Qué significa cada palabra propia del juego y cómo se llama en el código. | en-curso |
 | [Pilares](pilares.md) | Qué es Manifiest, qué quiere hacer sentir y los principios que ordenan su diseño. | hecho |

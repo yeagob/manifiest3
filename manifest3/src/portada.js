@@ -12,11 +12,12 @@ const FIN={
   aguanta:['El barrio aguanta','La marcha llegó hasta la plaza. No hay respuesta oficial, pero esta mañana había más gente que ayer ante la imprenta.'],
   negro:['Una plaza a oscuras','La marcha acabó antes de que se la escuchara. En los portales se pregunta por quienes no han vuelto.'],
   disuelta:['La calle se vacía','La marcha se deshizo antes de tiempo. Quedan pancartas apoyadas en una pared y un número de teléfono.'],
+  conseguido:['La imprenta no se cierra','El cordón se abrió y el sindicato entró en la plaza con su camión. A las ocho de la tarde, el pleno retiró el cierre de la imprenta. Las máquinas vuelven a girar.'],
   vispera:['Una luz en el Ministerio','Eran pocas personas y se las oyó desde la otra acera. Mañana vuelven a salir, y dicen que serán más.']
 };
-const MISION={gatos:'Diez personas hicieron el recorrido entero. No las esperaba nadie.',papel:'El mercado ha amanecido cubierto de carteles. Quien iba a por fruta se quedó a leer.',compas:'La mani llevó un solo pulso de la primera fila a la última. Lo puso la Batucada La Rotativa.',leccion:'La clase se dio en mitad de la calle. El instituto entero bajó a escucharla.',corro:'Un alcalde de cartón dio explicaciones ante la sede de Solaria. El de verdad no ha hecho declaraciones.',cuidar:'Nadie se quedó atrás. La cola llegó a la vez que la cabeza, con las criaturas despiertas.',directo:'Hubo quien vio la marcha en una pantalla, se puso los zapatos y llegó a tiempo.',tapadas:'La cola de la marcha llegó entera. Alguien que preguntaba demasiado se fue antes de tiempo.',cordon:'El sindicato entró en la plaza con su camión y su altavoz. El cordón ya no estaba.'};
+const MISION={gatos:'Salieron diez personas y llegaron hasta la plaza de la Vila. No las esperaba nadie.',papel:'El mercado se cubrió de carteles. Quien iba a por fruta se quedó a leer por qué cierran la imprenta.',compas:'La mani llevó un solo pulso de la primera fila a la última. Lo puso la Batucada La Rotativa.',leccion:'La clase se dio en mitad de la calle. El instituto entero bajó a escucharla.',corro:'Un alcalde de cartón dio explicaciones ante la sede de Solaria. El de verdad no ha hecho declaraciones.',cuidar:'Nadie se quedó atrás. La cola llegó a la vez que la cabeza, con las criaturas despiertas.',directo:'Hubo quien vio la marcha en una pantalla, se puso los zapatos y llegó a tiempo.',tapadas:'La cola de la marcha llegó entera. Alguien que preguntaba demasiado se fue antes de tiempo.'};
 export function titular(s){
-  const e=s.ended,f=fotoDePortada(s);if(e.kind==='negro'||e.kind==='disuelta'||!f)return (FIN[e.kind]||['San Telmo sale a la calle'])[0];return asunto(f.k).titular;
+  const e=s.ended,f=fotoDePortada(s);if(['negro','disuelta','conseguido'].includes(e.kind)||!f)return (FIN[e.kind]||['San Telmo sale a la calle'])[0];return asunto(f.k).titular;
 }
 const plural=(n,u,v)=>n>1?n+' '+v:u;
 function cuerpo(s){

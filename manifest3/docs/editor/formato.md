@@ -37,7 +37,7 @@ Una manifestación creada es un solo objeto JSON, sin funciones, con la misma fo
 | `mapa` | Opcional. Ciudad y puntos de la ruta real, como explica [Formato de los mapas](../mundo/formato-de-mapas.md) |
 | `equipos` | Los grupos que se pueden llevar: `id`, `name`, `foco` (bloques), `lead` (quién empieza) y `objetivos` |
 
-El inventario propio va en cada bloque, en `kit`. Los objetivos se explican en [Objetivos](objetivos.md).
+El inventario propio va en cada bloque, en `kit`. Los [cánticos grabados](canticos.md) van en `nivel.canticos`, cada uno con su letra en `text` y el identificador de la grabación en `voz`. El sonido no va dentro. Los objetivos se explican en [Objetivos](objetivos.md).
 
 ## Una campaña
 

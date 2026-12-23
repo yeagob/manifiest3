@@ -1,13 +1,13 @@
 import {who} from './gente.js';
 import {LEVELS} from './levels.js';
-import {get,lead,gap,block,total,log,able,isActivist,lemaOf} from './nucleo.js';
-import {MISIONES,S,relevo} from './misiones.js';
+import {get,lead,gap,block,total,log,able,isActivist,meta,enMeta} from './nucleo.js';
+import {MISIONES,S,H,relevo} from './misiones.js';
 import {startCharge} from './policia.js';
 const plaza=s=>LEVELS[s.level].plaza;
 export const inPlaza=(s,b)=>b.x>plaza(s).x+4;
 const head=s=>block(s,'cabeza').x,to=(s,x,from)=>(head(s)-from)/(x-from);
 const UNI=t=>[S('plaza','Lleva la cabeza a la plaza',s=>head(s)>=plaza(s).x+10,s=>to(s,plaza(s).x+10,plaza(s).x-20)),S('unisono','Que toda la mani cante lo mismo',s=>s.hold>=t,s=>s.hold/t)];
-export const CANCION=24;
+export const CANTICOS=3;
 export const STAGES={
   ...MISIONES,
   gatos:[
@@ -15,14 +15,15 @@ export const STAGES={
     S('hablar','Habla con quien tengas al lado',s=>s.deeds.hablar),
     S('llevar','Ponte en el lugar de Mónica',s=>s.flags.swap),
     S('vamos','Pide a tu gente que eche a andar',s=>s.flags.go),
-    S('llegar','Haced el recorrido hasta la Casa de la Vila',s=>head(s)>=plaza(s).x+10,s=>to(s,plaza(s).x+10,LEVELS.gatos.start)),
-    S('cantar','Pide que cante todo el mundo',s=>s.deeds.consigna),
-    S('cancion','Cantad ante la Casa de la Vila hasta el final',s=>s.flags.cancion,s=>s.cancion?s.cancion.t/s.cancion.dur:0,s=>{s.cancion={k:'vila',t:0,dur:CANCION,ch:s.waves.at(-1)?.ch||block(s,'cabeza').chant||lemaOf(s).text};log(s,'Toda la mani canta contigo.','join');})
+    S('llegar','Haced el recorrido hasta la plaza de la Vila',s=>meta(s).dentro,s=>to(s,meta(s).x,LEVELS.gatos.start)),
+    S('parar','Para la mani en la plaza de la Vila',enMeta,s=>to(s,meta(s).to,meta(s).x),s=>{log(s,'Estáis en la plaza de la Vila. Pide que paren.','goal');}),
+    S('cantar','Haced los tres cánticos en la plaza',s=>s.cantados.length>=CANTICOS,s=>(s.cantados.length+(s.cancion?s.cancion.t/s.cancion.dur:0))/CANTICOS)
   ],
   vispera:[
     S('vamos','Pon la mani en marcha',s=>s.flags.go),
-    S('gente','Pide a tu gente que venga contigo',s=>s.deeds.gente),
+    H('panfletos',2,'Reparte panfletos en la acera'),
     S('sumar','Convence a alguien de la acera',s=>s.deeds.sumar),
+    S('megafono','Pide un cántico con el megáfono',s=>s.flags.megafono),
     S('duda','Escucha a quien duda',s=>s.deeds.calmar||!s.people.some(p=>p.doubt>0)),
     ...UNI(5)
   ],
@@ -40,6 +41,7 @@ export const STAGES={
 export const stage=s=>STAGES[s.level][s.stage]||null;
 export function stages(s,dt){
   const st=stage(s);if(!st||s.ended)return;
+  if(LEVELS[s.level].parar&&meta(s).pasada){end(s,'largo');return;}
   if(st.id==='unisono')s.hold=s.uni.share>=.75?s.hold+dt:Math.max(0,s.hold-dt*.4);
   if(st.id==='mitad')s.hold=s.uni.share>=.5?s.hold+dt:0;
   if(st.id==='carga'){

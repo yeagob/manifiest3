@@ -2,8 +2,8 @@
 titulo: Aprender a jugar
 resumen: Cómo se enseña cada control en su momento: la guía de cada objetivo, la flecha, el botón resaltado y las piezas que se van abriendo.
 estado: hecho
-actualizado: 2026-12-22
-codigo: [src/guia.js, src/pantalla.js, src/style.css]
+actualizado: 2026-12-23
+codigo: [src/guia.js, src/pantalla.js, src/style.css, src/etapas.js]
 skills: [ampliar-misiones, mobile-friendly]
 ---
 # Aprender a jugar
@@ -16,6 +16,8 @@ Estás en: [Documentación de Manifiest](../INDICE.md) › [Interfaz](INDICE.md)
 
 - [Qué se ve](#qué-se-ve)
 - [Cómo acaba la primera mani](#cómo-acaba-la-primera-mani)
+- [Qué es opcional](#qué-es-opcional)
+- [Cómo echa a andar](#cómo-echa-a-andar)
 - [Qué se abre y cuándo](#qué-se-abre-y-cuándo)
 - [Cómo funciona](#cómo-funciona)
 - [Relacionado](#relacionado)
@@ -33,26 +35,46 @@ Durante las cinco misiones de la progresión, la pantalla enseña cada control c
 
 ## Cómo acaba la primera mani
 
-Al llegar a la Casa de la Vila hay que pedir que cante todo el mundo. La mani entera canta lo elegido y la barra del objetivo avanza con la canción. Cuando termina, la misión está completada. Mientras suena existe `s.cancion`, con `t`, `dur` y `ch`, la consigna. «¡Vamos!» deja de ofrecerse cuando la mani llega al final del recorrido, unos metros después de cumplirse el objetivo de llegar.
+La mani se para en la plaza de la Vila porque lo pide quien juega, y allí se hacen los tres cánticos.
+
+1. **Parar.** Al entrar en la plaza, el objetivo pide «¡Parad!». La barra avanza según el trozo de plaza que se ha pasado. Pararse antes no cuenta: hay que volver a pedir «¡Vamos!».
+2. **Cantar.** Cada petición hace un cántico entero. No se repite ninguno: los hechos salen marcados en «Pedir». Si la mani se mueve a mitad, ese cántico no cuenta. El tercero acaba en ovación.
+3. **El círculo.** Mientras la mani está parada en la plaza, todo el grupo rodea a Mónica, salvo las dos personas que sujetan la pancarta. Si maneja otra persona y se aleja, el círculo la espera.
+
+Si la cabeza sale de la plaza sin haber terminado, la partida acaba en «Os habéis pasado de largo» y hay que repetirla.
+
+La plaza es el campo `parar` del nivel, y quién va en el centro, `centro`. `meta(s)`, en `src/nucleo.js`, dice cuánto falta para llegar. Mientras suena un cántico existe `s.cancion`, con `t`, `dur`, `ch` y `fin`, y los terminados quedan en `s.cantados`.
+
+## Qué es opcional
+
+- **La cacerola.** Eli la lleva desde el principio y tiene su botón. Se puede tocar o dársela a Mónica antes de pasar a manejarla.
+- **Cantar por el camino.** Al empezar solo hay murmullo. Quien oye un cántico o una cacerolada desde la acera puede unirse; se suman hasta dos grupos. Es el campo `oyentes`.
+- **La música.** Marcos lleva un radiocasete y se le puede pedir, en «Pedir», que lo ponga o lo quite.
+
+## Cómo echa a andar
+
+Tras «¡Vamos!», el grupo deja lo que estaba haciendo y se junta durante dos segundos antes de arrancar. Vale para las manis con `calma`. En esta mani hay un solo agente, por la acera del fondo, para que no tape al grupo.
 
 ## Qué se abre y cuándo
 
 | Misión | Al llegar al objetivo | Aparece |
 |---|---|---|
-| Cuatro gatos | Pide a tu gente que eche a andar | «Pedir», solo con «¡Vamos!» |
+| Cuatro gatos | Acércate a Mónica | Lo que lleva cada persona y la cacerola |
+| | Pide a tu gente que eche a andar | «Pedir», solo con «¡Vamos!» y la música |
 | | El mismo | El mapa, con el recorrido |
-| | Haced el recorrido hasta la Casa de la Vila | La velocidad y «Volver con tu grupo», si te alejas |
-| | Pide que cante todo el mundo | Las consignas |
+| | Haced el recorrido hasta la plaza de la Vila | «¡Parad!», las consignas, el reloj de los controles de tiempo y «Volver con tu grupo», si te alejas |
 | La víspera | Pon la mani en marcha | Energía y miedo |
+| | Reparte panfletos en la acera | El botón de repartir panfletos |
+| Papel y cola | Pega dos carteles | Las demás acciones de cada persona, el móvil y los avisos de redes |
 | | Pide a tu gente que venga contigo | Con quién viene cada persona y lo que se le pide a su grupo |
-| Papel y cola | Pega dos carteles | Las acciones de cada persona, lo que lleva, el móvil y los avisos de redes |
-| La fila azul | Sube al micro del camión | Los demás gritos: parad, corred, sentaos y ruido |
+| El compás | Cambia el ritmo de la batucada | «¡Ruido!» |
+| La fila azul | Sube al micro del camión | Los demás gritos: corred y sentaos |
 
 Lo que se abre sigue abierto en las misiones siguientes. En las misiones fuera de la progresión, en el editor y en compañía está todo desde el principio.
 
 ## Cómo funciona
 
-Todo está en `src/guia.js`. `GUIAS` tiene la frase, el botón y la persona de cada objetivo. `ABRE` dice en qué objetivo se presenta cada pieza. `guia(s)` y `abierto(s,pieza)` son lo que lee `src/pantalla.js`, que dibuja la flecha y esconde lo cerrado. Las teclas de lo que está cerrado tampoco responden.
+Todo está en `src/guia.js`. `GUIAS` tiene la frase, el botón y la persona de cada objetivo; puede ser una función si la frase depende de lo que pasa, como cuando la mani está parada. `ABRE` dice en qué objetivo se presenta cada pieza. `guia(s)` y `abierto(s,pieza)` son lo que lee `src/pantalla.js`, que dibuja la flecha y esconde lo cerrado. Las teclas de lo que está cerrado tampoco responden.
 
 El DNI no se cierra nunca: se abre desde la primera mani.
 

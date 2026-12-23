@@ -37,7 +37,7 @@ El editor permite crear manifestaciones y campañas a medida sin escribir códig
 | El mapa | La ruta por calles reales con sus desvíos, y encima la mani a escala: los bloques con su color, la gente, la policía, los objetos y la cara de cada grupo |
 | La calle | La vista previa: la misma calle del juego, con la gente y la policía que se han puesto |
 | La fila de la mani | Los bloques en orden, de la cola a la cabeza, y «Añadir gente» |
-| La ficha | Solo lo que se ha tocado. Sin nada elegido, enseña la entrada a Ruta, Gente, Grupos, Policía, Calle y Nombre y pancarta, y los avisos |
+| La ficha | Solo lo que se ha tocado. Sin nada elegido, enseña la entrada a Ruta, Gente, Grupos, Policía, Calle, Cánticos y Nombre y pancarta, y los avisos |
 
 No hay pestañas. Tocar una cara, un bloque, un tramo o un objeto, en el mapa, en la calle o en la fila, abre su ficha.
 
@@ -70,6 +70,7 @@ El editor sabe pedir una descripción de las calles y guardarla en `mapa.sitio`.
 | Grupos | Los grupos que se pueden llevar, quién empieza en cada uno y sus objetivos en orden |
 | Policía | Agentes a los lados, detrás y en reserva, furgones, cordón, persona infiltrada y tensión inicial |
 | Calle | Contenedores, escombros, puestos, muros para pintar y gente en la acera |
+| Cánticos | Los que se graban con la propia voz, como explica [Cánticos grabados](canticos.md) |
 | Nombre y pancarta | Nombre, presentación y lema |
 
 La multitud de fondo añade bloques de otros barrios hasta rondar las diez mil personas. Van por su cuenta y no hay que configurarlos.
@@ -97,7 +98,7 @@ Es la misma pantalla, con el mapa arriba y la ficha debajo, o al lado si está t
 
 ## Límites
 
-No se pueden crear personajes con nombre, tipos de bloque, lemas ni consignas nuevos. Se eligen entre los del juego.
+No se pueden crear personajes con nombre, tipos de bloque ni lemas nuevos. Se eligen entre los del juego. Las consignas nuevas se añaden en «Cánticos».
 
 ## Relacionado
 
