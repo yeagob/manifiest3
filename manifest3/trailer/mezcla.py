@@ -27,6 +27,7 @@ def bombo(g=1):
     t=np.arange(int(2.6*SR))/SR;f=30+70*np.exp(-t*9);x=np.sin(2*np.pi*np.cumsum(f)/SR)*np.exp(-t*2.1);r=np.random.default_rng(5).standard_normal(len(t))*np.exp(-t*16)*.35
     return np.stack([np.tanh(1.8*(x+r))*g]*2,1)
 musica=lee('trailer/musica/a2.mp3')[:N];musica=np.pad(musica,((0,N-len(musica)),(0,0)))
+musica[:12*SR]=.13*np.tanh(musica[:12*SR]/.13)
 voz=np.zeros((N,2));efectos=np.zeros((N,2));cantos=np.zeros((N,2));tambor=np.zeros((N,2))
 guion=json.loads(subprocess.run(['node','--input-type=module','-e',"import {VOCES} from './trailer/guion.mjs';console.log(JSON.stringify(VOCES))"],capture_output=True,check=True).stdout)
 for n,a,b,t in guion:
