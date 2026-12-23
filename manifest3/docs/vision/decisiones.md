@@ -223,7 +223,6 @@ Santiago jugó la primera mani y probó el editor. En la mani encontró problema
 | Se despliega en Vercel, siempre en capas gratuitas, tanto de Vercel como de la base de datos | [Base de datos](../tecnica/base-de-datos.md) |
 | Prefiere guardar la base de datos en el propio Vercel si se puede; si no, se buscan alternativas | [Base de datos](../tecnica/base-de-datos.md) |
 | La base de datos es Turso | [Base de datos](../tecnica/base-de-datos.md) |
-| La base de datos es Turso | [Base de datos](../tecnica/base-de-datos.md) |
 | Hay perfil de usuario y un fuerte componente social | [Multijugador](../multijugador/INDICE.md) |
 | Hay un editor para crear manifestaciones y campañas a medida, que se pueden jugar en multijugador | [Editor](../editor/INDICE.md) |
 
