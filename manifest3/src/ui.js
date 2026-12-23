@@ -7,7 +7,7 @@ import {fate} from './etapas.js';
 import {CANALES} from './catalogo-sonido.js';
 import {foto,esc,boton} from './ficha.js';
 import {rutaSvg} from './mapa.js';
-import {bocadillo,dialogoHtml} from './ficha-dialogo.js';
+import {bocadillo,charlaHtml} from './ficha-dialogo.js';
 import {vista} from './dialogo.js';
 import {datosDe} from './conversaciones.js';
 import {pistasDe,sospecha} from './infiltrado.js';
@@ -15,15 +15,18 @@ const ans=(i,t,small='',css='',dis=false)=>boton('ans:'+i,t,small,css,dis);
 const SUCESOS={
   lema:()=>'<h2>¿Qué dice la pancarta?</h2><p>Irá en cabeza todo el camino. Es lo primero que se verá de la mani.</p><div class="choices">'+LEMAS.map((l,i)=>ans(i,l.text,l.note)).join('')+'</div>',
   brief:s=>{const L=LEVELS[s.level];return '<div class="who">'+foto(L.lead)+'<div><p class="linea">'+L.group+'</p><h2>'+L.name+'</h2><p class="quote">'+(L.text||'')+'</p><p>Empiezas con '+who(L.lead).name+'. El resto de la mani, '+total(s)+' personas, va por su cuenta.</p></div></div><div class="choices">'+ans(0,'A la calle')+'</div>';},
-  argue:(s,e)=>{const c=who(e.car||e.id);return bocadillo({quien:c.id,dice:c.hint,acota:e.car?'Baja la ventanilla.':'Mira la mani desde la acera.'})+'<div class="choices respuestas">'+Object.values(MOTIVES).map((m,i)=>ans(i,m.say)).join('')+'</div>';},
-  calm:(s,e)=>{const c=who(e.id),p=get(s,e.id);return bocadillo({quien:e.id,acota:'Está a punto de irse.',dice:p?.doubtWhy==='tired'&&c.fear!=='tired'?'No puedo más. Me siento un rato y me voy.':c.fearText})+'<div class="choices respuestas">'+e.opts.map((f,i)=>ans(i,FEARS[f].calm)).join('')+'</div>';},
-  dialogo:(s,e)=>dialogoHtml(vista(e,datosDe(e.id))),
-  charla:(s,e)=>{const c=who(e.id),p=get(s,e.id),l=p?pistasDe(s,p):[],n=p?sospecha(s,p):{n:0,hacen:3};return bocadillo({quien:e.id,acota:'Todavía no habéis hablado. ¿Qué haces?'})+(l.length?'<p class="linea"><b>Pistas: '+n.n+' de '+n.hacen+'</b></p>'+l.map(q=>'<p class="frag">'+q.texto+'</p>').join(''):'')+'<div class="choices">'+ans(0,'Hablar de la causa')+ans(1,'Fijarte bien','Un detalle puede delatar a cualquiera.')+ans(2,'Señalar como infiltrada','Si te equivocas, no lo olvidará.')+'</div>';},
-  pista:(s,e)=>bocadillo({quien:e.id,acota:e.text})+'<div class="choices">'+ans(0,'Seguir')+'</div>',
   cruce:(s,e)=>{const g=RUTAS[s.level][e.i];return '<h2>'+g.ask+'</h2><div class="plano">'+rutaSvg(s,Math.min(600,innerWidth-64),innerWidth<500?112:130)+'</div><div class="choices">'+g.opts.map((o,i)=>ans(i,o.name+(o.ok?' · ruta acordada':' · alternativa'),o.text+(o.goal?'<br><b>Objetivo:</b> '+o.goal.text:''),o.ok?'':'fuera')).join('')+'</div>';},
-  captain:s=>{const f=s.people.find(p=>holds(p,'flor')&&able(p));return bocadillo({quien:'ferrer',acota:'Tensión en la calle: '+Math.round(s.tension)+' de 100.',dice:'De aquí no se pasa. Tengo una orden y muy pocas ganas.'})+'<div class="choices">'+ans(0,'Pedir paso con calma','Escuchará si la tensión está por debajo de 34.')+ans(1,f?'Que '+f.name+' le dé la flor':'No queda ninguna flor','','',!f)+ans(2,'Encararse','Sube mucho la tensión y algo la repercusión.')+ans(3,'Volver con tu gente','','alt')+'</div>';},
   after:(s,e)=>{const n=who(e.id).name;return bocadillo({quien:e.id,acota:'El ruido se va por la calle de abajo. '+n+' sigue en la plaza, con las manos sobre las rodillas. Alguien te tiende una grabadora.'})+'<div class="choices">'+ans(0,'Acompañar a '+n+' a casa','El testimonio dependerá de quien haya grabado.')+ans(1,'Guardar el testimonio','Mañana habrá una versión más. '+n+' volverá por su cuenta.')+'</div>';}
 };
+const CHARLAS={
+  argue:(s,e)=>{const c=who(e.car||e.id);return {quien:c.id,dice:c.hint,acota:e.car?'Baja la ventanilla.':'Mira la mani desde la acera.',ops:Object.values(MOTIVES).map(m=>[m.say])};},
+  calm:(s,e)=>{const c=who(e.id),p=get(s,e.id);return {quien:e.id,acota:'Está a punto de irse.',dice:p?.doubtWhy==='tired'&&c.fear!=='tired'?'No puedo más. Me siento un rato y me voy.':c.fearText,ops:e.opts.map(f=>[FEARS[f].calm])};},
+  dialogo:(s,e)=>{const v=vista(e,datosDe(e.id));return {...v,ops:v.opciones.map(t=>[t])};},
+  charla:(s,e)=>{const p=get(s,e.id),l=p?pistasDe(s,p):[],n=p?sospecha(s,p):{n:0,hacen:3};return {quien:e.id,acota:'Todavía no habéis hablado. ¿Qué haces?',nota:l.length?'<b>Pistas: '+n.n+' de '+n.hacen+'.</b> '+l.map(q=>q.texto).join(' '):'',ops:[['Hablar de la causa'],['Fijarte bien','Un detalle puede delatar a cualquiera.'],['Señalar como infiltrada','Si te equivocas, no lo olvidará.']]};},
+  pista:(s,e)=>({quien:e.id,acota:e.text,ops:[['Seguir']]}),
+  captain:s=>{const f=s.people.find(p=>holds(p,'flor')&&able(p));return {quien:'ferrer',acota:'Tensión en la calle: '+Math.round(s.tension/5)*5+' de 100.',dice:'De aquí no se pasa. Tengo una orden y muy pocas ganas.',ops:[['Pedir paso con calma','Con la tensión por debajo de 34.'],[f?'Que '+f.name+' le dé la flor':'No queda ninguna flor','',!f],['Encararse','Sube mucho la tensión.'],['Volver con tu gente']]};}
+};
+export function charla(s){const c=s.charla,v=c&&CHARLAS[c.k]?.(s,c);return v?{texto:v.dice||'',html:charlaHtml(v,s.ctrl)}:null;}
 export const suceso=s=>SUCESOS[s.ev.k]?.(s,s.ev)||'';
 export const portada=sigue=>'<h2>MANIFIEST!</h2><div class="signs">'+(sigue?boton('continue','Continuar'):'')+boton('new','Nueva partida')+boton('misiones','Misiones')+boton('slots','Cargar partida')+boton('options','Opciones')+boton('archive','Hemeroteca')+boton('editor','Crear')+boton('compania','Jugar en compañía')+boton('credits','Créditos')+'</div>';
 const fila=(id,hechas,libre)=>{const L=LEVELS[id];return boton('mision:'+id,L.name,libre?L.group+(L.text?'. '+L.text:'')+(hechas.includes(id)?' · Completada':''):'Se abre al completar la anterior.','',!libre);};

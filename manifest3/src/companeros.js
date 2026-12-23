@@ -6,7 +6,7 @@ import {DE_PANDILLA} from './autonomia.js';
 import {walkTo} from './policia.js';
 import {caracter,presion} from './caracter.js';
 import {VOZ} from './voces.js';
-import {rnd,clamp,gap,get,lead,block,able,holds,queda,gastar,edge,pick,say,log,bump,Y0,Y1} from './nucleo.js';
+import {rnd,clamp,gap,get,lead,block,able,holds,queda,gastar,edge,pick,say,log,bump,Y0,Y1,hablando} from './nucleo.js';
 export const MAXIMO=12;
 export const CORREA=9;
 export const UMBRAL=.38;
@@ -85,7 +85,7 @@ export function companeros(s){
   const foco=LEVELS[s.level].foco||[a.b],l=[...(PANDA[who(a.id).pan]||[]),...LEVELS[s.level].blocks.filter(b=>foco.includes(b.id)).flatMap(b=>b.named||[])];
   return [...new Set(l)].filter(i=>{const p=i!==s.ctrl&&get(s,i);return p&&p.role==='mani';}).slice(0,MAXIMO);
 }
-const dispuesta=(s,p)=>able(p)&&p.role==='mani'&&!p.act&&(p.ord==='fila'||p.ord==='sigue')&&!p.jump&&!p.micro&&p.id!==s.ctrl&&p.id!==s.live&&s.talk?.id!==p.id&&p.id!==s.infil?.id&&!s.porta?.includes(p.id)&&!block(s,p.b)?.act&&!s.autonomia?.recados?.some(q=>q.id===p.id);
+const dispuesta=(s,p)=>able(p)&&p.role==='mani'&&!p.act&&(p.ord==='fila'||p.ord==='sigue')&&!p.jump&&!p.micro&&p.id!==s.ctrl&&p.id!==s.live&&!hablando(s,p.id)&&p.id!==s.infil?.id&&!s.porta?.includes(p.id)&&!block(s,p.b)?.act&&!s.autonomia?.recados?.some(q=>q.id===p.id);
 function soltar(s,p,e){
   const c=porId[e.plan.k];e.libre=s.time;if(p&&e.plan.fase==='hacer'&&p.pose===c.pose)p.pose='';if(p&&p.ord==='fila')p.stay=false;e.plan=null;
 }
