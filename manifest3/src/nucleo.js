@@ -3,7 +3,7 @@ import {who,defOf,KINDS,LEMAS,PANDA} from './gente.js';
 import {LEVELS} from './levels.js';
 import {OBJETOS} from './objetos.js';
 export const DT=1/30;
-export const VERSION=10;
+export const VERSION=11;
 export const Y0=.75;
 export const Y1=5.6;
 export const ALREDEDOR=4;
@@ -59,8 +59,15 @@ export const DEEDS={
 };
 export const LEN=s=>LEVELS[s.level].length;
 export const edge=s=>{const L=LEVELS[s.level];return s.open||!L.cordon?L.length-2:L.cordon-1;};
-export const headMax=s=>{const L=LEVELS[s.level];return s.open||!L.cordon?L.plaza.to:L.cordon-3.4;};
+export const headMax=s=>{const L=LEVELS[s.level];return L.parar?L.length-2:s.open||!L.cordon?L.plaza.to:L.cordon-3.4;};
 export const llegada=s=>{const L=LEVELS[s.level],b=block(s,'cabeza');return (s.open||!L.cordon)&&!!b&&b.on&&b.x>=headMax(s)-.5;};
+export const ATREVE=60;
+export const animo=p=>Math.min(100,p.activism+(p.brio||0));
+export const canta=(s,p)=>p.id===s.ctrl||animo(p)>=ATREVE;
+export function coro(s,b){if(!b.in)return Math.round(b.n*.6);let n=0;for(const p of s.people)if(p.b===b.id&&p.role==='mani'&&canta(s,p))n++;return n;}
+export const meta=s=>{const L=LEVELS[s.level],{x,to}=L.parar||L.plaza,h=block(s,'cabeza').x;return {x,to,faltan:Math.max(0,x-h),dentro:h>=x&&h<=to,pasada:h>to};};
+export const plantada=s=>s.pace===0&&block(s,'cabeza').v<.1;
+export const enMeta=s=>!!LEVELS[s.level].parar&&meta(s).dentro&&plantada(s);
 export function crowdNear(s,x,r){let n=0;for(const b of s.blocks){if(!b.on)continue;const a=Math.max(b.x-b.len,x-r),c=Math.min(b.x,x+r);if(c>a)n+=b.n*(c-a)/b.len;}return Math.round(n);}
 export const atHead=(s,p)=>{const b=block(s,'cabeza');return !!p&&b&&p.b==='cabeza'&&Math.abs(p.x-(b.x-2))<6&&p.y>.7;};
 export const separada=s=>{const a=lead(s),b=a&&block(s,a.b);return !!b&&a.ord==='sola'&&(a.x>b.x+4||a.x<b.x-b.len-4);};

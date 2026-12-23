@@ -1,6 +1,6 @@
 import {FEARS,MOTIVES,REPLIES} from './cast.js';
 import {who,register,reunir,crew,slots,STREET,DRIVERS,LEMAS,PANDA,COMMON} from './gente.js';
-import {autonomiaStep} from './autonomia.js';
+import {autonomiaStep,autonomo} from './autonomia.js';
 import {companerosStep} from './companeros.js';
 import {localesDe,localesDelCruce,localesStep,romperLocal} from './locales.js';
 import {recogible,recoger} from './inventario.js';
@@ -9,11 +9,11 @@ import {prensaStep} from './prensa.js';
 import {redesStep} from './redes.js';
 import {LEVELS,ORDEN} from './levels.js';
 import {RUTAS,PRIZES,segAt,optOf,deviated} from './rutas.js';
-import {DT,VERSION,Y0,Y1,ALREDEDOR,CORTE,clamp,gap,rnd,pick,get,lead,block,column,total,kindOf,nameOf,mid,able,holds,has,lemaOf,log,say,bump,deed,edge,headMax,crowdNear,atHead,voice,LEN,mine,deMision,grupo,haySon,disturbio,llegada,dar,queda,suena,hablando} from './nucleo.js';
-import {GRITOS,chantsOf,obey,finishWave} from './gritos.js';
+import {DT,VERSION,Y0,Y1,ALREDEDOR,CORTE,clamp,gap,rnd,pick,get,lead,block,column,total,kindOf,nameOf,mid,able,holds,has,lemaOf,log,say,bump,deed,edge,headMax,crowdNear,atHead,voice,LEN,mine,deMision,grupo,haySon,disturbio,llegada,dar,queda,suena,meta,enMeta,canta,coro,hablando} from './nucleo.js';
+import {GRITOS,chantsOf,canto,obey,finishWave} from './gritos.js';
 import {deploy,walkTo,pace,copsStep,cutStep,openLine,startCharge,stopCharge,wound,rescue,witness} from './policia.js';
 import {actStep,poseAct} from './acciones.js';
-import {stage,stages,end,STAGES} from './etapas.js';
+import {stage,stages,end,STAGES,CANTICOS} from './etapas.js';
 import {portaStep,puesto,rodeo,contener} from './lona.js';
 import {empezar,responder} from './dialogo.js';
 import {conversacionDe,deLaAcera} from './conversaciones.js';
@@ -28,7 +28,7 @@ export const pandilla=grupo;
 export function person(id,x,y,role,b=null){
   const c=who(id),h=[...id].reduce((a,q)=>(a*31+q.charCodeAt(0))>>>0,7);
   return {id,name:c.name,b,role,kid:!!c.kid,x,y,ox:x,oy:y,hx:x,hy:y,dir:1,v:0,walk:h%63/10,h:h%997,jump:0,pose:'',stay:false,act:null,ord:'fila',tx:null,ty:null,sx:0,sy:0,
-    energy:72+h%26,fear:h%14,valor:c.valor,activism:c.activism,support:22+h%26,known:0,dicho:[],faced:false,items:[...c.items],cant:{},tag:'',raised:h%5<2,doubt:0,doubtWhy:'',hurt:false,helped:false,held:null,talkAt:-99,micro:0,fichado:false};
+    energy:72+h%26,fear:h%14,valor:c.valor,activism:c.activism,support:22+h%26,known:0,dicho:[],faced:false,items:[...c.items],cant:{},tag:'',raised:h%5<2,brio:0,doubt:0,doubtWhy:'',hurt:false,helped:false,held:null,talkAt:-99,micro:0,fichado:false};
 }
 const KEEP=['activism','valor','known','dicho','faced','items','cant','tag','fichado','hurt','helped'];
 function remember(s,p){
@@ -61,7 +61,7 @@ export function newGame(level=ORDEN[0],carry=null,seed=7){
   const s={version:VERSION,level,seed,time:0,ctrl:'',eye:L.start-6,stage:0,stageT:0,stamp:0,log:[],speech:[],ev:null,charla:null,ended:null,easy:false,
     lema:L.lema||'imprenta',route:RUTAS[level].map((g,i)=>g.opts.length===1?g.opts[0].id:null),seg:0,segDeeds:{},prize:{},deeds:{},flags:{},
     ambient:carry?.ambient??42,local:carry?.local??18,media:carry?.media??6,tension:L.tension??14,
-    pace:L.auto?1:0,paceT:0,infil:null,red:null,portada:null,momentos:null,autoFoto:0,rollo:'',horn:0,hornT:0,blocks:[],people:[],out:{},mem:{...(carry?.mem||{})},cops:[],vans:[],npcs:[],objects:[],walls:[],locales:localesDe(level),suelo:[],cars:[],stones:[],marks:[],leaflets:[],shows:[],waves:[],photos:[],porta:null,cancion:null,
+    pace:L.auto?1:0,paceT:0,infil:null,red:null,portada:null,momentos:null,autoFoto:0,rollo:'',horn:0,hornT:0,blocks:[],people:[],out:{},mem:{...(carry?.mem||{})},cops:[],vans:[],npcs:[],objects:[],walls:[],locales:localesDe(level),suelo:[],cars:[],stones:[],marks:[],leaflets:[],shows:[],waves:[],photos:[],porta:null,cancion:null,cantados:[],rueda:null,arranque:0,unidas:0,unidaT:0,
     shot:0,flash:0,photoT:0,orderT:0,speechT:0,voiceT:0,beat:0,beatT:0,doubtAt:0,phone:0,called:[],live:null,viewers:0,legal:false,radio:false,
     charge:null,cut:null,cutCool:12,gapT:0,guard:!!L.auto&&!L.infiltrado,final:null,hold:0,sitT:0,traffic:0,gate:0,uni:{ch:'',share:0,best:0},open:!L.cordon,tick:0,
     stats:{joined:0,left:[],hurt:[],helped:[],arrested:[],rescued:0,walls:0,burned:0,stones:0,talks:0,faced:[],peak:0,honks:0}};
@@ -72,9 +72,10 @@ export function newGame(level=ORDEN[0],carry=null,seed=7){
   }
   for(const b of s.blocks)if(b.on&&b.kind!=='cabeza')b.st='anda';
   const home=s.blocks.find(b=>defs(s).find(d=>d.id===b.id).named?.includes(L.lead));s.eye=mid(home);sync(s);s.ctrl=L.lead;const a=lead(s);if(L.at){[a.x,a.y]=L.at;a.ord='sola';}a.ox=a.x;a.oy=a.y;s.eye=a.x;
+  for(const [id,l] of Object.entries(L.lleva||{}))for(const k of l)dar(get(s,id),k);
   if(L.infiltrado)infiltrar(s,L.infiltrado);
   s.objects=L.objects.map((o,id)=>({id,...o,life:100,fire:0}));s.walls=L.walls.map(w=>({...w,art:-1}));
-  const [from,to,groups]=L.peds;for(let g=0;g<groups;g++){const gx=from+(to-from)*(g+.2+rnd(s)*.6)/groups;STREET[g%STREET.length].forEach((id,i)=>{const p=person(id,gx+i*.8,.34+rnd(s)*.3,'calle');p.dir=-1;s.people.push(p);});}
+  const [from,to,groups]=L.peds;for(let g=0;g<groups;g++){const gx=from+(to-from)*(g+.2+rnd(s)*.6)/groups;STREET[g%STREET.length].forEach((id,i)=>{const p=person(id,gx+i*.8,.34+rnd(s)*.3,'calle');p.dir=-1;if(L.paseo)p.vaga=[1,0,-1][g%3];s.people.push(p);});}
   deploy(s);
   if(L.cordon)s.npcs.push({id:'ferrer',name:'Capitana Ferrer',x:L.cordon-1.3,y:3.2,ox:0,oy:0,dir:-1,v:0,walk:0,asked:-99});
   if(L.blocks===LEVELS.grande.blocks||level==='papel')s.npcs.push({id:'dario',name:'Darío',x:54,y:.5,ox:54,oy:.5,dir:-1,v:0,walk:0,given:false});
@@ -126,22 +127,33 @@ export function gente(s,k){
   return true;
 }
 export function volver(s){const a=lead(s);if(!a)return;a.ord='fila';a.tx=null;a.stay=false;}
+export const conMusica=s=>{const a=lead(s);return a?s.people.filter(p=>p!==a&&p.role==='mani'&&able(p)&&!p.act&&holds(p,'musica')&&!s.porta?.includes(p.id)&&gap(p,a)<12).sort((p,q)=>gap(p,a)-gap(q,a))[0]||null:null;};
+export function pedirMusica(s){
+  const a=lead(s),p=conMusica(s);if(!p||!able(a)||s.ev||s.ended)return false;const si=p.pose!=='music';
+  p.pose=si?'music':'';p.stay=false;say(s,a,si?p.name+', pon algo.':p.name+', quita la música.',2.4);if(si){deed(s,'musica');log(s,p.name+' pone el radiocasete.','join');}return true;
+}
 export const following=s=>{const a=lead(s);return !!a&&pandilla(a).some(i=>get(s,i)?.ord==='sigue');};
 export function grito(s,k,n=-1){
   const a=lead(s),g=GRITOS.find(g=>g.id===k);if(!a||!g||!able(a)||s.ev||s.ended||s.voiceT>0)return false;
-  const b=block(s,a.b),l=chantsOf(s,b);let ch='';if(k==='consigna'){const now=l.indexOf(b.chant);ch=l[n>=0?n%l.length:(now+1)%l.length];}
+  const b=block(s,a.b);let ch='';
+  if(k==='consigna'){if(s.cancion){log(s,'Dejad que acabe este cántico.','');return false;}ch=canto(s,b,n);if(!ch){log(s,'Ese ya lo habéis cantado. Elige otro.','');return false;}}
   if(k==='vamos'){a.quieto=99;if(llegada(s))log(s,'Ya habéis llegado.','');}
   s.voiceT=2;say(s,a,ch||g.say,2.4);suena(s,'grito',a.x,ch||g.say);s.waves.push({k,ch,x:a.x,y:a.y,r:0,max:voice(s,a),n:0,head:atHead(s,a),done:[]});a.energy=Math.max(4,a.energy-2);return true;
 }
 function cancionStep(s,dt){
-  const c=s.cancion;if(!c)return;c.t+=dt;for(const b of column(s)){b.chant=c.ch;b.ct=4;}
-  if(c.t>=c.dur){s.cancion=null;s.flags.cancion=true;}
+  const c=s.cancion;if(!c)return;c.t+=dt;for(const b of column(s)){b.chant=c.ch;b.ct=6;b.heard=1;}
+  if(!enMeta(s)){s.cancion=null;log(s,'Os habéis movido antes de acabar el cántico.','bad');return;}
+  if(c.t>=c.dur){s.cancion=null;s.cantados.push(c.ch);for(const b of column(s)){b.chant='';b.ct=0;}const n=CANTICOS-s.cantados.length;if(n>0)log(s,n>1?'Quedan '+n+' cánticos.':'Queda un cántico.','join');}
+}
+function cantarEnMeta(s,w){
+  if(w.k!=='consigna'||s.cancion||!enMeta(s)||!w.done.includes('cabeza')||s.cantados.includes(w.ch))return;
+  const fin=s.cantados.length===CANTICOS-1;s.cancion={k:'plaza',ch:w.ch,t:0,dur:fin?16:12,fin};
 }
 function wavesStep(s,dt){
   for(const w of s.waves){
     w.r+=dt*(w.max>90?120:15);
     for(const b of s.blocks){if(!b.on||w.done.includes(b.id))continue;const d=w.x>b.x?w.x-b.x:w.x<b.x-b.len?b.x-b.len-w.x:0;if(d<Math.min(w.r,w.max)){w.done.push(b.id);if(d<w.max*.8){obey(s,b,w);w.n+=w.max>90?b.n:Math.min(b.n,crowdNear(s,w.x,w.max));}}}
-    if(w.r>=w.max){w.end=true;w.n=Math.min(w.n,total(s));finishWave(s,w);}
+    if(w.r>=w.max){w.end=true;w.n=Math.min(w.n,total(s));finishWave(s,w);cantarEnMeta(s,w);}
   }
   s.waves=s.waves.filter(w=>!w.end);
 }
@@ -268,7 +280,7 @@ function blocksStep(s,dt){
     let want=0;const tired=.75+b.en*.003;
     if(b.kind==='cabeza'){
       let lim=headMax(s);const g=RUTAS[s.level],n=g.findIndex((q,k)=>!s.route[k]);if(n>0)lim=Math.min(lim,g[n].x-1);if(s.traffic>0)lim=Math.min(lim,s.gate);
-      if(b.st==='sienta'&&s.pace===0)want=0;else if(s.pace)want=Math.min(s.pace===2?2.7:1.15,Math.max(0,lim-b.x)*1.5)*tired;
+      if(b.st==='sienta'&&s.pace===0)want=0;else if(s.arranque>0)s.arranque-=dt;else if(s.pace)want=Math.min(s.pace===2?2.7:1.15,Math.max(0,lim-b.x)*1.5)*tired;
       if(LEVELS[s.level].auto){if(col.some((q,k)=>k&&col[k-1].x-col[k-1].len-q.x>7&&!q.hueco))want=0;if(col.some(q=>q.hueco)&&s.time%2<1.2)want=0;}
       if(want>.02&&b.st!=='anda')b.st='anda';
     } else if(b.st==='anda'){const d=prev.x-prev.len-.8-b.x;want=d>.02?Math.min(d*1.4,b.run>0?3.4:1.72)*tired:0;}
@@ -279,14 +291,19 @@ function blocksStep(s,dt){
     prev=b;
   });
 }
+function calentar(s,b){
+  const a=lead(s),g=a?pandilla(a).map(i=>get(s,i)).filter(Boolean):[],k=5/(LEVELS[s.level].canto||40);
+  for(const p of s.people)if(p.b===b.id&&p.role==='mani'){const d=Math.min(99,...g.map(q=>gap(p,q)));p.brio=Math.min(60,(p.brio||0)+k*(d<7?1:d<14?.5:.2));}
+}
 function chantStep(s,dt){
   const col=column(s),n=total(s);
-  for(const b of col){b.ct-=dt;if(b.ct<=0){if(b.chant){b.chant='';b.ct=4+rnd(s)*7;}else {const l=chantsOf(s,b);b.chant=l[Math.floor(rnd(s)*l.length)];b.ct=13+rnd(s)*12;}}}
+  for(const b of col){b.ct-=dt;if(b.ct<=0){if(b.chant){b.chant='';b.ct=4+rnd(s)*7;}else if(!LEVELS[s.level].foco||autonomo(s,b.id)){const l=chantsOf(s,b);b.chant=l[Math.floor(rnd(s)*l.length)];b.ct=13+rnd(s)*12;}}}
   if(s.tick%30===0)col.forEach((b,i)=>{
     if(!b.chant)return;const drum=col.slice(Math.max(0,i-2),i+3).some(q=>q.kind==='batucada'),loud=b.heard?4.5:1;
     for(const q of [col[i-1],col[i+1]])if(q&&q.chant!==b.chant&&b.x-q.x<40&&!(q.heard&&!b.heard)&&rnd(s)<(COMMON.includes(b.chant)?.03:.02)*loud*(drum?2.4:1)*(.6+s.ambient*.008)){q.chant=b.chant;q.ct=Math.max(20,b.ct+3);q.heard=b.heard;}
     if(b.heard&&b.ct<4)b.heard=0;
   });
+  if(s.tick%15===0)for(const b of col){if(b.chant&&b.heard)calentar(s,b);b.coro=b.chant?coro(s,b):0;}
   const m={};for(const b of col)if(b.chant)m[b.chant]=(m[b.chant]||0)+b.n;
   let ch='',v=0;for(const k in m)if(m[k]>v){v=m[k];ch=k;}s.uni={ch,share:v/n,best:Math.max(s.uni.best,v/n)};
   if(col.length>1&&s.uni.share>=.75&&!s.deeds.unisono){deed(s,'unisono');bump(s,'local',8);bump(s,'media',8);}
@@ -311,7 +328,7 @@ function peopleStep(s,input,dt){
   const a=lead(s),map=new Map(s.blocks.map(b=>[b.id,b])),byIdMap=new Map(s.people.map(p=>[p.id,p]));
   const cells=new Map();for(const c of s.cops){if(c.base==='poste'&&c.mode==='poste'&&s.tension<30)continue;const k=Math.floor(c.x/3);cells.has(k)?cells.get(k).push(c):cells.set(k,[c]);}
   const x={cop:(px,py,r)=>{for(let k=Math.floor((px-r)/3);k<=Math.floor((px+r)/3);k++)for(const c of cells.get(k)||[])if(!c.calm&&Math.hypot(c.x-px,c.y-py)<r)return true;return false;}};
-  const max=edge(s),lure=s.people.filter(p=>p.pose==='dance'&&p.stay),sitios=portaStep(s),quieta=Math.hypot(input.x,input.y)<=.1,parado=!!s.charla&&!get(s,s.charla.id),cab=map.get('cabeza')?.on?map.get('cabeza'):null;let gone=false;
+  const max=edge(s),lure=s.people.filter(p=>p.pose==='dance'&&p.stay),sitios=portaStep(s),rueda=ruedaStep(s,sitios),quieta=Math.hypot(input.x,input.y)<=.1,parado=!!s.charla&&!get(s,s.charla.id),cab=map.get('cabeza')?.on?map.get('cabeza'):null;let gone=false;
   const ir=(p,x,y,v)=>{const [tx,ty]=rodeo(p,x,y,cab);return walkTo(p,tx,ty,v,dt)&&tx===x;};
   for(let i=0;i<s.people.length;i++){
     const p=s.people[i],b=map.get(p.b);
@@ -338,9 +355,10 @@ function peopleStep(s,input,dt){
       if(b.aside){ty=.42+p.sy*.07;tx+=(p.sy-3)*.35;}
       const sh=b.act&&s.shows.find(q=>q.b===b.id&&q.k!=='gigantes');
       if(sh){const dx=tx-sh.x,dy=(ty-sh.y)*1.25,d=Math.hypot(dx,dy)||.1;if(performs(p,sh)){const w=s.time*.5+p.h;tx=sh.x+Math.cos(w)*sh.r*.45;ty=sh.y+Math.sin(w)*sh.r*.35;}else if(d<sh.r){tx=sh.x+dx/d*(sh.r+p.h%5*.09);ty=clamp(sh.y+dy/d*sh.r/1.25,Y0,Y1);if(Math.abs(ty-sh.y)*1.25<sh.r*.6)tx=sh.x+Math.sign(dx||1)*sh.r;}}
+      const enRueda=rueda?.get(p.id);if(enRueda)[tx,ty]=enRueda;
       const lado=sitios?sitios.indexOf(p.id):-1;if(lado>=0)[tx,ty]=puesto(b,lado);
       const dx=tx-p.x,dy=ty-p.y,d=Math.hypot(dx,dy);
-      if(lado>=0&&d<.3){p.x=tx;p.y=ty;p.dir=1;}else if(d>.12)ir(p,tx,ty,Math.min(5.4,b.v+.25+d*1.2));else if(b.v<.05&&d<.12)p.dir=sh?(sh.x>p.x?1:-1):1;
+      if(lado>=0&&d<.3){p.x=tx;p.y=ty;p.dir=1;}else if(d>.12)ir(p,tx,ty,Math.min(5.4,b.v+.25+d*1.2));else if(b.v<.05&&d<.12)p.dir=sh?(sh.x>p.x?1:-1):enRueda&&p.id!==LEVELS[s.level].centro?(rueda.get(LEVELS[s.level].centro)[0]>p.x?1:-1):1;
       if(Math.abs(dx)<1.2&&b.v>.05)p.dir=1;
     }
     p.x=Math.min(p.x,max);p.y=clamp(p.y,p===a?ACERA:b?.aside||p.y<Y0?.2:Y0,Y1);contener(p,cab);pace(p,dt);
@@ -351,6 +369,12 @@ function peopleStep(s,input,dt){
   }
   if(gone)s.people=s.people.filter(p=>p.role!=='arrested'&&!(p.role==='gone'&&p.x<p.tx));
 }
+function ruedaStep(s,sitios){
+  const c=LEVELS[s.level].centro,m=c&&get(s,c);if(!m||!able(m)||!enMeta(s)){s.rueda=null;return null;}
+  const b=block(s,m.b),x=b.x-4.3,y=3.1,l=s.people.filter(p=>p.role==='mani'&&p.b===m.b&&p!==m&&able(p)&&!sitios?.includes(p.id));
+  if(!s.rueda||s.rueda.length!==l.length||l.some(p=>!s.rueda.includes(p.id)))s.rueda=l.map(p=>({id:p.id,a:(Math.atan2((p.y-y)*1.5,p.x-x)+6.2832)%6.2832})).sort((p,q)=>p.a-q.a).map(p=>p.id);
+  const n=s.rueda.length,en=new Map([[c,[x,y]]]);s.rueda.forEach((id,i)=>{const k=(i+.5)/n*4.45,w=k<.6?.75+k:1.2+k;en.set(id,[x+Math.cos(w)*3.3,y+Math.sin(w)*2.1]);});return en;
+}
 const ACERA=.35;
 export const ESPERA=1.6;
 function acompana(s,p,b,dt){
@@ -360,10 +384,19 @@ function acompana(s,p,b,dt){
   p.x+=(q.v+clamp(atras,0,1.5))*dt;p.dir=1;
 }
 export const performs=(p,q)=>p.id===q.by||has(p,q.k==='roda'?'capoeira':q.k==='teatro'?'teatro':'gigante');
+const LEJOS=6;
+function oir(s,p){
+  const L=LEVELS[s.level];if(!L.oyentes||s.unidas>=L.oyentes||s.time<s.unidaT||(s.tick+p.h)%15)return;
+  const q=s.blocks.find(q=>q.on&&(q.chant||q.noise>0)&&p.x<q.x+LEJOS&&p.x>q.x-q.len-LEJOS);if(!q)return;
+  p.support=clamp(p.support+(q.chant?2+(q.coro||0)*.7:3),0,100);if(p.support<100)return;
+  s.unidas++;s.unidaT=s.time+8;say(s,p,pick(s,REPLIES.join));join(s,p,' Os ha oído.');
+}
 function street(s,p,a,b,dt){
   if(hablando(s,p.id)){if(p.v<.3)p.dir=a.x>p.x?1:-1;return;}
   if((s.tick+p.h)%15===0){const q=s.blocks.find(q=>q.on&&p.x<q.x&&p.x>q.x-q.len);if(q&&s.stage>0){p.support=clamp(p.support+.5*((q.chant?.35:0)+(q.noise>0?.5:0)+s.local*.006+(s.shows.some(w=>Math.abs(w.x-p.x)<9)?2.2:0)),0,100);if(p.support>=100)join(s,p,' Nadie se lo ha pedido.');}}
-  if(Math.abs(p.x-p.hx)>.3)walkTo(p,p.hx,p.hy,1.1,dt);else if(p.v===0&&p.h%3)p.dir=a&&a.x>p.x?1:-1;
+  oir(s,p);if(p.role!=='calle')return;
+  if(p.vaga&&!s.blocks.some(q=>q.on&&p.x<q.x+9&&p.x>q.x-q.len-9)){const [d,h]=LEVELS[s.level].peds;p.hx+=p.vaga*.9*dt;if(p.hx<d-14||p.hx>h+6)p.vaga*=-1;}
+  if(Math.abs(p.x-p.hx)>(p.vaga?.05:.3))walkTo(p,p.hx,p.hy,1.1,dt);else if(p.v===0&&p.h%3)p.dir=a&&a.x>p.x?1:-1;
 }
 export function poseOf(s,p,b=block(s,p.b)){
   if(p.hurt)return 'ko';if(p.held)return 'held';if(p.act)return poseAct(p.act.k);if(hablando(s,p.id)||(s.talk||s.charla)&&p.id===s.ctrl)return 'talk';if(p.doubt>0)return 'doubt';
@@ -373,7 +406,7 @@ export function poseOf(s,p,b=block(s,p.b)){
     if(p.ord==='fila'&&b.st==='sienta'&&p.v<.3)return 'sit';
     if(b.kind==='batucada'&&holds(p,'tambor')&&b.st!=='sienta')return 'tambor';
     if(b.noise>0&&p.h%3)return holds(p,'cacerola')?'cacerola':'palmas';
-    if(b.chant&&(s.cancion||p.h%10<6))return 'chant';
+    if(b.chant&&canta(s,p))return 'chant';
   }return '';
 }
 function carsStep(s,dt){

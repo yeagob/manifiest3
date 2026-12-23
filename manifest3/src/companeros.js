@@ -85,7 +85,7 @@ export function companeros(s){
   const foco=LEVELS[s.level].foco||[a.b],l=[...(PANDA[who(a.id).pan]||[]),...LEVELS[s.level].blocks.filter(b=>foco.includes(b.id)).flatMap(b=>b.named||[])];
   return [...new Set(l)].filter(i=>{const p=i!==s.ctrl&&get(s,i);return p&&p.role==='mani';}).slice(0,MAXIMO);
 }
-const dispuesta=(s,p)=>able(p)&&p.role==='mani'&&!p.act&&(p.ord==='fila'||p.ord==='sigue')&&!p.jump&&!p.micro&&p.id!==s.ctrl&&p.id!==s.live&&!hablando(s,p.id)&&p.id!==s.infil?.id&&!s.porta?.includes(p.id)&&!block(s,p.b)?.act&&!s.autonomia?.recados?.some(q=>q.id===p.id);
+const dispuesta=(s,p)=>able(p)&&p.role==='mani'&&!p.act&&(p.ord==='fila'||p.ord==='sigue')&&!p.jump&&!p.micro&&p.pose!=='music'&&p.id!==s.ctrl&&p.id!==s.live&&!hablando(s,p.id)&&p.id!==s.infil?.id&&!s.porta?.includes(p.id)&&!block(s,p.b)?.act&&!s.autonomia?.recados?.some(q=>q.id===p.id);
 function soltar(s,p,e){
   const c=porId[e.plan.k];e.libre=s.time;if(p&&e.plan.fase==='hacer'&&p.pose===c.pose)p.pose='';if(p&&p.ord==='fila')p.stay=false;e.plan=null;
 }
@@ -125,6 +125,7 @@ export function companerosStep(s,dt){
     for(const i in a.m)if(!a.ids.includes(i)){if(a.m[i].plan)soltar(s,get(s,i),a.m[i]);delete a.m[i];}
     a.ids.forEach((i,n)=>{if(!a.m[i])a.m[i]={plan:null,piensa:s.time+2+n*.4,libre:s.time,esperas:{},ultimo:''};});
   }
+  if(s.arranque>0||s.rueda){for(const i of a.ids){const e=a.m[i];if(e.plan)soltar(s,get(s,i),e);e.piensa=s.time+8;}return;}
   for(const i of a.ids){
     const e=a.m[i];if(!e.plan&&e.piensa>s.time)continue;
     const p=get(s,i);if(!p||!dispuesta(s,p)){if(e.plan)soltar(s,p,e);e.piensa=s.time+1;continue;}

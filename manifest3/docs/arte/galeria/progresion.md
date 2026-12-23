@@ -2,7 +2,7 @@
 titulo: Capturas de la progresión
 resumen: La primera mani de diez personas paso a paso y el comienzo de las siguientes en móvil.
 estado: hecho
-actualizado: 2026-12-22
+actualizado: 2026-12-23
 codigo: []
 skills: []
 ---
@@ -39,13 +39,17 @@ Mónica es de tu grupo y se la puede llevar. El botón que toca se resalta en am
 
 La mani anda y quien se maneja va con ella.
 
-![El panel de pedir con las tres consignas ante la Casa de la Vila](../../capturas/progresion/cantar.jpg)
+![El objetivo pide parar la mani en la plaza](../../capturas/progresion/parar.jpg)
 
-En la plaza se elige qué cantar.
+La mani no se para sola: hay que pedirlo.
 
-![Las diez personas cantan y la barra del objetivo avanza](../../capturas/progresion/cancion.jpg)
+![El panel de pedir con un cántico hecho y dos por hacer](../../capturas/progresion/cantar.jpg)
 
-Cuando la barra se llena, la misión termina.
+En la plaza se eligen los tres cánticos.
+
+![El grupo canta en círculo alrededor de Mónica](../../capturas/progresion/cancion.jpg)
+
+Todos rodean a Mónica. Al acabar el tercero, la misión termina.
 
 ![Cierre de la primera mani](../../capturas/progresion/final.jpg)
 

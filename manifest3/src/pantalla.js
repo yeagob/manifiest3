@@ -1,6 +1,6 @@
-import {lead,get,block,able,mine,total,mid,atHead,separada,llegada} from './nucleo.js';
+import {lead,get,block,able,mine,total,mid,atHead,separada,llegada,enMeta} from './nucleo.js';
 import {who} from './gente.js';
-import {near,leads,following,chants} from './sim.js';
+import {near,leads,following,chants,conMusica} from './sim.js';
 import {hayGente} from './alrededor.js';
 import {actionsOf} from './acciones.js';
 import {GRITOS} from './gritos.js';
@@ -13,7 +13,7 @@ import {makeControl} from './control.js';
 import {makeArrastre} from './arrastrar.js';
 import {suceso,charla,pausa,ayuda} from './ui.js';
 import {movil} from './movil.js';
-import {guia,abierto} from './guia.js';
+import {guia,abierto,suelta} from './guia.js';
 import {cara} from './ficha.js';
 import {leer as leerRedes,redes,cuenta,llevaMovil} from './redes.js';
 const $=q=>document.querySelector(q);
@@ -63,6 +63,7 @@ export function makePantalla({scene,estado,hacer,v,menu=()=>{},sonar=()=>{},cama
       case 'coger':if(near(s)?.k==='pick')hacer('hablar');break;
       case 'hacer':pedir=false;if(q==='foto'&&camara){if(modal)cerrar();control.quieto();camara.abre(s);}else hacer('accion',q);break;
       case 'pedir':pedir=!pedir;break;
+      case 'musica':pedir=false;hacer('musica');break;
       case 'grito':pedir=false;hacer('grito',u,w===undefined?-1:+w);break;
       case 'gente':pedir=false;hacer('gente',q);break;
       case 'volver':control.quieto();hacer('volver');break;
@@ -104,16 +105,17 @@ export function makePantalla({scene,estado,hacer,v,menu=()=>{},sonar=()=>{},cama
     if(e.code==='Escape'){if(['ficha','dar','pausa','ayuda','movil','x'].includes(modal))cerrar();else menu('escape');}
     if(e.code==='KeyC'&&modal==='ficha')cerrar();
   }
-  const acciones=s=>{if(!abierto(s,'acciones'))return [];const p=lead(s),l=p&&able(p)?actionsOf(s,p,2).filter(a=>a.id!=='foto'||!p.items.includes('movil')||p.items.includes('camara')):[],si=l.filter(a=>!a.dis);return si.length?si.slice(0,innerHeight<=520?2:3):l.slice(0,1);};
+  const acciones=s=>{const todas=abierto(s,'acciones'),p=lead(s),l=p&&able(p)?actionsOf(s,p,2).filter(a=>todas||suelta(s,'hacer:'+a.id)).filter(a=>a.id!=='foto'||!p.items.includes('movil')||p.items.includes('camara')):[],si=l.filter(a=>!a.dis);return si.length?si.slice(0,innerHeight<=520?2:3):l.slice(0,1);};
   function pancarta(){
     const s=estado(),si=juego&&!mapaAbierto&&(enCabeza(s)||sobreP||leyendo>0),e=$('#pancarta');
     poner('#pancarta',pancartaHtml(lemaActual(s)));e.classList.toggle('alzada',si);document.body.classList.toggle('con-pancarta',si);
   }
   function panelPedir(s,p){
-    const l=leads(p),lejos=p.micro>0?'toda la mani':atHead(s,p)?'la cabeza, y con ella toda la mani':'quien tengas cerca',b=block(s,p.b),voz=s.voiceT>0;
+    const l=leads(p),lejos=p.micro>0?'toda la mani':atHead(s,p)?'la cabeza, y con ella toda la mani':'quien tengas cerca',b=block(s,p.b),voz=s.voiceT>0,hechos=enMeta(s)?s.cantados:[],dj=conMusica(s);
     return (l&&abierto(s,'gente')?'<h4>A tu gente</h4><div class="fila">'+(following(s)?'<button data-a="gente:volved">Volved al sitio</button>':'<button data-a="gente:venid">Venid conmigo</button>')+'<button data-a="gente:bailad">Bailad</button></div>':'')+
       '<h4>A gritos. Te oirá '+lejos+'</h4><div class="fila">'+GRITOS.filter(g=>g.id!=='consigna'&&(g.id!=='vamos'||!llegada(s))&&abierto(s,'grito:'+g.id)).map(g=>'<button data-a="grito:'+g.id+'"'+(voz?' disabled':'')+'>'+g.name+'</button>').join('')+'</div>'+
-      (!abierto(s,'consigna')?'':'<h4>Pide que canten</h4><div class="fila larga">'+chants(s).map((t,i)=>'<button data-a="grito:consigna|'+i+'" class="'+(b.chant===t?'on':'')+'"'+(voz?' disabled':'')+'>'+esc(t)+'</button>').join('')+'</div>');
+      (dj?'<h4>A quien lleva el radiocasete</h4><div class="fila"><button data-a="musica">'+esc(dj.name)+(dj.pose==='music'?', quita la música':', pon música')+'</button></div>':'')+
+      (!abierto(s,'consigna')?'':'<h4>Pide que canten</h4><div class="fila larga">'+chants(s).map((t,i)=>'<button data-a="grito:consigna|'+i+'" class="'+(b.chant===t?'on':'')+'"'+(voz||s.cancion||hechos.includes(t)?' disabled':'')+'>'+(hechos.includes(t)?'✓ ':'')+esc(t)+'</button>').join('')+'</div>');
   }
   function senalar(g){
     const l=(g?.senala||[]).map(a=>[...document.querySelectorAll('#hud [data-a="'+a+'"],#hud [data-a^="'+a+(a.endsWith(':')?'':'|')+'"]')].filter(e=>e.offsetParent!==null&&!e.disabled&&!(a.startsWith('hacer:')&&e.classList.contains('on')))).filter(l=>l.length).pop()||[];

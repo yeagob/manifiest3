@@ -56,7 +56,7 @@ En las primeras misiones hay todavía menos: cada pieza aparece cuando se enseñ
 
 Las acciones dependen de la persona. Se enseñan las que puede hacer ahora mismo, tres como mucho y dos en móvil horizontal. Si no puede hacer ninguna, sale una apagada que dice qué le falta.
 
-«Pedir» reúne lo que se le pide a otra gente: a su grupo, a gritos a quien le oiga y las consignas. Encima de los gritos pone a quién llegan.
+«Pedir» reúne lo que se le pide a otra gente: a su grupo, a gritos a quien le oiga, la música a quien lleve un radiocasete cerca y las consignas. Encima de los gritos pone a quién llegan.
 
 La foto con el móvil no tiene botón propio en la calle. Está en el teléfono, que se abre tocando su icono en la tarjeta.
 

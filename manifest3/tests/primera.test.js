@@ -2,7 +2,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {newGame,step,cycle} from '../src/sim.js';
 import {ordenar} from '../src/ordenes.js';
-import {lead,get,block,mine,grupo,separada,haySon} from '../src/nucleo.js';
+import {lead,get,block,mine,grupo,separada,haySon,meta} from '../src/nucleo.js';
+import {pasar} from '../src/inventario.js';
 import {delante,puesto,rodeo} from '../src/lona.js';
 import {actionsOf} from '../src/acciones.js';
 import {stage} from '../src/etapas.js';
@@ -26,9 +27,33 @@ test('la pancarta lleva siempre una persona a cada lado',()=>{
     s.pace=1;run(s,15);s.porta.forEach((id,i)=>{const p=get(s,id),[x,y]=puesto(b,i);assert(Math.hypot(p.x-x,p.y-y)<.6,l);});}
   const s=newGame('gatos'),id=s.porta[0];get(s,id).hurt=true;run(s,4);assert(s.porta[0]&&s.porta[0]!==id);
 });
-test('el tutorial acaba cuando termina la canción',()=>{
-  const s=newGame('gatos'),b=block(s,'cabeza');s.stage=5;b.x=74;for(const p of s.people)p.x=p.ox=b.x-3;assert.equal(stage(s).id,'cantar');run(s,3);assert.equal(stage(s).id,'cantar');
-  assert(ordenar(s,'grito','consigna',0));run(s,3);assert.equal(stage(s).id,'cancion');assert(s.cancion.t>0&&b.chant===s.cancion.ch);run(s,s.cancion.dur);assert.equal(s.ended.kind,'mision');
+const enPlaza=()=>{const s=newGame('gatos'),b=block(s,'cabeza');s.stage=6;s.pace=0;b.x=72;for(const p of s.people)if(p.role==='mani')p.x=p.ox=b.x-3;return s;};
+test('el tutorial acaba con tres cánticos distintos en la plaza y todos en corro alrededor de Mónica',()=>{
+  const s=enPlaza(),m=get(s,'monica'),coros=[];run(s,4);
+  for(let n=0;n<3;n++){assert(ordenar(s,'grito','consigna',n));run(s,3);coros.push(block(s,'cabeza').coro);assert.equal(s.cancion.fin,n===2);assert.equal(ordenar(s,'grito','consigna',2),false);run(s,s.cancion.dur);assert.equal(s.cancion,null);if(n<2)assert.equal(ordenar(s,'grito','consigna',n),false);}
+  const l=s.rueda.map(id=>get(s,id));assert(l.length>=7);for(const p of l)if(p.id!==s.ctrl){const d=Math.hypot(p.x-m.x,p.y-m.y);assert(d>1.5&&d<3.9,p.id+d);}assert(l.some(p=>p.x<m.x)&&l.some(p=>p.x>m.x)&&l.some(p=>p.y<m.y)&&l.some(p=>p.y>m.y));
+  assert(coros[0]<coros[1]&&coros[1]<coros[2]&&coros[2]>=8,coros.join());assert.equal(new Set(s.cantados).size,3);assert.equal(s.ended.kind,'mision');
+});
+test('nadie canta en la primera mani si no se pide',()=>{
+  const s=newGame('gatos');s.stage=3;ordenar(s,'grito','vamos');run(s,38,()=>{assert(s.blocks.every(b=>!b.chant&&!b.noise));return {x:0,y:0};});assert.equal(s.stats.joined,0);
+});
+test('un cántico por el camino suma a alguien de la acera y luego vuelve el murmullo',()=>{
+  const s=newGame('gatos'),b=block(s,'cabeza'),q=s.people.find(p=>p.role==='calle');s.stage=4;s.pace=1;q.x=q.hx=b.x-2;run(s,1);assert(ordenar(s,'grito','consigna'));run(s,8);assert(s.stats.joined>0);run(s,14);assert.equal(b.chant,'');
+});
+test('pasar de largo por la plaza obliga a repetir, y pararse antes no cuenta',()=>{
+  const s=newGame('gatos');s.stage=4;ordenar(s,'grito','vamos');run(s,15);ordenar(s,'grito','parad');run(s,5);assert.equal(stage(s).id,'llegar');assert(meta(s).faltan>0);ordenar(s,'grito','vamos');
+  for(let k=0;k<4000&&!s.ended;k++)step(s);assert.equal(s.ended.kind,'largo');
+});
+test('primero cantan tres o cuatro y al repetir se anima el resto',()=>{
+  const s=newGame('gatos'),b=block(s,'cabeza'),a=lead(s),m=get(s,'monica');s.stage=4;Object.assign(a,{x:m.x-1,y:m.y,ord:'fila'});const l=[];
+  for(let n=0;n<4;n++){assert(ordenar(s,'grito','consigna'));run(s,2.5);l.push(b.coro);run(s,22);assert.equal(b.coro,0);}assert(l[0]>=3&&l[0]<=5,l.join());assert(l[1]>l[0]&&l[3]===10,l.join());
+});
+test('se le puede pedir a Marcos que ponga música y que la quite',()=>{
+  const s=newGame('gatos'),a=lead(s),p=get(s,'marcos');Object.assign(a,{x:p.x-2,y:p.y});assert(ordenar(s,'musica'));run(s,6);assert.equal(p.pose,'music');assert(haySon(s,a));assert(ordenar(s,'musica'));assert.equal(p.pose,'');
+});
+test('la cacerola es de Eli y se puede tocar o dar a Mónica',()=>{
+  const s=newGame('gatos'),a=lead(s),m=get(s,'monica');assert(a.items.includes('cacerola'));Object.assign(a,{x:m.x-1,y:m.y});assert(ordenar(s,'accion','cacerola'));run(s,2);assert(block(s,'cabeza').noise>0);
+  assert(pasar(s,'cacerola','monica'));assert(m.items.includes('cacerola')&&!a.items.includes('cacerola'));
 });
 test('cantar va primero y bailar solo sale si hay música cerca',()=>{
   const s=newGame('gatos'),a=lead(s),l=()=>actionsOf(s,a,9).map(q=>q.id);assert.equal(l()[0],'cantar');assert(!haySon(s,a)&&!l().includes('bailar'));

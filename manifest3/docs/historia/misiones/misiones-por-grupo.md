@@ -2,7 +2,7 @@
 titulo: Misiones por grupo
 resumen: La progresión de cinco misiones, de 10 a 300 personas, qué presenta cada una y cuáles quedan para probar.
 estado: en-curso
-actualizado: 2026-12-22
+actualizado: 2026-12-23
 codigo: [src/levels.js, src/misiones.js, src/etapas.js, src/guia.js]
 skills: [ampliar-misiones]
 ---
@@ -27,7 +27,7 @@ Se empieza con diez personas y cada mani es algo mayor que la anterior. Cada una
 
 | Orden | Misión | Personas | Grupo | Qué presenta |
 |---|---|---|---|---|
-| 1 | Cuatro gatos | 10 | Los de siempre | Andar, hablar, llevar a la otra persona de tu grupo, «¡Vamos!» y cantar |
+| 1 | Cuatro gatos | 10 | Los de siempre | Andar, hablar, llevar a la otra persona de tu grupo, «¡Vamos!», cantar y «¡Parad!» |
 | 2 | La víspera | 40 | Eli y su gente | Tu grupo, la gente de la acera, el miedo y una consigna para toda la mani |
 | 3 | Papel y cola | 90 | La cuadrilla de Manuel | Objetos: usarlos y pasarlos |
 | 4 | El compás | 180 | Batucada La Rotativa | Saltar desde el mapa, los bloques y cómo se contagia una consigna |
@@ -35,7 +35,7 @@ Se empieza con diez personas y cada mani es algo mayor que la anterior. Cada una
 
 Tu grupo empieza con 2 personas, Eli y Mónica, y gana una en cada mani, hasta 6. Lo fija `juntos`, en el bloque; `cuantos` lo completa con gente generada. A quién se puede llevar está en [Trato](../../personas/trato.md).
 
-A «Cuatro gatos» no viene nadie: no hay gente en la acera ni nadie se suma. En las cuatro primeras nadie empieza a dudar por su cuenta y la policía no persigue a nadie. Es el campo `calma` del nivel. Cómo se enseña cada control está en [Aprender a jugar](../../interfaz/aprender-a-jugar.md).
+A «Cuatro gatos» salen diez personas. Por la acera pasea gente que va a lo suyo, y una o dos personas, con quien las acompañe, se unen si os oyen cantar. En las cuatro primeras nadie empieza a dudar por su cuenta y la policía no persigue a nadie. Es el campo `calma` del nivel. Cómo se enseña cada control está en [Aprender a jugar](../../interfaz/aprender-a-jugar.md).
 
 Tras «Cuatro gatos» se cuenta lo que pasa hasta «La víspera», con su [asamblea](../asambleas.md).
 
