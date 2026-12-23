@@ -45,6 +45,7 @@ Los tipos de bloque salen de `KINDS` y los objetos de inventario de `OBJETOS`, s
 ## Reglas
 
 - Una mani es JSON puro: sin funciones y sin `undefined`.
+- La voz de quien juega nunca entra en la mani: va aparte, con `src/grabaciones.js`, y no se envía.
 - Lo que llega de fuera pasa por `validar`. Los textos se muestran con `esc`.
 - `formato.js` y `objetivos.js` no tocan la pantalla: también se ejecutan en un servidor.
 - Un `export` por instrucción, o el compilador pierde el segundo nombre.
@@ -59,5 +60,8 @@ Desde `manifest3`:
     node qa/editor.mjs
     node build.mjs
     node qa/creada.mjs
+    node qa/canticos.mjs Jugar.html pc
+    node qa/canticos.mjs Jugar.html movil
+    node qa/canticos.mjs Jugar.html negado
 
 Documenta el cambio en `manifest3/docs/editor` con la skill `documentacion`.

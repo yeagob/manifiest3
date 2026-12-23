@@ -45,6 +45,7 @@ Lo más reciente va arriba, agrupado por día. Cada fila dice qué se decidió y
 | Los cánticos sintetizados sirven de momento como gente coreando. No son los definitivos | [Sonido](../arte/sonido.md) |
 | La capa de sonido se queda como está en esta etapa | [Sonido](../arte/sonido.md) |
 | Al principio del tutorial solo se oye murmullo: nadie canta si no se pide | [Sonido](../arte/sonido.md) |
+| En el editor se puede grabar un cántico propio. Un proceso determinista lo distorsiona y lo multiplica hasta que parece el de una multitud, con tres niveles: cantan unos pocos, muchos o todos | [Cánticos grabados](../editor/canticos.md) |
 | Durante una conversación, los cánticos y el ambiente se amortiguan y bajan un poco | [Sonido](../arte/sonido.md) |
 
 ## 22 de diciembre de 2026

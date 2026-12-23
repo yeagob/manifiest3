@@ -4,7 +4,9 @@ import {THEMES} from './levels.js';
 import {PRIZES} from './rutas.js';
 import {OBJETOS,compartible} from './objetos.js';
 import {TIPOS,HACER,nuevoObjetivo,textoDe} from './objetivos.js';
-import {LIMITES,LUGARES,TIPOS_OBJETO,REPARTO,nuevoId,personas,bloqueDe,nombreBloque,idBloque,sanear,ajustar,revisar,nuevaMani,multitud,nuevaCampana,revisarCampana,trazar,rutaDe} from './formato.js';
+import {LIMITES,LUGARES,TIPOS_OBJETO,REPARTO,nuevoId,personas,bloqueDe,nombreBloque,idBloque,sanear,ajustar,revisar,nuevaMani,multitud,nuevaCampana,revisarCampana,trazar,rutaDe,textoCantico} from './formato.js';
+import {NIVELES,TOPE} from './gentio.js';
+import {guardar as guardarVoz,leer as leerVoz,podar} from './grabaciones.js';
 import {crearTablero,columna,COLOR_OBJETO} from './tablero.js';
 import {crearPrevia} from './previa.js';
 import {planoSvg} from './plano.js';
@@ -24,7 +26,7 @@ const si=(k,v,t,ayuda='')=>'<label class="si"><input type="checkbox" data-c="'+k
 const ficha=(a,t,on)=>b(a,esc(t),'ficha'+(on?' on':''));
 const ICONO={
   mirar:'<path d="M6 3l12 9-6 1 4 7-3 1-3-7-4 4z"/>',ruta:'<path d="M5 19c0-7 14-5 14-12" fill="none" stroke-width="2.4"/><circle cx="5" cy="19" r="2.6"/><circle cx="19" cy="6" r="2.6"/>',desvio:'<path d="M4 18h16" fill="none" stroke-width="2.4"/><path d="M5 17c1-12 13-12 14 0" fill="none" stroke-width="2.4" stroke-dasharray="3.4 2.6"/>',
-  contenedor:'<path d="M3 8h18l-2 11H5z"/><path d="M3 5h18v2H3z"/>',escombros:'<path d="M2 20l5-8 4 4 4-8 7 12z"/>',puesto:'<path d="M3 4h18l1 6H2z"/><path d="M4 12v8M20 12v8M4 15h16" fill="none" stroke-width="2"/>',muro:'<path d="M2 5h9v4H2zM13 5h9v4h-9zM2 11h5v4H2zM9 11h8v4H9zM19 11h3v4h-3zM2 17h9v4H2zM13 17h9v4h-9z"/>'
+  contenedor:'<path d="M3 8h18l-2 11H5z"/><path d="M3 5h18v2H3z"/>',escombros:'<path d="M2 20l5-8 4 4 4-8 7 12z"/>',puesto:'<path d="M3 4h18l1 6H2z"/><path d="M4 12v8M20 12v8M4 15h16" fill="none" stroke-width="2"/>',cantico:'<rect x="8.5" y="2" width="7" height="12" rx="3.5"/><path d="M5 11c0 9 14 9 14 0M12 18v4M8 22h8" fill="none" stroke-width="2"/>',muro:'<path d="M2 5h9v4H2zM13 5h9v4h-9zM2 11h5v4H2zM9 11h8v4H9zM19 11h3v4h-3zM2 17h9v4H2zM13 17h9v4h-9z"/>'
 };
 const HERRAMIENTAS=[['mirar','Mirar'],['ruta','Ruta'],['desvio','Desvío'],['contenedor','Contenedor'],['escombros','Escombros'],['puesto','Puesto'],['muro','Muro']];
 const AMBIENTES={manana:'Mercado y vecindario',escuelas:'Escuelas',avenida:'Avenida',callejon:'Callejones',cristal:'Oficinas',solar:'Solar',noche:'De noche'};
@@ -34,14 +36,24 @@ const objeto=k=>'<img class="cosa" data-cosa="'+k+'" alt="">';
 const metros=n=>n>=1000?(n/1000).toFixed(1).replace('.',',')+' km':Math.round(n/10)*10+' m';
 const muchos=(n,uno,varios)=>miles(n)+' '+(n===1?uno:varios);
 const poner=(o,ruta,v)=>{const l=ruta.split('.'),k=l.pop();const t=l.reduce((q,i)=>q[i],o);if(v===undefined)delete t[k];else t[k]=v;};
-export function abrirEditor({jugar,cerrar,publicar=null,describir=null,puedeDescribir=null,escena=null,lienzo=null,raiz=document.body,inicio=null}={}){
+const FALLA_MICRO={
+  NotAllowedError:'El navegador no deja usar el micrófono. Dale permiso y vuelve a pulsar «Grabar».',SecurityError:'El navegador no deja usar el micrófono en esta página.',NotFoundError:'No se encuentra ningún micrófono.',NotReadableError:'Otro programa está usando el micrófono.',
+  SinPermisoDeSitio:'El navegador solo da el micrófono en una página segura. Abre el juego desde su archivo o desde una dirección https.'
+};
+export function abrirEditor({sonido=null,jugar,cerrar,publicar=null,describir=null,puedeDescribir=null,escena=null,lienzo=null,raiz=document.body,inicio=null}={}){
   const el=document.createElement('div');el.id='editor';raiz.append(el);
-  let vista='biblioteca',lugar='manis',doc=null,camp=null,sitio='inicio',tool='mirar',nota='',modal='',pasado=[],guardado=true,t0=0,gesto=false,ver='mapa',tablero=null,previa=null,armada=false,equipoVisto='',pidiendo=false,cerrado=false,describe=false;
+  let vista='biblioteca',lugar='manis',doc=null,camp=null,sitio='inicio',tool='mirar',nota='',modal='',pasado=[],guardado=true,t0=0,gesto=false,ver='mapa',tablero=null,previa=null,armada=false,equipoVisto='',pidiendo=false,cerrado=false,describe=false,toma=null,suenan='';
   const $=q=>el.querySelector(q);
   const guardar=()=>{guardado=camp&&vista==='campana'?campanas.guardar(camp):doc?manis.guardar(doc):true;};
   const foto=()=>{if(gesto)return;pasado.push(JSON.stringify(vista==='campana'?camp:doc));if(pasado.length>40)pasado.shift();};
   const cambiar=(f,todo=true)=>{foto();f(vista==='campana'?camp:doc);if(vista==='mani')ajustar(doc);guardar();todo?pintar():refrescar();};
   const avisar=t=>{nota=t;clearTimeout(t0);t0=setTimeout(()=>{nota='';$('.nota')?.remove();},4200);$('.nota')?.remove();el.insertAdjacentHTML('beforeend','<div class="nota" role="status">'+esc(t)+'</div>');};
+  const tomas=new Map(),grabada=id=>{if(!id)return null;if(!tomas.has(id)){tomas.set(id,undefined);leerVoz(id).then(g=>{tomas.set(id,g);if(!cerrado&&vista==='mani'&&/^cantico/.test(sitio)&&!escribiendo())pintar();});}return tomas.get(id);};
+  const escribiendo=()=>/INPUT|TEXTAREA/.test(document.activeElement?.tagName)&&el.contains(document.activeElement);
+  const canticos=()=>doc?.nivel.canticos||[];
+  function callar(){sonido?.calla();suenan='';if(!toma)return;clearInterval(toma.reloj);toma.micro?.cancela();toma=null;}
+  const vocesVivas=()=>[...manis.lista(),...campanas.lista().flatMap(c=>(c.pasos||[]).map(p=>p.mani))].flatMap(d=>d?.nivel?.canticos||[]).map(q=>q.voz).filter(Boolean);
+  const medidor=()=>{if(!toma||toma.fase!=='graba')return;const seg=(performance.now()-toma.desde)/1000,m=$('.medidor');if(m){m.firstElementChild.style.transform='scaleX('+toma.micro.nivel().toFixed(2)+')';$('.cuenta').textContent=Math.min(TOPE,Math.floor(seg))+' de '+TOPE+' segundos';}if(seg>=TOPE)HACE.paraVoz();};
   const avisos=()=>vista==='campana'?revisarCampana(camp):revisar(doc);
   const dueno=id=>doc.equipos.find(e=>e.foco.includes(id));
   const puedeJugar=()=>!avisos().some(a=>a.grave);
@@ -104,12 +116,27 @@ export function abrirEditor({jugar,cerrar,publicar=null,describir=null,puedeDesc
         entrada('grupos','Grupos que se llevan',doc.equipos.map(e=>esc(e.name)).join(', ')||'Todavía ninguno',doc.equipos.slice(0,3).map(e=>e.lead?cara(e.lead,''):'').join(''))+
         entrada('policia','Policía',polis?muchos(polis,'agente','agentes')+(p.vans.length?', '+muchos(p.vans.length,'furgón','furgones'):'')+(v.cordon?' y un cordón':''):'No hay',cara('a1','policia')+cara('b7','policia'))+
         entrada('calle','Calle',[...O.map(([k,n])=>n+' '+({contenedor:n===1?'contenedor':'contenedores',escombros:n===1?'montón de escombros':'montones de escombros',puesto:n===1?'puesto':'puestos'})[k]),...(v.walls.length?[muchos(v.walls.length,'muro','muros')]:[])].join(', ')||'Sin nada puesto','<span class="signo" style="--c:#4f6a4a">'+dibujo('contenedor')+'</span>')+
+        (sonido?entrada('canticos','Cánticos',canticos().map(q=>'«'+esc(q.text)+'»').join(', ')||'Graba uno con tu voz','<span class="signo" style="--c:#b7392f">'+dibujo('cantico')+'</span>'):'')+
         entrada('mani','Nombre y pancarta',esc(v.name),'<span class="lema-mini">'+esc(LEMAS.find(q=>q.id===v.lema).text)+'</span>');
     },
     mani(){
       const v=doc.nivel;
       return titulo('Nombre y pancarta')+campo('Nombre',texto('nivel.name',v.name,40))+campo('De qué va',texto('nivel.text',v.text,140,'Una frase que se lee antes de empezar',2))+
         campo('Lema de la pancarta','<div class="lemas">'+LEMAS.map(q=>'<button type="button" data-e="lema:'+q.id+'" class="lema'+(q.id===v.lema?' on':'')+'"><b>'+q.text+'</b><small>'+q.note+'</small></button>').join('')+'</div>');
+    },
+    canticos(){
+      return titulo('Cánticos','Graba tu voz y la mani entera la canta.')+canticos().map((q,i)=>entrada('cantico:'+i,'«'+esc(q.text)+'»',q.voz?'Grabado':'Sin grabar','<span class="signo" style="--c:#b7392f">'+dibujo('cantico')+'</span>')).join('')+
+        (canticos().length<LIMITES.canticos?b('cantico','Añadir un cántico','oro'):'');
+    },
+    cantico(n){
+      const i=+n,q=canticos()[i];if(!q||!sonido)return PANEL.canticos();const g=grabada(q.voz),f=toma?.i===i?toma.fase:'';
+      const voz=f==='pide'?'<p class="guia">El navegador te pregunta si puede usar el micrófono. Di que sí.</p>'+b('dejaVoz','Cancelar'):
+        f==='graba'?'<div class="medidor" aria-hidden="true"><i></i></div><p class="cuenta" role="status">0 de '+TOPE+' segundos</p><div class="fila">'+b('paraVoz','Terminar','rojo')+b('dejaVoz','Cancelar')+'</div>':
+        f==='hace'?'<p class="guia" role="status">Escuchando lo que has grabado…</p>':
+        (g?'':'<p class="guia">Canta o grita la consigna una vez, como si estuvieras en la calle.'+(q.voz&&g===null?' La grabación de este cántico no está en este dispositivo. Mientras no lo grabes, suena con voces sintetizadas.':'')+'</p>')+b('grabaVoz:'+i,g?'Grabar otra vez':'Grabar',g?'oro':'rojo');
+      return titulo('Cántico','','canticos')+campo('Qué se canta',texto('@cantico.'+i,q.text,38),'Es lo que se lee sobre la mani mientras se canta.')+campo('Tu voz',voz)+
+        (g&&!f?campo('Cuánta gente canta','<div class="fila niveles">'+Object.entries(NIVELES).map(([k,w])=>'<button type="button" data-e="ensaya:'+i+':'+k+'" class="'+(suenan===k?'on':'')+'" aria-pressed="'+(suenan===k)+'">'+w.name+'</button>').join('')+'</div>','Toca uno para oírlo y otra vez para pararlo. En la mani suena el que toque según cuánta gente lo cante.'):'')+
+        '<p class="guia">La grabación se queda en este dispositivo. Si compartes la mani, viaja la letra, pero no tu voz.</p>'+b('quitaCantico:'+i,'Quitar cántico','peligro');
     },
     ruta(){
       const R=doc.ruta,M=doc.mapa,V=real(),trafico=R.some(g=>g.opts.some(o=>o.id==='avenida')),des=tablero.desvios;
@@ -223,6 +250,7 @@ export function abrirEditor({jugar,cerrar,publicar=null,describir=null,puedeDesc
     m.innerHTML=PANEL[k](id);m.dataset.sitio=sitio;m.scrollTop=igual?y:0;if(igual&&foco)m.querySelector('[data-e="'+foco+'"],[data-c="'+foco+'"]')?.focus({preventScroll:true});rellenar();$('.capa-alta').innerHTML=encima();
   }
   function irA(s,mueve=true){
+    if(s!==sitio)callar();
     if(['objeto','muro'].includes(s.split(':')[0])||!/^(ruta|calle)/.test(s))tool='mirar';sitio=s;const [k,id]=partes();
     if(mueve&&previa){if(k==='bloque')previa.bloque(doc,id);else if(k==='tramo'&&doc.ruta[+id])previa.mirar(doc.ruta[+id].x+8);else if(k==='objeto'||k==='muro'){const o=doc.nivel[k==='muro'?'walls':'objects'][+id];if(o)previa.mirar(o.x);}else if(k==='grupo'){const e=doc.equipos.find(q=>q.id===id),q=e&&doc.nivel.blocks.find(w=>e.foco.includes(w.id)&&w.named?.includes(e.lead));if(q)previa.bloque(doc,q.id);}else if(k==='mani')previa.mirar(doc.nivel.start-3);}
     pintar();const c=$('.fila-mani .on');if(c){const z=$('.fila-mani');z.scrollLeft=c.offsetLeft-z.clientWidth/2+c.offsetWidth/2;}
@@ -230,8 +258,8 @@ export function abrirEditor({jugar,cerrar,publicar=null,describir=null,puedeDesc
   function ponerCosa(x){
     x=Math.round(x);const m=tool==='muro',l=m?doc.nivel.walls:doc.nivel.objects;if(x<4||x>doc.ruta.at(-1).x-4)return avisar('Ahí no cabe. Tiene que quedar entre la salida y la plaza.');if(l.length>=(m?LIMITES.muros:LIMITES.objetos))return avisar('No caben más.');previa.mirar(x);cambiar(()=>{l.push(m?{x,w:6}:{k:tool,x,y:.6});});
   }
-  const abrir=(v,d)=>{desarmar();vista=v;pasado=[];sitio='inicio';tool='mirar';modal='';ver='mapa';equipoVisto='';if(v==='mani'){doc=d;if(!d.mapa){sitio='ruta';}}else if(v==='campana')camp=d;pintar();$('main').scrollTop=0;};
-  function irse(){cerrado=true;clearTimeout(trabajo);desarmar();document.removeEventListener('keydown',tecla,true);el.remove();}
+  const abrir=(v,d)=>{callar();if(v==='biblioteca'){tomas.clear();podar(vocesVivas());}desarmar();vista=v;pasado=[];sitio='inicio';tool='mirar';modal='';ver='mapa';equipoVisto='';if(v==='mani'){doc=d;if(!d.mapa){sitio='ruta';}}else if(v==='campana')camp=d;pintar();$('main').scrollTop=0;};
+  function irse(){callar();cerrado=true;podar(vocesVivas());clearTimeout(trabajo);desarmar();document.removeEventListener('keydown',tecla,true);el.remove();}
   const mover=(l,i,d)=>{[l[i],l[i+d]]=[l[i+d],l[i]];};
   const caja=()=>lugar==='campanas'?campanas:manis,nombre=d=>d.nivel?d.nivel.name:d.name;
   const HACE={
@@ -242,8 +270,8 @@ export function abrirEditor({jugar,cerrar,publicar=null,describir=null,puedeDesc
     jugar(id){if(lugar==='campanas')return lanzarCampana(campanas.abrir(id));elegir(manis.abrir(id));},
     copiar(id){const d=caja().abrir(id);if(d.nivel){d.id=d.nivel.id=nuevoId('c');d.nivel.name=(d.nivel.name+' (copia)').slice(0,40);}else{d.id=nuevoId('k');d.name=(d.name+' (copia)').slice(0,40);}caja().guardar(d);pintar();},
     borrar(id){const d=caja().abrir(id);modal='<h2>¿Borrar «'+esc(nombre(d))+'»?</h2><p>Se borra de este dispositivo y no se puede recuperar.</p><div class="fila">'+b('borrarSi:'+id,'Borrar','peligro')+b('cierra','Conservarla','oro')+'</div>';pintar();},
-    borrarSi(id){caja().borrar(id);modal='';pintar();},cierra(){modal='';pintar();},mostrar(q){ver=q;refrescar();},mapa(q){tablero[q]();},salta(q){const c=columna(doc.nivel);previa.mirar(q==='final'?doc.nivel.plaza.x:q==='cola'?c.at(-1).x0+4:doc.nivel.start-4);tablero.mirar(previa.mira);rotular();},
-    async compartir(id){const d=caja().abrir(id);modal='<h2>Compartir «'+esc(nombre(d))+'»</h2><p>Quien reciba el archivo o el código lo abre con «Importar».</p><textarea readonly rows="4" id="ed-codigo">Preparando el código…</textarea><div class="fila">'+b('copiaCodigo','Copiar','oro')+b('archivo:'+id,'Guardar archivo')+(publicar?b('publicar:'+id,'Publicar'):'')+b('cierra','Cerrar')+'</div>';pintar();const t=await aCodigo(d);if($('#ed-codigo'))$('#ed-codigo').value=t;},
+    borrarSi(id){caja().borrar(id);podar(vocesVivas());modal='';pintar();},cierra(){modal='';pintar();},mostrar(q){ver=q;refrescar();},mapa(q){tablero[q]();},salta(q){const c=columna(doc.nivel);previa.mirar(q==='final'?doc.nivel.plaza.x:q==='cola'?c.at(-1).x0+4:doc.nivel.start-4);tablero.mirar(previa.mira);rotular();},
+    async compartir(id){const d=caja().abrir(id);modal='<h2>Compartir «'+esc(nombre(d))+'»</h2><p>Quien reciba el archivo o el código lo abre con «Importar».'+((d.pasos?.map(p=>p.mani)||[d]).some(q=>q.nivel.canticos?.some(w=>w.voz))?' Tus grabaciones no se comparten: allí los cánticos suenan con voces sintetizadas.':'')+'</p><textarea readonly rows="4" id="ed-codigo">Preparando el código…</textarea><div class="fila">'+b('copiaCodigo','Copiar','oro')+b('archivo:'+id,'Guardar archivo')+(publicar?b('publicar:'+id,'Publicar'):'')+b('cierra','Cerrar')+'</div>';pintar();const t=await aCodigo(d);if($('#ed-codigo'))$('#ed-codigo').value=t;},
     async copiaCodigo(){const t=$('#ed-codigo');try{await navigator.clipboard.writeText(t.value);avisar('Copiado.');}catch{t.focus();t.select();avisar('Selecciona el texto y cópialo.');}},
     archivo(id){const d=caja().abrir(id),a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(d)],{type:'application/json'}));a.download=nombre(d).toLowerCase().normalize('NFD').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')+'.mani.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000);},
     async publicar(id){try{const r=await publicar(caja().abrir(id)),t=$('#ed-codigo');if(t)t.value=r.enlace||r.codigo;avisar('Publicada. Ya puedes copiar y enviar el enlace.');}catch(e){avisar(e.texto||'No se ha podido publicar.');}},
@@ -251,9 +279,25 @@ export function abrirEditor({jugar,cerrar,publicar=null,describir=null,puedeDesc
     importa(){traer($('#ed-codigo').value);},
     ver(...l){irA(l.join(':'));},
     ir(k,id){irA(k==='grupos'&&id?'grupo:'+id:k==='bloques'?'gente':k==='ruta'&&id?'tramo:'+id:k);},
-    deshacer(){const t=pasado.pop();if(!t)return;if(vista==='campana')camp=JSON.parse(t);else{doc=JSON.parse(t);tablero.soltar();}guardar();pintar();},
+    deshacer(){const t=pasado.pop();if(!t)return;callar();if(vista==='campana')camp=JSON.parse(t);else{doc=JSON.parse(t);tablero.soltar();}guardar();pintar();},
     probar(id){const e=doc.equipos.find(q=>q.id===id);if(e)return lanzar(doc,e.id);if(!puedeJugar()){irA('inicio');avisar('Quedan cosas por arreglar.');return;}elegir(doc);},
     probarSi(id,e){lanzar(manis.abrir(id),e);},jugarCampana(){lanzarCampana(camp);},
+    cantico(){const usa=new Set(canticos().map(q=>q.text));let t='AQUÍ ESTAMOS',n=2;while(usa.has(t))t='AQUÍ ESTAMOS '+n++;const i=canticos().length;cambiar(()=>{(doc.nivel.canticos??=[]).push({text:t});},false);irA('cantico:'+i);},
+    quitaCantico(i){callar();cambiar(()=>{doc.nivel.canticos.splice(i,1);if(!doc.nivel.canticos.length)delete doc.nivel.canticos;},false);irA('canticos');},
+    async grabaVoz(i){
+      if(toma)return;callar();const t=toma={i:+i,fase:'pide',micro:null};pintar();
+      try{const m=await sonido.graba();if(toma!==t){m.cancela();return;}t.micro=m;t.fase='graba';t.desde=performance.now();t.reloj=setInterval(medidor,60);pintar();}
+      catch(e){if(toma!==t)return;toma=null;pintar();avisar(FALLA_MICRO[e.name]||'No se ha podido empezar a grabar.');}
+    },
+    dejaVoz(){callar();pintar();},
+    async paraVoz(){
+      const t=toma;if(t?.fase!=='graba')return;t.fase='hace';clearInterval(t.reloj);pintar();let g=null;try{g=await t.micro.acaba();}catch{}
+      if(toma!==t)return;toma=null;if(!g){pintar();return avisar('No se te ha oído bien. Acércate al micrófono y prueba otra vez.');}
+      const id=nuevoId('v'),cabe=await guardarVoz(id,g);tomas.set(id,g);if(cerrado||vista!=='mani'||!canticos()[t.i])return;cambiar(()=>{doc.nivel.canticos[t.i].voz=id;});if(!cabe)avisar('El navegador no deja guardar la grabación. Durará hasta que cierres el juego.');
+    },
+    async ensaya(i,k){
+      if(suenan===k){callar();pintar();return;}const q=canticos()[i],g=q&&tomas.get(q.voz);if(!g)return;suenan=k;pintar();if(!await sonido.ensaya({...g,voz:q.voz},k)&&suenan===k){suenan='';pintar();}
+    },
     lema(k){cambiar(()=>{doc.nivel.lema=k;});},
     async describir(){if(pidiendo||!doc.mapa)return;const id=doc.id,m=JSON.stringify(doc.mapa);pidiendo=true;pintar();try{const t=await describir(structuredClone(doc.mapa));pidiendo=false;if(cerrado||doc?.id!==id)return;if(JSON.stringify(doc.mapa)!==m){pintar();return avisar('La ruta ha cambiado. Pide otra vez la descripción.');}cambiar(()=>trazar(doc,{...doc.mapa,sitio:t}));}catch(e){pidiendo=false;if(!cerrado&&doc?.id===id){pintar();avisar(e.message||'No se ha podido describir el sitio.');}}},
     empieza(i,id){cambiar(()=>{doc.equipos[i].lead=id;});},proponer(){tool='mirar';if(tablero.proponer())pintar();},sinDesvios(){tablero.sinDesvios();},vaciar(){tool='ruta';tablero.vaciar();pintar();},quitaPunto(){tablero.quitarPunto();},guardaDesvio(){tool='mirar';tablero.guardarDesvio();pintar();},
@@ -277,6 +321,7 @@ export function abrirEditor({jugar,cerrar,publicar=null,describir=null,puedeDesc
   function elegir(d){const l=revisar(d);if(d.equipos.length===1)return lanzar(d,d.equipos[0].id);modal='<h2>¿Qué grupo llevas?</h2><div class="fila">'+d.equipos.map(e=>b('probarSi:'+d.id+':'+e.id,esc(e.name),'oro',l.some(a=>a.grave&&(!a.equipo||a.equipo===e.id)))).join('')+b('cierra','Cancelar')+'</div>';pintar();}
   async function traer(t){try{const {tipo,doc:d}=await deTexto(t),c=tipo==='campana'?campanas:manis;if(c.abrir(d.id)){d.id=nuevoId(tipo==='campana'?'k':'c');if(d.nivel)d.nivel.id=d.id;}c.guardar(d);lugar=tipo==='campana'?'campanas':'manis';modal='';pintar();avisar('Importada: '+nombre(d)+'.');}catch{avisar('Ese código o archivo no es de una mani de Manifiest.');}}
   const ESPECIAL={
+    cantico([i],v){const t=textoCantico(v),l=doc.nivel.canticos;if(!t)avisar('Escribe qué se canta.');else if(l.some((q,k)=>k!==+i&&q.text===t))avisar('Ya hay un cántico con esa letra.');else l[i].text=t;},
     fondo(l,v){multitud(doc,personas(doc)-doc.nivel.blocks.filter(q=>q.relleno).reduce((n,q)=>n+q.n,0)+v);},espera([i],v){const q=doc.nivel.blocks[i];if(v)q.wait=doc.nivel.start+20;else delete q.wait;},
     largo([i],v){const g=doc.ruta[i];g.to=g.x+v;},trafico([i,k],v){const o=doc.ruta[i].opts[k];o.id=v?'avenida':otroLugar('lugar');},
     meta([i,k],v){const o=doc.ruta[i].opts[k];o.goal=v?{text:HACER[v].text,deeds:[v],n:o.goal?.n||1}:null;if(!v)delete o.prize;},premio([i,k],v){const o=doc.ruta[i].opts[k];if(v)o.prize=v;else delete o.prize;},

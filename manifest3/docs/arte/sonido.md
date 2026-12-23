@@ -61,6 +61,8 @@ Para que una consigna se distinga de otra, cada una tiene un estilo. `estiloDe`,
 
 Hay cinco: 1, 3, 5, 12 y 24 voces. Dependen de cuánta gente canta en el bloque, `b.coro`, no de cuánta hay: al principio se oye a tres o cuatro personas y el coro crece según se animan. En los cánticos de la plaza el tamaño depende de qué parte de la mani canta, y quien no canta tampoco da palmas ni aplaude. Todas las consignas van al mismo compás que la batucada.
 
+En una mani creada, una consigna puede sonar con la voz de quien juega, multiplicada. Es lo que explica [Cánticos grabados](../editor/canticos.md). Esas consignas no llevan los golpes de su estilo, porque el ritmo es el de la grabación.
+
 Los gritos y las conversaciones usan la misma voz, con una sola persona. Quien habla por megáfono suena por un altavoz.
 
 ## Los cánticos de la plaza
@@ -114,5 +116,6 @@ Santiago ha jugado con el sonido y lo da por bueno para esta etapa. Los estilos 
 ## Relacionado
 
 - [Músicas](musicas.md)
+- [Cánticos grabados](../editor/canticos.md)
 - [Consignas y gritos](../manifestacion/consignas-y-gritos.md)
 - [Simulación](../tecnica/simulacion.md)

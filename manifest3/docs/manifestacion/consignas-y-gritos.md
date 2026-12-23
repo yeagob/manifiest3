@@ -44,6 +44,8 @@ Cada bloque canta por su cuenta. Un bloque puede copiar la frase del vecino; es 
 
 La consigna de la cabeza es siempre el lema de la pancarta.
 
+En una mani creada, los [cánticos grabados](../editor/canticos.md) los puede cantar cualquier bloque.
+
 ## Relacionado
 
 - [Bloques](bloques.md)

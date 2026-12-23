@@ -1,4 +1,5 @@
 import {KINDS,LEMAS,COMMON} from './gente.js';
+import {LEVELS} from './levels.js';
 import {log,bump,deed,lemaOf,block,kindOf,say} from './nucleo.js';
 export const GRITOS=[
   {id:'vamos',name:'¡Vamos!',say:'¡VAMOS!',hint:'La cabeza echa a andar. Un bloque parado te sigue.'},
@@ -8,7 +9,9 @@ export const GRITOS=[
   {id:'ruido',name:'¡Ruido!',say:'¡QUE SE OIGA!',hint:'Cacerolas, silbatos y palmas.'},
   {id:'consigna',name:'Consigna',say:'',hint:'Lanza la consigna de tu bloque. Repite para cambiarla.'}
 ];
-export const chantsOf=(s,b)=>b.kind==='cabeza'?['¡'+lemaOf(s).text+'!',...KINDS.cabeza.chants]:[...KINDS[b.kind].chants,COMMON[0]];
+export const consignaDe=q=>'¡'+q.text+'!';
+const creados=s=>LEVELS[s.level]?.canticos?.map(consignaDe)||[];
+export const chantsOf=(s,b)=>[...new Set([...creados(s),...(b.kind==='cabeza'?['¡'+lemaOf(s).text+'!',...KINDS.cabeza.chants]:[...KINDS[b.kind].chants,COMMON[0]])])];
 export function obey(s,b,w){
   const k=w.k;if(k==='consigna')b.heard=1;
   if(k==='vamos'){b.hueco=false;b.st='anda';if(b.act)b.act.t=99;if(b.kind==='cabeza'){s.pace=1;s.flags.go=true;}if(s.cut&&s.cut.b===b.id)s.cut.hold-=9;}

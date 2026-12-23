@@ -8,7 +8,7 @@ import {TIPOS,HACER,objetivos,nuevoObjetivo} from './objetivos.js';
 import {newGame} from './sim.js';
 import {sanearMapa,tramosDe,sinVias,vestir,apartar,sugerirDesvios} from './trazado.js';
 export const FORMATO=1;
-export const LIMITES={gente:12000,bloque:[8,120],bloques:130,tramos:6,alternativas:3,equipos:8,objetivos:12,pasos:20,largo:[40,160],objetos:40,muros:16,policia:60,furgones:6,acera:44};
+export const LIMITES={gente:12000,bloque:[8,120],bloques:130,tramos:6,alternativas:3,equipos:8,objetivos:12,pasos:20,largo:[40,160],objetos:40,muros:16,policia:60,furgones:6,acera:44,canticos:6};
 export const LUGARES={manana:'El mercado',escuelas:'Calle de las Escuelas',avenida:'La avenida',callejon:'Los callejones',cristal:'La sede de Solaria',solar:'El solar',noche:'La calle de noche'};
 export const TIPOS_OBJETO={contenedor:'Contenedor',escombros:'Escombros',puesto:'Puesto de mercado'};
 export const REPARTO=CAST.map(c=>c.id);
@@ -16,6 +16,7 @@ export const FIJOS=['cabeza','cola','seguidores','portales'];
 const num=(v,a,b,d)=>{const n=Math.round(Number(v));return Number.isFinite(n)?Math.min(b,Math.max(a,n)):d;};
 const txt=(v,max,d='')=>typeof v==='string'?v.replace(/[<>&"`\u0000-\u001f]/g,'').trim().slice(0,max)||d:d;
 const lista=(v,max)=>Array.isArray(v)?v.filter(q=>q&&typeof q==='object').slice(0,max):[];
+export const textoCantico=v=>txt(typeof v==='string'?v.replace(/[¡!«»]/g,' ').replace(/\s+/g,' '):'',38).toLocaleUpperCase('es');
 const clave=v=>typeof v==='string'&&/^[a-z0-9][a-z0-9-]{0,39}$/.test(v)?v:'';
 const tiene=(o,k)=>typeof k==='string'&&Object.hasOwn(o,k);
 export const nuevoId=p=>p+'-'+Array.from(crypto.getRandomValues(new Uint8Array(5)),n=>(n%36).toString(36)).join('')+Date.now().toString(36).slice(-4);
@@ -63,6 +64,7 @@ export function sanear(raw){
     police:{flank:num(P.flank,0,LIMITES.policia,16),tail:num(P.tail,0,21,10),reserve:num(P.reserve,0,LIMITES.policia,12),vans:lista((Array.isArray(P.vans)?P.vans:[]).map(x=>({x})),LIMITES.furgones).map(q=>q.x),park:[]},
     peds:[20,200,num(v.peds?.[2],0,LIMITES.acera,24)],calls:[]},ruta,
     equipos:lista(r.equipos,LIMITES.equipos).map((e,k)=>({id:clave(e.id)||'grupo-'+(k+1),name:txt(e.name,40,'Grupo '+(k+1)),foco:[...new Set(Array.isArray(e.foco)?e.foco:[])].filter(f=>ids.has(f)||f==='cabeza'),lead:REPARTO.includes(e.lead)?e.lead:'',objetivos:lista(e.objetivos,LIMITES.objetivos).map(objetivo).filter(Boolean)}))};
+  const dichos=new Set(),canticos=lista(v.canticos,LIMITES.canticos).map(q=>({text:textoCantico(q.text),...(/^v-[a-z0-9]{4,20}$/.test(q.voz)?{voz:q.voz}:{})})).filter(q=>q.text&&!dichos.has(q.text)&&dichos.add(q.text));if(canticos.length)doc.nivel.canticos=canticos;
   if(!doc.nivel.infiltrado)delete doc.nivel.infiltrado;const mapa=sanearMapa(r.mapa);if(mapa)doc.mapa=mapa;
   const vistos=new Set();doc.equipos=doc.equipos.filter(e=>!vistos.has(e.id)&&vistos.add(e.id));
   return ajustar(doc);
