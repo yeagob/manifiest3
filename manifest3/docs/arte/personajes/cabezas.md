@@ -19,6 +19,7 @@ Estás en: [Documentación de Manifiest](../../INDICE.md) › [Arte](../INDICE.m
 - [El parpadeo](#el-parpadeo)
 - [Las bocas](#las-bocas)
 - [Qué influye](#qué-influye)
+- [Eli](#eli)
 - [Quién queda fuera](#quién-queda-fuera)
 - [De frente y de espaldas](#de-frente-y-de-espaldas)
 - [Relacionado](#relacionado)
@@ -72,6 +73,14 @@ Hay 48 bocas: seis formas y 24 colores de labios, en `LABIOS`. Cada color tiene 
 ## Qué influye
 
 La edad, el género y el tipo cambian las probabilidades: canas desde los 60 años, colores de fantasía por debajo de los 34 y cascos en el sindicato. Ojos y boca van sobre trozos de papel de otro color, como pegados de otra revista.
+
+## Eli
+
+Eli es la protagonista y no depende del azar: sus piezas están elegidas a mano en `PROPIAS`, en `src/cabezas.js`. La cara `.fina`, casi sin trama, y el peinado `suelta`, largo y ondulado, son solo suyos y no entran en el generador.
+
+![Eli de frente, en primera persona](../../capturas/personajes/eli.jpg)
+
+El papel de los ojos tiene que distinguirse de la piel. Si es del mismo color y más claro, parece la cara, y la mandíbula parece una barba.
 
 ## Quién queda fuera
 

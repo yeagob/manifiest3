@@ -207,9 +207,9 @@ Coche patrulla, furgón y camioncito del altavoz.
 
 ## Retratos
 
-![Retratos del reparto, de los bloques y de la acera](../../capturas/personajes/retratos-4.jpg)
+![Retratos del reparto, de los bloques y de la acera](../../capturas/personajes/retratos-5.jpg)
 
-Los retratos que usarán la ficha y el DNI.
+Los retratos que usan la ficha y el DNI. También está [Eli de frente, vista por Mónica en primera persona](../../capturas/personajes/eli.jpg).
 
 ## Objetos
 

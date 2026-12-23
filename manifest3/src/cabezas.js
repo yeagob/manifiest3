@@ -16,6 +16,7 @@ const FACE=[
 const HAIR={
   melena:[[-.23,.03],[-.26,-.25],[-.15,-.43],[.05,-.45],[.18,-.34],[.13,-.26],[-.06,-.27],[-.08,-.1],[-.07,.06]],
   larga:[[-.27,.2],[-.25,-.25],[-.14,-.43],[.07,-.45],[.18,-.32],[.08,-.29],[-.05,-.25],[-.09,-.05],[-.12,.22]],
+  suelta:[[-.27,.21],[-.3,.05],[-.25,-.1],[-.265,-.27],[-.15,-.43],[.07,-.45],[.17,-.33],[.08,-.29],[-.05,-.25],[-.08,-.13],[-.055,-.01],[-.1,.09],[-.065,.21],[-.14,.27],[-.19,.21]],
   media:[[-.21,-.04],[-.22,-.33],[-.08,-.44],[.12,-.42],[.19,-.3],[.12,-.26],[-.04,-.27],[-.07,-.05]],
   bob:[[-.23,-.02],[-.24,-.3],[-.1,-.44],[.12,-.42],[.2,-.27],[.03,-.28],[-.02,-.1],[-.03,-.0]],
   flequillo:[[-.21,-.06],[-.23,-.32],[-.08,-.45],[.13,-.43],[.21,-.3],[.18,-.25],[-.04,-.25],[-.08,-.06]],
@@ -41,6 +42,8 @@ const HATS={
 };
 export const GORROS=Object.keys(HATS);
 export const CARAS=FACE.length;
+export const FINA={lado:[[-.13,-.05],[-.16,-.27],[-.03,-.35],[.12,-.32],[.135,-.23],[.185,-.165],[.14,-.125],[.125,-.04],[.065,.025],[-.03,-.005]],frente:[[0,-.37],[.12,-.34],[.155,-.21],[.125,-.07],[.05,.03],[0,.04]]};
+const PROPIAS={eli:{cara:'.fina',ojos:65,boca:44,pelo:'suelta',peloC:'#5a3a28',gorroC:'#25201f'}};
 const VIEJOS=26,VERSIONES=5;
 export const MOUTHS=48;
 export const NOSES=7;
@@ -85,6 +88,7 @@ export function partes(put){
   };
   return {
     cara:(n,p)=>({box:[.52,.5,.24,.4],draw:(g,R)=>{put(g,[[-.07,.08],[-.06,-.06],[.07,-.06],[.08,.08]],'#c9c4be',{shadow:0});put(g,FACE[n],'#ffffff',{seed:n+3,dots:.3,dotScale:.55+n%3*.18});put(g,[[-.16,-.2],[-.115,-.235],[-.095,-.18],[-.13,-.13]],'#e6dcd4',{shadow:1,seed:n});}}),
+    fina:()=>({box:[.52,.5,.24,.4],draw:g=>{put(g,[[-.055,.08],[-.05,-.06],[.055,-.06],[.065,.08]],'#c9c4be',{shadow:0});put(g,FINA.lado,'#ffffff',{seed:3,dots:.1,dotScale:.4});}}),
     ojos:n=>({box:[.42,.2,.19,.34],draw:(g,R)=>{
       if(n>=VIEJOS){const k=n-VIEJOS,q=Math.floor(k/MIRADAS.length),v=q%2,b=MIRADAS[k%MIRADAS.length],m=q>1&&(k*3+q)%4===0?{...b,so:1}:b,w=.036+(k*7%5)*.0022+(m.ir===.42?.004:0),col=IRIS[(k*7+q*5)%IRIS.length],d=k%13===6?IRIS[(k*7+q*5+9)%IRIS.length]:col,s=SOMBRAS[q];put(g,[[-.108-v*.012,-.318+v*.01],[.158,-.312-v*.012],[.162+v*.012,-.172],[-.098,-.176+v*.008]],papelOjos(n),{seed:n+60,shadow:1.8,amp:1.1,step:7,dots:.14,dotScale:.4});mirada(g,R,.087,-.232,w,m,1,col,s);mirada(g,R,-.024,-.232,w*.94,m,-1,d,s);return;}
       const w=.03+n%3*.006,y=-.232,q=((n*37)%11)/11;
@@ -131,6 +135,7 @@ export function cabeza(id,tipo,c={}){
   const ojos=n(6,EYES),boca=n(8,MOUTHS);
   const cab={cara:c.kid?[1,7,5][n(2,3)]:n(2,FACE.length),piel:L.hair&&named?L.skin:PIELES[n(1,PIELES.length)],ojos,cierre:cierreDe(ojos),papel:papelOjos(ojos),boca,grito:labio(boca),nariz:c.kid?6:n(11,NOSES),pelo:hat==='velo'||hat==='capucha'||hat==='pañuelo'?'':hair,peloC:named?L.hairC:old?PELOS[6+n(12,2)]:!c.kid&&age<34&&f(13)<.14?FANTASIA[n(14,4)]:PELOS[n(12,6)],
     barba:named?((L.extra||'').includes('barba')?0:(L.extra||'').includes('bigote')?2:-1):c.fem===false&&age>21&&f(15)<.42?n(16,4):-1,gafas:named?((L.extra||'').includes('gafas')?0:-1):f(18)<.2?n(19,3):-1,gorro:hat==='auriculares'?'':hat,gorroC:hat==='velo'||hat==='pañuelo'?['#8a9a78','#c9a04a','#a86a72','#7f98a8'][n(20,4)]:named?L.hairC:T.pal[n(21,T.pal.length)],antifaz:!named&&!!T.mask&&f(22)<T.mask,antifazC:T.pal[n(23,T.pal.length)],cascos:hat==='auriculares'};
-  if(!named&&DE_PUNTA.has(cab.pelo)&&CLAROS.has(cab.peloC))cab.pelo='corto';return cab;
+  if(!named&&DE_PUNTA.has(cab.pelo)&&CLAROS.has(cab.peloC))cab.pelo='corto';
+  const P=PROPIAS[id];return P?{...cab,...P,cierre:cierreDe(P.ojos),papel:papelOjos(P.ojos),grito:labio(P.boca)}:cab;
 }
 export const combinaciones=()=>FACE.length*PIELES.length*EYES*MOUTHS*NOSES*HAIRS.length*PELOS.length;

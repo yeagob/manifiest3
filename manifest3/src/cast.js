@@ -27,7 +27,7 @@ export const CAST = [
     'Miro atrás y no veo a nadie. ¿Y si me quedo sola?',
     ['Su madre la llevaba al taller cuando no había con quién dejarla. Aprendió la eme antes que su nombre.',
      'Hace doce años convocó una protesta y no vino nadie. Se quedó una hora con la pancarta, por si acaso.',
-     'Lleva en el bolsillo la letra E de plomo que le dio su madre el último día de trabajo.'],L('gorra',K,S1,'chaqueta','#b7392f',1,'cuello')),
+     'Lleva en el bolsillo la letra E de plomo que le dio su madre el último día de trabajo.'],L('gorra',K,S1,'chaqueta','#b7392f',.92,'cuello')),
   c('monica','Mónica',36,'Librera',930,'En las palabras','barrio','eli','fire',66,58,['pancarta'],
     'La subida del alquiler se come la librería. Quiere que el barrio siga teniendo dónde pararse.','Otro local vacío y esto será un aparcamiento.',
     'Ese humo... Yo ya sé cómo acaba el papel cuando arde.',

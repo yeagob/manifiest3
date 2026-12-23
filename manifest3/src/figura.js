@@ -43,7 +43,7 @@ export function aspecto(id,tipo='',o={}){
 }
 function vistas(a,cab,va,piel,pelo){
   const m=cab.pelo&&MASAS.includes(cab.pelo)?'masa.'+cab.pelo:'',f=cab.pelo?flecoDe(cab.pelo):'',gor=cab.gorro,g=gor?num(cab.gorroC):0,bajo=gor==='velo'||gor==='capucha';
-  if(m)va(a.F,m,osc(pelo,.86));va(a.F,'caraF'+cab.cara%CARASF,piel);if(cab.barba>=0)va(a.F,'barbaF'+cab.barba,pelo);
+  if(m)va(a.F,cab.pelo==='suelta'?'masaF.suelta':m,osc(pelo,.86));va(a.F,'caraF'+(cab.cara>=0?cab.cara%CARASF:cab.cara),piel);if(cab.barba>=0)va(a.F,'barbaF'+cab.barba,pelo);
   a.F.boca=a.F.p.length;va(a.F,'boca'+cab.boca,0xffffff,-.07);if(bajo)va(a.F,'gorroF.'+gor,g);else if(f&&!gor)va(a.F,'fleco.'+f,pelo);
   va(a.F,'ojos'+cab.ojos,0xffffff,-.026,'cierre'+cab.cierre,num(cab.papel));va(a.F,'narizF'+cab.nariz%3,piel);if(cab.gafas>=0)va(a.F,'gafasF'+cab.gafas,0xffffff);if(cab.antifaz)va(a.F,'antifaz',num(cab.antifazC),-.026,'antifazC');if(gor&&!bajo)va(a.F,'gorroF.'+gor,g);if(cab.cascos)va(a.F,'auricularesV',0xffffff);
   va(a.E,'nucaE',piel);if(m)va(a.E,m,pelo);if(gor)va(a.E,'gorroE.'+gor,g);if(cab.cascos)va(a.E,'auricularesV',0xffffff);

@@ -60,7 +60,7 @@ Con `estado.cierra`, `figura` cambia las piezas que tienen pareja en `aspecto.c`
 
 Medido antes de añadir las vistas, los maestros y los ojos nuevos, en Chrome de escritorio y con resolución 128: el atlas tarda 1,3 segundos, por lo que conviene `atlasPasos`; calcular 600 figuras cuesta unos 2 ms sin contar el dibujo; una persona de ejemplo usa 21 piezas, y 13 en el nivel 1. Con resolución 96 también caben todas las piezas; `atlasPasos` reparte la carga en 61 pasos, y el más largo tardó 168 ms. No está medido en un móvil real.
 
-Con todo añadido son 646 piezas y, con resolución 128, ocupan 1246 de los 2048 de alto de la página 0 y 680 de la 1. El atlas tarda unos 2,1 segundos; antes de los colores nuevos y el parpadeo, con 492 piezas, tardaba unos 1,8 en el mismo ordenador. Cada persona sigue usando 21 piezas, y 13 en el nivel 1; quien lleva a una criatura a hombros usa más. Con 384 personas en la zona de las familias se pintan 6.106 piezas, un 3 % más que sin juguetes ni criaturas a hombros. Decidir quién parpadea entre 10.000 personas cuesta 0,24 ms por fotograma, medido fuera del navegador.
+Con todo añadido son 651 piezas y, con resolución 128, ocupan 1251 de los 2048 de alto de la página 0 y 680 de la 1. El atlas tarda unos 2,1 segundos; antes de los colores nuevos y el parpadeo, con 492 piezas, tardaba unos 1,8 en el mismo ordenador. Cada persona sigue usando 21 piezas, y 13 en el nivel 1; quien lleva a una criatura a hombros usa más. Con 384 personas en la zona de las familias se pintan 6.106 piezas, un 3 % más que sin juguetes ni criaturas a hombros. Decidir quién parpadea entre 10.000 personas cuesta 0,24 ms por fotograma, medido fuera del navegador.
 
 ## Láminas
 

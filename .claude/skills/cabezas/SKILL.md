@@ -25,6 +25,10 @@ Cada mirada sale cinco veces. Suma cinco a `EYES` y uno a `CIERRES`, y cambia el
 - **Iris o papel:** añádelo a `IRIS` o `PAPELES`. No hay que tocar nada más.
 - **Labios:** añádelo a `LABIOS`, sube `MOUTHS` y cambia el 24 de `labio`. Su grito y su papel salen solos. Míralo con `node qa/arte.mjs bocas`.
 
+## Fijar la cabeza de alguien
+
+Añade su identificador a `PROPIAS` con las piezas que cambian. Si lleva `ojos` y `boca`, el papel, el cierre y el grito salen solos. Una pieza que solo use esa persona no va en `FACE` ni en `HAIRS`, para no cambiar la cabeza de los demás.
+
 ## De frente y de espaldas
 
 Un peinado nuevo necesita su contorno en `MASA` y su flequillo en `FLECO`, y un sombrero, su `COPA`, en `src/vistas.js`. Compruébalo con `node qa/arte.mjs cabezas-vistas`.
