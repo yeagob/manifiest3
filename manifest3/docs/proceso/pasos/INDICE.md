@@ -72,5 +72,6 @@ Las decisiones de Santiago, que van en [Decisiones](../../vision/decisiones.md).
 | [Grabar un cántico en el editor](2026-12-23-0849-grabar-un-cantico-en-el-editor.md) | La ficha donde se graba la voz y se escucha con poca, mucha y toda la gente, en ordenador y en móvil. | hecho |
 | [La progresión hasta conseguirlo](2026-12-23-0915-la-progresion-hasta-conseguirlo.md) | Capturas de las cinco manis por la imprenta, de diez a cien personas, con la portada final. | hecho |
 | [Contenedores y vallas de obra](2026-12-23-1620-contenedores-y-vallas-de-obra.md) | Capturas de rebuscar en un contenedor, empujarlo, hacer una barricada con vallas y quemarla. | hecho |
+| [Barra de cinco botones](2026-12-23-1710-barra-de-cinco-botones.md) | La barra de abajo con «Pedir», lo fijado y lo último que se ha hecho, e «Interactuar» al pinchar en alguien o en algo. | hecho |
 
 <!-- arbol:fin -->

@@ -3,8 +3,9 @@ const n=process.argv[2]||'pc',out=process.argv[3]||'qa/mobiliario',[w,h,m]={pc:[
 const p=await launch(w,h);let mal=0;const ok=(t,v,x='')=>{console.log((v?'BIEN ':'MAL  ')+n+' '+t+' '+x);if(!v)mal++;};
 const foto=k=>p.shot(out+'/'+n+'-'+k+'.jpg');
 const en=x=>p.ev('(()=>{const S=qa.s,L=qa.lead(S),pon=(q,x,y)=>{q.x=q.ox=x;q.y=q.oy=y;q.ord="sola";q.stay=true;q.tx=null;};'+x+'})()');
-const boton=id=>p.ev(`(()=>{const b=document.querySelector('#acciones [data-a="hacer:${id}"]');if(!b||b.disabled)return null;const r=b.getBoundingClientRect();return [r.x+r.width/2,r.y+r.height/2,r.height,r.right<=innerWidth&&r.left>=0]})()`);
-async function pulsa(id){let b=null;for(let i=0;i<20&&!b;i++){await sleep(120);b=await boton(id);}ok('botón '+id,b&&b[3]&&(!m||b[2]>=44),JSON.stringify(b));if(b)await p.click(b[0],b[1]);}
+const boton=id=>p.ev(`(()=>{const b=document.querySelector('#etiqueta:not([hidden]) [data-a="hacer:${id}"],#pedir:not([hidden]) [data-a="hacer:${id}"],#acciones [data-a="hacer:${id}"]');if(!b||b.disabled)return null;b.scrollIntoView({block:'nearest'});const r=b.getBoundingClientRect();return [r.x+r.width/2,r.y+r.height/2,r.height,r.right<=innerWidth&&r.left>=0]})()`);
+let tocados=0;async function toca(){const q=await p.ev("(()=>{const L=qa.lead(qa.s),l=qa.s.objects.filter(o=>['contenedor','obra'].includes(o.k)&&!o.dead&&!(o.fire>0)&&!o.por).sort((a,b)=>Math.hypot(a.x-L.x,a.y-L.y)-Math.hypot(b.x-L.x,b.y-L.y))[0],[X,Y]=qa.escena.pantalla(l.x,l.y);for(let y=Y-6;y>Y-70;y-=5)for(const d of [0,8,-8,16,-16,24,-24]){const q=qa.escena.tocar(qa.s,X+d,y);if(q?.o===l&&document.elementFromPoint(X+d,y)?.id==='stage')return JSON.stringify([X+d,y]);}return ''})()");if(q){tocados++;await p.click(...JSON.parse(q));}else {console.log('     '+n+' tapado por la gente, desde Pedir');await p.ev("document.querySelector('#pedir').hidden&&qa.P.accion('pedir')");}await sleep(300);}
+async function pulsa(id){if(['rebuscar','arrastrar','fuego'].includes(id)&&!await boton(id))await toca();let b=null;for(let i=0;i<20&&!b;i++){await sleep(120);b=await boton(id);}ok('botón '+id,b&&b[3]&&(!m||b[2]>=44),JSON.stringify(b));if(b)await p.click(b[0],b[1]);}
 const anda=async(k,x)=>{await p.down(k);try{await p.until(x,9000);}finally{await p.up(k);}};
 try{
   await p.size(w,h,m);if(m)await p.send('Emulation.setTouchEmulationEnabled',{enabled:true,maxTouchPoints:5});await p.open(process.env.JUEGO||'prueba.html');await p.until('window.qa&&qa.modo==="menu"',30000);
@@ -18,5 +19,5 @@ try{
   ok('la policía no pasa',await en("const x=Math.max(...S.objects.filter(o=>o.bar).map(o=>o.x));return S.cops.every(c=>c.x>x)"));
   await en("S.tension=66;const o=S.objects.find(o=>o.bar&&o.k==='contenedor');if(!L.items.includes('mechero'))L.items.push('mechero');L.held=null;pon(L,o.x-1.8,o.y+.3);");await sleep(300);await pulsa('fuego');await sleep(2600);await foto('6-fuego');ok('arde',await en("return S.objects.some(o=>o.bar&&o.fire>0)"));
   await en("L.held=null;L.act=null;");await pulsa('piedra');await sleep(800);await foto('7-lanzar');
-  ok('sin desbordar',await p.ev('document.documentElement.scrollWidth<=innerWidth'));ok('sin errores',!p.errors.length,JSON.stringify(p.errors.slice(0,2)));
+  ok('se eligen tocándolos',tocados>0,tocados);ok('sin desbordar',await p.ev('document.documentElement.scrollWidth<=innerWidth'));ok('sin errores',!p.errors.length,JSON.stringify(p.errors.slice(0,2)));
 }catch(e){ok('ERROR '+e.message,false);await foto('error');}finally{await Promise.race([p.close(),sleep(2000)]);process.exit(mal?1:0);}

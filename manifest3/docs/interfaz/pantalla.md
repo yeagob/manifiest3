@@ -3,7 +3,7 @@ titulo: Pantalla de juego
 resumen: Qué se ve por encima de la calle, dónde va cada cosa y qué hace que un botón aparezca o no.
 estado: hecho
 actualizado: 2026-12-23
-codigo: [src/pantalla.js, src/fijadas.js, tests/fijadas.test.js, qa/fijadas.mjs, qa/tiempo.mjs, src/ui.js, src/index.html, src/style.css, qa/paneles.mjs]
+codigo: [src/pantalla.js, src/fijadas.js, src/cosas.js, tests/fijadas.test.js, qa/fijadas.mjs, qa/tiempo.mjs, src/ui.js, src/index.html, src/style.css, qa/paneles.mjs]
 skills: [mobile-friendly]
 ---
 # Pantalla de juego
@@ -37,7 +37,8 @@ La pantalla deja la calle libre y enseña solo lo que sirve para la persona que 
 | Arriba en el centro | Lo último que ha pasado y las publicaciones de los demás. En móvil vertical va encima de los botones |
 | Arriba a la derecha | El [mapa](mapa.md) pequeño, con lo que [falta para llegar](mapa.md#dónde-parar-y-cuánto-falta), el menú, el reloj de los [controles de tiempo](#controles-de-tiempo) y la tensión cuando empieza a subir |
 | Abajo a la izquierda | La tarjeta de quien se maneja: estado, energía, miedo, lo que lleva y con quién viene |
-| Abajo | «Hablar», que abre la [primera persona](primera-persona.md), las acciones de esa persona y «Pedir» |
+| Abajo | La [barra](#pocos-botones): «Pedir» y, como mucho, otros cuatro botones |
+| Sobre lo que se pincha | Su [etiqueta](ficha.md#la-etiqueta), con «Interactuar» |
 
 Todo lo demás se abre encima y para la partida: preguntas, [DNI](ficha.md), [teléfono](telefono.md), pausa y ayuda.
 
@@ -56,21 +57,39 @@ Pinchar fuera de cualquier panel lo cierra y devuelve a la calle: el DNI, el tel
 
 En las primeras misiones hay todavía menos: cada pieza aparece cuando se enseña. Está en [Aprender a jugar](aprender-a-jugar.md).
 
-Las acciones dependen de la persona. Se enseñan las que puede hacer ahora mismo, tres como mucho. En las pantallas bajas salen menos cuando hay órdenes fijadas, para que la barra no crezca. Si no puede hacer ninguna, sale una apagada que dice qué le falta.
+La barra de abajo tiene cinco botones como mucho. «Pedir» está siempre. Los otros cuatro se reparten en este orden:
+
+1. Lo que no puede esperar: ayudar a quien está a tu lado y lo necesita, soltar lo que se empuja y la acción que pide el [tutorial](aprender-a-jugar.md).
+2. Lo que se ha fijado.
+3. Lo último que se ha hecho en esta mani. Al llenarse, lo nuevo ocupa el sitio de lo que hace más que no se usa, y los demás botones no se mueven.
+4. Si queda sitio, hasta dos sugerencias de lo que esa persona puede hacer allí, o coger lo que haya en el suelo. Son las opciones con las que se empieza.
+
+- «¡Vamos!», «¡Parad!» y «Cantar» salen solo si se han usado o están fijados.
+- Lo reciente que en ese momento no se puede hacer no se enseña. Vuelve cuando se puede.
+- Lo que se hace con un contenedor o una valla no se sugiere: se elige [pinchando en ellos](../mundo/mobiliario.md#cómo-se-maneja).
+- «Interactuar» no está en la barra. Sale al pinchar en alguien o en algo, y en [primera persona](primera-persona.md).
+
+El reparto está en `barra`, en `src/fijadas.js`. Lo que se puede hacer con cada cosa de la calle, en `src/cosas.js`.
 
 ## Órdenes a mano
 
-En «Pedir», cada grito y cada orden al grupo lleva una chincheta que la deja fija en la barra de abajo. De serie están «¡Vamos!» y «¡Parad!».
+Cualquier botón de la barra se puede fijar para que no se vaya. De serie no hay nada fijado.
 
-- Caben tres. Al fijar una cuarta sale la más antigua.
-- La elección se guarda en el navegador y vale para todas las manis.
-- Una orden fijada no aparece hasta que el [tutorial](aprender-a-jugar.md) la abre, ni la del grupo si quien se maneja no lleva a nadie.
-- Con teclado son 4, 5 y 6.
-- Los cánticos no se fijan, porque cambian con cada grupo.
+| | Cómo se fija y se suelta |
+|---|---|
+| Ratón | La chincheta que lleva al lado |
+| Dedo | Dejarlo apretado `APRETAR` milisegundos, 450. No se cumple la orden, solo se fija |
+| Los dos | La chincheta de cada línea de «Pedir» |
 
-Donde hay que parar la mani, «¡Parad!» se pone rojo desde 25 metros antes. Si se ha quitado, vuelve a salir por su cuenta cuando la cabeza anda y faltan 25 metros o menos. Si se ha parado antes de llegar, en su sitio sale «¡Vamos!». Se apaga si quien se maneja no va con la cabeza, y dice «Ponte delante, con la cabeza». Los dos gritos siguen también en «Pedir».
+- Caben cuatro. Al fijar otra sale la más antigua.
+- La elección se guarda en el navegador y vale para todas las manis. Lo reciente se olvida al empezar otra.
+- Algo fijado no aparece hasta que el [tutorial](aprender-a-jugar.md) lo abre, ni si quien se maneja no puede hacerlo.
+- Con teclado son 1, 2, 3 y 4, por orden.
+- Los cánticos no se fijan uno a uno, porque cambian con cada grupo. Se fija «Cantar».
 
-«Pedir» reúne lo que se le pide a otra gente: a su grupo, a gritos a quien le oiga, la música a quien lleve un radiocasete cerca y las consignas. Encima de los gritos pone a quién llegan.
+Donde hay que parar la mani, «¡Parad!» se pone rojo desde 25 metros antes. Si no está en la barra, el rojo es «Pedir».
+
+«Pedir» reúne lo que se le pide a otra gente: a su grupo, a gritos a quien le oiga, la música a quien lleve un radiocasete cerca y las consignas. Al final está todo lo que puede hacer quien se maneja, para que nada dependa de que quepa en la barra. Encima de los gritos pone a quién llegan.
 
 La foto con el móvil no tiene botón propio en la calle. Está en el teléfono, que se abre tocando su icono en la tarjeta.
 

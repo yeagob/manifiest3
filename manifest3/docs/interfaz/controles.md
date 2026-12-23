@@ -32,7 +32,9 @@ Se selecciona y se maneja a una sola persona. Todo lo que hace el ratón se pued
 | Correr | Tocar dos veces el suelo | Doble clic |
 | Ver quién es alguien | Tocarle | Pasar por encima, o clic para tener sus botones |
 | Manejar a alguien de tu grupo | Tocarle dos veces, o «Manejar a…» | Doble clic, o «Manejar a…» |
-| Hablar con alguien de alrededor | «Hablar», y elegirle en [primera persona](primera-persona.md) | Igual |
+| Interactuar con alguien o con algo | Tocarlo y elegir «Interactuar» | Clic y «Interactuar» |
+| Mirar en [primera persona](primera-persona.md) | Tocar a quien se maneja y elegir «Primera persona» | Igual |
+| [Fijar](pantalla.md#órdenes-a-mano) un botón de abajo | Dejarlo apretado | Su chincheta |
 | Mirar otra parte de la calle | Arrastrar | Arrastrar |
 | Acercar o alejar | Pellizcar | Rueda |
 | Dar algo a alguien de tu gente | Arrastrar el objeto desde la tarjeta hasta esa persona, y confirmarlo | Igual |
@@ -56,10 +58,9 @@ Si se aleja de su bloque, aparece «Volver con tu grupo».
 |---|---|
 | WASD o flechas, con Mayúsculas para correr | Caminar |
 | 1 a 9 · Esc | En una conversación, elegir respuesta y dejarla |
-| E | [Mirar alrededor](primera-persona.md) y elegir con quién hablar o a quién ayudar |
+| E | Interactuar con lo elegido. Sin nada elegido, [primera persona](primera-persona.md) |
 | X | Coger lo que haya en el suelo |
-| 1, 2, 3 | Las acciones de abajo |
-| 4, 5, 6 | Las [órdenes fijadas](pantalla.md#órdenes-a-mano) |
+| 1, 2, 3, 4 | Los botones de la [barra](pantalla.md#pocos-botones), por orden |
 | G | Pedir |
 | F | Que venga o vuelva el grupo |
 | R | Volver con tu grupo |

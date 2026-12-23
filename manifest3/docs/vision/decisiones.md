@@ -54,6 +54,8 @@ Lo más reciente va arriba, agrupado por día. Cada fila dice qué se decidió y
 | Hay otros dos momentos en los que se contesta sin que cambie nada, para pensar qué se le diría a alguien. Uno es «¿y si solo vienen diez?» | [Asambleas](../historia/asambleas.md) |
 | El mapa indica con mucha claridad el final de la ruta, donde hay que parar, y cuánto falta | [Mapa](../interfaz/mapa.md) |
 | Se pueden fijar en cualquier momento órdenes como «¡Vamos!» y «¡Parad!» para tenerlas a mano. Es una prueba: se queda si se entiende bien | [Pantalla](../interfaz/pantalla.md) |
+| La barra de abajo tiene cinco botones como mucho. «Pedir» está siempre; los demás son lo fijado y lo último que se ha hecho. Se fija con un botoncito o dejando el dedo apretado | [Pantalla](../interfaz/pantalla.md#pocos-botones) |
+| «Interactuar» sustituye a «Hablar» y sale solo al pinchar en alguien o en algo, como un contenedor, o en primera persona | [Etiqueta](../interfaz/ficha.md#la-etiqueta) |
 | Los controles de tiempo se pueden ocultar y tienen pausa y seguir en un botón, ×2 y ×3. En pausa se congela todo, pero se recorre la mani, se pincha en la gente y se ven inventarios | [Pantalla](../interfaz/pantalla.md) |
 
 ## 22 de diciembre de 2026
