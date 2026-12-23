@@ -78,6 +78,16 @@ Object.assign(RECETAS,{
   sirena:bucle(4,b=>{let p=0;for(let i=0;i<b.length;i++){const u=i/SR,f=u%2<1?435:580;p=(p+f/SR)%1;b[i]=.6*ONDAS.sierra(p)*Math.min(1,(u%1)/.02,(1-u%1)/.02);}return b;}),
   brasa:bucle(3.5,(b,r)=>{const g=filtro('graves',380,.6);for(let i=0;i<b.length;i++)b[i]=g(r()*2-1)*.9;for(let i=0;i<70;i++)ruido(b,r,{t:r()*3.3,dur:entre(r,.008,.03),a:entre(r,.2,.9),f:entre(r,1100,4600),q:1.4});return cose(b,SR);})
 });
+export function aire(b,sr,cuanto,lado=0,dur=1.1){
+  const n=b.length,peine=[.0297,.0371,.0411,.0437].map((s,i)=>{const d=Math.round((s+lado*.0007*(i+1))*sr);return {l:new Float32Array(d),d,g:Math.pow(10,-3*d/sr/dur),i:0,z:0};}),pasa=[.005,.0017].map(s=>{const d=Math.round((s+lado*.0003)*sr);return {l:new Float32Array(d),d,i:0};}),espera=Math.round(.018*sr),cerca=[[.023,.5],[.041,.36],[.067,.26]].map(([s,g])=>[Math.round((s+lado*.0011)*sr),g]),seco=Float32Array.from(b);
+  for(let i=0;i<n;i++){
+    const x=i<espera?0:seco[i-espera];let y=0;
+    for(const p of peine){const s=p.l[p.i];p.z=s*.68+p.z*.32;p.l[p.i]=x+p.z*p.g;p.i=(p.i+1)%p.d;y+=s*.25;}
+    for(const p of pasa){const s=p.l[p.i],v=y+s*.6;p.l[p.i]=v;y=s-v*.6;p.i=(p.i+1)%p.d;}
+    for(const [d,g] of cerca)if(i>=d)y+=seco[i-d]*g;b[i]=seco[i]+y*cuanto;
+  }
+  const f=Math.round(.35*sr);for(let i=0;i<f;i++)b[n-1-i]*=Math.pow(i/f,1.5);return b;
+}
 export function calle(sr,dur=.85,r=azar(41)){
   const b=lienzo(dur,sr),g=filtro('graves',3400,.6,sr);for(let i=0;i<b.length;i++)b[i]=g(r()*2-1)*Math.pow(1-i/b.length,1.4)*Math.exp(-4.2*i/b.length);
   for(const [t,a] of [[.021,.7],[.037,.5],[.058,.42],[.083,.3]])b[Math.round(t*sr)]+=a;b[0]=0;return b;

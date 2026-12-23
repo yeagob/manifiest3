@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {RECETAS,SR,azar} from '../src/sintesis.js';
 import {silabas,cantico,habla,murmullo,ovacion,acto,compas,PASO} from '../src/coro.js';
-import {EVENTOS,CAPAS,RITMOS,GOLPES,TEMAS,ACTO,CANALES,ESTILOS,estiloDe} from '../src/catalogo-sonido.js';
+import {EVENTOS,CAPAS,RITMOS,GOLPES,TEMAS,ACTO,CALLE,CANALES,ESTILOS,estiloDe} from '../src/catalogo-sonido.js';
 import {MUSICAS} from '../src/musicas.js';
 import {escuchar,cerca,lado,tallaDe,parteDe} from '../src/oido.js';
 import {ACCIONES,act} from '../src/acciones.js';
@@ -31,7 +31,7 @@ test('las consignas se cantan sílaba a sílaba y a compás',()=>{
   assert.equal(silabas('¡QUEREMOS QUEDARNOS!').length,6);
   for(const L of Object.values(LEVELS))assert.ok(L);
   const c=cantico('¡SE NOS OYE!','grupo');for(const p of c.partes)p();const n=nivel(c.datos);assert.ok(n.pico>.8&&n.rms>-26);
-  assert.ok(Math.abs(c.datos.length/c.sr/(8*PASO)%1)<1e-3);
+  assert.ok(Math.abs(c.dur/(8*PASO)%1)<1e-3);
   assert.ok(cantico('...').datos.length>0);assert.ok(habla('¡Hola!').datos.length>1000);assert.ok(murmullo(3,3).partes.length>3);
 });
 test('el cántico final empieza en una voz, crece y acaba a tiempo',()=>{
@@ -63,6 +63,12 @@ test('se oye a quien canta: tres o cuatro al principio y más según se suman',(
   const s=newGame('gatos'),b=block(s,'cabeza');s.eye=b.x;b.chant='';assert.equal(escuchar(s).coros.length,0);b.chant='¡DE AQUÍ NO NOS MUEVEN!';
   const con=n=>{b.coro=n;return escuchar(s).coros[0]?.talla;};assert.deepEqual([0,1,3,4,6,10].map(con),[undefined,'una','unas','unas','pocas','grupo']);assert.equal(tallaDe(900),'multitud');
   s.cancion={k:'plaza',ch:b.chant,t:0,dur:12};assert.deepEqual([3,6,8,10].map(n=>{b.coro=n;return parteDe(escuchar(s).parte);}),['unas','pocas','grupo','multitud']);delete b.coro;assert.equal(escuchar(s).parte,1);
+});
+const caida=(d,sr)=>{const k=Math.round(sr*.02),l=[];for(let i=0;i+k<=d.length;i+=k){let e=0;for(let j=i;j<i+k;j++)e+=d[j]*d[j];l.push(10*Math.log10(e/k+1e-9));}const m=Math.max(...l);let u=l.length-1;while(l[u]<=m-10)u--;let f=u;while(f<l.length&&l[f]>m-40)f++;return (f-u)*.02;};
+test('el final de un cántico se apaga despacio y no se corta',()=>{
+  for(const texto of ['¡LA IMPRENTA NO SE CIERRA!',...KINDS.cabeza.chants])for(const talla of Object.keys(ACTO).filter(k=>k in CALLE)){
+    const c=cantico(texto,talla,7,ESTILOS[estiloDe(texto)]);for(const p of c.partes)p();assert.ok(c.datos.every(Number.isFinite)&&nivel(c.datos).pico<=.9);assert.ok(caida(c.datos,c.sr)>=.3,texto+' '+talla+' '+caida(c.datos,c.sr));assert.equal(c.dur,compas(texto).dur);assert.ok(c.datos.length/c.sr>c.dur+1&&Math.abs(c.datos.at(-1))<.002);
+  }
 });
 test('hablar con alguien aleja la calle y al acabar vuelve',()=>{
   const s=newGame('gatos');assert.equal(escuchar(s).charla,false);s.charla={id:'monica'};assert.equal(escuchar(s).charla,true);s.charla=null;assert.equal(escuchar(s).charla,false);
