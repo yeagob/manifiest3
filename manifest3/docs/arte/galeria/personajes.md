@@ -49,11 +49,11 @@ Estás en: [Documentación de Manifiest](../../INDICE.md) › [Arte](../INDICE.m
 
 <!-- navegacion:fin -->
 
-Láminas hechas con el dibujo real de los personajes, fuera de la partida, salvo las dos últimas, que son del juego. Las que terminan en `-3` son la tercera iteración, con más colores en ojos y bocas; las anteriores están en el [archivo del proceso](../../proceso/INDICE.md).
+Láminas hechas con el dibujo real de los personajes, fuera de la partida, salvo las dos últimas, que son del juego. Las que terminan en `-3` son la tercera iteración, con más colores en ojos y bocas, y las que terminan en `-4`, la cuarta, sin coronas; las anteriores están en el [archivo del proceso](../../proceso/INDICE.md).
 
 ## Cabecera
 
-![Lámina del tipo Cabecera](../../capturas/personajes/cabeza-3.jpg)
+![Lámina del tipo Cabecera](../../capturas/personajes/cabeza-5.jpg)
 
 Hombros anchos y abrigos largos.
 
@@ -65,9 +65,13 @@ Banda cruzada y caderas anchas.
 
 ## Familias
 
-![Lámina del tipo Familias](../../capturas/personajes/familias-3.jpg)
+![Lámina del tipo Familias](../../capturas/personajes/familias-5.jpg)
 
 Bordes casi sin rasgar; las criaturas miden menos y tienen la cabeza mayor.
+
+![Juguetes y criaturas a hombros, de perfil, de frente y de espaldas](../../capturas/personajes/criaturas-5.jpg)
+
+Molinillo, globo, osito y criaturas a hombros. También están [en la calle](../../capturas/personajes/familias-en-la-calle-5.jpg) y [de cerca](../../capturas/personajes/familias-de-cerca-5.jpg), con nueve personas del juego colocadas aparte.
 
 ## Vecindario
 
@@ -107,19 +111,19 @@ Un triángulo oscuro con una rendija para los ojos.
 
 ## Gente del directo
 
-![Lámina del tipo Gente del directo](../../capturas/personajes/seguidores-3.jpg)
+![Lámina del tipo Gente del directo](../../capturas/personajes/seguidores-5.jpg)
 
 Ropa ligera y el móvil en alto.
 
 ## Cola y cuidados
 
-![Lámina del tipo Cola y cuidados](../../capturas/personajes/cola-3.jpg)
+![Lámina del tipo Cola y cuidados](../../capturas/personajes/cola-5.jpg)
 
 Petos claros.
 
 ## Prensa
 
-![Lámina del tipo Prensa](../../capturas/personajes/prensa-3.jpg)
+![Lámina del tipo Prensa](../../capturas/personajes/prensa-5.jpg)
 
 Bolsillos y correa cruzada.
 
@@ -137,13 +141,13 @@ Rectángulos sin rasgar, todos iguales.
 
 ## Todos juntos
 
-![Los tipos de la mani por zonas, de la cola a la cabeza](../../capturas/personajes/mani-3.jpg)
+![Los tipos de la mani por zonas, de la cola a la cabeza](../../capturas/personajes/mani-5.jpg)
 
 Los tipos de la mani por zonas, de la cola a la cabeza.
 
 ## Cabezas
 
-![Ochenta y cuatro cabezas generadas](../../capturas/personajes/cabezas-3.jpg)
+![Ochenta y cuatro cabezas generadas](../../capturas/personajes/cabezas-4.jpg)
 
 Ochenta y cuatro cabezas generadas.
 
@@ -161,25 +165,25 @@ Las 48 bocas y, en las dos últimas filas, los 24 gritos.
 
 ## Parpadeo
 
-![Cuarenta y dos cabezas con los ojos abiertos y, debajo, cerrados](../../capturas/personajes/parpadeo-3.jpg)
+![Cuarenta y dos cabezas con los ojos abiertos y, debajo, cerrados](../../capturas/personajes/parpadeo-4.jpg)
 
 Cada cabeza con los ojos abiertos y, justo debajo, cerrados. Hay un [vídeo del parpadeo en la calle](../../capturas/movimiento/parpadeo.mp4).
 
 ## De frente
 
-![Doce tipos vistos de frente](../../capturas/personajes/frente-3.jpg)
+![Doce tipos vistos de frente](../../capturas/personajes/frente-5.jpg)
 
 Doce tipos vistos de frente, para la foto 360.
 
 ## De espaldas
 
-![Los mismos doce tipos de espaldas](../../capturas/personajes/espalda-3.jpg)
+![Los mismos doce tipos de espaldas](../../capturas/personajes/espalda-5.jpg)
 
 Los mismos doce tipos de espaldas.
 
 ## Cabezas de frente y de espaldas
 
-![Cuarenta y dos cabezas de frente y de espaldas](../../capturas/personajes/cabezas-vistas-3.jpg)
+![Cuarenta y dos cabezas de frente y de espaldas](../../capturas/personajes/cabezas-vistas-5.jpg)
 
 Cuarenta y dos cabezas, cada una por delante y por detrás.
 
@@ -203,7 +207,7 @@ Coche patrulla, furgón y camioncito del altavoz.
 
 ## Retratos
 
-![Retratos del reparto, de los bloques y de la acera](../../capturas/personajes/retratos-3.jpg)
+![Retratos del reparto, de los bloques y de la acera](../../capturas/personajes/retratos-4.jpg)
 
 Los retratos que usarán la ficha y el DNI.
 

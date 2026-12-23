@@ -86,7 +86,7 @@ export function crearEscena(cv,{calidad=elegirCalidad()}={}){
     for(const k of EN_MANO)if(p.items.includes(k))return k;return null;
   };
   function poner(s,p,t,pose,item){
-    est.pose=pose;est.walk=p.walk||0;est.v=p.v||0;est.t=t+(p.h||0)*.013;est.item=item;est.raised=!!p.raised||pose==='chant';est.id=p.id;est.jump=p.jump?[.3,.62,.62,.3][Math.min(3,Math.floor(p.jump/.62*4))]:0;est.k=p.act&&p.act.dur?p.act.t/p.act.dur:0;est.flip=p.dir<0;est.vista='';est.cierra=false;
+    est.pose=pose;est.walk=p.walk||0;est.v=p.v||0;est.t=t+(p.h||0)*.013;est.item=item;est.raised=!!p.raised||pose==='chant';est.id=p.id;est.jump=p.jump?[.3,.62,.62,.3][Math.min(3,Math.floor(p.jump/.62*4))]:0;est.k=p.act&&p.act.dur?p.act.t/p.act.dur:0;est.flip=p.dir<0;est.vista='';est.cierra=est.cierra2=false;est.aire=ult.v.calma?0:Math.floor(ult.t*5);
   }
   const alLado=p=>{const {lejos:a,cerca:z}=lleva,u=(p.y-a.y)/((z.y-a.y)||1),d=u>0&&u<1?telaEn(lleva,u).x-p.x:9;return d>.2&&d<.75;};
   function gesto(s,p,c,b,v){
@@ -95,7 +95,7 @@ export function crearEscena(cv,{calidad=elegirCalidad()}={}){
     const q=poseOf(s,p,b);if(lleva&&(p===lleva.lejos||p===lleva.cerca)&&q!=='ko'&&q!=='held'&&q!=='doubt')return ['',q==='sit'?q:'porta','mastil'];if(b&&b.kind==='cabeza'&&(q===''||q==='chant')&&lleva&&alLado(p))return ['','push',null];return [p.role==='calle'?'calle':'',q,objeto(p,q)];
   }
   function figurar(s,p,c,X,Y,k,t,m){
-    const [tipo,pose,item]=gesto(s,p,c==='policia'?1:c==='npc'?2:0,s.blocks.find(b=>b.id===p.b));poner(s,p,t,pose,item);est.cierra=!foto&&saltitos.parpadea(saltitos.de(p),ult.t);est.vista=m.vista;est.flip=m.flip;eA=1;eK=k;const a=asp(p.id,tipo,c==='persona'&&calzado(s,p)),n=k<Q.lejos?1:0;if(m.cerco){plano=m.cerco;for(let i=0;i<8;i++){eX=X+Math.cos(i*.7854)*m.grosor;eY=Y+Math.sin(i*.7854)*m.grosor;figura(emit,a,est,n);}}eX=X;eY=Y;plano=-1;figura(emit,a,est,n);est.vista='';
+    const [tipo,pose,item]=gesto(s,p,c==='policia'?1:c==='npc'?2:0,s.blocks.find(b=>b.id===p.b));poner(s,p,t,pose,item);est.cierra=!foto&&saltitos.parpadea(saltitos.de(p),ult.t);est.cierra2=!foto&&saltitos.parpadea(saltitos.de(p),ult.t+1.7);est.vista=m.vista;est.flip=m.flip;eA=1;eK=k;const a=asp(p.id,tipo,c==='persona'&&calzado(s,p)),n=k<Q.lejos?1:0;if(m.cerco){plano=m.cerco;for(let i=0;i<8;i++){eX=X+Math.cos(i*.7854)*m.grosor;eY=Y+Math.sin(i*.7854)*m.grosor;figura(emit,a,est,n);}}eX=X;eY=Y;plano=-1;figura(emit,a,est,n);est.vista='';
   }
   let alza=0;
   function brinca(j,p,pose,calma){
@@ -111,7 +111,7 @@ export function crearEscena(cv,{calidad=elegirCalidad()}={}){
   function vehicular(tipo,X,Y,k,flip){eA=1;eK=k;eX=X;eY=Y;est.flip=flip;est.v=0;est.t=0;vehiculo(emit,tipo,est);}
   function colocar(s,V,p,c,t,v,bloques,j){
     const X=V.sx(j.x,j.y),k=V.ppm*V.sc(j.y);let Y=V.sy(j.y);const [tipo,pose,item]=gesto(s,p,c,bloques.get(p.b));
-    poner(s,p,saltitos.reloj(j,pose,reloj),pose,item);est.cierra=!foto&&saltitos.parpadea(j,reloj);brinca(j,p,pose,v.calma);if(item==='mastil')est.flip=false;Y-=alza*k;eA=p.role==='gone'?.7:1;eK=k;eX=X;eY=Y;plano=-1;return asp(p.id,tipo,!c&&calzado(s,p));
+    poner(s,p,saltitos.reloj(j,pose,reloj),pose,item);est.cierra=!foto&&saltitos.parpadea(j,reloj);est.cierra2=!foto&&saltitos.parpadea(j,reloj+1.7);brinca(j,p,pose,v.calma);if(item==='mastil')est.flip=false;Y-=alza*k;eA=p.role==='gone'?.7:1;eK=k;eX=X;eY=Y;plano=-1;return asp(p.id,tipo,!c&&calzado(s,p));
   }
   function gente(s,V,p,c,t,v,bloques,j){
     const a=colocar(s,V,p,c,t,v,bloques,j),X=eX,Y=eY,n=eK<Q.lejos?1:0;

@@ -2980,7 +2980,8 @@
   "sha": "31b8d7491374c240bf6b96b1209db7411e055a80",
   "fecha": "2026-12-22T12:17:44.623Z",
   "publicada": [
-   "capturas/personajes/espalda-2.jpg"
+   "capturas/personajes/espalda-2.jpg",
+   "capturas/personajes/espalda-4.jpg"
   ]
  },
  "2026-12-22-1317-segunda-iteracion-de-personajes/personajes-familias-2.jpg": {
@@ -7366,6 +7367,90 @@
    "capturas/progresion/vispera.jpg"
   ]
  },
+ "2026-12-23-1535-el-desalojo/hor-1-encargo.jpg": {
+  "sha": "14c0402072f93ce9b8467dcee45f1db44e52dd99",
+  "fecha": "2026-12-23T14:35:02.669Z"
+ },
+ "2026-12-23-1535-el-desalojo/hor-2-aviso.jpg": {
+  "sha": "7eaa5887359bf261f789b1f10c5792d033369ab6",
+  "fecha": "2026-12-23T14:35:06.787Z"
+ },
+ "2026-12-23-1535-el-desalojo/hor-3-carga.jpg": {
+  "sha": "99f92d4e35dd4fa49ec4c492846f405fbfedf32b",
+  "fecha": "2026-12-23T14:35:25.121Z"
+ },
+ "2026-12-23-1535-el-desalojo/hor-4-miedo.jpg": {
+  "sha": "4b135293ab174e92de6237933785bb89cc191ff7",
+  "fecha": "2026-12-23T14:35:25.718Z"
+ },
+ "2026-12-23-1535-el-desalojo/hor-5-salida.jpg": {
+  "sha": "e7a3f3b7060bc9232bea1e61e690f332640ed340",
+  "fecha": "2026-12-23T14:35:29.520Z"
+ },
+ "2026-12-23-1535-el-desalojo/hor-6-banco.jpg": {
+  "sha": "b3fcd23e45d7e88347800a31c6421e971c872702",
+  "fecha": "2026-12-23T14:35:33.120Z"
+ },
+ "2026-12-23-1535-el-desalojo/hor-7-portada.jpg": {
+  "sha": "22d62abaaafdd75c826320a8bbbd8bc31fbedc8a",
+  "fecha": "2026-12-23T14:35:45.182Z"
+ },
+ "2026-12-23-1535-el-desalojo/pc-1-encargo.jpg": {
+  "sha": "17fc6b1e99d944a172ca4ef324ff3d062497078b",
+  "fecha": "2026-12-23T14:35:02.985Z"
+ },
+ "2026-12-23-1535-el-desalojo/pc-2-aviso.jpg": {
+  "sha": "453700c70af6d7a8ec2873f3577f178ddde992c9",
+  "fecha": "2026-12-23T14:35:07.178Z"
+ },
+ "2026-12-23-1535-el-desalojo/pc-3-carga.jpg": {
+  "sha": "ed3a6e925b3d9b4f84eb981e9fee55be59bdc76e",
+  "fecha": "2026-12-23T14:35:25.436Z"
+ },
+ "2026-12-23-1535-el-desalojo/pc-4-miedo.jpg": {
+  "sha": "3665779bb1b1654ddc32c795834063d6221c3aa6",
+  "fecha": "2026-12-23T14:35:26.073Z"
+ },
+ "2026-12-23-1535-el-desalojo/pc-5-salida.jpg": {
+  "sha": "b352b38b9ece9b4f012dd4e6e639b9cadce4b28c",
+  "fecha": "2026-12-23T14:35:29.902Z"
+ },
+ "2026-12-23-1535-el-desalojo/pc-6-banco.jpg": {
+  "sha": "3e1f980bbf0189da021b7ca5dbfbb6b03196dbdd",
+  "fecha": "2026-12-23T14:35:33.512Z"
+ },
+ "2026-12-23-1535-el-desalojo/pc-7-portada.jpg": {
+  "sha": "44ea137e6e343e2790b8237fc088999193640fc1",
+  "fecha": "2026-12-23T14:35:45.509Z"
+ },
+ "2026-12-23-1535-el-desalojo/vert-1-encargo.jpg": {
+  "sha": "51e94b45fffa1eaa6b868556c3705f4b24b24a11",
+  "fecha": "2026-12-23T14:35:02.737Z"
+ },
+ "2026-12-23-1535-el-desalojo/vert-2-aviso.jpg": {
+  "sha": "ab507928819c28531e695990914ba183788db93c",
+  "fecha": "2026-12-23T14:35:06.822Z"
+ },
+ "2026-12-23-1535-el-desalojo/vert-3-carga.jpg": {
+  "sha": "2e0209cbb8520310aefede7744e27dbbb0d61ae5",
+  "fecha": "2026-12-23T14:35:25.170Z"
+ },
+ "2026-12-23-1535-el-desalojo/vert-4-miedo.jpg": {
+  "sha": "6e43d19aa8c5ef68a4ced89d40fa2e6d1f48f193",
+  "fecha": "2026-12-23T14:35:25.781Z"
+ },
+ "2026-12-23-1535-el-desalojo/vert-5-salida.jpg": {
+  "sha": "a415d280bf07586dafb77b291fa7d8d866909e7b",
+  "fecha": "2026-12-23T14:35:29.602Z"
+ },
+ "2026-12-23-1535-el-desalojo/vert-6-banco.jpg": {
+  "sha": "525cb7c6c11c624af51312c87be524da36cb14fc",
+  "fecha": "2026-12-23T14:35:33.202Z"
+ },
+ "2026-12-23-1535-el-desalojo/vert-7-portada.jpg": {
+  "sha": "01ea9da29cd9854182589937764eb2f456a3b604",
+  "fecha": "2026-12-23T14:35:45.270Z"
+ },
  "2026-12-23-1620-contenedores-y-vallas-de-obra/editor-bloque.jpg": {
   "sha": "4a820f5f38cf8f454b786b84f1cffedfcd41bb8a",
   "fecha": "2026-12-23T15:19:28.936Z",
@@ -7804,88 +7889,178 @@
   "sha": "45d4d72c72c029a9dd9489e896f099380480f3f9",
   "fecha": "2026-12-23T16:10:50.959Z"
  },
- "2026-12-23-1535-el-desalojo/hor-1-encargo.jpg": {
-  "sha": "14c0402072f93ce9b8467dcee45f1db44e52dd99",
-  "fecha": "2026-12-23T14:35:02.669Z"
+ "2026-12-23-1942-familias-sin-corona/personajes-cabezas-4.jpg": {
+  "sha": "f93b2d3177c01f435ca8f602057e8d4f8b115303",
+  "fecha": "2026-12-23T18:42:15.067Z",
+  "publicada": [
+   "capturas/personajes/cabezas-4.jpg",
+   "capturas/personajes/cabezas-5.jpg"
+  ]
  },
- "2026-12-23-1535-el-desalojo/hor-2-aviso.jpg": {
-  "sha": "7eaa5887359bf261f789b1f10c5792d033369ab6",
-  "fecha": "2026-12-23T14:35:06.787Z"
+ "2026-12-23-1942-familias-sin-corona/personajes-cabezas-vistas-4.jpg": {
+  "sha": "e7fa3e6455e01d72cae98c6d9cd068a593e45cc0",
+  "fecha": "2026-12-23T18:42:15.216Z",
+  "publicada": [
+   "capturas/personajes/cabezas-vistas-4.jpg"
+  ]
  },
- "2026-12-23-1535-el-desalojo/hor-3-carga.jpg": {
-  "sha": "99f92d4e35dd4fa49ec4c492846f405fbfedf32b",
-  "fecha": "2026-12-23T14:35:25.121Z"
+ "2026-12-23-1942-familias-sin-corona/personajes-familias-4.jpg": {
+  "sha": "864926dcead9e492a4bc7cceefbf32677354e843",
+  "fecha": "2026-12-23T18:42:15.457Z",
+  "publicada": [
+   "capturas/personajes/familias-4.jpg"
+  ]
  },
- "2026-12-23-1535-el-desalojo/hor-4-miedo.jpg": {
-  "sha": "4b135293ab174e92de6237933785bb89cc191ff7",
-  "fecha": "2026-12-23T14:35:25.718Z"
+ "2026-12-23-1942-familias-sin-corona/personajes-frente-4.jpg": {
+  "sha": "1b428727b383efbf2aa5eb5d70563230589a026e",
+  "fecha": "2026-12-23T18:42:15.588Z",
+  "publicada": [
+   "capturas/personajes/frente-4.jpg"
+  ]
  },
- "2026-12-23-1535-el-desalojo/hor-5-salida.jpg": {
-  "sha": "e7a3f3b7060bc9232bea1e61e690f332640ed340",
-  "fecha": "2026-12-23T14:35:29.520Z"
+ "2026-12-23-1942-familias-sin-corona/personajes-mani-4.jpg": {
+  "sha": "8e5f85ef50ab27a8a4f20900c8b109adcc37bbf5",
+  "fecha": "2026-12-23T18:42:15.711Z",
+  "publicada": [
+   "capturas/personajes/mani-4.jpg"
+  ]
  },
- "2026-12-23-1535-el-desalojo/hor-6-banco.jpg": {
-  "sha": "b3fcd23e45d7e88347800a31c6421e971c872702",
-  "fecha": "2026-12-23T14:35:33.120Z"
+ "2026-12-23-1942-familias-sin-corona/personajes-parpadeo-4.jpg": {
+  "sha": "ef0f39490d2e684cd7113ce301c18423e1707023",
+  "fecha": "2026-12-23T18:42:15.830Z",
+  "publicada": [
+   "capturas/personajes/parpadeo-4.jpg"
+  ]
  },
- "2026-12-23-1535-el-desalojo/hor-7-portada.jpg": {
-  "sha": "22d62abaaafdd75c826320a8bbbd8bc31fbedc8a",
-  "fecha": "2026-12-23T14:35:45.182Z"
+ "2026-12-23-1942-familias-sin-corona/personajes-retratos-4.jpg": {
+  "sha": "0f6cc1b3ce8ee3de1aa5e87ffed9cc88f3527447",
+  "fecha": "2026-12-23T18:42:15.954Z",
+  "publicada": [
+   "capturas/personajes/retratos-4.jpg"
+  ]
  },
- "2026-12-23-1535-el-desalojo/pc-1-encargo.jpg": {
-  "sha": "17fc6b1e99d944a172ca4ef324ff3d062497078b",
-  "fecha": "2026-12-23T14:35:02.985Z"
+ "2026-12-23-2207-juguetes-y-ninos-a-hombros/criaturas-prueba1.jpg": {
+  "sha": "0ff0e3aef70e6ec7121630ffe5f29e7e42f3bb64",
+  "fecha": "2026-12-23T18:45:35.686Z"
  },
- "2026-12-23-1535-el-desalojo/pc-2-aviso.jpg": {
-  "sha": "453700c70af6d7a8ec2873f3577f178ddde992c9",
-  "fecha": "2026-12-23T14:35:07.178Z"
+ "2026-12-23-2207-juguetes-y-ninos-a-hombros/criaturas-prueba2.jpg": {
+  "sha": "c1ae55bd704ed577453ad3a43b5ddd2775cffbae",
+  "fecha": "2026-12-23T18:45:55.843Z"
  },
- "2026-12-23-1535-el-desalojo/pc-3-carga.jpg": {
-  "sha": "ed3a6e925b3d9b4f84eb981e9fee55be59bdc76e",
-  "fecha": "2026-12-23T14:35:25.436Z"
+ "2026-12-23-2207-juguetes-y-ninos-a-hombros/criaturas-prueba3.jpg": {
+  "sha": "540d1daaa3fa109138edfc179fcfe3e9b2d0d6ad",
+  "fecha": "2026-12-23T21:03:31.328Z"
  },
- "2026-12-23-1535-el-desalojo/pc-4-miedo.jpg": {
-  "sha": "3665779bb1b1654ddc32c795834063d6221c3aa6",
-  "fecha": "2026-12-23T14:35:26.073Z"
+ "2026-12-23-2207-juguetes-y-ninos-a-hombros/criaturas-prueba4.jpg": {
+  "sha": "c29c24ee4f3990ea04500d4b98fc08d59e7c1c36",
+  "fecha": "2026-12-23T21:03:55.523Z"
  },
- "2026-12-23-1535-el-desalojo/pc-5-salida.jpg": {
-  "sha": "b352b38b9ece9b4f012dd4e6e639b9cadce4b28c",
-  "fecha": "2026-12-23T14:35:29.902Z"
+ "2026-12-23-2207-juguetes-y-ninos-a-hombros/criaturas-prueba5.jpg": {
+  "sha": "72786114b4ff79ee7c1b02f2936f3cf593cf425b",
+  "fecha": "2026-12-23T21:04:21.877Z"
  },
- "2026-12-23-1535-el-desalojo/pc-6-banco.jpg": {
-  "sha": "3e1f980bbf0189da021b7ca5dbfbb6b03196dbdd",
-  "fecha": "2026-12-23T14:35:33.512Z"
+ "2026-12-23-2207-juguetes-y-ninos-a-hombros/familias-de-cerca-prueba5.jpg": {
+  "sha": "0f99b09b2974f1b99669f38d27f83979615d63bc",
+  "fecha": "2026-12-23T21:05:05.659Z"
  },
- "2026-12-23-1535-el-desalojo/pc-7-portada.jpg": {
-  "sha": "44ea137e6e343e2790b8237fc088999193640fc1",
-  "fecha": "2026-12-23T14:35:45.509Z"
+ "2026-12-23-2207-juguetes-y-ninos-a-hombros/familias-de-lejos-prueba4.jpg": {
+  "sha": "23aa0dc93a6a304bdb558afaaefbdab485ed16f9",
+  "fecha": "2026-12-23T21:04:05.742Z"
  },
- "2026-12-23-1535-el-desalojo/vert-1-encargo.jpg": {
-  "sha": "51e94b45fffa1eaa6b868556c3705f4b24b24a11",
-  "fecha": "2026-12-23T14:35:02.737Z"
+ "2026-12-23-2207-juguetes-y-ninos-a-hombros/familias-de-lejos-prueba5.jpg": {
+  "sha": "1be70a4035d58f8adab0c41a06387c63ac4783a9",
+  "fecha": "2026-12-23T21:05:05.547Z"
  },
- "2026-12-23-1535-el-desalojo/vert-2-aviso.jpg": {
-  "sha": "ab507928819c28531e695990914ba183788db93c",
-  "fecha": "2026-12-23T14:35:06.822Z"
+ "2026-12-23-2207-juguetes-y-ninos-a-hombros/familias-en-la-calle-prueba4.jpg": {
+  "sha": "ec8fd4c7e038fb3751e57cabbc340b0c332ef07f",
+  "fecha": "2026-12-23T21:04:05.516Z"
  },
- "2026-12-23-1535-el-desalojo/vert-3-carga.jpg": {
-  "sha": "2e0209cbb8520310aefede7744e27dbbb0d61ae5",
-  "fecha": "2026-12-23T14:35:25.170Z"
+ "2026-12-23-2207-juguetes-y-ninos-a-hombros/familias-en-la-calle-prueba5.jpg": {
+  "sha": "baaf35c6b3feda57d9558d618a28bfff9abb51d5",
+  "fecha": "2026-12-23T21:05:05.275Z"
  },
- "2026-12-23-1535-el-desalojo/vert-4-miedo.jpg": {
-  "sha": "6e43d19aa8c5ef68a4ced89d40fa2e6d1f48f193",
-  "fecha": "2026-12-23T14:35:25.781Z"
+ "2026-12-23-2207-juguetes-y-ninos-a-hombros/personajes-cabeza-5.jpg": {
+  "sha": "8970a2ea0cd14d71e93e5cca5a03a9e2ea6ee7df",
+  "fecha": "2026-12-23T21:07:18.586Z",
+  "publicada": [
+   "capturas/personajes/cabeza-5.jpg"
+  ]
  },
- "2026-12-23-1535-el-desalojo/vert-5-salida.jpg": {
-  "sha": "a415d280bf07586dafb77b291fa7d8d866909e7b",
-  "fecha": "2026-12-23T14:35:29.602Z"
+ "2026-12-23-2207-juguetes-y-ninos-a-hombros/personajes-cabezas-vistas-5.jpg": {
+  "sha": "f3e35701ffa154dfe617007a1d8d586e0027e9b1",
+  "fecha": "2026-12-23T21:07:18.631Z",
+  "publicada": [
+   "capturas/personajes/cabezas-vistas-5.jpg"
+  ]
  },
- "2026-12-23-1535-el-desalojo/vert-6-banco.jpg": {
-  "sha": "525cb7c6c11c624af51312c87be524da36cb14fc",
-  "fecha": "2026-12-23T14:35:33.202Z"
+ "2026-12-23-2207-juguetes-y-ninos-a-hombros/personajes-cola-5.jpg": {
+  "sha": "fc1164a2be691c2269af7148fd58c45d09278c91",
+  "fecha": "2026-12-23T21:07:18.653Z",
+  "publicada": [
+   "capturas/personajes/cola-5.jpg"
+  ]
  },
- "2026-12-23-1535-el-desalojo/vert-7-portada.jpg": {
-  "sha": "01ea9da29cd9854182589937764eb2f456a3b604",
-  "fecha": "2026-12-23T14:35:45.270Z"
+ "2026-12-23-2207-juguetes-y-ninos-a-hombros/personajes-criaturas-5.jpg": {
+  "sha": "8c76a157f1fe76ffcf44be471d749413d667eaa8",
+  "fecha": "2026-12-23T21:07:18.807Z",
+  "publicada": [
+   "capturas/personajes/criaturas-5.jpg"
+  ]
+ },
+ "2026-12-23-2207-juguetes-y-ninos-a-hombros/personajes-espalda-5.jpg": {
+  "sha": "27ad3990328232886de0b913c0205a7c6e630c8d",
+  "fecha": "2026-12-23T21:07:18.675Z",
+  "publicada": [
+   "capturas/personajes/espalda-5.jpg"
+  ]
+ },
+ "2026-12-23-2207-juguetes-y-ninos-a-hombros/personajes-familias-5.jpg": {
+  "sha": "5f9ea3c65f18bd72ef177e529cdd3ca9ca4082bb",
+  "fecha": "2026-12-23T21:07:18.697Z",
+  "publicada": [
+   "capturas/personajes/familias-5.jpg"
+  ]
+ },
+ "2026-12-23-2207-juguetes-y-ninos-a-hombros/personajes-familias-de-cerca-5.jpg": {
+  "sha": "c05dba693e9cd3f308d92f72cc519ae6736d6989",
+  "fecha": "2026-12-23T21:07:18.851Z",
+  "publicada": [
+   "capturas/personajes/familias-de-cerca-5.jpg"
+  ]
+ },
+ "2026-12-23-2207-juguetes-y-ninos-a-hombros/personajes-familias-en-la-calle-5.jpg": {
+  "sha": "0bac2d161aaf250c88253d0326bde16b199c307a",
+  "fecha": "2026-12-23T21:07:18.829Z",
+  "publicada": [
+   "capturas/personajes/familias-en-la-calle-5.jpg"
+  ]
+ },
+ "2026-12-23-2207-juguetes-y-ninos-a-hombros/personajes-frente-5.jpg": {
+  "sha": "fc311ee3fd7339814fa01ca3e26b2706f26ab129",
+  "fecha": "2026-12-23T21:07:18.719Z",
+  "publicada": [
+   "capturas/personajes/frente-5.jpg"
+  ]
+ },
+ "2026-12-23-2207-juguetes-y-ninos-a-hombros/personajes-mani-5.jpg": {
+  "sha": "a008dd4326c12f705e0cb8996209d52974a56036",
+  "fecha": "2026-12-23T21:07:18.740Z",
+  "publicada": [
+   "capturas/personajes/mani-5.jpg"
+  ]
+ },
+ "2026-12-23-2207-juguetes-y-ninos-a-hombros/personajes-prensa-5.jpg": {
+  "sha": "11de0897d7a22db924143f65ad687ab658baf9f7",
+  "fecha": "2026-12-23T21:07:18.763Z",
+  "publicada": [
+   "capturas/personajes/prensa-5.jpg"
+  ]
+ },
+ "2026-12-23-2207-juguetes-y-ninos-a-hombros/personajes-seguidores-5.jpg": {
+  "sha": "d14bded46d5cf9e1cdec91c459df9a92ea4aac5f",
+  "fecha": "2026-12-23T21:07:18.785Z",
+  "publicada": [
+   "capturas/personajes/seguidores-5.jpg"
+  ]
  }
 }
