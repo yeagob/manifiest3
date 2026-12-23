@@ -7893,7 +7893,8 @@
   "sha": "f93b2d3177c01f435ca8f602057e8d4f8b115303",
   "fecha": "2026-12-23T18:42:15.067Z",
   "publicada": [
-   "capturas/personajes/cabezas-4.jpg"
+   "capturas/personajes/cabezas-4.jpg",
+   "capturas/personajes/cabezas-5.jpg"
   ]
  },
  "2026-12-23-1942-familias-sin-corona/personajes-cabezas-vistas-4.jpg": {
@@ -7936,6 +7937,130 @@
   "fecha": "2026-12-23T18:42:15.954Z",
   "publicada": [
    "capturas/personajes/retratos-4.jpg"
+  ]
+ },
+ "2026-12-23-2207-juguetes-y-ninos-a-hombros/criaturas-prueba1.jpg": {
+  "sha": "0ff0e3aef70e6ec7121630ffe5f29e7e42f3bb64",
+  "fecha": "2026-12-23T18:45:35.686Z"
+ },
+ "2026-12-23-2207-juguetes-y-ninos-a-hombros/criaturas-prueba2.jpg": {
+  "sha": "c1ae55bd704ed577453ad3a43b5ddd2775cffbae",
+  "fecha": "2026-12-23T18:45:55.843Z"
+ },
+ "2026-12-23-2207-juguetes-y-ninos-a-hombros/criaturas-prueba3.jpg": {
+  "sha": "540d1daaa3fa109138edfc179fcfe3e9b2d0d6ad",
+  "fecha": "2026-12-23T21:03:31.328Z"
+ },
+ "2026-12-23-2207-juguetes-y-ninos-a-hombros/criaturas-prueba4.jpg": {
+  "sha": "c29c24ee4f3990ea04500d4b98fc08d59e7c1c36",
+  "fecha": "2026-12-23T21:03:55.523Z"
+ },
+ "2026-12-23-2207-juguetes-y-ninos-a-hombros/criaturas-prueba5.jpg": {
+  "sha": "72786114b4ff79ee7c1b02f2936f3cf593cf425b",
+  "fecha": "2026-12-23T21:04:21.877Z"
+ },
+ "2026-12-23-2207-juguetes-y-ninos-a-hombros/familias-de-cerca-prueba5.jpg": {
+  "sha": "0f99b09b2974f1b99669f38d27f83979615d63bc",
+  "fecha": "2026-12-23T21:05:05.659Z"
+ },
+ "2026-12-23-2207-juguetes-y-ninos-a-hombros/familias-de-lejos-prueba4.jpg": {
+  "sha": "23aa0dc93a6a304bdb558afaaefbdab485ed16f9",
+  "fecha": "2026-12-23T21:04:05.742Z"
+ },
+ "2026-12-23-2207-juguetes-y-ninos-a-hombros/familias-de-lejos-prueba5.jpg": {
+  "sha": "1be70a4035d58f8adab0c41a06387c63ac4783a9",
+  "fecha": "2026-12-23T21:05:05.547Z"
+ },
+ "2026-12-23-2207-juguetes-y-ninos-a-hombros/familias-en-la-calle-prueba4.jpg": {
+  "sha": "ec8fd4c7e038fb3751e57cabbc340b0c332ef07f",
+  "fecha": "2026-12-23T21:04:05.516Z"
+ },
+ "2026-12-23-2207-juguetes-y-ninos-a-hombros/familias-en-la-calle-prueba5.jpg": {
+  "sha": "baaf35c6b3feda57d9558d618a28bfff9abb51d5",
+  "fecha": "2026-12-23T21:05:05.275Z"
+ },
+ "2026-12-23-2207-juguetes-y-ninos-a-hombros/personajes-cabeza-5.jpg": {
+  "sha": "8970a2ea0cd14d71e93e5cca5a03a9e2ea6ee7df",
+  "fecha": "2026-12-23T21:07:18.586Z",
+  "publicada": [
+   "capturas/personajes/cabeza-5.jpg"
+  ]
+ },
+ "2026-12-23-2207-juguetes-y-ninos-a-hombros/personajes-cabezas-vistas-5.jpg": {
+  "sha": "f3e35701ffa154dfe617007a1d8d586e0027e9b1",
+  "fecha": "2026-12-23T21:07:18.631Z",
+  "publicada": [
+   "capturas/personajes/cabezas-vistas-5.jpg"
+  ]
+ },
+ "2026-12-23-2207-juguetes-y-ninos-a-hombros/personajes-cola-5.jpg": {
+  "sha": "fc1164a2be691c2269af7148fd58c45d09278c91",
+  "fecha": "2026-12-23T21:07:18.653Z",
+  "publicada": [
+   "capturas/personajes/cola-5.jpg"
+  ]
+ },
+ "2026-12-23-2207-juguetes-y-ninos-a-hombros/personajes-criaturas-5.jpg": {
+  "sha": "8c76a157f1fe76ffcf44be471d749413d667eaa8",
+  "fecha": "2026-12-23T21:07:18.807Z",
+  "publicada": [
+   "capturas/personajes/criaturas-5.jpg"
+  ]
+ },
+ "2026-12-23-2207-juguetes-y-ninos-a-hombros/personajes-espalda-5.jpg": {
+  "sha": "27ad3990328232886de0b913c0205a7c6e630c8d",
+  "fecha": "2026-12-23T21:07:18.675Z",
+  "publicada": [
+   "capturas/personajes/espalda-5.jpg"
+  ]
+ },
+ "2026-12-23-2207-juguetes-y-ninos-a-hombros/personajes-familias-5.jpg": {
+  "sha": "5f9ea3c65f18bd72ef177e529cdd3ca9ca4082bb",
+  "fecha": "2026-12-23T21:07:18.697Z",
+  "publicada": [
+   "capturas/personajes/familias-5.jpg"
+  ]
+ },
+ "2026-12-23-2207-juguetes-y-ninos-a-hombros/personajes-familias-de-cerca-5.jpg": {
+  "sha": "c05dba693e9cd3f308d92f72cc519ae6736d6989",
+  "fecha": "2026-12-23T21:07:18.851Z",
+  "publicada": [
+   "capturas/personajes/familias-de-cerca-5.jpg"
+  ]
+ },
+ "2026-12-23-2207-juguetes-y-ninos-a-hombros/personajes-familias-en-la-calle-5.jpg": {
+  "sha": "0bac2d161aaf250c88253d0326bde16b199c307a",
+  "fecha": "2026-12-23T21:07:18.829Z",
+  "publicada": [
+   "capturas/personajes/familias-en-la-calle-5.jpg"
+  ]
+ },
+ "2026-12-23-2207-juguetes-y-ninos-a-hombros/personajes-frente-5.jpg": {
+  "sha": "fc311ee3fd7339814fa01ca3e26b2706f26ab129",
+  "fecha": "2026-12-23T21:07:18.719Z",
+  "publicada": [
+   "capturas/personajes/frente-5.jpg"
+  ]
+ },
+ "2026-12-23-2207-juguetes-y-ninos-a-hombros/personajes-mani-5.jpg": {
+  "sha": "a008dd4326c12f705e0cb8996209d52974a56036",
+  "fecha": "2026-12-23T21:07:18.740Z",
+  "publicada": [
+   "capturas/personajes/mani-5.jpg"
+  ]
+ },
+ "2026-12-23-2207-juguetes-y-ninos-a-hombros/personajes-prensa-5.jpg": {
+  "sha": "11de0897d7a22db924143f65ad687ab658baf9f7",
+  "fecha": "2026-12-23T21:07:18.763Z",
+  "publicada": [
+   "capturas/personajes/prensa-5.jpg"
+  ]
+ },
+ "2026-12-23-2207-juguetes-y-ninos-a-hombros/personajes-seguidores-5.jpg": {
+  "sha": "d14bded46d5cf9e1cdec91c459df9a92ea4aac5f",
+  "fecha": "2026-12-23T21:07:18.785Z",
+  "publicada": [
+   "capturas/personajes/seguidores-5.jpg"
   ]
  }
 }

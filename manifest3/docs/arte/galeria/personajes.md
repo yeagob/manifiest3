@@ -53,7 +53,7 @@ Láminas hechas con el dibujo real de los personajes, fuera de la partida, salvo
 
 ## Cabecera
 
-![Lámina del tipo Cabecera](../../capturas/personajes/cabeza-3.jpg)
+![Lámina del tipo Cabecera](../../capturas/personajes/cabeza-5.jpg)
 
 Hombros anchos y abrigos largos.
 
@@ -65,9 +65,21 @@ Banda cruzada y caderas anchas.
 
 ## Familias
 
-![Lámina del tipo Familias](../../capturas/personajes/familias-4.jpg)
+![Lámina del tipo Familias](../../capturas/personajes/familias-5.jpg)
 
 Bordes casi sin rasgar; las criaturas miden menos y tienen la cabeza mayor.
+
+![Juguetes y criaturas a hombros, de perfil, de frente y de espaldas](../../capturas/personajes/criaturas-5.jpg)
+
+Molinillo, globo, osito y criaturas a hombros.
+
+![Un bloque de familias en la calle](../../capturas/personajes/familias-en-la-calle-5.jpg)
+
+En la mani, mezcladas con el resto.
+
+![Nueve personas de las familias, colocadas para verlas de cerca](../../capturas/personajes/familias-de-cerca-5.jpg)
+
+Las mismas personas del juego, colocadas aparte para verlas bien.
 
 ## Vecindario
 
@@ -107,19 +119,19 @@ Un triángulo oscuro con una rendija para los ojos.
 
 ## Gente del directo
 
-![Lámina del tipo Gente del directo](../../capturas/personajes/seguidores-3.jpg)
+![Lámina del tipo Gente del directo](../../capturas/personajes/seguidores-5.jpg)
 
 Ropa ligera y el móvil en alto.
 
 ## Cola y cuidados
 
-![Lámina del tipo Cola y cuidados](../../capturas/personajes/cola-3.jpg)
+![Lámina del tipo Cola y cuidados](../../capturas/personajes/cola-5.jpg)
 
 Petos claros.
 
 ## Prensa
 
-![Lámina del tipo Prensa](../../capturas/personajes/prensa-3.jpg)
+![Lámina del tipo Prensa](../../capturas/personajes/prensa-5.jpg)
 
 Bolsillos y correa cruzada.
 
@@ -137,7 +149,7 @@ Rectángulos sin rasgar, todos iguales.
 
 ## Todos juntos
 
-![Los tipos de la mani por zonas, de la cola a la cabeza](../../capturas/personajes/mani-4.jpg)
+![Los tipos de la mani por zonas, de la cola a la cabeza](../../capturas/personajes/mani-5.jpg)
 
 Los tipos de la mani por zonas, de la cola a la cabeza.
 
@@ -167,19 +179,19 @@ Cada cabeza con los ojos abiertos y, justo debajo, cerrados. Hay un [vídeo del 
 
 ## De frente
 
-![Doce tipos vistos de frente](../../capturas/personajes/frente-4.jpg)
+![Doce tipos vistos de frente](../../capturas/personajes/frente-5.jpg)
 
 Doce tipos vistos de frente, para la foto 360.
 
 ## De espaldas
 
-![Los mismos doce tipos de espaldas](../../capturas/personajes/espalda-4.jpg)
+![Los mismos doce tipos de espaldas](../../capturas/personajes/espalda-5.jpg)
 
 Los mismos doce tipos de espaldas.
 
 ## Cabezas de frente y de espaldas
 
-![Cuarenta y dos cabezas de frente y de espaldas](../../capturas/personajes/cabezas-vistas-4.jpg)
+![Cuarenta y dos cabezas de frente y de espaldas](../../capturas/personajes/cabezas-vistas-5.jpg)
 
 Cuarenta y dos cabezas, cada una por delante y por detrás.
 

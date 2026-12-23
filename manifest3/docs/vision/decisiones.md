@@ -40,6 +40,8 @@ Lo más reciente va arriba, agrupado por día. Cada fila dice qué se decidió y
 
 | Decisión | Afecta a |
 |---|---|
+| Ninguna facción lleva coronas. No se entendía quiénes eran | [Personajes](../arte/personajes/INDICE.md) |
+| Las familias llevan juguetes o algo infantil, como un molinillo de papel o un osito de peluche, y hay padres y madres con una criatura a hombros | [Tipos de personaje](../arte/personajes/tipos.md#familias-juguetes-y-niños-a-hombros) |
 | Hay una misión para probar cómo se viven los disturbios, «El desalojo»: la policía viene a cerrar la imprenta y el disturbio llega seguro. Se puede aguantar el cordón, ir contra el banco que se queda con el local o sacar a quien tiene miedo, y el final cuenta si la imprenta resiste, cuánta gente vuelve a casa y qué dice la portada | [El desalojo](../historia/misiones/el-desalojo.md) |
 | Hay contenedores durante el recorrido. En un momento dado se sacan de ellos palos y objetos arrojadizos, y se pueden quemar y empujar para hacer barricadas | [Contenedores y vallas de obra](../mundo/mobiliario.md) |
 | En algunas zonas hay vallas de obra que también sirven para hacer barricadas | [Contenedores y vallas de obra](../mundo/mobiliario.md) |
@@ -132,7 +134,6 @@ Santiago jugó la primera mani y probó el editor. En la mani encontró problema
 |---|---|
 | Los ojos parpadean. No puede haber gente con los ojos fijos, unos abiertos y otros cerrados | [Personajes](../arte/personajes/INDICE.md) |
 | Los ojos y las bocas son de muchos colores, como el resto | [Personajes](../arte/personajes/INDICE.md) |
-| Ninguna facción lleva coronas. No se entendía quiénes eran (23-12-2026) | [Personajes](../arte/personajes/INDICE.md) |
 | Los edificios gustan mucho como están | [Edificios](../arte/ciudad/edificios.md) |
 | Se rehace toda la capa de sonido, con un diseño sonoro de verdad: ambiente de muchedumbre, cánticos con voces abstractas, efectos sintetizados y música | [Técnica](../tecnica/INDICE.md) |
 | Gemini se usa para la música, no para los cánticos. Los cánticos abstractos se sintetizan | [Técnica](../tecnica/INDICE.md) |

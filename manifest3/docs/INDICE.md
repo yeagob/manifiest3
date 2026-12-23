@@ -65,8 +65,8 @@ Aquí empieza cualquier trabajo sobre el juego. Elige la carpeta por lo que nece
 | [Mundo](mundo/INDICE.md) | Lugares, rutas acordadas y alternativas, tráfico y objetos de la calle. | 6 |
 | [Personas](personas/INDICE.md) | Quién marcha: reparto, grupos, rasgos, miedos, motivos y papeles como periodista o influencer. | 6 |
 | [Policía](policia/INDICE.md) | Unidades, vehículos, cordones, detenciones y cargas, y qué las provoca. | 2 |
-| [Proceso](proceso/INDICE.md) | Archivo de todas las versiones de las imágenes, en orden, con los pasos que se dieron y cómo se hizo cada una. | 52 |
-| &nbsp;&nbsp;↳ [Pasos](proceso/pasos/INDICE.md) | Un documento por paso, del primero al último: qué se buscaba, cómo se hizo, qué cambió y sus imágenes. | 51 |
+| [Proceso](proceso/INDICE.md) | Archivo de todas las versiones de las imágenes, en orden, con los pasos que se dieron y cómo se hizo cada una. | 53 |
+| &nbsp;&nbsp;↳ [Pasos](proceso/pasos/INDICE.md) | Un documento por paso, del primero al último: qué se buscaba, cómo se hizo, qué cambió y sus imágenes. | 52 |
 | [Producción](produccion/INDICE.md) | Compilar, probar, publicar, plan de trabajo y resultados de las pruebas. | 2 |
 | [Técnica](tecnica/INDICE.md) | Arquitectura, simulación, rendimiento, carga por zonas, móvil, WebGL y guardado. | 9 |
 | [Visión](vision/INDICE.md) | Qué juego es, qué ha decidido Santiago, qué deja para más adelante y qué significa cada palabra propia. | 5 |

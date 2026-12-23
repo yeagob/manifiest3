@@ -33,6 +33,8 @@ Cada cabeza se monta con piezas recortadas: cara, ojos, nariz, boca y pelo, y a 
 
 Solo se guarda una copia de cada pieza, en blanco y gris. La piel, el pelo y los sombreros se tiñen al dibujar. `combinaciones` cuenta 433 millones sin sumar barbas, gafas ni sombreros.
 
+Quien no tiene nombre propio nunca lleva el pelo rubio o canoso en puntas o cresta, porque de lejos parecía una corona.
+
 ## Los ojos
 
 Los ojos son lo que más marca la personalidad, y por eso son la familia con más piezas: 126. Las 26 primeras cambian de tamaño, iris y cejas. Las otras 100 salen de veinte miradas dibujadas cinco veces, con otro papel, otro color de iris y, a veces, otra sombra de ojos.
@@ -79,7 +81,7 @@ El bloque tapado y los agentes con casco llevan una cabeza única a propósito.
 
 La foto 360 necesita la misma persona vista por delante y por detrás. Se conservan ojos, boca, piel, colores, peinado y sombrero, y se cambian la cara, la nariz, el pelo y el gorro por los de `src/vistas.js`.
 
-![Las mismas cabezas de frente y de espaldas](../../capturas/personajes/cabezas-vistas-4.jpg)
+![Las mismas cabezas de frente y de espaldas](../../capturas/personajes/cabezas-vistas-5.jpg)
 
 ## Relacionado
 
