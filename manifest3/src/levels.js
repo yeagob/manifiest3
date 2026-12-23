@@ -44,6 +44,9 @@ export const LEVELS = {
     blocks:[CAB(44),B('vecindario','vecindario',96,{named:['vicente','lola','pepa'],name:'Vecindario de San Telmo'}),B('sindicato','sindicato',92,{named:['ana','lia','leo','paco','jordi'],name:'Sindicato de Artes Gráficas'}),B('tapados','tapados',64,{named:['sira','dani'],juntos:['sira','dani'],cuantos:6}),COLA(40)],objects:[...calle([22,31,40,50,62,74,88,100]),...cubos(128,150,162,184),...obra(106,107.7,109.4)],police:{flank:20,tail:21,reserve:16,rx:222,vans:[-5,-12,-19],park:[216]}}),
   cordon:M('cordon','La fila azul',['sindicato'],{group:'Sindicato de Artes Gráficas',lead:'ana',text:'Un camión, un micro y una fila de escudos delante de la Casa de la Vila.',kicker:'El día del cierre, por la tarde',cierre:'conseguido',theme:'plaza',cordon:86,plaza:{x:100,to:126},length:142,police:{flank:5,tail:3,reserve:8,rx:130,line:14,vans:[-5],park:[91,98,136]},peds:[10,80,18],objects:[...calle([40,60,74]),...cubos(28,80),...obra(65.5,67.2,68.9)],walls:[{x:52,w:6}],
     blocks:[CAB(14),B('sindicato','sindicato',34,{juntos:['ana','lia','leo','paco','jordi'],cuantos:6,named:['ana','lia','leo','paco','jordi'],name:'Sindicato de Artes Gráficas'}),B('vecindario','vecindario',22,{named:['vicente','lola','pepa'],name:'Vecindario de San Telmo'}),B('batucada','batucada',14,{named:['bruno','yara'],name:'Batucada La Rotativa'}),B('instituto','instituto',16,{named:['juan','nadia','alexis'],name:'Instituto San Telmo'})]}),
+  desalojo:M('desalojo','El desalojo',['cabeza'],{group:'Quienes guardan la puerta',lead:'eli',text:'Vienen a cerrar la imprenta y estáis delante. Aguantar, ir contra el banco o sacar a quien tiene miedo: tú decides.',kicker:'De madrugada',cierre:'resiste',theme:'callejon',desalojo:true,tope:59,salida:25,tension:32,lleva:{leo:['liquido']},length:142,plaza:{x:100,to:126},police:{flank:2,tail:0,reserve:20,rx:122,vans:[],park:[128,134]},peds:[20,40,5],objects:[{k:'contenedor',x:41,y:.7},{k:'escombros',x:62.5,y:.8}],walls:[],
+    locales:[{x:37.5,w:5,tipo:'comercio',marca:'pan'},{x:66,w:6.2,tipo:'banco',marca:'ladrillo'}],
+    blocks:[CAB(16,{named:['eli','monica','manuel','leo','francisco','angel','felipe','miguel','carmen'],juntos:['eli','monica','manuel','leo'],name:'Quienes guardan la puerta'}),B('sindicato','sindicato',26,{named:['ana','lia','paco','jordi'],name:'Sindicato de Artes Gráficas'}),B('vecindario','vecindario',20,{named:['vicente','lola','pepa','samir'],name:'Vecindario de San Telmo'})]}),
   grande:{id:'grande',name:'Diez mil',kicker:'Final',group:'Toda la mani',foco:null,text:'Ahora sí: todos los grupos a la vez.',length:262,start:44,lead:'eli',at:[42.4,3],blocks:gran,
     objects:[{k:'escombros',x:57,y:.8},{k:'puesto',x:62,y:.7},{k:'contenedor',x:65,y:.6},{k:'puesto',x:85,y:.7},{k:'contenedor',x:126,y:.6},{k:'escombros',x:128.5,y:.8},{k:'contenedor',x:131,y:.6},{k:'escombros',x:145,y:.8},{k:'contenedor',x:151.5,y:.6},{k:'contenedor',x:161,y:.6},...cubos(48,111,178),...obra(40.5,42.2,43.9)],
     walls:[{x:36,w:5},{x:80.5,w:6},{x:121.5,w:6},{x:147,w:6},{x:160,w:3.6}],cordon:200,police:{flank:24,tail:21,reserve:45,rx:252,line:40,vans:[-5,-12,-19,-26],park:[204.5,212,256]},plaza:{x:220,to:246},peds:[4,216,44],
@@ -60,7 +63,7 @@ export const bloquesDe=(id,n=0)=>{
 };
 export const personasDe=id=>LEVELS[id].blocks.reduce((n,b)=>n+(b.off||b.wait?0:b.n),0);
 export const ORDEN=['gatos','vispera','papel','compas','cordon'];
-export const APARTE=['leccion','corro','cuidar','directo','tapadas','grande'];
+export const APARTE=['leccion','corro','cuidar','directo','tapadas','desalojo','grande'];
 export const GRAFFITI = [
   {id:'tinta',lines:['LA TINTA','NO SE BORRA'],color:'#1f4f52'},
   {id:'oye',lines:['SE NOS','OYE'],color:'#b7392f'},

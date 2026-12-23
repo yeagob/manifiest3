@@ -59,7 +59,7 @@ En las primeras misiones hay todavía menos: cada pieza aparece cuando se enseñ
 
 La barra de abajo tiene cinco botones como mucho. «Pedir» está siempre. Los otros cuatro se reparten en este orden:
 
-1. Lo que no puede esperar: ayudar a quien está a tu lado y lo necesita, soltar lo que se empuja y la acción que pide el [tutorial](aprender-a-jugar.md).
+1. Lo que no puede esperar: ayudar a quien está a tu lado y lo necesita, soltar lo que se empuja, sacar de un [desalojo](../historia/misiones/el-desalojo.md) a quien tiene miedo, lo que se decide ante un banco o un comercio en un disturbio y la acción que pide el [tutorial](aprender-a-jugar.md).
 2. Lo que se ha fijado.
 3. Lo último que se ha hecho en esta mani. Al llenarse, lo nuevo ocupa el sitio de lo que hace más que no se usa, y los demás botones no se mueven.
 4. Si queda sitio, hasta dos sugerencias de lo que esa persona puede hacer allí, o coger lo que haya en el suelo. Son las opciones con las que se empieza.

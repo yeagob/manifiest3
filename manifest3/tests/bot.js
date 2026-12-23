@@ -84,6 +84,7 @@ export function bot(s,style='calma',max=900,until=()=>false){
     else if(id==='barricada'&&beat){if(!G.following(s))G.gente(s,'venid');const o=s.objects.filter(o=>o.k==='contenedor').sort((p,q)=>Math.abs(p.x-a.x)-Math.abs(q.x-a.x))[0];s.go=o;act(s,'barricada',lead(s));}
     else if(id==='barricada'&&s.go)go({x:s.go.x,y:1.6},1.4);
     else if(id==='pitada'){const c=s.cars.filter(c=>!c.honk&&s.time-(c.talkAt??-9)>6).sort((p,q)=>Math.abs(p.x-a.x)-Math.abs(q.x-a.x))[0];if(c&&go({x:c.x,y:1.2},2))G.interact(s);}
+    else if(s.desalojo&&style!=='nada'){if(beat&&!G.following(s))G.gente(s,'venid');if(go({x:53,y:2.2},2)&&beat&&!s.cancion)G.grito(s,'consigna');}
     else if(id==='carga'&&beat&&s.final.go&&style!=='nada')rows('sentaos',4);
     G.step(s,inp);
   }

@@ -47,7 +47,7 @@ Suposición: las cifras, el reparto de lo que presenta cada una y que las tres �
 
 ## Para probar
 
-Estas ya estaban construidas y todavía no tienen sitio en la progresión. Están abiertas en la lista de misiones.
+Estas están construidas y todavía no tienen sitio en la progresión. Están abiertas en la lista de misiones.
 
 | Misión | Grupo | Qué enseña |
 |---|---|---|
@@ -56,6 +56,7 @@ Estas ya estaban construidas y todavía no tienen sitio en la progresión. Está
 | Que no se suelte nadie | Familias y cuidados | Miedo, ayuda y huecos en la mani |
 | Lo que no se ve no ha pasado | Lidia, Vera y su gente | Fotos, directo y tráfico |
 | Alguien pregunta demasiado | Bloque tapado | Barricada e infiltrado |
+| [El desalojo](el-desalojo.md) | Quienes guardan la puerta | Disturbios: cuatro cargas ante la imprenta |
 | Diez mil | Toda la mani | Todo a la vez, con rutas y carga final |
 
 ## Cómo se añade una

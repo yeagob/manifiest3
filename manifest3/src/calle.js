@@ -45,7 +45,7 @@ export function crearCalle(G,q,arbol){
     R.forEach((g,i)=>{const o=optOf(s,i);tramos.push({x0:g.x,x1:i===R.length-1?maxX+400:g.to,theme:o.theme,id:o.id});});
     const fijos=[],via=viaDe(R,s.route),hay=(t,k)=>via?.hitos.some(h=>h.tipo===k&&h.lado!=='frente'&&h.x>=t.x0&&h.x<t.x1);
     for(const t of tramos){
-      if(t.id==='taller')fijos.push({x:L.start-13,k:'imprenta',w:13});
+      if(t.id==='taller'||t.id==='desalojo')fijos.push({x:L.start-13,k:'imprenta',w:13});
       if(t.id==='ministerio')fijos.push({x:L.plaza.x+4,k:'ministerio',w:17,e:.68});
       if(t.id==='plaza')fijos.push({x:L.plaza.x+5.4,k:'villa',w:26,e:.57});
       if(t.id==='mercado'&&t.x1-t.x0>40&&!hay(t,'mercado'))fijos.push({x:t.x0+36,k:'casa',w:11,h:9.5,e:.74,o:{name:'CINE SAN TELMO',color:'#6d5a78',awning:false}});

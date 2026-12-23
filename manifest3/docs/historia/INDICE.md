@@ -24,7 +24,7 @@ La biografía de cada personaje, que va en [Personas](../personas/INDICE.md).
 
 | Carpeta | Qué encontrarás | Documentos |
 |---|---|---|
-| [Misiones](misiones/INDICE.md) | Qué grupo protagoniza cada misión, qué se aprende y qué se desbloquea hasta la mani gigante. | 2 |
+| [Misiones](misiones/INDICE.md) | Qué grupo protagoniza cada misión, qué se aprende y qué se desbloquea hasta la mani gigante. | 3 |
 
 | Documento | Qué encontrarás | Estado |
 |---|---|---|

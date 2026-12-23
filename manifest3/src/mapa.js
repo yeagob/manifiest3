@@ -48,6 +48,7 @@ export function rutaDibujada(s,W,H,letras,altoLinea){
   if(k!==planoDe){planoDe=k;plano=planoSvg(RUTAS[s.level],{ciudad:ciudadDe(s),eleccion:s.route,x,premios:s.prize,W,H,letras,fin:{...meta(s),rotulo:LEVELS[s.level].parar?'PARAD AQUÍ':'FINAL'}});}return plano;
 }
 export function queda(s){
+  if(s.desalojo)return {k:'',t:'En la imprenta'};
   const m=meta(s),para=!!LEVELS[s.level].parar,quieta=block(s,'cabeza').st!=='anda',n=q=>Math.ceil(q)+' m';
   if(m.pasada)return para?{k:'mal',t:'Os habéis pasado'}:{k:'ya',t:'Habéis llegado'};
   if(m.dentro)return para&&!quieta?{k:'ya',t:'¡Parad ya! '+n(m.to-block(s,'cabeza').x)}:{k:'ya',t:'Habéis llegado'};

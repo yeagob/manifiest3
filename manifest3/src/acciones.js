@@ -6,6 +6,7 @@ import {ACC_PRENSA} from './prensa.js';
 import {ACC_OBJETOS} from './inventario.js';
 import {ACC_MOBILIARIO,arrojadizo} from './mobiliario.js';
 import {witness,openLine,chase} from './policia.js';
+import {ACC_DESALOJO} from './desalojo.js';
 import {canto,chantsOf} from './gritos.js';
 import {localEn,nombreLocal,pintarLocal,romperLocal,quemarLocal} from './locales.js';
 const face=(s,p)=>p.y<2.3;
@@ -24,6 +25,7 @@ export const ACCIONES=[
   {id:'parar',name:'Parar el tráfico',hint:'Plántate delante de los coches.',who:(s,p)=>!p.kid&&s.traffic>0&&block(s,'cabeza').x>s.gate-9,can:(s,p)=>p.x<s.gate-9?'Acércate al cruce':'',pose:'alto',dur:2.2,
     done(s,p){s.traffic=0;deed(s,'trafico');bump(s,'local',4);log(s,p.name+' se planta en el cruce. Los coches frenan.','goal');}},
   ...ACC_PRENSA,
+  ...ACC_DESALOJO,
   ...ACC_MOBILIARIO,
   {id:'micro',name:'Subir al micro',on:'Bajar del micro',hint:'Lo próximo que grites lo oirá toda la mani.',who:(s,p)=>has(p,'camion')||block(s,p.b)?.kind==='sindicato'&&nearTruck(s,p),live:(s,p)=>p.micro>0,can:(s,p)=>nearTruck(s,p)?'':'Vuelve al camión',pose:'speech',dur:.4,
     done(s,p){p.micro=p.micro>0?0:18;if(p.micro){deed(s,'micro');log(s,p.name+' coge el micro del camión. Ahora, grita.','join');}}},
@@ -81,7 +83,7 @@ export const ACCIONES=[
   {id:'cantar',name:'Cantar',hint:'Quien tengas cerca se une a tu consigna.',who:()=>true,can:s=>s.voiceT>0?'Coge aire':s.cancion?'Deja que acabe este':'',pose:'chant',dur:.5,
     start(s,p){const b=block(s,p.b),l=chantsOf(s,b),ch=!enMeta(s)&&l.includes(b.chant)?b.chant:canto(s,b)||l[0];s.voiceT=2;say(s,p,ch,2.4);s.waves.push({k:'consigna',ch,x:p.x,y:p.y,r:0,max:voice(s,p),n:0,head:atHead(s,p),done:[]});},done(s,p){p.energy=Math.max(4,p.energy-1);}}
 ];
-const AQUI=['arrastrar','rebuscar','parar','barricada','escaparate','incendio','fuego','mural','flor','empujar','botiquin','panfletos','micro'];
+const AQUI=['sacar','arrastrar','rebuscar','parar','barricada','escaparate','incendio','fuego','mural','flor','empujar','botiquin','panfletos','micro'];
 export const accion=id=>ACCIONES.find(a=>a.id===id);
 export function actionsOf(s,p,max=3){
   const l=[];for(const a of ACCIONES){if(!a.who(s,p))continue;const live=a.live?.(s,p),why=live?'':a.can?.(s,p)||'';l.push({id:a.id,name:live&&a.on?a.on:a.nombre?.(s,p)||a.name,hint:why||a.hint,dis:!!why,live:!!live});}

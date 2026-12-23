@@ -25,6 +25,7 @@ export const EVENTOS={
   teatro:VOZ('grito',.5,{frase:'¡Pasen y vean!'}),
   roda:E('berimbau',.5),
   gigantes:E('tela',.6),
+  sacar:VOZ('habla',.45,{frase:'ven conmigo, te saco de aquí'}),
   filas:E('silbato',.4),
   arrastrar:E('contenedor',.45,{alcance:34}),
   rebuscar:E('contenedor',.3),

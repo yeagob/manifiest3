@@ -24,6 +24,7 @@ Los rasgos de cada bloque, que van en [Manifestación](../../manifestacion/INDIC
 
 | Documento | Qué encontrarás | Estado |
 |---|---|---|
+| [El desalojo](el-desalojo.md) | Misión de disturbios ante la imprenta: cuatro cargas, tres maneras de responder y una portada que cuenta qué se salvó. | hecho |
 | [Misiones por grupo](misiones-por-grupo.md) | La progresión de cinco manis por la imprenta, de 10 a 100 personas, qué presenta cada una y cuáles quedan para probar. | en-curso |
 | [11N en Santa Maria de Palautordera](once-n-palautordera.md) | Una de las primeras misiones: la manifestación del 11N. Falta que Santiago dé la ruta y los detalles. | propuesta |
 

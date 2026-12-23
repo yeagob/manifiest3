@@ -7,7 +7,7 @@ export const HUECOS=4;
 export const SUGERIDAS=2;
 export const DE_VOZ=GRITOS.filter(g=>g.id!=='consigna').map(g=>g.id);
 export const DE_GRUPO=['grupo','bailad'];
-const PROPIAS=ACCIONES.map(a=>'hacer:'+a.id),DEL_MUEBLE=['arrastrar','rebuscar','fuego','barricada'],URGE=['rescue','help','calm'];
+const PROPIAS=ACCIONES.map(a=>'hacer:'+a.id),DEL_MUEBLE=['arrastrar','rebuscar','fuego','barricada'],URGE=['rescue','help','calm'],DECIDE=['sacar','escaparate','incendio'];
 export const valida=k=>DE_VOZ.includes(k)||DE_GRUPO.includes(k)||PROPIAS.includes(k);
 export const sanear=l=>Array.isArray(l)?[...new Set(l)].filter(valida).slice(-HUECOS):[];
 export const fijar=(l,k)=>l.includes(k)?l.filter(q=>q!==k):sanear([...l,k]);
@@ -30,7 +30,7 @@ export function barra(s,fijadas,recientes){
   const busca=(k,fija)=>k.startsWith('hacer:')?mias.find(a=>a.k===k&&(!a.dis||fija||a.id==='cantar')):orden(s,k);
   const n=near(s),pide=guia(s)?.senala||[];
   if(n&&URGE.includes(n.k))pon({k:'atender',a:'atender',name:n.label},{suelta:true});
-  for(const a of mias)if(a.id==='arrastrar'&&a.live||!a.dis&&pide.includes(a.k))pon(a);
+  for(const a of mias)if(a.id==='arrastrar'&&a.live||!a.dis&&(DECIDE.includes(a.id)||pide.includes(a.k)))pon(a);
   const urgentes=l.splice(0);
   for(const k of fijadas)if(l.length+urgentes.length<HUECOS)pon(busca(k,true),{fija:true});
   const libres=HUECOS-l.length-urgentes.length,ultimas=recientes.filter(q=>!fijadas.includes(q.k)).map(q=>({...q,o:busca(q.k,false)})).filter(q=>q.o&&!urgentes.some(u=>u.k===q.k)).sort((a,b)=>b.n-a.n).slice(0,Math.max(0,libres));

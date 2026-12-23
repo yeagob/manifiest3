@@ -20,6 +20,11 @@ Estás en: [Documentación de Manifiest](../../INDICE.md) › [Arte](../INDICE.m
 - [Contestar en la asamblea](#contestar-en-la-asamblea)
 - [El acierto de una decisión](#el-acierto-de-una-decisión)
 - [La gente que llega](#la-gente-que-llega)
+- [El desalojo: una carga](#el-desalojo-una-carga)
+- [El desalojo: arde el banco](#el-desalojo-arde-el-banco)
+- [El desalojo: la salida](#el-desalojo-la-salida)
+- [El desalojo en el móvil](#el-desalojo-en-el-móvil)
+- [El desalojo: la portada](#el-desalojo-la-portada)
 - [Relacionado](#relacionado)
 
 <!-- navegacion:fin -->
@@ -61,6 +66,38 @@ El sello sale justo después de elegir, y la decisión se apunta en la pizarra.
 ![La gente llega de noche al solar, con dos banderas y un megáfono](../../capturas/historia/transicion-solar.jpg)
 
 La última escena antes de salir a la calle.
+
+## El desalojo: una carga
+
+![La policía empuja con escudos contra la pancarta, delante de la imprenta](../../capturas/historia/desalojo-carga.jpg)
+
+Las de «El desalojo» son de una partida preparada: se colocó a Eli en cada sitio y se adelantó el reloj. Arriba a la izquierda se ve lo que aguanta la puerta.
+
+## El desalojo: arde el banco
+
+![Una columna de llamas en el Banco Ladrillo y dos agentes delante](../../capturas/historia/desalojo-banco.jpg)
+
+Media fila de agentes deja la imprenta y se va al banco. El fuego se puso a mano.
+
+## El desalojo: la salida
+
+![Eli acompaña a una persona hasta una calle lateral con el cartel de salida](../../capturas/historia/desalojo-salida.jpg)
+
+Por esta calle se marcha quien tiene miedo.
+
+## El desalojo en el móvil
+
+![En vertical, los botones de escuchar a Borja y sacarle de allí](../../capturas/historia/desalojo-movil-vertical.jpg)
+
+![En horizontal, la carga con los cuatro datos arriba](../../capturas/historia/desalojo-movil-horizontal.jpg)
+
+Las mismas acciones y los mismos datos que en el ordenador.
+
+## El desalojo: la portada
+
+![La Voz del Barrio titula Resiste la imprenta, arde el banco](../../capturas/historia/desalojo-portada.jpg)
+
+La portada cuenta cuántas personas durmieron en casa.
 
 ## Relacionado
 

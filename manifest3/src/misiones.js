@@ -60,6 +60,11 @@ export const MISIONES={
     H('infiltrado',1,'Descubre quién es la persona infiltrada','No canta, no lleva a nadie y pregunta por los nombres. Reúne tres pistas de la misma persona antes de señalar.'),
     S('calma','Que la tensión baje de treinta',s=>s.tension<30,s=>1-(s.tension-30)/40,null,'Una sentada la baja deprisa. También el tiempo.')
   ],
+  desalojo:[
+    S('reunir','Reúne a tu gente ante la imprenta',s=>s.desalojo.oleada>0,s=>1-s.desalojo.t/26),
+    ...['Aguantad la primera carga','Aguantad la segunda carga','Aguantad la tercera carga'].map((t,i)=>S('puerta'+(i+1),t,s=>s.desalojo.hechas>i,s=>s.desalojo.puerta/100)),
+    S('puerta4','Aguantad la última carga',s=>s.desalojo.fase==='retirada'&&s.desalojo.t<=0,s=>s.desalojo.puerta/100)
+  ],
   cordon:[
     H('micro',1,'Sube al micro del camión','Ana o alguien del sindicato, cerca del camión.'),
     H('consigna',1,'Que toda la mani oiga una consigna','Con el micro en la mano, lo próximo que grites llega a todas partes.'),
