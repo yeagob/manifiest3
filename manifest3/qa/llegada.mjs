@@ -10,8 +10,8 @@ try{
   await A('mapa');await sleep(500);ok('el mapa grande lo dice',/Faltan/.test(await p.ev("document.querySelector('#claves').innerText")));ok('el mapa no desborda',await p.ev("document.querySelector('#mapa').scrollWidth<=document.querySelector('#mapa').clientWidth+1"));await foto('mapa');await A('mapa');
   const parar=await p.ev("document.querySelector('#rutas svg')&&qa.parar");
   if(parar){
-    await lleva(parar.x-12);await sleep(1500);ok('cerca sale parar',await boton('parad'),await falta());await foto('cerca');
-    await A('grito:parad');await sleep(2600);ok('parada antes de tiempo sale vamos',await boton('vamos'),await falta());await foto('antes');
+    await lleva(parar.x-12);await sleep(1500);ok('cerca, sin usarlo, avisa Pedir',!await boton('parad')&&await p.ev("document.querySelector('#acciones .voz').classList.contains('alto')"),await falta());await foto('cerca');
+    await A('grito:parad');await sleep(2600);ok('lo usado se queda abajo',await boton('parad')&&!await boton('vamos'),await falta());await foto('antes');
     await A('grito:vamos');await sleep(2600);await lleva(parar.x+3);ok('dentro avisa',/Parad ya/.test(await falta())&&await boton('parad'),await falta());await foto('dentro');
     await A('grito:parad');await sleep(1600);ok('parada en su sitio',/Habéis llegado/.test(await falta()),await falta());await foto('parada');
   }

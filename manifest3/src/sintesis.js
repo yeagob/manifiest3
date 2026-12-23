@@ -25,6 +25,7 @@ export function ruido(b,r,{t=0,dur=.2,a=.5,f=2000,hasta=f,q=.8,tipo='banda',ataq
 }
 export function golpe(b,r,{t=0,modos,a=.5,suelto=.02}){for(const [f,v,d] of modos)tono(b,{t,dur:d,f:f*entre(r,1-suelto,1+suelto),a:a*v,caida:6,ataque:.0008});}
 export function nivela(b,pico=.89){let m=0;for(let i=0;i<b.length;i++)m=Math.max(m,Math.abs(b[i]));if(m)for(let i=0;i<b.length;i++)b[i]*=pico/m;return b;}
+export function iguala(b,db,n=b.length){let m=0,e=0;for(const v of b){m=Math.max(m,Math.abs(v));e+=v*v;}const g=m?Math.min(.95/m,Math.pow(10,db/20)/Math.sqrt(e/n)):0;for(let i=0;i<b.length;i++)b[i]*=g;return b;}
 const pieza=(dur,f,variantes=1)=>({dur,variantes,hacer:r=>{const b=lienzo(dur);f(b,r);return nivela(b);}});
 const notas=(l,paso,dur,onda='triangulo')=>b=>l.forEach((f,i)=>{tono(b,{t:i*paso,dur,f,a:.5,onda,caida:5});tono(b,{t:i*paso,dur:dur*.6,f:f*2.01,a:.12,caida:7});});
 const tipo=(b,r,t,a=.6)=>{ruido(b,r,{t,dur:.03,a,f:2600,q:1.2});tono(b,{t,dur:.06,f:190,hasta:120,a:a*.7,caida:5});};
@@ -58,7 +59,6 @@ export const RECETAS={
   acople:pieza(.55,(b,r)=>{ruido(b,r,{dur:.04,a:.4,f:1800});tono(b,{t:.03,dur:.5,f:1480,hasta:1530,a:.3,ataque:.12,caida:3});}),
   megafono:pieza(.55,(b,r)=>{ruido(b,r,{dur:.04,a:.4,f:1800});tono(b,{t:.03,dur:.45,f:940,hasta:965,a:.3,onda:'triangulo',ataque:.08,caida:3});}),
   flor:pieza(.9,b=>notas([659.3,784,987.8],.13,.6,'seno')(b)),
-  pisoton:pieza(.32,(b,r)=>{for(let i=0;i<5;i++){const t=r()*.05;tono(b,{t,dur:.16,f:entre(r,70,105),hasta:48,a:.5});ruido(b,r,{t,dur:.05,a:.35,f:entre(r,300,800),q:.7});}},3),
   aplauso:pieza(4.4,(b,r)=>{for(let i=0;i<420;i++){const t=Math.pow(r(),1.35)*4.1;palma(b,r,t,entre(r,.12,.5)*Math.min(1,t/.35+.2)*(1-t/4.6));}for(let i=0;i<4;i++){const t=entre(r,.3,2),f=entre(r,1900,2500);tono(b,{t,dur:.22,f,hasta:f*1.35,a:.22,ataque:.03,caida:1});tono(b,{t:t+.24,dur:.38,f:f*1.4,hasta:f*.85,a:.2,ataque:.03,caida:2});}}),
   palmas:pieza(.13,(b,r)=>palma(b,r,0),4),
   surdo:pieza(.75,(b,r)=>{tono(b,{dur:.7,f:84,hasta:56,a:.9,caida:3.6,ataque:.002});tono(b,{dur:.3,f:148,hasta:120,a:.25,caida:6});ruido(b,r,{dur:.03,a:.35,f:620,q:.7});},2),
@@ -78,6 +78,16 @@ Object.assign(RECETAS,{
   sirena:bucle(4,b=>{let p=0;for(let i=0;i<b.length;i++){const u=i/SR,f=u%2<1?435:580;p=(p+f/SR)%1;b[i]=.6*ONDAS.sierra(p)*Math.min(1,(u%1)/.02,(1-u%1)/.02);}return b;}),
   brasa:bucle(3.5,(b,r)=>{const g=filtro('graves',380,.6);for(let i=0;i<b.length;i++)b[i]=g(r()*2-1)*.9;for(let i=0;i<70;i++)ruido(b,r,{t:r()*3.3,dur:entre(r,.008,.03),a:entre(r,.2,.9),f:entre(r,1100,4600),q:1.4});return cose(b,SR);})
 });
+export function aire(b,sr,cuanto,lado=0,dur=1.1){
+  const n=b.length,peine=[.0297,.0371,.0411,.0437].map((s,i)=>{const d=Math.round((s+lado*.0007*(i+1))*sr);return {l:new Float32Array(d),d,g:Math.pow(10,-3*d/sr/dur),i:0,z:0};}),pasa=[.005,.0017].map(s=>{const d=Math.round((s+lado*.0003)*sr);return {l:new Float32Array(d),d,i:0};}),espera=Math.round(.018*sr),cerca=[[.023,.5],[.041,.36],[.067,.26]].map(([s,g])=>[Math.round((s+lado*.0011)*sr),g]),seco=Float32Array.from(b);
+  for(let i=0;i<n;i++){
+    const x=i<espera?0:seco[i-espera];let y=0;
+    for(const p of peine){const s=p.l[p.i];p.z=s*.68+p.z*.32;p.l[p.i]=x+p.z*p.g;p.i=(p.i+1)%p.d;y+=s*.25;}
+    for(const p of pasa){const s=p.l[p.i],v=y+s*.6;p.l[p.i]=v;y=s-v*.6;p.i=(p.i+1)%p.d;}
+    for(const [d,g] of cerca)if(i>=d)y+=seco[i-d]*g;b[i]=seco[i]+y*cuanto;
+  }
+  const f=Math.round(.35*sr);for(let i=0;i<f;i++)b[n-1-i]*=Math.pow(i/f,1.5);return b;
+}
 export function calle(sr,dur=.85,r=azar(41)){
   const b=lienzo(dur,sr),g=filtro('graves',3400,.6,sr);for(let i=0;i<b.length;i++)b[i]=g(r()*2-1)*Math.pow(1-i/b.length,1.4)*Math.exp(-4.2*i/b.length);
   for(const [t,a] of [[.021,.7],[.037,.5],[.058,.42],[.083,.3]])b[Math.round(t*sr)]+=a;b[0]=0;return b;

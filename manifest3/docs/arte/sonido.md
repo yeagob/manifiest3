@@ -18,6 +18,8 @@ Estás en: [Documentación de Manifiest](../INDICE.md) › [Arte](INDICE.md)
 - [Las voces](#las-voces)
   - [Estilos](#estilos)
   - [Tamaños](#tamaños)
+  - [Que parezca gente](#que-parezca-gente)
+  - [El final de la frase](#el-final-de-la-frase)
 - [Los cánticos de la plaza](#los-cánticos-de-la-plaza)
 - [La cacerolada](#la-cacerolada)
 - [Cómo se conecta](#cómo-se-conecta)
@@ -53,17 +55,28 @@ Para que una consigna se distinga de otra, cada una tiene un estilo. `estiloDe`,
 
 | Estilo | Cómo suena | En la plaza |
 |---|---|---|
-| `marcha` | Todo el mundo a la vez, con pisotón y palmada alternos | «¡De aquí no nos mueven!» |
+| `marcha` | Todo el mundo a la vez, con palmas | «¡De aquí no nos mueven!» |
 | `respuesta` | Una persona lanza la primera parte y el resto contesta, con palmas | «¡Esto no es el fin, es el principio!» |
-| `bote` | Sílabas cortas y más agudas, con pisotones seguidos | El lema de la pancarta |
+| `bote` | Sílabas cortas y más agudas, sin palmas | El lema de la pancarta |
 
 ### Tamaños
 
 Hay cinco: 1, 3, 5, 12 y 24 voces. Dependen de cuánta gente canta en el bloque, `b.coro`, no de cuánta hay: al principio se oye a tres o cuatro personas y el coro crece según se animan. En los cánticos de la plaza el tamaño depende de qué parte de la mani canta, y quien no canta tampoco da palmas ni aplaude. Todas las consignas van al mismo compás que la batucada.
 
-En una mani creada, una consigna puede sonar con la voz de quien juega, multiplicada. Es lo que explica [Cánticos grabados](../editor/canticos.md). Esas consignas no llevan los golpes de su estilo, porque el ritmo es el de la grabación.
+### Que parezca gente
 
-Los gritos y las conversaciones usan la misma voz, con una sola persona. Quien habla por megáfono suena por un altavoz.
+Santiago oía las voces «muy armonizadas y encajadas». Para que no suenen a coro ensayado:
+
+- **Cada persona es distinta.** `persona` elige al azar un tono de 98 a 335 Hz, la garganta, la fuerza, la aspereza y cuánto sube al acentuar. No hay notas fijas, así que no forman acordes.
+- **Cada una va a su aire.** `aSuAire` le da su velocidad, su retraso y una entonación propia, y adelanta o atrasa cada sílaba. `SUELTO` dice cuánto puede retrasarse: hasta un cuarto de segundo. En los grupos grandes, algunas entran con la frase empezada y otras se oyen lejos.
+- **Ninguna repetición es igual.** De cada cántico hay dos tomas que se alternan. Con mucha gente suenan las dos a la vez, una a cada lado.
+- **Las palmas son de varias personas,** de una a cinco, y no caen a la vez. No hay pisotones: Santiago los oía como un golpeteo raro.
+
+### El final de la frase
+
+Cada voz alarga la última sílaba y la apaga poco a poco, en un momento distinto, y se añade el eco de una calle entre fachadas. Cuanta menos gente canta, más eco.
+
+Esa cola dura hasta 1,3 segundos y suena por encima de lo que venga después, así que el compás no cambia. La hacen `apaga`, `COLA` y `AIRE`, en `src/coro.js`, y `aire`, en `src/sintesis.js`. Los [cánticos grabados](../editor/canticos.md) también la llevan.
 
 ## Los cánticos de la plaza
 
@@ -72,7 +85,7 @@ Son el final del tutorial. Son tres, cada uno con su consigna y su estilo, y cad
 `acto`, en `src/coro.js`, reparte la consigna en el tiempo que da la simulación:
 
 1. Una persona la canta sola.
-2. Responden unas pocas, y luego un grupo, con los golpes de su estilo.
+2. Responden unas pocas, y luego un grupo, con las palmas de su estilo.
 3. Canta todo el mundo, cada vez un poco más deprisa y más agudo.
 4. Los dos primeros acaban con un aplauso corto. El último, con cuatro segundos de gritos de alegría, aplausos y silbidos.
 

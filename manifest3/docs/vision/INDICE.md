@@ -1,6 +1,6 @@
 ---
 titulo: Visión
-resumen: Qué juego es, qué ha decidido Santiago y qué significa cada palabra propia.
+resumen: Qué juego es, qué ha decidido Santiago, qué deja para más adelante y qué significa cada palabra propia.
 ---
 # Visión
 
@@ -12,7 +12,7 @@ Estás en: [Documentación de Manifiest](../INDICE.md)
 
 ## Qué va aquí
 
-Los principios que orientan el diseño, las decisiones con su fecha y el vocabulario del juego.
+Los principios que orientan el diseño, las decisiones con su fecha, las ideas para futuras versiones y el vocabulario del juego.
 
 ## Qué no va aquí
 
@@ -26,6 +26,7 @@ Cómo funciona una mecánica concreta: va en su categoría, y aquí solo se apun
 |---|---|---|
 | [Decisiones técnicas](decisiones-tecnicas.md) | Lo que Santiago ha decidido sobre multijugador, perfiles, editor, código, repositorio y forma de trabajar. | hecho |
 | [Decisiones](decisiones.md) | Lo que Santiago ha pedido, elegido o descartado, con su fecha. Se lee antes de cambiar diseño. | hecho |
+| [Futuras versiones](futuras-versiones.md) | Ideas y pendientes que Santiago quiere guardar para más adelante, sin fecha ni construir todavía. | propuesta |
 | [Glosario](glosario.md) | Qué significa cada palabra propia del juego y cómo se llama en el código. | en-curso |
 | [Pilares](pilares.md) | Qué es Manifiest, qué quiere hacer sentir y los principios que ordenan su diseño. | hecho |
 

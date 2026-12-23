@@ -19,6 +19,7 @@ Estás en: [Documentación de Manifiest](../../INDICE.md) › [Arte](../INDICE.m
 - [La avenida](#la-avenida)
 - [Casa de la Vila](#casa-de-la-vila)
 - [La víspera](#la-víspera)
+- [Vallas de obra](#vallas-de-obra)
 - [Relacionado](#relacionado)
 
 <!-- navegacion:fin -->
@@ -54,6 +55,12 @@ La plaza donde termina el primer día.
 ![La cabecera, con Eli, llega de noche a una plaza](../../capturas/lugares/vispera.jpg)
 
 La primera misión de la segunda versión, de noche.
+
+## Vallas de obra
+
+![Tres vallas de obra con luces ante la panadería de Lola](../../capturas/lugares/vallas-de-obra.jpg)
+
+En una mani tranquila son decorado.
 
 ## Relacionado
 

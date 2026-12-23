@@ -58,6 +58,6 @@ export function ficha(s,id,k=''){
 }
 export function etiqueta(s,p){
   const c=who(p.id),yo=p.id===lead(s)?.id,mia=tuya(s,p),t=yo?null:trato(s,lead(s),p),calla=t&&!t.ok;
-  const l=(yo||calla?'':'<button data-a="ir:'+p.id+'">'+(p.hurt?'Ayudar':p.doubt>0?'Escuchar':p.held?'Rodear':'Hablar')+'</button>')+(!yo&&mia&&able(p)?'<button class="ser" data-a="llevar:'+p.id+'">Manejar a '+c.name+'</button>':'')+(mia?'<button data-a="ficha:'+p.id+'">DNI</button>':'');
+  const l=(yo||calla?'':'<button data-a="ir:'+p.id+'">'+(p.hurt?'Ayudar':p.doubt>0?'Escuchar':p.held?'Rodear':'Interactuar')+'</button>')+(yo&&able(p)?'<button data-a="hablar">Primera persona</button>':'')+(!yo&&mia&&able(p)?'<button class="ser" data-a="llevar:'+p.id+'">Manejar a '+c.name+'</button>':'')+(mia?'<button data-a="ficha:'+p.id+'">DNI</button>':'');
   return '<b>'+c.name+'</b>'+iconosDe(s,p)+'<small>'+(yo?'Es quien manejas · ':'')+estado(s,p)+(p.role==='mani'&&!mia?' · va por su cuenta':'')+(calla?'<br><q>'+esc(t.frase)+'</q>':'')+'</small>'+(l?'<div>'+l+'</div>':'');
 }

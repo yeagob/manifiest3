@@ -6048,6 +6048,7 @@ function ruido(b,r,{t=0,dur=.2,a=.5,f=2000,hasta=f,q=.8,tipo='banda',ataque=.002
 }
 function golpe(b,r,{t=0,modos,a=.5,suelto=.02}){for(const [f,v,d] of modos)tono(b,{t,dur:d,f:f*entre(r,1-suelto,1+suelto),a:a*v,caida:6,ataque:.0008});}
 function nivela(b,pico=.89){let m=0;for(let i=0;i<b.length;i++)m=Math.max(m,Math.abs(b[i]));if(m)for(let i=0;i<b.length;i++)b[i]*=pico/m;return b;}
+function iguala(b,db,n=b.length){let m=0,e=0;for(const v of b){m=Math.max(m,Math.abs(v));e+=v*v;}const g=m?Math.min(.95/m,Math.pow(10,db/20)/Math.sqrt(e/n)):0;for(let i=0;i<b.length;i++)b[i]*=g;return b;}
 const pieza=(dur,f,variantes=1)=>({dur,variantes,hacer:r=>{const b=lienzo(dur);f(b,r);return nivela(b);}});
 const notas=(l,paso,dur,onda='triangulo')=>b=>l.forEach((f,i)=>{tono(b,{t:i*paso,dur,f,a:.5,onda,caida:5});tono(b,{t:i*paso,dur:dur*.6,f:f*2.01,a:.12,caida:7});});
 const tipo=(b,r,t,a=.6)=>{ruido(b,r,{t,dur:.03,a,f:2600,q:1.2});tono(b,{t,dur:.06,f:190,hasta:120,a:a*.7,caida:5});};
@@ -6081,7 +6082,6 @@ const RECETAS={
   acople:pieza(.55,(b,r)=>{ruido(b,r,{dur:.04,a:.4,f:1800});tono(b,{t:.03,dur:.5,f:1480,hasta:1530,a:.3,ataque:.12,caida:3});}),
   megafono:pieza(.55,(b,r)=>{ruido(b,r,{dur:.04,a:.4,f:1800});tono(b,{t:.03,dur:.45,f:940,hasta:965,a:.3,onda:'triangulo',ataque:.08,caida:3});}),
   flor:pieza(.9,b=>notas([659.3,784,987.8],.13,.6,'seno')(b)),
-  pisoton:pieza(.32,(b,r)=>{for(let i=0;i<5;i++){const t=r()*.05;tono(b,{t,dur:.16,f:entre(r,70,105),hasta:48,a:.5});ruido(b,r,{t,dur:.05,a:.35,f:entre(r,300,800),q:.7});}},3),
   aplauso:pieza(4.4,(b,r)=>{for(let i=0;i<420;i++){const t=Math.pow(r(),1.35)*4.1;palma(b,r,t,entre(r,.12,.5)*Math.min(1,t/.35+.2)*(1-t/4.6));}for(let i=0;i<4;i++){const t=entre(r,.3,2),f=entre(r,1900,2500);tono(b,{t,dur:.22,f,hasta:f*1.35,a:.22,ataque:.03,caida:1});tono(b,{t:t+.24,dur:.38,f:f*1.4,hasta:f*.85,a:.2,ataque:.03,caida:2});}}),
   palmas:pieza(.13,(b,r)=>palma(b,r,0),4),
   surdo:pieza(.75,(b,r)=>{tono(b,{dur:.7,f:84,hasta:56,a:.9,caida:3.6,ataque:.002});tono(b,{dur:.3,f:148,hasta:120,a:.25,caida:6});ruido(b,r,{dur:.03,a:.35,f:620,q:.7});},2),
@@ -6101,18 +6101,28 @@ Object.assign(RECETAS,{
   sirena:bucle(4,b=>{let p=0;for(let i=0;i<b.length;i++){const u=i/SR,f=u%2<1?435:580;p=(p+f/SR)%1;b[i]=.6*ONDAS.sierra(p)*Math.min(1,(u%1)/.02,(1-u%1)/.02);}return b;}),
   brasa:bucle(3.5,(b,r)=>{const g=filtro('graves',380,.6);for(let i=0;i<b.length;i++)b[i]=g(r()*2-1)*.9;for(let i=0;i<70;i++)ruido(b,r,{t:r()*3.3,dur:entre(r,.008,.03),a:entre(r,.2,.9),f:entre(r,1100,4600),q:1.4});return cose(b,SR);})
 });
+function aire(b,sr,cuanto,lado=0,dur=1.1){
+  const n=b.length,peine=[.0297,.0371,.0411,.0437].map((s,i)=>{const d=Math.round((s+lado*.0007*(i+1))*sr);return {l:new Float32Array(d),d,g:Math.pow(10,-3*d/sr/dur),i:0,z:0};}),pasa=[.005,.0017].map(s=>{const d=Math.round((s+lado*.0003)*sr);return {l:new Float32Array(d),d,i:0};}),espera=Math.round(.018*sr),cerca=[[.023,.5],[.041,.36],[.067,.26]].map(([s,g])=>[Math.round((s+lado*.0011)*sr),g]),seco=Float32Array.from(b);
+  for(let i=0;i<n;i++){
+    const x=i<espera?0:seco[i-espera];let y=0;
+    for(const p of peine){const s=p.l[p.i];p.z=s*.68+p.z*.32;p.l[p.i]=x+p.z*p.g;p.i=(p.i+1)%p.d;y+=s*.25;}
+    for(const p of pasa){const s=p.l[p.i],v=y+s*.6;p.l[p.i]=v;y=s-v*.6;p.i=(p.i+1)%p.d;}
+    for(const [d,g] of cerca)if(i>=d)y+=seco[i-d]*g;b[i]=seco[i]+y*cuanto;
+  }
+  const f=Math.round(.35*sr);for(let i=0;i<f;i++)b[n-1-i]*=Math.pow(i/f,1.5);return b;
+}
 function calle(sr,dur=.85,r=azar(41)){
   const b=lienzo(dur,sr),g=filtro('graves',3400,.6,sr);for(let i=0;i<b.length;i++)b[i]=g(r()*2-1)*Math.pow(1-i/b.length,1.4)*Math.exp(-4.2*i/b.length);
   for(const [t,a] of [[.021,.7],[.037,.5],[.058,.42],[.083,.3]])b[Math.round(t*sr)]+=a;b[0]=0;return b;
 }
 
-return {SR,azar,entre,lienzo,filtro,tono,ruido,golpe,nivela,RECETAS,calle};})();
+return {SR,azar,entre,lienzo,filtro,tono,ruido,golpe,nivela,iguala,RECETAS,aire,calle};})();
 const M_coro_js=(()=>{
-const {azar,entre,filtro,nivela}=M_sintesis_js;
+const {azar,entre,filtro,nivela,iguala,aire}=M_sintesis_js;
 
 const SRV=16000;
 const PASO=.165;
-const LLANO={alto:1,largo:.86,llama:false,golpes:{pisoton:'x.......x.......',palmas:'....x.......x...'}};
+const LLANO={alto:1,largo:.86,llama:false,golpes:{palmas:'....x.......x...'}};
 const FORMANTES={a:[820,1280,2650],e:[520,1880,2600],i:[330,2280,3000],o:[520,960,2500],u:[360,780,2400]};
 const LLANA={á:'a',é:'e',í:'i',ó:'o',ú:'u',ü:'u'},V='aeiouáéíóúü',FUERTE='aeoáéóíú';
 function silabas(texto){
@@ -6139,18 +6149,18 @@ function compas(texto,paso=PASO){
   s.forEach((q,i)=>{const fin=i===s.length-1,n=fin?3:q.fuerte?2:1;l.push({...q,t:t*paso,d:n*paso,fin:q.pausa||fin});t+=n+(q.pausa&&!fin?1:0);});
   return {l,dur:Math.max(8,Math.ceil((t+1)/8)*8)*paso};
 }
-function voz(b,l,{f0=200,garganta=1,desfase=0,a=.5,r=azar(1),salto=3.4,esfuerzo=1,largo=.86,sr=SRV}){
-  const n=b.length,F=[0,1,2].map(k=>filtro('banda',FORMANTES.a[k]*garganta,[5,8,9][k],sr)),siseo=filtro('agudos',3000,.7,sr),tapa=filtro('graves',1500+2600*esfuerzo,.6,sr);
-  const grito=entre(r,.4,2.2),aspero=entre(r,.05,.3)*esfuerzo,suelta=entre(r,1.5,5);let paseo=0,brillo=1;
+function voz(b,l,{f0=200,garganta=1,desfase=0,a=.5,r=azar(1),salto=3.4,esfuerzo=1,largo=.86,apaga=0,ronca=1,lejos=0,sr=SRV}){
+  const n=b.length,F=[0,1,2].map(k=>filtro('banda',FORMANTES.a[k]*garganta,[5,8,9][k],sr)),siseo=filtro('agudos',3000,.7,sr),tapa=filtro('graves',(1500+2600*esfuerzo)*(1-.6*lejos),.6,sr);
+  const grito=entre(r,.4,2.2),aspero=Math.min(.6,entre(r,.05,.3)*esfuerzo*ronca),suelta=entre(r,1.5,5);let paseo=0,brillo=1;
   const vib=entre(r,4.6,6.2),fase=r()*6,deriva=entre(r,-.35,.35);let par=false,p=r(),amp=0,sop=0,tonoAhora=f0,G=[1,1,1].map((_,k)=>FORMANTES[l[0].de][k]);
-  const ini=Math.round((l[0].t+desfase)*sr),fin=Math.round((l.at(-1).t+l.at(-1).d+desfase+.12)*sr);let k=0;
+  const ini=Math.round((l[0].t+desfase)*sr),fin=Math.round((l.at(-1).t+l.at(-1).d+desfase+.12+apaga)*sr);let k=0;
   for(let i=ini;i<fin;i++){
     if((i-ini)%32===0){
       const t=i/sr-desfase;while(k<l.length-1&&t>=l[k+1].t)k++;const q=l[k],u=(t-q.t)/q.d,dt=t-q.t;
       const va=u>.45?FORMANTES[q.a]:FORMANTES[q.de];for(let j=0;j<3;j++){G[j]+=(va[j]-G[j])*.09;F[j].pon(G[j]*garganta,[5,8,9][j]);}
-      const fuera=dt<0||u>1?0:q.golpe&&dt<.028?0:u>largo?(q.fin||largo<.8?0:.45):q.fuerte?1:.74;amp+=(fuera-amp)*(fuera>amp?.13:.08);
+      const baja=apaga&&q.fin?Math.min(1,Math.max(0,(dt-q.d*.45)/(q.d*.55+apaga))):0,fuera=dt<0||u>1&&!baja?0:baja?(q.fuerte?1:.74)*(.5+.5*Math.cos(Math.PI*baja))*(1-.35*baja):q.golpe&&dt<.028?0:u>largo?(q.fin||largo<.8?0:.45):q.fuerte?1:.74;amp+=(fuera*(q.vol??1)-amp)*(fuera>amp?.13:.08);
       sop+=((q.soplo&&dt>=-.02&&dt<.055?1:q.golpe&&dt>.02&&dt<.04?.8:0)-sop)*.4;
-      paseo+=(r()-.5)*.24-paseo*.03;brillo+=((r()-.5)*.5+1-brillo)*.2;const sem=(q.fuerte?salto:0)-grito*Math.exp(-Math.max(0,dt)/.05)-(q.fin?suelta*Math.max(0,u-.35):0)+deriva+paseo+.12*Math.sin(vib*6.283*t+fase);tonoAhora+=(f0*Math.pow(2,sem/12)-tonoAhora)*.12;
+      paseo+=(r()-.5)*.24-paseo*.03;brillo+=((r()-.5)*.5+1-brillo)*.2;const sem=(q.fuerte?salto:0)+(q.sem||0)-grito*Math.exp(-Math.max(0,dt)/.05)-(q.fin?suelta*Math.max(0,Math.min(1.5,u)-.35):0)+deriva+paseo+.12*Math.sin(vib*6.283*t+fase);tonoAhora+=(f0*Math.pow(2,sem/12)-tonoAhora)*.12;
     }
     const d=tonoAhora/sr;p+=d*(1+(r()-.5)*.09);if(p>=1){p-=1;par=!par;}
     let s=2*p-1;if(p<d){const q=p/d;s-=q+q-q*q-1;}else if(p>1-d){const q=(p-1)/d;s-=q*q+q+q+1;}
@@ -6162,11 +6172,28 @@ const tandas=l=>{const s=[[]];for(const q of l){s.at(-1).push(q);if(q.fin)s.push
 const REGISTROS=[[128,.98],[176,1.02],[236,1.14],[288,1.18],[150,1],[262,1.16]];
 const garganta=(i,r,alto)=>{const [f,g]=REGISTROS[i%REGISTROS.length];return {f0:f*alto*entre(r,.95,1.06),garganta:g*entre(r,.96,1.05)};};
 const TALLAS={una:1,unas:3,pocas:5,grupo:12,multitud:24};
-function cantico(texto,talla='grupo',semilla=1,estilo=LLANO){
-  const {l,dur}=compas(texto),n=TALLAS[talla],r=azar(semilla),b=new Float32Array(Math.round(dur*SRV)),holgura=talla==='una'?0:talla==='multitud'?.065:.04;
-  if(!l.length)return {sr:SRV,datos:b,partes:[]};
-  const partes=[];for(let i=0;i<n;i++){const o={...garganta(i+(talla==='una'?semilla:0),r,1.12*estilo.alto),largo:estilo.largo,desfase:.01+Math.abs(r()+r()-1)*holgura*2,a:entre(r,.45,1),salto:entre(r,1.6,4.6),esfuerzo:entre(r,.75,1.2)};const frases=tandas(l),llama=estilo.llama&&n>1&&frases.length>1;frases.forEach((q,k)=>{if(llama&&k===0&&i)return;partes.push(()=>voz(b,q,{...o,a:llama&&k===0?2.6:o.a,r:azar(semilla*97+i*7+k)}));});}
-  partes.push(()=>nivela(b));return {sr:SRV,datos:b,partes};
+const COLA=1.3;
+const AIRE={una:.42,unas:.36,pocas:.26,grupo:.24,multitud:.24};
+const SUELTO={una:.01,unas:.24,pocas:.25,grupo:.15,multitud:.19};
+function persona(i,azarBase,r,alto=1){
+  const k=(i*.618+azarBase)%1,[f0,garganta]=k<.45?[entre(r,98,168),entre(r,.9,1.04)]:k<.86?[entre(r,172,268),entre(r,1.06,1.2)]:[entre(r,262,335),entre(r,1.18,1.3)],m=r();
+  return {f0:f0*alto,garganta,esfuerzo:entre(r,.6,1.35),ronca:m<.3?entre(r,1.6,2.8):entre(r,.6,1.3),salto:entre(r,.6,5.4)};
+}
+function aSuAire(l,r,retraso){
+  const ritmo=entre(r,.97,1.035),t0=l[0].t;let va=0,sem=0;const o=l.map((q,i)=>{va=(va+(r()+r()-1)*.034)*.8;sem=(sem+(r()+r()-1)*1.5)*.7;return {...q,t:t0+(q.t-t0)*ritmo+retraso+(i?va:0),sem,vol:entre(r,.7,1.15)};});
+  return o.map((q,i)=>({...q,d:l[i].fin?l[i].d*entre(r,.8,1.15):Math.max(.06,o[i+1].t-q.t)}));
+}
+function cantico(texto,talla='grupo',semilla=1,estilo=LLANO,vuelta=0){
+  const {l,dur}=compas(texto),n=TALLAS[talla],r=azar(semilla*31+7),base=r(),b=new Float32Array(Math.round((dur+COLA)*SRV)),frases=tandas(l),llama=estilo.llama&&n>1&&frases.length>1,partes=[];
+  if(!l.length)return {sr:SRV,dur,datos:b,partes};
+  for(let i=0;i<n;i++){
+    const o=persona(i,base,r,1.1*estilo.alto),lejos=i<3?0:r()*r()*(n>TALLAS.pocas?1:.5),tarda=i?SUELTO[talla]*Math.pow(r(),1.4)+lejos*.05:SUELTO.una,alarga=entre(r,.16,.5),tarde=n>TALLAS.pocas&&r()<.16,a=entre(r,.5,1)*(1-.5*lejos);
+    frases.forEach((q,k)=>{
+      if(llama&&k===0&&i)return;const s=azar(semilla*97+i*7+k+vuelta*5003),va=aSuAire(tarde&&k===0&&q.length>4?q.slice(1+Math.floor(s()*2)):q,s,Math.max(.004,tarda+(s()-.5)*.05*(i?1:0)));
+      partes.push(()=>voz(b,va,{...o,lejos,largo:estilo.largo,a:llama&&k===0?2.6:a,apaga:k<frases.length-1?Math.min(.16,alarga):alarga,r:s}));
+    });
+  }
+  partes.push(()=>{aire(b,SRV,AIRE[talla]);iguala(b,-15.5,dur*SRV);});return {sr:SRV,dur,datos:b,partes};
 }
 function habla(texto,semilla=1,alto=1){
   const {l}=compas(texto,.098),r=azar(semilla),g=garganta(semilla,r,alto*.92),b=new Float32Array(Math.round((l.length?l.at(-1).t+l.at(-1).d+.2:.1)*SRV));
@@ -6200,7 +6227,7 @@ function acto(texto,dur,{estilo=LLANO,cierra=true,largo=0}={}){
   if(cierra)l.push({t:fin,que:'ovacion',tono:1,vol:1});l.push({t:fin+(cierra?.15:0),que:'aplauso',tono:1,vol:cierra?1:.8});return l.sort((a,b)=>a.t-b.t);
 }
 
-return {SRV,PASO,LLANO,silabas,compas,voz,TALLAS,cantico,habla,murmullo,ovacion,acto};})();
+return {SRV,PASO,LLANO,silabas,compas,voz,TALLAS,COLA,AIRE,SUELTO,persona,aSuAire,cantico,habla,murmullo,ovacion,acto};})();
 const M_catalogo_sonido_js=(()=>{
 const {KINDS,LEMAS,COMMON}=M_gente_js;
 
@@ -6283,15 +6310,15 @@ const RITMOS={
 const GOLPES={surdo:.85,surdoAgudo:.7,caja:.24,tamborim:.26,ganza:.12,cacerola:.36,palmas:.26,berimbau:.3,escudo:.55};
 const CALLE={una:.34,unas:.42,pocas:.6,grupo:.8,multitud:.85};
 const ESTILOS={
-  marcha:{alto:1,largo:.86,golpes:{pisoton:'x.......x.......',palmas:'....x.......x...'}},
+  marcha:{alto:1,largo:.86,golpes:{palmas:'....x.......x...'}},
   respuesta:{alto:1,largo:.86,llama:true,golpes:{palmas:'x...x.x.x...x.x.'}},
-  bote:{alto:1.14,largo:.5,golpes:{pisoton:'x.x.x.x.x.x.x.x.'}}
+  bote:{alto:1.14,largo:.5,golpes:{}}
 };
 const lista=Object.keys(ESTILOS),reparto=new Map();
 for(const l of LEMAS)reparto.set('¡'+l.text+'!','bote');
 for(const l of [KINDS.cabeza.chants,...Object.entries(KINDS).filter(([k])=>k!=='cabeza').map(([,b])=>b.chants),COMMON]){const usados=l===KINDS.cabeza.chants?['bote']:[];for(const t of l){const e=t.includes(',')&&!usados.includes('respuesta')?'respuesta':['marcha','bote','respuesta'].find(k=>!usados.includes(k));usados.push(e);if(!reparto.has(t))reparto.set(t,e);}}
 const estiloDe=t=>reparto.get(t)||(t.includes(',')?'respuesta':lista[[...t].reduce((a,c)=>(a*31+c.charCodeAt(0))>>>0,7)%lista.length]);
-const ACTO={una:.36,unas:.45,pocas:.55,grupo:.85,multitud:1,ovacion:1,aplauso:.55,palmas:.4,pisoton:.6};
+const ACTO={una:.36,unas:.45,pocas:.55,grupo:.85,multitud:1,ovacion:1,aplauso:.55,palmas:.4};
 const TEMAS={
   portada:{musica:'portada',vol:1},
   baile:{musica:'baile',vol:1.1,altavoz:true}
@@ -6299,19 +6326,19 @@ const TEMAS={
 
 return {CANALES,EVENTOS,CAPAS,CHARLA,RITMOS,GOLPES,CALLE,ESTILOS,estiloDe,ACTO,TEMAS};})();
 const M_gentio_js=(()=>{
-const {azar,entre,filtro,nivela}=M_sintesis_js;
-const {PASO}=M_coro_js;
+const {azar,entre,filtro,nivela,aire}=M_sintesis_js;
+const {PASO,COLA,AIRE}=M_coro_js;
 
 
 const SRG=24000;
 const TOPE=10;
 const NIVELES={
-  pocos:{name:'Unos pocos',voces:4,tono:2.4,retraso:.05,baile:.022,lejos:.15,forzado:1.5,abre:.35,masa:0,eco:.1,nivel:-18},
-  muchos:{name:'Muchos',voces:14,tono:4,retraso:.11,baile:.034,lejos:.45,forzado:2.2,abre:.7,masa:0,eco:.22,nivel:-17.5},
-  todos:{name:'Todos',voces:22,tono:5,retraso:.17,baile:.045,lejos:.7,forzado:3,abre:1,masa:4,eco:.38,nivel:-13}
+  pocos:{name:'Unos pocos',voces:4,tono:3.4,retraso:.11,baile:.036,lejos:.15,forzado:1.5,abre:.35,masa:0,nivel:-18},
+  muchos:{name:'Muchos',voces:14,tono:5,retraso:.18,baile:.05,lejos:.45,forzado:2.2,abre:.7,masa:0,eco:.22,nivel:-17.5},
+  todos:{name:'Todos',voces:22,tono:6,retraso:.25,baile:.062,lejos:.7,forzado:3,abre:1,masa:4,eco:.38,nivel:-13}
 };
 const ECOS=[[.023,.8],[.041,-.65],[.067,.55],[.098,-.45],[.139,.36],[.187,-.28],[.241,.2]];
-const ajusta=(l,db)=>{let m=0,e=0;for(const s of l)for(const v of s){m=Math.max(m,Math.abs(v));e+=v*v;}if(!m)return;const g=Math.min(.95/m,Math.pow(10,db/20)/Math.sqrt(e/l.length/l[0].length));for(const s of l)for(let i=0;i<s.length;i++)s[i]*=g;};
+const ajusta=(l,db,n=l[0].length)=>{let m=0,e=0;for(const s of l)for(const v of s){m=Math.max(m,Math.abs(v));e+=v*v;}if(!m)return;const g=Math.min(.95/m,Math.pow(10,db/20)/Math.sqrt(e/l.length/n));for(const s of l)for(let i=0;i<s.length;i++)s[i]*=g;};
 const GRANO=.03,CADA=.01;
 function remuestrea(datos,de,a){
   if(de===a)return Float32Array.from(datos);
@@ -6350,11 +6377,11 @@ function clona(fuente,sale,{r,tono=0,retraso=0,baile=0,volumen=1,pan=0,brillo=60
   const salto=Math.round(retraso*sr)-W;for(let i=0;i<linea.length;i++){const k=i+salto;if(k<0||k>=L.length)continue;const x=cuerpo(tapa(Math.tanh(linea[i]*forzado)*suma))*curva(ga,(i-W)/sr);L[k]+=x*izq;R[k]+=x*der;}
 }
 function gentio(grabada,nivel='todos',semilla=1){
-  const {datos,sr}=grabada,q=NIVELES[nivel],dur=largo(grabada),n=Math.round(dur*sr),cola=Math.round(1.2*sr),L=new Float32Array(n),R=new Float32Array(n),partes=[];
-  if(!q){partes.push(()=>{for(let i=0;i<Math.min(n,datos.length);i++)L[i]=R[i]=Math.tanh(datos[i]*1.3);ajusta([L,R],-13.5);});return {sr,dur,canales:[L,R],partes};}
+  const {datos,sr}=grabada,q=NIVELES[nivel],dur=largo(grabada),n=Math.round(dur*sr),cola=Math.round(COLA*sr),L=new Float32Array(n+cola),R=new Float32Array(L.length),partes=[];
+  if(!q){partes.push(()=>{const m=Math.min(n,datos.length),borde=.14*sr;for(let i=0;i<m;i++)L[i]=R[i]=Math.tanh(datos[i]*1.3)*Math.min(1,(m-i)/borde);aire(L,sr,AIRE.una);aire(R,sr,AIRE.una,1);ajusta([L,R],-13.5,n);});return {sr,dur,canales:[L,R],partes};}
   const r=azar(semilla*131+q.voces),cerca=[new Float32Array(n+cola),new Float32Array(n+cola)];
   for(let i=0;i<q.voces;i++){
-    const u=(i+.5)/q.voces,lejos=i<3?0:q.lejos*r(),primera=i===0,o={r:azar(semilla*977+i*53+q.voces),tono:primera?0:((i*7)%q.voces/(q.voces-1)*2-1)*q.tono+entre(r,-.35,.35),retraso:primera?.012:.004+q.retraso*Math.abs(r()+r()-1)*1.5+lejos*.05,baile:q.baile,volumen:entre(r,.6,1)*(1-lejos*.55),pan:(i%2?1:-1)*q.abre*u,brillo:entre(r,5200,8600)*(1-lejos*.6),forzado:q.forzado*entre(r,.7,1.3),respira:primera?.1:.45};
+    const u=(i+.5)/q.voces,lejos=i<3?0:q.lejos*r(),primera=i===0,o={r:azar(semilla*977+i*53+q.voces),tono:primera?0:((i*7)%q.voces/(q.voces-1)*2-1)*q.tono+entre(r,-1.1,1.1),retraso:primera?.012:.004+q.retraso*Math.abs(r()+r()-1)*1.5+lejos*.05,baile:q.baile,volumen:entre(r,.6,1)*(1-lejos*.55),pan:(i%2?1:-1)*q.abre*u,brillo:entre(r,5200,8600)*(1-lejos*.6),forzado:q.forzado*entre(r,.7,1.3),respira:primera?.1:.45};
     partes.push(()=>clona(datos,cerca,o));
   }
   const masa=[new Float32Array(n+cola),new Float32Array(n+cola)];let mono=null;
@@ -6362,13 +6389,13 @@ function gentio(grabada,nivel='todos',semilla=1){
     const o={r:azar(semilla*389+i*71),tono:[-1.4,.9,-.5,1.7][i%4],retraso:.07+.065*i,baile:q.baile*1.3,volumen:.62-.07*i,pan:[-.8,.8,-.35,.35][i%4],brillo:3600-520*i,forzado:1.4,respira:.2};
     partes.push(()=>{if(!mono){mono=new Float32Array(n);for(let k=0;k<n;k++)mono[k]=cerca[0][k]+cerca[1][k];nivela(mono);}clona(mono,masa,o);});
   }
-  partes.push(()=>{
-    let a=0,b=0;for(let i=0;i<n;i++){a=Math.max(a,Math.abs(cerca[0][i]),Math.abs(cerca[1][i]));b=Math.max(b,Math.abs(masa[0][i]),Math.abs(masa[1][i]));}
+  if(nivel==='pocos')partes.push(()=>{[L,R].forEach((s,c)=>{s.set(cerca[c]);aire(s,sr,AIRE.pocas,c);});ajusta([L,R],q.nivel,n);});else partes.push(()=>{
+    let a=0,b=0;for(let i=0;i<n+cola;i++){a=Math.max(a,Math.abs(cerca[0][i]),Math.abs(cerca[1][i]));b=Math.max(b,Math.abs(masa[0][i]),Math.abs(masa[1][i]));}
     const junta=b?a/b*.75:0,toques=ECOS.map(([d,g])=>[Math.round(d*sr),g*q.eco]);
-    [L,R].forEach((s,c)=>{const x=cerca[c],y=masa[c],m=new Float32Array(n);for(let i=0;i<n+cola;i++)m[i%n]+=x[i]+y[i]*junta;
-      for(let i=0;i<n;i++){let e=0;for(const [d,g] of toques)e+=m[(i-d-c*11+n*2)%n]*g;s[i]=m[i]+e;}});
-    let m=0,e=0;for(let i=0;i<n;i++){m=Math.max(m,Math.abs(L[i]),Math.abs(R[i]));e+=L[i]*L[i]+R[i]*R[i];}
-    const fuerza=Math.min(q.forzado/m,q.forzado*.17/Math.sqrt(e/n/2));for(const s of [L,R])for(let i=0;i<n;i++)s[i]=Math.tanh(s[i]*fuerza);ajusta([L,R],q.nivel);
+    [L,R].forEach((s,c)=>{const x=cerca[c],y=masa[c],m=new Float32Array(n+cola);for(let i=0;i<n+cola;i++)m[i]=x[i]+y[i]*junta;
+      for(let i=0;i<n+cola;i++){let e=0;for(const [d,g] of toques)e+=(m[i-d-c*11]||0)*g;s[i]=m[i]+e;}});
+    let m=0,e=0;for(let i=0;i<n+cola;i++){m=Math.max(m,Math.abs(L[i]),Math.abs(R[i]));e+=L[i]*L[i]+R[i]*R[i];}
+    const fuerza=Math.min(q.forzado/m,q.forzado*.17/Math.sqrt(e/n/2));for(const s of [L,R])for(let i=0;i<n+cola;i++)s[i]=Math.tanh(s[i]*fuerza);aire(L,sr,AIRE.multitud);aire(R,sr,AIRE.multitud,1);ajusta([L,R],q.nivel,n);
   });
   return {sr,dur,canales:[L,R],partes};
 }
@@ -6462,6 +6489,7 @@ const {escuchar,nadie,cerca,lado,parteDe}=M_oido_js;
 
 
 
+const GRANDES=['grupo','multitud'],PALMAS={una:1,unas:2,pocas:3,grupo:4,multitud:5};
 const PASO=.165,VOCES=26,ADELANTO=.14,SUAVE=.18;
 const VOCES_HECHAS={murmullo,ovacion},NIVEL={una:'sola',unas:'pocos',pocas:'pocos',grupo:'muchos',multitud:'todos'},SIN_GOLPES={golpes:{}},semillaDe=t=>[...t].reduce((a,c)=>(a*31+c.charCodeAt(0))>>>0,7);
 function crearSonido({contexto=()=>new (window.AudioContext||window.webkitAudioContext)(),espera=f=>setTimeout(f,0)}={}){
@@ -6473,7 +6501,7 @@ function crearSonido({contexto=()=>new (window.AudioContext||window.webkitAudioC
     const vuelta=()=>{const q=taller[0];if(!q){trabajando=false;return;}const fin=performance.now()+5;do q.partes.shift()?.();while(q.partes.length&&performance.now()<fin);if(!q.partes.length){taller.splice(taller.indexOf(q),1);q.listo();}espera(vuelta);};
     espera(vuelta);
   }
-  const buferDe=(datos,sr)=>{const l=Array.isArray(datos)?datos:[datos],b=x.createBuffer(l.length,l[0].length,sr);l.forEach((q,i)=>b.copyToChannel(q,i));return b;};
+  const buferDe=(datos,sr,dur)=>{const l=Array.isArray(datos)?datos:[datos],b=x.createBuffer(l.length,l[0].length,sr);l.forEach((q,i)=>b.copyToChannel(q,i));b.dura=dur||b.duration;return b;};
   function muestra(receta,cual=-1){
     if(!hechos.has(receta)){
       const l=[];hechos.set(receta,l);
@@ -6485,15 +6513,15 @@ function crearSonido({contexto=()=>new (window.AudioContext||window.webkitAudioC
   }
   function masa(g,nivel,listo=()=>{}){
     const k='voz:'+g.voz+':'+nivel;let q=frases.get(k);if(q){if(q.bufer)listo(q.bufer);else q.esperan.push(listo);return q.bufer;}
-    const c=gentio(g,nivel,semillaDe(g.voz)%997);q={bufer:null,esperan:[listo]};frases.set(k,q);const fin=()=>{q.bufer=buferDe(c.canales,c.sr);for(const f of q.esperan.splice(0))f(q.bufer);};
+    const c=gentio(g,nivel,semillaDe(g.voz)%997);q={bufer:null,esperan:[listo]};frases.set(k,q);const fin=()=>{q.bufer=buferDe(c.canales,c.sr,c.dur);for(const f of q.esperan.splice(0))f(q.bufer);};
     if(nivel==='sola'){for(const p of c.partes)p();fin();}else{taller.push({partes:c.partes,listo:fin});trabajar();}return q.bufer;
   }
-  function frase(texto,talla,nivel=NIVEL[talla]){
+  function frase(texto,talla,nivel=NIVEL[talla],vuelta=0){
     const g=propias.get(texto);if(g)return masa(g,nivel)||masa(g,'pocos')||masa(g,'sola');
-    const k=talla+texto;let q=frases.get(k);
+    const k=talla+vuelta+texto;let q=frases.get(k);
     if(q){frases.delete(k);frases.set(k,q);return q.bufer;}
-    const c=cantico(texto,talla,semillaDe(texto)%997,ESTILOS[estiloDe(texto)]);if(talla==='una'){for(const p of c.partes)p();q={bufer:buferDe(c.datos,c.sr)};frases.set(k,q);return q.bufer;}q={bufer:null};frases.set(k,q);taller.push({partes:c.partes,listo:()=>{q.bufer=buferDe(c.datos,c.sr);}});trabajar();
-    const sobra=[...frases.keys()].filter(q=>!q.startsWith('voz:'));if(sobra.length>10)frases.delete(sobra[0]);return null;
+    const c=cantico(texto,talla,semillaDe(texto)%997+(GRANDES.includes(talla)?vuelta*131:0),ESTILOS[estiloDe(texto)],vuelta);if(talla==='una'){for(const p of c.partes)p();q={bufer:buferDe(c.datos,c.sr,c.dur)};frases.set(k,q);return q.bufer;}q={bufer:null};frases.set(k,q);taller.push({partes:c.partes,listo:()=>{q.bufer=buferDe(c.datos,c.sr,c.dur);}});trabajar();
+    const sobra=[...frases.keys()].filter(q=>!q.startsWith('voz:'));if(sobra.length>18)frases.delete(sobra[0]);return null;
   }
   function nudo(destino,vol,pan){const g=x.createGain(),p=x.createStereoPanner();g.gain.value=vol;p.pan.value=pan;g.connect(p);p.connect(destino);return {g,p};}
   function lanzar(bufer,destino,{t=x.currentTime,vol=.5,pan=0,tono=1,filtros=[]}={}){
@@ -6556,26 +6584,35 @@ function crearSonido({contexto=()=>new (window.AudioContext||window.webkitAudioC
       proximo+=PASO;paso++;
     }
   }
+  function entona(texto,talla,nivel,vez,destino,o){
+    if(propias.has(texto)){const b=frase(texto,talla,nivel);return b&&lanzar(b,destino,o)?b.dura:0;}
+    const a=frase(texto,talla,nivel,vez%2),b=frase(texto,talla,nivel,(vez+1)%2),tono=(o.tono||1)*(1+(r()-.5)*.016),al=v=>Math.max(-1,Math.min(1,(o.pan||0)+v));
+    if(!a||!b||!GRANDES.includes(talla)){const q=a||b;return q&&lanzar(q,destino,{...o,tono})?q.dura:0;}
+    const t=o.t,si=lanzar(a,destino,{...o,t,tono,pan:al(-.5),vol:o.vol*.74});return lanzar(b,destino,{...o,t:t+.01+r()*.05,tono:tono*(1+(r()-.5)*.012),pan:al(.5),vol:o.vol*.74})||si?a.dura:0;
+  }
+  function golpean(que,talla,destino,o){
+    const n=PALMAS[talla];for(let i=0;i<n;i++)if(!i||r()<.8)lanzar(muestra(que),destino,{...o,t:o.t+(n>1?.012+r()*r()*.09:0),vol:o.vol*(.6+r()*.5)/Math.pow(n,.35),pan:Math.max(-1,Math.min(1,(o.pan||0)+(n>1?(r()-.5)*1.1:0))),tono:1+(r()-.5)*.14});
+  }
   function corear(t){
     for(const k of [...coros.keys()])if(!escena.coros.some(q=>q.texto===k)&&coros.get(k).hasta<t-1)coros.delete(k);
     for(const q of escena.coros){
-      const e=coros.get(q.texto)||{hasta:0};coros.set(q.texto,e);if(e.hasta>t+.02)continue;const b=frase(q.texto,q.talla,q.nivel);if(!b)continue;
-      const v=q.vol*CALLE[q.talla]/Math.sqrt(escena.coros.length)*(.88+r()*.18);if(lanzar(b,canal.coro,{t,vol:v,pan:q.lado,tono:1})){e.hasta=t+b.duration;e.paso=paso;}
+      const e=coros.get(q.texto)||{hasta:0};coros.set(q.texto,e);if(e.hasta>t+.02)continue;e.vez=(e.vez||0)+1;
+      const v=q.vol*CALLE[q.talla]/Math.sqrt(escena.coros.length)*(.88+r()*.18),dura=entona(q.texto,q.talla,q.nivel,e.vez,canal.coro,{t,vol:v,pan:q.lado});if(dura){e.hasta=t+dura;e.paso=paso;}
     }
   }
   function marcar(t){
     const q=escena.coros[0],e=q&&coros.get(q.texto);if(!e||propias.has(q.texto)||e.hasta<=t+.02||q.talla==='multitud'||escena.ritmos.batucada?.vol>.04)return;
-    for(const [g,p] of Object.entries(ESTILOS[estiloDe(q.texto)].golpes))if(p[(paso-e.paso)%16]==='x')lanzar(muestra(g),canal.coro,{t:t+r()*.02,vol:ACTO[g]*q.vol*.7,pan:q.lado,tono:1+(r()-.5)*.05});
+    for(const [g,p] of Object.entries(ESTILOS[estiloDe(q.texto)].golpes))if(p[(paso-e.paso)%16]==='x')golpean(g,q.talla,canal.coro,{t,vol:ACTO[g]*q.vol*.7,pan:q.lado});
   }
   function actuar(c){
     const propia=propias.get(c.ch);
-    if(!funcion||funcion.c!==c)funcion={c,plan:acto(c.ch,c.dur,{estilo:propia?SIN_GOLPES:ESTILOS[estiloDe(c.ch)],cierra:!!c.fin,largo:propia?largo(propia):0}).filter(q=>q.t>=c.t-.25)};
-    const tallas=['una','unas','pocas','grupo','multitud'],tope=tallas.indexOf(parteDe(escena.parte)),cabe=k=>tallas[Math.min(tallas.indexOf(k),tope)];for(const k of new Set(['unas','pocas','grupo','multitud'].map(cabe)))frase(c.ch,k);muestra('ovacion');muestra('aplauso');
+    if(!funcion||funcion.c!==c)funcion={c,vez:0,talla:'una',plan:acto(c.ch,c.dur,{estilo:propia?SIN_GOLPES:ESTILOS[estiloDe(c.ch)],cierra:!!c.fin,largo:propia?largo(propia):0}).filter(q=>q.t>=c.t-.25)};
+    const tallas=['una','unas','pocas','grupo','multitud'],tope=tallas.indexOf(parteDe(escena.parte)),cabe=k=>tallas[Math.min(tallas.indexOf(k),tope)];for(const k of new Set(['unas','pocas','grupo','multitud'].map(cabe)))for(const v of [0,1])frase(c.ch,k,undefined,v);muestra('ovacion');muestra('aplauso');
     while(funcion.plan.length&&funcion.plan[0].t<=c.t+ADELANTO){
       const p=funcion.plan.shift(),canta=tallas.includes(p.que),q=canta?{...p,que:cabe(p.que)}:p,t=x.currentTime+Math.max(0,q.t-c.t),o={t,vol:ACTO[q.que]*q.vol*(canta?1:.45+.55*escena.parte),tono:q.tono};
-      if(!canta){lanzar(muestra(q.que),canal.acto,{...o,pan:q.que==='palmas'?(r()-.5)*.6:0});continue;}
-      const b=[q.que,'pocas','unas','una'].map(k=>frase(c.ch,k)).find(Boolean);
-      if(propia||tallas.indexOf(q.que)<3)lanzar(b,canal.acto,o);else for(const [ret,pan] of [[0,-.45],[.037,.5]])lanzar(b,canal.acto,{...o,t:t+ret,pan,vol:o.vol*.72,tono:o.tono*(ret?.988:1)});
+      if(q.que==='palmas'){golpean(q.que,funcion.talla,canal.acto,o);continue;}
+      if(!canta){lanzar(muestra(q.que),canal.acto,o);continue;}
+      funcion.vez++;const listas=[q.que,'pocas','unas','una'],k=listas.find(k=>propia||frase(c.ch,k)||frase(c.ch,k,undefined,1))||'una';funcion.talla=q.que;entona(c.ch,k,NIVEL[k],funcion.vez,canal.acto,o);
     }
   }
   function oir(s,{calle=false,menu=false}={}){
@@ -6597,10 +6634,13 @@ function crearSonido({contexto=()=>new (window.AudioContext||window.webkitAudioC
     const vivas=new Set(l.map(q=>q.voz));for(const k of [...frases.keys()])if(k.startsWith('voz:')&&!vivas.has(k.split(':')[1]))frases.delete(k);
     propias=new Map(l.map(q=>[q.texto,q]));porHacer=l.length>0;
   }
+  function cierra(b){
+    const n=Math.round(b.dura*b.sampleRate);if(n>=b.length)return b;const l=[];for(let c=0;c<b.numberOfChannels;c++){const o=b.getChannelData(c),d=o.slice(0,n);for(let i=n;i<o.length;i++)d[i%n]+=o[i];l.push(d);}return buferDe(l,b.sampleRate);
+  }
   function calla(){if(!ensayo)return;const q=ensayo;ensayo=null;if(!q.f)return;const t=x.currentTime;q.n.g.gain.setTargetAtTime(0,t,.04);q.f.stop(t+.25);q.f.onended=()=>q.n.p.disconnect();}
   async function ensaya(g,nivel){
     despertar();calla();if(!x)return false;const q=ensayo={},b=await new Promise(f=>masa(g,nivel,f));if(ensayo!==q)return false;
-    const v={pocos:'pocas',muchos:'grupo',todos:'multitud'}[nivel];q.f=x.createBufferSource();q.n=nudo(canal.gente,CALLE[v],0);q.f.buffer=b;q.f.loop=true;q.f.connect(q.n.g);q.f.start();return true;
+    const v={pocos:'pocas',muchos:'grupo',todos:'multitud'}[nivel];q.f=x.createBufferSource();q.n=nudo(canal.gente,CALLE[v],0);q.f.buffer=cierra(b);q.f.loop=true;q.f.connect(q.n.g);q.f.start();return true;
   }
   async function graba(){
     despertar();calla();if(!x)throw Error('sin sonido');if(micro)throw Error('ocupado');const turno=micro={};

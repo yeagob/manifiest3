@@ -3,7 +3,7 @@ import {get,lead,gap,able,holds,has,block,rnd,pick,clamp,log,say,bump,deed,grupo
 export const LIMITE=4;
 export const PIEDRAS=4;
 export const ALCANCE=4;
-const carga=p=>p.items.filter(compartible).length;
+export const carga=p=>p.items.filter(compartible).length;
 const nombre=k=>OBJETOS[k].name.toLowerCase();
 function noCabe(s,k,p){
   if(p.kid&&PELIGROSOS.includes(k))return 'Es peligroso para una criatura';
