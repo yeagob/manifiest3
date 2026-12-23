@@ -6,7 +6,7 @@ await sleep(2500);
 const paso=async n=>{await sleep(500);console.log(n,await est());await foto(n);};
 await paso('g1-andar');await b.down('KeyD');await sleep(1200);await b.up('KeyD');
 await b.ev("(()=>{const s=qa.s,a=qa.lead(s),m=s.people.find(p=>p.id==='monica');a.x=m.x-1;a.y=m.y;a.ord='sola'})()");await paso('g2-hablar');
-await b.press('hablar');await sleep(1200);await foto('g2c-ojos');await b.press('ojos:habla:monica');await sleep(1400);console.log(await b.ev('qa.modal'));await foto('g2b-historia');await b.press('dejar');await sleep(700);await paso('g3-llevar');
+await b.ev("qa.P.accion('hablar')");await sleep(1200);await foto('g2c-ojos');await b.press('ojos:habla:monica');await sleep(1400);console.log(await b.ev('qa.modal'));await foto('g2b-historia');await b.press('dejar');await sleep(700);await paso('g3-llevar');
 await b.ev("qa.P.accion('tocar:monica')");await paso('g3b-etiqueta');await b.press('llevar:monica');await paso('g4-vamos');
 await b.press('pedir');await paso('g4b-pedir');await b.press('grito:vamos');await sleep(6000);await paso('g5-llegar');
 await b.ev("(()=>{const s=qa.s,c=s.blocks[0],d=63-c.x;c.x=63;for(const p of s.people)if(p.role==='mani'){p.x+=d;p.ox=p.x}})()");await sleep(3500);await paso('g6-parar');await b.press('pedir');await sleep(300);await b.press('grito:parad');await sleep(5000);

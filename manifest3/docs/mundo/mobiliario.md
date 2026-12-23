@@ -67,7 +67,9 @@ El bloque tapado conserva su forma de levantarla: tres personas y un contenedor,
 
 ## Cómo se maneja
 
-Con ratón, teclado o dedo se usan los mismos botones de acción. Junto a un contenedor o una valla pueden salir más acciones de las habituales, para que empujar no esconda rebuscar, quemar ni lanzar. En un móvil horizontal pueden ocupar dos filas.
+Se pincha en el contenedor o en la valla. De lejos sale «Interactuar», que acerca a quien se maneja; al lado, lo que se puede hacer: rebuscar, empujar, quemar o levantar la barricada. Mientras se empuja, «Soltar aquí» está en la [barra](../interfaz/pantalla.md#pocos-botones). Si la gente tapa la pieza, las mismas acciones están al final de «Pedir».
+
+Si en ese momento no se puede hacer nada con ellos, son decorado y pinchar encima hace caminar.
 
 ## Dónde están
 

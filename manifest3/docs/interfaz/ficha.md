@@ -27,15 +27,17 @@ El DNI y la ficha son el mismo panel: arriba, el documento; debajo, todo lo dem�
 
 | Quién | Qué ofrece su etiqueta |
 |---|---|
-| Alguien de tu grupo | «Hablar», «Manejar a…» con su nombre y «DNI» |
-| Quien manejas | «DNI» |
-| El resto de la gente | Solo «Hablar» |
+| Alguien de tu grupo | «Interactuar», «Manejar a…» con su nombre y «DNI» |
+| Quien manejas | «Primera persona» y «DNI» |
+| El resto de la gente | Solo «Interactuar» |
 
 Quién es de tu grupo lo dice `mine(s, p)`, en `src/nucleo.js`. `tuya`, en `src/ficha.js`, añade a la persona que se maneja, y es la única comprobación de la pantalla.
 
 ## La etiqueta
 
-Al tocar a alguien sale una etiqueta sobre su cabeza con el nombre, los iconos y el texto de [lo que hace](estados.md), y sus botones. «Hablar» cambia a «Ayudar», «Escuchar» o «Rodear» según lo que le pase.
+Al tocar a alguien sale una etiqueta sobre su cabeza con el nombre, los iconos y el texto de [lo que hace](estados.md), y sus botones. «Interactuar» lleva a quien se maneja hasta allí y empieza la conversación. Cambia a «Ayudar», «Escuchar» o «Rodear» según lo que le pase.
+
+También la tienen la capitana, Darío, quien conduce un coche parado, lo que hay en el suelo y, cuando sirven para algo, los contenedores, las vallas de obra, los puestos y los escombros. De lejos ofrecen «Interactuar», que acerca; al lado, lo que se puede hacer. Si no sirven, pinchar en ellos hace caminar.
 
 «Manejar a…» cambia de persona. Lo confirman un aviso con su cara, «Ahora manejas a…», y la tarjeta de abajo, que siempre dice «Manejas a» encima del nombre. El aviso sale también si el cambio lo provoca una tecla o la propia partida.
 

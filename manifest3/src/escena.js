@@ -236,9 +236,10 @@ export function crearEscena(cv,{calidad=elegirCalidad()}={}){
   const caja=p=>{const k=P.ppm*P.sc(p.y)/D,[X,Y]=pantalla(p.x,p.y),e=p.kid?.65:1;return {x0:X-k*.4,x1:X+k*.4,y0:Y-k*(p.hurt?.8:1.95*e),y1:Y+5,y:Y};};
   function tocar(s,X,Y){
     if(!P.sx)return null;let b=null,m=1e9;
-    for(const p of s.people){if(p.role==='gone'||p.role==='arrested')continue;const q=caja(p),g=v0.tactil?8:0;if(X<q.x0-g||X>q.x1+g||Y<q.y0-g||Y>q.y1+g)continue;const n=Math.abs(X-(q.x0+q.x1)/2)/(q.x1-q.x0)*1.6-p.y*(p.id===yo?.6:.5);if(n<m){m=n;b=p;}}
+    for(const p of [...s.people,...s.npcs]){if(p.role==='gone'||p.role==='arrested')continue;const q=caja(p),g=v0.tactil?8:0;if(X<q.x0-g||X>q.x1+g||Y<q.y0-g||Y>q.y1+g)continue;const n=Math.abs(X-(q.x0+q.x1)/2)/(q.x1-q.x0)*1.6-p.y*(p.id===yo?.6:.5);if(n<m){m=n;b=p;}}
     if(lleva)for(let i=0;i<=LONAS;i+=2){const {x,y,k}=puntoLona(P,i);if(Math.abs(X*D-x)<k*.14+3&&Y*D>y-SUBE*k&&Y*D<y+BAJA*k&&(!b||b.y<telaEn(lleva,i/LONAS).y))return {k:'pancarta'};}
-    if(b)return {k:'persona',p:b};
+    if(b)return s.npcs.includes(b)?{k:'npc',o:b}:{k:'persona',p:b};
+    for(const o of s.suelo||[]){const [x,y]=pantalla(o.x,o.y),r=Math.max(v0.tactil?24:16,P.ppm*P.sc(o.y)/D*.3);if(Math.abs(X-x)<r&&Math.abs(Y-y+r*.4)<r)return {k:'suelto',o};}
     for(const [l,k] of [[s.objects,'objeto'],[s.cars,'coche']])for(const o of l){const q=Z[k==='coche'?'coche':o.k];if(!q)continue;const e=P.ppm*P.sc(o.y)/D,[x,y]=pantalla(o.x,o.y);if(Math.abs(X-x)<q.w*e*.5&&Y<y+5&&Y>y-q.h*e)return {k,o};}
     const w=mundo(X,Y);return {k:'suelo',x:w.x,y:w.y};
   }

@@ -6,16 +6,18 @@ import {extremos} from './mapa.js';
 const LENTO=24;
 export function makeControl({lienzo,scene,estado,hacer,v,activo,al}){
   const dedos=new Map(),teclas=new Set();let gesto=null,meta=null,pinza=null,ultimo=null,arrastre=null;
-  const quieto=()=>{meta=null;teclas.clear();};
+  const quieto=()=>{meta=null;teclas.clear();},cosa=q=>['objeto','coche','npc','suelto'].includes(q.k);
   const punto=e=>{const r=lienzo.getBoundingClientRect();return [e.clientX-r.left,e.clientY-r.top];};
   const que=(X,Y)=>{const s=estado(),q=scene.tocar(s,X,Y);if(q&&q.k!=='suelo')return q;const w=scene.mundo(X,Y);if(sobrePancarta(s,w))return {k:'pancarta'};return q||{k:'suelo',x:w.x,y:w.y};};
   function andar(w,run){v.mira=null;meta={x:clamp(w.x,-400,edge(estado())),y:clamp(w.y,.35,5.6),run,t:0};v.marca={x:meta.x,y:meta.y,t:1};}
   function irA(id){v.mira=null;meta={id,t:0,cerca:0};}
+  function irCosa(o){const a=lead(estado());if(a)andar({x:o.x+(a.x<o.x?-1.2:1.2),y:o.y+.35},Math.abs(o.x-a.x)>9);}
   function toque(X,Y,tipo){
     if(al.quieta?.()){const q=que(X,Y);if(q.k==='persona')al.elegir(q.p.id);else if(q.k==='pancarta')al.leer(tipo!=='mouse');else al.soltar?.();return;}
     const s=estado(),q=que(X,Y),ahora=performance.now(),doble=ultimo&&ahora-ultimo.t<330&&Math.hypot(X-ultimo.X,Y-ultimo.Y)<30;ultimo={t:ahora,X,Y};
     if(q.k==='persona'){if(doble)al.llevar(q.p.id);else al.elegir(q.p.id);return;}
     if(q.k==='pancarta'){al.leer(tipo!=='mouse');return;}
+    if(cosa(q)&&al.cosa?.(q))return;
     if(al.soltar?.())return;const w=scene.mundo(X,Y);andar(w,doble);
     if(!lead(s))meta=null;
   }
@@ -33,7 +35,7 @@ export function makeControl({lienzo,scene,estado,hacer,v,activo,al}){
     if(!activo())return;
     if(pinza&&dedos.size>=2){const [a,b]=[...dedos.values()];v.zoom=clamp(pinza.zoom*Math.hypot(a.X-b.X,a.Y-b.Y)/pinza.d,.4,1.35);return;}
     if(gesto){if(!gesto.mueve&&Math.hypot(X-gesto.X,Y-gesto.Y)>(gesto.tipo==='mouse'?7:12)){gesto.mueve=true;gesto.X0=X;v.mira=gesto.mira;meta=null;}if(gesto.mueve)arrastre=gesto.mira-(X-gesto.X0)/(lienzo.clientWidth||1)*gesto.ancho;return;}
-    if(e.pointerType==='mouse'){const q=que(X,Y);v.sobre=q.k==='persona'?q.p.id:'';al.leer(q.k==='pancarta'||sobrePancarta(estado(),scene.mundo(X,Y)),true);lienzo.style.cursor=q.k==='persona'||q.k==='pancarta'?'pointer':'default';}
+    if(e.pointerType==='mouse'){const q=que(X,Y);v.sobre=q.k==='persona'?q.p.id:'';al.leer(q.k==='pancarta'||sobrePancarta(estado(),scene.mundo(X,Y)),true);lienzo.style.cursor=q.k==='persona'||q.k==='pancarta'||cosa(q)&&al.sirve?.(q)?'pointer':'default';}
   });
   const fin=(e,vale)=>{
     if(!dedos.delete(e.pointerId))return;const g=gesto;if(pinza){if(dedos.size<2)pinza=null;gesto=null;return;}
@@ -63,12 +65,12 @@ export function makeControl({lienzo,scene,estado,hacer,v,activo,al}){
     if(!meta||!a)return {x:0,y:0,run:false};
     meta.t+=dt;if(meta.t>45){meta=null;return {x:0,y:0,run:false};}
     if(meta.id){
-      const p=get(s,meta.id)||s.npcs.find(n=>n.id===meta.id);if(!p||p.role==='gone'||p.role==='arrested'){meta=null;return {x:0,y:0,run:false};}
-      if(gap(p,a)<1.5){const n=near(s);meta.cerca+=dt;if(n&&n.p===p){meta=null;hacer('hablar',p.id);}else if(meta.cerca>.25){const id=meta.id;meta=null;hacer('hablar',id);}return {x:0,y:0,run:false};}
+      const p=get(s,meta.id)||s.npcs.find(n=>n.id===meta.id)||s.cars.find(c=>c.id===meta.id);if(!p||p.role==='gone'||p.role==='arrested'){meta=null;return {x:0,y:0,run:false};}
+      if(gap(p,a)<(p.who?2.6:1.5)){const n=near(s);meta.cerca+=dt;if(n&&n.p===p||meta.cerca>.25){const id=meta.id;meta=null;if(!hacer('hablar',id)&&!s.talk)hacer('conversar',id);}return {x:0,y:0,run:false};}
       const [x,y]=rodeo(a,p.x,p.y,block(s,'cabeza'));return {x:x-a.x,y:(y-a.y)*1.6,run:gap(p,a)>9};
     }
     if(Math.hypot(meta.x-a.x,meta.y-a.y)<.35){meta=null;return {x:0,y:0,run:false};}
     const [mx,my]=rodeo(a,meta.x,meta.y,block(s,'cabeza'));return {x:mx-a.x,y:(my-a.y)*1.6,run:meta.run};
   }
-  return {entrada,recorrer,irA,andar,quieto,get arrastrando(){return arrastre!==null;},get andando(){return !!meta;}};
+  return {entrada,recorrer,irA,irCosa,andar,quieto,get arrastrando(){return arrastre!==null;},get andando(){return !!meta;}};
 }

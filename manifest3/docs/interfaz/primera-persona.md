@@ -27,7 +27,7 @@ Estás en: [Documentación de Manifiest](../INDICE.md) › [Interfaz](INDICE.md)
 
 <!-- navegacion:fin -->
 
-La primera persona es la calle vista con los ojos de quien se maneja, para elegir con quién hablar y para hablar. Se abre con «Hablar» o con la E. Al entrar, el tiempo se para y la gente te mira. Al empezar a hablar, el tiempo vuelve a correr y la mani sigue. Nunca se habla con nadie que no se haya elegido.
+La primera persona es la calle vista con los ojos de quien se maneja, para elegir con quién hablar y para hablar. Se abre pinchando en quien se maneja y eligiendo «Primera persona», o con la E si no hay nada elegido. Al entrar, el tiempo se para y la gente te mira. Al empezar a hablar, el tiempo vuelve a correr y la mani sigue. Nunca se habla con nadie que no se haya elegido.
 
 ## Quién sale
 
@@ -35,10 +35,10 @@ Quien está a menos de `A_VOCES` metros, hasta un máximo de catorce. Primero va
 
 | Quién | Cómo se distingue | Qué se puede hacer |
 |---|---|---|
-| Tu grupo | Contorno claro, nombre encima y «De tu grupo» | Hablar, manejar y ver el DNI con su ficha |
-| Los demás, en la mani o en la acera | Sin contorno ni nombre hasta que se eligen | Solo hablar |
+| Tu grupo | Contorno claro, nombre encima y «De tu grupo» | Interactuar, manejar y ver el DNI con su ficha |
+| Los demás, en la mani o en la acera | Sin contorno ni nombre hasta que se eligen | Solo interactuar |
 | Quien ha caído, duda o está detenido | Marco rojo en su cara | Ayudar, escuchar o rodear |
-| Quien no quiere hablar | No se distingue | Hablar: responde con su frase, según el [trato](../personas/trato.md), y se sigue eligiendo |
+| Quien no quiere hablar | No se distingue | Interactuar: responde con su frase, según el [trato](../personas/trato.md), y se sigue eligiendo |
 
 Lo que queda fuera del alcance se ve oscurecido. La persona elegida lleva contorno dorado y se dibuja delante de las demás, aunque esté detrás.
 
@@ -51,7 +51,7 @@ La vista empieza con la persona que pide el [tutorial](aprender-a-jugar.md), si 
 | Mirar alrededor | Arrastrar, A y D o flechas | Arrastrar |
 | Elegir | Clic en la persona o en su cara | Tocar a la persona o su cara |
 | Pasar a la siguiente | Tabulador | Tocar su cara |
-| Hablar | E, Intro o el botón | El botón |
+| Interactuar | E, Intro o el botón | El botón |
 | Salir | Escape, clic donde no haya nadie a tu alcance o «Volver a la calle» | Tocar donde no haya nadie a tu alcance o «Volver a la calle» |
 
 La fila de caras gira la vista hacia cada persona. Hace falta porque en medio de la mani unas tapan a otras.
@@ -80,7 +80,7 @@ La vista sigue a la persona con quien se habla, que es la única que te mira y l
 | Caminar | W, A, S y D, según hacia dónde se mira | Volver a la calle y caminar |
 | Volver a la calle sin cortar la conversación | Escape o «Volver a la calle» | «Volver a la calle» |
 
-Con la conversación abierta, «Hablar» o la E devuelven a la primera persona. Cuando la conversación acaba o se corta, la vista vuelve sola a la calle.
+Con la conversación abierta, «Primera persona» o la E devuelven a la primera persona. Cuando la conversación acaba o se corta, la vista vuelve sola a la calle.
 
 Sin tocar nada, quien se maneja sigue el paso de la mani.
 
