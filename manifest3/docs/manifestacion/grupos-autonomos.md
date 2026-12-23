@@ -63,7 +63,7 @@ Quien va en tu bloque sin ser de tu grupo también actúa, pero solo con los com
 - **Marcas y corros de verdad.** Son los mismos que crea quien juega, y se ven igual.
 - **Descanso.** Un bloque agotado afloja el paso unos segundos y recupera energía.
 - **Sentadas.** Con mucha tensión, un solo bloque se sienta un momento. Se levanta al acabar o cuando la tensión baja.
-- **Bailes.** Quien baila contagia a la gente cercana, como cualquier otra persona. No empieza a bailar pegado a quien se maneja.
+- **Bailes.** Solo se baila con música cerca. Quien baila contagia a la gente cercana, como cualquier otra persona. No empieza a bailar pegado a quien se maneja.
 
 ## Límites
 

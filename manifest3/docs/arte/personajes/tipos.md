@@ -2,8 +2,8 @@
 titulo: Tipos de personaje
 resumen: Colores, recortes, formas y porqué de los catorce tipos de personaje, y cómo se reconoce cada grupo.
 estado: en-curso
-actualizado: 2026-12-22
-codigo: [src/vestuario.js, src/prendas.js, src/enseres.js]
+actualizado: 2026-12-23
+codigo: [src/vestuario.js, src/prendas.js, src/enseres.js, src/figura.js]
 skills: [tipos-de-personaje]
 ---
 # Tipos de personaje
@@ -16,6 +16,7 @@ Estás en: [Documentación de Manifiest](../../INDICE.md) › [Arte](../INDICE.m
 
 - [Los catorce tipos](#los-catorce-tipos)
 - [Maestras y maestros](#maestras-y-maestros)
+- [Familias, juguetes y niños a hombros](#familias-juguetes-y-niños-a-hombros)
 - [Dos capas de recorte](#dos-capas-de-recorte)
 - [Cómo se reconoce un grupo](#cómo-se-reconoce-un-grupo)
 - [Quien tiene nombre propio](#quien-tiene-nombre-propio)
@@ -31,19 +32,19 @@ Cada tipo se reconoce por tres cosas a la vez: su paleta, la publicación de la 
 
 | Tipo | Colores | Recorte | Forma | Por qué |
 |---|---|---|---|---|
-| [Cabecera](../../capturas/personajes/cabeza-2.jpg) | Rojo de portada, grises y crema | Titulares de portada | Hombros anchos y abrigos largos | Son la frase que mañana estará impresa |
-| [Batucada](../../capturas/personajes/batucada-2.jpg) | Ocres y rojo, el grupo más luminoso | Pentagramas y discos | Banda cruzada y caderas anchas | Tienen que verse antes de oírse; la banda marca el golpe del tambor |
-| [Familias](../../capturas/personajes/familias-2.jpg) | Verdes, amarillos y rosas suaves | Cuadernos infantiles: soles, estrellas y ceras | Bordes casi sin rasgar; las criaturas miden menos y tienen la cabeza mayor | Son lo que se protege |
-| [Vecindario](../../capturas/personajes/vecindario-2.jpg) | La mezcla más amplia, en tonos de casa | Anuncios de «se vende» y «se alquila», tachados | Ropa de diario, delantales y batas | Visten los anuncios que las echan de su casa |
-| [Gigantes y teatro](../../capturas/personajes/artistas-2.jpg) | Morado, naranja, turquesa y rojo | Rombos de arlequín y cartel de circo | Capas en triángulo, chisteras, cucuruchos y antifaz | Exageran para que el poder parezca de cartón |
-| [Sindicato](../../capturas/personajes/sindicato-2.jpg) | Naranja de obra, azul de trabajo y gris | Planos, cotas y engranajes | Rectángulos, monos y bandas reflectantes | Ropa de turno, de quien sabe cómo se hacen las cosas |
-| [Estudiantes](../../capturas/personajes/instituto-2.jpg) | Colores que chocan | Tebeo: trama gorda y onomatopeyas | Sudaderas, mochilas y mangas que sobran | Hacen más ruido de lo que ocupan |
-| [Maestras y maestros](../../capturas/personajes/maestros-2.jpg) | Verde de camiseta y amarillo de educadora infantil | Cuaderno de cuadrícula, caligrafía y rojo de corregir | Camiseta ancha puesta encima de la ropa y bolsa de exámenes cruzada | Llevan meses saliendo haga el tiempo que haga, y después de la mani toca corregir |
-| [Bloque tapado](../../capturas/personajes/tapados-2.jpg) | Casi negros | Fotocopia quemada y letras de anónimo | Un triángulo oscuro con una rendija para los ojos | Buscan que nadie los distinga, por eso no tienen cara propia |
-| [Gente del directo](../../capturas/personajes/seguidores-2.jpg) | Azul, rosa y verde de aviso de móvil | Píxeles, corazones y globos | Ropa ligera y el móvil en alto | Vienen de una pantalla y aún la llevan puesta |
-| [Cola y cuidados](../../capturas/personajes/cola-2.jpg) | Verdes y cremas claros con rojo | Plano del barrio con cruces | Petos claros | El peto con cruz tiene que encontrarse en medio segundo |
-| [Prensa](../../capturas/personajes/prensa-2.jpg) | Ocre de gabardina y negro | Hoja de contactos fotográficos | Bolsillos y correa cruzada | Cada prenda es una tira de fotos sin publicar |
-| [Gente de la acera](../../capturas/personajes/calle-2.jpg) | Los tonos más apagados | Bolsa y tiempo | Siluetas estrechas | Todavía están en la página de al lado |
+| [Cabecera](../../capturas/personajes/cabeza-5.jpg) | Rojo de portada, grises y crema | Titulares de portada | Hombros anchos y abrigos largos | Son la frase que mañana estará impresa |
+| [Batucada](../../capturas/personajes/batucada-3.jpg) | Ocres y rojo, el grupo más luminoso | Pentagramas y discos | Banda cruzada y caderas anchas | Tienen que verse antes de oírse; la banda marca el golpe del tambor |
+| [Familias](../../capturas/personajes/familias-5.jpg) | Verdes, amarillos y rosas suaves | Cuadernos infantiles: soles, estrellas y ceras | Bordes casi sin rasgar; las criaturas miden menos y tienen la cabeza mayor | Son lo que se protege |
+| [Vecindario](../../capturas/personajes/vecindario-3.jpg) | La mezcla más amplia, en tonos de casa | Anuncios de «se vende» y «se alquila», tachados | Ropa de diario, delantales y batas | Visten los anuncios que las echan de su casa |
+| [Gigantes y teatro](../../capturas/personajes/artistas-3.jpg) | Morado, naranja, turquesa y rojo | Rombos de arlequín y cartel de circo | Capas en triángulo, chisteras, cucuruchos y antifaz | Exageran para que el poder parezca de cartón |
+| [Sindicato](../../capturas/personajes/sindicato-3.jpg) | Naranja de obra, azul de trabajo y gris | Planos, cotas y engranajes | Rectángulos, monos y bandas reflectantes | Ropa de turno, de quien sabe cómo se hacen las cosas |
+| [Estudiantes](../../capturas/personajes/instituto-3.jpg) | Colores que chocan | Tebeo: trama gorda y onomatopeyas | Sudaderas, mochilas y mangas que sobran | Hacen más ruido de lo que ocupan |
+| [Maestras y maestros](../../capturas/personajes/maestros-3.jpg) | Verde de camiseta y amarillo de educadora infantil | Cuaderno de cuadrícula, caligrafía y rojo de corregir | Camiseta ancha puesta encima de la ropa y bolsa de exámenes cruzada | Llevan meses saliendo haga el tiempo que haga, y después de la mani toca corregir |
+| [Bloque tapado](../../capturas/personajes/tapados-3.jpg) | Casi negros | Fotocopia quemada y letras de anónimo | Un triángulo oscuro con una rendija para los ojos | Buscan que nadie los distinga, por eso no tienen cara propia |
+| [Gente del directo](../../capturas/personajes/seguidores-5.jpg) | Azul, rosa y verde de aviso de móvil | Píxeles, corazones y globos | Ropa ligera y el móvil en alto | Vienen de una pantalla y aún la llevan puesta |
+| [Cola y cuidados](../../capturas/personajes/cola-5.jpg) | Verdes y cremas claros con rojo | Plano del barrio con cruces | Petos claros | El peto con cruz tiene que encontrarse en medio segundo |
+| [Prensa](../../capturas/personajes/prensa-5.jpg) | Ocre de gabardina y negro | Hoja de contactos fotográficos | Bolsillos y correa cruzada | Cada prenda es una tira de fotos sin publicar |
+| [Gente de la acera](../../capturas/personajes/calle-3.jpg) | Los tonos más apagados | Bolsa y tiempo | Siluetas estrechas | Todavía están en la página de al lado |
 | [Policía](../../capturas/personajes/policia.jpg) | El único azul oscuro | Impresos oficiales, casillas y sellos | Rectángulos sin rasgar, todos iguales | El Estado se escribe en formularios |
 
 Los colores exactos, las prendas y la frecuencia de cada sombrero están en `TIPOS`, en `src/vestuario.js`.
@@ -51,6 +52,23 @@ Los colores exactos, las prendas y la frecuencia de cada sombrero están en `TIP
 ## Maestras y maestros
 
 Es el único grupo con uniforme elegido por su propia gente. El verde es el de las camisetas de sus marchas, y el amarillo, el de las [educadoras infantiles](https://www.infobae.com/espana/agencias/2026/12/13/la-marea-verde-vuelve-a-tomar-madrid-en-defensa-de-la-educacion-y-futuro-de-los-servicios/). La camiseta verde va encima del abrigo y por eso las mangas son de otro color. Sus pancartas son pizarras con marco de madera; los textos están en `PIZARRAS`, en `src/enseres.js`. Quiénes son y por qué tienen grupo propio está en [Maestras y maestros](../../manifestacion/maestros.md).
+
+## Familias, juguetes y niños a hombros
+
+Las familias se reconocen por lo que llevan. Es solo aspecto: no son objetos del inventario, no se pasan ni se pierden.
+
+| Qué | Quién | Cuántas |
+|---|---|---|
+| Molinillo de papel, que gira a golpes | Criaturas y algún adulto | 36 % de las criaturas y 10 % de los adultos |
+| Osito de peluche, colgando de la mano | Criaturas | 26 % |
+| Globo | Criaturas y algún adulto | 20 % de las criaturas y 10 % de los adultos |
+| Una criatura a hombros | Adultos de menos de 66 años | 22 % |
+
+La criatura a hombros es parte del dibujo de quien la lleva: no cuenta como otra persona ni se puede hablar con ella. A veces lleva su propio molinillo o su globo. Quien tiene nombre propio no lleva nada de esto, salvo las criaturas.
+
+El juguete no se dibuja si la persona tiene otra cosa en la mano o hace algo que la necesita. Quien cae o está detenido no lleva a nadie encima. En el DNI y en la ficha tampoco salen.
+
+![Juguetes y criaturas a hombros](../../capturas/personajes/criaturas-5.jpg)
 
 ## Dos capas de recorte
 

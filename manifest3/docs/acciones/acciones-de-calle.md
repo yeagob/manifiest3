@@ -20,12 +20,14 @@ Estás en: [Documentación de Manifiest](../INDICE.md) › [Acciones](INDICE.md)
 
 <!-- navegacion:fin -->
 
-Cada persona ofrece como mucho tres acciones, las que tienen sentido según quién es, qué lleva y dónde está, y siempre puede bailar. Se definen en `ACCIONES`, en `acciones.js`.
+Cantar es la acción principal: va siempre la primera. Detrás salen como mucho dos más, según quién es, qué lleva y dónde está, y antes las que dependen del sitio. Junto a un [contenedor o una valla](../mundo/mobiliario.md) pueden salir más. Se definen en `ACCIONES`, en `acciones.js`.
 
 ## Quién puede hacer qué
 
 | Acción | Quién puede | Qué provoca |
 |---|---|---|
+| Cantar | Cualquiera | Quien está cerca canta la consigna del bloque |
+| Bailar | Cualquiera con música cerca: un radiocasete, una batucada o una roda. A quien lleva el radiocasete se le pide desde «Pedir» | Recupera energía y se contagia. Para si se acaba la música |
 | Teatro, roda, gigantes | Artistas y capoeira | Abren corro: el bloque se detiene y se recupera |
 | Clase en la calle | [La escuela pública](../manifestacion/maestros.md) | Abre corro, baja la tensión y acerca al barrio |
 | Cambiar el ritmo | Quien lleva tambor | Da energía a los bloques cercanos |
@@ -37,9 +39,11 @@ Cada persona ofrece como mucho tres acciones, las que tienen sentido según qui�
 | Cerrar filas | Quien lleva peto | Cierra los huecos |
 | Parar el tráfico | Cualquier persona adulta en el cruce | Deja pasar a la mani |
 | Flor, poema | Quien los lleva | Bajan mucho la tensión |
-| Barricada | Bloque tapado, tres personas y un contenedor | Impide que los furgones corten la cola |
-| Fuego, piedra | Quien tiene mechero y mucho activismo, o una piedra | Se ve lejos, sube la tensión y cuesta apoyo del barrio |
-| Romper o quemar un local | Activistas con piedra o palo; para quemar, mechero y líquido | Depende de [qué local sea](../mundo/locales.md) |
+| Rebuscar, empujar | Una persona adulta junto a un [contenedor o una valla de obra](../mundo/mobiliario.md), con la calle revuelta o mucho activismo | Da palos, botellas o un mechero. Con dos piezas en la calzada se hace una barricada |
+| Barricada | Bloque tapado, tres personas y un contenedor | Frena a la policía e impide que los furgones corten la cola |
+| Fuego, piedra, botella | Quien tiene mechero y mucho activismo, o algo que lanzar | Se ve lejos, sube la tensión y cuesta apoyo del barrio |
+| Romper o quemar un local | Sobre todo en los disturbios, junto a [un local](../mundo/locales.md) | Depende de [qué local sea](../mundo/locales.md) |
+| Sacar de aquí | Cualquier persona adulta junto a alguien con miedo, en [El desalojo](../historia/misiones/el-desalojo.md) | Esa persona te sigue hasta la salida y vuelve a casa |
 | Empujar el cordón | Seis activistas juntos | Lo rompe por la fuerza |
 
 En las misiones donde no se maneja la cabecera, si nadie detiene el tráfico al cabo de un rato, lo hace la propia cabecera.

@@ -31,7 +31,8 @@ El juego separa lo que ocurre de lo que se ve. La simulación no conoce la panta
 | Datos | `src/cast.js`, `src/levels.js` | [Reparto](../personas/reparto.md), [Capítulos](../historia/capitulos.md) |
 | Simulación | `src/sim.js` | [Simulación](simulacion.md) |
 | Dibujo | `src/paper.js`, `src/puppet.js`, `src/scene.js` | [Dirección de arte](../arte/direccion-de-arte.md) |
-| Sonido | `src/sound.js` | [Sonido](../arte/sonido.md) |
+| Sonido | `src/sonido.js`, `src/catalogo-sonido.js`, `src/oido.js`, `src/sintesis.js`, `src/coro.js`, `src/musicas.js` | [Sonido](../arte/sonido.md) |
+| Cánticos grabados | `src/microfono.js`, `src/gentio.js`, `src/grabaciones.js` | [Cánticos grabados](../editor/canticos.md) |
 | Interfaz | `src/pantalla.js`, `src/ui.js`, `src/control.js`, `src/ficha.js`, `src/mapa.js`, `src/pancarta.js`, `src/index.html`, `src/style.css` | [Interfaz](../interfaz/INDICE.md) |
 | Entrada y bucle | `src/main.js` | Este documento |
 

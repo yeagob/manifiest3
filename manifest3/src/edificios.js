@@ -26,9 +26,9 @@ export function muro(w,art){
   }
   }};
 }
-export const MUEBLES=['contenedor','coche','puesto','escombros','bici'];
+export const MUEBLES=['contenedor','coche','puesto','escombros','bici','obra'];
 export function mueble(k,burnt){
-  const size={contenedor:[2.2,1.7],coche:[4.4,2],puesto:[3.6,2.7],escombros:[1.7,.9],bici:[2,1.4]}[k],W=size[0]*120,H=size[1]*120,f=x=>burnt?mix(x,'#1f1a19',.82):x;
+  const size={contenedor:[2.2,1.7],coche:[4.4,2],puesto:[3.6,2.7],escombros:[1.7,.9],bici:[2,1.4],obra:[1.9,1.45]}[k],W=size[0]*120,H=size[1]*120,f=x=>burnt?mix(x,'#1f1a19',.82):x;
   return {box:[(W+24)/120,(H+30)/120,(10+W/2)/120,(10+H)/120],draw:(g,R)=>{g.scale(R/120,R/120);g.translate(-W/2,-H+4);
   const wheel=(x,y,r)=>{const p=[];for(let i=0;i<11;i++)p.push([x+Math.cos(i*.571)*r,y+Math.sin(i*.571)*r]);cut(g,p,INK,{shadow:3});cut(g,p.map(([a,b])=>[x+(a-x)*.42,y+(b-y)*.42]),f(CREAM),{shadow:0});};
   if(k==='contenedor'){cut(g,[[8,40],[W-10,36],[W-24,H-14],[24,H-14]],f('#5c8067'),{print:papel('chapa'),printScale:.5,printA:.7});cut(g,[[0,24],[W*.5,6],[W,22],[W-4,44],[4,46]],f('#37523f'),{dots:.2});wheel(44,H-10,13);wheel(W-44,H-10,13);if(!burnt)label(g,'PAPEL',W*.5,H*.55,96,34,{rot:-.05});}
@@ -36,6 +36,9 @@ export function mueble(k,burnt){
   if(k==='puesto'){const n=7;for(let i=0;i<n;i++)cut(g,[[14+i*(W-28)/n,16],[14+(i+1)*(W-28)/n,14],[8+(i+1)*(W-20)/n,74+i%2*6],[8+i*(W-20)/n,72+i%2*6]],f(i%2?CREAM:RED),{shadow:5,dots:i%2?0:.15});for(const x of [20,W-30])cut(g,rect(x,60,11,H-76,.5),f('#3c2c22'),{});
     for(let j=0;j<3;j++){cut(g,rect(16-j*4,H*.5+j*42,W-32+j*8,40,2),f('#8a6344'),{seed:j,print:papel('tabla'),printScale:.4});for(let i=0;i<13;i++){const x=34+i*(W-68)/12,y=H*.5+j*42-2,q=[];for(let a=0;a<6;a++)q.push([x+Math.cos(a*1.05)*14,y+Math.sin(a*1.05)*13]);cut(g,q,f([RED,GOLD,'#7d8b4d'][(i*5+j*3)%3===0?0:(i+j*2)%3]),{dots:.25,dotScale:.7,shadow:2});}}
     if(!burnt)label(g,'HOY',W*.76,H*.44,84,34,{color:GOLD,rot:.07});}
+  if(k==='obra'){for(const x of [20,W-36]){cut(g,rect(x,34,15,H-46,.5),f('#5d5a55'),{shadow:3});cut(g,rect(x-15,H-16,46,13,.6),f('#3b3634'),{shadow:3});}
+    for(const [y,h] of [[40,42],[96,34]]){cut(g,rect(2,y,W-6,h,1.4),f(CREAM),{seed:y,text:.35,print:papel('carton'),printScale:.4,printA:.25});for(let i=0;i<4;i++){const x=12+i*(W-26)/4;cut(g,[[x+16,y+3],[x+42,y+2],[x+26,y+h-3],[x,y+h-2]],f(RED),{seed:i+y,shadow:1,dots:.16});}}
+    if(!burnt){cut(g,[[W-46,34],[W-42,12],[W-30,5],[W-18,12],[W-14,34]],GOLD,{shadow:3,dots:.3});cut(g,rect(W-48,31,36,8,.5),INK,{shadow:1});label(g,'OBRAS',W*.42,112,78,24,{color:GOLD,rot:-.03});}}
   if(k==='escombros'){const r=seeded(4);for(let i=0;i<13;i++){const x=20+r()*(W-50),y=H-12-r()*(H*.62)*(1-Math.abs(x/W-.5)*1.7),s=14+r()*18;cut(g,[[x-s,y],[x-s*.3,y-s],[x+s*.8,y-s*.6],[x+s,y+s*.2],[x,y+s*.5]],f(['#8b8577','#a3907a','#8a5a48'][i%3]),{seed:i,dots:.3});}}
   }};
 }

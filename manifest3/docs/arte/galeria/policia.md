@@ -2,7 +2,7 @@
 titulo: Capturas de policía
 resumen: Capturas de la policía y de las personas infiltradas.
 estado: en-curso
-actualizado: 2026-12-22
+actualizado: 2026-12-23
 codigo: []
 skills: []
 ---
@@ -17,13 +17,14 @@ Estás en: [Documentación de Manifiest](../../INDICE.md) › [Arte](../INDICE.m
 - [Pistas de una persona infiltrada](#pistas-de-una-persona-infiltrada)
 - [Persona infiltrada descubierta](#persona-infiltrada-descubierta)
 - [Línea y furgón](#línea-y-furgón)
+- [El cordón](#el-cordón)
 - [Relacionado](#relacionado)
 
 <!-- navegacion:fin -->
 
 ## Pistas de una persona infiltrada
 
-![Conversación con Tomás y tres pistas de tres](../../capturas/policia/infiltrado-pistas.jpg)
+![Conversación con tres pistas de tres sobre la misma persona](../../capturas/policia/infiltrado-charla.jpg)
 
 Con tres pistas de la misma persona ya se puede señalar.
 
@@ -38,6 +39,12 @@ Al descubrirla se marcha, y baja la tensión.
 ![Una línea de escudos con un furgón detrás](../../capturas/policia/linea-y-furgon.jpg)
 
 El cordón del final de la ruta, antes de la plaza.
+
+## El cordón
+
+![Una fila apretada de escudos corta la calle ante Ana](../../capturas/policia/cordon.jpg)
+
+La misión de la fila azul, con Ana frente al cordón.
 
 ## Relacionado
 

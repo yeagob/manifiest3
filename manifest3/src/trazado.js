@@ -1,5 +1,6 @@
 import {CIUDADES} from './ciudades.js';
 import {abrir,recorrer,cruces,rumbo,otro,plazaEn,mirarFondo,lineaDe,largoDe,puntoEn,camino,cruceCerca} from './callejero.js';
+import {sanearSitio,describirVia,calleEn} from './sitio.js';
 export const TOPES={puntos:[2,12],desvios:3,largo:[120,640],tramos:6,tramo:[40,160],alternativas:3,hueco:[3.4,11]};
 const lim=(v,a,b)=>Math.min(b,Math.max(a,v));
 const esPunto=q=>Array.isArray(q)&&q.length>=2&&Number.isFinite(q[0])&&Number.isFinite(q[1]);
@@ -11,7 +12,7 @@ export function sanearMapa(raw){
   const c=CIUDADES[raw.ciudad],fila=(l,n)=>(Array.isArray(l)?l:[]).filter(esPunto).slice(0,n).map(([x,y])=>[lim(Math.round(x),-c.w,c.w),lim(Math.round(y),-c.h,c.h)]);
   const puntos=fila(raw.puntos,TOPES.puntos[1]);if(puntos.length<2)return null;const g=abrir(raw.ciudad),r=recorrer(g,puntos);if(!r||r.pasos.length<2)return null;
   const m={ciudad:raw.ciudad,puntos},d=(Array.isArray(raw.desvios)?raw.desvios:[]).map(l=>fila(l,6)).filter(l=>l.length>1).slice(0,TOPES.desvios);
-  if(d.length)m.desvios=d;const pide=Number(raw.largo);m.largo=Math.round(Number.isFinite(pide)&&pide>0?lim(pide,...TOPES.largo):lim(largoDe(r.pasos)*.25,150,260));return m;
+  if(d.length)m.desvios=d;const s=sanearSitio(raw.sitio,raw.ciudad);if(s)m.sitio=s;const pide=Number(raw.largo);m.largo=Math.round(Number.isFinite(pide)&&pide>0?lim(pide,...TOPES.largo):lim(largoDe(r.pasos)*.25,150,260));return m;
 }
 function acumular(pasos){let s=0;return pasos.map(p=>{const q={...p,s};s+=p.e.largo;return q;});}
 function encajar(g,m,r){
@@ -94,8 +95,8 @@ export function tramosDe(raw,anchos=null){
   return T.map((t,k)=>{
     const fin=k===T.length-1,W=w[k],antes=k?T[k-1].pasos.at(-1):null,luego=fin?null:T[k+1].pasos[0];
     const opts=[t.pasos,...(k&&!fin?t.caminos:[])].map((p,i)=>{
-      const via=viaDePasos(g,p,W,antes,luego),a=fin?null:ambienteDe(via),A=AMBIENTE[a],meta=k&&!fin?A.goal:null,name=principal(via);
-      return {id:fin?'plaza':libre(k&&a==='avenida'&&!ids.has('avenida')?'avenida':enId(name)),name:fin?via.plazas.at(-1)?.name||name:name,theme:fin?'plaza':A.theme,ok:i===0,text:fin?'El final de la ruta.':(i?'Fuera de lo acordado. ':k?'La ruta acordada. ':'El punto de salida. ')+A.de+(t.caminos.length?' Son '+via.real+' metros.':''),goal:meta?{...meta,deeds:[...meta.deeds]}:null,via:mover(via,x),...(meta&&!premios.has(A.prize)&&premios.add(A.prize)?{prize:A.prize}:{})};
+      const via=describirVia(viaDePasos(g,p,W,antes,luego),m),a=fin?null:ambienteDe(via),A=AMBIENTE[a],meta=k&&!fin?A.goal:null,name=principal(via),lugar=calleEn(m,name);
+      return {id:fin?'plaza':libre(k&&a==='avenida'&&!ids.has('avenida')?'avenida':enId(name)),name:fin?via.plazas.at(-1)?.name||name:name,theme:fin?'plaza':lugar?.ambiente||A.theme,ok:i===0,text:fin?'El final de la ruta.':(i?'Fuera de lo acordado. ':k?'La ruta acordada. ':'El punto de salida. ')+(lugar?.detalle?lugar.detalle.replace(/[.\s]*$/,'.'):A.de)+(t.caminos.length?' Son '+via.real+' metros.':''),goal:meta?{...meta,deeds:[...meta.deeds]}:null,via:mover(via,x),...(meta&&!premios.has(A.prize)&&premios.add(A.prize)?{prize:A.prize}:{})};
     });
     const q={id:k===0?'salida':fin?'llegada':'cruce'+k,x,to:x+W,...(opts.length>1?{ask:'La mani llega a '+opts[0].via.calles[0].name+'. ¿Por dónde seguimos?'}:{}),opts};x+=W;return q;
   });

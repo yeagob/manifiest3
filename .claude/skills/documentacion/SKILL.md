@@ -15,7 +15,7 @@ Las órdenes se ejecutan desde `D:\Projects\Manifiest 2`. No hay que instalar na
 | `node .claude/skills/documentacion/scripts/docs.mjs carpeta <ruta> "<título>" "<resumen>"` | Crear una carpeta con su índice |
 | `node .claude/skills/documentacion/scripts/docs.mjs paso "<título>" "<resumen>"` | Abrir un paso del archivo de imágenes |
 | `node .claude/skills/documentacion/scripts/docs.mjs archivar <paso> <imágenes o carpetas…>` | Guardar imágenes en ese paso |
-| `node .claude/skills/documentacion/scripts/docs.mjs indices [rutas]` | Rehacer los índices |
+| `node .claude/skills/documentacion/scripts/docs.mjs indices [rutas]` | Rehacer los índices y las copias para otros agentes |
 | `node .claude/skills/documentacion/scripts/docs.mjs comprobar [rutas]` | Buscar lo que falta, sobra o está roto |
 
 Las rutas limitan la orden a lo tuyo: carpetas o documentos (`policia`, `arte/sonido.md`), código (`src/policia.js`), skills (`skills/ampliar-bloques`), `capturas/bloques` o `README.md`. Sin rutas, se revisa todo.
@@ -43,6 +43,7 @@ Es lo normal que varias sesiones documenten al mismo tiempo. Las órdenes se esp
 2. **Elige el sitio** con la tabla de abajo.
 3. **Escribe** siguiendo las reglas del documento.
 4. **Apunta la decisión** en `vision/decisiones.md` si Santiago ha elegido o descartado algo.
+   Si lo deja para más adelante, va en `vision/futuras-versiones.md`.
 5. **Actualiza lo afectado.** Busca en el árbol el nombre de lo que has cambiado. Dos documentos que se contradicen son un error.
 6. Ejecuta `indices` y después `comprobar`, con tus rutas. Corrige todos los errores. Lee los avisos: señalan código que ha cambiado después que su documento.
 
@@ -50,7 +51,7 @@ Es lo normal que varias sesiones documenten al mismo tiempo. Las órdenes se esp
 
 | Lo que has definido | Carpeta |
 |---|---|
-| Principios, decisiones de Santiago, palabras propias del juego | `vision` |
+| Principios, decisiones de Santiago, ideas para más adelante, palabras propias del juego | `vision` |
 | Zonas, bloques, consignas y comportamiento de la mani como conjunto; investigación sobre manifestaciones | `manifestacion` |
 | Quién es alguien: reparto, grupos, rasgos, miedos, motivos, oficios | `personas` |
 | Lo que alguien puede hacer: acciones, gritos, condiciones y efectos | `acciones` |
@@ -131,6 +132,15 @@ Cada carpeta tiene un `INDICE.md` con «Qué va aquí» y «Qué no va aquí». 
 ## Documentos y skills
 
 El documento explica **qué es** y por qué. La skill explica **cómo se amplía**, paso a paso. Cuando algo vaya a crecer por elementos, tiene las dos cosas: el documento declara la skill en `skills` y la skill indica en qué carpeta se documenta cada elemento nuevo. No se repite el contenido de una en la otra.
+
+## Copias para otros agentes
+
+`AGENTS.md` y `.agents/skills` sirven a los agentes que no son Claude, como Codex. No se editan: los escribe `indices` a partir de `CLAUDE.md` y `.claude/skills`, y se entregan en el mismo commit que lo que los cambió.
+
+- `AGENTS.md` es una copia de `CLAUDE.md`.
+- Cada skill de `.agents/skills` lleva solo el nombre, la descripción y el aviso de leer la de `.claude/skills`. Así las instrucciones están en un único sitio.
+
+Al retirar una skill, borra también su carpeta de `.agents/skills`.
 
 ## Entregables y material de partida
 

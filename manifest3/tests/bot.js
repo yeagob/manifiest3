@@ -10,7 +10,7 @@ const M=Object.keys(MOTIVES);
 const MIS={cartel:['cartel',p=>holds(p,'cartel')],pintada:['pintada',p=>holds(p,'spray')],panfletos:['panfletos',p=>holds(p,'panfleto')],tambor:['tambor',p=>holds(p,'tambor')],roda:['roda',p=>has(p,'capoeira')],gigantes:['gigantes',p=>has(p,'gigante')],teatro:['teatro',p=>has(p,'teatro')],poema:['poema',p=>holds(p,'poema')],
   clase:['clase',p=>has(p,'docente')],alumnado:['clase',p=>has(p,'docente')],tiza:['tiza',p=>holds(p,'tiza')],filas:['filas',p=>has(p,'orden'),'cola'],foto:['foto',p=>holds(p,'camara')],directo:['directo',p=>has(p,'directo')],micro:['micro',p=>has(p,'camion')]};
 export const wise=(s,style='')=>{
-  const e=s.ev;if(!e)return -1;
+  const e=s.ev||s.charla;if(!e)return -1;
   if(e.k==='argue')return M.indexOf(who(e.car||e.id).motive);
   if(e.k==='calm')return e.opts.indexOf(get(s,e.id).doubtWhy);
   if(e.k==='charla')return s.infil.mirada?.t===s.time?(sospecha(s,{id:e.id}).seguro&&e.id===s.infil.id?2:0):sospecha(s,{id:e.id}).seguro&&e.id===s.infil.id?2:1;
@@ -21,7 +21,8 @@ export function bot(s,style='calma',max=900,until=()=>false){
   const trace=[];let last=-1;
   while(!s.ended&&s.time<max&&!until(s)){
     if(s.stage!==last){last=s.stage;trace.push([stage(s)?.id,Math.round(s.time),column(s).reduce((n,b)=>n+b.n,0),Math.round(s.tension)]);}
-    if(s.ev){G.answer(s,wise(s,style));continue;}
+    if(s.charla?.k==='dialogo'){G.dejar(s);continue;}
+    if(s.ev||s.charla){G.answer(s,wise(s,style));continue;}
     let inp={x:0,y:0};const a=lead(s),id=stage(s)?.id,beat=s.tick%45===0,h=block(s,'cabeza');
     if(!a||s.talk||a.act){G.step(s);continue;}
     const go=(t,r=1.5)=>{const q=lead(s);if(gap(t,q)<r)return true;inp={x:t.x-q.x,y:(t.y-q.y)*1.6,run:true};return false;};
@@ -35,8 +36,11 @@ export function bot(s,style='calma',max=900,until=()=>false){
     else if(fallen&&style!=='frio'&&style!=='nada'&&(id!=='carga'||!s.charge||column(s).slice(0,4).every(b=>b.st==='sienta'))){if(go(fallen))G.interact(s);}
     else if(id==='andar')go(get(s,'monica'),1.4);
     else if(id==='hablar'){if(beat)G.interact(s);}
-    else if(id==='volver')G.volver(s);
-    else if(id==='llevar'){if(beat)be(p=>p.id!==s.ctrl);}
+    else if(id==='cantar'){if(beat&&!s.cancion)G.grito(s,'consigna');}
+    else if(id==='megafono'){if(beat){be(p=>holds(p,'megafono'));G.grito(s,'consigna');}}
+    else if(id==='parar'){if(beat)G.grito(s,'parad');}
+    else if(id==='llegar'){if(beat&&style!=='callado'&&h.x>30&&!h.chant)G.grito(s,'consigna');}
+    else if(id==='llevar'){if(beat)G.cycle(s);}
     else if(id==='vamos'){if(beat)G.grito(s,'vamos');}
     else if(id==='gente'){if(beat){be(p=>p.b==='cabeza'&&G.leads(p));G.gente(s,'venid');}}
     else if(id==='bailar'){if(beat){be(p=>holds(p,'musica'));act(s,holds(lead(s),'musica')?'musica':'bailar',lead(s));}}
@@ -80,6 +84,7 @@ export function bot(s,style='calma',max=900,until=()=>false){
     else if(id==='barricada'&&beat){if(!G.following(s))G.gente(s,'venid');const o=s.objects.filter(o=>o.k==='contenedor').sort((p,q)=>Math.abs(p.x-a.x)-Math.abs(q.x-a.x))[0];s.go=o;act(s,'barricada',lead(s));}
     else if(id==='barricada'&&s.go)go({x:s.go.x,y:1.6},1.4);
     else if(id==='pitada'){const c=s.cars.filter(c=>!c.honk&&s.time-(c.talkAt??-9)>6).sort((p,q)=>Math.abs(p.x-a.x)-Math.abs(q.x-a.x))[0];if(c&&go({x:c.x,y:1.2},2))G.interact(s);}
+    else if(s.desalojo&&style!=='nada'){if(beat&&!G.following(s))G.gente(s,'venid');if(go({x:53,y:2.2},2)&&beat&&!s.cancion)G.grito(s,'consigna');}
     else if(id==='carga'&&beat&&s.final.go&&style!=='nada')rows('sentaos',4);
     G.step(s,inp);
   }

@@ -32,6 +32,7 @@ El rendimiento del dibujo, que va en [Técnica](../tecnica/INDICE.md).
 |---|---|---|
 | [Dirección de arte](direccion-de-arte.md) | Dónde está definida la estética de collage de prensa y qué archivos la dibujan. | en-curso |
 | [Movimiento a saltitos](movimiento.md) | Cómo se mueven los personajes: recortes que van a saltos, con poses que cambian de golpe y una cadencia propia. | hecho |
-| [Sonido](sonido.md) | Cómo se generan la música, los cánticos y los efectos, y qué los dispara. | en-curso |
+| [Músicas](musicas.md) | La música de la portada y las canciones del radiocasete, cómo se pidieron a Gemini, cuánto pesan y qué condiciones de uso tienen. | en-curso |
+| [Sonido](sonido.md) | Sistema de sonido por eventos: qué se oye en la calle, cómo se sintetiza y cómo lo mueven los volúmenes. | en-curso |
 
 <!-- arbol:fin -->

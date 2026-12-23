@@ -66,6 +66,7 @@ Si alguien ya llevaba lo mismo y se gasta, las cantidades se suman.
 
 - **Piedras:** salen de los escombros. Solo las cogen el bloque tapado y quien tiene mucho activismo, si su bloque no lo rechaza. Hay un tope por persona, `PIEDRAS`.
 - **Lo que alguien soltó, o llevaba cuando le detuvieron:** queda en `s.suelo` con su cantidad y su posición. Lo coge cualquiera a quien no se le aplique uno de los motivos anteriores.
+- **Lo que hay en un contenedor:** palos, botellas y latas, o un mechero. Está en [Contenedores y vallas de obra](../../mundo/mobiliario.md).
 
 ## Usar
 

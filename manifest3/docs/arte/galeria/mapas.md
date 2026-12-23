@@ -24,6 +24,10 @@ Estás en: [Documentación de Manifiest](../../INDICE.md) › [Arte](../INDICE.m
 - [La ruta de Barcelona](#la-ruta-de-barcelona)
 - [Calles que se abren en Madrid y Barcelona](#calles-que-se-abren-en-madrid-y-barcelona)
 - [Elegir Madrid o Barcelona en el editor](#elegir-madrid-o-barcelona-en-el-editor)
+- [El recorrido de Cuatro gatos](#el-recorrido-de-cuatro-gatos)
+- [El recorrido de El compás](#el-recorrido-de-el-compás)
+- [La misma calle, sin describir y descrita](#la-misma-calle-sin-describir-y-descrita)
+- [Describir el sitio desde el editor](#describir-el-sitio-desde-el-editor)
 - [Relacionado](#relacionado)
 
 <!-- navegacion:fin -->
@@ -91,6 +95,34 @@ Son manis creadas con el editor. Para la foto se quitan los muros.
 ![El editor con Madrid en tamaño de móvil](../../capturas/mapas/editor-madrid-movil.jpg)
 
 ![El editor con Barcelona en tamaño de móvil](../../capturas/mapas/editor-barcelona-movil.jpg)
+
+## El recorrido de Cuatro gatos
+
+![La primera mani, con el plano del barrio arriba a la derecha](../../capturas/mapas/jugando-gatos.jpg)
+
+![El mapa ampliado, con la ruta de la imprenta a la Casa de la Vila](../../capturas/mapas/mapa-gatos.jpg)
+
+![El mismo mapa en tamaño de móvil](../../capturas/mapas/mapa-gatos-movil.jpg)
+
+Las calles son las de València y los nombres, los de San Telmo.
+
+## El recorrido de El compás
+
+![La batucada en la calle, con el plano arriba a la derecha](../../capturas/mapas/jugando-compas.jpg)
+
+![El mapa ampliado de El compás](../../capturas/mapas/mapa-compas.jpg)
+
+## La misma calle, sin describir y descrita
+
+![Una calle de la mani final con las casas elegidas solo por su anchura](../../capturas/mapas/calle-sin-describir.jpg)
+
+![La misma calle con los edificios, colores y tiendas que describe Gemini](../../capturas/mapas/calle-descrita.jpg)
+
+## Describir el sitio desde el editor
+
+![El mapa de Madrid con la ruta marcada y el resumen de sus calles](../../capturas/mapas/describir-el-sitio.jpg)
+
+![Lo mismo en tamaño de móvil](../../capturas/mapas/describir-el-sitio-movil.jpg)
 
 ## Relacionado
 

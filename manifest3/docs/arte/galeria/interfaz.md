@@ -2,7 +2,7 @@
 titulo: Capturas de interfaz
 resumen: Capturas de la pantalla de juego: fichas, preguntas y paneles.
 estado: en-curso
-actualizado: 2026-12-22
+actualizado: 2026-12-23
 codigo: []
 skills: []
 ---
@@ -22,11 +22,25 @@ Estás en: [Documentación de Manifiest](../../INDICE.md) › [Arte](../INDICE.m
 - [Lo que está haciendo](#lo-que-está-haciendo)
 - [Todos los iconos de estado](#todos-los-iconos-de-estado)
 - [El DNI](#el-dni)
+- [El DNI y la ficha en un solo panel](#el-dni-y-la-ficha-en-un-solo-panel)
+- [Manejar a otra persona](#manejar-a-otra-persona)
+- [Aviso del cambio](#aviso-del-cambio)
+- [El objetivo destaca](#el-objetivo-destaca)
 - [La ficha en la segunda versión](#la-ficha-en-la-segunda-versión)
 - [Una duda en la segunda versión](#una-duda-en-la-segunda-versión)
 - [Pedir](#pedir)
+- [Una conversación](#una-conversación)
+- [Una conversación con alguien de la acera](#una-conversación-con-alguien-de-la-acera)
 - [El mapa como línea](#el-mapa-como-línea)
 - [El mapa con calles reales](#el-mapa-con-calles-reales)
+- [Portada del juego](#portada-del-juego)
+- [Elegir misión](#elegir-misión)
+- [Elegir en primera persona](#elegir-en-primera-persona)
+- [Tu grupo en primera persona](#tu-grupo-en-primera-persona)
+- [La gente te mira](#la-gente-te-mira)
+- [Hablar en primera persona](#hablar-en-primera-persona)
+- [Dar algo en primera persona](#dar-algo-en-primera-persona)
+- [Paneo al cambiar de persona](#paneo-al-cambiar-de-persona)
 - [Relacionado](#relacionado)
 
 <!-- navegacion:fin -->
@@ -81,6 +95,30 @@ Se dibujan con pocos trazos para que se entiendan a 15 píxeles. Los rojos avisa
 
 La puerta a la ficha de cualquiera que lo lleve.
 
+## El DNI y la ficha en un solo panel
+
+![El documento de Mónica con sus valores y lo que lleva debajo](../../capturas/interfaz/dni-2.jpg)
+
+Todo lo que se sabe de alguien está en el mismo sitio.
+
+## Manejar a otra persona
+
+![Etiqueta de Mónica con los botones Hablar, Manejar a Mónica y DNI](../../capturas/interfaz/etiqueta-2.jpg)
+
+El botón dice a quién se pasa a manejar. Solo sale con la gente del grupo.
+
+## Aviso del cambio
+
+![Aviso «Ahora manejas a Mónica» bajo la pancarta](../../capturas/interfaz/relevo.jpg)
+
+Confirma a quién se maneja. La tarjeta de abajo lo repite.
+
+## El objetivo destaca
+
+![El panel del objetivo en amarillo al empezar «Cuatro gatos»](../../capturas/interfaz/objetivo-destacado.jpg)
+
+Parpadea al empezar la mani.
+
 ## La ficha en la segunda versión
 
 ![Ficha de Manuel con lo que lleva encima](../../capturas/interfaz/ficha-2.jpg)
@@ -99,6 +137,18 @@ La misma escena con el dibujo nuevo.
 
 Todas las órdenes a voces están detrás de un solo botón.
 
+## Una conversación
+
+![Mónica habla en un panel arriba y la mani sigue andando debajo](../../capturas/interfaz/charla-en-marcha.jpg)
+
+Lo que dice va en el bocadillo; lo que se ve, en cursiva. Tu última frase queda a la vista, marcada con «Tú», y tu cara está junto a lo que puedes contestar. El tiempo no se para.
+
+## Una conversación con alguien de la acera
+
+![Un hombre de la acera habla y se le puede contestar con tres motivos](../../capturas/interfaz/charla-acera.jpg)
+
+Lo que dice da la pista de qué le mueve.
+
 ## El mapa como línea
 
 ![Mapa ampliado con la ruta esquemática](../../capturas/interfaz/mapa.jpg)
@@ -110,6 +160,54 @@ Primera versión del mapa. Sigue saliendo en las misiones que no tienen calles r
 ![Mapa ampliado con la ruta sobre las calles de Valencia](../../capturas/interfaz/mapa-2.jpg)
 
 La mani final sobre el plano de Valencia: en negro la ruta acordada, en azul las alternativas y en rojo lo recorrido.
+
+## Portada del juego
+
+![Título Manifiest! sobre la mani, con los botones del menú principal](../../capturas/interfaz/portada.jpg)
+
+El menú principal, con la mani detrás.
+
+## Elegir misión
+
+![Lista de misiones con La víspera abierta y las demás cerradas](../../capturas/interfaz/misiones.jpg)
+
+Cada misión se abre al completar la anterior.
+
+## Elegir en primera persona
+
+![Mónica elegida, con contorno dorado y el botón de hablar](../../capturas/interfaz/primera-persona.jpg)
+
+La calle con los ojos de quien se maneja. Lo que no está al alcance queda oscurecido.
+
+## Tu grupo en primera persona
+
+![Celia elegida entre la batucada, con los botones de hablar, manejar y DNI](../../capturas/interfaz/primera-persona-grupo.jpg)
+
+Con la gente de tu grupo salen también «Manejar» y «DNI».
+
+## La gente te mira
+
+![La batucada entera de frente, mirando a quien se maneja](../../capturas/interfaz/primera-persona-miran.jpg)
+
+Al entrar, el tiempo se para y todo el mundo se gira hacia ti.
+
+## Hablar en primera persona
+
+![Mónica de frente, con el diálogo en la parte de arriba](../../capturas/interfaz/primera-persona-hablando.jpg)
+
+La mani sigue mientras se habla. Solo te mira la persona con quien hablas.
+
+## Dar algo en primera persona
+
+![Unos panfletos arrastrados hasta Celia, con el letrero «Dárselo a Celia»](../../capturas/interfaz/primera-persona-dar.jpg)
+
+Lo que se lleva está en la tarjeta de la izquierda.
+
+## Paneo al cambiar de persona
+
+![Seis momentos del paneo: la cámara sube, gira sobre la mani y baja a los ojos de Celia](../../capturas/interfaz/primera-persona-paneo.jpg)
+
+De Bruno a Celia. Al acabar, Celia mira a Bruno.
 
 ## Relacionado
 

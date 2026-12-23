@@ -54,5 +54,27 @@ Las decisiones de Santiago, que van en [Decisiones](../../vision/decisiones.md).
 | [Muros y carteles reales en la ciudad](2026-12-22-2302-muros-y-carteles-reales-en-la-ciudad.md) | Quince imágenes libres, reducidas a 63 KB, entran como recortes en las casas | hecho |
 | [Primera mani de cuatro gatos](2026-12-22-2303-primera-mani-de-cuatro-gatos.md) | Capturas de la primera partida, con diez personas y los controles presentados de uno en uno, y del comienzo de las misiones siguientes. | hecho |
 | [Madrid y Barcelona](2026-12-22-2306-madrid-y-barcelona.md) | Dos ciudades más para marcar rutas reales, y desvíos propuestos que no vuelven sobre sus pasos. | hecho |
+| [Parpadeo y colores de la cara](2026-12-22-2344-parpadeo-y-colores-de-la-cara.md) | Los ojos parpadean, y ojos, labios y papeles pasan a tener muchos más colores. | hecho |
+| [Silueta, indicador y pancarta sujeta](2026-12-22-2346-silueta-indicador-y-pancarta-sujeta.md) | Se ve siempre a quien se lleva y la pancarta de cabeza deja de flotar. | hecho |
+| [El recorrido de ciudad en las primeras misiones](2026-12-22-2347-el-recorrido-de-ciudad-en-las-primeras-misiones.md) | Cada misión sigue calles reales con nombres de San Telmo, y el plano se ve desde Cuatro gatos. | hecho |
+| [Mirar alrededor en primera persona](2026-12-22-2348-mirar-alrededor-en-primera-persona.md) | La vista para elegir con quién hablar y la prueba de jugar todo el rato en primera persona. | hecho |
+| [Conversaciones con respuestas](2026-12-22-2350-conversaciones-con-respuestas.md) | La ventana de diálogo separa lo que se dice de lo que se cuenta y deja elegir qué contestar. | hecho |
+| [El editor alrededor del mapa](2026-12-22-2351-el-editor-alrededor-del-mapa.md) | El mapa de la ciudad pasa a ser el centro del editor, con la mani dibujada encima, la calle debajo y una sola ficha a la vez. | hecho |
+| [Paneles, DNI y cambio de persona](2026-12-22-2351-paneles-dni-y-cambio-de-persona.md) | El DNI y la ficha en un panel, el objetivo que destaca y el aviso de a quién se maneja. | hecho |
+| [Cantar ante la Casa de la Vila](2026-12-22-2352-cantar-ante-la-casa-de-la-vila.md) | La primera mani tras jugarla Santiago: grupo de dos, pancarta sujeta por dos personas y final cantando. | hecho |
+| [Asambleas entre manis](2026-12-22-2354-asambleas-entre-manis.md) | Los escenarios, la gente sentada y la pantalla que cuenta los días entre dos manis. | hecho |
+| [Las calles se parecen a las de verdad](2026-12-23-0007-las-calles-se-parecen-a-las-de-verdad.md) | Gemini describe cada calle a partir de datos y fotos libres, y las casas, los tonos y las tiendas salen de ahí. | hecho |
+| [Hablar en primera persona con la mani en marcha](2026-12-23-0815-hablar-en-primera-persona-con-la-mani-en-marcha.md) | La gente te mira al entrar y, al hablar, se sigue en primera persona mientras la mani continúa. | hecho |
+| [Decisiones de la asamblea](2026-12-23-0816-decisiones-de-la-asamblea.md) | Las cuatro respuestas, el sello con el acierto y la pizarra con lo decidido. | hecho |
+| [Conversar sin parar la mani](2026-12-23-0818-conversar-sin-parar-la-mani.md) | El diálogo sube a la parte alta, con las dos caras, y la calle sigue viva debajo. | hecho |
+| [La plaza y los tres cánticos](2026-12-23-0825-la-plaza-y-los-tres-canticos.md) | Capturas del tutorial con la parada en la plaza, el círculo alrededor de Mónica y gente en la acera. | hecho |
+| [Dar objetos y cambiar de persona en primera persona](2026-12-23-0841-dar-objetos-y-cambiar-de-persona-en-primera-persona.md) | El inventario a mano en la vista y el paneo de cámara al pasar de una persona a otra. | hecho |
+| [Grabar un cántico en el editor](2026-12-23-0849-grabar-un-cantico-en-el-editor.md) | La ficha donde se graba la voz y se escucha con poca, mucha y toda la gente, en ordenador y en móvil. | hecho |
+| [La progresión hasta conseguirlo](2026-12-23-0915-la-progresion-hasta-conseguirlo.md) | Capturas de las cinco manis por la imprenta, de diez a cien personas, con la portada final. | hecho |
+| [El desalojo](2026-12-23-1535-el-desalojo.md) | La primera misión de disturbios: cargas ante la imprenta, banco, salida y portada, en ordenador y en móvil. | hecho |
+| [Contenedores y vallas de obra](2026-12-23-1620-contenedores-y-vallas-de-obra.md) | Capturas de rebuscar en un contenedor, empujarlo, hacer una barricada con vallas y quemarla. | hecho |
+| [Barra de cinco botones](2026-12-23-1710-barra-de-cinco-botones.md) | La barra de abajo con «Pedir», lo fijado y lo último que se ha hecho, e «Interactuar» al pinchar en alguien o en algo. | hecho |
+| [Familias sin corona](2026-12-23-1942-familias-sin-corona.md) | Se quita la corona de papel que llevaban algunas personas de las familias. | hecho |
+| [Juguetes y niños a hombros](2026-12-23-2207-juguetes-y-ninos-a-hombros.md) | Las familias llevan molinillos, ositos y globos, y algunos adultos van con una criatura a hombros. | hecho |
 
 <!-- arbol:fin -->

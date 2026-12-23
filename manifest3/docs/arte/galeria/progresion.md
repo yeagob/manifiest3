@@ -2,7 +2,7 @@
 titulo: Capturas de la progresión
 resumen: La primera mani de diez personas paso a paso y el comienzo de las siguientes en móvil.
 estado: hecho
-actualizado: 2026-12-22
+actualizado: 2026-12-23
 codigo: []
 skills: []
 ---
@@ -15,6 +15,7 @@ Estás en: [Documentación de Manifiest](../../INDICE.md) › [Arte](../INDICE.m
 **Contenido**
 
 - [Cuatro gatos](#cuatro-gatos)
+- [De La víspera a conseguirlo](#de-la-víspera-a-conseguirlo)
 - [Lista de misiones](#lista-de-misiones)
 - [En móvil](#en-móvil)
 - [Relacionado](#relacionado)
@@ -27,21 +28,51 @@ Estás en: [Documentación de Manifiest](../../INDICE.md) › [Arte](../INDICE.m
 
 Al empezar solo hay un objetivo, la tarjeta de Eli y una flecha.
 
+![La etiqueta de Mónica con el botón Manejar a Mónica resaltado](../../capturas/progresion/llevar.jpg)
+
+Mónica es de tu grupo y se la puede llevar. El botón que toca se resalta en amarillo.
+
 ![El panel de pedir con un único botón](../../capturas/progresion/pedir.jpg)
 
 «Pedir» se abre con «¡Vamos!» y nada más.
 
-![La etiqueta de Carmen con el botón Llevar resaltado](../../capturas/progresion/llevar.jpg)
+![Mónica camina con la mani y dos personas sujetan la pancarta](../../capturas/progresion/llegar.jpg)
 
-El botón que toca se resalta en amarillo.
+La mani anda y quien se maneja va con ella.
 
-![Carmen baila ante la Casa de la Vila vacía](../../capturas/progresion/bailar.jpg)
+![El objetivo pide parar la mani en la plaza](../../capturas/progresion/parar.jpg)
 
-En la plaza no espera nadie.
+La mani no se para sola: hay que pedirlo.
+
+![El panel de pedir con un cántico hecho y dos por hacer](../../capturas/progresion/cantar.jpg)
+
+En la plaza se eligen los tres cánticos.
+
+![El grupo canta en círculo alrededor de Mónica](../../capturas/progresion/cancion.jpg)
+
+Todos rodean a Mónica. Al acabar el tercero, la misión termina.
 
 ![Cierre de la primera mani](../../capturas/progresion/final.jpg)
 
 El cierre lleva a La víspera.
+
+## De La víspera a conseguirlo
+
+![Diecisiete personas en el solar, con Eli y su megáfono](../../capturas/progresion/vispera.jpg)
+
+La segunda mani es solo un poco más grande.
+
+![Mónica junto a la acera con el botón de repartir panfletos](../../capturas/progresion/vispera-panfletos.jpg)
+
+Mónica lleva los panfletos.
+
+![El panel de pedir mientras se maneja a quien lleva el megáfono](../../capturas/progresion/vispera-megafono.jpg)
+
+El cántico se pide con el megáfono.
+
+![Portada de La Voz del Barrio con el titular La imprenta no se cierra](../../capturas/progresion/conseguido.jpg)
+
+La quinta mani termina consiguiéndolo.
 
 ## Lista de misiones
 
@@ -61,7 +92,7 @@ Aparecen los objetos de cada persona.
 
 ![El compás en vertical con el mapa resaltado](../../capturas/progresion/movil-compas.jpg)
 
-Aparece el mapa.
+El objetivo pide usar el mapa.
 
 ![La fila azul en vertical](../../capturas/progresion/movil-cordon.jpg)
 

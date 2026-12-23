@@ -5,10 +5,10 @@ import {chantsOf} from './gritos.js';
 import {walkTo} from './policia.js';
 import {COMMON,who} from './gente.js';
 import {caracter} from './caracter.js';
-import {rnd,clamp,gap,get,lead,block,column,mid,able,holds,grupo,dar,queda,gastar,bump,say,pick} from './nucleo.js';
+import {rnd,clamp,gap,get,lead,block,column,mid,able,holds,grupo,dar,queda,gastar,bump,say,pick,haySon} from './nucleo.js';
 const FACHADA=1.1,ALCANCE=24;
 export const A_LA_VEZ=4;
-const puestos=s=>s.asientos||[{ctrl:s.ctrl,eye:s.eye,talk:s.talk}];
+const puestos=s=>s.asientos||[{ctrl:s.ctrl,eye:s.eye,talk:s.talk||s.charla}];
 export function autonomo(s,id,llevados=s.asientos?.flatMap(a=>a.foco||[])){
   const l=llevados||LEVELS[s.level].foco;return l?!l.includes(id):id!==lead(s)?.b;
 }
@@ -36,7 +36,7 @@ export const DE_PANDILLA=[
     hacer(s,p){if(!libre(s,p.x,.7))return;gastar(s,p,'cartel');marca(s,{k:'cartel',x:p.x,n:Math.floor(rnd(s)*4)});}},
   {id:'pintada',tipos:['tapados','instituto'],peso:3,gusto:c=>c.arrojo+c.compromiso,espera:20,pose:'paint',dur:1.4,sitio:(s,p)=>[p.x,FACHADA],puede:(s,p)=>!p.kid&&holds(p,'spray')&&libre(s,p.x,1.1),
     hacer(s,p){if(!libre(s,p.x,1.1))return;gastar(s,p,'spray');marca(s,{k:'pintada',x:p.x,n:Math.floor(rnd(s)*6)});}},
-  {id:'bailar',tipos:[],peso:1,suave:true,gusto:c=>c.juego*2,espera:18,pose:'dance',dur:7,puede:(s,p)=>s.tension<60&&puestos(s).every(a=>{const q=get(s,a.ctrl);return !q||gap(p,q)>5;})},
+  {id:'bailar',tipos:[],peso:1,suave:true,gusto:c=>c.juego*2,espera:18,pose:'dance',dur:7,puede:(s,p)=>s.tension<60&&haySon(s,p)&&puestos(s).every(a=>{const q=get(s,a.ctrl);return !q||gap(p,q)>5;})},
   {id:'retratar',tipos:[],peso:1,suave:true,gusto:c=>c.expresivo*2,espera:9,pose:'record',dur:1.8,puede:(s,p)=>!p.kid&&(holds(p,'movil')||holds(p,'camara'))},
   {id:'charlar',tipos:[],peso:1,suave:true,gusto:c=>c.sociable*2,espera:7,pose:'talk',dur:4,puede:(s,p)=>{const m=who(p.id).mate,q=m&&get(s,m);return !!q&&able(q)&&gap(p,q)<2.4;}},
   {id:'dar',tipos:[],peso:2,gusto:c=>c.cuidado*2,espera:20,pose:'talk',dur:.8,puede:(s,p)=>!!receptor(s,p),
@@ -62,7 +62,7 @@ function sigueBloque(s,a,dt){
 }
 const manejadas=s=>puestos(s).flatMap(a=>{const p=get(s,a.ctrl);return p?grupo(p):[];});
 const hablando=(s,id)=>puestos(s).some(a=>a.talk?.id===id);
-const disponible=(s,p,g)=>p.role==='mani'&&able(p)&&p.ord==='fila'&&!p.stay&&!p.act&&!p.pose&&!g.includes(p.id)&&p.id!==s.live&&!hablando(s,p.id)&&p.id!==s.infil?.id&&!s.companeros?.ids.includes(p.id)&&puestos(s).some(a=>Math.abs(p.x-a.eye)<ALCANCE);
+const disponible=(s,p,g)=>p.role==='mani'&&able(p)&&p.ord==='fila'&&!p.stay&&!p.act&&!p.pose&&!g.includes(p.id)&&p.id!==s.live&&!s.porta?.includes(p.id)&&!hablando(s,p.id)&&p.id!==s.infil?.id&&!s.companeros?.ids.includes(p.id)&&puestos(s).some(a=>Math.abs(p.x-a.eye)<ALCANCE);
 function decidePandilla(s,a){
   const g=manejadas(s);
   for(let i=0;i<10;i++){

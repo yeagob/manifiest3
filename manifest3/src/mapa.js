@@ -1,9 +1,9 @@
 import {LEVELS} from './levels.js';
 import {TIPOS} from './vestuario.js';
 import {RUTAS,optOf,deviated} from './rutas.js';
-import {lead,block,column,total,nameOf,kindOf,clamp} from './nucleo.js';
+import {lead,block,column,total,nameOf,kindOf,clamp,meta} from './nucleo.js';
 import {goalNow} from './sim.js';
-import {planoSvg} from './plano.js';
+import {planoSvg,bandera} from './plano.js';
 import {MAPAS,listaCiudades} from './ciudades.js';
 export const colorDe=k=>({cabeza:'#b7392f',batucada:'#e3b75c',familias:'#7fa08a',vecindario:'#8a7a98',artistas:'#a45a92',sindicato:'#d8803a',instituto:'#5fa89f',tapados:'#3f4448',seguidores:'#86a8c8',cola:'#9fb3a4'})[k]||TIPOS[k]?.pal[0]||'#8a7a98';
 export function extremos(s){const l=column(s),a=lead(s),t=l[l.length-1];let x0=t.x-t.len,x1=l[0].x;if(a){x0=Math.min(x0,a.x);x1=Math.max(x1,a.x);}const m=(x1-x0)*.015+1;return [x0-m,x1+m];}
@@ -37,23 +37,31 @@ export function rutaSvg(s,W,H,letras=true){
     if(letras){const y=lane(g,o);const medio=(X(g.x)+X(Math.min(g.to,L)))/2,largo=o.name.length*f*.29+2;texto+='<text x="'+clamp(medio,largo,W-largo).toFixed(1)+'" y="'+(y<Y?y-9:y>Y||W<460&&i%2?y+f+7:y-9)+'" font-size="'+f+'" class="'+(elegida?'fuerte':'')+'">'+o.name+'</text>';if(o.goal)texto+='<circle class="'+(s.prize[o.id]?'hecho':'meta')+'" cx="'+(X(g.x)+X(g.to))/2+'" cy="'+y+'" r="5"/>';}
   }));
   R.forEach((g,i)=>{if(!s.route[i]||head<g.x)return;const o=g.opts.find(q=>q.id===s.route[i]),a=X(g.x),b=X(Math.min(g.to,L)),t=clamp((head-g.x)/(Math.min(g.to,L)-g.x),0,1);roja+='<clipPath id="r'+W+'_'+i+'"><rect x="'+a+'" y="0" width="'+((b-a)*t).toFixed(1)+'" height="'+H+'"/></clipPath><g clip-path="url(#r'+W+'_'+i+')">'+linea(via(g,o),'seguida')+'</g>';});
-  const i=R.findIndex(g=>head<g.to),g=R[i<0?R.length-1:i],o=g.opts.find(q=>q.id===s.route[R.indexOf(g)])||g.opts.find(q=>q.ok),hx=X(clamp(head,0,L)),hy=head>g.x+(g.to-g.x)*.1&&head<g.to-(g.to-g.x)*.1?lane(g,o):Y,co=LEVELS[s.level].cordon;
-  return '<svg class="ruta esquema" viewBox="0 0 '+W+' '+H+'" width="'+W+'" height="'+H+'" role="img" aria-label="Ruta de la mani">'+base+roja+(co&&!s.open?'<path class="cordon" d="M'+X(co)+' '+(Y-13)+'V'+(Y+13)+'"/>':'')+texto+'<path class="cabeza" d="M'+hx+' '+(hy-9)+'l9 9-9 9-9-9Z"/></svg>';
+  const i=R.findIndex(g=>head<g.to),g=R[i<0?R.length-1:i],o=g.opts.find(q=>q.id===s.route[R.indexOf(g)])||g.opts.find(q=>q.ok),hx=X(clamp(head,0,L)),hy=head>g.x+(g.to-g.x)*.1&&head<g.to-(g.to-g.x)*.1?lane(g,o):Y,co=LEVELS[s.level].cordon,fin=meta(s);
+  return '<svg class="ruta esquema" viewBox="0 0 '+W+' '+H+'" width="'+W+'" height="'+H+'" role="img" aria-label="Ruta de la mani">'+base+linea('M'+X(fin.x)+' '+Y+'H'+X(fin.to),'parada')+roja+(co&&!s.open?'<path class="cordon" d="M'+X(co)+' '+(Y-13)+'V'+(Y+13)+'"/>':'')+texto+bandera((X(fin.x)+X(fin.to))/2,Y,letras?.9:.62,{izquierda:true})+'<path class="cabeza" d="M'+hx+' '+(hy-9)+'l9 9-9 9-9-9Z"/></svg>';
 }
 const ciudadDe=s=>LEVELS[s.level].ciudad||MAPAS[s.level]?.ciudad||listaCiudades()[0].id;
 export const tienePlano=s=>RUTAS[s.level].every(g=>g.opts.some(o=>o.via));
 let planoDe='',plano='';
 export function rutaDibujada(s,W,H,letras,altoLinea){
   if(!tienePlano(s))return rutaSvg(s,W,altoLinea,letras);const x=Math.round(block(s,'cabeza').x),k=[s.level,s.seed,s.route,Object.keys(s.prize),x,W,H,letras].join('|');
-  if(k!==planoDe){planoDe=k;plano=planoSvg(RUTAS[s.level],{ciudad:ciudadDe(s),eleccion:s.route,x,premios:s.prize,W,H,letras});}return plano;
+  if(k!==planoDe){planoDe=k;plano=planoSvg(RUTAS[s.level],{ciudad:ciudadDe(s),eleccion:s.route,x,premios:s.prize,W,H,letras,fin:{...meta(s),rotulo:LEVELS[s.level].parar?'PARAD AQUÍ':'FINAL'}});}return plano;
 }
+export function queda(s){
+  if(s.desalojo)return {k:'',t:'En la imprenta'};
+  const m=meta(s),para=!!LEVELS[s.level].parar,quieta=block(s,'cabeza').st!=='anda',n=q=>Math.ceil(q)+' m';
+  if(m.pasada)return para?{k:'mal',t:'Os habéis pasado'}:{k:'ya',t:'Habéis llegado'};
+  if(m.dentro)return para&&!quieta?{k:'ya',t:'¡Parad ya! '+n(m.to-block(s,'cabeza').x)}:{k:'ya',t:'Habéis llegado'};
+  return {k:m.faltan<=AVISO&&para?'cerca':'',t:'Faltan '+n(m.faltan)};
+}
+export const AVISO=25;
 const MEDIDAS=['Tensión','Ambiente','Barrio','Repercusión'];
 export function mapaGrande(s,W,elegido){
   const b=elegido&&block(s,elegido),l=column(s),R=RUTAS[s.level],now=optOf(s,s.seg),n=R.findIndex((g,i)=>!s.route[i]),varios=R.some(g=>g.opts.length>1),g=goalNow(s);
   const salto=(id,t)=>'<button data-a="saltar:'+id+'">'+t+'</button>',yo=lead(s),cuerpo=l[Math.floor(l.length/2)],cola=l[l.length-1];
   return {
     ruta:rutaDibujada(s,W,Math.round(Math.min(W*(W<460?.8:.5),globalThis.innerHeight*.42)),true,varios?W<460?128:150:58),
-    claves:'<span class="k seguida">La que seguís</span><span class="k acordada">Acordada</span>'+(varios?'<span class="k alterna">Alternativas</span><span class="k meta">Objetivo</span>':'')+(deviated(s)?'<b>Fuera de lo acordado</b>':''),
+    claves:'<strong class="queda-ruta '+queda(s).k+'">'+queda(s).t+'</strong><span class="k seguida">La que seguís</span><span class="k acordada">Acordada</span><span class="k final">'+(LEVELS[s.level].parar?'Donde hay que parar':'Final de la ruta')+'</span>'+(varios?'<span class="k alterna">Alternativas</span><span class="k meta">Objetivo</span>':'')+(deviated(s)?'<b>Fuera de lo acordado</b>':''),
     metas:(now.goal?'<p><b>'+now.name+'.</b> '+now.goal.text+' <i>'+(s.prize[now.id]?'Conseguido':g[0]+' de '+g[1])+'</i></p>':'')+(n>0?R[n].opts.map(o=>'<p class="luego"><b>'+o.name+(o.ok?'':' (alternativa)')+'.</b> '+(o.goal?o.goal.text:o.text)+'</p>').join(''):''),
     bloque:b&&b.on?'<div><b>'+nameOf(b)+'</b><small>'+kindOf(b).sector+' · '+b.n+' personas'+(b.chant?' · '+b.chant:b.st==='para'?' · en parada':b.st==='sienta'?' · en sentada':'')+'</small></div>'+salto(b.id,'Ir aquí'):'<div><b>'+total(s).toLocaleString('es-ES')+' personas</b><small>Elige una zona de la mani para saltar</small></div>',
     saltos:salto(l[0].id,'Cabeza')+salto(cuerpo.id,'Cuerpo')+salto(cola.id,'Cola')+'<button data-a="conmigo">'+yo.name+'</button>',

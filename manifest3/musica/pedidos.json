@@ -1,0 +1,38 @@
+{
+  "baile": {
+    "corte": {
+      "bucle": 11.529,
+      "compases": 16,
+      "bpm": 104
+    },
+    "pedido": "Create a 60-second instrumental street party track, 104 BPM exactly, in A minor. Catalan rumba meets cumbia: percussive nylon guitar strumming, hand claps, cajon, guiro, a round electric bass and a cheeky trumpet riff that repeats every four bars. It must work as a seamless loop: full groove from the very first beat, steady tempo and constant energy, no intro, no breakdown, no fade out and no ending. Instrumental only, no vocals."
+  },
+  "tinta": {
+    "titulo": "Tinta en las manos",
+    "cinta": true,
+    "pedido": "Create a short cumbia song, 98 BPM, in E minor. Accordion, guiro, congas, round electric bass, nylon guitar. A warm, slightly husky woman sings the verses and a small group of neighbours answers in the chorus. Danceable, proud and tender. Start directly with the groove, no long intro. The whole song lasts about 70 seconds and has a clear, final ending. Handmade, warm, played by neighbours at a street party, recorded live. Original song, sing exactly these lyrics in Spanish from Spain, clearly pronounced:\n\n[Verse]\nMi abuela juntaba letras\na la luz de una bombilla,\ny en la calle de la imprenta\namanece todavía.\n\n[Chorus]\nTinta en las manos,\ntinta en la piel,\nlo que escribe el barrio\nno lo borran en papel.\nTinta en las manos,\ntinta en la voz,\nsi apagan la máquina\nla encendemos tú y yo.\n\n[Outro]\nLa encendemos tú y yo."
+  },
+  "pijama": {
+    "titulo": "En pijama a la calle",
+    "cinta": true,
+    "pedido": "Create a short, fast and joyful ska song, 160 BPM, in G major. Offbeat electric guitar, walking bass, tight drums, trumpet and trombone riffs. A cheeky young man sings and a mixed gang of friends shouts the chorus with him. Sunny, funny and irresistible. Start directly with the groove, no long intro. The whole song lasts about 70 seconds and has a clear, final ending. Handmade, warm, played by neighbours at a street party, recorded live. Original song, sing exactly these lyrics in Spanish from Spain, clearly pronounced:\n\n[Verse]\nLa señora del tercero\nha dejado el sofá,\ntrae la olla de los caldos\ny una cuchara de palo detrás.\n\n[Chorus]\n¡En pijama a la calle!\nQue no hay tiempo de peinarse.\n¡En pijama a la calle!\nCon la olla y con el traje.\n\n[Verse]\nEl portero lleva el bombo,\nel cartero va al compás,\ny el perro de la farmacia\nladra en clave de fa.\n\n[Chorus]\n¡En pijama a la calle!\nQue no hay tiempo de peinarse.\n¡En pijama a la calle!\nCon la olla y con el traje."
+  },
+  "despacio": {
+    "titulo": "Despacio y juntas",
+    "cinta": true,
+    "pedido": "Create a short soulful reggae song, 76 BPM, in A minor moving to C major. Warm organ, deep bass, rimshot drums, clean guitar on the offbeat, melodica. Two women sing in close conversation, one low and one bright, and more voices join at the end. Calm, brave and hopeful. Start directly with the groove, no long intro. The whole song lasts about 70 seconds and has a clear, final ending. Handmade, warm, played by neighbours at a street party, recorded live. Original song, sing exactly these lyrics in Spanish from Spain, clearly pronounced:\n\n[Verse]\nNo corras, que nadie sobra,\nque hay quien viene con la silla,\nquien lleva al niño dormido,\nquien se cansa y no lo diría.\n\n[Chorus]\nDespacio y juntas,\nque así se llega,\nque la calle es larga\ny la noche es nuestra.\nDespacio y juntas,\nsin soltar la mano,\nque si alguien se queda\nnos quedamos."
+  },
+  "verbena": {
+    "titulo": "Verbena",
+    "cinta": true,
+    "pedido": "Create a short instrumental funk and afrobeat street band track, 112 BPM, in D minor. Baritone saxophone riff, trumpets and trombones answering each other, sousaphone bass, snare, cowbell, shakers and wah guitar. Full groove from the very first beat, one short trumpet solo, hand claps from the crowd, building energy. The whole track lasts about 70 seconds and has a clear, final ending on a unison hit. Handmade, sweaty, recorded live in the street. Instrumental only, no vocals."
+  },
+  "portada": {
+    "corte": {
+      "bucle": 0.708,
+      "compases": 20,
+      "bpm": 84
+    },
+    "pedido": "Create a 60-second instrumental theme for the title screen of a video game about a neighbourhood that goes out to protest because its last printing house is closing. 84 BPM exactly, in D minor with moments of F major. A small street band: accordion, clarinet, plucked upright bass, brushed snare and a soft mechanical rhythm that sounds like an old printing press. Melancholic but stubborn and hopeful, intimate, handmade, a little crooked. Steady tempo, it should be able to loop, no big climax and no fade out. Instrumental only, no vocals."
+  }
+}

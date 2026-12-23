@@ -1,6 +1,7 @@
 import {who} from './gente.js';
 import {LEVELS} from './levels.js';
 import {asunto,fotoDePortada,firma} from './prensa.js';
+import {cronica} from './desalojo.js';
 import {pieDeFoto} from './movil.js';
 const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
 const boton=(a,t,css='')=>'<button data-a="'+a+'" class="'+css+'"><b>'+t+'</b></button>';
@@ -12,16 +13,17 @@ const FIN={
   aguanta:['El barrio aguanta','La marcha llegó hasta la plaza. No hay respuesta oficial, pero esta mañana había más gente que ayer ante la imprenta.'],
   negro:['Una plaza a oscuras','La marcha acabó antes de que se la escuchara. En los portales se pregunta por quienes no han vuelto.'],
   disuelta:['La calle se vacía','La marcha se deshizo antes de tiempo. Quedan pancartas apoyadas en una pared y un número de teléfono.'],
+  conseguido:['La imprenta no se cierra','El cordón se abrió y el sindicato entró en la plaza con su camión. A las ocho de la tarde, el pleno retiró el cierre de la imprenta. Las máquinas vuelven a girar.'],
   vispera:['Una luz en el Ministerio','Eran pocas personas y se las oyó desde la otra acera. Mañana vuelven a salir, y dicen que serán más.']
 };
-const MISION={gatos:'Diez personas hicieron el recorrido entero. No las esperaba nadie.',papel:'El mercado ha amanecido cubierto de carteles. Quien iba a por fruta se quedó a leer.',compas:'La mani llevó un solo pulso de la primera fila a la última. Lo puso la Batucada La Rotativa.',leccion:'La clase se dio en mitad de la calle. El instituto entero bajó a escucharla.',corro:'Un alcalde de cartón dio explicaciones ante la sede de Solaria. El de verdad no ha hecho declaraciones.',cuidar:'Nadie se quedó atrás. La cola llegó a la vez que la cabeza, con las criaturas despiertas.',directo:'Hubo quien vio la marcha en una pantalla, se puso los zapatos y llegó a tiempo.',tapadas:'La cola de la marcha llegó entera. Alguien que preguntaba demasiado se fue antes de tiempo.',cordon:'El sindicato entró en la plaza con su camión y su altavoz. El cordón ya no estaba.'};
+const MISION={gatos:'Salieron diez personas y llegaron hasta la plaza de la Vila. No las esperaba nadie.',papel:'El mercado se cubrió de carteles. Quien iba a por fruta se quedó a leer por qué cierran la imprenta.',compas:'La mani llevó un solo pulso de la primera fila a la última. Lo puso la Batucada La Rotativa.',leccion:'La clase se dio en mitad de la calle. El instituto entero bajó a escucharla.',corro:'Un alcalde de cartón dio explicaciones ante la sede de Solaria. El de verdad no ha hecho declaraciones.',cuidar:'Nadie se quedó atrás. La cola llegó a la vez que la cabeza, con las criaturas despiertas.',directo:'Hubo quien vio la marcha en una pantalla, se puso los zapatos y llegó a tiempo.',tapadas:'La cola de la marcha llegó entera. Alguien que preguntaba demasiado se fue antes de tiempo.'};
 export function titular(s){
-  const e=s.ended,f=fotoDePortada(s);if(e.kind==='negro'||e.kind==='disuelta'||!f)return (FIN[e.kind]||['San Telmo sale a la calle'])[0];return asunto(f.k).titular;
+  const e=s.ended,f=fotoDePortada(s);if(s.desalojo&&e.kind!=='disuelta')return cronica(s).titular;if(['negro','disuelta','conseguido'].includes(e.kind)||!f)return (FIN[e.kind]||['San Telmo sale a la calle'])[0];return asunto(f.k).titular;
 }
 const plural=(n,u,v)=>n>1?n+' '+v:u;
 function cuerpo(s){
   const e=s.ended,t=s.stats,como={palabra:'El cordón se abrió tras una conversación.',flor:'El cordón se abrió por una flor. En comisaría nadie ha querido comentarlo.',sentada:'Una sentada abrió el cordón sin un solo empujón.',fuerza:'El cordón se rompió a empujones y el ambiente no volvió a ser el mismo.'}[s.flags.opened];
-  return [e.kind==='mision'?MISION[s.level]||'La marcha cumplió lo que se había propuesto y siguió andando.':(FIN[e.kind]||FIN.aguanta)[1],como,
+  const suya=s.desalojo&&e.kind!=='disuelta'?cronica(s).texto:null;return [...(suya||[e.kind==='mision'?MISION[s.level]||'La marcha cumplió lo que se había propuesto y siguió andando.':(FIN[e.kind]||FIN.aguanta)[1]]),como,
     t.joined>0?plural(t.joined,'Una persona se sumó','personas se sumaron')+' por el camino.':'',
     t.honks>1?t.honks+' coches pitaron con la mani.':'',t.walls?(t.walls>1?t.walls+' murales nuevos amanecen':'Un mural nuevo amanece')+' en el barrio.':'',
     t.burned?'También hay que lamentar '+plural(t.burned,'un incendio','incendios')+'. Parte del vecindario ha retirado su apoyo.':'',
@@ -38,5 +40,5 @@ export function portada(s,img,botones=''){
   const e=s.ended,t=s.stats,f=fotoDePortada(s),src=f?img(s,f.n):'',nombres=f?f.nombres.filter(i=>i!==f.by):[];
   const pie=f?pieDeFoto(f)+(nombres.length?' En la imagen, '+lista(nombres)+'.':''):'';
   return '<div class="pr-diario"><div class="pr-cabecera">La Voz del Barrio</div><div class="pr-fecha"><span>San Telmo</span><span>'+esc(LEVELS[s.level].name)+'</span><span>Edición de mañana</span></div><h2>'+esc(titular(s))+'</h2>'+(src?'<figure><img src="'+src+'" alt="'+esc(f.cap)+'"><figcaption>'+esc(pie)+'</figcaption></figure>':'')+
-    '<div class="pr-columnas">'+cuerpo(s).map(q=>'<p>'+esc(q)+'</p>').join('')+'</div><div class="pr-cifras">'+[[e.standing,'en pie al final'],[t.joined,'se sumaron'],[t.faced.length,'miedos afrontados'],[t.left.length,'se fueron'],[t.hurt.length,'heridas'],[t.arrested.length,'detenciones'],[e.score,'puntos']].map(([n,q])=>'<span><b>'+n+'</b>'+q+'</span>').join('')+'</div></div><div class="choices row">'+(botones||boton('next','Seguir')+boton('menu','Volver a la portada del juego','alt'))+'</div>';
+    '<div class="pr-columnas">'+cuerpo(s).map(q=>'<p>'+esc(q)+'</p>').join('')+'</div><div class="pr-cifras">'+[...(s.desalojo&&e.kind!=='disuelta'?cronica(s).cifras:[[e.standing,'en pie al final']]),[t.joined,'se sumaron'],[t.faced.length,'miedos afrontados'],[t.left.length,'se fueron'],[t.hurt.length,'heridas'],[t.arrested.length,'detenciones'],[e.score,'puntos']].map(([n,q])=>'<span><b>'+n+'</b>'+q+'</span>').join('')+'</div></div><div class="choices row">'+(botones||boton('next','Seguir')+boton('menu','Volver a la portada del juego','alt'))+'</div>';
 }

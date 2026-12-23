@@ -32,10 +32,10 @@ const PRUEBAS={
   },
   async dni(p,n){
     await empieza(p,'papel');const id=await en(p,"return S.people.find(p=>p.b===L().b&&p.items.includes('dni')&&p.id!==S.ctrl).id");
-    await p.ev(`qa.P.accion('dni:${id}')`);await sleep(600);await p.shot(out+'/dni-'+n+'.jpg');
+    await p.ev(`qa.P.accion('ficha:${id}')`);await sleep(600);await p.shot(out+'/dni-'+n+'.jpg');
     assert.ok(await p.ev("!!document.querySelector('.dni-doc')"),'aún no es el documento nuevo');
     await p.ev("document.querySelector('.dni-toque').click()");await sleep(900);await p.shot(out+'/dni-dorso-'+n+'.jpg');
-    await p.press('ficha:'+id);await sleep(400);assert.equal(await p.ev('qa.modal'),'ficha');return id;
+    assert.equal(await p.ev('qa.modal'),'ficha');return id;
   },
   async piedra(p,n){
     await empieza(p,'tapadas');const junto=()=>en(p,"const o=S.objects.find(o=>o.k==='escombros');pon(L(),o.x+.8,o.y+.5);const c=S.people.find(q=>q.role==='calle'&&!q.no);pon(c,o.x+2.5,o.y+.5);c.talkAt=-99;for(const q of S.people)if(q!==c&&Math.abs(q.x-o.x)<5)q.talkAt=S.time;qa.v.mira=null;");await junto();await sleep(1200);await p.shot(out+'/piedra-antes-'+n+'.jpg');
@@ -46,10 +46,10 @@ const PRUEBAS={
     for(let i=0;i<14&&!await p.ev('qa.s.infil.found');i++){
       await p.until(`qa.s.people.find(p=>p.id==='${id}').v<2.2`,6000);
       await en(p,`const q=G('${id}'),a=L();for(const o of S.people)if(o!==q&&o!==a&&Math.abs(o.x-q.x)<3)o.talkAt=S.time;q.talkAt=-99;pon(a,q.x-.4,q.y);`);await p.ev("qa.hacer('hablar')");
-      await p.until("qa.s.ev?.k==='charla'",4000);await sleep(300);const e=await p.ev("qa.s.ev.id+' '+(qa.s.infil.vistas[qa.s.infil.id]||[]).length");r.push(e);const c=+e.split(' ')[1];
+      await p.until("qa.s.charla?.k==='charla'",4000);await sleep(300);const e=await p.ev("qa.s.charla.id+' '+(qa.s.infil.vistas[qa.s.infil.id]||[]).length");r.push(e);const c=+e.split(' ')[1];
       if(c===2&&!visto){visto=true;await p.shot(out+'/infiltrado-pistas-'+n+'.jpg');}
       if(c>=3){await p.shot(out+'/infiltrado-senalar-'+n+'.jpg');await p.press('ans:2');}
-      else {await p.press('ans:'+(i%2?0:1));await sleep(250);if(await p.ev("qa.s.ev?.k==='pista'")){if(!i)await p.shot(out+'/infiltrado-fijarse-'+n+'.jpg');await p.press('ans:0');}}
+      else {await p.press('ans:'+(i%2?0:1));await sleep(250);if(await p.ev("qa.s.charla?.k==='pista'")){if(!i)await p.shot(out+'/infiltrado-fijarse-'+n+'.jpg');await p.press('ans:0');}}
       await sleep(300);
     }
     assert.ok(await p.ev('qa.s.infil.found'),'no se descubre: '+r);await sleep(700);await p.shot(out+'/infiltrado-se-va-'+n+'.jpg');return r.length+' charlas';

@@ -6,7 +6,7 @@ import {VEHICULOS} from './vehiculos.js';
 import {gigantes} from './prendas.js';
 import {OBJETOS} from './objetos.js';
 import {register,crew,who,STREET} from './gente.js';
-import {CARAS,EYES,HAIRS,combinaciones} from './cabezas.js';
+import {CARAS,EYES,MOUTHS,SHOUTS,HAIRS,combinaciones} from './cabezas.js';
 const D={};
 export const gentes=tipo=>{
   if(tipo==='policia')return Array.from({length:12},(_,i)=>'z'+i);if(tipo==='calle')return STREET.flat().slice(0,24);
@@ -37,7 +37,21 @@ function cabezas(){
 }
 function ojos(){
   const w=1600,h=900,c=canvas(w,h),g=c.getContext('2d');fondo(g,w,h,'#b9b59c');const P=atlas().piezas;
-  for(let i=0;i<EYES;i++){const x=78+(i%11)*144,y=170+Math.floor(i/11)*142,r=lienzo(g);g.save();g.translate(x-14,y);g.scale(330,330);r(P['cara'+i%CARAS],1,0,0,1,0,0,[0xf0c9a4,0xc08a63,0x8a5838,0xe0b48f,0x6e4530][i%5]);r(P['ojos'+i],1,0,0,1,0,0,0xffffff);g.restore();}return c;
+  for(let i=0;i<EYES;i++){const x=62+(i%14)*114,y=112+Math.floor(i/14)*98,r=lienzo(g);g.save();g.translate(x-8,y);g.scale(255,255);r(P['cara'+i%CARAS],1,0,0,1,0,0,[0xf0c9a4,0xc08a63,0x8a5838,0xe0b48f,0x6e4530][i%5]);r(P['ojos'+i],1,0,0,1,0,0,0xffffff);g.restore();}return c;
+}
+function bocas(){
+  const w=1600,h=900,c=canvas(w,h),g=c.getContext('2d');fondo(g,w,h,'#b9b59c');const P=atlas().piezas;
+  for(let i=0;i<MOUTHS+SHOUTS;i++){const x=70+(i%12)*131,y=150+Math.floor(i/12)*145,r=lienzo(g);g.save();g.translate(x-14,y);g.scale(330,330);r(P['cara'+i%CARAS],1,0,0,1,0,0,[0xf0c9a4,0xc08a63,0x8a5838,0xe0b48f,0x6e4530][i%5]);r(P[i<MOUTHS?'boca'+i:'grito'+(i-MOUTHS)],1,0,0,1,0,0,0xffffff);g.restore();}return c;
+}
+function parpadeo(){
+  const w=1600,h=900,c=canvas(w,h),g=c.getContext('2d');fondo(g,w,h,'#b9b59c');const ts=['vecindario','instituto','sindicato','batucada','familias','artistas','cola','tapados'];
+  const l=[];for(let k=0;l.length<42;k++){const t=ts[k%8],a=aspecto(gentes(t).filter(q=>who(q).giant===undefined)[2+Math.floor(k/8)],t);if(!a.p.some(p=>/chistera|cucurucho/.test(p.nombre)))l.push(a);}
+  l.forEach((a,i)=>{for(const z of [0,1]){const r=lienzo(g);g.save();g.translate(60+(i%14)*113,140+(Math.floor(i/14)*2+z)*146);g.scale(215,215);a.p.forEach((p,n)=>z&&a.c[n]?r(a.c[n].p,1,0,0,1,0,0,a.c[n].t):r(p,1,0,0,1,0,0,a.t[n]));g.restore();}});return c;
+}
+function criaturas(){
+  const w=1600,h=900,c=canvas(w,h),g=c.getContext('2d');fondo(g,w,h,'#c9b98d',560);const l=gentes('familias').filter(i=>who(i).giant===undefined),a=l.map(i=>[i,aspecto(i,'familias')]),con=f=>a.filter(([,q])=>f(q)).map(q=>q[0]),sube=con(q=>q.hombros),kid=j=>con(q=>q.juguete===j&&q.cabeza>1),ad=j=>con(q=>q.juguete===j&&q.cabeza===1);
+  [ad('globo')[0],kid('globo')[0],sube[0],kid('molinillo')[2],sube[1],kid('peluche')[2],ad('molinillo')[0],kid('globo')[1],sube[5]].filter(Boolean).forEach((id,i)=>persona(g,id,'familias',110+i*172,520,150,{walk:i*1.3,v:1.4,t:i,aire:i}));
+  [[sube[0],{walk:1,v:1.3}],[kid('molinillo')[0],{}],[sube[1],{pose:'chant',t:.4}],[kid('peluche')[0],{walk:2,v:1.3}],[sube[1],{vista:'frente'}],[kid('peluche')[1]||kid('molinillo')[1],{vista:'frente'}],[sube[0],{vista:'espalda'}]].forEach(([id,o],i)=>id&&persona(g,id,'familias',130+i*222,870,205,{...o,aire:i}));return c;
 }
 function vehs(){
   const w=1600,h=900,c=canvas(w,h),g=c.getContext('2d');fondo(g,w,h,'#a9ad9c',430);
@@ -74,7 +88,7 @@ function mani(){
   l.forEach(([id,t,x,y,r],i)=>{const m=MUESTRA[t][i%4],gi=who(id).giant!==undefined;persona(g,id,t,x,y,78+r*7,i%3?{walk:i,v:1.3,t:i}:est(m,i));});return c;
 }
 function hoja(p){const T=atlas(),c=canvas(2048,2048),g=c.getContext('2d');g.fillStyle='#8a8f8a';g.fillRect(0,0,2048,2048);g.drawImage(T.paginas[p],0,0);return c;}
-const LISTA={...Object.fromEntries(Object.keys(TIPOS).map(t=>[t,()=>tipo(t)])),cabezas,vehiculos:vehs,gigantes:gig,objetos:objs,mani,ojos,retratos,frente:()=>vuelta('frente'),espalda:()=>vuelta('espalda'),'cabezas-vistas':cabezasV,selfie,'atlas-0':()=>hoja(0),'atlas-1':()=>hoja(1)};
+const LISTA={...Object.fromEntries(Object.keys(TIPOS).map(t=>[t,()=>tipo(t)])),cabezas,vehiculos:vehs,gigantes:gig,objetos:objs,mani,criaturas,ojos,bocas,parpadeo,retratos,frente:()=>vuelta('frente'),espalda:()=>vuelta('espalda'),'cabezas-vistas':cabezasV,selfie,'atlas-0':()=>hoja(0),'atlas-1':()=>hoja(1)};
 let ms=0;
 export const nombres=()=>{if(!ms){const t=performance.now();atlas(128);ms=performance.now()-t;}return Object.keys(LISTA);};
 export const medida=()=>{const T=atlas(),l=lienzo(canvas(9,9).getContext('2d'));let n=0,n1=0;const a=aspecto(gentes('instituto')[3],'instituto');figura(()=>n++,a,{});figura(()=>n1++,a,{},1);const q=Array.from({length:600},(_,i)=>aspecto(gentes('vecindario')[i%40],'vecindario')),t=performance.now();let z=0;for(let r=0;r<20;r++)for(const p of q)figura(()=>{z++;},p,{walk:r,v:1,t:r});return {atlasMs:Math.round(ms),piezas:T.lista.length,alto:T.paginas.map(p=>Math.round(p.usado)),piezasPorPersona:[n,n1],msPor600:+((performance.now()-t)/20).toFixed(2),cabezas:combinaciones()};};

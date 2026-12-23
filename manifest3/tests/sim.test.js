@@ -42,16 +42,16 @@ test('gritar desde la cabeza mueve toda la mani y pararla la detiene',()=>{
   const h=G.headOf(s,block(s,'cabeza'));if(h.id!==s.ctrl)ordenar(s,'controlar',h.id);ordenar(s,'grito','parad');run(s,3);const y=block(s,'cabeza').x;run(s,3);assert(Math.abs(block(s,'cabeza').x-y)<.3);
 });
 test('quien lleva un grupo puede pedirle que le siga y que vuelva',()=>{
-  const s=nueva();const p=s.people.find(p=>p.b==='vecindario'&&G.leads(p)&&G.pandilla(p).length>2);assert(ordenar(s,'controlar',p.id));assert(ordenar(s,'gente','venid'));assert(G.following(s));
+  const s=nueva();assert(ordenar(s,'zona','vecindario'));assert(G.leads(lead(s))&&G.pandilla(lead(s)).length>2);assert(ordenar(s,'gente','venid'));assert(G.following(s));
   ordenar(s,'gente','volved');assert(!G.following(s));
 });
 test('en una misión solo se maneja a su grupo',()=>{const s=nueva('compas');const p=s.people.find(p=>p.b!=='batucada'&&p.role==='mani'&&able(p));assert.equal(ordenar(s,'controlar',p.id),false);assert.notEqual(s.ctrl,p.id);});
-test('hablar revela la historia y sube el activismo',()=>{const s=nueva('gatos');s.stage=1;const p=get(s,'monica'),v=p.activism;const a=lead(s);Object.assign(a,{x:p.x-.5,y:p.y,ox:p.x-.5,oy:p.y});for(const q of s.people)if(q!==p&&q!==a&&q.role==='mani')q.talkAt=s.time;assert(ordenar(s,'hablar'));for(let i=0;i<60&&!s.ev;i++)G.step(s);assert.equal(s.ev.k,'story');assert(p.activism>v);assert.equal(p.known,1);});
+test('hablar revela la historia y sube el activismo',()=>{const s=nueva('gatos');s.stage=1;const p=get(s,'monica'),v=p.activism;const a=lead(s);Object.assign(a,{x:p.x-.5,y:p.y,ox:p.x-.5,oy:p.y});for(const q of s.people)if(q!==p&&q!==a&&q.role==='mani')q.talkAt=s.time;assert(ordenar(s,'hablar'));for(let i=0;i<60&&!s.charla;i++)G.step(s);assert.equal(s.charla.k,'dialogo');assert(p.activism>v);assert.equal(p.known,1);});
 test('el motivo acertado convence más que el errado',()=>{
-  const L=Object.keys(MOTIVES),r=[true,false].map(ok=>{const s=nueva('papel');const p=s.people.find(p=>p.role==='calle'),m=who(p.id).motive;s.ev={k:'argue',id:p.id,car:null};ordenar(s,'responder',ok?L.indexOf(m):L.findIndex(k=>k!==m));return p;});
+  const L=Object.keys(MOTIVES),r=[true,false].map(ok=>{const s=nueva('papel');const p=s.people.find(p=>p.role==='calle'),m=who(p.id).motive;s.charla={k:'argue',id:p.id,car:null};ordenar(s,'responder',ok?L.indexOf(m):L.findIndex(k=>k!==m));return p;});
   assert.equal(r[0].role,'mani');assert.equal(r[1].role,'calle');
 });
-test('el miedo sin escuchar acaba en abandono y escuchado se afronta',()=>{for(const oye of [true,false]){const s=nueva('vispera');s.stage=2;const p=get(s,'felipe');p.doubt=5;p.doubtWhy=who('felipe').fear;if(oye){s.ev={k:'calm',id:'felipe',opts:[p.doubtWhy,'x','y']};ordenar(s,'responder',0);assert(p.faced&&!p.doubt);}else {run(s,20);assert.equal(p.role,'gone');}}});
+test('el miedo sin escuchar acaba en abandono y escuchado se afronta',()=>{for(const oye of [true,false]){const s=nueva('vispera');s.stage=2;const p=get(s,'felipe');p.doubt=5;p.doubtWhy=who('felipe').fear;if(oye){s.charla={k:'calm',id:'felipe',opts:[p.doubtWhy,'x','y']};ordenar(s,'responder',0);assert(p.faced&&!p.doubt);}else {run(s,20);assert.equal(p.role,'gone');}}});
 test('un suceso abierto detiene la partida hasta responder',()=>{const s=G.newGame('papel',null,3);assert.equal(s.ev.k,'brief');G.step(s);assert.equal(s.tick,0);ordenar(s,'responder',0);G.step(s);assert.equal(s.tick,1);});
 test('pasar un objeto lo cambia de manos y el DNI no se da',()=>{
   const s=nueva('papel'),a=lead(s),p=s.people.find(p=>p.role==='mani'&&p!==a&&able(p)&&!p.kid&&Math.hypot(p.x-a.x,p.y-a.y)<2.5);a.items=['dni','bocina'];p.items=[];

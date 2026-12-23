@@ -77,16 +77,21 @@ Todo lo que se define o se construye queda documentado. Empieza siempre por el [
 
 - [Pilares](manifest3/docs/vision/pilares.md): qué quiere ser el juego.
 - [Decisiones](manifest3/docs/vision/decisiones.md): qué se ha elegido y cuándo.
+- [Futuras versiones](manifest3/docs/vision/futuras-versiones.md): ideas y pendientes para más adelante.
 - [Arquitectura](manifest3/docs/tecnica/arquitectura.md): cómo está hecho.
 - [Biblia de arte](manifest3/docs/Manifiest-biblia-de-arte.pdf): cómo se dibuja.
 
-Para trabajar con Claude, las reglas están en [`CLAUDE.md`](CLAUDE.md) y las skills en `.claude/skills`.
+Para trabajar con Claude, las reglas están en [`CLAUDE.md`](CLAUDE.md) y las skills en `.claude/skills`. Para otros agentes, como Codex, están [`AGENTS.md`](AGENTS.md) y `.agents/skills`, que se generan a partir de los de Claude.
 
 | Carpeta | Contiene |
 |---|---|
 | `manifest3` | El juego actual y su documentación |
 | `Astra-Nivel1`, `Astra-PoC`, `Prototype` | Versiones anteriores, como referencia |
 | `Media Refs` | Vídeos del juego original |
+
+## Licencia
+
+Manifiest es software libre, creado por [Santiago Dopazo](https://github.com/yeagob) y publicado con la [GNU GPL v3](LICENSE). Puedes usarlo, cambiarlo y compartirlo; si distribuyes tu versión, su código tiene que ser abierto y llevar la misma licencia. Los vídeos de `Media Refs` quedan fuera. El detalle está en [Licencia](manifest3/docs/produccion/licencia.md).
 
 ## De dónde viene
 

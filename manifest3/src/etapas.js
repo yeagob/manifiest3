@@ -1,28 +1,29 @@
 import {who} from './gente.js';
 import {LEVELS} from './levels.js';
-import {get,lead,gap,block,total,log,able,isActivist} from './nucleo.js';
-import {MISIONES,S,relevo} from './misiones.js';
+import {get,lead,gap,block,total,log,able,isActivist,meta,enMeta} from './nucleo.js';
+import {MISIONES,S,H,relevo} from './misiones.js';
 import {startCharge} from './policia.js';
 const plaza=s=>LEVELS[s.level].plaza;
 export const inPlaza=(s,b)=>b.x>plaza(s).x+4;
 const head=s=>block(s,'cabeza').x,to=(s,x,from)=>(head(s)-from)/(x-from);
 const UNI=t=>[S('plaza','Lleva la cabeza a la plaza',s=>head(s)>=plaza(s).x+10,s=>to(s,plaza(s).x+10,plaza(s).x-20)),S('unisono','Que toda la mani cante lo mismo',s=>s.hold>=t,s=>s.hold/t)];
-const bailan=s=>s.people.filter(p=>p.role==='mani'&&p.pose==='dance').length;
+export const CANTICOS=3;
 export const STAGES={
   ...MISIONES,
   gatos:[
     S('andar','Acércate a Mónica',s=>gap(lead(s),get(s,'monica'))<2),
     S('hablar','Habla con quien tengas al lado',s=>s.deeds.hablar),
+    S('llevar','Ponte en el lugar de Mónica',s=>s.flags.swap),
     S('vamos','Pide a tu gente que eche a andar',s=>s.flags.go),
-    S('volver','Camina con los demás',s=>lead(s).ord==='fila'),
-    S('llevar','Ponte en el lugar de otra persona',s=>s.flags.swap),
-    S('llegar','Haced el recorrido entero',s=>head(s)>=plaza(s).x+10,s=>to(s,plaza(s).x+10,LEVELS.gatos.start)),
-    S('bailar','No ha venido nadie. Bailad igual',s=>s.stageT>4&&bailan(s)>=4,s=>bailan(s)/4)
+    S('llegar','Haced el recorrido hasta la plaza de la Vila',s=>meta(s).dentro,s=>to(s,meta(s).x,LEVELS.gatos.start)),
+    S('parar','Para la mani en la plaza de la Vila',enMeta,s=>to(s,meta(s).to,meta(s).x),s=>{log(s,'Estáis en la plaza de la Vila. Pide que paren.','goal');}),
+    S('cantar','Haced los tres cánticos en la plaza',s=>s.cantados.length>=CANTICOS,s=>(s.cantados.length+(s.cancion?s.cancion.t/s.cancion.dur:0))/CANTICOS)
   ],
   vispera:[
     S('vamos','Pon la mani en marcha',s=>s.flags.go),
-    S('gente','Pide a tu gente que venga contigo',s=>s.deeds.gente),
+    H('panfletos',2,'Reparte panfletos en la acera'),
     S('sumar','Convence a alguien de la acera',s=>s.deeds.sumar),
+    S('megafono','Pide un cántico con el megáfono',s=>s.flags.megafono),
     S('duda','Escucha a quien duda',s=>s.deeds.calmar||!s.people.some(p=>p.doubt>0)),
     ...UNI(5)
   ],
@@ -40,6 +41,7 @@ export const STAGES={
 export const stage=s=>STAGES[s.level][s.stage]||null;
 export function stages(s,dt){
   const st=stage(s);if(!st||s.ended)return;
+  if(LEVELS[s.level].parar&&meta(s).pasada){end(s,'largo');return;}
   if(st.id==='unisono')s.hold=s.uni.share>=.75?s.hold+dt:Math.max(0,s.hold-dt*.4);
   if(st.id==='mitad')s.hold=s.uni.share>=.5?s.hold+dt:0;
   if(st.id==='carga'){
@@ -68,5 +70,6 @@ export function fate(s,p){
   if(st.arrested.includes(id))return s.legal?'Salió esa misma noche, con asistencia legal.':'Ha pasado la noche en comisaría.';
   if(st.hurt.includes(id))return st.helped.includes(id)?'Alguien le acompañó a casa.':'Volvió a casa sin ayuda.';
   if(st.left.includes(id))return 'Se fue antes de llegar. Ha escrito para preguntar.';
+  if(s.desalojo?.salvadas.includes(id))return 'Salió de allí del brazo de alguien.';
   if(p.faced)return 'Se quedó hasta el final, con su miedo al lado.';return isActivist(p)?'Ya pregunta por la próxima.':'Estuvo hasta el final.';
 }

@@ -6,9 +6,9 @@ import {pathToFileURL,fileURLToPath} from 'node:url';
 export const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 const CHROME=process.env.CHROME||'C:/Program Files/Google/Chrome/Application/chrome.exe';
 export const sleep=t=>new Promise(r=>setTimeout(r,t));
-export async function launch(w=1440,h=850){
+export async function launch(w=1440,h=850,extra=[]){
   const dir=await fs.mkdtemp(path.join(os.tmpdir(),'manifest3-'));
-  const proc=spawn(CHROME,['--headless=new','--remote-debugging-port=0','--user-data-dir='+dir,'--no-first-run','--mute-audio','--window-size='+w+','+h,'--disable-background-timer-throttling','--disable-renderer-backgrounding','about:blank'],{stdio:['ignore','ignore','pipe']});
+  const proc=spawn(CHROME,['--headless=new','--remote-debugging-port=0','--user-data-dir='+dir,'--no-first-run','--mute-audio','--window-size='+w+','+h,'--disable-background-timer-throttling','--disable-renderer-backgrounding',...extra,'about:blank'],{stdio:['ignore','ignore','pipe']});
   const url=await new Promise((ok,no)=>{let b='';const t=setTimeout(()=>no(Error('Chrome no responde')),15000);proc.stderr.on('data',d=>{b+=d;const m=b.match(/ws:\/\/\S+/);if(m){clearTimeout(t);ok(m[0]);}});});
   const list=await (await fetch('http://'+new URL(url).host+'/json')).json();
   const ws=new WebSocket(list.find(t=>t.type==='page').webSocketDebuggerUrl);await new Promise(r=>ws.onopen=r);

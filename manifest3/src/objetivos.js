@@ -1,5 +1,6 @@
 import {who} from './gente.js';
 import {LEVELS} from './levels.js';
+import {NEED} from './misiones.js';
 import {lead,gap,block,column,total,able,log,DEEDS} from './nucleo.js';
 const lleva=(...k)=>c=>k.some(i=>c.items.includes(i)),es=t=>c=>c.tags.includes(t);
 export const HACER={
@@ -9,7 +10,7 @@ export const HACER={
   tambor:{text:'Cambia el ritmo de la batucada',puede:lleva('tambor')},roda:{text:'Abre una roda',puede:es('capoeira')},teatro:{text:'Abre un teatro en la calle',puede:es('teatro')},gigantes:{text:'Haz bailar a un gigante',puede:es('gigante')},
   poema:{text:'Lee un poema',puede:lleva('poema')},discurso:{text:'Da un discurso',puede:lleva('megafono')},musica:{text:'Pon música',puede:lleva('musica')},ovni:{text:'Haz volar el OVNI',puede:lleva('ovni')},
   foto:{text:'Haz fotos',puede:lleva('camara')},directo:{text:'Emite en directo',puede:es('directo')},micro:{text:'Sube al micro del camión',puede:es('camion'),pide:'sindicato'},pitada:{text:'Que piten los coches',pide:'trafico'},
-  bocina:{text:'Toca la bocina',puede:lleva('bocina')},pasar:{text:'Pasa un objeto a alguien'},filas:{text:'Cierra filas',puede:es('orden')},barricada:{text:'Levanta una barricada',puede:es('tapado'),pide:'contenedor'},
+  bocina:{text:'Toca la bocina',puede:lleva('bocina')},pasar:{text:'Pasa un objeto a alguien'},filas:{text:'Cierra filas',puede:es('orden')},barricada:{text:'Levanta una barricada',puede:c=>c.tags.includes('tapado')||c.activism>=70,pide:'contenedor'},
   fuego:{text:'Quema un contenedor',puede:lleva('mechero'),pide:'contenedor'},infiltrado:{text:'Descubre a la persona infiltrada',pide:'infiltrado'},
   escaparate:{text:'Rompe un escaparate',puede:c=>c.activism>=70&&lleva('piedra','pancarta','bandera')(c)},incendio:{text:'Quema un local',puede:c=>c.activism>=70&&lleva('mechero')(c)}
 };
@@ -19,7 +20,7 @@ const O=(id,text,done,prog,enter)=>({id,text,done,prog,enter});
 const parte=(a,b)=>Math.min(1,Math.max(0,a/b));
 export const TIPOS={
   hacer:{name:'Hacer algo',about:'Que alguien del grupo haga una acción varias veces.',campos:{k:{name:'Acción',de:'hacer',def:'cartel'},n:{name:'Veces',min:1,max:20,def:1}},
-    crea:(o,antes)=>O(o.k,HACER[o.k].text+(o.n>1?' ('+o.n+' veces)':''),s=>(s.deeds[o.k]||0)-antes>=o.n,s=>parte((s.deeds[o.k]||0)-antes,o.n))},
+    crea:(o,antes)=>({...O(o.k,HACER[o.k].text+(o.n>1?' ('+o.n+' veces)':''),s=>(s.deeds[o.k]||0)-antes>=o.n,s=>parte((s.deeds[o.k]||0)-antes,o.n)),need:NEED[o.k]})},
   duda:{name:'Escuchar a quien duda',about:'Alguien del grupo empieza a dudar y hay que calmar su miedo.',campos:{},
     crea:(o,antes)=>O('calmar','Escucha a quien duda',s=>(s.deeds.calmar||0)>antes,s=>0,s=>{const p=cerca(s,p=>!p.kid&&gap(p,lead(s))>2)||foco(s)[0];if(p){p.doubt=90;p.doubtWhy=who(p.id).fear;p.pose='';p.raised=false;s.speech.push({id:p.id,text:who(p.id).fearText,t:9});log(s,p.name+' duda. Acércate y escucha.','bad');}})},
   caida:{name:'Ayudar a quien cae',about:'Alguien del grupo tropieza y hay que levantarle.',campos:{},

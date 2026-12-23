@@ -35,7 +35,7 @@ Cada persona del reparto tiene vida propia: oficio, motivo, miedo, alguien de co
 | `valor`, `activism` | Valores iniciales | Sí |
 | `items` | Objetos que lleva | Sí, abren acciones |
 | `why`, `hint`, `fearText` | Su motivo, una pista al hablar y lo que dice cuando duda | Texto |
-| `story` | Tres recortes de su vida | Se descubren hablando |
+| `story` | Tres recortes de su vida, para la ficha | Se descubren al [conversar](conversaciones.md) |
 | `look` | Peinado, piel, ropa y complementos | Aspecto |
 
 ## Listas compartidas
@@ -50,7 +50,8 @@ Cada persona del reparto tiene vida propia: oficio, motivo, miedo, alguien de co
 1. Se añade su ficha a `CAST` con todos los campos y tres recortes.
 2. Su `fear`, su `motive` y sus `items` tienen que existir en las listas compartidas, y `mate` tiene que ser alguien del reparto.
 3. Se coloca en un nivel, dentro de `src/levels.js`.
-4. Un miedo nuevo necesita además decir qué lo provoca, en la función `fearSource` de `src/sim.js`.
+4. Se le escribe su [conversación](conversaciones.md), con la skill `ampliar-conversaciones`. Sin ella, las pruebas fallan.
+5. Un miedo nuevo necesita además decir qué lo provoca, en la función `fearSource` de `src/sim.js`.
 
 ## Relacionado
 

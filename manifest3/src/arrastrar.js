@@ -6,12 +6,12 @@ export const UMBRAL={dedo:12,raton:7};
 export const objetoDe=a=>/^obj:/.test(a||'')?a.split('|')[1]:'';
 export const aviso=(s,k,id)=>{const p=get(s,id),no=noPasa(s,k,p);return {vale:!no,texto:!p?'':no?p.name+': '+no.charAt(0).toLowerCase()+no.slice(1):'Dárselo a '+p.name};};
 export const confirmar=(s,k,id,dibujo)=>'<div class="entrega"><img src="'+dibujo+'" alt=""><i aria-hidden="true"></i>'+foto(id)+'</div><h2>¿Se lo das a '+esc(get(s,id).name)+'?</h2><p>'+esc(OBJETOS[k].name)+'</p><div class="choices row">'+boton('dar:'+k+'|'+id,'Dárselo')+boton('close','No','','alt')+'</div>';
-export function makeArrastre({raiz,lienzo,scene,estado,activo,abrir}){
-  const caja=document.createElement('div');caja.id='arrastre';caja.hidden=true;document.body.append(caja);
+export function makeArrastre({raiz,lienzo,scene,estado,activo,abrir,cara='.gente [data-a^="tocar:"]',apunta=null,destaca=()=>{}}){
+  let caja=document.getElementById('arrastre');if(!caja){caja=document.createElement('div');caja.id='arrastre';caja.hidden=true;document.body.append(caja);}
   let g=null,fuera=0,callar=false;
-  const caras=()=>[...raiz.querySelectorAll('.gente [data-a^="tocar:"]')];
+  const caras=()=>[...raiz.querySelectorAll(cara)],idDe=b=>b.dataset.a.split(':').at(-1);
   function destino(){
-    const e=document.elementFromPoint(g.X,g.Y),b=e?.closest?.('.gente [data-a^="tocar:"]');if(b&&raiz.contains(b))return b.dataset.a.slice(6);
+    const e=document.elementFromPoint(g.X,g.Y),b=e?.closest?.(cara);if(b&&raiz.contains(b))return idDe(b);if(apunta)return apunta(e,g.X,g.Y);
     if(e!==lienzo)return '';const r=lienzo.getBoundingClientRect(),q=scene.tocar(estado(),g.X-r.left,g.Y-r.top);return q?.k==='persona'&&q.p.role==='mani'&&q.p.id!==lead(estado())?.id?q.p.id:'';
   }
   function colocar(){
@@ -20,9 +20,9 @@ export function makeArrastre({raiz,lienzo,scene,estado,activo,abrir}){
   }
   function mirar(){
     if(!g?.va)return;const s=estado(),a=lead(s);if(!activo()||!a||a.id!==g.de||!a.items.includes(g.k)){dejar();return;}
-    g.id=destino();const r=g.id?aviso(s,g.k,g.id):{vale:false,texto:''};g.vale=r.vale;
+    g.id=destino();const r=g.id?aviso(s,g.k,g.id):{vale:false,texto:''};g.vale=r.vale;destaca(g.id);
     const t=caja.firstChild;t.textContent=r.texto;t.hidden=!r.texto;caja.className=r.texto?r.vale?'si':'no':'';
-    for(const b of caras()){const id=b.dataset.a.slice(6);b.classList.toggle('nopuede',!!noPasa(s,g.k,get(s,id)));b.classList.toggle('destino',id===g.id&&g.vale);}
+    for(const b of caras()){const id=idDe(b);b.classList.toggle('nopuede',!!noPasa(s,g.k,get(s,id)));b.classList.toggle('destino',id===g.id&&g.vale);}
     colocar();requestAnimationFrame(mirar);
   }
   function empezar(){
@@ -31,7 +31,7 @@ export function makeArrastre({raiz,lienzo,scene,estado,activo,abrir}){
     mirar();
   }
   function dejar(espera=0){
-    for(const b of caras())b.classList.remove('nopuede','destino');document.body.classList.remove('dando');g=null;
+    for(const b of caras())b.classList.remove('nopuede','destino');document.body.classList.remove('dando');g=null;destaca('');
     clearTimeout(fuera);if(espera)fuera=setTimeout(()=>{caja.hidden=true;},espera);else caja.hidden=true;
   }
   raiz.addEventListener('pointerdown',e=>{

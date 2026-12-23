@@ -1,11 +1,12 @@
 import {LEVELS} from './levels.js';
-import {rnd,clamp,gap,get,block,column,log,bump,able,holds,LEN} from './nucleo.js';
+import {rnd,clamp,gap,get,block,column,log,bump,able,holds,LEN,suena} from './nucleo.js';
 import {soltar} from './inventario.js';
-const POST=4.6;
+import {tope} from './barricadas.js';
+const POST=4.6,ENTEREZA=.88;
 const cop=(id,mode,x,y,o={})=>({id,mode,base:mode,x,y,hx:x,hy:y,ox:x,oy:y,dir:-1,v:0,walk:0,cool:0,t:0,target:null,calm:false,...o});
 export function deploy(s){
   const P=LEVELS[s.level].police,L=LEVELS[s.level],l=s.cops=[];
-  for(let i=0;i<P.flank;i++)l.push(cop('f'+i,'poste',-99,i%2?.42:5.95,{n:i}));
+  for(let i=0;i<P.flank;i++)l.push(cop('f'+i,'poste',-99,(i+(P.lado||0))%2?.42:5.95,{n:i}));
   for(let i=0;i<P.tail;i++)l.push(cop('t'+i,'cola',-99,.9+(i%7)*.75,{n:i}));
   for(let i=0;i<P.reserve;i++)l.push(cop('r'+i,'reserva',P.rx+Math.floor(i/9)*1.05,.75+(i%9)*.6));
   for(let i=0;i<(P.line||0);i++)l.push(cop('c'+i,'linea',L.cordon+Math.floor(i/10)*.95+(i%2)*.2,.75+(i%10)*.54));
@@ -43,31 +44,31 @@ export function openLine(s,how){
   s.pace=1;const f=s.npcs.find(n=>n.id==='ferrer');if(f){f.tx=f.x+2;f.ty=.6;}
   log(s,how==='fuerza'?'El cordón se rompe a empujones.':how==='sentada'?'Nadie se mueve. El cordón se abre.':'La fila se abre en silencio.','goal');
 }
-export function startCharge(s,dur=13,scripted=false){
+export function startCharge(s,dur=13,scripted=false,{x=scripted?block(s,'cabeza').x:s.eye,n=scripted?16:12}={}){
   if(s.charge)return;
-  const at=clamp(scripted?block(s,'cabeza').x:s.eye,-900,LEN(s)),l=s.cops.filter(c=>c.base!=='linea').sort((a,b)=>Math.abs(a.x-at)-Math.abs(b.x-at)).slice(0,scripted?16:12);
+  const at=clamp(x,-900,LEN(s)),l=s.cops.filter(c=>c.base!=='linea').sort((a,b)=>Math.abs(a.x-at)-Math.abs(b.x-at)).slice(0,n);
   l.forEach((c,i)=>{if(Math.abs(c.x-at)>19){c.x=c.ox=at+17+(i%4);c.y=c.oy=.8+(i%9)*.55;}c.mode='carga';c.target=null;c.t=0;c.calm=false;});
-  s.charge={t:0,dur,scripted,sat:0,x:at};s.flags.charge=true;log(s,'¡Carga policial!','bad');
+  s.charge={t:0,dur,scripted,sat:0,x:at};s.flags.charge=true;suena(s,'shield',at+6);log(s,'¡Carga policial!','bad');
 }
 export function stopCharge(s,why){
   s.charge=null;s.tension=Math.min(s.tension,40);s.cops.forEach(c=>{if(c.mode==='carga'){c.mode=c.base;c.cool=8;}});log(s,why,'goal');
 }
 export function wound(s,p){
   if(p.hurt||p.kid||p.role!=='mani')return;
-  p.hurt=true;p.pose='';p.act=null;p.raised=false;p.held=null;p.jump=0;p.ord='solo';p.tx=null;s.stats.hurt.push(p.id);
+  p.hurt=true;p.pose='';p.act=null;p.raised=false;p.held=null;p.jump=0;p.ord='solo';p.tx=null;s.stats.hurt.push(p.id);suena(s,'caida',p.x);
   bump(s,'media',3*(s.live?2:1));bump(s,'ambient',-3);log(s,p.name+' ha caído.','bad');
 }
 export function copsStep(s,dt,near){
   const col=column(s),last=col[col.length-1],tail=last.x-last.len,far=s.eye;
   const posts=s.cops.filter(c=>c.base==='poste').length,half=Math.floor(posts/2)*POST/2;
   for(const c of s.cops){
-    c.cool=Math.max(0,c.cool-dt);
+    c.cool=Math.max(0,c.cool-dt);const antes=c.x;
     if(c.mode==='poste'){
       const k=c.n%2,row=Math.floor(c.n/2),span=Math.max(1,Math.ceil(posts/2))*POST;let h=row*POST+k*POST*.5;h+=Math.round((far-h)/span)*span;
       const lim=LEVELS[s.level].cordon&&!s.open?LEVELS[s.level].cordon-8:LEN(s);if(h>lim)h=lim-(row%6)*1.1;
       if(Math.abs(h-c.x)>half+6){c.x=c.ox=h;}c.hx=h;if(Math.abs(c.hx-c.x)>.3||Math.abs(c.hy-c.y)>.2)walkTo(c,c.hx,c.hy,2.4,dt);else c.dir=c.n%3?1:-1;
     } else if(c.mode==='cola'){
-      const hx=tail-3.2-Math.floor(c.n/7)*1.1;if(Math.abs(hx-c.x)>30){c.x=c.ox=hx;}if(Math.abs(hx-c.x)>.5||Math.abs(c.hy-c.y)>.2)walkTo(c,hx,c.hy,3,dt);c.dir=1;
+      const hx=tope(s,c.x,tail-3.2-Math.floor(c.n/7)*1.1);if(Math.abs(hx-c.x)>30){c.x=c.ox=hx;}if(Math.abs(hx-c.x)>.5||Math.abs(c.hy-c.y)>.2)walkTo(c,hx,c.hy,3,dt);c.dir=1;
     } else if(c.mode==='reserva'||c.mode==='linea'){
       if(Math.hypot(c.hx-c.x,c.hy-c.y)>.25)walkTo(c,c.hx,c.hy,2.6,dt);else c.dir=-1;
     } else if(c.mode==='corte'){
@@ -83,12 +84,12 @@ export function copsStep(s,dt,near){
       else {
         const sit=block(s,b.b)?.st==='sienta'&&b.ord==='fila',d=gap(b,c);
         if(d>(sit?1.5:.8))walkTo(c,b.x,b.y,s.charge.scripted?2.6:3.2,dt);
-        else if(!sit&&!c.cool){c.cool=5.5;if(b.jump||rnd(s)<.58)b.fear=clamp(b.fear+16,0,100);else wound(s,b);}
+        else if(!sit&&!c.cool){c.cool=5.5;if(b.jump||rnd(s)<(s.desalojo?b.doubt>0?0:ENTEREZA:.58))b.fear=clamp(b.fear+16,0,100);else wound(s,b);}
       }
     }
-    c.x=Math.min(c.x,LEN(s)+8);c.y=clamp(c.y,.3,6.1);pace(c,dt);
+    if(c.mode==='persigue'||c.mode==='carga')c.x=tope(s,antes,c.x);c.x=Math.min(c.x,LEN(s)+8);c.y=clamp(c.y,.3,6.1);pace(c,dt);
   }
-  for(const v of s.vans)if(v.off!==undefined){const x=tail-6+v.off;if(Math.abs(x-v.x)>30)v.x=x;v.x+=clamp(x-v.x,-3*dt,3*dt);}
+  for(const v of s.vans)if(v.off!==undefined){const x=tope(s,v.x-2.6,tail-6+v.off+2.6)-2.6;if(Math.abs(x-v.x)>30)v.x=x;v.x+=clamp(x-v.x,-3*dt,3*dt);}
   for(const p of s.people)if(p.held){
     const c=s.cops.find(c=>c.id===p.held.by);if(!c||c.target!==p.id){p.held=null;continue;}
     p.held.t+=dt;
