@@ -6,7 +6,7 @@ const lleva=k=>s=>holds(lead(s),k)?'':cerca(s,p=>mine(s,p)&&able(p)&&holds(p,k))
 const sabe=t=>s=>has(lead(s),t)?'':cerca(s,p=>mine(s,p)&&able(p)&&has(p,t));
 const G=(raton,dedo,senala=[],quien=null)=>({raton,dedo,senala,quien});
 const VAMOS=G('Pulsa «Pedir» y elige «¡Vamos!».','Toca «Pedir» y elige «¡Vamos!».',['pedir','grito:vamos']);
-const PARAD=G('Pulsa «Pedir» y elige «¡Parad!» antes de pasaros de la plaza.','Toca «Pedir» y elige «¡Parad!» antes de pasaros de la plaza.',['pedir','grito:parad']);
+const PARAD=G('Pulsa «¡Parad!» antes de pasaros de la plaza.','Toca «¡Parad!» antes de pasaros de la plaza.',['pedir','grito:parad']);
 const CONSIGNA=G('Pulsa «Pedir» y elige una consigna. Repite la misma hasta que la cante toda la mani.','Toca «Pedir» y elige una consigna. Repite la misma hasta que la cante toda la mani.',['pedir','grito:consigna']);
 export const GUIAS={
   gatos:{
