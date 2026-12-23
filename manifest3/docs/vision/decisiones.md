@@ -15,6 +15,7 @@ Estás en: [Documentación de Manifiest](../INDICE.md) › [Visión](INDICE.md)
 **Contenido**
 
 - [Cómo se apunta](#cómo-se-apunta)
+- [23 de diciembre de 2026](#23-de-diciembre-de-2026)
 - [22 de diciembre de 2026](#22-de-diciembre-de-2026)
   - [Tras jugar «Cuatro gatos»](#tras-jugar-cuatro-gatos)
   - [Manejo y grupos](#manejo-y-grupos)
@@ -35,6 +36,13 @@ Registro de lo que Santiago ha decidido. Que algo esté aquí significa que lo q
 ## Cómo se apunta
 
 Lo más reciente va arriba, agrupado por día. Cada fila dice qué se decidió y a qué carpeta afecta. Si una decisión cambia otra anterior, la nueva lo dice y la antigua se tacha. Las propuestas y suposiciones de Claude no van aquí hasta que Santiago las acepta.
+
+## 23 de diciembre de 2026
+
+| Decisión | Afecta a |
+|---|---|
+| Los cánticos no pueden ser música generada: se sintetizan como voces abstractas | [Sonido](../arte/sonido.md) |
+| Los cánticos sintetizados sirven de momento como gente coreando. No son los definitivos | [Sonido](../arte/sonido.md) |
 
 ## 22 de diciembre de 2026
 

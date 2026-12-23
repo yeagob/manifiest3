@@ -2,7 +2,7 @@
 titulo: Sonido
 resumen: Sistema de sonido por eventos: qué se oye en la calle, cómo se sintetiza y cómo lo mueven los volúmenes.
 estado: en-curso
-actualizado: 2026-12-22
+actualizado: 2026-12-23
 codigo: [src/sonido.js, src/catalogo-sonido.js, src/sintesis.js, src/coro.js, src/oido.js, qa/sonido.mjs, tests/sonido.test.js]
 skills: [ampliar-sonido]
 ---
@@ -16,6 +16,7 @@ Estás en: [Documentación de Manifiest](../INDICE.md) › [Arte](INDICE.md)
 
 - [Qué se oye](#qué-se-oye)
 - [Las voces](#las-voces)
+- [El cántico ante la Casa de la Vila](#el-cántico-ante-la-casa-de-la-vila)
 - [Cómo se conecta](#cómo-se-conecta)
 - [Volúmenes](#volúmenes)
 - [Límites medidos](#límites-medidos)
@@ -23,7 +24,7 @@ Estás en: [Documentación de Manifiest](../INDICE.md) › [Arte](INDICE.md)
 
 <!-- navegacion:fin -->
 
-El juego dice qué ha pasado y un catálogo decide cómo suena. Las voces, el ambiente y los efectos los sintetiza el propio juego al empezar; solo las [músicas](musicas.md) son archivos.
+El juego dice qué ha pasado y un catálogo decide cómo suena. Las voces, el ambiente y los efectos los sintetiza el propio juego al empezar; solo las dos [músicas](musicas.md) son archivos.
 
 ## Qué se oye
 
@@ -41,11 +42,22 @@ Todo lo que ocurre en la calle se oye según la distancia y el lado, con un eco 
 
 ## Las voces
 
-`src/coro.js` canta con una voz abstracta. Parte el texto de la consigna en sílabas, alarga y sube las acentuadas y convierte cada vocal en su timbre. Se reconoce el ritmo de la frase, no las palabras. Cada voz tiene su tono, su garganta y su retraso.
+`src/coro.js` canta con una voz abstracta. Parte el texto de la consigna en sílabas, alarga y sube las acentuadas y convierte cada vocal en su timbre. Se reconoce el ritmo de la frase, no las palabras. Un cántico no es una melodía: es gente que grita a la vez. Por eso cada voz tiene su tono, su garganta, su retraso y su aspereza, entra desde abajo, se va de tono y se cae al final de la frase. No hay acordes ni instrumentos.
 
-Hay tres tamaños: pocas voces, grupo y multitud. Todas las consignas van al mismo compás que la batucada.
+Hay tres tamaños: 5, 12 y 24 voces. Todas las consignas van al mismo compás que la batucada.
 
 Los gritos y las conversaciones usan la misma voz, con una sola persona. Quien habla por megáfono suena por un altavoz.
+
+## El cántico ante la Casa de la Vila
+
+Es el final del tutorial, y lo canta el grupo con la consigna que se ha elegido. No es una pista grabada: Santiago descartó que los cánticos sean música generada.
+
+`acto`, en `src/coro.js`, reparte la consigna en el tiempo que da la simulación:
+
+1. Una persona la canta sola.
+2. Responden unas pocas, y luego un grupo, con palmas y pisotones.
+3. Canta todo el mundo, cada vez un poco más deprisa y más agudo.
+4. En los últimos cuatro segundos, gritos de alegría, aplausos y silbidos.
 
 ## Cómo se conecta
 
@@ -55,7 +67,7 @@ Los gritos y las conversaciones usan la misma voz, con una sola persona. Quien h
 4. `src/catalogo-sonido.js` dice para cada suceso su receta, su volumen, su canal y su alcance.
 5. `src/sonido.js` es el único que toca el audio. Prepara los sonidos en tandas cortas, los reparte por canales y limita a 26 los que suenan a la vez.
 
-Dos momentos no son sucesos sino estados: mientras existe `s.cancion` suena la canción ante la Casa de la Vila, siguiendo su tiempo `t`, y mientras alguien tiene la pose `music` suena la música para bailar desde donde está. La simulación decide cuándo empiezan y terminan.
+Dos momentos no son sucesos sino estados: mientras existe `s.cancion` suena el cántico final con la consigna `ch`, ajustado a la duración `dur` y siguiendo el tiempo `t`, y mientras alguien tiene la pose `music` suena la música para bailar desde donde está. La simulación decide cuándo empiezan y terminan.
 
 ## Volúmenes
 
@@ -65,18 +77,20 @@ El sonido empieza con el primer toque o la primera tecla, porque los navegadores
 
 ## Límites medidos
 
-Medido el 22 de diciembre de 2026 en Chrome de escritorio con `qa/sonido.mjs`:
+Medido el 23 de diciembre de 2026 en Chrome de escritorio con `qa/sonido.mjs`:
 
 | Situación | Nivel de salida |
 |---|---|
-| Diez personas sin cantar | −24 dB |
+| Diez personas sin cantar | −23 dB |
 | Diez personas cantando | −21 dB |
 | Mani de miles | −18 dB |
-| Batucada y carga | −15 dB, con picos de 0,72 sobre 1 |
+| Batucada | −16 dB, con picos de 0,73 sobre 1 |
+| Carga policial | −15 dB, con picos de 0,74 |
+| Cántico final | −21 dB con una voz, −15 dB con todas |
 
-Con el procesador frenado a un cuarto, el sonido ocupa 0,4 ms por fotograma de media. Preparar los sonidos, al empezar, llega a ocupar 159 ms seguidos.
+Con el procesador frenado a un cuarto, el sonido ocupa 0,2 ms por fotograma de media. Preparar los sonidos, al empezar, llega a ocupar entre 90 y 160 ms seguidos.
 
-Nadie lo ha escuchado todavía: el timbre, la mezcla y si los cánticos emocionan los tiene que juzgar Santiago. Tampoco se ha probado en un teléfono real ni en Safari.
+Santiago ha escuchado dos muestras de los cánticos, hechas fuera del juego, y los da por buenos de momento. El resto de los sonidos y la mezcla dentro del juego los tiene que juzgar todavía. Tampoco se ha probado en un teléfono real ni en Safari.
 
 ## Relacionado
 

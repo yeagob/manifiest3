@@ -1,19 +1,4 @@
 {
-  "vila": {
-    "corte": {
-      "tramos": [
-        [
-          0,
-          13.649
-        ],
-        [
-          32.74,
-          44.4
-        ]
-      ]
-    },
-    "pedido": "An original 45-second wordless choral piece for a neighbourhood community choir of forty untrained adults, recorded outdoors in a stone square. D dorian, 88 BPM, 3/4 time. The choir sings only the open vowels ah, oh and eh, with no words. Newly composed melody: it climbs by step from D to A, leaps up to C, falls back slowly in uneven phrases of three and five bars, and is answered by a low drone from the men. Rough, warm, proud, slightly imperfect tuning. Accompanied only by foot stomps, hand claps and one deep frame drum.\n[0:00 - 0:07] One woman alone presents the first phrase.\n[0:07 - 0:15] More voices join over the low drone. Claps begin.\n[0:15 - 0:36] The whole choir with frame drum and stomps, in two-part harmony.\n[0:36 - 0:43] The tempo slows and everyone holds the final open chord.\n[0:43 - 0:45] Complete ending, silence."
-  },
   "baile": {
     "corte": {
       "bucle": 11.529,

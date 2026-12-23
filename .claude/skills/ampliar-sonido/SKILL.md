@@ -13,6 +13,7 @@ Qué hay y por qué: `manifest3/docs/arte/sonido.md` y `manifest3/docs/arte/musi
 - Un sonido nuevo es una fila en `src/catalogo-sonido.js`. Si hace falta un timbre nuevo, también una receta en `src/sintesis.js`.
 - Antes de crear una receta, mira si sirve una de las que hay con otro volumen.
 - No se añaden archivos de efectos: se sintetizan. Solo las músicas son archivos.
+- Los cánticos son siempre voces sintetizadas, nunca música generada. Lo decidió Santiago.
 
 ## Elegir el tipo
 
@@ -22,6 +23,7 @@ Qué hay y por qué: `manifest3/docs/arte/sonido.md` y `manifest3/docs/arte/musi
 | Un fondo que sube y baja | `CAPAS`, y su nivel de 0 a 1 en `escuchar`, de `src/oido.js` |
 | Un ritmo a compás | `RITMOS` y `GOLPES`, y su volumen en `escuchar` |
 | Una consigna | Nada: se canta sola a partir de su texto |
+| Un cántico con principio y final | `s.cancion={k,t:0,dur,ch}` en la simulación. Lo reparte `acto`, de `src/coro.js` |
 | Una música | `musica/pedidos.json` y `TEMAS` |
 
 ## Un suceso
@@ -53,11 +55,11 @@ Se añade a `RECETAS` con `pieza(segundos, (b,r)=>{…}, variantes)`. Se compone
 1. Mira en la [documentación de Gemini](https://ai.google.dev/gemini-api/docs/music-generation) si el modelo, el precio y las condiciones siguen igual. Cada petición se cobra: pide lo justo y solo si Santiago ha pedido música.
 2. Añade el pedido, en inglés, a `musica/pedidos.json`: instrumentos, compás, tono, duración y si lleva voces. Describe un estilo, nunca a un artista ni una canción.
 3. `node --env-file="D:/Projects/Manifiest 2/manifest3/.env" qa/musica.mjs pedir <id>` guarda el original en `musica`. La clave no se escribe en ningún otro sitio. Si ya hay un original con ese nombre, guárdalo antes con otro.
-4. Pon el `corte`: `bucle`, `compases` y `bpm` si se repite, o `tramos` si termina.
-5. `node qa/musica.mjs empaquetar` recorta, nivela y escribe `src/musicas.js`, que no se edita a mano. Todas juntas no pueden pasar de 700 KB.
+4. Pon el `corte`, con `bucle`, `compases` y `bpm`, para que se repita sin notarse.
+5. `node qa/musica.mjs empaquetar` recorta, nivela y escribe `src/musicas.js`, que no se edita a mano. Todas juntas no pueden pasar de 600 KB.
 6. Añádela a `TEMAS` y decide en `oir`, de `src/sonido.js`, cuándo suena.
 
-La simulación nunca espera al audio. Si algo dura lo que dura una música, usa `DURACION`, de `src/musicas.js`, y cuenta el tiempo en `step`.
+La simulación nunca espera al audio: cuenta su tiempo en `step` y el sonido se ajusta a él.
 
 ## Comprobar
 

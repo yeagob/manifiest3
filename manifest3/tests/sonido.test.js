@@ -2,9 +2,9 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {RECETAS,SR,azar} from '../src/sintesis.js';
-import {silabas,cantico,habla,murmullo,PASO} from '../src/coro.js';
-import {EVENTOS,CAPAS,RITMOS,GOLPES,TEMAS,CANALES} from '../src/catalogo-sonido.js';
-import {MUSICAS,DURACION} from '../src/musicas.js';
+import {silabas,cantico,habla,murmullo,ovacion,acto,compas,PASO} from '../src/coro.js';
+import {EVENTOS,CAPAS,RITMOS,GOLPES,TEMAS,ACTO,CANALES} from '../src/catalogo-sonido.js';
+import {MUSICAS} from '../src/musicas.js';
 import {escuchar,cerca,lado} from '../src/oido.js';
 import {ACCIONES,act} from '../src/acciones.js';
 import {LEVELS} from '../src/levels.js';
@@ -33,9 +33,18 @@ test('las consignas se cantan sílaba a sílaba y a compás',()=>{
   assert.ok(Math.abs(c.datos.length/c.sr/(8*PASO)%1)<1e-3);
   assert.ok(cantico('...').datos.length>0);assert.ok(habla('¡Hola!').datos.length>1000);assert.ok(murmullo(3,3).partes.length>3);
 });
+test('el cántico final empieza en una voz, crece y acaba a tiempo',()=>{
+  for(const texto of ['¡DE AQUÍ NO NOS MUEVEN!','¡ESTO NO ES EL FIN, ES EL PRINCIPIO!','¡SE NOS OYE!'])for(const dur of [24,30]){
+    const l=acto(texto,dur),v=l.filter(q=>['una','pocas','grupo','multitud'].includes(q.que)),fin=l.find(q=>q.que==='ovacion').t;
+    for(const q of l){assert.ok(ACTO[q.que]&&Number.isFinite(q.t)&&q.t>=0&&q.t<dur+1,q.que);assert.ok(q.tono>.7&&q.tono<1.4,texto+' '+q.tono);}
+    {assert.equal(v[0].que,'una');assert.equal(v.at(-1).que,'multitud');assert.ok(Math.abs(fin-(dur-4.2))<.01);}
+    assert.ok(Math.abs(v.at(-1).t+compas(texto).dur/v.at(-1).tono-fin)<.01);
+  }
+  const o=ovacion();for(const p of o.partes)p();assert.ok(o.datos.every(Number.isFinite)&&nivel(o.datos).pico>.8);
+});
 test('las músicas pesan poco y dicen cuánto duran',()=>{
-  let n=0;for(const [k,q] of Object.entries(MUSICAS)){n+=q.datos.length*.75;assert.equal(DURACION[k],q.dur);assert.ok(q.dur>10,k);}
-  assert.ok(n<700*1024,'Pesan '+Math.round(n/1024)+' KB');
+  let n=0;for(const [k,q] of Object.entries(MUSICAS)){n+=q.datos.length*.75;assert.ok(q.dur>10,k);}
+  assert.ok(n<600*1024,'Pesan '+Math.round(n/1024)+' KB');
 });
 test('se oye según la gente, la distancia y lo que pasa',()=>{
   assert.equal(cerca(0,0),1);assert.equal(cerca(0,80),0);assert.ok(lado(0,-10)<0&&lado(0,10)>0);
