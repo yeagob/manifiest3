@@ -2,7 +2,7 @@
 titulo: Decisiones
 resumen: Lo que Santiago ha pedido, elegido o descartado, con su fecha. Se lee antes de cambiar diseño.
 estado: hecho
-actualizado: 2026-12-22
+actualizado: 2026-12-23
 codigo: []
 skills: []
 ---
@@ -43,6 +43,8 @@ Lo más reciente va arriba, agrupado por día. Cada fila dice qué se decidió y
 |---|---|
 | Los cánticos no pueden ser música generada: se sintetizan como voces abstractas | [Sonido](../arte/sonido.md) |
 | Los cánticos sintetizados sirven de momento como gente coreando. No son los definitivos | [Sonido](../arte/sonido.md) |
+| El mapa indica con mucha claridad el final de la ruta, donde hay que parar, y cuánto falta | [Mapa](../interfaz/mapa.md) |
+| Se pueden fijar en cualquier momento órdenes como «¡Vamos!» y «¡Parad!» para tenerlas a mano. Es una prueba: se queda si se entiende bien | [Pantalla](../interfaz/pantalla.md) |
 
 ## 22 de diciembre de 2026
 
