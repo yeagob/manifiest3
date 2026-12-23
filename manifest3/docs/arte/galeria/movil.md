@@ -46,6 +46,7 @@ Estás en: [Documentación de Manifiest](../../INDICE.md) › [Arte](../INDICE.m
 - [Dar algo en primera persona](#dar-algo-en-primera-persona)
 - [Rebuscar en horizontal](#rebuscar-en-horizontal)
 - [Una barricada en vertical](#una-barricada-en-vertical)
+- [Aviso de detención](#aviso-de-detención)
 - [Relacionado](#relacionado)
 
 <!-- navegacion:fin -->
@@ -236,6 +237,12 @@ Las dos acciones caben en la fila de siempre.
 ![Un contenedor y una valla frenan a los agentes en un móvil vertical](../../capturas/movil/barricada-vertical.jpg)
 
 El aviso queda sobre los botones y no tapa la barricada.
+
+## Aviso de detención
+
+![El aviso de detención, encima de las acciones, en un móvil en vertical](../../capturas/movil/detencion-vertical.jpg)
+
+El aviso queda al alcance del pulgar y lleva hasta la persona detenida.
 
 ## Relacionado
 

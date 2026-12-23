@@ -1,4 +1,5 @@
-import {lead,get,block,able,mine,total,mid,atHead,separada,meta,llegada,enMeta} from './nucleo.js';
+import {lead,get,block,able,mine,total,mid,atHead,separada,meta,llegada,enMeta,gap} from './nucleo.js';
+import {LLEVAR} from './policia.js';
 import {who} from './gente.js';
 import {near,leads,following,chants,conMusica} from './sim.js';
 import {sirve,opciones} from './cosas.js';
@@ -159,7 +160,9 @@ export function makePantalla({scene,estado,hacer,v,menu=()=>{},sonar=()=>{},cama
     poner('#objetivo','<h1>'+esc(st?.text||'')+'</h1>'+(st?.prog?'<div class="meter d"><i style="width:'+Math.round(pr*100)+'%"></i></div>':'')+(s.desalojo?'<ul class="frentes">'+frentes(s).map(([k,q,c])=>'<li class="'+c+'">'+k+'<b>'+q+'</b></li>').join('')+'</ul>':'')+(pista||st?.guide?'<p>'+esc(pista||st.guide)+'</p>':''));
     const clave=s.level+':'+s.stage;if(clave!==objetivo){objetivo=clave;destaca=s.stage===0?12:3;}$('#objetivo').classList.toggle('destaca',destaca>0);
     if(p.id!==manejo){if(manejo)cambio=3.5;manejo=p.id;}poner('#relevo',cambio>0?'<p><img src="'+cara(p.id)+'" alt=""><span>Ahora manejas a <b>'+esc(who(p.id).name)+'</b></span></p>':'');
-    const l=s.log[0],corto=l&&s.time-l.t<7&&!l.text.startsWith('[Obj')?l:null;
+    const presas=s.people.filter(q=>q.held&&q.role==='mani').sort((a,b)=>gap(a,p)-gap(b,p)),presa=presas[0],faltan=presa?Math.max(1,Math.ceil(LLEVAR-presa.held.t)):0;
+    poner('#detencion',presa?'<button data-a="ir:'+presa.id+'"><img src="'+cara(presa.id)+'" alt=""><span>Están deteniendo a <b>'+esc(who(presa.id).name)+'</b><small>'+(presa.id===s.ctrl?'Aguanta: tu gente puede rodearte':(v.tactil?'Toca':'Pulsa')+' e id a rodearle entre tres')+' · '+faltan+' s'+(presas.length>1?' · '+(presas.length-1)+' más':'')+'</small></span></button>':'');
+    const l=s.log[0],corto=l&&s.time-l.t<7&&!l.text.startsWith('[Obj')&&!(presa&&l.text.startsWith('¡Están deteniendo'))?l:null;
     poner('#aviso',corto?'<p class="'+corto.kind+'">'+esc(corto.text.replace(/^\[(.+?)\] /,'$1: '))+'</p>':'');
     const post=redes(s).posts[0],suyo=post&&abierto(s,'movil')&&s.time-post.t<8&&post.t>leidoHasta&&post.by!==p.id&&llevaMovil(s)&&cuenta(post.by).id;
     poner('#noticia',suyo?'<button data-a="movil:'+(post.red||'redes')+'"><img src="'+cara(suyo)+'" alt=""><span><b>'+esc(cuenta(post.by).name)+(post.foto?' ha subido una foto':'')+'</b><small>'+esc(post.text)+'</small></span></button>':'');

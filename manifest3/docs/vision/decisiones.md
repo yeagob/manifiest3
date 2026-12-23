@@ -40,6 +40,8 @@ Lo más reciente va arriba, agrupado por día. Cada fila dice qué se decidió y
 
 | Decisión | Afecta a |
 |---|---|
+| La policía mantiene una línea y carga toda junta, a porrazos, para dispersar. Antes de que se autorice la carga solo detiene a quien ha visto cometer un delito, sobre todo si se queda rezagado; después, a cualquiera. Cada detención se avisa con el nombre, y toda la mani grita y abuchea. Delante de los fotógrafos se suaviza, salvo en una carga | [Táctica policial](../policia/tactica.md) |
+| Las cámaras registran quién empieza. Si carga primero la policía, la prensa se pone del lado de los manifestantes; si antes registra incidentes, del lado de la policía | [Quién empezó](../historia/quien-empezo.md) |
 | Ninguna facción lleva coronas. No se entendía quiénes eran | [Personajes](../arte/personajes/INDICE.md) |
 | Las familias llevan juguetes o algo infantil, como un molinillo de papel o un osito de peluche, y hay padres y madres con una criatura a hombros | [Tipos de personaje](../arte/personajes/tipos.md#familias-juguetes-y-niños-a-hombros) |
 | Hay una misión para probar cómo se viven los disturbios, «El desalojo»: la policía viene a cerrar la imprenta y el disturbio llega seguro. Se puede aguantar el cordón, ir contra el banco que se queda con el local o sacar a quien tiene miedo, y el final cuenta si la imprenta resiste, cuánta gente vuelve a casa y qué dice la portada | [El desalojo](../historia/misiones/el-desalojo.md) |

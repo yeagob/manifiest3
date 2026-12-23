@@ -76,5 +76,6 @@ Las decisiones de Santiago, que van en [Decisiones](../../vision/decisiones.md).
 | [Barra de cinco botones](2026-12-23-1710-barra-de-cinco-botones.md) | La barra de abajo con «Pedir», lo fijado y lo último que se ha hecho, e «Interactuar» al pinchar en alguien o en algo. | hecho |
 | [Familias sin corona](2026-12-23-1942-familias-sin-corona.md) | Se quita la corona de papel que llevaban algunas personas de las familias. | hecho |
 | [Juguetes y niños a hombros](2026-12-23-2207-juguetes-y-ninos-a-hombros.md) | Las familias llevan molinillos, ositos y globos, y algunos adultos van con una criatura a hombros. | hecho |
+| [La policía forma línea y la prensa toma partido](2026-12-24-0002-la-policia-forma-linea-y-la-prensa-toma-partido.md) | Línea de escudos, carga conjunta, aviso de detención y entradilla de la portada. | hecho |
 
 <!-- arbol:fin -->

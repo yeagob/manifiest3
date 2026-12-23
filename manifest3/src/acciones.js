@@ -5,7 +5,7 @@ import {rnd,clamp,gap,block,mid,holds,has,able,isActivist,log,say,bump,deed,near
 import {ACC_PRENSA} from './prensa.js';
 import {ACC_OBJETOS} from './inventario.js';
 import {ACC_MOBILIARIO,arrojadizo} from './mobiliario.js';
-import {witness,openLine,chase} from './policia.js';
+import {witness,openLine} from './policia.js';
 import {ACC_DESALOJO} from './desalojo.js';
 import {canto,chantsOf} from './gritos.js';
 import {localEn,nombreLocal,pintarLocal,romperLocal,quemarLocal} from './locales.js';
@@ -46,7 +46,7 @@ export const ACCIONES=[
   {id:'incendio',name:'Quemar el local',nombre:(s,p)=>'Quemar '+nombreLocal(localEn(s,p)),hint:'Hay casas encima. No tiene vuelta atrás.',who:(s,p)=>puedeAtacar(s,p)&&holds(p,'mechero')&&!!localEn(s,p)?.roto&&!localEn(s,p).fuego&&!localEn(s,p).quemado,can:(s,p)=>holds(p,'liquido')?'':'Hace falta líquido inflamable',pose:'paint',dur:1.6,
     done(s,p){const l=localEn(s,p);if(!l?.roto||l.fuego||l.quemado)return;gastar(s,p,'liquido');quemarLocal(s,p,l);}},
   {id:'fuego',name:'Quemar',hint:'Se ve desde muy lejos y el barrio no lo perdona fácil.',who:(s,p)=>puedeAtacar(s,p)&&holds(p,'mechero'),can:(s,p)=>fuel(s,p)?'':'Busca un contenedor',pose:'paint',dur:1.4,
-    done(s,p){const o=fuel(s,p),liq=holds(p,'liquido');if(!o)return;o.fire=liq?60:30;if(liq){gastar(s,p,'liquido');bump(s,'tension',6);}const bar=o.bar;s.stats.burned++;deed(s,'fuego');bump(s,'tension',o.k==='puesto'?28:20);bump(s,'media',12);bump(s,'local',o.k==='puesto'?-24:-11);log(s,o.k==='puesto'?'Arde un puesto del mercado.':bar?'Arde la barricada. Mientras queme, no hay quien la aparte.':'Arde un contenedor.','bad');witness(s,p,16);}},
+    done(s,p){const o=fuel(s,p),liq=holds(p,'liquido');if(!o)return;o.fire=liq?60:30;if(liq){gastar(s,p,'liquido');bump(s,'tension',6);}const bar=o.bar;s.stats.burned++;deed(s,'fuego');bump(s,'tension',o.k==='puesto'?28:20);bump(s,'media',12);bump(s,'local',o.k==='puesto'?-24:-11);log(s,o.k==='puesto'?'Arde un puesto del mercado.':bar?'Arde la barricada. Mientras queme, no hay quien la aparte.':'Arde un contenedor.','bad');witness(s,p,16,'fuego');}},
   {id:'piedra',name:'Tirar la piedra',nombre:(s,p)=>arrojadizo(p)==='trasto'?'Tirar una botella':'Tirar la piedra',hint:'No tiene vuelta atrás.',who:(s,p)=>!p.kid&&!!arrojadizo(p),pose:'throw',dur:.5,
     done(s,p){const c=s.cops.filter(c=>Math.abs(c.x-p.x)<15).sort((a,b)=>gap(a,p)-gap(b,p))[0],k=arrojadizo(p);if(!k)return;gastar(s,p,k);s.stats.stones++;s.stones.push({k,x:p.x,y:p.y,x0:p.x,y0:p.y,tx:c?c.x:p.x+9,ty:c?c.y:p.y,t:0,who:c?.id,by:p.id});}},
   {id:'mural',name:'Pintar el muro',hint:'Un mural entero. Se queda para siempre.',who:(s,p)=>holds(p,'spray')&&!!wallAt(s,p)&&wallAt(s,p).art<0,can:(s,p)=>face(s,p)?'':'Acércate a la fachada',pose:'paint',dur:3,
@@ -75,7 +75,7 @@ export const ACCIONES=[
   {id:'flor',name:'Dar la flor a un agente',hint:'Alguien tiene que atreverse.',who:(s,p)=>holds(p,'flor')&&s.cops.some(c=>gap(c,p)<4),pose:'talk',dur:.9,
     done(s,p){const c=s.cops.filter(c=>gap(c,p)<5).sort((a,b)=>gap(a,p)-gap(b,p))[0];if(!c)return;c.calm=true;if(c.mode==='persigue'){c.mode=c.base;c.target=null;}gastar(s,p,'flor');bump(s,'tension',-20);bump(s,'media',5);p.valor=clamp(p.valor+10,0,100);deed(s,'flor');log(s,p.name+' le da una flor a un agente. Se la queda.','join');}},
   {id:'empujar',name:'Empujar el cordón',hint:'Hacen falta seis activistas a tu lado.',who:(s,p)=>!p.kid&&isActivist(p)&&!s.open&&LEVELS[s.level].cordon>0&&p.x>LEVELS[s.level].cordon-4,pose:'strike',dur:.6,
-    done(s,p){bump(s,'tension',14);if(mates(s,p,7,isActivist).length>=5){openLine(s,'fuerza');bump(s,'tension',14);bump(s,'media',9);}else {log(s,'Hacen falta seis activistas juntos para romper el cordón.','bad');chase(s,p);}}},
+    done(s,p){bump(s,'tension',14);if(mates(s,p,7,isActivist).length>=5){openLine(s,'fuerza');bump(s,'tension',14);bump(s,'media',9);}else {log(s,'Hacen falta seis activistas juntos para romper el cordón.','bad');witness(s,p,18,'empujon');}}},
   {id:'alzar',name:'Alzar la pancarta',on:'Bajar la pancarta',hint:'Que se lea desde los balcones.',who:(s,p)=>holds(p,'pancarta')||holds(p,'bandera'),live:(s,p)=>p.raised,dur:.1,
     done(s,p){p.raised=!p.raised;if(p.raised)bump(s,'local',.6);}},
   {id:'bailar',name:'Atreverse a bailar',on:'Dejar de bailar',hint:'Recuperas energía y se contagia.',who:(s,p)=>p.pose==='dance'||haySon(s,p),live:(s,p)=>p.pose==='dance',dur:.1,

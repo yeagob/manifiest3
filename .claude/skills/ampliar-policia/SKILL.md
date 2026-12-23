@@ -13,11 +13,14 @@ Para los agentes infiltrados, usa `ampliar-infiltrados`.
 
 1. **Posición.** El despliegue de cada misión está en `police`, en `src/levels.js`, y lo coloca `deploy`, en `src/policia.js`.
 2. **Comportamiento.** Cada agente tiene un `mode` actual y un `base` al que vuelve. Una táctica nueva es un `mode` más en `copsStep`, con una salida clara hacia `base`.
-3. **Aviso y respuesta.** Toda táctica se anuncia con `log` antes de hacer daño y tiene al menos una respuesta pacífica.
-4. **Límites.** Las criaturas nunca son detenidas ni heridas. No se añaden muertes.
-5. **Rendimiento.** Los agentes buscan gente con la función `near` que reciben. No recorras `s.people` por cada agente.
-6. **Equilibrio.** Pasa `node tests/balance.mjs` y mira que la mani final siga teniendo finales distintos según cómo se juegue.
-7. Actualiza `docs/policia/tactica.md`.
+3. **Motivo.** Fuera de una carga, nadie detiene sin un delito visto. Una acción que sea delito llama a `witness`, que marca a la persona; `vigilar` decide si van a por ella. Si además es grave para la prensa, pasa su nombre como cuarto dato y añádelo a `GRAVES`, en `src/relato.js`.
+4. **En grupo.** La línea y la carga se mueven con `formar` y una sola posición para toda la fila. No muevas a los agentes de una carga por separado.
+5. **Cámaras.** Toda táctica que no sea una carga se contiene si `camaraEn` encuentra a alguien grabando.
+6. **Aviso y respuesta.** Toda táctica se anuncia con `log` antes de hacer daño y tiene al menos una respuesta pacífica.
+7. **Límites.** Las criaturas nunca son detenidas ni heridas. No se añaden muertes.
+8. **Rendimiento.** Los agentes buscan gente con la función `near` que reciben. No recorras `s.people` por cada agente.
+9. **Equilibrio.** Pasa `node tests/balance.mjs` y mira que la mani final siga teniendo finales distintos según cómo se juegue.
+10. Actualiza `docs/policia/tactica.md`.
 
 ## Comprobar
 

@@ -31,5 +31,6 @@ La biografía de cada personaje, que va en [Personas](../personas/INDICE.md).
 | [Asambleas](asambleas.md) | Lo que se cuenta entre una mani y la siguiente: días que pasan, asamblea, qué falló y qué se decide. | en-curso |
 | [Capítulos](capitulos.md) | Qué parte de la historia se puede jugar, cuál es propuesta y dónde está escrita cada una. | en-curso |
 | [Portada del día siguiente](portada-del-dia-siguiente.md) | Cómo se elige la foto real de la portada, de dónde salen el titular y el texto, y qué consecuencias tiene. | hecho |
+| [Quién empezó](quien-empezo.md) | Qué graban las cámaras, cómo decide la prensa de qué lado se pone y qué cambia eso. | hecho |
 
 <!-- arbol:fin -->

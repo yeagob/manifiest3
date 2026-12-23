@@ -18,6 +18,7 @@ Estás en: [Documentación de Manifiest](../../INDICE.md) › [Historia](../INDI
 - [Las tres decisiones](#las-tres-decisiones)
 - [Quien tiene miedo](#quien-tiene-miedo)
 - [Qué se ve](#qué-se-ve)
+- [La cámara](#la-cámara)
 - [La portada](#la-portada)
 - [Límites](#límites)
 - [Relacionado](#relacionado)
@@ -29,7 +30,7 @@ La policía viene a cerrar la imprenta y vosotros estáis delante. El disturbio 
 ## Cómo transcurre
 
 1. **El aviso.** Hay unos veinte segundos para reunir a tu gente. La tensión sube sola hasta pasar de la marca de disturbio y los furgones doblan la esquina.
-2. **Cuatro cargas**, con un respiro entre una y otra para levantar a quien ha caído y sacar a quien tiene miedo.
+2. **Cuatro cargas**, con un respiro entre una y otra para levantar a quien ha caído y sacar a quien tiene miedo. Los agentes [cierran la línea, avanzan a la vez](../../policia/tactica.md#cómo-es-una-carga) hasta la puerta y vuelven a su sitio. En los respiros mantienen la línea y no entran a por nadie, salvo que hayan visto un delito.
 3. **El final.** Si la puerta aguanta las cuatro, los furgones se marchan. Si cede, la policía entra, se lleva a quien tiene más cerca y la imprenta se cierra.
 
 Aquí la mani no avanza. La tensión no baja de la marca de disturbio en toda la misión y no llega la carga automática que hay en las demás.
@@ -38,17 +39,17 @@ Aquí la mani no avanza. La tensión no baja de la marca de disturbio en toda la
 
 | Decisión | Qué se gana | Qué cuesta |
 |---|---|---|
-| Aguantar en la puerta | Tu grupo, pegado a la puerta, la hace resistir mucho más. También ayuda sentarse y que la mani cante a una | No estás donde hay miedo ni donde está el banco. Tras cada carga con gente sentada, los agentes intentan llevarse a algunas personas |
+| Aguantar en la puerta | Tu grupo, pegado a la puerta, la hace resistir mucho más. También ayuda sentarse y que la mani cante a una | No estás donde hay miedo ni donde está el banco. En cada carga, los agentes intentan llevarse a algunas de las personas sentadas |
 | Ir contra el Banco Ladrillo, que se queda con el local | Romperlo aleja a media fila durante un rato. Quemarlo, durante más | Tensión, apoyo del barrio y la portada. La puerta se queda sin tu grupo |
 | Sacar a quien tiene miedo | Esa persona vuelve a casa segura | Tiempo lejos de la puerta |
 
 Nadie obliga a elegir solo una. Las cifras están al principio de `desalojo.js`.
 
-Los bots de prueba dan una idea del equilibrio. Quien defiende la puerta y atiende a la gente llega al final con cerca de un tercio de la puerta. Quien va primero a por el banco llega justo. Quien solo se dedica a sacar gente pierde la imprenta, y quien no hace nada también, con más detenciones. Falta que lo juegue una persona.
+Los bots de prueba dan una idea del equilibrio. Quien defiende la puerta y atiende a la gente llega al final con cerca de un quinto de la puerta. Quien va primero a por el banco llega justo. Quien solo se dedica a sacar gente pierde la imprenta, y quien no hace nada también, con más detenciones. Falta que lo juegue una persona.
 
 ## Quien tiene miedo
 
-Antes de la primera carga y en cada una, algunas personas se quedan en blanco. Llevan la marca de duda y no se marchan solas. Si un agente las alcanza, caen, y al acabar la carga pueden ir a por ellas. Hay dos salidas:
+Antes de la primera carga y en cada una, algunas personas se quedan en blanco. Llevan la marca de duda y no se marchan solas. Si la línea las alcanza en una carga, caen o se las llevan. Hay dos salidas:
 
 - **Escuchar**, como en cualquier mani. Si se acierta, se quedan.
 - **Sacar de aquí.** Te siguen, hasta cuatro a la vez, a la calle lateral marcada con «Salida», a la izquierda de la imprenta.
@@ -56,6 +57,10 @@ Antes de la primera carga y en cada una, algunas personas se quedan en blanco. L
 ## Qué se ve
 
 Debajo del objetivo hay cuatro datos: cuánto aguanta la puerta, cómo está el banco, cuántas personas tienen miedo y cuántas están a salvo. Son los mismos en ordenador y en móvil. En un móvil en horizontal se esconde la frase de ayuda, como en las demás misiones, y los datos se quedan.
+
+## La cámara
+
+Lidia está en tu grupo con su cámara. Si nadie rompe nada delante de ella antes de la primera carga, la prensa cuenta que [empezó la policía](../quien-empezo.md). Si graba antes el banco roto o ardiendo, cuenta lo contrario. Que Lidia esté aquí es una propuesta de Claude.
 
 ## La portada
 

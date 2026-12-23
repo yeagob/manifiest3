@@ -37,8 +37,8 @@ test('dos piezas juntas en la calzada hacen barricada, y una sola no',()=>{
 test('la barricada frena a quien persigue hasta que la aparta',()=>{
   const {s}=nueva(),a=pieza(s,'contenedor'),b=pieza(s,'obra');for(const [o,y] of [[a,2.4],[b,4]]){o.x=0;o.y=y;o.bar=1;o.aguante=AGUANTE;}
   assert(tope(s,-5,5)<0);assert(tope(s,5,-5)>0);assert.equal(tope(s,3,6),6);assert.equal(tope(s,-99,20),20);
-  const p=lead(s);p.x=8;p.y=3;p.stay=true;p.ord='sola';const c={id:'x',mode:'persigue',base:'reserva',target:p.id,x:-4,y:3,hx:-4,hy:3,ox:-4,oy:3,cool:0,t:0,v:0,walk:0,calm:false};s.cops=[c];
-  for(let i=0;i<6*30;i++){c.t=0;c.mode='persigue';c.target=p.id;step(s);}assert(c.x<0);for(let i=0;i<16*30&&!p.held;i++){c.t=0;step(s);}assert(!a.bar||!b.bar);assert(c.x>0||p.held);
+  const p=lead(s);const solo=()=>{s.people=s.people.filter(q=>q===p);};solo();p.x=8;p.y=3;p.stay=true;p.ord='sola';const c={id:'x',mode:'persigue',base:'reserva',target:p.id,x:-4,y:3,hx:-4,hy:3,ox:-4,oy:3,cool:0,t:0,v:0,walk:0,calm:false};s.cops=[c];
+  for(let i=0;i<6*30;i++){c.t=0;c.mode='persigue';c.target=p.id;step(s);solo();}assert(c.x<0);for(let i=0;i<16*30&&!p.held;i++){c.t=0;step(s);solo();}assert(!a.bar||!b.bar);assert(c.x>0||p.held);
 });
 test('una barricada ardiendo no se aparta',()=>{
   const {s}=nueva(),o=pieza(s,'contenedor');o.x=0;o.y=3;o.bar=1;o.aguante=.1;o.fire=5;for(let i=0;i<60;i++){tope(s,-5,5);step(s);}assert(o.bar);
