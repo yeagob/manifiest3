@@ -92,5 +92,6 @@ Las decisiones de Santiago, que van en [Decisiones](../../vision/decisiones.md).
 | [La sala de la imprenta y Adela](2026-12-24-1400-la-sala-de-la-imprenta-y-adela.md) | La imprenta pasa a ser el centro cultural del barrio: se dibujan la sala, el cartel de venta y a la madre de Eli. | hecho |
 | [El turno de Ferrer](2026-12-24-1403-el-turno-de-ferrer.md) | Primera versión de la misión en la que se manda a la policía: despliegue, órdenes, portada y vuelta de los agentes. | hecho |
 | [La policía detrás y con salidas](2026-12-24-1406-la-policia-detras-y-con-salidas.md) | La línea y la primera carga vienen desde atrás; por los lados solo se entra para disolver, con las salidas marcadas. | hecho |
+| [Dron, biblioteca y vídeo de la mani](2026-12-24-1414-dron-biblioteca-y-video-de-la-mani.md) | El dron con filtros, la biblioteca de portadas y fotos, y el vídeo aéreo que resume cada mani. | hecho |
 
 <!-- arbol:fin -->

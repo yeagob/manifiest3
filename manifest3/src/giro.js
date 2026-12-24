@@ -79,7 +79,7 @@ export function crearGiro({G,Z,R,calle,figurar,vehicular,tirado,pegadas=()=>{}})
   }
   function pinta(s,q,t,w,h,d){
     const clave=o=>o.k==='objeto'?'o'+s.objects.indexOf(o.o):o.k==='suelo'?'s'+s.suelo.indexOf(o.o):o.o?.id;
-    const yo=camara(s,q,w,h,d),oculta=q.oculta??yo.id,l=[],mete=(o,k,x,y,m=CERCA)=>{let z=hondo(x,y),r=lado(x,y),n=Math.hypot(z,r);if(q.ojos&&(k==='persona'||k==='npc'||k==='objeto'&&q.foco?.has('o'+s.objects.indexOf(o)))&&n<HOLGURA&&n>.05){const g=HOLGURA/n;z*=g;r*=g;n=HOLGURA;}if(z<.5||n<m||n>LEJOS||Math.abs(r)*C.F/z>w/2+C.F*3.4/z)return;l.push({o,k,z,n,X:X(r,z),Y:Y(0,z),e:C.F/z});};
+    const yo=camara(s,q,w,h,d),oculta=q.dron?'':q.oculta??yo.id,l=[],mete=(o,k,x,y,m=CERCA)=>{let z=hondo(x,y),r=lado(x,y),n=Math.hypot(z,r);if(q.ojos&&(k==='persona'||k==='npc'||k==='objeto'&&q.foco?.has('o'+s.objects.indexOf(o)))&&n<HOLGURA&&n>.05){const g=HOLGURA/n;z*=g;r*=g;n=HOLGURA;}if(z<.5||n<m||n>LEJOS||Math.abs(r)*C.F/z>w/2+C.F*3.4/z)return;l.push({o,k,z,n,X:X(r,z),Y:Y(0,z),e:C.F/z});};
     for(const p of s.people)if(p.role!=='arrested'&&p.id!==oculta)mete(p,'persona',p.x,p.y,q.selfie?2:CERCA);for(const p of s.cops)mete(p,'policia',p.x,p.y,1.3);for(const p of s.npcs)mete(p,'npc',p.x,p.y);
     for(const o of s.suelo||[])mete(o,'suelo',o.x,o.y);for(const o of s.objects)mete(o,'objeto',o.x,o.y,1.2);for(const o of s.cars)mete(o,'coche',o.x,o.y,2.6);for(const o of s.vans)mete(o,/[02468]$/.test(o.id)?'furgon':'patrulla',o.x,o.y,2.8);
     for(const b of s.blocks)if(b.on&&b.kind==='sindicato')mete(b,'camion',b.x-3.6*b.len/b.full,4.5,2.8);
@@ -96,7 +96,7 @@ export function crearGiro({G,Z,R,calle,figurar,vehicular,tirado,pegadas=()=>{}})
         if(o.o.fire>0)for(let i=0;i<9;i++){const r=seeded(i*13+(o.o.id||0));G.pieza(Z['llama'+i%4],o.e*(.8+r()*.5),0,0,o.e*(1+r()),o.X+((i/8-.5)*2.2)*o.e,o.Y-.25*o.e,[ROJO,0xd9702f,ORO][i%3],1,false);}continue;}
       if(o.k==='suelo'){tirado(o.o,o.X,o.Y,o.e);continue;}
       if(o.k==='furgon'||o.k==='patrulla'||o.k==='camion'){vehicular(o.k,o.X,o.Y,o.e,-C.s<0);continue;}
-      const sen=(o.o.dir||1)*-C.s,atras=(o.o.dir||1)*C.c;if(cerca||q.miran&&(o.k==='persona'||o.k==='npc')||(!q.ojos||q.miran)&&o.n<9&&(o.o.h||0)%6||atras<-.55){marca.vista='frente';marca.flip=o.X>w/2;}else if(atras>.55){marca.vista='espalda';marca.flip=sen<0;}else {marca.vista='';marca.flip=sen<0;}
+      const sen=(o.o.dir||1)*-C.s,atras=(o.o.dir||1)*C.c;if(cerca||q.miran&&(o.k==='persona'||o.k==='npc')||!q.dron&&(!q.ojos||q.miran)&&o.n<9&&(o.o.h||0)%6||atras<-.55){marca.vista='frente';marca.flip=o.X>w/2;}else if(atras>.55){marca.vista='espalda';marca.flip=sen<0;}else {marca.vista='';marca.flip=sen<0;}
       figurar(s,o.o,o.k,o.X,o.Y,o.e,t,marca);
     }
     if(q.ojos)for(const u of q.puntos||[]){const z=hondo(u.x,u.y);if(z>.5)vistos.push({id:u.id,X:X(lado(u.x,u.y),z),Y:Y(0,z),k:C.F/z,z});}

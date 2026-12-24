@@ -37,6 +37,7 @@ Se selecciona y se maneja a una sola persona. Todo lo que hace el ratón se pued
 | [Usar](cosas-de-la-calle.md#usar-lo-que-se-lleva) lo que se lleva | Tocar el objeto en la tarjeta y, si hace falta, elegir dónde | Igual, con clic |
 | [Lanzar](cosas-de-la-calle.md#lanzar-apuntando) una piedra o una botella | Tocarla en la tarjeta, arrastrar para apuntar y «Lanzar» | Clic en ella, mover para apuntar y clic |
 | Mirar en [primera persona](primera-persona.md) | El botón «Primera persona», o tocar a quien se maneja | Igual |
+| Volar el [dron](dron.md) | «Menú» › «Dron» | Igual, o V |
 | [Fijar](pantalla.md#órdenes-a-mano) un botón de abajo | Dejarlo apretado | Su chincheta |
 | Mirar otra parte de la calle | Arrastrar | Arrastrar |
 | Acercar o alejar | Pellizcar | Rueda |
@@ -72,6 +73,7 @@ Si se aleja de su bloque, aparece «Volver con tu grupo».
 | M | Mapa |
 | Espacio | Saltar |
 | P | [Parar el tiempo](pantalla.md#controles-de-tiempo) para mirar, y seguir |
+| V | Volar el [dron](dron.md) y hacer fotos |
 | Escape | Cancelar lo que se está eligiendo, cerrar lo que haya abierto y, si no hay nada, el menú |
 | H | Ayuda |
 

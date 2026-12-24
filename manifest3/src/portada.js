@@ -43,8 +43,11 @@ export function redaccion(s,img){
 }
 function pieDePortada(f){const l=f.nombres.filter(i=>i!==f.by);return pieDeFoto(f)+(l.length?' En la imagen, '+lista(l)+'.':'');}
 export function datosDePortada(s,img){const f=fotoDePortada(s);return {mision:LEVELS[s.level].name,titular:titular(s),entradilla:entradilla(s),foto:f?img(s,f.n):'',pie:f?pieDePortada(f):'',cuerpo:cuerpo(s)};}
-export function portada(s,img,botones=''){
-  const e=s.ended,t=s.stats,f=fotoDePortada(s),src=f?img(s,f.n):'',pie=f?pieDePortada(f):'';
+export function hoja(s,src=''){
+  const e=s.ended,t=s.stats,f=fotoDePortada(s),pie=f?pieDePortada(f):'';
   return '<div class="pr-diario"><div class="pr-cabecera">La Voz del Barrio</div><div class="pr-fecha"><span>San Telmo</span><span>'+esc(LEVELS[s.level].name)+'</span><span>Edición de mañana</span></div><h2>'+esc(titular(s))+'</h2>'+(entradilla(s)?'<p class="pr-entradilla">'+esc(entradilla(s))+'</p>':'')+(src?'<figure><img src="'+src+'" alt="'+esc(f.cap)+'"><figcaption>'+esc(pie)+'</figcaption></figure>':'')+
-    '<div class="pr-columnas">'+cuerpo(s).map(q=>'<p>'+esc(q)+'</p>').join('')+'</div><div class="pr-cifras">'+[...(conCronica(s)?cronica(s).cifras:[[e.standing,'en pie al final']]),...(s.mando?[]:[[t.joined,'se sumaron'],[t.faced.length,'miedos afrontados'],[t.left.length,'se fueron']]),[t.hurt.length,'heridas'],[t.arrested.length,'detenciones'],...(s.mando?[]:[[e.score,'puntos']])].map(([n,q])=>'<span><b>'+n+'</b>'+q+'</span>').join('')+'</div></div><div class="choices row">'+(botones||boton('next','Seguir')+boton('menu','Volver a la portada del juego','alt'))+botonCompartir('enviar:portada','Compartir','alt')+'</div>';
+    '<div class="pr-columnas">'+cuerpo(s).map(q=>'<p>'+esc(q)+'</p>').join('')+'</div><div class="pr-cifras">'+[...(conCronica(s)?cronica(s).cifras:[[e.standing,'en pie al final']]),...(s.mando?[]:[[t.joined,'se sumaron'],[t.faced.length,'miedos afrontados'],[t.left.length,'se fueron']]),[t.hurt.length,'heridas'],[t.arrested.length,'detenciones'],...(s.mando?[]:[[e.score,'puntos']])].map(([n,q])=>'<span><b>'+n+'</b>'+q+'</span>').join('')+'</div></div>';
+}
+export function portada(s,img,botones=''){
+  const f=fotoDePortada(s);return hoja(s,f?img(s,f.n):'')+'<div class="choices row">'+(botones||boton('next','Seguir')+boton('menu','Volver a la portada del juego','alt'))+botonCompartir('enviar:portada','Compartir','alt')+'</div>';
 }

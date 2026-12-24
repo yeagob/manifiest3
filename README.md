@@ -52,6 +52,7 @@ Cuando alguien duda, hay que acercarse y entender qué le pasa. Si no, se va.
 - Zonas y bloques con carácter propio: batucada, camión con altavoz, gigantes, familias, bloque tapado.
 - Manejar a una sola persona, que mueve a su grupo o, gritando, a toda la mani.
 - Periodistas e influencers, con fotos de la propia partida en la portada.
+- Un [dron](manifest3/docs/interfaz/dron.md) con filtros, una biblioteca de portadas y fotos, y el [vídeo](manifest3/docs/historia/video-de-la-mani.md) de cada mani al terminarla.
 - Mapa con la ruta acordada y las alternativas.
 - Misiones centradas cada una en un grupo, hasta llegar a manejar una mani gigante.
 - Personajes con recortes de prensa propios de su grupo y cabezas generadas, todas distintas.
