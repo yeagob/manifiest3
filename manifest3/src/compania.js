@@ -1,9 +1,10 @@
 import {claveDe} from './perfil.js';
+import {tr} from './idioma.js';
 const RUTA='/api/manifiest',COLA='manifest3:entregas',ESPERA=15000,PAUSAS=[400,1500];
 const REPETIBLES=new Set(['perfil','yo','ver','sentarse','levantarse','jugar','entregar','salir','abrir']);
-const SIN_RED='No hay conexión con el servidor. Vuelve a intentarlo en un momento.';
-const SIN_RESPUESTA='El servidor no responde bien. Vuelve a intentarlo.';
-const GUARDADO='No se ha podido entregar todavía. El resultado queda guardado y se enviará al volver la conexión.';
+const SIN_RED=tr('No hay conexión con el servidor. Vuelve a intentarlo en un momento.');
+const SIN_RESPUESTA=tr('El servidor no responde bien. Vuelve a intentarlo.');
+const GUARDADO=tr('No se ha podido entregar todavía. El resultado queda guardado y se enviará al volver la conexión.');
 const local=()=>{try{return globalThis.localStorage??null;}catch{return null;}};
 const dormir=ms=>new Promise(f=>setTimeout(f,ms));
 const pasajero=e=>!e.http||e.http>=500||e.http===429;

@@ -1,5 +1,6 @@
 import {deed,bump,log} from './nucleo.js';
-export const EMPUJABLES={contenedor:{name:'el contenedor',ancho:1.1,paso:.5},obra:{name:'la valla de obra',ancho:.95,paso:.75}};
+import {tr} from './idioma.js';
+export const EMPUJABLES={contenedor:{name:tr('el contenedor'),ancho:1.1,paso:.5},obra:{name:tr('la valla de obra'),ancho:.95,paso:.75}};
 export const BORDILLO=1.5;
 export const PIEZAS=2;
 export const AGUANTE=9;
@@ -11,8 +12,8 @@ export function cerrarPaso(s,o){
   if(!suma(o)||o.dead)return false;
   const l=s.objects.filter(q=>suma(q)&&Math.abs(q.x-o.x)<JUNTAS);if(l.length<PIEZAS||o.bar)return false;
   const crece=l.some(q=>q.bar);for(const q of l)if(!q.bar){q.bar=1;q.aguante=AGUANTE;}
-  s.guard=true;if(crece){log(s,'La barricada crece. Aguantará más.','join');return true;}
-  deed(s,'barricada');bump(s,'tension',9);log(s,'¡Barricada! La policía tendrá que apartarla para pasar.','goal');return true;
+  s.guard=true;if(crece){log(s,tr('La barricada crece. Aguantará más.'),'join');return true;}
+  deed(s,'barricada');bump(s,'tension',9);log(s,tr('¡Barricada! La policía tendrá que apartarla para pasar.'),'goal');return true;
 }
 export function tope(s,a,b){
   if(a<-90)return b;let x=b;
@@ -23,7 +24,7 @@ export function barricadasStep(s,dt){
   for(const o of s.objects){
     if(!o.asedio)continue;o.asedio=false;if(o.fire>0||!corta(o))continue;
     o.aguante=(o.aguante??AGUANTE)-dt;if(o.aguante>0)continue;
-    o.bar=0;o.aguante=0;o.y=.6;if(!s.objects.some(corta))log(s,'La policía aparta la barricada.','bad');
+    o.bar=0;o.aguante=0;o.y=.6;if(!s.objects.some(corta))log(s,tr('La policía aparta la barricada.'),'bad');
   }
 }
 export function esquivar(p,l,dt){

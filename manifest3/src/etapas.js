@@ -3,12 +3,13 @@ import {LEVELS} from './levels.js';
 import {get,lead,gap,block,total,log,able,isActivist,meta,enMeta} from './nucleo.js';
 import {MISIONES,S,H,relevo} from './misiones.js';
 import {startCharge} from './policia.js';
+import {tr} from './idioma.js';
 const plaza=s=>LEVELS[s.level].plaza;
 export const inPlaza=(s,b)=>b.x>plaza(s).x+4;
 const head=s=>block(s,'cabeza').x,to=(s,x,from)=>(head(s)-from)/(x-from);
-const UNI=t=>[S('plaza','Lleva la cabeza a la plaza',s=>head(s)>=plaza(s).x+10,s=>to(s,plaza(s).x+10,plaza(s).x-20)),S('unisono','Que toda la mani cante lo mismo',s=>s.hold>=t,s=>s.hold/t)];
+const UNI=t=>[S('plaza',tr('Lleva la cabeza a la plaza'),s=>head(s)>=plaza(s).x+10,s=>to(s,plaza(s).x+10,plaza(s).x-20)),S('unisono',tr('Que toda la mani cante lo mismo'),s=>s.hold>=t,s=>s.hold/t)];
 export const CANTICOS=3;
-export const STAGES={
+export const STAGES=tr({
   ...MISIONES,
   gatos:[
     S('andar','Acércate a Mónica',s=>gap(lead(s),get(s,'monica'))<2),
@@ -16,7 +17,7 @@ export const STAGES={
     S('llevar','Ponte en el lugar de Mónica',s=>s.flags.swap),
     S('vamos','Pide a tu gente que eche a andar',s=>s.flags.go),
     S('llegar','Haced el recorrido hasta la plaza de la Vila',s=>meta(s).dentro,s=>to(s,meta(s).x,LEVELS.gatos.start)),
-    S('parar','Para la mani en la plaza de la Vila',enMeta,s=>to(s,meta(s).to,meta(s).x),s=>{log(s,'Estáis en la plaza de la Vila. Pide que paren.','goal');}),
+    S('parar','Para la mani en la plaza de la Vila',enMeta,s=>to(s,meta(s).to,meta(s).x),s=>{log(s,tr('Estáis en la plaza de la Vila. Pide que paren.'),'goal');}),
     S('cantar','Haced los tres cánticos en la plaza',s=>s.cantados.length>=CANTICOS,s=>(s.cantados.length+(s.cancion?s.cancion.t/s.cancion.dur:0))/CANTICOS)
   ],
   vispera:[
@@ -37,7 +38,7 @@ export const STAGES={
     ...UNI(8),
     S('carga','Aguantad. Sentaos, ayudad, grabad',s=>s.final?.done,s=>s.final?s.final.t/24:0)
   ]
-};
+});
 export const stage=s=>STAGES[s.level][s.stage]||null;
 export function stages(s,dt){
   const st=stage(s);if(!st||s.ended)return;
@@ -52,11 +53,11 @@ export function stages(s,dt){
   }
   relevo(s,st.need);
   if(!st.done(s))return;
-  log(s,'[Conseguido] '+st.text+'.','done');s.stage++;s.stageT=0;const n=stage(s);
+  log(s,tr('[Conseguido] {text}.',{text:st.text}),'done');s.stage++;s.stageT=0;const n=stage(s);
   if(!n){end(s,LEVELS[s.level].cierre||(LEVELS[s.level].auto?'mision':'final'));return;}
   s.hold=0;n.enter?.(s);
-  if(n.id==='duda'){const p=get(s,'felipe');if(p&&able(p)&&p.id!==s.ctrl){p.doubt=90;p.doubtWhy=who(p.id).fear;s.speech.push({id:p.id,text:who(p.id).fearText,t:9});log(s,p.name+' duda. Acércate y escucha.','bad');}}
-  if(n.id==='carga'){s.final={t:0};const f=block(s,'familias');if(f&&f.on){f.on=false;f.in=false;f.safe=true;s.people=s.people.filter(p=>p.b!=='familias'||p.id===s.ctrl);log(s,'La cola saca a las familias por la calle lateral. Están a salvo.','goal');}log(s,'La plaza se queda quieta.','goal');}
+  if(n.id==='duda'){const p=get(s,'felipe');if(p&&able(p)&&p.id!==s.ctrl){p.doubt=90;p.doubtWhy=who(p.id).fear;s.speech.push({id:p.id,text:who(p.id).fearText,t:9});log(s,tr('{name} duda. Acércate y escucha.',{name:p.name}),'bad');}}
+  if(n.id==='carga'){s.final={t:0};const f=block(s,'familias');if(f&&f.on){f.on=false;f.in=false;f.safe=true;s.people=s.people.filter(p=>p.b!=='familias'||p.id===s.ctrl);log(s,tr('La cola saca a las familias por la calle lateral. Están a salvo.'),'goal');}log(s,tr('La plaza se queda quieta.'),'goal');}
 }
 export function end(s,why){
   if(s.ended)return;const st=s.stats,safe=block(s,'familias')?.safe?block(s,'familias').n:0,standing=total(s)+safe-st.hurt.filter(i=>!st.helped.includes(i)).length;
@@ -67,9 +68,9 @@ export function end(s,why){
 }
 export function fate(s,p){
   const st=s.stats,id=p.id;
-  if(st.arrested.includes(id))return s.legal?'Salió esa misma noche, con asistencia legal.':'Ha pasado la noche en comisaría.';
-  if(st.hurt.includes(id))return st.helped.includes(id)?'Alguien le acompañó a casa.':'Volvió a casa sin ayuda.';
-  if(st.left.includes(id))return 'Se fue antes de llegar. Ha escrito para preguntar.';
-  if(s.desalojo?.salvadas.includes(id))return 'Salió de allí del brazo de alguien.';
-  if(p.faced)return 'Se quedó hasta el final, con su miedo al lado.';return isActivist(p)?'Ya pregunta por la próxima.':'Estuvo hasta el final.';
+  if(st.arrested.includes(id))return s.legal?tr('Salió esa misma noche, con asistencia legal.'):tr('Ha pasado la noche en comisaría.');
+  if(st.hurt.includes(id))return st.helped.includes(id)?tr('Alguien le acompañó a casa.'):tr('Volvió a casa sin ayuda.');
+  if(st.left.includes(id))return tr('Se fue antes de llegar. Ha escrito para preguntar.');
+  if(s.desalojo?.salvadas.includes(id))return tr('Salió de allí del brazo de alguien.');
+  if(p.faced)return tr('Se quedó hasta el final, con su miedo al lado.');return isActivist(p)?tr('Ya pregunta por la próxima.'):tr('Estuvo hasta el final.');
 }
