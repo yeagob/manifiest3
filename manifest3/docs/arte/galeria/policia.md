@@ -2,7 +2,7 @@
 titulo: Capturas de policía
 resumen: Capturas de la policía y de las personas infiltradas.
 estado: en-curso
-actualizado: 2026-12-23
+actualizado: 2026-12-24
 codigo: []
 skills: []
 ---
@@ -18,8 +18,9 @@ Estás en: [Documentación de Manifiest](../../INDICE.md) › [Arte](../INDICE.m
 - [Persona infiltrada descubierta](#persona-infiltrada-descubierta)
 - [Línea y furgón](#línea-y-furgón)
 - [El cordón](#el-cordón)
-- [La línea delante de la mani](#la-línea-delante-de-la-mani)
+- [La línea detrás de la mani](#la-línea-detrás-de-la-mani)
 - [La carga](#la-carga)
+- [Disolver por los lados](#disolver-por-los-lados)
 - [Una detención](#una-detención)
 - [Relacionado](#relacionado)
 
@@ -49,11 +50,11 @@ El cordón del final de la ruta, antes de la plaza.
 
 La misión de la fila azul, con Ana frente al cordón.
 
-## La línea delante de la mani
+## La línea detrás de la mani
 
-![Una fila de escudos cruza la calle ante la pancarta](../../capturas/policia/linea-delante.jpg)
+![Una fila de escudos y un furgón siguen a la última fila de la mani](../../capturas/policia/linea-detras.jpg)
 
-Con mucha tensión, la fila cierra la calle y retrocede al paso de la cabeza.
+Con mucha tensión, la fila cierra la calle detrás de la cola y la sigue.
 
 ## La carga
 
@@ -64,6 +65,24 @@ Se ha autorizado la carga y la línea se cierra.
 ![La fila entera avanza a la vez contra la pancarta](../../capturas/policia/carga-avanza.jpg)
 
 Avanza toda junta mientras Lidia lo graba.
+
+![Los agentes avanzan desde atrás hacia la cola](../../capturas/policia/carga-desde-atras.jpg)
+
+La carga corriente empieza detrás de la cola.
+
+## Disolver por los lados
+
+![Los agentes salen de una calle lateral entre la batucada y los maestros](../../capturas/policia/disolver-entra.jpg)
+
+Entran por una calle lateral y parten la mani.
+
+![Dos filas de agentes se alejan una de otra](../../capturas/policia/disolver.jpg)
+
+Cada fila empuja hacia una punta, y las dos quedan abiertas.
+
+![Un cartel de salida en una calle lateral](../../capturas/policia/salida.jpg)
+
+Las calles por las que se puede salir quedan señaladas.
 
 ## Una detención
 

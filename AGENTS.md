@@ -30,6 +30,7 @@ Esta carpeta se queda siempre en `develop` y la comparten varias sesiones: no ca
 ## Reglas del proyecto
 
 - Se escribe en español.
+- Todo texto que se ve o se oye sale en castellano y en inglés. Antes de escribir o cambiar uno, lee la skill `localizacion`.
 - El código no lleva comentarios. Lo que haya que explicar va en la documentación.
 - Se hace lo pedido, sin añadidos.
 - Los documentos del proyecto viven en `manifest3/docs`.

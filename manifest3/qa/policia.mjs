@@ -18,9 +18,9 @@ try{
   const mira=x=>p.ev('(()=>{const S=qa.s;qa.v.mira='+x+';S.eye=qa.v.mira;})()');
   await en("window.fija=setInterval(()=>{if(qa.s.tension>50)qa.s.tension=70;},200);S.tension=70;");await p.until('qa.s.fila',9000);await sleep(4500);await mira('S.fila.x+4');await sleep(3500);await foto('5-linea');
   ok('la línea está detrás',await en("const l=S.cops.filter(c=>c.mode==='fila'),b=S.blocks.filter(b=>b.on).at(-1);return l.length>4&&l.every(c=>Math.abs(c.x-S.fila.x)<1.6&&c.x<b.x-b.len)"));
-  await p.ev('clearInterval(window.fija)');await en("S.tension=95;");await p.until("qa.s.charge?.fase==='avanza'",12000);const e=await p.ev("(()=>{const b=document.querySelector('#detencion .carga');if(!b)return null;const r=b.getBoundingClientRect();return [r.height,r.left>=0&&r.right<=innerWidth]})()");
-  await sleep(2500);await mira('S.charge.alas[0].x+3');await sleep(700);await foto('6-desde-atras');ok('carga desde atrás',await en("return S.charge?.lado==='detras'"));
+  await p.ev('clearInterval(window.fija)');await en("S.tension=95;qa.v.mira=null;");await p.until("qa.s.charge?.fase==='avanza'",12000);await sleep(400);const e=await p.ev("(()=>{const b=document.querySelector('#detencion .carga');if(!b)return null;const r=b.getBoundingClientRect();return [r.height,r.left>=0&&r.right<=innerWidth]})()");
+  await sleep(1200);await mira('S.charge.alas[0].x+3');await sleep(3200);await foto('6-desde-atras');ok('carga desde atrás',await en("return S.charge?.lado==='detras'"));
   await p.until('!qa.s.charge',20000);await en("S.eye=S.blocks[0].x-20;S.tension=95;");await p.until("qa.s.charge?.k==='disolver'",9000);await mira('S.charge.x');await sleep(2300);await foto('7-disolver-entra');await p.until("qa.s.charge?.fase==='avanza'",9000);await sleep(3000);await foto('8-disolver');await mira('S.charge.salidas.slice().sort((a,b)=>Math.abs(a-S.charge.x)-Math.abs(b-S.charge.x))[0]');await sleep(1800);await foto('9-salida');
-  ok('hay salidas',await en("return S.charge.salidas.length>0"));ok('el aviso de la carga lejana cabe',!e||e[0]>=44&&e[1],JSON.stringify(e));
+  ok('hay salidas',await en("return S.charge.salidas.length>0"));ok('el aviso de la carga lejana cabe',e&&e[0]>=44&&e[1],JSON.stringify(e));
   ok('sin desbordar',await p.ev('document.documentElement.scrollWidth<=innerWidth'));ok('sin errores',!p.errors.length,JSON.stringify(p.errors.slice(0,2)));
 }catch(e){ok('ERROR '+e.message,false);await foto('error');}finally{await Promise.race([p.close(),sleep(2000)]);process.exit(mal?1:0);}

@@ -1,3 +1,4 @@
+import {tr} from './idioma.js';
 import {LEVELS} from './levels.js';
 import {RUTAS,optOf} from './rutas.js';
 import {LEN,block,column,total} from './nucleo.js';
@@ -16,12 +17,12 @@ export const entradas=l=>l.salidas.filter(q=>q.por==='lateral'&&q.x>l.cola+MARGE
 export function encierra(l,{k,lado,x}){
   const hay=por=>l.salidas.some(q=>q.por===por);
   if(lado==='lados'){
-    if(k!=='disolver')return 'A los lados solo se entra para disolver.';
-    if(!entradas(l).some(q=>q.x===x))return 'No hay una calle lateral por la que entrar.';
-    return hay('delante')||l.salidas.some(q=>q.por==='lateral'&&q.x>x+LIBRE)?'':'La gente de delante no tendría por dónde salir.';
+    if(k!=='disolver')return tr('A los lados solo se entra para disolver.');
+    if(!entradas(l).some(q=>q.x===x))return tr('No hay una calle lateral por la que entrar.');
+    return hay('delante')||l.salidas.some(q=>q.por==='lateral'&&q.x>x+LIBRE)?'':tr('La gente de delante no tendría por dónde salir.');
   }
-  if(lado==='detras'&&k!=='escoltar'&&!hay('delante'))return 'Con la calle cortada delante, empujar desde atrás encierra a la gente.';
-  return hay('detras')?'':'La gente no tendría por dónde salir.';
+  if(lado==='detras'&&k!=='escoltar'&&!hay('delante'))return tr('Con la calle cortada delante, empujar desde atrás encierra a la gente.');
+  return hay('detras')?'':tr('La gente no tendría por dónde salir.');
 }
 export function opciones(s,l=analizar(s)){
   return [{k:'escoltar',lado:'detras'},{k:'linea',lado:'detras'},{k:'cargar',lado:'detras'},{k:'cargar',lado:'delante'},...entradas(l).map(q=>({k:'disolver',lado:'lados',x:q.x,calle:q.name}))].map(o=>({...o,pega:encierra(l,o)}));

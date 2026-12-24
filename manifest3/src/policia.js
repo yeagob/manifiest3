@@ -1,3 +1,4 @@
+import {tr} from './idioma.js';
 import {LEVELS} from './levels.js';
 import {rnd,clamp,gap,get,block,column,log,say,pick,bump,able,holds,mine,LEN,suena,ABUCHEO} from './nucleo.js';
 import {soltar} from './inventario.js';
@@ -88,10 +89,10 @@ function formar(s,q,n,mode,ala=0){
 const enSuSitio=(c,q,v,dt)=>{if(walkTo(c,adonde(q,c),c.sitio,v,dt))c.dir=q.dir;};
 export function mandar(s,o){
   const l=analizar(s);if(s.charge||encierra(l,o))return false;
-  if(o.k==='escoltar'){if(!s.fila)return true;s.fila=null;for(const c of s.cops)if(c.mode==='fila')c.mode=c.base;log(s,'La línea de policía se deshace.','goal');return true;}
+  if(o.k==='escoltar'){if(!s.fila)return true;s.fila=null;for(const c of s.cops)if(c.mode==='fila')c.mode=c.base;log(s,tr('La línea de policía se deshace.'),'goal');return true;}
   if(o.k==='linea'){
     if(s.fila)return true;const q={x:tope(s,l.cola-DETRAS-2,l.cola-DETRAS),dir:1};if(!formar(s,q,EN_FILA,'fila'))return false;
-    s.fila=q;log(s,'La policía forma una línea detrás de la cola. Si la tensión sigue subiendo, cargará.','bad');return true;
+    s.fila=q;log(s,tr('La policía forma una línea detrás de la cola. Si la tensión sigue subiendo, cargará.'),'bad');return true;
   }
   startCharge(s,13,false,o);return !!s.charge;
 }
@@ -111,7 +112,7 @@ export function startCharge(s,dur=13,scripted=false,{lado,x,n=scripted?16:12,has
   let van=0;alas.forEach((q,i)=>{van+=formar(s,q,Math.ceil(n/alas.length),'carga',i);});
   s.charge={k:lados?'disolver':'cargar',lado,t:0,dur:dur+FORMA,scripted,sat:0,x:lados?x:dir>0?l.cola:l.cabeza,fase:'forma',alas,presas:0,max:Math.max(1,Math.round(van/5)),van:0,tope:Math.min(SE_VAN[1],Math.round(l.gente*SE_VAN[0])),salidas:l.salidas.filter(q=>q.por==='lateral'&&(!lados||q.x!==x)).map(q=>q.x)};
   s.ultima=s.time;s.flags.charge=true;suena(s,'shield',alas[0].x);
-  log(s,lados?'La policía entra por los lados para disolver la mani. Deja libres la calle por delante, por detrás y las laterales.':dir>0?'La policía cierra la línea detrás de la cola. ¡Se ha autorizado la carga!':'La policía cierra la línea delante. Por detrás la calle queda libre. ¡Se ha autorizado la carga!','bad');
+  log(s,lados?tr('La policía entra por los lados para disolver la mani. Deja libres la calle por delante, por detrás y las laterales.'):dir>0?tr('La policía cierra la línea detrás de la cola. ¡Se ha autorizado la carga!'):tr('La policía cierra la línea delante. Por detrás la calle queda libre. ¡Se ha autorizado la carga!'),'bad');
 }
 export function stopCharge(s,why){
   const q=s.charge;s.charge=null;s.ultima=s.time;s.tension=Math.min(s.tension,40);s.cops.forEach(c=>{if(c.mode==='carga'){c.mode=q.lado==='lados'?'retira':c.base;c.calle=q.x;c.cool=8;c.golpe=0;}});log(s,why,'goal');
@@ -120,7 +121,7 @@ const sentada=(s,p)=>block(s,p.b)?.st==='sienta'&&p.ord==='fila';
 function cargaStep(s,dt,near){
   const q=s.charge;if(!q||!q.fase)return;
   if(q.fase==='forma'){
-    if(q.t<FORMA)return;q.fase='avanza';suena(s,'shield',q.alas[0].x);log(s,q.k==='disolver'?'¡Carga policial por los lados! Salid por donde queda libre o sentaos.':'¡Carga policial'+(q.lado==='detras'?' desde atrás':'')+'! Avanzan todos a la vez. Apartaos o sentaos.','bad');registrar(s,'policia',q.alas[0].x,'carga');
+    if(q.t<FORMA)return;q.fase='avanza';suena(s,'shield',q.alas[0].x);log(s,q.k==='disolver'?tr('¡Carga policial por los lados! Salid por donde queda libre o sentaos.'):q.lado==='detras'?tr('¡Carga policial desde atrás! Avanzan todos a la vez. Apartaos o sentaos.'):tr('¡Carga policial! Avanzan todos a la vez. Apartaos o sentaos.'),'bad');registrar(s,'policia',q.alas[0].x,'carga');
     for(const b of s.blocks)if(b.on&&b.st==='anda'&&q.alas.some(a=>a.dir>0&&b.x>a.x&&b.x-b.len<a.x+26))b.run=Math.max(b.run,8);
   }
   q.alas.forEach((a,i)=>{
