@@ -52,7 +52,7 @@ export const FINA=[
   {lado:[[-.12,-.06],[-.155,-.26],[-.05,-.35],[.12,-.33],[.13,-.24],[.2,-.17],[.135,-.13],[.115,-.02],[.075,.045],[.01,.02]],frente:[[0,-.375],[.115,-.35],[.15,-.22],[.115,-.06],[.04,.045],[0,.055]]},
   {lado:[[-.15,-.04],[-.165,-.28],[-.02,-.355],[.125,-.31],[.14,-.22],[.19,-.15],[.145,-.12],[.14,-.03],[.04,.01],[-.06,.0]]}
 ];
-const PROPIAS={adela:{cara:'.fina0',ojos:65,boca:44},eli:{cara:'.fina0',ojos:65,boca:44,pelo:'suelta',peloC:'#5a3a28',gorroC:'#25201f'},rosa:{pelo:'ondas'},alexis:{pelo:'trenza',peloC:'#25201f'},lola:{pelo:'fleca'},noa:{pelo:'cortina'},ferrer:{pelo:'coleta',peloC:'#3b2f2b'}};
+const PROPIAS={eli:{cara:'.fina0',ojos:65,boca:44,pelo:'suelta',peloC:'#5a3a28',gorroC:'#25201f'},rosa:{pelo:'ondas'},alexis:{pelo:'trenza',peloC:'#25201f'},lola:{pelo:'fleca'},noa:{pelo:'cortina'},ferrer:{pelo:'coleta',peloC:'#3b2f2b'}};
 const VIEJOS=26,VERSIONES=5;
 export const MOUTHS=48;
 export const NOSES=7;

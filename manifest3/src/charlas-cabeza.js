@@ -81,7 +81,7 @@ C('miguel',{
   hoja:['Una hoja torcida. Pensé que me echaban. La colgaron en la pared. Dijeron que las rectas ya las hace cualquiera.',[],{cuenta:3,valor:5}],
   primera:['La primera de verdad. No sabía que iban a estar tan cerca, con los cascos. ¿Siempre son tantos?',[['Ponte en el centro. Voy a tu lado.','centro'],['Ellos también tienen veinte años.','veinte']],{acota:'Baja la voz.'}],
   centro:['Vale. Es raro: tengo miedo y a la vez hacía mucho que no me sentía tan despierto. Como si hasta hoy hubiera estado en modo avión.',[],{calma:25}],
-  veinte:['No lo había pensado. Alguno iría a mi instituto. Nos dijeron a todos que buscáramos algo seguro. A él le dieron un casco y a mí un finiquito.',[],{calma:15,activa:4}]
+  veinte:['No lo había pensado. Alguno iría a mi instituto. Nos dijeron a todos que buscáramos algo seguro. A él le dieron un casco y a mí las uñas azules.',[],{calma:15,activa:4}]
 }),
 C('carmen',{
   hola:['He enterrado a tres alcaldes. Este tampoco me va a echar.',[['¿De qué está hecha esa bandera?','bandera'],['¿No te cansas de luchar?','cansar'],['¿Cómo era esto antes?','antes']],{acota:'Te coge del brazo sin preguntar.'}],

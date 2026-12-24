@@ -118,11 +118,9 @@ export const EN={
   'Le suben el alquiler en enero y no puede pagarlo.':'The rent goes up in January and they can\'t pay it.',
   'Han cerrado el ambulatorio de su calle.':'The health centre in their street has been closed.',
   'Creció en San Telmo y quiere envejecer allí.':'They grew up in San Telmo and want to grow old there.',
-  'Su padre solo sale de casa para ir a la sala de la imprenta.':'Their father only leaves the house to go to the print shop\'s back room.',
   'La plaza donde jugaba será un aparcamiento.':'The square where they used to play is going to be a car park.',
   'Vino por una amiga a la que van a desahuciar.':'They came for a friend who\'s about to be evicted.',
   'No quiere que sus hijos aprendan a callarse.':'They don\'t want their children to learn to keep quiet.',
-  'Su madre aprendió a leer en la sala de la imprenta.':'Their mother learned to read in the print shop\'s back room.',
   'Le echaron una mano una vez. Hoy la devuelve.':'Someone gave them a hand once. Today they\'re returning it.',
   'Cree que sola no se puede, y aquí hay mucha gente.':'They think you can\'t do it alone, and there are a lot of people here.',
   'Prometió venir a alguien que ya no puede.':'They promised to come to someone who no longer can.',
@@ -131,9 +129,7 @@ export const EN={
   'Hoy trabajo. Mañana, quién sabe.':'I\'ve got work today. Tomorrow, who knows.',
   'Ya no conozco a nadie en mi escalera.':'I don\'t know anyone on my staircase any more.',
   'En mi calle hay más maletas que carritos de la compra.':'There are more suitcases than shopping trolleys in my street.',
-  'Si cierran la sala, ¿a dónde va a ir mi padre por las tardes?':'If they close the back room, where\'s my dad going to go in the afternoons?',
   'La del cuarto lleva tres noches sin dormir.':'The woman on the fourth floor hasn\'t slept for three nights.',
-  'Mi vecina solo habla con alguien cuando baja a la imprenta.':'My neighbour only talks to anyone when she goes down to the print shop.',
   'No es por mí. Es que no hay derecho.':'It\'s not for me. It\'s just not right.',
   'Son muchísimos. No esperaba tantos cascos.':'There are so many of them. I didn\'t expect all these helmets.',
   'Con el uniforme delante se me olvida andar.':'With a uniform in front of me I forget how to walk.',
@@ -216,5 +212,9 @@ export const EN={
   'Reparte congelados':'Delivers frozen food',
   'Lleva a su madre al médico':'Taking their mother to the doctor\'s',
   'Llega tarde a trabajar':'Late for work',
-  'Se quedó en el atasco y bajó la ventanilla.':'They got stuck in the traffic and wound the window down.'
+  'Se quedó en el atasco y bajó la ventanilla.':'They got stuck in the traffic and wound the window down.',
+  'Toca la guitarra en los conciertos de la imprenta.':'Plays the guitar at the print shop\'s concerts.',
+  'Hace teatro en la imprenta y nunca se sabe el texto.':'Does theatre at the print shop and never knows the lines.',
+  'Si venden la imprenta, ¿dónde ensayamos?':'If they sell the print shop, where do we rehearse?',
+  'A media escalera la conozco de los talleres de la imprenta.':'Half my stairwell I know from the print shop\'s workshops.'
 };
