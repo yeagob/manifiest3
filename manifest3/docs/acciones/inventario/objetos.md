@@ -2,7 +2,7 @@
 titulo: Objetos
 resumen: Qué objetos existen, cuáles se gastan, cuáles se pueden dar, soltar o recoger y por qué alguien rechaza uno.
 estado: en-curso
-actualizado: 2026-12-23
+actualizado: 2026-12-24
 codigo: [src/objetos.js, src/inventario.js, src/arrastrar.js]
 skills: [ampliar-objetos]
 ---
@@ -64,7 +64,7 @@ Si alguien ya llevaba lo mismo y se gasta, las cantidades se suman.
 
 `recogible` dice qué hay al alcance y `recoger` lo coge.
 
-- **Piedras:** salen de los escombros. Solo las cogen el bloque tapado y quien tiene mucho activismo, si su bloque no lo rechaza. Hay un tope por persona, `PIEDRAS`.
+- **Piedras:** salen de los escombros. Las coge cualquier persona adulta que se maneje. Por su cuenta, solo el bloque tapado y quien tiene mucho activismo, si su bloque no lo rechaza. Hay un tope por persona, `PIEDRAS`.
 - **Lo que alguien soltó, o llevaba cuando le detuvieron:** queda en `s.suelo` con su cantidad y su posición. Lo coge cualquiera a quien no se le aplique uno de los motivos anteriores.
 - **Lo que hay en un contenedor:** palos, botellas y latas, o un mechero. Está en [Contenedores y vallas de obra](../../mundo/mobiliario.md).
 
