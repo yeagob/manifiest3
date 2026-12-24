@@ -44,6 +44,8 @@ Se muestran todas las que se guardan, también las de compañeros, de mejor a pe
 
 «Compartir» la convierte en una imagen con el enlace al juego. Está en [Compartir fuera del juego](../interfaz/compartir.md).
 
+La página se queda además en la [Biblioteca](../interfaz/biblioteca.md). Debajo de ella está el botón para ver el [vídeo de la mani](video-de-la-mani.md).
+
 ## Qué provoca
 
 Cada asunto suma o resta ambiente, apoyo del barrio o repercusión, y eso pasa a la misión siguiente. Un incendio da mucho que hablar y aleja al vecindario, sobre todo si lo que arde es una tienda del barrio. La mani que baila se comenta menos fuera y une más al barrio.

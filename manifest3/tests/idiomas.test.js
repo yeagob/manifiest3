@@ -20,8 +20,8 @@ test('las traducciones conservan los huecos y no se contradicen',async()=>{
 });
 test('la lista de pendientes solo nombra archivos que existen',()=>{const l=archivos();assert.deepEqual([...LISTA.pendientes,...Object.keys(LISTA.normales)].filter(f=>!l.includes(f)),[]);});
 test('tr traduce frases, rellena huecos y recorre datos sin tocar claves internas',()=>{
-  assert.equal(tr('{score} puntos',{score:3}),'3 puntos');
-  en('en',()=>{assert.equal(tr('{score} puntos',{score:3}),'3 points');assert.equal(tr('No está en el catálogo'),'No está en el catálogo');assert.deepEqual(tr({id:'puntos',name:'Opciones',l:['Pausa',{f:1}]}),{id:'puntos',name:'Options',l:['Paused',{f:1}]});});
+  assert.equal(tr('Filtro «{filtro}»',{filtro:3}),'Filtro «3»');
+  en('en',()=>{assert.equal(tr('Filtro «{filtro}»',{filtro:3}),'“3” filter');assert.equal(tr('No está en el catálogo'),'No está en el catálogo');assert.deepEqual(tr({id:'puntos',name:'Opciones',l:['Pausa',{f:1}]}),{id:'puntos',name:'Options',l:['Paused',{f:1}]});});
 });
 test('una partida guardada en un idioma se abre en otro',()=>{const s={log:['Opciones'],n:1,id:'puntos'};trasladar(s,'es','en');assert.deepEqual(s,{log:['Options'],n:1,id:'puntos'});trasladar(s,'en','es');assert.deepEqual(s,{log:['Opciones'],n:1,id:'puntos'});});
 test('el buscador de textos entiende comillas, plantillas y expresiones regulares',()=>{
