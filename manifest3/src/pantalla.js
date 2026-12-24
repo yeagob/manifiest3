@@ -8,7 +8,7 @@ import {apuntar,caida,enOrden} from './lanzamiento.js';
 import {arrojadizo} from './mobiliario.js';
 import {stage} from './etapas.js';
 import {frentes} from './desalojo.js';
-import {mini,ficha,tuya,etiqueta,esc} from './ficha.js';
+import {mini,ficha,tuya,persona,esc} from './ficha.js';
 import {LEVELS} from './levels.js';
 import {escuchaCruce} from './cruce.js';
 import {pintarMani,mapaGrande,queda,AVISO,rutaDibujada,tienePlano,bloqueEn,xEn} from './mapa.js';
@@ -24,14 +24,14 @@ import {cara,icono} from './ficha.js';
 import {leer as leerRedes,redes,cuenta,llevaMovil} from './redes.js';
 import {tr,region} from './idioma.js';
 const $=q=>document.querySelector(q);
-const PIEZAS=['mapa','ritmo','objetos','medidas','gente','volver'],CIERRA={mapa:'mapa',saltar:'mapa',pedir:'pedir',gente:'gente',volver:'volver'};
+const PIEZAS=['mapa','ritmo','objetos','medidas','companeria','volver'],CIERRA={mapa:'mapa',saltar:'mapa',pedir:'pedir',gente:'gente',volver:'volver'};
 const PARADAS=new Set(['lanza','ans','dejar','dar','soltar','ir','cosa','relevo','usar','atender','llamar','accion','compartir','hablar','coger','hacer','pedir','grito','gente','volver']);
 const ICONO={reloj:'<svg class="trazo" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 6.5V12l4 2.5"/></svg>',pausa:'<svg viewBox="0 0 24 24"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>',sigue:'<svg viewBox="0 0 24 24"><path d="M6 3l14 9-14 9z"/></svg>'};
 const APRETAR=450,LEJOS=24;
 export function makePantalla({scene,estado,hacer,v,menu=()=>{},sonar=()=>{},camara=null,ojos=null,recordar={get:()=>null,set:()=>{}}}){
-  const lienzo=$('#stage'),ultimo={};let modal='',vista='',juego=false,evVisto=null,elegida='',leyendo=0,sobreP=false,pedir=false,mapaAbierto=false,bloque='',velocidad=1,cosa=null,usando='',puntos=[],recado=null,recientes=[],apretado=false,fijo=false,leidoHasta=-1,objetivo='',destaca=0,manejo='',cambio=0,fuera=false,dicho='',quieta=false,mano=null,tras=0,tiempos=!!recordar.get('tiempo'),freno=0,fijadas=sanear(recordar.get('fijadas'));
+  const lienzo=$('#stage'),ultimo={};let modal='',vista='',juego=false,evVisto=null,elegida='',viendo=false,leyendo=0,sobreP=false,pedir=false,mapaAbierto=false,bloque='',velocidad=1,cosa=null,usando='',puntos=[],recado=null,recientes=[],apretado=false,fijo=false,leidoHasta=-1,objetivo='',destaca=0,manejo='',cambio=0,fuera=false,dicho='',quieta=false,mano=null,tras=0,tiempos=!!recordar.get('tiempo'),freno=0,fijadas=sanear(recordar.get('fijadas'));
   Object.assign(v,{zoom:v.zoom??1,mira:v.mira??null,sobre:'',marca:null,tactil:matchMedia('(pointer:coarse)').matches});
-  const MOVEDIZAS=['#acciones','#marcadas','#etiqueta','#yo','#pedir'];let pulsando=false;
+  const MOVEDIZAS=['#acciones','#marcadas','#etiqueta','#yo','#otra','#pedir'];let pulsando=false;
   addEventListener('pointerdown',e=>{pulsando=!!e.target.closest?.(MOVEDIZAS.join());},true);for(const k of ['pointerup','pointercancel'])addEventListener(k,()=>setTimeout(()=>{pulsando=false;},40),true);
   const poner=(q,h)=>{if(pulsando&&MOVEDIZAS.includes(q))return;if(ultimo[q]!==h){ultimo[q]=h;$(q).innerHTML=h;}};
   const activo=()=>juego&&!modal&&!camara?.abierta&&!ojos?.para&&!estado().ev&&!estado().ended;
@@ -79,9 +79,9 @@ export function makePantalla({scene,estado,hacer,v,menu=()=>{},sonar=()=>{},cama
     if(u.acera){const q=enLaAcera(s);if(!q){avisa(tr('No queda nadie mirando en la acera.'));return;}v.mira=null;const va=()=>{const s=estado(),a=lead(s),q=enLaAcera(s);return q&&a?{x:q.x+(a.x<q.x?-1:1),y:Math.max(.8,q.y+.5),d:Math.hypot(q.x-a.x,q.y-a.y)}:null;};control.irCosa(va(),()=>(va()?.d??99)<2.6,()=>{accion('hacer:'+u.ids[0]);},va);return;}
     if(hacer('accion',u.ids[0])!==false)usada('hacer:'+u.ids[0]);else if(p.act)avisa(tr('Termina antes lo que estás haciendo.'));
   }
-  function elegir(id){usando='';cosa=null;elegida=elegida===id?'':id;pintar();}
+  function elegir(id){usando='';cosa=null;elegida=elegida===id?'':id;viendo=false;pintar();}
   function leer(si,raton){if(raton)sobreP=!!si;else if(si)leyendo=6;pancarta();}
-  function llevar(id){usando='';if(ojos?.volando)return;if(ojos?.abierta&&ojos.para){ojos.salta(id);v.mira=null;elegida='';control.quieto();return;}ojos?.cierra();const s=estado(),p=get(s,id);if(!p||id===lead(s)?.id){elegir(id);return;}if(mine(s,p)&&able(p)){hacer('controlar',id);v.mira=null;elegida='';control.quieto();sonar('talk');}else elegida=id;pintar();}
+  function llevar(id){usando='';if(ojos?.volando)return;if(ojos?.abierta&&ojos.para){ojos.salta(id);v.mira=null;elegida='';control.quieto();return;}ojos?.cierra();const s=estado(),p=get(s,id);if(!p||id===lead(s)?.id){elegir(id);return;}if(mine(s,p)&&able(p)){hacer('controlar',id);v.mira=null;elegida='';control.quieto();sonar('talk');}else {elegida=id;viendo=false;}pintar();}
   function mapa(si){mapaAbierto=si;if(!si){bloque='';fijo=false;}$('#mapa').classList.toggle('abierto',si);document.body.classList.toggle('con-mapa',si);$('#mapa').setAttribute('aria-expanded',si);pintar();}
   function saltar(id){
     const s=estado(),b=block(s,id);if(!b)return;const antes=lead(s)?.id;control.quieto();elegida='';
@@ -105,6 +105,7 @@ export function makePantalla({scene,estado,hacer,v,menu=()=>{},sonar=()=>{},cama
       case 'soltar':if(hacer('soltar',q)){sonar('paper');abrir(ficha(s,lead(s).id),'ficha');}break;
       case 'llevar':cerrar();llevar(q);break;
       case 'tocar':elegir(q);break;
+      case 'detalles':viendo=!viendo;break;
       case 'ir':elegida='';cosa=null;control.irA(q);break;
       case 'ver':{const c=cosaDe(s,q);elegida='';if(c)cosa=c;break;}
       case 'cosa':{const c=cosaDe(s,u);ojos?.cierra();if(c)hazlo(c,w);break;}
@@ -164,7 +165,7 @@ export function makePantalla({scene,estado,hacer,v,menu=()=>{},sonar=()=>{},cama
     if(lanzando()&&(c==='Escape'||n)){if(c==='Escape')usando='';else if(n[1]==='1')lanza();pintar();return;}
     if(usando&&(c==='Escape'||n)){const b=c==='Escape'?null:document.querySelectorAll('#acciones [data-a^="cosa:"]')[n[1]-1];if(c==='Escape')usando='';else if(b)accion(b.dataset.a);pintar();return;}
     if(n){const o=barra(s,fijadas,recientes)[n[1]-1];if(o&&!o.dis)accion(o.a);return;}
-    if(c==='KeyE'&&(cosa||elegida&&elegida!==s.ctrl)){const b=$('#etiqueta [data-a]');if(b)accion(b.dataset.a);return;}
+    if(c==='KeyE'&&(cosa||elegida&&elegida!==s.ctrl)){const b=$(elegida?'#otra [data-a^="ir:"]':'#etiqueta [data-a]');if(b)accion(b.dataset.a);return;}
     const m={KeyE:'hablar',KeyX:'coger',KeyG:'pedir',KeyC:'ficha',KeyM:'mapa',KeyR:'volver',KeyH:'ayuda',KeyP:'quieta',Escape:'pausa'}[c];
     if(c==='Escape'&&(pedir||mapaAbierto||elegida||cosa)){pedir=false;elegida='';cosa=null;mapa(false);return;}
     if(c==='Escape'&&s.charla){accion('dejar');return;}
@@ -221,7 +222,7 @@ export function makePantalla({scene,estado,hacer,v,menu=()=>{},sonar=()=>{},cama
     $('#regresar').hidden=v.mira===null||!!v.tiro||tras>0||mapaAbierto;poner('#regresar',tr('Volver con {name}',{name:esc(who(p.id).name)}));
     poner('#ritmo',!quieta&&velocidad>1?'×'+velocidad:ICONO.reloj);$('#ritmo').setAttribute('aria-expanded',tiempos);
     $('#tiempo').hidden=!tiempos||!abierto(s,'ritmo');poner('#tiempo','<button data-a="quieta" aria-label="'+(quieta?tr('Seguir'):tr('Pausa'))+'" title="'+(quieta?tr('Seguir'):tr('Pausa'))+' (P)">'+(quieta?ICONO.sigue:ICONO.pausa)+'</button>'+[2,3].map(n=>'<button data-a="veloz:'+n+'" class="'+(velocidad===n&&!quieta?'on':'')+'" aria-pressed="'+(velocidad===n&&!quieta)+'" aria-label="'+tr('Velocidad por {n}',{n})+'">×'+n+'</button>').join(''));$('#tension').hidden=s.tension<40;$('#tension i i').style.width=Math.round(s.tension)+'%';
-    if(elegida&&!get(s,elegida))elegida='';
+    const otra=elegida&&get(s,elegida);if(!otra)elegida='';$('#otra').hidden=!otra||pedir||mapaAbierto;document.body.classList.toggle('con-otra',!$('#otra').hidden);$('#otra').classList.toggle('viendo',viendo);if(otra)poner('#otra',persona(s,otra,viendo));
     pancarta();pintarMapa(s);senalar(g);
     hablar(s);
     const h=s.ev&&s.ev!==evVisto&&!modal?suceso(s):'';if(h){evVisto=s.ev;pedir=false;if(mapaAbierto)mapa(false);abrir(h,'ev',h.includes('class="habla"')?'dialogo':'');cruce.enfoca();}
@@ -237,7 +238,7 @@ export function makePantalla({scene,estado,hacer,v,menu=()=>{},sonar=()=>{},cama
     pintarMani($('#mani'),s,v,bloque);
   }
   const cosaHtml=o=>'<b>'+esc(o.name)+'</b>'+(o.sub?'<small>'+esc(o.sub)+'</small>':'')+(o.ops.length?'<div>'+o.ops.map(q=>'<button data-a="'+q.a+'">'+esc(q.name)+'</button>').join('')+'</div>':'');
-  let tapan=[];const TAPAS='#objetivo,#mapa,#sistema>*,#yo,#acciones>*';
+  let tapan=[];const TAPAS='#objetivo,#mapa,#sistema>*,#yo,#otra,#acciones>*';
   function marcar(s){
     tapan=[...document.querySelectorAll(TAPAS)].filter(e=>e.offsetParent!==null).map(e=>e.getBoundingClientRect()).filter(r=>r.width);
     puntos=quieta||pedir||mapaAbierto||ojos?.abierta||lanzando()?[]:usando?dianas(s,usando).slice(0,8):cosasCerca(s);
@@ -257,9 +258,10 @@ export function makePantalla({scene,estado,hacer,v,menu=()=>{},sonar=()=>{},cama
   function flotante(){
     const s=estado(),e=$('#etiqueta');if(cosa&&!sirve(s,cosa))cosa=null;const id=elegida||(!cosa&&!v.tactil&&v.sobre),otra=cosa&&!['npc','coche'].includes(cosa.k),p=otra?lugar(s,cosa):cosa?cosa.o:id&&get(s,id);
     if(!p||!activo()){e.hidden=true;return;}
-    poner('#etiqueta',cosa?cosaHtml(opciones(s,cosa)):elegida?etiqueta(s,p):'<b>'+who(id).name+'</b>'+iconosDe(s,p));e.hidden=false;e.classList.toggle('activa',!!elegida||!!cosa);
+    poner('#etiqueta',cosa?cosaHtml(opciones(s,cosa)):'<b>'+who(id).name+'</b>'+iconosDe(s,p));e.hidden=false;e.classList.toggle('activa',!!cosa);
     const [X,Y]=scene.pantalla(p.x,p.y),pie=scene.pantalla(p.x,p.y+1),alto=(scene.alto?.(p)??Math.max(70,Math.abs(pie[1]-Y)*3.2))*(otra?p.alto/1.95:cosa&&cosa.k!=='npc'?.62:1),w=e.offsetWidth/2;
-    e.style.transform='translate('+Math.round(Math.min(innerWidth-w-8,Math.max(w+8,X))-w)+'px,'+Math.round(Math.max(techo+8,Y-alto-e.offsetHeight-8))+'px)';
+    const x=Math.round(Math.min(innerWidth-w-8,Math.max(w+8,X))-w),y=Math.round(Math.max(techo+8,Y-alto-e.offsetHeight-8));e.style.transform='translate('+x+'px,'+y+'px)';
+    e.style.visibility=!cosa&&tapan.some(r=>x+2*w>r.left&&x<r.right&&y+e.offsetHeight>r.top&&y<r.bottom)?'hidden':'';
   }
   function flecha(){
     const s=estado(),e=$('#senal'),g=activo()&&!quieta&&!mapaAbierto?guia(s):null,p=g?.quien&&(get(s,g.quien)||s.npcs.find(n=>n.id===g.quien));if(!p||p.id===s.ctrl||elegida===p.id){e.hidden=true;return;}
@@ -269,7 +271,7 @@ export function makePantalla({scene,estado,hacer,v,menu=()=>{},sonar=()=>{},cama
   let pulso=0,hueco=0,techo=0;
   function pie(){
     techo=document.body.classList.contains('con-pancarta')?parseFloat(getComputedStyle(document.body).getPropertyValue('--tela'))||0:0;
-    const h=innerHeight,alto=e=>e.offsetParent===null?0:h-e.getBoundingClientRect().top,vertical=innerWidth<=760&&h>innerWidth,l=[...document.querySelectorAll('#acciones button')],y=alto($('#yo'));document.documentElement.style.setProperty('--tarjeta',Math.round(y)+'px');const a=Math.max(0,...l.map(alto));
+    const h=innerHeight,alto=e=>e.offsetParent===null?0:h-e.getBoundingClientRect().top,vertical=innerWidth<=760&&h>innerWidth,l=[...document.querySelectorAll('#acciones button')],y=alto($('#yo'));document.documentElement.style.setProperty('--tarjeta',Math.round(y)+'px');const o=$('#otra'),a=Math.max(0,...l.map(alto),!o.hidden&&(vertical||h<=520)?Math.min(alto(o),h*.5):0);
     document.documentElement.style.setProperty('--pie',Math.round(Math.max(a,vertical?y:0))+'px');hueco=vertical?Math.max(a,y)-6:h<=520?Math.min(a,60):0;
   }
   function fotograma(dt){

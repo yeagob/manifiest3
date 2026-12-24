@@ -7,6 +7,7 @@ export const EN={
   'Primera persona (E)':'First person (E)',
   'Pausa y menú':'Pause and menu',
   'Controles de tiempo':'Time controls',
+  'Persona elegida':'Selected person',
   'Acciones':'Actions',
   'Conversación':'Conversation',
   'Menú':'Menu',

@@ -87,6 +87,7 @@ Las decisiones de Santiago, que van en [Decisiones](../../vision/decisiones.md).
 | [La ruta se elige en el mapa](2026-12-24-1341-la-ruta-se-elige-en-el-mapa.md) | En los cruces, los botones grandes dejan paso al mapa: se pulsa la propia ruta. | hecho |
 | [Móvil con una sola red y noticias](2026-12-24-1343-movil-con-una-sola-red-y-noticias.md) | El móvil pasa de tres redes a una, con una pestaña de noticias que solo se leen y el botón Cerrar. | hecho |
 | [Compartir el juego, las fotos y las portadas](2026-12-24-1346-compartir-el-juego-las-fotos-y-las-portadas.md) | Iconos de la portada, botón de compartir en las fotos y el periódico, y las imágenes que se envían. | hecho |
+| [La persona elegida sale abajo](2026-12-24-1354-la-persona-elegida-sale-abajo.md) | Las cuatro barras a media anchura, el cambio de persona desde «Viene con» y el panel de abajo con «Ver» e «Interactuar». | hecho |
 | [Muros libres y lanzar apuntando](2026-12-24-1358-muros-libres-y-lanzar-apuntando.md) | Un muro libre se usa sin llevar nada y las piedras se lanzan viendo la trayectoria | hecho |
 | [La sala de la imprenta y Adela](2026-12-24-1400-la-sala-de-la-imprenta-y-adela.md) | La imprenta pasa a ser el centro cultural del barrio: se dibujan la sala, el cartel de venta y a la madre de Eli. | hecho |
 | [El turno de Ferrer](2026-12-24-1403-el-turno-de-ferrer.md) | Primera versión de la misión en la que se manda a la policía: despliegue, órdenes, portada y vuelta de los agentes. | hecho |

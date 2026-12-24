@@ -19,6 +19,7 @@ Estás en: [Documentación de Manifiest](../../INDICE.md) › [Arte](../INDICE.m
 - [Al frente de la mani](#al-frente-de-la-mani)
 - [En la calle](#en-la-calle)
 - [Elegir a alguien](#elegir-a-alguien)
+- [La persona elegida, abajo](#la-persona-elegida-abajo)
 - [Lo que está haciendo](#lo-que-está-haciendo)
 - [Todos los iconos de estado](#todos-los-iconos-de-estado)
 - [El DNI](#el-dni)
@@ -77,6 +78,16 @@ Lejos de la cabeza no hay pancarta y la calle queda libre.
 ![Etiqueta con el nombre y los botones de una persona](../../capturas/interfaz/etiqueta.jpg)
 
 Al tocar a alguien salen su nombre y lo que se puede hacer con esa persona.
+
+## La persona elegida, abajo
+
+![Carmen, elegida entre la cabecera, con sus cuatro barras y los botones Ver e Interactuar junto a la tarjeta de Eli](../../capturas/interfaz/persona-elegida.jpg)
+
+Sustituye a la etiqueta con botones. La calle queda libre.
+
+![El mismo panel con Ver abierto: en qué bloque va, con quién viene y qué hace](../../capturas/interfaz/persona-elegida-ver.jpg)
+
+«Ver» despliega lo que se sabe de Carmen sin salir de la calle.
 
 ## Lo que está haciendo
 

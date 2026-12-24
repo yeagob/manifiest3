@@ -41,6 +41,7 @@ Lo más reciente va arriba, agrupado por día. Cada fila dice qué se decidió y
 | Decisión | Afecta a |
 |---|---|
 | La policía va detrás de la mani y a veces delante, nunca a los lados. Las cargas suelen empezar desde atrás. Solo entra por los lados para disolver, con un plan para que la gente pueda huir. Nunca encierra a una mani | [Análisis policial](../policia/analisis.md) |
+| Los paneles no tapan la manifestación. Al pinchar en alguien, su cara, su estado, «Ver» e «Interactuar» salen en el panel de abajo. Las cuatro barras, energía, miedo, activismo y valor, se ven a la vez, a la mitad de ancho, y pinchar en alguien de «Viene con» pasa directamente a manejarle | [Persona elegida](../interfaz/ficha.md#la-persona-elegida), [Pantalla](../interfaz/pantalla.md#al-cambiar-de-persona) |
 | La imprenta es el centro cultural y el alma del barrio, con actividades de los mayores. La reclama un banco, que es el dueño, para venderla. La primera campaña lo cuenta con todos sus matices | [La imprenta](../historia/la-imprenta.md) |
 | Habrá un tráiler nuevo sobre ese lugar, que haga llorar, con el mismo tono, crescendo, narración y música que el primero. Acaba con «Juega ahora en tu navegador, gratis» | [Guion del segundo tráiler](../produccion/guion-del-trailer.md) |
 | La pantalla principal lleva un icono de compartir, con tres bolitas unidas por dos líneas, uno de GitHub que abre el repositorio y un bichito que abre un formulario de Google. Las fotos del móvil y las portadas del periódico se comparten con un enlace al juego, por los canales normales del móvil y del ordenador | [Compartir](../interfaz/compartir.md#los-iconos-de-la-portada) |
@@ -76,7 +77,7 @@ Lo más reciente va arriba, agrupado por día. Cada fila dice qué se decidió y
 | El mapa indica con mucha claridad el final de la ruta, donde hay que parar, y cuánto falta | [Mapa](../interfaz/mapa.md) |
 | Se pueden fijar en cualquier momento órdenes como «¡Vamos!» y «¡Parad!» para tenerlas a mano. Es una prueba: se queda si se entiende bien | [Pantalla](../interfaz/pantalla.md) |
 | La barra de abajo tiene cinco botones como mucho. «Pedir» está siempre; los demás son lo fijado y lo último que se ha hecho. Se fija con un botoncito o dejando el dedo apretado | [Pantalla](../interfaz/pantalla.md#pocos-botones) |
-| «Interactuar» sustituye a «Hablar» y sale solo al pinchar en alguien o en algo, como un contenedor, o en primera persona | [Etiqueta](../interfaz/ficha.md#la-etiqueta) |
+| «Interactuar» sustituye a «Hablar» y sale solo al pinchar en alguien o en algo, como un contenedor, o en primera persona | [Persona elegida](../interfaz/ficha.md#la-persona-elegida) |
 | Los controles de tiempo se pueden ocultar y tienen pausa y seguir en un botón, ×2 y ×3. En pausa se congela todo, pero se recorre la mani, se pincha en la gente y se ven inventarios | [Pantalla](../interfaz/pantalla.md) |
 
 ## 22 de diciembre de 2026
@@ -212,9 +213,8 @@ Santiago jugó la primera mani y probó el editor. En la mani encontró problema
 | Las piedras se cogen del escenario | [Inventario](../acciones/inventario/INDICE.md) |
 | Se da por hecho que todo el mundo lleva mochila o bolso. De momento no se dibuja ni es un objeto | [Inventario](../acciones/inventario/INDICE.md) |
 | Cada tipo de persona y cada grupo tiene su propio inventario | [Inventario](../acciones/inventario/INDICE.md) |
-| Todo el mundo lleva DNI, salvo quien no quiera llevarlo, como quizá los activistas. Al pinchar en él se ve | [Inventario](../acciones/inventario/INDICE.md) |
+| Todo el mundo lleva DNI, salvo quien no quiera llevarlo, como quizá los activistas. Al pinchar en él se ve, y es la forma de entrar en la ficha de cada persona | [Interfaz](../interfaz/INDICE.md), [Inventario](../acciones/inventario/INDICE.md) |
 | Todas las personas adultas llevan móvil | [Inventario](../acciones/inventario/INDICE.md) |
-| El carnet de identidad es la forma de entrar en la ficha de cada persona | [Interfaz](../interfaz/INDICE.md), [Inventario](../acciones/inventario/INDICE.md) |
 | Hay policía infiltrada | [Policía](../policia/INDICE.md) |
 | No todo el mundo está disponible: hay personas con las que no se puede interactuar. Cambiado el 23 de diciembre de 2026: se puede hablar con cualquiera | [Trato](../personas/trato.md) |
 | Puede haber grupos que se manejan solos | [Manifestación](../manifestacion/INDICE.md) |
