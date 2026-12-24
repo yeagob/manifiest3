@@ -2,13 +2,14 @@ import {LEVELS} from './levels.js';
 import {lead,get} from './nucleo.js';
 import {RED,AQUI,esNoticia,redes,cuenta,publica,quedan,llevaMovil,siguen,frases,sinLeer} from './redes.js';
 import {firma} from './prensa.js';
+import {conCompartir} from './compartir.js';
 const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
 const num=n=>Math.round(n).toLocaleString('es-ES');
 const hace=(s,t)=>{const d=Math.max(0,Math.round(s.time-t));return d<8?'ahora':d<60?d+' s':Math.floor(d/60)+' min';};
 const boton=(a,t,small='',css='',no=false)=>'<button data-a="'+a+'" class="'+css+'"'+(no?' disabled':'')+'><b>'+t+'</b>'+(small?'<small>'+small+'</small>':'')+'</button>';
 function post(s,q,img,cara){
   const c=cuenta(q.by),f=q.foto&&img(s,q.foto);
-  return '<article class="pr-post"><i class="pr-avatar" style="background-color:'+c.color+(c.id&&cara?';background-image:url('+cara(c.id)+')':'')+'">'+(c.id&&cara?'':esc(c.name[0]))+'</i><div><header><b>'+esc(c.name)+'</b> <span>'+esc(c.user)+' · '+hace(s,q.t)+'</span></header><p>'+esc(q.text)+'</p>'+(f?'<img src="'+f+'" alt="'+esc(q.text)+'">':'')+(esNoticia(q)?'':'<footer>'+num(q.likes)+' me gusta</footer>')+'</div></article>';
+  return '<article class="pr-post"><i class="pr-avatar" style="background-color:'+c.color+(c.id&&cara?';background-image:url('+cara(c.id)+')':'')+'">'+(c.id&&cara?'':esc(c.name[0]))+'</i><div><header><b>'+esc(c.name)+'</b> <span>'+esc(c.user)+' · '+hace(s,q.t)+'</span></header><p>'+esc(q.text)+'</p>'+(f?conCompartir('<img src="'+f+'" alt="'+esc(q.text)+'">',q.foto):'')+(esNoticia(q)?'':'<footer>'+num(q.likes)+' me gusta</footer>')+'</div></article>';
 }
 const lista=(s,l,img,cara,nada)=>l.length?l.slice(0,12).map(q=>post(s,q,img,cara)).join(''):'<p class="pr-nota">'+nada+'</p>';
 function muro(s,img,cara){
@@ -24,7 +25,7 @@ function muro(s,img,cara){
 const noticias=(s,img,cara)=>lista(s,redes(s).posts.filter(esNoticia),img,cara,'Todavía no hay noticias de la marcha.');
 function subir(s,n,i,img){
   const r=redes(s),p=lead(s),f=n&&s.photos.find(q=>q.n===n),l=frases(s,p,f||null),t=l[i]?i:0,ya=n&&r.publicadas.includes(n),espera=r.pubT>0?r.pubT:l[t]===AQUI?r.convT:0;
-  return (f?'<img class="pr-grande" src="'+img(s,n)+'" alt="'+esc(f.cap)+'">':'')+'<h3>¿Qué escribes?</h3><div class="pr-frases">'+l.map((q,j)=>'<button data-a="movil:subir:'+n+':'+j+'" class="'+(j===t?'on':'')+'" aria-pressed="'+(j===t)+'">'+esc(q)+(q===AQUI?'<small>Anima a quien está cerca. También lo lee la policía.</small>':'')+'</button>').join('')+'</div>'+
+  return (f?conCompartir('<img class="pr-grande" src="'+img(s,n)+'" alt="'+esc(f.cap)+'">',n):'')+'<h3>¿Qué escribes?</h3><div class="pr-frases">'+l.map((q,j)=>'<button data-a="movil:subir:'+n+':'+j+'" class="'+(j===t?'on':'')+'" aria-pressed="'+(j===t)+'">'+esc(q)+(q===AQUI?'<small>Anima a quien está cerca. También lo lee la policía.</small>':'')+'</button>').join('')+'</div>'+
     (espera>0?'<p class="pr-nota">Podrás compartirlo dentro de '+Math.ceil(espera)+' s.</p>':'')+'<div class="pr-publicar"><button data-a="compartir:'+n+':'+t+'"'+(ya||espera>0?' disabled':'')+'><b>Publicar en '+RED.name+'</b>'+(ya?'<small>Ya está subida</small>':'')+'</button></div>';
 }
 function llamadas(s){

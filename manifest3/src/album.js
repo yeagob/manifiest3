@@ -1,9 +1,10 @@
+import {tr} from './idioma.js';
 const BASE='manifest3-album',CAJAS=['piezas','planos'],sueltas={piezas:new Map(),planos:new Map()};
-export const CLASES={portada:'Portadas',compartida:'Compartidas',dron:'Dron'};
+export const CLASES={portada:tr('Portadas'),compartida:tr('Compartidas'),dron:tr('Dron')};
 let abierta=null;
 const abre=()=>abierta??=new Promise((ok,no)=>{const q=indexedDB.open(BASE,1);q.onupgradeneeded=()=>{for(const c of CAJAS)if(!q.result.objectStoreNames.contains(c))q.result.createObjectStore(c);};q.onsuccess=()=>{q.result.onversionchange=()=>{q.result.close();abierta=null;};q.result.onclose=()=>{abierta=null;};ok(q.result);};q.onerror=q.onblocked=()=>no(q.error||Error('bloqueada'));}).catch(e=>{abierta=null;throw e;});
 async function usa(caja,modo,f){
-  const d=await abre();return new Promise((ok,no)=>{const t=d.transaction(caja,modo),q=f(t.objectStore(caja));t.oncomplete=()=>ok(q?.result);t.onerror=t.onabort=()=>no(t.error||Error('sin sitio'));});
+  const d=await abre();return new Promise((ok,no)=>{const t=d.transaction(caja,modo),q=f(t.objectStore(caja));t.oncomplete=()=>ok(q?.result);t.onerror=t.onabort=()=>no(t.error||Error('QuotaExceededError'));});
 }
 async function mete(caja,id,q){try{await usa(caja,'readwrite',c=>c.put(q,id));sueltas[caja].delete(id);return true;}catch{sueltas[caja].set(id,q);return false;}}
 async function saca(caja,id){sueltas[caja].delete(id);try{await usa(caja,'readwrite',c=>c.delete(id));}catch{}}

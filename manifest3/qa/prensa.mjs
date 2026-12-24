@@ -1,13 +1,13 @@
 import fs from 'node:fs/promises';
 import {launch,sleep} from './cdp.mjs';
 import assert from 'node:assert/strict';
-const out=process.argv[2],solo=process.argv[3];
+const out=process.argv[2],solo=process.argv[3],juego=process.argv[4]||'Jugar.html';
 const TAMANOS=[['escritorio',1280,760,false],['vertical',390,844,true],['horizontal',844,390,true]].filter(t=>!solo||t[0]===solo);
 async function prueba([n,w,h,m]){
   const p=await launch(w,h);let paso='abrir';
   const va=async(t,f)=>{paso=t;return f();};
   try{
-    await p.size(w,h,m);await p.open();await p.until('window.qa&&qa.escena.cargando===1',40000);
+    await p.size(w,h,m);await p.open(juego);await p.until('window.qa&&qa.escena.cargando===1',40000);
     await va('misión',async()=>{await p.ev("qa.mision('directo')");await sleep(800);await p.until('qa.escena.cargando===1',20000);await p.ev("qa.s.ev=null;qa.P.cerrar()");await sleep(1500);});
     await va('gigantes',async()=>{await p.until("(()=>{const s=qa.s;s.ev=null;if(s.shows.length)return true;for(const g of s.people.filter(p=>p.b==='artistas'&&p.role==='mani')){s.ctrl=g.id;g.doubt=0;if(qa.hacer('accion','gigantes'))return true;}return false})()",15000);await p.until('qa.s.shows.length>0',8000);});
     await p.ev("(()=>{const s=qa.s,g=s.shows[0];qa.hacer('zona','prensa');qa.hacer('controlar','lidia');const l=qa.lead(s);l.x=g.x-2.5;l.y=5.3;l.dir=1;qa.v.mira=null;return qa.escena.ir(l.x)})()");

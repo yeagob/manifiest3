@@ -1,11 +1,12 @@
+import {tr} from './idioma.js';
 const LINO='#efe2bd';
 export const FILTROS=[
-  {id:'papel',name:'Papel',css:[]},
-  {id:'diario',name:'Diario',css:[['grayscale',1],['contrast',1.25],['brightness',1.06]],capas:[['multiply',LINO,1]],trama:'#25201f'},
-  {id:'archivo',name:'Archivo',css:[['sepia',.85],['contrast',.94],['brightness',1.05]],capas:[['soft-light','#c98a3a',.35]],sombra:.5},
-  {id:'cartel',name:'Cartel',css:[['saturate',1.7],['contrast',1.22]],sombra:.25},
-  {id:'roja',name:'Tinta roja',css:[['grayscale',1],['contrast',1.35]],capas:[['screen','#a1261f',1],['multiply',LINO,1]]},
-  {id:'noche',name:'Noche',css:[['saturate',.7],['brightness',.8],['contrast',1.12]],capas:[['multiply','#7f93c9',.85]],sombra:.65}
+  {id:'papel',name:tr('Papel'),css:[]},
+  {id:'diario',name:tr('Diario'),css:[['grayscale',1],['contrast',1.25],['brightness',1.06]],capas:[['multiply',LINO,1]],trama:'#25201f'},
+  {id:'archivo',name:tr('Archivo'),css:[['sepia',.85],['contrast',.94],['brightness',1.05]],capas:[['soft-light','#c98a3a',.35]],sombra:.5},
+  {id:'cartel',name:tr('Cartel'),css:[['saturate',1.7],['contrast',1.22]],sombra:.25},
+  {id:'roja',name:tr('Tinta roja'),css:[['grayscale',1],['contrast',1.35]],capas:[['screen','#a1261f',1],['multiply',LINO,1]]},
+  {id:'noche',name:tr('Noche'),css:[['saturate',.7],['brightness',.8],['contrast',1.12]],capas:[['multiply','#7f93c9',.85]],sombra:.65}
 ];
 export const filtro=id=>FILTROS.find(f=>f.id===id)||FILTROS[0];
 export const cssDe=f=>f.css.length?f.css.map(([k,n])=>k+'('+n+')').join(' '):'none';

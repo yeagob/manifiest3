@@ -1,3 +1,4 @@
+import {tr} from './idioma.js';
 import {DT} from './nucleo.js';
 import {crearPase,guion,objetivo} from './cinta.js';
 import {encuadra,alargado,compensa,giroDe,vistaDe} from './vuelo.js';
@@ -5,10 +6,10 @@ import {ordenar} from './ordenes.js';
 const PAUSA='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>',SIGUE='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3l14 9-14 9z"/></svg>';
 export function crearVideo({escena,calma=()=>false,alCerrar=()=>{}}){
   const e=document.createElement('div');e.id='video';e.hidden=true;
-  e.innerHTML='<div class="vd-alto"><b></b><button data-vd="salir">Cerrar<kbd>Esc</kbd></button></div><div class="vd-fin" hidden><button data-vd="otra">Verlo otra vez</button><button data-vd="salir">Volver</button></div><div class="vd-pie"><button data-vd="para" aria-label="Pausa"></button><div class="vd-tiras"></div></div>';document.body.append(e);
+  e.innerHTML='<div class="vd-alto"><b></b><button data-vd="salir">'+tr('Cerrar')+'<kbd>'+tr('Esc')+'</kbd></button></div><div class="vd-fin" hidden><button data-vd="otra">'+tr('Verlo otra vez')+'</button><button data-vd="salir">'+tr('Volver')+'</button></div><div class="vd-pie"><button data-vd="para" aria-label="'+tr('Parar el vídeo')+'"></button><div class="vd-tiras"></div></div>';document.body.append(e);
   const $=q=>e.querySelector(q),tiras=$('.vd-tiras'),para=$('[data-vd=para]'),fin=$('.vd-fin'),v={zoom:1,mira:null,sobre:'',marca:null,limpio:true,giro:null,calma:false};
   let pase=null,plan=[],abierto=false,quieto=false,acabado=false,acc=0,toma=0,base=null,reloj=0,veces=0;
-  const pinta=()=>{para.innerHTML=quieto?SIGUE:PAUSA;para.setAttribute('aria-label',quieto?'Seguir':'Pausa');para.hidden=acabado;fin.hidden=!acabado;};
+  const pinta=()=>{para.innerHTML=quieto?SIGUE:PAUSA;para.setAttribute('aria-label',quieto?tr('Seguir'):tr('Parar el vídeo'));para.hidden=acabado;fin.hidden=!acabado;};
   function corta(k){
     const seguido=k===pase.k+1&&pase.seguido(k);if(!pase.pon(k)){termina();return;}acc=0;if(!seguido||!base){toma=++veces;base=null;}enfoca(0);
   }

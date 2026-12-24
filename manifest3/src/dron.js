@@ -1,3 +1,4 @@
+import {tr} from './idioma.js';
 import {canvas} from './paper.js';
 import {clamp,lead,block} from './nucleo.js';
 import {extremos} from './mapa.js';
@@ -7,10 +8,10 @@ const LARGO=1280,CORRE=9,SUBE=4,GIRO=1.6,ZOOM=[.8,2.6];
 const flecha=d=>'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+d+'"/></svg>';
 export function crearDron({escena,v,guardar,lugar=()=>'',calma=()=>false,sonar=()=>{},alCerrar=()=>{},recordar={get:()=>null,set:()=>{}}}){
   const e=document.createElement('div'),velo=document.createElement('div'),lienzo=document.getElementById('stage');e.id='dron';velo.id='velo';e.hidden=velo.hidden=true;
-  e.innerHTML='<div class="dr-alto"><button data-dr="salir">Volver<kbd>Esc</kbd></button><p class="dr-nota" role="status"></p></div>'+
+  e.innerHTML='<div class="dr-alto"><button data-dr="salir">'+tr('Volver')+'<kbd>'+tr('Esc')+'</kbd></button><p class="dr-nota" role="status"></p></div>'+
     '<div class="dr-mando" aria-hidden="true"><i></i></div>'+
-    '<div class="dr-pie"><div class="dr-filtros" role="group" aria-label="Filtros">'+FILTROS.map(f=>'<button data-dr="filtro" data-f="'+f.id+'" aria-pressed="false">'+f.name+'</button>').join('')+'</div></div>'+
-    '<div class="dr-lado"><button data-dr="sube" aria-label="Subir">'+flecha('M12 4l8 9h-5v7H9v-7H4z')+'</button><button data-dr="tirar" class="dr-tirar" aria-label="Hacer la foto"><i></i></button><button data-dr="baja" aria-label="Bajar">'+flecha('M12 20l8-9h-5V4H9v7H4z')+'</button></div><div class="dr-flash"></div>';
+    '<div class="dr-pie"><div class="dr-filtros" role="group" aria-label="'+tr('Filtros')+'">'+FILTROS.map(f=>'<button data-dr="filtro" data-f="'+f.id+'" aria-pressed="false">'+f.name+'</button>').join('')+'</div></div>'+
+    '<div class="dr-lado"><button data-dr="sube" aria-label="'+tr('Subir')+'">'+flecha('M12 4l8 9h-5v7H9v-7H4z')+'</button><button data-dr="tirar" class="dr-tirar" aria-label="'+tr('Hacer la foto')+'"><i></i></button><button data-dr="baja" aria-label="'+tr('Bajar')+'">'+flecha('M12 20l8-9h-5V4H9v7H4z')+'</button></div><div class="dr-flash"></div>';
   document.body.append(velo,e);
   const $=q=>e.querySelector(q),nota=$('.dr-nota'),mando=$('.dr-mando'),bola=$('.dr-mando i'),flash=$('.dr-flash'),teclas=new Set(),dedos=new Map(),c={x:0,y:3,sube:3,ang:Math.PI,alto:-.3,zoom:1};
   let s=null,abierto=false,f=filtro(recordar.get('filtro')),palo=null,pellizco=0,alza=0,vel={x:0,y:0},reloj=0,ocupado=false;
@@ -21,7 +22,7 @@ export function crearDron({escena,v,guardar,lugar=()=>'',calma=()=>false,sonar=(
   function pinta(){
     lienzo.style.filter=cssDe(f);velo.innerHTML=capasHtml(f);for(const b of e.querySelectorAll('[data-f]')){const si=b.dataset.f===f.id;b.classList.toggle('on',si);b.setAttribute('aria-pressed',si);if(si)b.scrollIntoView({block:'nearest',inline:'center'});}
   }
-  const ayuda=()=>v.tactil?'Mueve el dron con el círculo y arrastra para mirar.':'WASD mueve, Q y E bajan y suben, arrastrar mira y la rueda acerca.';
+  const ayuda=()=>v.tactil?tr('Mueve el dron con el círculo y arrastra para mirar.'):tr('WASD mueve, Q y E bajan y suben, arrastrar mira y la rueda acerca.');
   const dice=(t,dura=3)=>{nota.textContent=t;clearTimeout(dice.t);dice.t=setTimeout(()=>{nota.textContent='';},dura*1000);};
   function abre(q){
     const p=lead(q);if(!p||abierto)return;s=q;abierto=true;const b=block(q,'cabeza');const W=innerWidth,H=innerHeight;Object.assign(c,compensa(encuadra('frente',.6,{x:Math.abs(p.x-b.x)<14?b.x:p.x,y:3,largo:20},{mas:alargado(W,H)}),W,H));
@@ -32,7 +33,7 @@ export function crearDron({escena,v,guardar,lugar=()=>'',calma=()=>false,sonar=(
   async function dispara(){
     if(!abierto||ocupado||escena.cargando<1)return;ocupado=true;pon();const W=innerWidth,H=innerHeight,k=LARGO/Math.max(W,H),w=Math.round(W*k),h=Math.round(H*k),t=escena.fotograma({ancho:w,alto:h,giro:v.giro,limpio:true}),o=canvas(w,h);
     o.getContext('2d',{willReadFrequently:true}).drawImage(t,0,0,t.width,t.height,0,0,w,h);revela(o,f);sonar('foto');if(!calma()){flash.classList.remove('va');void flash.offsetWidth;flash.classList.add('va');}
-    const foto=await new Promise(r=>o.toBlob(r,'image/jpeg',.84)),q=foto&&await guardar({clase:'dron',foto,titulo:lugar(s),pie:f.id==='papel'?'':'Filtro «'+f.name+'»'});ocupado=false;if(abierto)dice(!q?'No se ha podido hacer la foto.':q.fijo?'Foto guardada en tu biblioteca.':'No queda sitio en este navegador: la foto se perderá al salir del juego.',q?.fijo?3:7);
+    const foto=await new Promise(r=>o.toBlob(r,'image/jpeg',.84)),q=foto&&await guardar({clase:'dron',foto,titulo:lugar(s),pie:f.id==='papel'?'':tr('Filtro «{filtro}»',{filtro:f.name})});ocupado=false;if(abierto)dice(!q?tr('No se ha podido hacer la foto.'):q.fijo?tr('Foto guardada en tu biblioteca.'):tr('No queda sitio en este navegador: la foto se perderá al salir del juego.'),q?.fijo?3:7);
   }
   function pasa(dt){
     if(!abierto)return;reloj+=dt;const k=(...l)=>l.some(q=>teclas.has(q))?1:0,rapido=k('ShiftLeft','ShiftRight')?2:1;
