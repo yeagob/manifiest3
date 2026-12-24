@@ -3,13 +3,13 @@ import {join} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {esTexto} from '../src/idioma.js';
 export const RAIZ=fileURLToPath(new URL('../src/',import.meta.url));
-export const FUERA=['idioma.js','en.js','biblia.js','laminas.js','laminas-ciudad.js','musicas.js','recortes.js','ciudad-valencia.js','ciudad-madrid.js','ciudad-barcelona.js'];
+export const FUERA=['idioma.js','en.js','biblia.js','laminas.js','laminas-ciudad.js','musicas.js','recortes.js','nombres.js','ciudad-valencia.js','ciudad-madrid.js','ciudad-barcelona.js'];
 const PALABRA=/[\w$]/,ANTES_DE_REGEX=/(?:^|[(,=:[!&|?{};+\-*%<>~^]|\b(?:return|typeof|case|in|of|new|delete|void|throw|else))$/;
 const ESCAPES={n:'\n',t:'\t',r:'\r'};
 export function literales(codigo){
   const l=[],pila=[];let i=0,previo='';
   const cadena=c=>{let q='';const ini=i++;while(codigo[i]!==c){if(codigo[i]==='\\'){i++;if(codigo[i]==='u'){const m=/^u\{?([0-9a-fA-F]+)\}?/.exec(codigo.slice(i,i+9));const h=m[0][1]==='{'?m[0]:codigo.slice(i,i+5);q+=String.fromCodePoint(parseInt(h.replace(/[u{}]/g,''),16));i+=h.length;continue;}q+=ESCAPES[codigo[i]]??codigo[i];}else q+=codigo[i];i++;}i++;return {q,ini,fin:i};};
-  const dentro=()=>pila.some(p=>p.tr);
+  const dentro=()=>{for(let k=pila.length-1;k>=0;k--){if(pila[k].fn)return false;if(pila[k].tr)return true;}return false;};
   const apunta=(o,suma=false)=>l.push({...o,texto:o.q,linea:codigo.slice(0,o.ini).split('\n').length,dentro:dentro(),clave:pila.at(-1)?.tr===true&&/\btr\($/.test(codigo.slice(0,o.ini)),suma});
   const plantilla=()=>{let q='';const ini=i++;while(codigo[i]!=='`'){if(codigo[i]==='\\'){q+=codigo[i+1];i+=2;}else if(codigo[i]==='$'&&codigo[i+1]==='{'){apunta({q,ini,fin:i},true);q='';i+=2;pila.push({c:'${',tr:false});cuerpo(true);}else q+=codigo[i++];}i++;apunta({q,ini,fin:i},true);};
   function cuerpo(hastaLlave){
@@ -22,6 +22,7 @@ export function literales(codigo){
       if('([{'.includes(c)){pila.push({c,tr:c==='('&&/(^|[^\w$.])tr$/.test(previo)});previo=c;i++;continue;}
       if(')]}'.includes(c)){const p=pila.pop();i++;if(hastaLlave&&p?.c==='${')return;previo=c;continue;}
       if(PALABRA.test(c)){let w='';while(PALABRA.test(codigo[i]??''))w+=codigo[i++];previo=(previo==='.'?'.':'')+w;continue;}
+      if(c==='='&&codigo[i+1]==='>'&&pila.length)pila.at(-1).fn=true;else if(c===','&&pila.length)pila.at(-1).fn=false;
       previo=c;i++;
     }
   }

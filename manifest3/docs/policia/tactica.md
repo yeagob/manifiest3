@@ -88,6 +88,7 @@ Desde `manifest3`, `node --test tests/policia.test.js` prueba las reglas. Tras `
 
 ## Relacionado
 
+- [Al mando de la policía](al-mando.md): cuando la manda quien juega.
 - [Infiltrados](infiltrados.md)
 - [Quién empezó](../historia/quien-empezo.md)
 - [Acciones de calle](../acciones/acciones-de-calle.md)

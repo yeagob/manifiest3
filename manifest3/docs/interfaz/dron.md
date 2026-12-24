@@ -31,7 +31,7 @@ Durante una mani se puede tomar el control de un dron, volar sobre la calle y ha
 
 ## Cuándo se puede
 
-En cualquier momento de una partida, desde «Menú» › «Dron» o con la tecla V. No hace falta llevar a nadie en concreto ni ningún objeto. Se empieza delante de la pancarta, a poca altura.
+En cualquier momento de una partida, salvo al llevar a la policía en «El turno de Ferrer», desde «Menú» › «Dron» o con la tecla V. No hace falta llevar a nadie en concreto ni ningún objeto. Se empieza delante de la pancarta, a poca altura.
 
 ## Qué provoca
 

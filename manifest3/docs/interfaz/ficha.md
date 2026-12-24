@@ -15,7 +15,7 @@ Estás en: [Documentación de Manifiest](../INDICE.md) › [Interfaz](INDICE.md)
 **Contenido**
 
 - [Con quién se puede abrir](#con-quién-se-puede-abrir)
-- [La etiqueta](#la-etiqueta)
+- [La persona elegida](#la-persona-elegida)
 - [El panel](#el-panel)
 - [Relacionado](#relacionado)
 
@@ -25,23 +25,30 @@ El DNI y la ficha son el mismo panel: arriba, el documento; debajo, todo lo dem�
 
 ## Con quién se puede abrir
 
-| Quién | Qué ofrece su etiqueta |
+| Quién | Qué ofrece al elegirle |
 |---|---|
-| Alguien de tu grupo | «Interactuar», «Manejar a…» con su nombre y «DNI» |
+| Alguien de tu grupo | «Interactuar» y «Ver», que da paso a «Manejar a…» y «DNI» |
 | Quien manejas | «Primera persona» y «DNI» |
-| El resto de la gente | Solo «Interactuar» |
+| El resto de la gente | «Interactuar» y «Ver», sin DNI |
 
 Quién es de tu grupo lo dice `mine(s, p)`, en `src/nucleo.js`. `tuya`, en `src/ficha.js`, añade a la persona que se maneja, y es la única comprobación de la pantalla.
 
-## La etiqueta
+## La persona elegida
 
-Al tocar a alguien sale una etiqueta sobre su cabeza con el nombre, los iconos y el texto de [lo que hace](estados.md), y sus botones. «Interactuar» lleva a quien se maneja hasta allí y empieza la conversación. Cambia a «Ayudar», «Escuchar» o «Rodear» según lo que le pase.
+Al tocar a alguien, su cara, su nombre, lo que hace y sus cuatro barras salen abajo, junto a la tarjeta de quien se maneja. Sobre su cabeza quedan solo el nombre y los [iconos](estados.md), para no tapar la mani. Se cierra con la ×, con Escape o pinchando en la calle.
 
-También la tienen la capitana, Darío, quien conduce un coche parado y las [cosas de la calle](cosas-de-la-calle.md), que ofrecen directamente lo que se puede hacer. Si no sirven para nada, pinchar en ellas hace caminar, salvo en una mani tranquila, donde lo dicen.
+| Botón | Qué hace |
+|---|---|
+| «Ver» | Despliega ahí mismo en qué bloque va y si va por su cuenta, con quién viene, todo lo que está haciendo y, si ya lo ha contado, por qué lucha y qué teme. Con alguien de tu grupo salen además «Manejar a…» y «DNI» |
+| «Interactuar» | Lleva a quien se maneja hasta allí y empieza la conversación. Cambia a «Ayudar», «Escuchar» o «Rodear» según lo que le pase |
 
-«Manejar a…» cambia de persona. Lo confirman un aviso con su cara, «Ahora manejas a…», y la tarjeta de abajo, que siempre dice «Manejas a» encima del nombre. El aviso sale también si el cambio lo provoca una tecla o la propia partida.
+En los móviles, mientras «Ver» está abierto, las barras de esa persona se esconden para que quepa todo.
 
-Si esa persona no quiere hablar ahora, la etiqueta lo dice con sus palabras y no sale el botón. Los motivos están en `src/trato.js`.
+Quien mira desde la acera no tiene barras. Si alguien no quiere hablar ahora, lo dice con sus palabras y no sale «Interactuar». Los motivos están en `src/trato.js`.
+
+La capitana, Darío, quien conduce un coche parado y las [cosas de la calle](cosas-de-la-calle.md) conservan una etiqueta en la calle con lo que se puede hacer.
+
+Al cambiar de persona lo confirman un aviso con su cara, «Ahora manejas a…», y la tarjeta de abajo, que siempre dice «Manejas a» encima del nombre. El aviso sale también si el cambio lo provoca una tecla o la propia partida.
 
 ## El panel
 

@@ -3,6 +3,7 @@ import {pasar,soltar,recoger} from './inventario.js';
 import {foto,elegirPortada} from './prensa.js';
 import {compartir} from './redes.js';
 import {grito,gente,volver,interact,answer,call,jump,conversar,dejar,takeControl,cycle,jumpTo,sync,pedirMusica} from './sim.js';
+import {desplegar,mandar,disolver,hablarCon} from './mando.js';
 import {clamp,LEN,lead} from './nucleo.js';
 export const ORDENES={
   accion:(s,id,en='')=>{const p=lead(s);return !!p&&act(s,id,p,en);},
@@ -25,6 +26,10 @@ export const ORDENES={
   portada:(s,n)=>elegirPortada(s,n),
   compartir:(s,n,texto)=>compartir(s,n,texto),
   soltar:(s,k)=>soltar(s,k),
+  desplegar:(s,plan)=>!!s.mando&&!s.mando.listo&&desplegar(s,plan),
+  mandar:(s,id,k)=>!!s.mando&&mandar(s,id,k),
+  disolver:(s,l)=>!!s.mando&&disolver(s,l),
+  dialogar:(s,k)=>!!s.mando&&hablarCon(s,k),
   mirar:(s,x)=>{s.eye=clamp(x,Math.min(-30,...s.blocks.map(b=>b.on?b.x-b.len-6:0)),LEN(s)+6);sync(s);}
 };
 export const ordenar=(s,o,...args)=>s&&ORDENES[o]?ORDENES[o](s,...args):false;
