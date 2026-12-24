@@ -96,7 +96,7 @@ export function crearEscena(cv,{calidad=elegirCalidad()}={}){
   }
   const alLado=p=>{const {lejos:a,cerca:z}=lleva,u=(p.y-a.y)/((z.y-a.y)||1),d=u>0&&u<1?telaEn(lleva,u).x-p.x:9;return d>.2&&d<.75;};
   function gesto(s,p,c,b,v){
-    if(c===1){if(p.golpe>0)return ['policia','strike','porra'];const q=p.mode==='persigue'?'push':['linea','corte','fila','carga'].includes(p.mode)||s.desalojo?.llegan&&p.base==='reserva'?'shield':'';return ['policia',q,q?'escudo':null];}
+    if(c===1){if(p.herido)return ['policia',p.t>4?'held':'ko',null];if(p.golpe>0)return ['policia','strike','porra'];const q=p.mode==='persigue'?'push':['linea','corte','fila','carga'].includes(p.mode)||s.desalojo?.llegan&&p.base==='reserva'?'shield':'';return ['policia',q,q?'escudo':null];}
     if(c===2)return [p.id==='ferrer'?'policia':'','',p.id==='dario'&&!p.given?'panfleto':null];
     const q=poseOf(s,p,b);if(lleva&&(p===lleva.lejos||p===lleva.cerca)&&q!=='ko'&&q!=='held'&&q!=='doubt')return ['',q==='sit'?q:'porta','mastil'];if(b&&b.kind==='cabeza'&&(q===''||q==='chant')&&lleva&&alLado(p))return ['','push',null];return [p.role==='calle'?'calle':'',q,objeto(p,q)];
   }
@@ -121,8 +121,8 @@ export function crearEscena(cv,{calidad=elegirCalidad()}={}){
   }
   function gente(s,V,p,c,t,v,bloques,j){
     const a=colocar(s,V,p,c,t,v,bloques,j),X=eX,Y=eY,n=eK<Q.lejos?1:0;
-    const cerco=v.limpio||c||p.id===yo?0:p.id===v.sobre||p.id===v.sel?ORO:0;
-    if(cerco){plano=cerco;const g=2.6*V.D;for(let i=0;i<8;i++){eX=X+Math.cos(i*.7854)*g;eY=Y+Math.sin(i*.7854)*g;figura(emit,a,est,n);}plano=-1;}
+    const cerco=v.limpio||c||p.id===yo?0:p.id===v.sobre||p.id===v.sel?ORO:0,elige=c===1&&v.equipo&&p.equipo===v.equipo;
+    if(cerco||elige){plano=cerco||ORO;const g=2.6*V.D;for(let i=0;i<8;i++){eX=X+Math.cos(i*.7854)*g;eY=Y+Math.sin(i*.7854)*g;figura(emit,a,est,n);}plano=-1;}
     eX=X;eY=Y;figura(emit,a,est,n);eA=1;eC=1;eS=0;
   }
   function resaltar(s,V,p,t,v,bloques){
