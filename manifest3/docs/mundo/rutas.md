@@ -2,7 +2,7 @@
 titulo: Rutas
 resumen: El recorrido acordado, los desvíos, el objetivo y el premio de cada tramo, y el tráfico de la avenida.
 estado: hecho
-actualizado: 2026-12-22
+actualizado: 2026-12-24
 codigo: [src/rutas.js]
 skills: [ampliar-rutas]
 ---
@@ -21,7 +21,7 @@ Estás en: [Documentación de Manifiest](../INDICE.md) › [Mundo](INDICE.md)
 
 <!-- navegacion:fin -->
 
-Una ruta es una lista de tramos. En algunos hay un cruce y la mani elige por dónde sigue. Solo una de las opciones está acordada con las autoridades.
+Una ruta es una lista de tramos. En algunos hay un cruce y la mani elige por dónde sigue. Solo una de las opciones está acordada con las autoridades. Se elige [pulsando la propia ruta en el plano](../interfaz/elegir-ruta.md).
 
 ## Tramos de la mani final
 

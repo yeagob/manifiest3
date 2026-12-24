@@ -10,6 +10,7 @@ import {stage} from './etapas.js';
 import {frentes} from './desalojo.js';
 import {mini,ficha,tuya,etiqueta,esc} from './ficha.js';
 import {LEVELS} from './levels.js';
+import {escuchaCruce} from './cruce.js';
 import {pintarMani,mapaGrande,queda,AVISO,rutaDibujada,tienePlano,bloqueEn,xEn} from './mapa.js';
 import {enCabeza,pancartaHtml,lemaActual} from './pancarta.js';
 import {iconosDe} from './estados.js';
@@ -149,6 +150,7 @@ export function makePantalla({scene,estado,hacer,v,menu=()=>{},sonar=()=>{},cama
   addEventListener('pointerup',()=>{suelta();if(apretado)setTimeout(()=>{apretado=false;},80);});addEventListener('pointercancel',suelta);
   $('#veil').addEventListener('pointerdown',e=>{fuera=e.target===$('#veil');});
   $('#veil').addEventListener('click',e=>{if(fuera&&e.target===$('#veil'))salir();fuera=false;});
+  const cruce=escuchaCruce($('#modal'));
   const caja=$('#mapa'),tira=$('#mani');
   caja.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'&&activo())mapa(true);});
   caja.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse'&&!fijo)mapa(false);});
@@ -172,7 +174,7 @@ export function makePantalla({scene,estado,hacer,v,menu=()=>{},sonar=()=>{},cama
   }
   function teclaModal(e){
     const n=/^Digit([1-9])$/.exec(e.code);
-    if(modal==='ev'){if(n){const b=$('#modal').querySelectorAll('[data-a^="ans:"]')[+n[1]-1];if(b&&!b.disabled)accion(b.dataset.a);}if(e.code==='Escape')salir();return;}
+    if(modal==='ev'){if(n&&cruce.hay)cruce.marca(n[1]-1);else if(n){const b=$('#modal').querySelectorAll('[data-a^="ans:"]')[+n[1]-1];if(b&&!b.disabled)accion(b.dataset.a);}if(e.code==='Escape')salir();return;}
     if(e.code==='Escape'){if(['ficha','dar','pausa','ayuda','movil','x'].includes(modal))cerrar();else menu('escape');}
     if(e.code==='KeyC'&&modal==='ficha')cerrar();
   }
@@ -224,7 +226,7 @@ export function makePantalla({scene,estado,hacer,v,menu=()=>{},sonar=()=>{},cama
     if(elegida&&!get(s,elegida))elegida='';
     pancarta();pintarMapa(s);senalar(g);
     hablar(s);
-    const h=s.ev&&s.ev!==evVisto&&!modal?suceso(s):'';if(h){evVisto=s.ev;pedir=false;if(mapaAbierto)mapa(false);abrir(h,'ev',h.includes('class="habla"')?'dialogo':'');}
+    const h=s.ev&&s.ev!==evVisto&&!modal?suceso(s):'';if(h){evVisto=s.ev;pedir=false;if(mapaAbierto)mapa(false);abrir(h,'ev',h.includes('class="habla"')?'dialogo':'');cruce.enfoca();}
   }
   function hablar(s){
     const c=charla(s),e=$('#charla');e.hidden=!c;document.body.classList.toggle('con-charla',!!c);if(!c){dicho='';return;}
