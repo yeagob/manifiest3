@@ -63,7 +63,7 @@ export const EN={
   'Seguir':'Continue',
   'Parar':'Pause',
   'Empuja':'Pushing',
-  'Faltan {n}':'{n} missing',
+  '{n} menos':'{n} missing',
   'Ver agentes':'See officers',
   'En pausa. Puedes dar órdenes.':'Paused. You can give orders.',
   'Elige un equipo para darle una orden':'Choose a team to give it an order',

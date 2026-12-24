@@ -5,7 +5,7 @@ export const EN={
   'Se asusta deprisa.':'Scares quickly.',
   'Mecha corta':'Short fuse',
   'Le cuesta no contestar.':'Finds it hard not to answer back.',
-  'Oficio':'Experience',
+  'Con oficio':'Experience',
   'Ha estado en muchas.':'Has been at plenty of these.',
   'Dudas':'Doubts',
   'No quiere pegar a nadie.':'Doesn’t want to hit anyone.',

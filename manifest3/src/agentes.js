@@ -3,7 +3,7 @@ export const TEMPLES=tr({
   temple:{name:'Templanza',miedo:.6,rabia:.6,ayuda:'Aguanta los insultos mejor que nadie.'},
   nervios:{name:'Nervios',miedo:1.5,rabia:1,ayuda:'Se asusta deprisa.'},
   mecha:{name:'Mecha corta',miedo:.7,rabia:1.6,ayuda:'Le cuesta no contestar.'},
-  oficio:{name:'Oficio',miedo:.8,rabia:.8,ayuda:'Ha estado en muchas.'},
+  oficio:{name:'Con oficio',miedo:.8,rabia:.8,ayuda:'Ha estado en muchas.'},
   dudas:{name:'Dudas',miedo:1,rabia:.7,ayuda:'No quiere pegar a nadie.'}
 });
 const A=(name,aire,age,temple,frase)=>({name,aire,age,temple,frase,fem:aire!=='masc'});

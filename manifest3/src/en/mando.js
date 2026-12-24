@@ -45,7 +45,7 @@ export const EN={
   '¡Vergüenza!':'Shame on you!',
   '¡Quítate el casco!':'Take off your helmet!',
   '¿Te pagan por esto?':'Do they pay you for this?',
-  '¡Fuera!':'Out!',
+  '¡Fuera!':'Get out!',
   '¡Que somos vecinas!':'We live here!',
   'La primera fila se sienta delante del cordón.':'The front row sits down in front of the cordon.',
   'La primera fila se levanta.':'The front row gets up.',
