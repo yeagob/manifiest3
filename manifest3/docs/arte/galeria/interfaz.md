@@ -2,7 +2,7 @@
 titulo: Capturas de interfaz
 resumen: Capturas de la pantalla de juego: fichas, preguntas y paneles.
 estado: en-curso
-actualizado: 2026-12-23
+actualizado: 2026-12-24
 codigo: []
 skills: []
 ---
@@ -41,6 +41,7 @@ Estás en: [Documentación de Manifiest](../../INDICE.md) › [Arte](../INDICE.m
 - [Hablar en primera persona](#hablar-en-primera-persona)
 - [Dar algo en primera persona](#dar-algo-en-primera-persona)
 - [Paneo al cambiar de persona](#paneo-al-cambiar-de-persona)
+- [Elegir la ruta](#elegir-la-ruta)
 - [Relacionado](#relacionado)
 
 <!-- navegacion:fin -->
@@ -165,7 +166,7 @@ La mani final sobre el plano de Valencia: en negro la ruta acordada, en azul las
 
 ![Título Manifiest! sobre la mani, con los botones del menú principal](../../capturas/interfaz/portada.jpg)
 
-El menú principal, con la mani detrás.
+El menú principal, con la mani detrás. Arriba a la derecha, compartir y el código en GitHub.
 
 ## Elegir misión
 
@@ -208,6 +209,18 @@ Lo que se lleva está en la tarjeta de la izquierda.
 ![Seis momentos del paneo: la cámara sube, gira sobre la mani y baja a los ojos de Celia](../../capturas/interfaz/primera-persona-paneo.jpg)
 
 De Bruno a Celia. Al acabar, Celia mira a Bruno.
+
+## Elegir la ruta
+
+![Plano con tres rutas; la de la sede de Solaria, marcada en amarillo, y el botón «Ir por aquí»](../../capturas/interfaz/elegir-ruta.jpg)
+
+Se pulsa la propia ruta. Debajo se lee qué tiene de especial.
+
+![El mismo plano en un móvil vertical, con la explicación y el botón debajo](../../capturas/interfaz/elegir-ruta-vertical.jpg)
+
+![El mismo plano en un móvil horizontal, con la explicación a la derecha](../../capturas/interfaz/elegir-ruta-horizontal.jpg)
+
+En el móvil se toca la línea o su letrero.
 
 ## Relacionado
 

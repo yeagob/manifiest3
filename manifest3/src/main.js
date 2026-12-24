@@ -9,7 +9,9 @@ import {ordenar} from './ordenes.js';
 import {makePantalla} from './pantalla.js';
 import {crearCamara} from './camara.js';
 import {crearOjos} from './ojos.js';
-import {redaccion,portada as diario,candidatas,titular} from './portada.js';
+import {redaccion,portada as diario,candidatas,titular,datosDePortada} from './portada.js';
+import {pieDeFoto} from './movil.js';
+import {crearCompartir,laminaFoto,laminaPortada} from './compartir.js';
 import {boton} from './ficha.js';
 import {empezar as empezarDoc,instalar} from './formato.js';
 import {abrirEditor,pasoTerminado} from './editor.js';
@@ -34,12 +36,13 @@ const T=textures(),acompanada=document.documentElement.dataset.compania!=='no';
 let s=null,modo='menu',propia=null,intro=0,visto=false,ultimaPista=0,acc=0,antes=0,reloj=0,auto=0,red=null,sala=null,entrega=null;
 const v={zoom:1,mira:null,sobre:'',marca:null},sonido=crearSonido(),hacer=(o,...d)=>ordenar(s,o,...d);
 const escena=crearEscena($('#stage')),semilla=()=>Date.now()%99991+1;
+const hoja=crearCompartir({sonar:k=>{sonido.despertar();sonido.suena(k);}});
 const camara=crearCamara({escena,hacer,v,alCerrar:()=>P.pintar(),calma:()=>opt.calm});
 const ojos=crearOjos({escena,hacer,v,ocupado:()=>!!P.modal,sonar:(k,d)=>{sonido.despertar();sonido.suena(k,d);}});
 const P=makePantalla({ojos,recordar:store,scene:escena,estado:()=>s,hacer,v,menu,sonar:(k,d)=>{sonido.despertar();sonido.suena(k,d);},camara});
 function aplicar(){document.documentElement.style.setProperty('--fs',opt.text+'px');sonido.poner({general:opt.general,musica:opt.music,gente:opt.gente,efectos:opt.fx});v.calma=opt.calm;if(s)s.easy=opt.easy;store.set('opt',opt);}
 function fondo(){s=newGame('grande',null,5);s.ev=null;s.pace=1;for(let i=0;i<240;i++)step(s);v.limpio=true;v.zoom=1;v.mira=block(s,'cabeza').x-5;escena.ir(v.mira);}
-function inicio(){modo='menu';propia=null;P.parar();fondo();P.abrir(U.portada(!!store.get('auto'),acompanada),'menu','portada');}
+function inicio(){modo='menu';propia=null;P.parar();fondo();P.abrir(U.portada(!!store.get('auto'),acompanada,document.querySelector('meta[name=version]')?.content),'menu','portada');}
 async function voces(doc){
   sonido.propias([]);const l=[];for(const q of doc?.nivel?.canticos||[]){const g=await leerVoz(q.voz);if(g)l.push({...g,voz:q.voz,texto:consignaDe(q)});}
   if(l.length&&propia?.doc===doc)sonido.propias(l);
@@ -67,6 +70,11 @@ function compania(codigo=''){
   sala=abrirCompania({compania:red,manis:[...MANIS,...mias],retrato,codigo,cerrar:inicio,jugar:parte});
 }
 async function regresar(){const c=propia.codigo;await Promise.race([entrega,new Promise(f=>setTimeout(f,4000))]);sala?sala.volver(c):compania(c);}
+function enviar(q,n){
+  if(q==='foto'){const f=s.photos.find(f=>f.n===+n),url=f&&camara.imagen(s,f.n);if(url)hoja.compartir({titulo:'Una foto de Manifiest',texto:f.cap+'. Mi foto de la mani en Manifiest.',nombre:'manifiest-foto-'+f.n,imagen:()=>laminaFoto(url,pieDeFoto(f))});}
+  else if(q==='portada'){const d=datosDePortada(s,camara.imagen);hoja.compartir({titulo:'La Voz del Barrio: '+d.titular,texto:'«'+d.titular+'». La portada de mi mani en Manifiest.',nombre:'manifiest-portada',imagen:()=>laminaPortada(d)});}
+  else hoja.compartir();
+}
 function volver(){modo==='juego'?P.accion('pausa'):inicio();}
 function menu(a){
   sonido.despertar();const [k,q]=a.split(':');
@@ -92,6 +100,7 @@ function menu(a){
     case 'next':{const n=siguiente();n&&asambleaTras(s.level)?asamblea(s.level):n?mision(n):menu('asamblea');break;}
     case 'paso':{const n=pasoTerminado(propia?.ctx,s.ended.kind,carryFrom(s));n?jugar(empezarDoc(n.doc,n.equipo,n.ctx.carry,semilla()),n):editor(propia?.ctx?.campana?{campana:propia.ctx.campana}:{mani:propia?.doc.id});break;}
     case 'portada':hacer('portada',+q);prensa();break;
+    case 'enviar':{const [,que,n]=a.split(':');enviar(que,n);break;}
     case 'menu':persistir();inicio();break;
     case 'back':volver();break;
     case 'escape':if(P.modal==='guardada')P.cerrar();else if(P.modal==='intro')menu('introSkip');else if(['options','slots','archive','credits','misiones','compania'].includes(P.modal))volver();break;
@@ -135,4 +144,4 @@ function fotograma(ahora){
 }
 escena.ajustar();aplicar();inicio();requestAnimationFrame(fotograma);
 const invitacion=location.hash.match(/^#mani=([a-z]{5,7})$/i)?.[1];if(invitacion){history.replaceState(null,'',location.pathname);if(acompanada)compania(invitacion);}
-if(location.hash==='#qa')window.qa={get parar(){return LEVELS[s?.level]?.parar;},v,P,sonido,escena,camara,ojos,hacer,ordenar,lead,mia:p=>mine(s,p),mision,jugar,menu,get s(){return s;},get modal(){return P.modal;},get modo(){return modo;}};
+if(location.hash==='#qa')window.qa={get parar(){return LEVELS[s?.level]?.parar;},v,P,sonido,escena,camara,ojos,hoja,hacer,ordenar,lead,mia:p=>mine(s,p),mision,jugar,menu,get s(){return s;},get modal(){return P.modal;},get modo(){return modo;}};

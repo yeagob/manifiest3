@@ -2,9 +2,9 @@
 titulo: Publicar en internet
 resumen: Qué cuentas hacen falta y qué pasos siguen para poner el juego en Vercel con Turso.
 estado: en-curso
-actualizado: 2026-12-23
-codigo: [servidor/publicar.mjs]
-skills: [ampliar-multijugador]
+actualizado: 2026-12-24
+codigo: [servidor/publicar.mjs, vercel.json]
+skills: [ampliar-multijugador, control-de-versiones]
 ---
 # Publicar en internet
 
@@ -15,7 +15,9 @@ Estás en: [Documentación de Manifiest](../INDICE.md) › [Técnica](INDICE.md)
 **Contenido**
 
 - [Cuenta, proyecto y clave](#cuenta-proyecto-y-clave)
+- [Qué rama despliega](#qué-rama-despliega)
 - [Publicar una versión](#publicar-una-versión)
+- [Enseñar develop](#enseñar-develop)
 - [La base de datos](#la-base-de-datos)
 - [Qué se sube](#qué-se-sube)
 - [Sin comprobar](#sin-comprobar)
@@ -31,17 +33,32 @@ La cuenta de Vercel es la de Santiago, con el plan gratuito Hobby. El proyecto s
 
 La clave está en `manifest3/.env`, con el nombre `VERCEL_TOKEN`. No se escribe en ningún otro archivo, orden, mensaje ni captura: la herramienta la lee de la variable de entorno.
 
+## Qué rama despliega
+
+`git.deploymentEnabled`, en `vercel.json`, apaga los despliegues de todas las ramas menos `main`. Vercel aplica [las reglas de la propia rama](https://vercel.com/docs/project-configuration/git-configuration), y despliega si alguna de las que coinciden lo permite.
+
+Pendiente: el proyecto aún no se despliega solo, porque hasta ahora se ha publicado a mano. Santiago tiene que unirlo al repositorio en Vercel, en los ajustes del proyecto `manifiest3`:
+
+1. En «Git», conectar `yeagob/manifiest3`.
+2. En «Build and Deployment», poner `manifest3` como «Root Directory».
+3. En «Environments», comprobar que la rama de «Production» es `main`.
+
 ## Publicar una versión
 
-Solo cuando Santiago lo pide, y siempre desde una versión etiquetada en `main`:
+Con el repositorio unido, se publica sola al fusionar en `main`. Mientras no lo esté, se hace a mano, siempre desde una versión etiquetada en `main`:
 
-1. Copia la versión a una carpeta temporal, para no subir cambios a medias: `git archive v0.4.2 manifest3`.
+1. Copia la versión a una carpeta temporal, para no subir cambios a medias: `git archive v0.0.1-alfa manifest3`.
 2. En esa copia, con `VERCEL_TOKEN` cargada en el entorno, únela al proyecto: `npx vercel link --yes --project manifiest3 --scope yeagobs-projects`.
 3. Mira qué se subiría: `npx vercel deploy --dry --json`.
 4. Publica: `npx vercel deploy --prod --yes`.
-5. Abre la dirección en un navegador sin sesión de Vercel, en escritorio y en tamaño de móvil, y comprueba que no hay errores en la consola.
+
+En los dos casos, abre después la dirección en un navegador sin sesión de Vercel, en escritorio y en tamaño de móvil. Comprueba que la portada enseña la versión nueva y que no hay errores en la consola.
 
 Vercel ejecuta `servidor/publicar.mjs`, que prepara la página. La API corre en Dublín, según `regions` en `vercel.json`.
+
+## Enseñar develop
+
+Solo cuando Santiago lo pide. Son los mismos pasos a mano, con `git archive origin/develop manifest3` y `npx vercel deploy --yes`, sin `--prod`. Da una dirección propia, que pide la cuenta de Santiago, y no cambia la pública. Sale sin «Jugar en compañía», porque la base de datos es solo de producción.
 
 ## La base de datos
 
@@ -60,11 +77,13 @@ Las partidas de prueba no pasan a internet: allí se empieza con la base vacía.
 ## Sin comprobar
 
 - El juego publicado en un móvil de verdad.
+- El despliegue automático de `main`, hasta que el proyecto esté unido al repositorio.
 
 La dirección principal se abre sin iniciar sesión. Las direcciones propias de cada despliegue sí piden la cuenta de Santiago.
 
 ## Relacionado
 
+- [Ramas y versiones](../produccion/ramas-y-versiones.md)
 - [Base de datos](base-de-datos.md)
 - [API del multijugador](api-del-multijugador.md)
 - [Plan del multijugador](../multijugador/plan.md)
