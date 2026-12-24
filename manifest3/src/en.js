@@ -2,6 +2,7 @@ import {EN as acciones} from './en/acciones.js';
 import {EN as agentes} from './en/agentes.js';
 import {EN as album} from './en/album.js';
 import {EN as alrededor} from './en/alrededor.js';
+import {EN as analisis} from './en/analisis.js';
 import {EN as arrastrar} from './en/arrastrar.js';
 import {EN as asamblea} from './en/asamblea.js';
 import {EN as asambleas} from './en/asambleas.js';
@@ -111,6 +112,7 @@ export const EN=Object.assign({},
   agentes,
   album,
   alrededor,
+  analisis,
   arrastrar,
   asamblea,
   asambleas,

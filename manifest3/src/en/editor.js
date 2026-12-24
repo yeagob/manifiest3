@@ -1,4 +1,6 @@
 export const EN={
+  'Delante de la cabeza':'In front of the head',
+  'Delante':'In front',
   'Menos':'Less',
   'Más':'More',
   'Mirar':'Look',
@@ -190,7 +192,6 @@ export const EN={
   'A {n} metros de la salida':'{n} metres from the start',
   'Gente mirando desde la acera':'People watching from the pavement',
   'Gente en la acera':'People on the pavement',
-  'A los lados':'At the sides',
   'Detrás de la cola':'Behind the tail',
   'Detrás':'Behind',
   'Furgones que siguen a la mani':'Vans following the march',

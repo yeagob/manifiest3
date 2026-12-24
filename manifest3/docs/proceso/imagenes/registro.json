@@ -9157,5 +9157,47 @@
   "publicada": [
    "capturas/policia/turno-vuelta.jpg"
   ]
+ },
+ "2026-12-24-1406-la-policia-detras-y-con-salidas/editor-policia.jpg": {
+  "sha": "4da54bf43674646576d7bdba03c97ba6bef54bcd",
+  "fecha": "2026-12-24T13:05:14.023Z",
+  "publicada": [
+   "capturas/editor/policia.jpg"
+  ]
+ },
+ "2026-12-24-1406-la-policia-detras-y-con-salidas/policia-carga-desde-atras.jpg": {
+  "sha": "f47ae12d731281f9d70af28abc2254546ed53ab5",
+  "fecha": "2026-12-24T13:12:11.405Z",
+  "publicada": [
+   "capturas/policia/carga-desde-atras.jpg"
+  ]
+ },
+ "2026-12-24-1406-la-policia-detras-y-con-salidas/policia-disolver-entra.jpg": {
+  "sha": "af4e6b82c5c1d6045756fd3ee253b8fe33b260c4",
+  "fecha": "2026-12-24T13:12:11.407Z",
+  "publicada": [
+   "capturas/policia/disolver-entra.jpg"
+  ]
+ },
+ "2026-12-24-1406-la-policia-detras-y-con-salidas/policia-disolver.jpg": {
+  "sha": "5f8885504ee35571ddccef1c7f7cb76b1962e730",
+  "fecha": "2026-12-24T13:12:11.408Z",
+  "publicada": [
+   "capturas/policia/disolver.jpg"
+  ]
+ },
+ "2026-12-24-1406-la-policia-detras-y-con-salidas/policia-linea-detras.jpg": {
+  "sha": "c63ac6e41e84ed70d5c353213394b491bb6dca56",
+  "fecha": "2026-12-24T13:12:11.404Z",
+  "publicada": [
+   "capturas/policia/linea-detras.jpg"
+  ]
+ },
+ "2026-12-24-1406-la-policia-detras-y-con-salidas/policia-salida.jpg": {
+  "sha": "2426adc80621636f810dd814f3e3d1970c16b191",
+  "fecha": "2026-12-24T13:12:11.410Z",
+  "publicada": [
+   "capturas/policia/salida.jpg"
+  ]
  }
 }

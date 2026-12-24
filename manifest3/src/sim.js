@@ -12,7 +12,7 @@ import {LEVELS,ORDEN,bloquesDe} from './levels.js';
 import {RUTAS,PRIZES,segAt,optOf,deviated} from './rutas.js';
 import {DT,VERSION,Y0,Y1,ALREDEDOR,CORTE,clamp,gap,rnd,pick,get,lead,block,column,total,kindOf,nameOf,mid,able,holds,has,lemaOf,log,say,bump,deed,edge,headMax,crowdNear,atHead,voice,LEN,mine,deMision,grupo,haySon,disturbio,llegada,dar,queda,suena,meta,enMeta,canta,coro,hablando,ABUCHEO} from './nucleo.js';
 import {GRITOS,chantsOf,canto,obey,finishWave} from './gritos.js';
-import {deploy,walkTo,pace,copsStep,cutStep,openLine,startCharge,stopCharge,wound,rescue,witness} from './policia.js';
+import {deploy,walkTo,pace,copsStep,cutStep,openLine,stopCharge,wound,rescue,witness,adaptar} from './policia.js';
 import {mobiliarioStep} from './mobiliario.js';
 import {barricadasStep,esquivar,estorbos,lastre} from './barricadas.js';
 import {actStep,poseAct} from './acciones.js';
@@ -52,7 +52,7 @@ function hydrate(s,b){
   b.in=true;b.fresh=false;
 }
 export function sync(s){
-  const a=lead(s),f=a?[s.eye,a.x]:[s.eye];
+  const a=lead(s),f=[s.eye,...a?[a.x]:[],...s.charge?.alas?s.charge.alas.map(q=>q.x):[]];
   for(const b of s.blocks){
     if(!b.on)continue;const d=Math.min(...f.map(x=>x>b.x?x-b.x:x<b.x-b.len?b.x-b.len-x:0));
     if(!b.in&&d<WINDOW)hydrate(s,b);
@@ -69,7 +69,7 @@ export function newGame(level=ORDEN[0],carry=null,seed=7){
     ambient:carry?.ambient??42,local:carry?.local??18,media:carry?.media??6,tension:L.tension??14,
     pace:L.auto&&!L.desalojo?1:0,paceT:0,infil:null,desalojo:L.desalojo?nuevoDesalojo():null,mando:L.mando?nuevoMando():null,red:null,portada:null,momentos:null,autoFoto:0,rollo:'',horn:0,hornT:0,blocks:[],people:[],out:{},mem:{...(carry?.mem||{})},cops:[],vans:[],npcs:[],objects:[],walls:[],locales:localesDe(level),suelo:[],cars:[],stones:[],marks:[],leaflets:[],shows:[],waves:[],photos:[],porta:null,cancion:null,cantados:[],rueda:null,arranque:0,unidas:0,unidaT:0,
     shot:0,flash:0,photoT:0,orderT:0,speechT:0,voiceT:0,beat:0,beatT:0,doubtAt:0,phone:0,called:[],live:null,viewers:0,legal:false,radio:false,
-    charge:null,fila:null,relato:null,excusa:-999,cut:null,cutCool:12,gapT:0,guard:!!L.auto&&!L.infiltrado,final:null,hold:0,sitT:0,traffic:0,gate:0,uni:{ch:'',share:0,best:0},open:!L.cordon,tick:0,
+    charge:null,fila:null,relato:null,excusa:-999,ultima:-999,hueco:0,cut:null,cutCool:12,gapT:0,guard:!!L.auto&&!L.infiltrado,final:null,hold:0,sitT:0,traffic:0,gate:0,uni:{ch:'',share:0,best:0},open:!L.cordon,tick:0,
     stats:{joined:0,left:[],hurt:[],helped:[],arrested:[],rescued:0,walls:0,burned:0,stones:0,talks:0,faced:[],peak:0,honks:0}};
   let x=L.start;
   for(const d of blocks){
@@ -285,7 +285,7 @@ function blocksStep(s,dt){
     if(b.act){b.act.t+=dt;if(b.act.t>=b.act.dur){b.act=null;b.st='anda';}}
     let want=0;const tired=.75+b.en*.003;
     if(b.kind==='cabeza'){
-      let lim=headMax(s);const g=RUTAS[s.level],n=g.findIndex((q,k)=>!s.route[k]);if(n>0)lim=Math.min(lim,g[n].x-1);if(s.traffic>0)lim=Math.min(lim,s.gate);if(s.charge?.frente>b.x-8)lim=Math.min(lim,b.x);
+      let lim=headMax(s);const g=RUTAS[s.level],n=g.findIndex((q,k)=>!s.route[k]);if(n>0)lim=Math.min(lim,g[n].x-1);if(s.traffic>0)lim=Math.min(lim,s.gate);if(s.charge?.lado==='delante'&&s.charge.alas[0].x>b.x-8)lim=Math.min(lim,b.x);
       if(b.st==='sienta'&&s.pace===0)want=0;else if(s.arranque>0)s.arranque-=dt;else if(s.pace)want=Math.min(s.pace===2?2.7:1.15,Math.max(0,lim-b.x)*1.5)*tired;
       if(LEVELS[s.level].auto){if(col.some((q,k)=>k&&col[k-1].x-col[k-1].len-q.x>7&&!q.hueco))want=0;if(col.some(q=>q.hueco)&&s.time%2<1.2)want=0;}
       if(want>.02&&b.st!=='anda')b.st='anda';
@@ -333,18 +333,19 @@ function fearStep(s,p,x,b,dt){
 export function doubt(s,p,t=45){p.doubt=t;p.doubtWhy=p.energy<12?'tired':who(p.id).fear;p.pose='';p.raised=false;p.ord='fila';s.doubtAt=s.time;say(s,p,who(p.id).fearText,7);log(s,tr('{name} duda. Acércate y escucha.',{name:p.name}),'bad');}
 function peopleStep(s,input,dt){
   const a=lead(s),map=new Map(s.blocks.map(b=>[b.id,b])),byIdMap=new Map(s.people.map(p=>[p.id,p]));
-  const cells=new Map();for(const c of s.cops){if(c.base==='poste'&&c.mode==='poste'&&s.tension<30)continue;const k=Math.floor(c.x/3);cells.has(k)?cells.get(k).push(c):cells.set(k,[c]);}
+  const cells=new Map();for(const c of s.cops){const k=Math.floor(c.x/3);cells.has(k)?cells.get(k).push(c):cells.set(k,[c]);}
   const x={cop:(px,py,r)=>{for(let k=Math.floor((px-r)/3);k<=Math.floor((px+r)/3);k++)for(const c of cells.get(k)||[])if(!c.calm&&Math.hypot(c.x-px,c.y-py)<r)return true;return false;}};
   const max=edge(s),lure=s.people.filter(p=>p.pose==='dance'&&p.stay),sitios=portaStep(s),rueda=ruedaStep(s,sitios),quieta=Math.hypot(input.x,input.y)<=.1,parado=!!s.charla&&!get(s,s.charla.id),trastos=estorbos(s),cab=!s.desalojo&&map.get('cabeza')?.on?map.get('cabeza'):null;let gone=false;
   const ir=(p,x,y,v)=>{const [tx,ty]=rodeo(p,x,y,cab);return walkTo(p,tx,ty,v,dt)&&tx===x;};
   for(let i=0;i<s.people.length;i++){
     const p=s.people[i],b=map.get(p.b);
     if(p.jump){p.jump+=dt;if(p.jump>.62)p.jump=0;}if(p.micro>0)p.micro=Math.max(0,p.micro-dt);
+    if(p.role==='gone'&&p.sale){if(walkTo(p,p.sale[0],p.sale[1],3.6,dt)){p.tx=p.x+1;gone=true;}pace(p,dt);continue;}
     if(p.role==='gone'){p.x-=1.9*dt;p.y+=clamp(.25-p.y,-dt,dt);p.dir=-1;pace(p,dt);if(p.x<p.tx)gone=true;continue;}
     if(p.role==='arrested'){gone=true;continue;}
     if(p.role==='calle'){street(s,p,a,b,dt);pace(p,dt);continue;}
     if(p.hurt||p.held){pace(p,dt);continue;}
-    if(p.huye>0&&p!==a){p.huye=Math.max(0,p.huye-dt);p.x+=4.2*(p.huyeA||-1)*dt;p.y=clamp(p.y+(p.h%2?.5:-.5)*dt,Y0,Y1);p.dir=p.huyeA||-1;contener(p,cab);pace(p,dt);continue;}
+    if(p.huye>0&&p!==a){p.huye=Math.max(0,p.huye-dt);const d=p.huyeA||-1;p.x=Math.min(max,p.x+d*4.2*dt);p.y=clamp(p.y+(p.h%2?.5:-.5)*dt,Y0,Y1);p.dir=d;contener(p,cab);pace(p,dt);continue;}
     if((i+s.tick)%6===0)fearStep(s,p,x,b,dt*6);
     if(p.role!=='mani')continue;
     if(p.act){actStep(s,p,dt);if(p===a||p.act){if(p===a&&p.ord==='fila'&&b&&b.v>.1)p.x+=b.v*dt*.6;contener(p,cab);pace(p,dt);continue;}}
@@ -444,10 +445,9 @@ export function step(s,input={x:0,y:0,run:false},dt=DT){
   bump(s,'ambient',dt*(sing*.55+s.shows.length*.5-.32-(s.tension>60?.3:0)));bump(s,'local',dt*(sing*.045+(s.lema==='barrio'?.03:0)));bump(s,'media',dt*((s.radio?.09*sing:0)+(s.live?.05:0)+s.shows.length*.06));
   bump(s,'tension',dt*((s.tension>12?-.17:0)-sit*1.6+(cop?.12:0)+(deviated(s)?.07:0)+(s.guard?-.06:0)));
   const rev=disturbio(s);if(rev&&!s.flags.disturbio)log(s,tr('Hay disturbios. Junto a un banco o un comercio, tú decides qué haces.'),'bad');if(rev)s.flags.disturbio=true;else if(s.tension<35)s.flags.disturbio=false;
-  const cerca=x=>{let n=0,k=0;for(const b of col)if(b.x>x-46&&b.x-b.len<x+20){n+=b.n;if(b.st==='sienta')k+=b.n;}return n?k/n:0;};
+  const cerca=(x,atras=46,ante=20)=>{let n=0,k=0;for(const b of col)if(b.x>x-atras&&b.x-b.len<x+ante){n+=b.n;if(b.st==='sienta')k+=b.n;}return n?k/n:0;};
   if(!s.mando&&!s.open&&cerca(LEVELS[s.level].cordon)>.3&&s.tension<60&&block(s,'cabeza').x>LEVELS[s.level].cordon-8){s.sitT+=dt;if(s.sitT>8)openLine(s,'sentada');}else s.sitT=Math.max(0,s.sitT-dt);
-  if(s.charge){const c=s.charge;c.t+=dt;c.sat=cerca(c.x)>.3?c.sat+dt:0;if(c.sat>5&&!c.scripted)stopCharge(s,tr('La sentada detiene la carga.'));else if(c.t>c.dur)stopCharge(s,tr('La carga termina.'));}
-  else if(s.tension>=88&&!s.final&&!s.desalojo&&!s.mando)startCharge(s);
+  if(s.charge){const c=s.charge;c.t+=dt;c.sat=(c.lado==='detras'?cerca(c.x,20,46):c.lado==='lados'?cerca(c.x,33,33):cerca(c.x))>.3?c.sat+dt:0;if(c.sat>5&&!c.scripted)stopCharge(s,tr('La sentada detiene la carga.'));else if(c.t>c.dur)stopCharge(s,tr('La carga termina.'));}
   if(!s.mando&&n<Math.min(12,s.stats.peak/2))end(s,'disuelta');stages(s,dt);prensaStep(s,dt);
 }
 function routeStep(s){
@@ -464,6 +464,6 @@ function routeStep(s){
 export const goalNow=s=>{const g=optOf(s,s.seg).goal;if(!g)return [0,1];if(g.join)return [block(s,g.join).on?1:0,1];return [Math.min(g.n,g.deeds.reduce((n,k)=>n+(s.segDeeds[k]||0),0)),g.n];};
 export const save=s=>JSON.stringify(s);
 export function load(txt){
-  try{const s=JSON.parse(txt);if(s.version!==VERSION||!LEVELS[s.level])return null;montar(defs(s));if(s.ended||!STAGES[s.level][s.stage]||!Array.isArray(s.people)||!s.people.every(p=>who(p.id)&&Number.isFinite(p.x+p.y+p.energy+p.fear))||!get(s,s.ctrl))return null;return s;}catch{return null;}
+  try{const s=JSON.parse(txt);if(s.version!==VERSION||!LEVELS[s.level])return null;montar(defs(s));if(s.ended||!STAGES[s.level][s.stage]||!Array.isArray(s.people)||!s.people.every(p=>who(p.id)&&Number.isFinite(p.x+p.y+p.energy+p.fear))||!get(s,s.ctrl))return null;adaptar(s);return s;}catch{return null;}
 }
 export const chants=s=>chantsOf(s,block(s,lead(s).b));

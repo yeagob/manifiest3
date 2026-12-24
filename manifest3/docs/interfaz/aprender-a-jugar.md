@@ -70,7 +70,7 @@ La plaza es el campo `parar` del nivel, y quién va en el centro, `centro`. `met
 
 ## Cómo echa a andar
 
-Tras «¡Vamos!», el grupo deja lo que estaba haciendo y se junta durante dos segundos antes de arrancar. Vale para las manis con `calma`. En esta mani hay un solo agente, por la acera del fondo, para que no tape al grupo.
+Tras «¡Vamos!», el grupo deja lo que estaba haciendo y se junta durante dos segundos antes de arrancar. Vale para las manis con `calma`. En esta mani hay un solo agente, detrás del grupo.
 
 ## Qué se abre y cuándo
 

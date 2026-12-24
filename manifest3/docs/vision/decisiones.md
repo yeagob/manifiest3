@@ -40,6 +40,7 @@ Lo más reciente va arriba, agrupado por día. Cada fila dice qué se decidió y
 
 | Decisión | Afecta a |
 |---|---|
+| La policía va detrás de la mani y a veces delante, nunca a los lados. Las cargas suelen empezar desde atrás. Solo entra por los lados para disolver, con un plan para que la gente pueda huir. Nunca encierra a una mani | [Análisis policial](../policia/analisis.md) |
 | Los paneles no tapan la manifestación. Al pinchar en alguien, su cara, su estado, «Ver» e «Interactuar» salen en el panel de abajo. Las cuatro barras, energía, miedo, activismo y valor, se ven a la vez, a la mitad de ancho, y pinchar en alguien de «Viene con» pasa directamente a manejarle | [Persona elegida](../interfaz/ficha.md#la-persona-elegida), [Pantalla](../interfaz/pantalla.md#al-cambiar-de-persona) |
 | La imprenta es el centro cultural y el alma del barrio, con actividades de los mayores. La reclama un banco, que es el dueño, para venderla. La primera campaña lo cuenta con todos sus matices | [La imprenta](../historia/la-imprenta.md) |
 | Habrá un tráiler nuevo sobre ese lugar, que haga llorar, con el mismo tono, crescendo, narración y música que el primero. Acaba con «Juega ahora en tu navegador, gratis» | [Guion del segundo tráiler](../produccion/guion-del-trailer.md) |
@@ -187,7 +188,6 @@ Santiago jugó la primera mani y probó el editor. En la mani encontró problema
 | Quien baila o se atreve a bailar sube su energía. Los bailarines son clave | [Acciones](../acciones/INDICE.md), [Personas](../personas/INDICE.md) |
 | El periodista se puede manejar y hace fotos | [Personas](../personas/INDICE.md) |
 | Hay personas que comunican en redes. Los influencers son clave, y el móvil es importante | [Personas](../personas/INDICE.md) |
-| Entre los comercios hay bancos y multinacionales, como una con una pera mordida en el logotipo. Se puede ejercer violencia contra los locales; quien juega decide contra cuáles, y son objetivos | [Acciones](../acciones/INDICE.md), [Mundo](../mundo/INDICE.md) |
 
 ### Pancarta, prensa y mapa
 

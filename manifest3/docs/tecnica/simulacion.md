@@ -2,8 +2,8 @@
 titulo: Simulación
 resumen: Cómo avanza la partida con hasta diez mil personas: bloques, carga por zonas, miedo, policía, objetivos y final.
 estado: en-curso
-actualizado: 2026-12-23
-codigo: [src/sim.js, src/nucleo.js, src/gente.js, src/acciones.js, src/gritos.js, src/policia.js, src/rutas.js, src/etapas.js]
+actualizado: 2026-12-24
+codigo: [src/sim.js, src/nucleo.js, src/gente.js, src/acciones.js, src/gritos.js, src/policia.js, src/analisis.js, src/rutas.js, src/etapas.js]
 skills: []
 ---
 # Simulación
@@ -35,6 +35,7 @@ Estás en: [Documentación de Manifiest](../INDICE.md) › [Técnica](INDICE.md)
 | `gente.js` | Tipos de bloque, `KINDS`, y la identidad de la gente generada |
 | `acciones.js` | Registro de acciones: quién puede, cuándo y qué efecto tienen |
 | `gritos.js` | Los seis gritos y cómo obedece cada bloque |
+| `analisis.js` | Qué lee la policía, qué puede ordenar y qué decide |
 | `policia.js` | Despliegue, línea, persecución, detención, corte de la mani y carga |
 | `relato.js` | Quién graba, qué se graba primero y de qué lado se pone la prensa |
 | `rutas.js` | Tramos, desvíos y premios de cada misión |
@@ -62,12 +63,16 @@ Quien afronta su miedo lo resiste mejor, también en la misión siguiente.
 
 | Modo | Qué hace |
 |---|---|
-| `poste` | Vigila desde los lados y acompaña a la mirada |
+| `delante` | Va por delante de la cabeza y se aparta si se carga desde atrás |
 | `cola` | Sigue el final de la mani |
 | `reserva`, `linea` | Espera en la plaza o forma el cordón |
 | `persigue` | Va a por alguien a quien ha visto actuar |
 | `corte` | Parte la mani por un hueco de más de nueve metros |
+| `fila` | Mantiene la línea detrás de la cola |
 | `carga` | Carga contra quien está de pie |
+| `retira` | Se va por la calle lateral después de disolver |
+
+`s.charge.alas` son las filas que avanzan: una al cargar y dos al disolver, cada una con su posición, su sentido y su límite. Mientras dura, `sync` carga también a la gente que tienen cerca, aunque se esté mirando a otra parte. Las partidas guardadas con agentes a los lados los pasan a la cola con `adaptar`.
 
 A quien detienen se le puede rescatar rodeándolo. Si lleva DNI y la tensión es baja, la primera vez lo identifican y lo sueltan. Sentarse protege durante una carga, y sentar a un tercio de la gente cercana la detiene, salvo la del final.
 

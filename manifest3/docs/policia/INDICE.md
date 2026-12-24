@@ -25,6 +25,7 @@ Las acciones con las que responde la mani, que van en [Acciones](../acciones/IND
 | Documento | Qué encontrarás | Estado |
 |---|---|---|
 | [Al mando de la policía](al-mando.md) | Cómo se juega «El turno de Ferrer»: dónde se pone a los agentes, qué se les ordena, cómo les afecta y cómo puede acabar. | hecho |
+| [Análisis policial](analisis.md) | Cómo analiza la policía la calle, qué órdenes puede dar, cuándo da cada una y por qué ninguna encierra a la mani. | hecho |
 | [Infiltrados](infiltrados.md) | Cómo se esconde un agente en un bloque, qué pistas deja, cuándo se le puede señalar y qué cuesta equivocarse. | en-curso |
 | [Táctica policial](tactica.md) | Dónde se coloca la policía, cuándo forma línea, persigue, detiene, corta la mani o carga, y cómo se evita cada cosa. | hecho |
 
