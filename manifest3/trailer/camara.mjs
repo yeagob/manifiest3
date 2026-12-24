@@ -1,6 +1,7 @@
 import path from 'node:path';
 import fs from 'node:fs/promises';
 import {launch,root,sleep} from '../qa/cdp.mjs';
+import {IDIOMA} from './guion.mjs';
 const RELOJ=`(()=>{let t=1000,cola=[],n=0;const viejo=requestAnimationFrame.bind(window);performance.now=()=>t;Date.now=()=>1766000000000+t;window.requestAnimationFrame=f=>{cola.push(f);return ++n;};window.cancelAnimationFrame=()=>{};window.TOMA={dpr:2};
 window.avanza=dt=>{t+=dt*1000;const l=cola;cola=[];for(const f of l)f(t);for(const a of document.getAnimations()){try{a.pause();a.currentTime=(a.currentTime||0)+dt*1000;}catch{}}};window.pinta=()=>new Promise(r=>viejo(()=>viejo(r)));})();`;
 const MANO=`window.dir={
@@ -13,7 +14,7 @@ const MANO=`window.dir={
   css(t){document.querySelector('#stage').style.transform=t;},
   corre(seg,fps=30){const n=seg*fps;for(let i=0;i<n;i++){TOMA.ciego=i<n-6;avanza(1/fps);}TOMA.ciego=false;},
   aparta(ids){for(const p of qa.s.people)if(!ids.includes(p.id)){p.x=p.ox=150;p.stay=true;p.ord='sola';}},
-  canta(t='¡LA IMPRENTA NO SE CIERRA!',animo=95){for(const b of qa.s.blocks)if(b.on){b.chant=t;b.ct=99;b.heard=1;}for(const p of qa.s.people)if(p.role==='mani'){p.activism=Math.max(p.activism,animo);}},
+  canta(q='¡LA IMPRENTA NO SE CIERRA!',animo=95){const t=/en/.test(localStorage.getItem('manifest3:idioma'))?{'¡LA IMPRENTA NO SE CIERRA!':'THE PRESS STAYS OPEN!','¡EL BARRIO NO SE VENDE!':'THESE STREETS ARE OURS!','¡NI UN DESPIDO MÁS!':'NOT ONE MORE JOB CUT!','¡SE NOS OYE!':'THEY HEAR US!'}[q]:q;for(const b of qa.s.blocks)if(b.on){b.chant=t;b.ct=99;b.heard=1;}for(const p of qa.s.people)if(p.role==='mani'){p.activism=Math.max(p.activism,animo);}},
   anda(v=1){qa.s.pace=v;for(const b of qa.s.blocks)if(b.on)b.st='anda';},
   para(){qa.s.pace=0;for(const b of qa.s.blocks)if(b.on)b.st='para';},
   de(id){return qa.s.people.find(p=>p.id===id);},
@@ -34,6 +35,7 @@ window.dir_=window.dir;window.suave=u=>u*u*(3-2*u);window.mez=(a,b,u)=>a+(b-a)*u
 {const e=document.createElement('style');e.textContent='body.toma>*:not(#stage):not(#grain){visibility:hidden!important}body.toma #stage{visibility:visible!important}#stage{transform-origin:50% 50%}';document.head.append(e);}`;
 export async function rodaje({ancho=1920,alto=1080,toma={dpr:2}}={}){
   const b=await launch(ancho,alto,['--enable-gpu','--ignore-gpu-blocklist','--use-angle=d3d11','--hide-scrollbars']);
+  await b.send('Page.addScriptToEvaluateOnNewDocument',{source:`try{localStorage.setItem('manifest3:idioma','"${IDIOMA}"');}catch{}`});
   await b.send('Page.addScriptToEvaluateOnNewDocument',{source:RELOJ.replace('{dpr:2}',JSON.stringify(toma))});
   await b.open('prueba-trailer.html');for(let i=0;i<40&&!await b.ev('!!window.qa');i++)await sleep(250);if(b.errors.length)console.log(b.errors[0]);await b.ev(MANO);
   for(let i=0;i<40;i++)await b.ev('avanza(1/30)');

@@ -3,6 +3,7 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import {spawn} from 'node:child_process';
 import {launch,root,sleep} from '../qa/cdp.mjs';
+import {IDIOMA} from './guion.mjs';
 const [modo,cuadros,salida,...resto]=process.argv.slice(2),TIPOS={'.js':'text/javascript','.mjs':'text/javascript','.jpg':'image/jpeg','.html':'text/html'};
 const srv=http.createServer(async(q,r)=>{
   const u=new URL(q.url,'http://x').pathname;
@@ -12,7 +13,7 @@ const srv=http.createServer(async(q,r)=>{
 });
 await new Promise(f=>srv.listen(0,'127.0.0.1',f));
 const b=await launch(1920,1080,['--enable-gpu','--ignore-gpu-blocklist','--use-angle=d3d11','--hide-scrollbars']);
-await b.send('Page.navigate',{url:'http://127.0.0.1:'+srv.address().port+'/'});for(let i=0;i<260&&!await b.ev('!!window.lista');i++)await sleep(150);
+await b.send('Page.navigate',{url:'http://127.0.0.1:'+srv.address().port+'/?idioma='+IDIOMA});for(let i=0;i<260&&!await b.ev('!!window.lista');i++)await sleep(150);
 const foto=async(t,q)=>{await b.ev(`dibuja(${t}).then(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))))`);return Buffer.from((await b.send('Page.captureScreenshot',{format:'jpeg',quality:q,optimizeForSpeed:true})).data,'base64');};
 try{
   if(modo==='fotos'){await fs.mkdir(salida,{recursive:true});for(const t of resto)await fs.writeFile(path.join(salida,'t'+String(+t*100|0).padStart(5,'0')+'.jpg'),await foto(+t,85));}

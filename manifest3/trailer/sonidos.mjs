@@ -2,6 +2,7 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import {RECETAS,SR,azar} from '../src/sintesis.js';
 import {cantico,murmullo,ovacion} from '../src/coro.js';
+import {IDIOMA} from './guion.mjs';
 import {RITMOS,GOLPES} from '../src/catalogo-sonido.js';
 const salida=process.argv[2],solo=process.argv[3];
 await fs.mkdir(salida,{recursive:true});
@@ -12,7 +13,7 @@ async function guarda(nombre,canales,sr){
   await fs.writeFile(path.join(salida,nombre+'.wav'),b);
 }
 const acaba=q=>{for(const f of q.partes)f();return q;};
-const FRASES={imprenta:'¡La imprenta no se cierra!',barrio:'¡El barrio no se vende!',oye:'¡Se nos oye!',despido:'¡Ni un despido más!'};
+const FRASES=IDIOMA==='en'?{imprenta:'The press stays open!',barrio:'These streets are ours!',oye:'They hear us!',despido:'Not one more job cut!'}:{imprenta:'¡La imprenta no se cierra!',barrio:'¡El barrio no se vende!',oye:'¡Se nos oye!',despido:'¡Ni un despido más!'};
 const HACER={
   async cantos(){
     for(const [k,t] of Object.entries(FRASES))for(const talla of k==='imprenta'?['una','unas','pocas','grupo','multitud']:['grupo','multitud']){

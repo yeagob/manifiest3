@@ -1,9 +1,10 @@
 ---
 titulo: Guion del segundo tráiler
 resumen: Guion, narración y planos del tráiler sobre la imprenta como casa del barrio, con los segundos de cada frase.
-estado: hecho
+estado: retirado
+sustituido_por: trailer.md
 actualizado: 2026-12-24
-codigo: [trailer/guion.mjs, trailer/pedidos.json]
+codigo: []
 skills: []
 ---
 # Guion del segundo tráiler
@@ -22,6 +23,8 @@ Estás en: [Documentación de Manifiest](../INDICE.md) › [Producción](INDICE.
 - [Relacionado](#relacionado)
 
 <!-- navegacion:fin -->
+
+Retirado. El tráiler se montó y a Santiago no le gustó: la historia de Adela «canta mucho» y no quiere explotar la emoción. El vigente está en [Tráiler](trailer.md).
 
 El segundo tráiler cuenta qué es la [imprenta](../historia/la-imprenta.md) y por qué duele perderla. Conserva lo que a Santiago le gusta del primero: 1 minuto y 52 segundos, la voz de Mónica, la música y su crescendo, el blanco y negro que coge color, los rótulos de papel, el silencio antes del final y la grúa hasta las diez mil personas.
 
@@ -61,7 +64,7 @@ La lee Mónica, la voz `Sulafat`, grave, cercana y contenida, sin dramatizar. Cu
 
 Entre el 32 y el 56 no habla nadie. Entre el 80 y el 104, tampoco.
 
-Al grabar la voz, las entradas se movieron hasta un segundo y medio para que ninguna frase pise a otra. Los segundos exactos están en `VOCES`, en `trailer/guion.mjs`. «Eli» entra en el 77,7, justo antes que el color, y deja casi dos segundos de silencio. En «cogió la letra» vuelve a verse la E roja.
+Al grabar la voz, las entradas se movieron hasta un segundo y medio para que ninguna frase pise a otra. «Eli» entra en el 77,7, justo antes que el color, y deja casi dos segundos de silencio. En «cogió la letra» vuelve a verse la E roja.
 
 ## Planos
 

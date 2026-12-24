@@ -22,25 +22,23 @@ Estás en: [Documentación de Manifiest](../INDICE.md) › [Producción](INDICE.
 
 <!-- navegacion:fin -->
 
-Dura 1 minuto y 52 segundos, en horizontal, a 1080p y 60 cuadros por segundo. Lo narra Mónica, en español. No está publicado en ningún sitio.
+Dura 1 minuto y 52 segundos, en horizontal, a 1080p y 60 cuadros por segundo. Está en inglés: la voz de Mónica, los rótulos y el juego. No está publicado en ningún sitio.
 
-Hay dos versiones. La primera, del 23 de diciembre, le encantó a Santiago y se conserva. La segunda, la que montan estos archivos, sigue el [guion del segundo tráiler](guion-del-trailer.md): la imprenta como casa del barrio.
+Hay tres versiones, y los vídeos de las tres se conservan. La primera, del 23 de diciembre, en castellano, le encantó a Santiago. La segunda contaba la historia de Adela y no le gustó; su [guion](guion-del-trailer.md) está retirado. La tercera, la que montan estos archivos, es el primero en inglés, con los personajes de ahora y una explicación breve de la imprenta al principio.
 
 ## Qué cuenta
 
-Lo que dice Mónica está, con sus segundos, en el [guion](guion-del-trailer.md#narración).
-
-| Segundos | Qué se ve |
-|---|---|
-| 0–13 | Adela y Eli solas en la sala de la imprenta, en blanco y negro. La caja de letras y la E, que se pone roja |
-| 13–20 | Solo conservan el color los rojos. Entra todo el color con la sala llena |
-| 20–26 | Felipe, Carmen y Rosa, con su día: letras, café y baile |
-| 26–32 | El cartel de «EN VENTA» y la fachada con el precio |
-| 32–56 | Lo que se puede hacer, de 36 a 100 personas, y la portada del periódico |
-| 56–72 | «El desalojo»: aguantar, empujar un contenedor en primera persona, sacar a la gente mayor y la carga |
-| 72–80 | La sala casi en silencio. Adela mira a Eli y Eli vuelve a tener color |
-| 80–104 | La pancarta y la grúa hasta ver diez mil personas, con «AQUÍ APRENDIERON», «AQUÍ SE CONOCIERON» y «Y AQUÍ SE QUEDAN» |
-| 104–112 | El título y «JUEGA AHORA EN TU NAVEGADOR, GRATIS» |
+| Segundos | Qué se ve | Qué dice Mónica |
+|---|---|---|
+| 0–12 | La imprenta cerrada, en gris y rojo, que coge color. Taller, baile, función y la sala llena | When the old print shop closed, the neighbours took it back. A place to learn. To dance. To put on a show. A place to be together |
+| 12–14,6 | El cartel de «FOR SALE» y el precio | Now a bank wants to buy it |
+| 14,6–20 | Eli sola con su pancarta, en blanco y negro de periódico | On day one, Eli went out to fight for it. Nobody came |
+| 20–32 | Mónica, Francisco y Manuel con su miedo y su motivo; diez personas en una calle enorme; la víspera | Then came a bookseller. A retired miner. A signwriter with no work. And suddenly, we were ten. Fear weighs less when you share it |
+| 32–56 | Lo que se puede hacer, de 36 a 100 personas, y la portada del periódico | |
+| 56–72 | «El desalojo» y sus tres salidas, y un contenedor empujado en primera persona | They're going to come for the door. You can hold the line. You can burn it all down. Or you can get the frightened ones to safety. You decide |
+| 72–80 | Una sola voz canta en el corro; Eli sola otra vez; el corro | On day one, nobody came. Look at us now |
+| 80–104 | La pancarta y la grúa que sube hasta ver diez mil personas; tiras de gente que llenan la pantalla | |
+| 104–112 | El título y «PLAY NOW IN YOUR BROWSER, FREE» | Are you coming? Play now in your browser. Free |
 
 ## Cómo se graba
 
@@ -48,13 +46,13 @@ Lo que dice Mónica está, con sus segundos, en el [guion](guion-del-trailer.md#
 
 Para algunos planos se aparta gente, policía o contenedores que tapaban la cámara, y el incendio del banco se provoca. En «Aguantar», la carga no se da por terminada mientras dura el plano. `TOMA.cara` fija la expresión de una persona: sirve para que nadie sonría en un momento triste.
 
-Las escenas de la sala usan el dibujo de las asambleas, con las personas colocadas para el tráiler y sin el panel de la charla. La caja de letras es lo único que el juego no tiene: la dibuja el montaje con el mismo papel. También son del montaje los retoques de color, los rótulos y los papeles rasgados.
+`camara.mjs` abre el juego en inglés. Las escenas del taller, el baile y la función usan el dibujo de las asambleas, con las personas colocadas para el tráiler y sin el panel de la charla. Los retoques de color, los rótulos y los papeles rasgados son del montaje.
 
 ## Música, voz y sonido
 
 - La música es de Lyria 4 y solo se usa aquí. No suena dentro del juego y no está en `musica/pedidos.json`.
 - La voz es `Sulafat`, de Gemini. Los textos exactos están en `trailer/pedidos.json`.
-- Los cánticos, la batucada, el murmullo y los efectos son los sintetizados del juego. `sonidos.mjs` los saca a archivos.
+- Los cánticos, sintetizados sobre las consignas en inglés, la batucada, el murmullo y los efectos son los sintetizados del juego. `sonidos.mjs` los saca a archivos.
 - La mezcla baja la música y los cánticos cuando habla Mónica.
 
 ## Rehacerlo
@@ -75,7 +73,7 @@ Si cambia el ritmo de una misión, hay que revisar los segundos de `dir.corre` d
 
 ## Relacionado
 
-- [Guion del segundo tráiler](guion-del-trailer.md): la idea, las frases y los planos.
+- [Guion del segundo tráiler](guion-del-trailer.md): el que se retiró.
 - [Músicas](../arte/musicas.md): las que sí suenan en el juego.
 - [Sonido](../arte/sonido.md): cómo se sintetizan los cánticos.
 - [Historia](../historia/INDICE.md): la historia que resume el tráiler.
