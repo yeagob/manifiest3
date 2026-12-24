@@ -15,7 +15,7 @@ import {iconosDe} from './estados.js';
 import {makeControl} from './control.js';
 import {makeArrastre} from './arrastrar.js';
 import {suceso,charla,pausa,ayuda} from './ui.js';
-import {movil} from './movil.js';
+import {movil,pestanaDe} from './movil.js';
 import {guia,abierto} from './guia.js';
 import {sanear,fijar,anotar,orden,propias,barra,DE_VOZ,DE_GRUPO,HUECOS} from './fijadas.js';
 import {cara,icono} from './ficha.js';
@@ -98,9 +98,9 @@ export function makePantalla({scene,estado,hacer,v,menu=()=>{},sonar=()=>{},cama
       case 'cancela':usando='';break;
       case 'atender':{const n=near(s);if(n)hacer('hablar',n.p.id);break;}
       case 'llamar':if(hacer('llamar',q)){sonar('join');cerrar();}break;
-      case 'movil':if(s.ev||s.ended)break;abrir(movil(s,q||'redes',camara?.imagen||(()=>''),cara),'movil','pr-movil');leerRedes(s);leidoHasta=s.time;break;
+      case 'movil':if(s.ev||s.ended)break;{const t=pestanaDe(s,q);abrir(movil(s,q,camara?.imagen||(()=>''),cara),'movil','pr-movil');if(t==='red'||t==='noticias')leerRedes(s,t);}leidoHasta=s.time;break;
       case 'accion':cerrar();if(q==='foto'&&camara){control.quieto();camara.abre(s);}else hacer('accion',q);break;
-      case 'compartir':hacer('compartir',r[0],+r[1],+r[2]);accion('movil:'+r[0]);return;
+      case 'compartir':hacer('compartir',+r[0],+r[1]);accion('movil:red');return;
       case 'hablar':pedir=false;elegida='';cosa=null;if(mapaAbierto)mapa(false);ojos?.abre(s);break;
       case 'ojos':ojos?.manda(r[0],r[1]);break;
       case 'coger':if(near(s)?.k==='pick'){hacer('hablar');cosa=null;}break;
@@ -198,8 +198,8 @@ export function makePantalla({scene,estado,hacer,v,menu=()=>{},sonar=()=>{},cama
     poner('#detencion',presa?'<button data-a="ir:'+presa.id+'"><img src="'+cara(presa.id)+'" alt=""><span>Están deteniendo a <b>'+esc(who(presa.id).name)+'</b><small>'+(presa.id===s.ctrl?'Aguanta: tu gente puede rodearte':(v.tactil?'Toca':'Pulsa')+' e id a rodearle entre tres')+' · '+faltan+' s'+(presas.length>1?' · '+(presas.length-1)+' más':'')+'</small></span></button>':'');
     const l=s.log[0],corto=l&&s.time-l.t<7&&!l.text.startsWith('[Obj')&&!recado&&!(presa&&l.text.startsWith('¡Están deteniendo'))?l:recado&&{kind:'',text:recado.text};
     poner('#aviso',corto?'<p class="'+corto.kind+'">'+esc(corto.text.replace(/^\[(.+?)\] /,'$1: '))+'</p>':'');
-    const post=redes(s).posts[0],suyo=post&&abierto(s,'avisos')&&s.time-post.t<8&&post.t>leidoHasta&&post.by!==p.id&&llevaMovil(s)&&cuenta(post.by).id;
-    poner('#noticia',suyo?'<button data-a="movil:'+(post.red||'redes')+'"><img src="'+cara(suyo)+'" alt=""><span><b>'+esc(cuenta(post.by).name)+(post.foto?' ha subido una foto':'')+'</b><small>'+esc(post.text)+'</small></span></button>':'');
+    const post=redes(s).posts.find(q=>cuenta(q.by).id),suyo=post&&abierto(s,'avisos')&&s.time-post.t<8&&post.t>leidoHasta&&post.by!==p.id&&llevaMovil(s)&&cuenta(post.by).id;
+    poner('#noticia',suyo?'<button data-a="movil:red"><img src="'+cara(suyo)+'" alt=""><span><b>'+esc(cuenta(post.by).name)+(post.foto?' ha subido una foto':'')+'</b><small>'+esc(post.text)+'</small></span></button>':'');
     document.body.classList.toggle('separada',separada(s));poner('#yo',mini(s,usando)+(separada(s)?'<button class="volver" data-a="volver">Volver con tu grupo</button>':''));
     document.body.classList.toggle('quieta',quieta);if(quieta)poner('#acciones','<p class="parado">En pausa. Mira a quien quieras</p><button class="main'+(freno>0?' ya':'')+'" data-a="quieta">Seguir<kbd>P</kbd></button>');else poner('#acciones',botones(s));
     $('#pedir').hidden=!pedir;if(pedir)poner('#pedir',panelPedir(s,p));

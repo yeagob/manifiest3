@@ -35,6 +35,6 @@ El efecto de una acción, que va en [Acciones](../acciones/INDICE.md), y los req
 | [Pancarta de cabecera](pancarta.md) | Cuándo se ve arriba la pancarta de cabeza, qué dice, quién la sujeta en la calle y por qué no se atraviesa. | hecho |
 | [Pantalla de juego](pantalla.md) | Qué se ve por encima de la calle, dónde va cada cosa y qué hace que un botón aparezca o no. | hecho |
 | [Primera persona](primera-persona.md) | La vista en la que se elige con quién hablar y se habla: quién sale, cuándo corre el tiempo, cómo se entra y se sale, y por qué no se juega siempre así. | hecho |
-| [Teléfono](telefono.md) | Qué muestra el móvil de quien se maneja: las tres redes, compartir y llamar, y cómo se adapta a cada pantalla. | hecho |
+| [Teléfono](telefono.md) | Qué muestra el móvil de quien se maneja: la red, las noticias, publicar y llamar, y cómo se adapta a cada pantalla. | hecho |
 
 <!-- arbol:fin -->

@@ -44,7 +44,6 @@ function dichos(s,p,f=null){
   const ya=(s.red?.posts||[]).map(q=>q.text),avisa=caracter(p).compromiso>.6&&s.tension<40;
   return frases(s,p,f).map((t,i)=>[t,i]).filter(([t])=>!ya.includes(t)&&(t!==AQUI||avisa)).map(([,i])=>i);
 }
-const redPara=(s,p,k)=>s.charge||s.tension>55||DELICADOS.includes(k)?'revuelo':who(p.id).motive==='barrio'||!k?'corrillo':'postal';
 export const COMPORTAMIENTOS=[
   {id:'huir',urge:true,espera:16,vel:3.4,pose:'',dur:2.5,vale:(s,p,c)=>s.charge&&block(s,p.b)?.st==='sienta'?0:Math.max(presion(p)>.6?.4+presion(p)*.5:0,s.charge&&!s.charge.scripted&&Math.abs(s.charge.x-p.x)<16?1.2-c.arrojo*.8:0),
     ir:(s,p)=>huida(s,p).slice(1),empieza(s,p){say(s,p,pick(s,VOZ[huida(s,p)[0]]),2.6);},hacer(s,p){p.fear=Math.max(0,p.fear-14);}},
@@ -65,9 +64,9 @@ export const COMPORTAMIENTOS=[
       s.companeros.asuntos=[...s.companeros.asuntos,f.k].slice(-3);
       if(c.expresivo>=.4&&holds(p,'movil')&&!(DELICADOS.includes(f.k)&&c.cuidado>.6)){mente(s,p).foto=f.n;mente(s,p).piensa=s.time+1;}}},
   {id:'compartir',espera:3,quieto:true,pose:'record',dur:2.4,puede:(s,p)=>!!suya(s,p)&&holds(p,'movil')&&dichos(s,p,suya(s,p)).length>0,vale:(s,p,c)=>.75+c.expresivo*.2,
-    hacer(s,p){const f=suya(s,p);if(!f)return;const l=dichos(s,p,f);if(l.length&&compartirComo(s,p,redPara(s,p,f.k),f.n,pick(s,l)))mente(s,p).foto=0;}},
+    hacer(s,p){const f=suya(s,p);if(!f)return;const l=dichos(s,p,f);if(l.length&&compartirComo(s,p,f.n,pick(s,l)))mente(s,p).foto=0;}},
   {id:'texto',espera:90,comun:45,quieto:true,pose:'record',dur:2.6,puede:(s,p,c)=>!p.kid&&holds(p,'movil')&&c.expresivo>.25&&dichos(s,p).length>0,vale:(s,p,c)=>.06+c.expresivo*.35+(s.charge?.2:0)+(s.uni.share>=.6?.12:0),
-    hacer(s,p){const l=dichos(s,p);if(l.length)compartirComo(s,p,redPara(s,p,''),0,pick(s,l));}},
+    hacer(s,p){const l=dichos(s,p);if(l.length)compartirComo(s,p,0,pick(s,l));}},
   {id:'charlar',espera:45,vel:2,pose:'talk',dur:5,vale:(s,p,c)=>.2+c.sociable*.45-riesgo(s)*.3,con:(s,p)=>companera(s,p),sigue:(s,p,q)=>able(q),
     empieza(s,p){const e=s.companeros.m[p.id];if(!e.hablo&&s.speech.length<2)say(s,p,who(p.id).hint,3.6);e.hablo=true;},durante(s,p,q,dt){p.fear=Math.max(0,p.fear-dt*1.5);q.fear=Math.max(0,q.fear-dt*1.5);}},
   {id:'descansar',espera:25,pose:'sit',dur:7,puede:(s,p)=>p.energy<40&&!s.charge&&(block(s,p.b)?.v??0)<.3,vale:(s,p)=>.4+(40-p.energy)*.02,empieza(s,p){say(s,p,pick(s,VOZ.descanso),2.6);},durante(s,p,q,dt){p.energy=clamp(p.energy+dt*3,0,100);}},
