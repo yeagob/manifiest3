@@ -8,6 +8,7 @@ import {EN as cabezas} from './en/cabezas.js';
 import {EN as calle} from './en/calle.js';
 import {EN as camara} from './en/camara.js';
 import {EN as catalogoSonido} from './en/catalogo-sonido.js';
+import {EN as charlasImprenta} from './en/charlas-imprenta.js';
 import {EN as comercios} from './en/comercios.js';
 import {EN as companeros} from './en/companeros.js';
 import {EN as compania} from './en/compania.js';
@@ -85,6 +86,7 @@ export const EN=Object.assign({},
   calle,
   camara,
   catalogoSonido,
+  charlasImprenta,
   comercios,
   companeros,
   compania,
