@@ -56,6 +56,7 @@ export const EVENTOS={
   impacto:E('escudo',.6,{alcance:40}),
   llamas:E('llamarada',.75,{alcance:45}),
   caida:E('caida',.65),
+  abucheo:VOZ('grito',.8,{frase:'¡Buuuu!',espera:1,alcance:45}),
   claxon:E('claxon',.3,{alcance:40})
 };
 export const CAPAS={

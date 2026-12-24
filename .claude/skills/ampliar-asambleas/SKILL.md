@@ -28,7 +28,7 @@ Lo que inventes y Santiago no haya confirmado se marca como suposición en el do
 
 ### La gente
 
-`{id,x,fila,item,pose,izquierda,silla,llega}`
+`{id,x,fila,item,pose,izquierda,silla,llega,animo}`
 
 | Campo | Qué es |
 |---|---|
@@ -38,13 +38,14 @@ Lo que inventes y Santiago no haya confirmado se marca como suposición en el do
 | `izquierda` | Mira hacia la izquierda |
 | `silla` | Está sentada, y se levanta al hablar |
 | `llega` | No está hasta que lo dice la charla. Con `silla`, su sitio se ve vacío y en rojo |
+| `animo` | Su cara en una escena sin charla: `contenta`, `asustada` o `canta` |
 | `item`, `pose` | Un objeto y una postura de los que ya existen |
 
 Deja 110 puntos entre personas de la misma fila. La pizarra ocupa de 690 a 1250: no pongas ahí a nadie de pie en la fila `0`.
 
 ### La charla
 
-- `T(quien,dice,{…})` es un turno. Admite `acota`, lo que se ve; `falla` y `haremos`, notas para cada mitad de la pizarra, de 25 letras como mucho y no más de cinco por mitad, contando las tres decisiones; `llega`, quien entra en ese momento; y `todos`, una postura para el resto.
+- `T(quien,dice,{…})` es un turno. Admite `acota`, lo que se ve; `falla` y `haremos`, notas para cada mitad de la pizarra, de 25 letras como mucho y no más de cinco por mitad, contando las tres decisiones; `llega`, quien entra en ese momento; `todos`, una postura para el resto; `tono`, la cara de ese turno, `contenta` o `asustada`; y `animo`, la cara del resto si es otra. Tras una decisión, la cara del resto sale del acierto.
 - `ELIGE([respuesta,T(…)],…)` va justo detrás de un turno. Son las preguntas para pensar: dos por asamblea, con cuatro respuestas que solo cambian la réplica.
 - `DECIDE([respuesta,acierto,nota,T(…)],…)` son las decisiones: tres por asamblea, con aciertos de 100, 75, 50 y 25 en un orden distinto cada vez. La nota va a la pizarra. Quien contesta no dice el porcentaje, porque lo enseña el sello.
 - Frases cortas, dichas por alguien que tiene un motivo para decirlas. Las ideas políticas salen de lo que le pasa a esa persona, no de una cita.

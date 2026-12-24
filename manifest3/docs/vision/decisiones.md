@@ -15,6 +15,7 @@ Estás en: [Documentación de Manifiest](../INDICE.md) › [Visión](INDICE.md)
 **Contenido**
 
 - [Cómo se apunta](#cómo-se-apunta)
+- [24 de diciembre de 2026](#24-de-diciembre-de-2026)
 - [23 de diciembre de 2026](#23-de-diciembre-de-2026)
 - [22 de diciembre de 2026](#22-de-diciembre-de-2026)
   - [Tras jugar «Cuatro gatos»](#tras-jugar-cuatro-gatos)
@@ -36,18 +37,29 @@ Registro de lo que Santiago ha decidido. Que algo esté aquí significa que lo q
 
 Lo más reciente va arriba, agrupado por día. Cada fila dice qué se decidió y a qué carpeta afecta. Si una decisión cambia otra anterior, la nueva lo dice y la antigua se tacha. Las propuestas y suposiciones de Claude no van aquí hasta que Santiago las acepta.
 
+## 24 de diciembre de 2026
+
+| Decisión | Afecta a |
+|---|---|
+| Tiene que haber más paridad: más caras y pelos que parezcan femeninos o andróginos | [Cabezas](../arte/personajes/cabezas.md#caras-femeninas-y-andróginas) |
+| Cada persona tiene al menos cuatro caras, normal, cantando, contenta y asustada, y sus ojos tienen alguna variante además del parpadeo. Las caras no pueden verse fijas, sobre todo en la asamblea | [Cabezas](../arte/personajes/cabezas.md#las-expresiones), [Asambleas](../historia/asambleas.md) |
+
 ## 23 de diciembre de 2026
 
 | Decisión | Afecta a |
 |---|---|
+| Quien entra tiene que saber jugar sin explicaciones: el juego enseña jugando, también en el tutorial, y en «El desalojo» queda claro si se avanza o no | [Aprender a jugar](../interfaz/aprender-a-jugar.md) |
+| Los objetos de la calle se pinchan en la vista lateral y en primera persona se ven todos. Pinchar en uno del inventario lo usa, en vez de abrir la ficha. Se puede pintar, pegar carteles y quemar en más sitios | [Cosas de la calle](../interfaz/cosas-de-la-calle.md) |
+| La policía mantiene una línea y carga toda junta, a porrazos, para dispersar. Antes de que se autorice la carga solo detiene a quien ha visto cometer un delito, sobre todo si se queda rezagado; después, a cualquiera. Cada detención se avisa con el nombre, y toda la mani grita y abuchea. Delante de los fotógrafos se suaviza, salvo en una carga | [Táctica policial](../policia/tactica.md) |
+| Las cámaras registran quién empieza. Si carga primero la policía, la prensa se pone del lado de los manifestantes; si antes registra incidentes, del lado de la policía | [Quién empezó](../historia/quien-empezo.md) |
+| Eli se tiene que reconocer como una chica. No puede parecer que lleva barba | [Cabezas](../arte/personajes/cabezas.md#eli) |
 | Ninguna facción lleva coronas. No se entendía quiénes eran | [Personajes](../arte/personajes/INDICE.md) |
+| A los niños se les tiene que ver: van siempre en primera fila, la de más abajo, y se distinguen por un globo o, a veces, por un molinillo en alto | [Tipos de personaje](../arte/personajes/tipos.md#familias-juguetes-y-niños-a-hombros) |
 | Las familias llevan juguetes o algo infantil, como un molinillo de papel o un osito de peluche, y hay padres y madres con una criatura a hombros | [Tipos de personaje](../arte/personajes/tipos.md#familias-juguetes-y-niños-a-hombros) |
 | Hay una misión para probar cómo se viven los disturbios, «El desalojo»: la policía viene a cerrar la imprenta y el disturbio llega seguro. Se puede aguantar el cordón, ir contra el banco que se queda con el local o sacar a quien tiene miedo, y el final cuenta si la imprenta resiste, cuánta gente vuelve a casa y qué dice la portada | [El desalojo](../historia/misiones/el-desalojo.md) |
-| Hay contenedores durante el recorrido. En un momento dado se sacan de ellos palos y objetos arrojadizos, y se pueden quemar y empujar para hacer barricadas | [Contenedores y vallas de obra](../mundo/mobiliario.md) |
-| En algunas zonas hay vallas de obra que también sirven para hacer barricadas | [Contenedores y vallas de obra](../mundo/mobiliario.md) |
+| Hay contenedores durante el recorrido. En un momento dado se sacan de ellos palos y objetos arrojadizos, y se pueden quemar y empujar para hacer barricadas. En algunas zonas hay vallas de obra que también sirven para hacer barricadas | [Contenedores y vallas de obra](../mundo/mobiliario.md) |
 | Las macetas y la decoración de la calle ante los grandes edificios se moverán entre varias personas para lo mismo. Queda para una iteración posterior | [Contenedores y vallas de obra](../mundo/mobiliario.md) |
-| Los cánticos no pueden ser música generada: se sintetizan como voces abstractas | [Sonido](../arte/sonido.md) |
-| Los cánticos sintetizados sirven de momento como gente coreando. No son los definitivos | [Sonido](../arte/sonido.md) |
+| Los cánticos no pueden ser música generada: se sintetizan como voces abstractas. Sirven de momento como gente coreando, pero no son los definitivos | [Sonido](../arte/sonido.md) |
 | La capa de sonido se queda como está en esta etapa | [Sonido](../arte/sonido.md) |
 | Al principio del tutorial solo se oye murmullo: nadie canta si no se pide | [Sonido](../arte/sonido.md) |
 | En el editor se puede grabar un cántico propio. Un proceso determinista lo distorsiona y lo multiplica hasta que parece el de una multitud, con tres niveles: cantan unos pocos, muchos o todos | [Cánticos grabados](../editor/canticos.md) |
@@ -224,18 +236,7 @@ Santiago jugó la primera mani y probó el editor. En la mani encontró problema
 
 ### Arte
 
-| Decisión | Afecta a |
-|---|---|
-| Los edificios parecen hechos con manualidades: cada textura es un tipo de papel, de recorte o de revista, o trozos de muros, vallas y carteles reales, mezclando realidad y ficción | [Papeles de la ciudad](../arte/ciudad/papeles.md) |
-| Se descargan imágenes reales para los recortes y los muros, con la calidad reducida al máximo para que pesen lo mínimo | [Papeles de la ciudad](../arte/ciudad/papeles.md), [Personajes](../arte/personajes/INDICE.md) |
-| Las casas varían mucho de altura y de material. A veces cubren el cielo y salen por arriba, y hay huecos de calles para que respire | [Edificios](../arte/ciudad/edificios.md) |
-| Cada lámina de personajes tiene también su versión con la ciudad detrás, y la ciudad tiene láminas sola | [Láminas de la ciudad](../arte/galeria/ciudad.md) |
-| Las texturas de los personajes llevan recortes de revista y de periódico según su tipo y su grupo | [Personajes](../arte/personajes/INDICE.md) |
-| Cada tipo de personaje tiene identidad visual propia | [Personajes](../arte/personajes/INDICE.md) |
-| La documentación de arte explica los colores, las texturas y el porqué de cada forma y cada vestuario | [Personajes](../arte/personajes/INDICE.md) |
-| Las cabezas se generan de forma procedural, muy variadas y lo más optimizadas posible, salvo las tapadas | [Personajes](../arte/personajes/INDICE.md) |
-| Las maestras y los maestros tienen facción propia, como reconocimiento a quienes más se han manifestado en el último año | [Maestras y maestros](../manifestacion/maestros.md) |
-| Los personajes se mueven como recortes al estilo de South Park: a saltitos, torpes y bruscos, sin interpolaciones ni grandes animaciones. Cada persona camina con su cadencia y al correr va más rápido | [Arte](../arte/INDICE.md), [Técnica](../tecnica/INDICE.md) |
+Están en [Decisiones de arte](decisiones-de-arte.md).
 
 ### Multijugador, editor, técnica y forma de trabajar
 
@@ -243,5 +244,6 @@ Están en [Decisiones técnicas](decisiones-tecnicas.md).
 
 ## Relacionado
 
+- [Decisiones de arte](decisiones-de-arte.md): ciudad, personajes y movimiento.
 - [Decisiones técnicas](decisiones-tecnicas.md): multijugador, editor, código y forma de trabajar.
 - [Pilares](pilares.md): la idea del juego que resulta de estas decisiones.

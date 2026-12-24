@@ -20,7 +20,7 @@ export const ASUNTOS=[
   A('escaparate-barrio',30,'El cristal roto de una tienda del barrio','Ese cristal era nuestro',{media:6,local:-12},local(true,l=>l.roto)),
   A('escaparate',30,'El escaparate roto de una gran marca','Cristales en la avenida',{media:9,local:1},local(false,l=>l.roto)),
   A('barricada',28,'La cola se protege','La calle, cortada',{media:8,local:-3},q=>varios(q.objetos.filter(o=>o.bar&&!o.fire),1)),
-  A('cordon',26,'Frente a frente','Frente a frente',{media:9},q=>varios(q.cops.filter(c=>['linea','corte'].includes(c.mode)),6)),
+  A('cordon',26,'Frente a frente','Frente a frente',{media:9},q=>varios(q.cops.filter(c=>['linea','corte','fila'].includes(c.mode)),6)),
   A('mural',26,'Un mural nuevo en el barrio','Las paredes hablan',{local:9,media:3},q=>varios(q.muros.filter(w=>w.art>=0),1)),
   A('sentada',25,'Toda la calle, sentada','Aquí nos quedamos',{local:6,media:5},q=>varios(q.gente.filter(p=>block(q.s,p.b)?.st==='sienta'),6)),
   A('pitada',24,'La avenida pita con la mani','Hasta los coches',{local:9,media:4},q=>varios(q.coches.filter(c=>c.honk>.1),1)),

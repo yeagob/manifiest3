@@ -2,7 +2,7 @@
 titulo: Locales
 resumen: Los bancos, multinacionales, inmobiliarias y comercios de la calle, cómo se atacan y qué cuesta cada uno.
 estado: hecho
-actualizado: 2026-12-22
+actualizado: 2026-12-23
 codigo: [src/locales.js]
 skills: [ampliar-locales]
 ---
@@ -44,7 +44,7 @@ Todas las marcas son inventadas. Se reparten solas por la ruta, sin tapar muros,
 
 Hay disturbios durante una carga o con la tensión en 45 o más, y un aviso lo dice cuando empiezan. En las manis tranquilas, las del campo `calma`, los locales no se rompen ni se queman.
 
-Hay que estar delante del local, y el botón dice su nombre. Las criaturas no pueden atacarlos. Un local queda pintado, roto, ardiendo o quemado hasta el final de la mani.
+Se elige [pinchando en el local](../interfaz/cosas-de-la-calle.md) o usando el objeto, y el personaje va hasta él. En la fachada de cualquiera se pueden pegar carteles. Las criaturas no pueden atacarlos. Un local queda pintado, roto, ardiendo o quemado hasta el final de la mani.
 
 ## Qué cuesta
 

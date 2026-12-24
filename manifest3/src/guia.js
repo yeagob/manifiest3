@@ -5,12 +5,13 @@ const cerca=(s,f)=>{const a=lead(s);return s.people.filter(p=>p.id!==s.ctrl&&f(p
 const lleva=k=>s=>holds(lead(s),k)?'':cerca(s,p=>mine(s,p)&&able(p)&&holds(p,k));
 const sabe=t=>s=>has(lead(s),t)?'':cerca(s,p=>mine(s,p)&&able(p)&&has(p,t));
 const G=(raton,dedo,senala=[],quien=null)=>({raton,dedo,senala,quien});
+const usa=(k,con,sin,mas=[])=>s=>holds(lead(s),k)?G('Pulsa '+con,'Toca '+con,[...mas,'|'+k]):G('Pulsa a quien está señalado y elige «Manejar». '+sin,'Toca a quien está señalado y elige «Manejar». '+sin,['llevar:'],lleva(k));
 const VAMOS=G('Pulsa «Pedir» y elige «¡Vamos!».','Toca «Pedir» y elige «¡Vamos!».',['pedir','grito:vamos']);
 const PARAD=G('Elige «¡Parad!», en «Pedir», antes de pasaros de la plaza.','Elige «¡Parad!», en «Pedir», antes de pasaros de la plaza.',['pedir','grito:parad']);
 const CONSIGNA=G('Pulsa «Pedir» y elige una consigna. Repite la misma hasta que la cante toda la mani.','Toca «Pedir» y elige una consigna. Repite la misma hasta que la cante toda la mani.',['pedir','grito:consigna']);
 const ELIGE={
   escolta:G('Te sigue alguien con miedo. La salida está calle atrás, a la izquierda.','Te sigue alguien con miedo. La salida está calle atrás, a la izquierda.'),
-  carga:G('Con tu gente delante, la puerta aguanta más. Romper el banco aleja a media fila.','Con tu gente delante, la puerta aguanta más. Romper el banco aleja a media fila.'),
+  carga:G('Quédate con tu gente en la puerta: aguanta más. O pulsa el banco, a la derecha: romperlo aleja a media fila.','Quédate con tu gente en la puerta: aguanta más. O toca el banco, a la derecha: romperlo aleja a media fila.'),
   respiro:G('Levanta a quien ha caído y acompaña a la salida a quien tiene miedo antes de que vuelvan.','Levanta a quien ha caído y acompaña a la salida a quien tiene miedo antes de que vuelvan.'),
   retirada:G('Se marchan. Mira quién queda en el suelo.','Se marchan. Mira quién queda en el suelo.'),
   cae:G('Han entrado en la imprenta.','Han entrado en la imprenta.')
@@ -28,26 +29,26 @@ export const GUIAS={
   },
   vispera:{
     vamos:VAMOS,
-    panfletos:G('Maneja a quien tenga panfletos y acércate a la gente de la acera.','Maneja a quien tenga panfletos y acércate a la gente de la acera.',['hacer:panfletos'],lleva('panfleto')),
+    panfletos:usa('panfleto','los panfletos en tu tarjeta. Tu personaje irá a repartirlos a la acera.','Lleva los panfletos.',['hacer:panfletos']),
     megafono:G('Maneja a quien tenga el megáfono, pulsa «Pedir» y elige un cántico: se te oye el doble de lejos.','Maneja a quien tenga el megáfono, toca «Pedir» y elige un cántico: se te oye el doble de lejos.',['pedir','grito:consigna'],lleva('megafono')),
     sumar:G('Pulsa sobre alguien de la acera y elige «Interactuar». Lo que diga da la pista del motivo que le mueve.','Toca a alguien de la acera y elige «Interactuar». Lo que diga da la pista del motivo que le mueve.',['ir:'],s=>cerca(s,p=>p.role==='calle'&&!p.no&&s.time-p.talkAt>6)),
     duda:G('Pulsa sobre quien duda, elige «Escuchar» y busca la frase que calma su miedo.','Toca a quien duda, elige «Escuchar» y busca la frase que calma su miedo.',['ir:','atender'],s=>cerca(s,p=>p.role==='mani'&&p.doubt>0)),
     unisono:CONSIGNA
   },
   papel:{
-    cartel:G('Camina hasta la fachada y pulsa «Pegar un cartel».','Camina hasta la fachada y toca «Pegar un cartel».',['hacer:cartel'],lleva('cartel')),
-    pasar:G('Arrastra un objeto de tu tarjeta hasta alguien que tengas al lado.','Arrastra un objeto de tu tarjeta hasta alguien que tengas al lado.',['obj:']),
-    pintada:G('Maneja a quien tenga un espray y camina hasta la fachada.','Maneja a quien tenga un espray y camina hasta la fachada.',['hacer:pintada','hacer:mural'],lleva('spray')),
+    cartel:s=>usa('cartel',s.deeds.cartel?'los carteles otra vez y prueba en otro sitio: también se pegan en contenedores y vallas.':'los carteles en tu tarjeta y elige una pared. Tu personaje irá hasta ella.','Lleva los carteles.',['cosa:'])(s),
+    pasar:G('Arrastra un objeto de tu tarjeta hasta alguien que tengas al lado.','Arrastra un objeto de tu tarjeta hasta alguien que tengas al lado.',['usar:']),
+    pintada:usa('spray','el espray en tu tarjeta y elige dónde: una pared, un contenedor o el suelo.','Lleva el espray.',['hacer:pintada','hacer:mural','cosa:']),
     gente:G('Pulsa «Pedir» y elige «Venid conmigo».','Toca «Pedir» y elige «Venid conmigo».',['pedir','gente:venid'])
   },
   compas:{
     pasear:G('Abre el mapa y pulsa otra zona de la mani.','Toca el mapa, elige otra zona de la mani y pulsa «Ir aquí».',['mapa','saltar:']),
-    tambor:G('Maneja a alguien con tambor y pulsa «Cambiar el ritmo».','Maneja a alguien con tambor y toca «Cambiar el ritmo».',['hacer:tambor'],lleva('tambor')),
+    tambor:usa('tambor','el tambor en tu tarjeta para cambiar el ritmo.','Lleva un tambor.',['hacer:tambor']),
     roda:G('Yara y su gente saben abrir una roda. El bloque se detiene mientras dura.','Yara y su gente saben abrir una roda. El bloque se detiene mientras dura.',['hacer:roda'],sabe('capoeira')),
     mitad:CONSIGNA
   },
   desalojo:{
-    reunir:G('Pulsa «Pedir» y elige «Venid conmigo». Podéis quedaros en la puerta, ir contra el banco o sacar a quien tiene miedo.','Toca «Pedir» y elige «Venid conmigo». Podéis quedaros en la puerta, ir contra el banco o sacar a quien tiene miedo.',['pedir','gente:venid']),
+    reunir:G('Aquí no se avanza: guardáis la puerta. Pulsa lo que lleva una marca para usarlo y pide «Venid conmigo» para reunir a tu gente.','Aquí no se avanza: guardáis la puerta. Toca lo que lleva una marca para usarlo.',['pedir','gente:venid']),
     ...Object.fromEntries([1,2,3,4].map(n=>['puerta'+n,s=>s.people.some(p=>p.fuera)?ELIGE.escolta:ELIGE[s.desalojo.fase]||ELIGE.carga]))
   },
   cordon:{
@@ -60,7 +61,7 @@ export const GUIAS={
 const ABRE={
   gatos:{andar:['objetos','hacer:cacerola'],vamos:['pedir','grito:vamos','mapa'],llegar:['ritmo','volver','consigna','grito:parad']},
   vispera:{vamos:['medidas'],panfletos:['hacer:panfletos']},
-  papel:{cartel:['acciones','movil'],gente:['gente']},
+  papel:{cartel:['acciones','avisos'],gente:['gente']},
   compas:{tambor:['grito:ruido']},
   cordon:{micro:['grito:corred','grito:sentaos']}
 };

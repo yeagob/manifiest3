@@ -1,11 +1,12 @@
 import {act} from './acciones.js';
-import {pasar,soltar} from './inventario.js';
+import {pasar,soltar,recoger} from './inventario.js';
 import {foto,elegirPortada} from './prensa.js';
 import {compartir} from './redes.js';
 import {grito,gente,volver,interact,answer,call,jump,conversar,dejar,takeControl,cycle,jumpTo,sync,pedirMusica} from './sim.js';
 import {clamp,LEN,lead} from './nucleo.js';
 export const ORDENES={
-  accion:(s,id)=>{const p=lead(s);return !!p&&act(s,id,p);},
+  accion:(s,id,en='')=>{const p=lead(s);return !!p&&act(s,id,p,en);},
+  coger:s=>{const p=lead(s);return !!p&&!s.ev&&!s.ended&&!s.talk&&!p.act&&recoger(s,p);},
   grito:(s,k,n=-1)=>grito(s,k,n),
   gente:(s,k)=>gente(s,k),
   musica:s=>pedirMusica(s),

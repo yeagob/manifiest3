@@ -7,7 +7,7 @@ const esc=t=>String(t).replace(/[<>&"]/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;',
 const lim=(v,a,b)=>Math.min(b,Math.max(a,v));
 const trazo=l=>l.map((q,i)=>(i?'L':'M')+q[0].toFixed(1)+' '+q[1].toFixed(1)).join('');
 const TINTA='#25201f',PAPEL='#efe2bd',ROJO='#b7392f',ORO='#e3b75c',AZUL='#2d5b80',ASFALTO='#6a625c';
-export const COLOR_OBJETO={contenedor:'#4f6a4a',escombros:'#8b8378',puesto:'#e3b75c',obra:'#c9473b',muro:'#f7efd6'};
+export const COLOR_OBJETO={contenedor:'#4f6a4a',escombros:'#8b8378',puesto:'#e3b75c',obra:'#c9473b',pales:'#a9814f',papelera:'#4d6a75',muro:'#f7efd6'};
 export const largoBloque=b=>Math.ceil(b.n/9)*.86+1;
 export function columna(nivel){
   const l=[];let x=nivel.start;for(const q of nivel.blocks){if(q.off||q.wait)continue;const w=largoBloque(q);l.push({q,x0:x-w,x1:x});x-=w+.8;}return l;

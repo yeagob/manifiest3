@@ -102,9 +102,10 @@ function portal(g,c){
 }
 export function fachada(seed,w,h,th,o={}){
   const W=w*PX,H=h*PX,tipo=o.tipo||tipoFachada(th,seed,h),F=FACHADAS[tipo];
-  return {tipo,pw:W+30,ph:H+AZOTEA+10,w:(W+30)/PX,h:(H+AZOTEA+10)/PX,ox:12/PX,oy:(AZOTEA+H)/PX,pasos:function*(g){
+  const tinte=r=>{const muro=th.walls[Math.floor(r()*th.walls.length)],base=o.tono?mix(o.tono,muro,.2):o.color||(F.colores?mix(F.colores[Math.floor(r()*F.colores.length)],muro,.38):muro);return F.remate==='sierra'?mix(base,'#8a8f8a',.4):base;};
+  return {tipo,ancho:w,papel:F.papel,color:tinte(seeded(seed)),pw:W+30,ph:H+AZOTEA+10,w:(W+30)/PX,h:(H+AZOTEA+10)/PX,ox:12/PX,oy:(AZOTEA+H)/PX,pasos:function*(g){
     const r=seeded(seed);g.translate(12,AZOTEA);
-    const muro=th.walls[Math.floor(r()*th.walls.length)],base=o.tono?mix(o.tono,muro,.2):o.color||(F.colores?mix(F.colores[Math.floor(r()*F.colores.length)],muro,.38):muro),col=F.remate==='sierra'?mix(base,'#8a8f8a',.4):base,k=(r()-.5)*14,nx=Math.max(2,Math.floor(w/1.75)),c={W,H,w,h,seed,col,th,F,nx,r};
+    const col=tinte(r),k=(r()-.5)*14,nx=Math.max(2,Math.floor((o.base||w)/1.75)),c={W,H,w,h,seed,col,th,F,nx,r};
     const p=papel(F.papel);yield;
     if(!o.sinAzotea&&F.arriba.length){const n=w>7?2:1;for(let i=0;i<n;i++){const q=F.arriba[(seed+i)%F.arriba.length];ARRIBA[q](g,F.remate==='hastial'?W*.74:W*(.14+i*.52+r()*.1),c,r);yield;}}
     const cuerpo=F.remate==='hastial'?[[4,k+8],[W*.5,-62],[W-6,-k*.4+8],[W-2+r()*5,H+8],[r()*5,H+8]]:F.remate==='sierra'?[[4,0],...Array.from({length:3},(_,i)=>[[W*(i+.02)/3+4,-56],[W*(i+1)/3-4,-4]]).flat(),[W-3,H+8],[2,H+8]]:[[4,k],[W-6,-k*.4],[W-2+r()*5,H+8],[r()*5,H+8]];

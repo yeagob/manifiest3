@@ -37,7 +37,10 @@ Si la mani pasa por una ciudad real, se dibuja su recorrido sobre las calles de 
 | Círculo | Un tramo con objetivo. Se rellena de verde al conseguirlo |
 | Barra azul | El cordón policial, mientras esté cerrado. Solo en la línea esquemática |
 | Rombo | La cabeza |
-| Dorado, con una bandera a cuadros | El final de la ruta. Ampliado, el cartel dice «PARAD AQUÍ» si hay que parar a mano y «FINAL» si no |
+| De rayas, dorado | En [El desalojo](../historia/misiones/el-desalojo.md), el camino hasta la salida |
+| Dorado, con una bandera a cuadros | El final de la ruta. Ampliado, el cartel dice «PARAD AQUÍ» si hay que parar a mano, «VUESTRA PUERTA» en El desalojo y «FINAL» en las demás |
+
+Donde la mani no avanza, como en El desalojo, no se dibuja ninguna ruta: el texto es «En la imprenta» y no hay distancia.
 
 Ampliado, dice además el objetivo del tramo y lo que ofrece cada opción de la próxima bifurcación. Los tramos y sus objetivos están en `src/rutas.js`.
 

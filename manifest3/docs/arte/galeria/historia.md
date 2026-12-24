@@ -25,6 +25,7 @@ Estás en: [Documentación de Manifiest](../../INDICE.md) › [Arte](../INDICE.m
 - [El desalojo: la salida](#el-desalojo-la-salida)
 - [El desalojo en el móvil](#el-desalojo-en-el-móvil)
 - [El desalojo: la portada](#el-desalojo-la-portada)
+- [Quién empezó](#quién-empezó)
 - [Relacionado](#relacionado)
 
 <!-- navegacion:fin -->
@@ -45,25 +46,25 @@ Uno de los días entre «Cuatro gatos» y «La víspera», con su hoja de calend
 
 ## La pizarra de la asamblea
 
-![La asamblea, con la pizarra de lo que falló y lo que harán](../../capturas/historia/asamblea-pizarra.jpg)
+![La asamblea, con la pizarra de lo que falló y lo que harán](../../capturas/historia/asamblea-pizarra-2.jpg)
 
 La pizarra se va llenando con lo que dice la gente. La silla roja está vacía a propósito.
 
 ## Contestar en la asamblea
 
-![Mónica pregunta cómo llamar a la gente y debajo hay cuatro respuestas](../../capturas/historia/asamblea-responder.jpg)
+![Ángel duda, la gente se asusta y debajo hay cuatro respuestas](../../capturas/historia/asamblea-responder-2.jpg)
 
-Quien juega elige qué dice Eli. Las cuatro respuestas son posibles y no se sabe cuánto vale cada una.
+Quien juega elige qué dice Eli. La duda de Ángel se nota en las caras de todo el mundo.
 
 ## El acierto de una decisión
 
-![Manuel contesta y un sello amarillo dice 50 % de acierto, dos personas más](../../capturas/historia/asamblea-acierto.jpg)
+![Carmen contesta, la gente sonríe y un sello verde dice 100 % de acierto, cuatro personas más](../../capturas/historia/asamblea-acierto-2.jpg)
 
-El sello sale justo después de elegir, y la decisión se apunta en la pizarra.
+El sello sale justo después de elegir, y la decisión se apunta en la pizarra. Si acierta, la gente se alegra. También hay un [vídeo de la asamblea](../../capturas/movimiento/expresiones.mp4).
 
 ## La gente que llega
 
-![La gente llega de noche al solar, con dos banderas y un megáfono](../../capturas/historia/transicion-solar.jpg)
+![La gente llega de noche al solar, con dos banderas y un megáfono](../../capturas/historia/transicion-solar-2.jpg)
 
 La última escena antes de salir a la calle.
 
@@ -98,6 +99,12 @@ Las mismas acciones y los mismos datos que en el ordenador.
 ![La Voz del Barrio titula Resiste la imprenta, arde el banco](../../capturas/historia/desalojo-portada.jpg)
 
 La portada cuenta cuántas personas durmieron en casa.
+
+## Quién empezó
+
+![Portada con una frase bajo el titular sobre lo que grabó la cámara de Lidia](../../capturas/historia/portada-entradilla.jpg)
+
+La entradilla cuenta qué se grabó primero.
 
 ## Relacionado
 

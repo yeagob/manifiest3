@@ -37,14 +37,14 @@ test('dos piezas juntas en la calzada hacen barricada, y una sola no',()=>{
 test('la barricada frena a quien persigue hasta que la aparta',()=>{
   const {s}=nueva(),a=pieza(s,'contenedor'),b=pieza(s,'obra');for(const [o,y] of [[a,2.4],[b,4]]){o.x=0;o.y=y;o.bar=1;o.aguante=AGUANTE;}
   assert(tope(s,-5,5)<0);assert(tope(s,5,-5)>0);assert.equal(tope(s,3,6),6);assert.equal(tope(s,-99,20),20);
-  const p=lead(s);p.x=8;p.y=3;p.stay=true;p.ord='sola';const c={id:'x',mode:'persigue',base:'reserva',target:p.id,x:-4,y:3,hx:-4,hy:3,ox:-4,oy:3,cool:0,t:0,v:0,walk:0,calm:false};s.cops=[c];
-  for(let i=0;i<6*30;i++){c.t=0;c.mode='persigue';c.target=p.id;step(s);}assert(c.x<0);for(let i=0;i<16*30&&!p.held;i++){c.t=0;step(s);}assert(!a.bar||!b.bar);assert(c.x>0||p.held);
+  const p=lead(s);const solo=()=>{s.people=s.people.filter(q=>q===p);};solo();p.x=8;p.y=3;p.stay=true;p.ord='sola';const c={id:'x',mode:'persigue',base:'reserva',target:p.id,x:-4,y:3,hx:-4,hy:3,ox:-4,oy:3,cool:0,t:0,v:0,walk:0,calm:false};s.cops=[c];
+  for(let i=0;i<6*30;i++){c.t=0;c.mode='persigue';c.target=p.id;step(s);solo();}assert(c.x<0);for(let i=0;i<16*30&&!p.held;i++){c.t=0;step(s);solo();}assert(!a.bar||!b.bar);assert(c.x>0||p.held);
 });
 test('una barricada ardiendo no se aparta',()=>{
   const {s}=nueva(),o=pieza(s,'contenedor');o.x=0;o.y=3;o.bar=1;o.aguante=.1;o.fire=5;for(let i=0;i<60;i++){tope(s,-5,5);step(s);}assert(o.bar);
 });
-test('las vallas no arden y los contenedores sí, también los de una barricada',()=>{
-  const {s,p}=nueva();p.items=['mechero'];const v=pieza(s,'obra',1);junto(p,v,0);s.objects.filter(o=>o.k!=='obra').forEach(o=>o.dead=true);assert.equal(act(s,'fuego',p),false);
+test('arde todo lo que puede arder, y las piedras no',()=>{
+  const {s,p}=nueva();for(const k of ['obra','pales','papelera']){const v=pieza(s,k);s.charge=null;s.tension=60;p.items=['mechero'];junto(p,v);assert(act(s,'fuego',p,'o'+s.objects.indexOf(v)),k);while(p.act)step(s);assert(v.fire>0,k);}const e={id:99,k:'escombros',x:p.x+1,y:.8,life:100,fire:0};s.objects.push(e);junto(p,e);s.objects.filter(o=>o!==e).forEach(o=>o.dead=true);assert.equal(act(s,'fuego',p),false);
   const t=nueva();t.p.items=['mechero'];const o=pieza(t.s,'contenedor');o.y=3;o.bar=1;junto(t.p,o);hace(t.s,t.p,'fuego');assert(o.fire>0&&o.bar);
 });
 test('con un palo se rompe un escaparate y el palo se gasta',()=>{

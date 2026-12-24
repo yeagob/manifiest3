@@ -1,11 +1,15 @@
-import {get,able,holds,dar,queda,log,bump,deed,edge,clamp,puedeAtacar} from './nucleo.js';
+import {get,able,holds,dar,queda,log,bump,deed,edge,clamp,puedeAtacar,elegido} from './nucleo.js';
 import {LIMITE,PIEDRAS,carga} from './inventario.js';
 import {OBJETOS} from './objetos.js';
 import {EMPUJABLES,cerrarPaso} from './barricadas.js';
 export const DENTRO=['palo','trasto','trasto','mechero'];
+export const ARDE={
+  contenedor:{name:'un contenedor',dura:30,tension:20,media:12,local:-11},puesto:{name:'un puesto del mercado',dura:30,tension:28,media:12,local:-24},obra:{name:'una valla de obra',dura:25,tension:14,media:8,local:-6},
+  pales:{name:'una pila de palés',dura:45,tension:12,media:8,local:-5},papelera:{name:'una papelera',dura:18,tension:8,media:4,local:-4}
+};
 const PUNADO=2,ALCANCE=2.4,LINDE=.6,FONDO=5.3;
 const lejos=(o,p)=>Math.hypot(o.x-p.x,(o.y-p.y)*.8);
-const cerca=(s,p,f)=>s.objects.filter(o=>f(o)&&!o.dead&&!(o.fire>0)&&!o.por&&lejos(o,p)<ALCANCE).sort((a,b)=>lejos(a,p)-lejos(b,p))[0];
+const cerca=(s,p,f)=>s.objects.filter(o=>f(o)&&!o.dead&&!(o.fire>0)&&!o.por&&lejos(o,p)<ALCANCE).sort((a,b)=>(b===elegido(s,p))-(a===elegido(s,p))||lejos(a,p)-lejos(b,p))[0];
 const lleno=(s,p)=>cerca(s,p,o=>o.k==='contenedor'&&(o.sacado||0)<DENTRO.length);
 const cabe=(p,k)=>k==='trasto'&&holds(p,k)?queda(p,k)+PUNADO<=PIEDRAS:!holds(p,k)&&carga(p)<LIMITE;
 const hallazgo=(p,o)=>[DENTRO[(o.id+(o.sacado||0))%DENTRO.length],'trasto','palo','mechero'].find(k=>cabe(p,k));
