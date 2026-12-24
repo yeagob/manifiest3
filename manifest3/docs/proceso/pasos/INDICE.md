@@ -83,6 +83,9 @@ Las decisiones de Santiago, que van en [Decisiones](../../vision/decisiones.md).
 | [Pinchar en las cosas de la calle](2026-12-24-0022-pinchar-en-las-cosas-de-la-calle.md) | Marcas sobre lo que se puede usar, objetos que se usan al pincharlos y cosas en primera persona. | hecho |
 | [Caras que cambian de expresión](2026-12-24-0908-caras-que-cambian-de-expresion.md) | Cada persona tiene cara normal, contenta, asustada y cantando, y otra mirada además del parpadeo. | hecho |
 | [Más caras femeninas y andróginas](2026-12-24-0908-mas-caras-femeninas-y-androginas.md) | El reparto y la multitud ganan caras finas, ojos con pestañas y peinados largos, y desaparece la trama que parecía barba. | hecho |
+| [Paridad en «Cuatro gatos»](2026-12-24-0944-paridad-en-cuatro-gatos.md) | Lola y Pepa entran entre las diez de siempre, con sus frases en la asamblea. | hecho |
+| [La ruta se elige en el mapa](2026-12-24-1341-la-ruta-se-elige-en-el-mapa.md) | En los cruces, los botones grandes dejan paso al mapa: se pulsa la propia ruta. | hecho |
+| [Móvil con una sola red y noticias](2026-12-24-1343-movil-con-una-sola-red-y-noticias.md) | El móvil pasa de tres redes a una, con una pestaña de noticias que solo se leen y el botón Cerrar. | hecho |
 | [La persona elegida sale abajo](2026-12-24-1354-la-persona-elegida-sale-abajo.md) | Las cuatro barras a media anchura, el cambio de persona desde «Viene con» y el panel de abajo con «Ver» e «Interactuar». | hecho |
 
 <!-- arbol:fin -->

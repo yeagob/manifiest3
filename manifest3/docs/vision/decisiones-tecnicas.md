@@ -52,7 +52,10 @@ Lo que Santiago ha decidido sobre multijugador, editor, código y forma de traba
 | El README es el corazón del repositorio | [README](../../../README.md) |
 | Se guardan todas las iteraciones de todas las imágenes en un archivo del repositorio, con los pasos y cómo se hizo cada una | [Proceso](../proceso/INDICE.md) |
 | Las instrucciones y las skills para otros agentes, `AGENTS.md` y `.agents/skills`, están en el repositorio | [Skill de documentación](../../../.claude/skills/documentacion/SKILL.md) |
-| Se despliega en Vercel solo cuando Santiago lo pide | [Publicar en internet](../tecnica/publicar-en-internet.md) |
+| Cambiado el 24 de diciembre de 2026: cada despliegue de `main` genera una versión. `develop` y las demás ramas no despliegan en Vercel salvo que Santiago lo pida. Antes, tampoco `main` | [Publicar en internet](../tecnica/publicar-en-internet.md) |
+| El 24 de diciembre de 2026: las versiones tienen tres cifras y empiezan en la 0.0.1 alfa. Lo que está en desarrollo lleva «dev» | [Ramas y versiones](../produccion/ramas-y-versiones.md#versiones) |
+| El 24 de diciembre de 2026: todo se va publicando en `develop`, donde Santiago lo prueba | [Skill de Git Flow](../../../.claude/skills/git-flow/SKILL.md) |
+| El juego dice que es un proyecto de código abierto y qué versión es | [Pantalla](../interfaz/pantalla.md#portada) |
 | Gemini se puede usar para generar música e imágenes, también las de revista para los recortes en lugar de descargarlas | [Técnica](../tecnica/INDICE.md), [Papeles de la ciudad](../arte/ciudad/papeles.md) |
 
 ## Relacionado

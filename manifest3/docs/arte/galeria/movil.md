@@ -20,6 +20,8 @@ Estás en: [Documentación de Manifiest](../../INDICE.md) › [Arte](../INDICE.m
 - [DNI y ficha en vertical](#dni-y-ficha-en-vertical)
 - [Cambio de persona en vertical](#cambio-de-persona-en-vertical)
 - [La mani grande en horizontal](#la-mani-grande-en-horizontal)
+- [La persona elegida en vertical](#la-persona-elegida-en-vertical)
+- [La persona elegida en horizontal](#la-persona-elegida-en-horizontal)
 - [Dar arrastrando con el dedo](#dar-arrastrando-con-el-dedo)
 - [Dar arrastrando en horizontal](#dar-arrastrando-en-horizontal)
 - [La calle en vertical](#la-calle-en-vertical)

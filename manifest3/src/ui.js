@@ -1,12 +1,11 @@
 import {MOTIVES,FEARS,NPC,byId} from './cast.js';
 import {who,LEMAS} from './gente.js';
 import {LEVELS,ORDEN,APARTE} from './levels.js';
-import {RUTAS} from './rutas.js';
 import {get,able,holds,total} from './nucleo.js';
 import {fate} from './etapas.js';
 import {CANALES} from './catalogo-sonido.js';
 import {foto,esc,boton} from './ficha.js';
-import {rutaSvg} from './mapa.js';
+import {cruceHtml} from './cruce.js';
 import {bocadillo,charlaHtml} from './ficha-dialogo.js';
 import {vista} from './dialogo.js';
 import {datosDe} from './conversaciones.js';
@@ -15,7 +14,7 @@ const ans=(i,t,small='',css='',dis=false)=>boton('ans:'+i,t,small,css,dis);
 const SUCESOS={
   lema:()=>'<h2>¿Qué dice la pancarta?</h2><p>Irá en cabeza todo el camino. Es lo primero que se verá de la mani.</p><div class="choices">'+LEMAS.map((l,i)=>ans(i,l.text,l.note)).join('')+'</div>',
   brief:s=>{const L=LEVELS[s.level];return '<div class="who">'+foto(L.lead)+'<div><p class="linea">'+L.group+'</p><h2>'+L.name+'</h2><p class="quote">'+(L.text||'')+'</p><p>Empiezas con '+who(L.lead).name+'. El resto de la mani, '+total(s)+' personas, va por su cuenta.</p></div></div><div class="choices">'+ans(0,'A la calle')+'</div>';},
-  cruce:(s,e)=>{const g=RUTAS[s.level][e.i];return '<h2>'+g.ask+'</h2><div class="plano">'+rutaSvg(s,Math.min(600,innerWidth-64),innerWidth<500?112:130)+'</div><div class="choices">'+g.opts.map((o,i)=>ans(i,o.name+(o.ok?' · ruta acordada':' · alternativa'),o.text+(o.goal?'<br><b>Objetivo:</b> '+o.goal.text:''),o.ok?'':'fuera')).join('')+'</div>';},
+  cruce:cruceHtml,
   after:(s,e)=>{const n=who(e.id).name;return bocadillo({quien:e.id,acota:'El ruido se va por la calle de abajo. '+n+' sigue en la plaza, con las manos sobre las rodillas. Alguien te tiende una grabadora.'})+'<div class="choices">'+ans(0,'Acompañar a '+n+' a casa','El testimonio dependerá de quien haya grabado.')+ans(1,'Guardar el testimonio','Mañana habrá una versión más. '+n+' volverá por su cuenta.')+'</div>';}
 };
 const CHARLAS={
@@ -28,7 +27,7 @@ const CHARLAS={
 };
 export function charla(s){const c=s.charla,v=c&&CHARLAS[c.k]?.(s,c);return v?{texto:v.dice||'',html:charlaHtml(v,s.ctrl)}:null;}
 export const suceso=s=>SUCESOS[s.ev.k]?.(s,s.ev)||'';
-export const portada=(sigue,acompanada=true)=>'<h2>MANIFIEST!</h2><div class="signs">'+(sigue?boton('continue','Continuar'):'')+boton('new','Nueva partida')+boton('misiones','Misiones')+boton('slots','Cargar partida')+boton('options','Opciones')+boton('archive','Hemeroteca')+boton('editor','Crear')+(acompanada?boton('compania','Jugar en compañía'):'')+boton('credits','Créditos')+'</div>';
+export const portada=(sigue,acompanada=true,version='')=>'<h2>MANIFIEST!</h2><div class="signs">'+(sigue?boton('continue','Continuar'):'')+boton('new','Nueva partida')+boton('misiones','Misiones')+boton('slots','Cargar partida')+boton('options','Opciones')+boton('archive','Hemeroteca')+boton('editor','Crear')+(acompanada?boton('compania','Jugar en compañía'):'')+boton('credits','Créditos')+'</div><p class="version">'+(version?'Versión '+esc(version.replace('-',' '))+' · ':'')+'Proyecto de código abierto</p>';
 const fila=(id,hechas,libre)=>{const L=LEVELS[id];return boton('mision:'+id,L.name,libre?L.group+(L.text?'. '+L.text:'')+(hechas.includes(id)?' · Completada':''):'Se abre al completar la anterior.','',!libre);};
 export const misiones=(hechas=[])=>'<h2>Misiones</h2><div class="choices misiones">'+ORDEN.map((id,i)=>fila(id,hechas,i===0||hechas.includes(ORDEN[i-1]))).join('')+'</div><h3>Para probar</h3><p>Manis ya construidas que todavía no tienen sitio en la progresión.</p><div class="choices misiones">'+APARTE.map(id=>fila(id,hechas,true)).join('')+boton('menu','Volver','','alt')+'</div>';
 export const conseguida=(s,sigue)=>'<h2>'+LEVELS[s.level].name+'</h2><p class="quote">Hoy lo ha conseguido '+LEVELS[s.level].group+'.</p><div class="tally">'+[[s.ended.standing,'en pie al final'],[s.stats.joined,'se sumaron'],[s.stats.faced.length,'miedos afrontados'],[s.ended.score,'puntos']].map(([n,t])=>'<span><b>'+n+'</b>'+t+'</span>').join('')+'</div><div class="choices row">'+(sigue?boton('next','Siguiente: '+LEVELS[sigue].name):'')+boton('restart','Repetir','','alt')+boton('menu','Portada','','alt')+'</div>';

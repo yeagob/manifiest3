@@ -1,10 +1,10 @@
 ---
 titulo: Ramas y versiones
-resumen: Dónde está el repositorio, qué contiene cada rama de Git Flow y qué no se sube.
+resumen: Qué contiene cada rama de Git Flow, cómo se numeran las versiones, qué se despliega y qué no se sube.
 estado: hecho
-actualizado: 2026-12-22
-codigo: []
-skills: [git-flow]
+actualizado: 2026-12-24
+codigo: [package.json, vercel.json]
+skills: [git-flow, control-de-versiones]
 ---
 # Ramas y versiones
 
@@ -15,6 +15,7 @@ Estás en: [Documentación de Manifiest](../INDICE.md) › [Producción](INDICE.
 **Contenido**
 
 - [Ramas](#ramas)
+- [Versiones](#versiones)
 - [Varias sesiones a la vez](#varias-sesiones-a-la-vez)
 - [Qué no se sube](#qué-no-se-sube)
 - [Relacionado](#relacionado)
@@ -27,13 +28,28 @@ El proyecto está en [yeagob/manifiest3](https://github.com/yeagob/manifiest3), 
 
 | Rama | Contiene |
 |---|---|
-| `main` | Los despliegues principales. Solo recibe versiones terminadas y arreglos urgentes |
-| `develop` | El desarrollo. Es la rama por defecto en GitHub, para que cada issue se cierre al fusionar su rama |
+| `main` | Lo desplegado. Solo recibe versiones terminadas y arreglos urgentes, con el visto bueno de Santiago |
+| `develop` | El desarrollo, donde Santiago prueba lo nuevo. Cada pull request se fusiona al pasar las pruebas. Es la rama por defecto en GitHub, para que cada issue se cierre al fusionar su rama |
 | `feature/<issue>-<nombre>` | Una issue. Sale de `develop` y vuelve a ella con un pull request |
 | `release/<versión>` | Una versión en preparación. Termina en `main`, con su etiqueta, y en `develop` |
 | `hotfix/<versión>` | Un arreglo urgente de lo desplegado. Sale de `main` y termina en las dos |
 
-Fusionar en `main` no despliega nada. Se [publica en internet](../tecnica/publicar-en-internet.md) solo cuando Santiago lo pide.
+Solo `main` se [publica en internet](../tecnica/publicar-en-internet.md) al fusionar. `develop` y las demás ramas no generan despliegues, salvo que Santiago pida uno de prueba.
+
+## Versiones
+
+Cada despliegue de `main` es una versión de tres cifras, y la portada del juego la enseña. La primera es la **0.0.1 alfa**. El número está en `version`, en `manifest3/package.json`.
+
+| Rama | Número | Etiqueta |
+|---|---|---|
+| `develop` | El de la versión que se prepara, con «dev»: `0.0.1-dev` | Ninguna |
+| `main` | El mismo, con la etapa: `0.0.1-alfa` | `v0.0.1-alfa` |
+
+Suposición: cada versión sube la tercera cifra, y las otras dos suben cuando lo diga Santiago.
+
+El 24 de diciembre de 2026 Santiago decidió empezar de nuevo la numeración, porque el juego está en alfa. Antes hubo tres versiones, 0.4.0, 0.4.1 y 0.4.2. Sus etiquetas siguen en GitHub y son anteriores a la 0.0.1, aunque su número sea mayor.
+
+Los pasos están en la [skill de control de versiones](../../../.claude/skills/control-de-versiones/SKILL.md).
 
 ## Varias sesiones a la vez
 

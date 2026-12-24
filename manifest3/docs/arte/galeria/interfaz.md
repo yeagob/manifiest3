@@ -19,6 +19,7 @@ Estás en: [Documentación de Manifiest](../../INDICE.md) › [Arte](../INDICE.m
 - [Al frente de la mani](#al-frente-de-la-mani)
 - [En la calle](#en-la-calle)
 - [Elegir a alguien](#elegir-a-alguien)
+- [La persona elegida, abajo](#la-persona-elegida-abajo)
 - [Lo que está haciendo](#lo-que-está-haciendo)
 - [Todos los iconos de estado](#todos-los-iconos-de-estado)
 - [El DNI](#el-dni)
@@ -41,6 +42,7 @@ Estás en: [Documentación de Manifiest](../../INDICE.md) › [Arte](../INDICE.m
 - [Hablar en primera persona](#hablar-en-primera-persona)
 - [Dar algo en primera persona](#dar-algo-en-primera-persona)
 - [Paneo al cambiar de persona](#paneo-al-cambiar-de-persona)
+- [Elegir la ruta](#elegir-la-ruta)
 - [Relacionado](#relacionado)
 
 <!-- navegacion:fin -->
@@ -218,6 +220,18 @@ Lo que se lleva está en la tarjeta de la izquierda.
 ![Seis momentos del paneo: la cámara sube, gira sobre la mani y baja a los ojos de Celia](../../capturas/interfaz/primera-persona-paneo.jpg)
 
 De Bruno a Celia. Al acabar, Celia mira a Bruno.
+
+## Elegir la ruta
+
+![Plano con tres rutas; la de la sede de Solaria, marcada en amarillo, y el botón «Ir por aquí»](../../capturas/interfaz/elegir-ruta.jpg)
+
+Se pulsa la propia ruta. Debajo se lee qué tiene de especial.
+
+![El mismo plano en un móvil vertical, con la explicación y el botón debajo](../../capturas/interfaz/elegir-ruta-vertical.jpg)
+
+![El mismo plano en un móvil horizontal, con la explicación a la derecha](../../capturas/interfaz/elegir-ruta-horizontal.jpg)
+
+En el móvil se toca la línea o su letrero.
 
 ## Relacionado
 

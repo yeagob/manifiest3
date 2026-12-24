@@ -15,7 +15,7 @@ Estás en: [Documentación de Manifiest](../INDICE.md) › [Interfaz](INDICE.md)
 **Contenido**
 
 - [Con quién se puede abrir](#con-quién-se-puede-abrir)
-- [La etiqueta](#la-etiqueta)
+- [La persona elegida](#la-persona-elegida)
 - [El panel](#el-panel)
 - [Relacionado](#relacionado)
 
