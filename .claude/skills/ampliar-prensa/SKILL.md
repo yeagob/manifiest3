@@ -1,6 +1,6 @@
 ---
 name: ampliar-prensa
-description: Cómo añadir o cambiar lo que reconoce una foto, los titulares y efectos de la portada, las redes inventadas, las frases que se comparten, las cuentas, lo que dice el barrio o los textos de cierre de una misión en Manifiest. Úsala al tocar src/prensa.js, src/redes.js o src/portada.js y al crear una acción o una misión nueva que merezca salir en el periódico o en las redes.
+description: Cómo añadir o cambiar lo que reconoce una foto, los titulares y efectos de la portada, la red inventada, las noticias, las frases que se comparten, las cuentas, lo que dice el barrio o los textos de cierre de una misión en Manifiest. Úsala al tocar src/prensa.js, src/redes.js o src/portada.js y al crear una acción o una misión nueva que merezca salir en el periódico o en las redes.
 ---
 
 # Ampliar la prensa y las redes
@@ -21,16 +21,18 @@ Lee antes `manifest3/docs/acciones/fotografiar.md`, `manifest3/docs/acciones/com
 
 Las frases que no dependen de lo que se ve van en `MOTIVO`, en `src/redes.js`, según lo que mueve a cada persona. Se van turnando con cada publicación. Las usan quien juega y los compañeros, así que cuantas más haya, menos se repiten.
 
-## Añadir una red
+## Añadir una noticia
 
-1. Una línea en `REDES`, en `src/redes.js`: id, nombre, lema, color, alcance y qué medidores mueve. El nombre es inventado y no se parece al de una red real.
-2. Los botones del teléfono caben en una fila de 390 píxeles. Con más de tres redes hay que rehacer esa fila en `src/movil.js`.
-3. Pon en esa red alguna cuenta de `CUENTAS`, o nacerá vacía.
+1. Una línea en `NOTICIAS`, en `src/redes.js`, con el id del hecho de `DEEDS`, el medio y el texto. Cada hecho da una sola noticia.
+2. El medio es una cuenta de `CUENTAS` con `medio:true`. Los medios salen en Noticias y no comentan en `ECOS`.
+3. Cuenta lo que ha pasado, en tercera persona y sin opinar.
+
+Hay una sola red, `RED`, porque Santiago descartó tener tres. No añadas otra sin que lo pida.
 
 ## Añadir una cuenta o lo que dice el barrio
 
-1. La cuenta va en `CUENTAS`, en `src/redes.js`, con su red en `red`. Todas son inventadas: no uses nombres de personas, medios o empresas reales.
-2. Lo que dicen va en `ECOS`, con el id del hecho de `DEEDS`. Cada hecho se comenta una vez. `escaparate` e `incendio` tienen además su versión `-barrio`, para las tiendas del barrio; las separa `hechos`.
+1. La cuenta va en `CUENTAS`, en `src/redes.js`. Todas son inventadas: no uses nombres de personas, medios o empresas reales.
+2. Lo que dicen va en `ECOS`, con el id del hecho de `DEEDS`. Ese hecho necesita también su línea en `NOTICIAS`. Cada hecho se comenta una vez. `escaparate` e `incendio` tienen además su versión `-barrio`, para las tiendas del barrio; las separa `hechos`.
 3. Conviene que no todas las voces estén a favor.
 
 ## Cambiar quién empezó
