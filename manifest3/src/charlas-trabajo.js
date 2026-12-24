@@ -1,5 +1,6 @@
 import {C} from './dialogo.js';
-export const TRABAJO=[
+import {tr} from './idioma.js';
+export const TRABAJO=tr([
 C('ana',{
   hola:['Tengo permiso, recurso y megáfono. Me falta dormir.',[['¿Para qué sirve hoy un sindicato?','sindicato'],['¿Pedís solo más sueldo?','sueldo'],['Deberías descansar.','descansar']],{acota:'Saca medio bocadillo de la chaqueta y se sorprende.'}],
   vuelve:['Dime. Tengo tres llamadas perdidas, pero tú estás delante.'],
@@ -130,4 +131,4 @@ C('teo',{
   heroica:['Dos puntos y una cita. Todo el mundo habla de cambiar el mundo y se le olvida para qué: para que quede sitio para un aguacate un domingo.',[],{calma:22}],
   viene:['Hoy ha venido y le tiemblan las manos. Lleva algo dentro que le pesa. No le empujo. Le digo que estoy y espero. La gente se cura a su ritmo, y se libera igual.',[],{calma:18,con:{carlos:'Tú sabrás. Hoy has venido y te tiemblan las manos. No te empujo. Solo digo que estoy, y espero. La gente se cura a su ritmo, y se libera igual.'}}]
 })
-];
+]);

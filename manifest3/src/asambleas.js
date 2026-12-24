@@ -1,8 +1,9 @@
 import {C,registrar} from './dialogo.js';
+import {tr} from './idioma.js';
 const T=(quien,dice,o={})=>({quien,dice,...o});
 const ELIGE=(...opciones)=>({opciones});
 const DECIDE=(...l)=>ELIGE(...l.map(([di,acierto,haremos,r])=>[di,{...r,acierto,haremos}]));
-export const ASAMBLEAS={
+export const ASAMBLEAS=tr({
   gatos:{
     escenas:[
       {dia:'Domingo',numero:'3',hora:'Por la noche',lugar:'portal',gente:[{id:'eli',x:760,item:'pancarta',pose:'doubt'}],
@@ -80,8 +81,8 @@ export const ASAMBLEAS={
         texto:'Nadie ha entregado las llaves. Eli sube la persiana, como cualquier jueves, y Manuel reparte los cubos de cola. En la puerta son {n}.'}
     ]
   }
-};
-export const FINALES={
+});
+export const FINALES=tr({
   cordon:{
     escenas:[
       {dia:'Jueves',numero:'28',hora:'La sala abre a su hora',lugar:'sala',gente:[{id:'marcos',x:480,fila:0,item:'musica',pose:'music'},{id:'olga',x:600,fila:1,silla:true,animo:'contenta'},{id:'rosa',x:720,fila:0,pose:'dance'},{id:'felipe',x:850,fila:0,izquierda:true,pose:'dance'},{id:'monica',x:760,fila:2,silla:true,animo:'contenta'},{id:'carmen',x:910,fila:2,pose:'talk',animo:'contenta'},{id:'francisco',x:1020,fila:1,silla:true,izquierda:true,animo:'canta'},{id:'samir',x:1150,fila:1,silla:true,izquierda:true,animo:'contenta'},{id:'consuelo',x:1240,fila:2,silla:true,izquierda:true,animo:'contenta'},{id:'lola',x:1310,fila:0,izquierda:true,animo:'contenta'}],
@@ -92,8 +93,8 @@ export const FINALES={
         texto:'«Eli», dice.'}
     ]
   }
-};
-const SEGUIR='Seguir';
+});
+const SEGUIR=tr('Seguir');
 function charla(id,turnos){
   const nodos={},lista=turnos.filter(t=>t.quien),clave=i=>i?'t'+i:'hola';let n=0;
   const pon=(k,{quien,dice,...mas},ops)=>{nodos[k]=[dice,ops,{quien,...mas,fin:!ops.length}];};

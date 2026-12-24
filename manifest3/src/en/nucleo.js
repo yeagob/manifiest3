@@ -56,7 +56,7 @@ export const EN={
   'Bailar un gigante':'Dance a giant',
   'Alguien tiene que ir dentro.':'Somebody has to get inside.',
   'Hablar desde el camión':'Speak from the truck',
-  'Alguien del sindicato, cerca del camión.':'Someone from the union, near the truck.',
+  'Alguien del sindicato, cerca del camión.':'Someone from the union, near the lorry.',
   'Hacer una foto':'Take a photo',
   'Con el móvil de cualquiera o con la cámara de Lidia.':'With anyone\'s phone or with Lidia\'s camera.',
   'Emitir en directo':'Go live',

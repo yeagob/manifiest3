@@ -1,14 +1,16 @@
 import {CAST,byId} from './cast.js';
+import {F,M} from './nombres-gente.js';
 import {equipar,PELIGROSOS} from './objetos.js';
+import {tr} from './idioma.js';
 const code = t => {let h=7;for(let i=0;i<t.length;i++)h=(h*31+t.charCodeAt(i))>>>0;return h;};
 const seeded = n => {let a=(n*2654435761)>>>0||1;return ()=>{a^=a<<13;a>>>=0;a^=a>>>17;a^=a<<5;a>>>=0;return a/4294967296;};};
-export const LEMAS = [
+export const LEMAS = tr([
   {id:'imprenta',text:'LA IMPRENTA NO SE CIERRA',motive:'trabajo',note:'El sindicato se vuelca y quien lucha por su trabajo se suma antes.'},
   {id:'barrio',text:'SAN TELMO NO SE VENDE',motive:'barrio',note:'El vecindario se asoma y quien lucha por el barrio se suma antes.'},
   {id:'gente',text:'AQUÍ VIVE GENTE',motive:'gente',note:'El miedo sube más despacio y quien lucha por los demás se suma antes.'}
-];
-export const COMMON = ['¡SE NOS OYE!','¡BARRIO EN PIE!'];
-export const KINDS = {
+]);
+export const COMMON = [tr('¡SE NOS OYE!'),tr('¡BARRIO EN PIE!')];
+export const KINDS = tr({
   cabeza:{name:'Cabecera',sector:'Cabeza',chants:['¡DE AQUÍ NO NOS MUEVEN!','¡ESTO NO ES EL FIN, ES EL PRINCIPIO!'],about:'Lleva la pancarta grande y marca el paso. Si la cabeza para, para todo.'},
   batucada:{name:'Batucada',sector:'Cuerpo',chants:['¡TINTA, TINTA, TAM, TAM!','¡QUIEN NO BOTE, DESAHUCIA!'],about:'Mueve la energía. Con el tambor cerca, las consignas saltan de una zona a otra.'},
   familias:{name:'Familias',sector:'Cuerpo',chants:['¡MI COLE, MI CASA, MI PLAZA!','¡QUEREMOS QUEDARNOS!'],about:'Criaturas, mayores y tizas. Mientras están, la calle respira. Si hay tensión, se apartan.'},
@@ -20,35 +22,33 @@ export const KINDS = {
   tapados:{name:'Bloque tapado',sector:'Cola',chants:['¡LA CALLE ES NUESTRA!','¡SI TOCAN A UNA, NOS TOCAN A TODAS!'],about:'Van con la cara cubierta y se atreven a lo que nadie más hace. Su presencia tensa a la policía.'},
   seguidores:{name:'Quienes llegan por el directo',sector:'Cola',chants:['¡LO HE VISTO Y HE VENIDO!','¡APAGA EL MÓVIL Y BAJA!'],about:'Estaban mirando el móvil en casa. Ahora están aquí.'},
   cola:{name:'Cola y cuidados',sector:'Cola',chants:['¡NADIE SE QUEDA ATRÁS!','¡DESPACIO, QUE LLEGAMOS!'],about:'Sanitarias, asesoría y gente mayor. Cierra la mani y avisa de los huecos.'}
-};
-const F=['Aitana','Amparo','Begoña','Berta','Blanca','Candela','Celia','Chelo','Clara','Dolores','Elena','Elsa','Emma','Fátima','Gloria','Greta','Irene','Isabel','Jimena','Julia','Karima','Laura','Leire','Lidón','Lourdes','Lucía','Luz','Mar','Marga','Marina','Marta','Mercedes','Mireia','Nerea','Nieves','Nora','Nuria','Paloma','Patricia','Pilar','Raquel','Rocío','Sagrario','Salma','Sandra','Sara','Silvia','Sofía','Sonia','Susana','Tamara','Tere','Valeria','Virginia','Wendy','Ximena','Yolanda','Zoe'];
-const M=['Abel','Adrián','Alberto','Álvaro','Andrés','Antonio','Arturo','Asier','Basilio','Borja','César','Cristian','Damián','David','Diego','Eduardo','Emilio','Enrique','Ernesto','Esteban','Fabián','Fermín','Gonzalo','Guillermo','Hamid','Héctor','Hugo','Ibrahim','Ignacio','Iker','Ismael','Iván','Jacinto','Javier','Joaquín','Jorge','Julián','Lamine','Lorenzo','Lucas','Mario','Martín','Mateo','Mohamed','Nicolás','Óscar','Pablo','Pedro','Rafael','Ramón','Raúl','Rubén','Santi','Sergio','Tomás','Unai','Víctor','Wilson','Yago'];
-const JOBS={
+});
+const JOBS=tr({
   maestro:[['Magisterio en Infantil',1890],['Magisterio en Primaria',1920],['Profesorado de Matemáticas',2140],['Profesorado de Lengua',2140],['Interinidad, tercer colegio este curso',1780],['Pedagogía terapéutica',1930],['Audición y lenguaje',1930],['Profesorado de Música, en dos centros',2010],['Dirección de un colegio de línea uno',2260]],
   escuela:['Tiene veintinueve en clase y tres necesitan a alguien al lado.','Corrige de noche y rellena informes de madrugada.','Lleva seis cursos cambiando de colegio cada septiembre.','Su escuela perdió una línea y el barrio perdió la escuela.','Da clase en un barracón que iba a durar un año. Van once.','Ve quién llega sin desayunar y no puede dejar de verlo.','Da clase con el abrigo puesto en enero y a treinta y tres grados en junio.','Espera desde octubre a una especialista que no llega.','Lleva dos meses de huelga y dos nóminas que no salen.'],
   adulto:[['Limpieza de oficinas',860],['Carpintería',1180],['Cuidado de mayores',790],['Conducción de taxi',1090],['Panadería',1120],['Dependencia de zapatería',980],['Peluquería',940],['Recepción de hotel',1050],['Fontanería',1310],['Auxiliar de enfermería',1240],['Cajera o cajero de supermercado',960],['Jardinería municipal',1190],['Teleoperación',890],['Cocina de menú del día',1080],['Mensajería',990],['Sin empleo desde marzo',0],['Costura en casa',610],['Biblioteca del barrio',1330],['Mecánica de barrio',1150],['Ilustración',720],['Taller de bicicletas',870],['Portería de finca',1010]],
   joven:[['Estudia Historia',0],['Estudia y reparte pizzas',420],['Formación profesional de electricidad',0],['Segundo de bachillerato',0],['Prácticas sin cobrar',0],['Monitor de comedor',390],['Estudia Enfermería',0],['Canguro por horas',260]],
   mayor:[['Jubilación de astilleros',910],['Pensión de viudedad',640],['Jubilación de la enseñanza',1390],['Jubilación de la imprenta',870],['Pensión no contributiva',480]]
-};
-const WHY={
+});
+const WHY=tr({
   trabajo:['Le deben dos nóminas.','Su taller cerró en otoño y nadie dio explicaciones.','Encadena contratos de quince días.','Le ofrecieron el despido o la mitad del sueldo.','Trabajó en la imprenta y aún sueña con el ruido.','Le han cambiado el turno once veces este año.'],
   barrio:['Su portal es ahora un hostal con caja de llaves.','Le suben el alquiler en enero y no puede pagarlo.','Han cerrado el ambulatorio de su calle.','Creció en San Telmo y quiere envejecer allí.','Su padre solo sale de casa para ir a la sala de la imprenta.','La plaza donde jugaba será un aparcamiento.'],
   gente:['Vino por una amiga a la que van a desahuciar.','No quiere que sus hijos aprendan a callarse.','Su madre aprendió a leer en la sala de la imprenta.','Le echaron una mano una vez. Hoy la devuelve.','Cree que sola no se puede, y aquí hay mucha gente.','Prometió venir a alguien que ya no puede.']
-};
-const HINT={
+});
+const HINT=tr({
   trabajo:['Me deben dos meses y encima doy las gracias.','A mí ya me han puesto fecha en el calendario.','Hoy trabajo. Mañana, quién sabe.'],
   barrio:['Ya no conozco a nadie en mi escalera.','En mi calle hay más maletas que carritos de la compra.','Si cierran la sala, ¿a dónde va a ir mi padre por las tardes?'],
   gente:['La del cuarto lleva tres noches sin dormir.','Mi vecina solo habla con alguien cuando baja a la imprenta.','No es por mí. Es que no hay derecho.']
-};
-const FTEXT={
+});
+const FTEXT=tr({
   police:['Son muchísimos. No esperaba tantos cascos.','Con el uniforme delante se me olvida andar.'],crowd:['Me falta el aire aquí dentro.','Me empujan sin querer y me agobio.'],
   fire:['Huele a quemado. Yo me voy de aquí.','Ese humo no me gusta nada.'],shout:['Esto se está poniendo feo.','No he venido a ver peleas.'],
   alone:['He perdido a mi gente. No veo a nadie.','¿Dónde se han metido los míos?'],camera:['No quiero salir en ningún vídeo.','Me están grabando y en mi trabajo miran esas cosas.'],
   noise:['Me va a estallar la cabeza.','No oigo ni lo que pienso.'],papers:['Si me identifican, tengo un problema.','Hoy no llevo la documentación.'],
   time:['Tendría que haberme ido hace media hora.','Me esperan en casa.'],charge:['Van a correr. Lo noto.','La última vez acabé contra una persiana.'],tired:['Ya no puedo con los pies.','Me duele todo. Me siento aquí mismo.']
-};
-const PAST=['Guarda las entradas de todos los conciertos a los que fue con su hermano.','Aprendió a nadar a los cuarenta y lo cuenta siempre.','Tiene una planta que ha sobrevivido a cuatro mudanzas.','Cocina para seis aunque viva en soledad.','Perdió el acento a propósito y ahora lo echa de menos.','Sabe silbar con dos dedos y hoy le va a servir.','Escribe cartas al periódico. Le han publicado dos.','De pequeña participó en un anuncio de galletas. Nadie le cree.','Colecciona llaves de casas donde ha vivido.','Habla con los perros del parque por su nombre.','Dejó los estudios por cuidar a su abuela.','Tocaba el clarinete en la banda del barrio.','Se casó en la Casa de la Vila, bajo ese mismo reloj.','Ha votado siempre y nunca ha ganado.','Se enamoró un viernes, en el baile de la imprenta.'];
-const SECRET=['Es la primera mani de su vida. No se lo ha dicho a nadie.','La última vez salió corriendo y dejó atrás a alguien.','Ha llamado al trabajo fingiendo fiebre.','Lleva en la mochila la foto de quien no pudo venir.','En casa creen que está en el dentista.','Quiso darse la vuelta tres veces antes de llegar.','Se ha pintado una consigna en la camiseta y lleva la chaqueta cerrada.','Prometió no volver a gritar en público. Va a romper la promesa.','Tiene una entrevista mañana en la empresa que compra los edificios.','Ha traído bocadillos de más, por si alguien no lleva.'];
+});
+const PAST=tr(['Guarda las entradas de todos los conciertos a los que fue con su hermano.','Aprendió a nadar a los cuarenta y lo cuenta siempre.','Tiene una planta que ha sobrevivido a cuatro mudanzas.','Cocina para seis aunque viva en soledad.','Perdió el acento a propósito y ahora lo echa de menos.','Sabe silbar con dos dedos y hoy le va a servir.','Escribe cartas al periódico. Le han publicado dos.','De pequeña participó en un anuncio de galletas. Nadie le cree.','Colecciona llaves de casas donde ha vivido.','Habla con los perros del parque por su nombre.','Dejó los estudios por cuidar a su abuela.','Tocaba el clarinete en la banda del barrio.','Se casó en la Casa de la Vila, bajo ese mismo reloj.','Ha votado siempre y nunca ha ganado.','Se enamoró un viernes, en el baile de la imprenta.']);
+const SECRET=tr(['Es la primera mani de su vida. No se lo ha dicho a nadie.','La última vez salió corriendo y dejó atrás a alguien.','Ha llamado al trabajo fingiendo fiebre.','Lleva en la mochila la foto de quien no pudo venir.','En casa creen que está en el dentista.','Quiso darse la vuelta tres veces antes de llegar.','Se ha pintado una consigna en la camiseta y lleva la chaqueta cerrada.','Prometió no volver a gritar en público. Va a romper la promesa.','Tiene una entrevista mañana en la empresa que compra los edificios.','Ha traído bocadillos de más, por si alguien no lleva.']);
 const FK=Object.keys(FTEXT);
 export const PANDA={};
 const MAY={cabeza:.24,familias:.12,vecindario:.24,sindicato:.12,cola:.45,batucada:.05,artistas:.12};
@@ -57,12 +57,12 @@ function make(id,b,r,o={}){
   const fem=r()>.47,kid=!!o.kid,young=b==='instituto'||b==='seguidores'&&r()>.4,old=b!=='maestros'&&!young&&!kid&&r()<(MAY[b]||.1);
   const age=kid?6+Math.floor(r()*6):young?16+Math.floor(r()*8):old?63+Math.floor(r()*18):b==='tapados'?19+Math.floor(r()*15):25+Math.floor(r()*36);
   const motive=o.motive||of(r,['trabajo','barrio','gente']),fear=kid?of(r,['noise','crowd','tired']):b==='tapados'?of(r,['alone','charge','papers','camera']):of(r,FK);
-  const job=kid?['Va a '+(age<7?'infantil':['primero','segundo','tercero','cuarto','quinto'][Math.min(4,age-7)]+' de primaria'),0]:of(r,JOBS[b==='maestros'?'maestro':young?'joven':old?'mayor':'adulto']);
-  const why=kid?of(r,['Quiere que su mejor amigo no se mude.','Ha pintado media pancarta con las manos.','Dice que el gigante es suyo.','Viene porque hay tambores.']):of(r,b==='maestros'&&r()<.7?JOBS.escuela:WHY[motive]);
+  const job=kid?[age<7?tr('Va a infantil'):[tr('Va a primero de primaria'),tr('Va a segundo de primaria'),tr('Va a tercero de primaria'),tr('Va a cuarto de primaria'),tr('Va a quinto de primaria')][Math.min(4,age-7)],0]:of(r,JOBS[b==='maestros'?'maestro':young?'joven':old?'mayor':'adulto']);
+  const why=kid?of(r,[tr('Quiere que su mejor amigo no se mude.'),tr('Ha pintado media pancarta con las manos.'),tr('Dice que el gigante es suyo.'),tr('Viene porque hay tambores.')]):of(r,b==='maestros'&&r()<.7?JOBS.escuela:WHY[motive]);
   const q=o.kit&&!kid?o.kit.filter(k=>!PELIGROSOS.includes(k)||b!=='familias'):[],base=equipar(b,o.grupo||'',{kid},r),items=q.length?[...base.filter(k=>['dni','movil','tambor'].includes(k)),...(r()<.6?[of(r,q)]:[])]:base;
-  return {id,name:of(r,fem?F:M),fem,age,kid,job:job[0],salary:job[1],belief:kid?'En los gigantes':of(r,['En su gente','En hacer las cosas despacio','En lo que se toca','En casi nada','En las segundas oportunidades','En el barrio','En llegar a tiempo']),motive,mate:null,fear,
+  return {id,name:of(r,fem?F:M),fem,age,kid,job:job[0],salary:job[1],belief:kid?tr('En los gigantes'):of(r,[tr('En su gente'),tr('En hacer las cosas despacio'),tr('En lo que se toca'),tr('En casi nada'),tr('En las segundas oportunidades'),tr('En el barrio'),tr('En llegar a tiempo')]),motive,mate:null,fear,
     valor:Math.round((b==='tapados'?66:kid?70:38)+r()*28),activism:Math.round((b==='tapados'?72:b==='sindicato'?52:b==='cabeza'?48:kid?20:22)+r()*24),cerrado:!kid&&r()<.2,items,tags:[],why,hint:of(r,HINT[motive]),
-    fearText:kid?of(r,['¿Podemos ir donde los tambores no suenen tanto?','Me aburro. ¿Falta mucho?','Quiero ir con mi madre.']):of(r,FTEXT[fear]),story:kid?[of(r,['Se sabe todas las consignas y las canta al revés.','Le ha puesto nombre a cada policía.']),'Quiere ser conductora de gigantes.','Mañana lo contará en clase, con dibujos.']:[of(r,PAST),of(r,SECRET),''],extra:true};
+    fearText:kid?of(r,[tr('¿Podemos ir donde los tambores no suenen tanto?'),tr('Me aburro. ¿Falta mucho?'),tr('Quiero ir con mi madre.')]):of(r,FTEXT[fear]),story:kid?[of(r,[tr('Se sabe todas las consignas y las canta al revés.'),tr('Le ha puesto nombre a cada policía.')]),tr('Quiere ser conductora de gigantes.'),tr('Mañana lo contará en clase, con dibujos.')]:[of(r,PAST),of(r,SECRET),''],extra:true};
 }
 function pandilla(ids,id){
   PANDA[id]=ids;ids.forEach((q,i)=>{const c=byId[q];c.pan=id;c.lid=i===0&&ids.length>1;if(!c.mate||c.extra)c.mate=ids.length>1?ids[i?0:1]:null;});
@@ -82,7 +82,7 @@ export function crew(d){
   if(van.length){const n=Math.max(0,(d.cuantos||0)-van.length),l=[...van,...free.slice(0,n)];j=n;pandilla(l,d.id+'-'+g++);out.push(...l);}
   for(const lead of named.filter(i=>!van.includes(i))){const n=2+Math.floor(r()*4),l=[lead,...free.slice(j,j+n)];j+=n;pandilla(l,d.id+'-'+g++);out.push(...l);}
   while(j<free.length){const q=r(),n=q<.12?1:q<.4?2:q<.7?3:q<.88?4:5,l=free.slice(j,j+n).sort((x,y)=>(byId[x].kid?1:0)-(byId[y].kid?1:0));j+=l.length;pandilla(l,d.id+'-'+g++);out.push(...l);}
-  out.forEach(i=>{const c=byId[i];if(c.extra)c.story[2]=c.mate?'Ha venido con '+byId[c.mate].name+'. '+(code(i)%2?'Llevan años sin faltar a una.':'Hacía meses que no se veían.'):'Ha venido por su cuenta. Se fija en quién más va sin compañía.';});
+  out.forEach(i=>{const c=byId[i];if(c.extra)c.story[2]=c.mate?code(i)%2?tr('Ha venido con {name}. Llevan años sin faltar a una.',{name:byId[c.mate].name}):tr('Ha venido con {name}. Hacía meses que no se veían.',{name:byId[c.mate].name}):tr('Ha venido por su cuenta. Se fija en quién más va sin compañía.');});
   const x=out.filter(i=>byId[i].extra);
   if(b==='artistas'){give(x.slice(0,3),'gigante',[]);x.slice(0,3).forEach((i,k)=>{byId[i].giant=k;});give(x.slice(3,11),'teatro');}
   if(b==='batucada')give(named.includes('yara')?x.filter(i=>byId[i].pan===byId.yara.pan):x.slice(-6),'capoeira',[]);
@@ -94,9 +94,9 @@ export function crew(d){
 }
 export const who = id => {if(!byId[id]){const d=DEFS[id.split('.')[0]];if(d)crew(d);}return byId[id];};
 export const STREET=[];
-{const r=seeded(777);let k=0;for(let g=0;g<44;g++){const n=1+Math.floor(r()*2.6),l=[],m=of(r,['trabajo','barrio','gente']);for(let i=0;i<n;i++){const c=make('calle'+k++,'calle',r,{motive:m});c.story[2]='Iba a otra cosa cuando pasó la mani.';byId[c.id]=c;l.push(c.id);}pandilla(l,'calle-'+g);STREET.push(l);}}
+{const r=seeded(777);let k=0;for(let g=0;g<44;g++){const n=1+Math.floor(r()*2.6),l=[],m=of(r,['trabajo','barrio','gente']);for(let i=0;i<n;i++){const c=make('calle'+k++,'calle',r,{motive:m});c.story[2]=tr('Iba a otra cosa cuando pasó la mani.');byId[c.id]=c;l.push(c.id);}pandilla(l,'calle-'+g);STREET.push(l);}}
 export const DRIVERS=[];
-{const r=seeded(555);for(let i=0;i<16;i++){const c=make('coche'+i,'calle',r);c.job=['Conduce un taxi','Vuelve del turno de noche','Reparte congelados','Lleva a su madre al médico','Llega tarde a trabajar'][i%5];c.story[2]='Se quedó en el atasco y bajó la ventanilla.';byId[c.id]=c;pandilla([c.id],'coche-'+i);DRIVERS.push(c.id);}}
+{const r=seeded(555);for(let i=0;i<16;i++){const c=make('coche'+i,'calle',r);c.job=[tr('Conduce un taxi'),tr('Vuelve del turno de noche'),tr('Reparte congelados'),tr('Lleva a su madre al médico'),tr('Llega tarde a trabajar')][i%5];c.story[2]=tr('Se quedó en el atasco y bajó la ventanilla.');byId[c.id]=c;pandilla([c.id],'coche-'+i);DRIVERS.push(c.id);}}
 const LX=.86,LN=9,LY=.58;
 export const aHombros = id => {const c=byId[id];return !!c?.extra&&!c.kid&&c.age<66&&Math.floor((Math.imul(code('hombros'+id),2654435761)>>>0)/42949673)<22;};
 function adelantar(ids,out){

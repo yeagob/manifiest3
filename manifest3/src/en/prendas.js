@@ -1,0 +1,20 @@
+export const EN={
+  'POLICÍA':'POLICE',
+  'HUELGA':'STRIKE',
+  '¡BASTA!':'ENOUGH!',
+  'HOY':'TODAY',
+  'SE VENDE':'FOR SALE',
+  'SE ALQUILA':'TO LET',
+  'TRASPASO':'TO LET',
+  'SOL':'SUN',
+  'PÁG. 4':'PAGE 4',
+  '¡PUM!':'BANG!',
+  '¡EH!':'HEY!',
+  '¡YA!':'NOW!',
+  'NO':'NO',
+  'EH':'EH',
+  'El alcalde de cartón':'The cardboard mayor',
+  'La tipógrafa':'The typographer',
+  'TIPO':'TYPE',
+  'La vecina del cuarto':'The neighbour from the fourth floor'
+};

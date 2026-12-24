@@ -3,7 +3,7 @@ import {join} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {esTexto} from '../src/idioma.js';
 export const RAIZ=fileURLToPath(new URL('../src/',import.meta.url));
-export const FUERA=['idioma.js','en.js','biblia.js','laminas.js','laminas-ciudad.js','musicas.js','recortes.js','nombres.js','ciudad-valencia.js','ciudad-madrid.js','ciudad-barcelona.js'];
+export const FUERA=['idioma.js','en.js','biblia.js','laminas.js','laminas-ciudad.js','musicas.js','recortes.js','nombres.js','nombres-gente.js','ciudad-valencia.js','ciudad-madrid.js','ciudad-barcelona.js'];
 const PALABRA=/[\w$]/,ANTES_DE_REGEX=/(?:^|[(,=:[!&|?{};+\-*%<>~^]|\b(?:return|typeof|case|in|of|new|delete|void|throw|else))$/;
 const ESCAPES={n:'\n',t:'\t',r:'\r'};
 export function literales(codigo){

@@ -1,10 +1,11 @@
 import {CIUDADES} from './ciudades.js';
 import {abrir,recorrer,cruces,rumbo,otro,plazaEn,mirarFondo,lineaDe,largoDe,puntoEn,camino,cruceCerca} from './callejero.js';
 import {sanearSitio,describirVia,calleEn} from './sitio.js';
+import {tr} from './idioma.js';
 export const TOPES={puntos:[2,12],desvios:3,largo:[120,640],tramos:6,tramo:[40,160],alternativas:3,hueco:[3.4,11]};
 const lim=(v,a,b)=>Math.min(b,Math.max(a,v));
 const esPunto=q=>Array.isArray(q)&&q.length>=2&&Number.isFinite(q[0])&&Number.isFinite(q[1]);
-export const nombreCalle=(e,g)=>e.name||(e.tipo==='plaza'?'Plaza':'')||g&&plazaEn(g,g.nodos[e.a].x,g.nodos[e.a].y)?.name||'Calle sin nombre';
+export const nombreCalle=(e,g)=>e.name||(e.tipo==='plaza'?tr('Plaza'):'')||g&&plazaEn(g,g.nodos[e.a].x,g.nodos[e.a].y)?.name||tr('Calle sin nombre');
 const enId=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/^(carrera|carrer|calle|avinguda|avenida|passeig|paseo|pla[cç]a|plaza)( del?s?| de la| de les| de los| de las| d')? ?/,'').replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,32)||'calle';
 const claseDe=e=>e.tipo==='avenida'?'avenida':e.ancho<8?'callejon':e.tipo==='peatonal'||e.tipo==='plaza'?'peatonal':'calle';
 export function sanearMapa(raw){
@@ -76,15 +77,15 @@ export function viaDePasos(g,pasos,W,antes,luego){
   const medio=(p,i)=>{const w=p.reduce((a,q)=>a+q[2],0)||1;return Math.round(p.reduce((a,q)=>a+q[i]*q[2],0)/w);};
   return {w:W,real:Math.round(largo),calles:calles.map(({p,...c})=>({...c,ancho:medio(p,0),plantas:Math.max(1,medio(p,1)),tipo:[...p].sort((a,b)=>b[2]-a[2])[0][3]})),cruces:fundir(lista,W),plazas:plazas.map(({s,...p})=>p),hitos:hitos.sort((a,b)=>a.x-b.x),linea};
 }
-const AMBIENTE={
+const AMBIENTE=tr({
   mercado:{theme:'manana',goal:{text:'Deja tres huellas: carteles, pintadas o panfletos',deeds:['cartel','pintada','panfletos'],n:3},prize:'portales',de:'Hay mercado, mucha gente en la acera y paredes libres.'},
   instituto:{theme:'escuelas',goal:{text:'Convence a cinco personas de la acera',deeds:['sumar'],n:5},prize:'portales',de:'Hay un instituto entero mirando por la ventana.'},
   avenida:{theme:'avenida',goal:{text:'Que cinco coches piten con vosotros',deeds:['pitada'],n:5},prize:'eco',de:'Tráfico parado y todo el mundo mirando.'},
   callejones:{theme:'callejon',goal:{text:'Levanta una barricada para proteger la cola',deeds:['barricada'],n:1},prize:'cola',de:'Estrecho y sin prensa.'},
   calle:{theme:'manana',goal:null,de:'Casas a los dos lados y vecinas en los balcones.'},
   altos:{theme:'cristal',goal:null,de:'Edificios altos y oficinas.'}
-};
-const principal=v=>{const m=new Map();for(const c of v.calles)m.set(c.name,(m.get(c.name)||0)+c.to-c.x);return [...m].sort((a,b)=>(a[0]==='Calle sin nombre')-(b[0]==='Calle sin nombre')||b[1]-a[1])[0]?.[0]||'Una calle';};
+});
+const principal=v=>{const m=new Map();for(const c of v.calles)m.set(c.name,(m.get(c.name)||0)+c.to-c.x);return [...m].sort((a,b)=>(a[0]===tr('Calle sin nombre'))-(b[0]===tr('Calle sin nombre'))||b[1]-a[1])[0]?.[0]||tr('Una calle');};
 function ambienteDe(v){
   const h=t=>v.hitos.some(q=>q.tipo===t),peso=t=>v.calles.filter(c=>c.tipo===t).reduce((a,c)=>a+c.to-c.x,0)/v.w,media=v.calles.reduce((a,c)=>a+c.plantas*(c.to-c.x),0)/v.w;
   return h('mercado')?'mercado':h('instituto')?'instituto':peso('avenida')>.5?'avenida':peso('callejon')+peso('peatonal')*.4>.4?'callejones':media>=8?'altos':'calle';
@@ -96,9 +97,9 @@ export function tramosDe(raw,anchos=null){
     const fin=k===T.length-1,W=w[k],antes=k?T[k-1].pasos.at(-1):null,luego=fin?null:T[k+1].pasos[0];
     const opts=[t.pasos,...(k&&!fin?t.caminos:[])].map((p,i)=>{
       const via=describirVia(viaDePasos(g,p,W,antes,luego),m),a=fin?null:ambienteDe(via),A=AMBIENTE[a],meta=k&&!fin?A.goal:null,name=principal(via),lugar=calleEn(m,name);
-      return {id:fin?'plaza':libre(k&&a==='avenida'&&!ids.has('avenida')?'avenida':enId(name)),name:fin?via.plazas.at(-1)?.name||name:name,theme:fin?'plaza':lugar?.ambiente||A.theme,ok:i===0,text:fin?'El final de la ruta.':(i?'Fuera de lo acordado. ':k?'La ruta acordada. ':'El punto de salida. ')+(lugar?.detalle?lugar.detalle.replace(/[.\s]*$/,'.'):A.de)+(t.caminos.length?' Son '+via.real+' metros.':''),goal:meta?{...meta,deeds:[...meta.deeds]}:null,via:mover(via,x),...(meta&&!premios.has(A.prize)&&premios.add(A.prize)?{prize:A.prize}:{})};
+      return {id:fin?'plaza':libre(k&&a==='avenida'&&!ids.has('avenida')?'avenida':enId(name)),name:fin?via.plazas.at(-1)?.name||name:name,theme:fin?'plaza':lugar?.ambiente||A.theme,ok:i===0,text:fin?tr('El final de la ruta.'):(i?tr('Fuera de lo acordado.')+' ':k?tr('La ruta acordada.')+' ':tr('El punto de salida.')+' ')+(lugar?.detalle?lugar.detalle.replace(/[.\s]*$/,'.'):A.de)+(t.caminos.length?' '+tr('Son {real} metros.',{real:via.real}):''),goal:meta?{...meta,deeds:[...meta.deeds]}:null,via:mover(via,x),...(meta&&!premios.has(A.prize)&&premios.add(A.prize)?{prize:A.prize}:{})};
     });
-    const q={id:k===0?'salida':fin?'llegada':'cruce'+k,x,to:x+W,...(opts.length>1?{ask:'La mani llega a '+opts[0].via.calles[0].name+'. ¿Por dónde seguimos?'}:{}),opts};x+=W;return q;
+    const q={id:k===0?'salida':fin?'llegada':'cruce'+k,x,to:x+W,...(opts.length>1?{ask:tr('La mani llega a {name}. ¿Por dónde seguimos?',{name:opts[0].via.calles[0].name})}:{}),opts};x+=W;return q;
   });
 }
 const mover=(v,d)=>{const f=x=>Math.round((x+d)*10)/10,m=l=>l.map(q=>({...q,x:f(q.x),...(q.to!==undefined?{to:f(q.to)}:{})}));return {...v,x:d,calles:m(v.calles),cruces:m(v.cruces),plazas:m(v.plazas),hitos:m(v.hitos)};};

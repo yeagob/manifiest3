@@ -1,5 +1,6 @@
 import {C} from './dialogo.js';
-export const BARRIO=[
+import {tr} from './idioma.js';
+export const BARRIO=tr([
 C('marcos',{
   hola:['¿Has visto qué callada está la gente? Dan ganas de ponerles una canción.',[['¿Una canción cambia algo?','cancion'],['¿Por qué dejaste la carrera?','carrera'],['Estás evitando esa cámara.','camara']],{acota:'Mueve el pie aunque no suena nada.'}],
   vuelve:['Espera, que rebobino. Vale, dime.'],
@@ -143,4 +144,4 @@ C('carlos',{
   falta:['Dejar de ser el que no hace olas. Llevo tantos años siéndolo que no sé si debajo hay otro. Supongo que se sabe rompiendo algo. Mejor un contrato que una vida.',[],{calma:15,valor:10}],
   decision:['Qué raro suena eso. Mía. Todo el día eligiendo entre opciones de un menú que ha hecho otro, y la única decisión de verdad me cabe en el bolsillo.',[],{calma:18,valor:9}]
 })
-];
+]);
