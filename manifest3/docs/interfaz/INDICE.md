@@ -28,6 +28,7 @@ El efecto de una acción, que va en [Acciones](../acciones/INDICE.md), y los req
 | [Aprender a jugar](aprender-a-jugar.md) | Cómo se enseña cada control en su momento: la guía de cada objetivo, la flecha, el botón resaltado y las piezas que se van abriendo. | hecho |
 | [Controles](controles.md) | Cómo se maneja el juego con el dedo, el ratón y el teclado, y qué equivale a qué. | hecho |
 | [Cosas de la calle](cosas-de-la-calle.md) | Cómo se ve qué se puede usar, qué sale al pinchar en una cosa y qué pasa al pinchar en un objeto del inventario. | hecho |
+| [Elegir la ruta](elegir-ruta.md) | Cómo se elige por dónde sigue la mani en un cruce: se pulsa la propia ruta en el mapa, se lee qué tiene de especial y se confirma. | hecho |
 | [Iconos de estado](estados.md) | Los iconos pequeños que dicen qué está haciendo una persona en ese momento y cómo se añade uno. | hecho |
 | [DNI de una persona](ficha.md) | El único panel que cuenta quién es alguien. Quién lo enseña, qué se lee y qué pasa con quien no lleva el documento. | hecho |
 | [Mapa de la mani](mapa.md) | Qué enseñan la ruta y la tira de la mani, cómo se marca dónde hay que parar y cuánto falta, y cómo se salta de una zona a otra. | hecho |
