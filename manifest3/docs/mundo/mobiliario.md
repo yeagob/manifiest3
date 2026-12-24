@@ -2,7 +2,7 @@
 titulo: Contenedores y vallas de obra
 resumen: Lo que hay en la calle para rebuscar, empujar, quemar, pintar y levantar barricadas, y cuándo se puede.
 estado: hecho
-actualizado: 2026-12-23
+actualizado: 2026-12-24
 codigo: [src/mobiliario.js, src/barricadas.js]
 skills: [ampliar-acciones]
 ---
@@ -91,7 +91,7 @@ El bloque tapado conserva su forma de levantarla: tres personas y un contenedor,
 
 Se pincha en la pieza y se elige qué hacer, desde cualquier distancia: el personaje va y lo hace. Está explicado en [Cosas de la calle](../interfaz/cosas-de-la-calle.md). Mientras se empuja, «Soltar aquí» está en la [barra](../interfaz/pantalla.md#pocos-botones). Si la gente tapa la pieza, las mismas acciones están al final de «Pedir».
 
-Si en ese momento no se puede hacer nada con una pieza, es decorado y pinchar encima hace caminar.
+En una mani tranquila, si no se puede hacer nada con una pieza, la etiqueta dice que se queda donde está.
 
 ## Dónde están
 

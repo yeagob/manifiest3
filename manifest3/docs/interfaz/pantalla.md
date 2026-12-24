@@ -2,7 +2,7 @@
 titulo: Pantalla de juego
 resumen: Qué se ve por encima de la calle, dónde va cada cosa y qué hace que un botón aparezca o no.
 estado: hecho
-actualizado: 2026-12-23
+actualizado: 2026-12-24
 codigo: [src/pantalla.js, src/fijadas.js, tests/fijadas.test.js, qa/fijadas.mjs, qa/tiempo.mjs, src/ui.js, src/index.html, src/style.css, qa/paneles.mjs]
 skills: [mobile-friendly]
 ---
@@ -35,7 +35,7 @@ La pantalla deja la calle libre y enseña solo lo que sirve para la persona que 
 | Arriba, a todo lo ancho | La [pancarta](pancarta.md), si se lleva a alguien de la cabeza |
 | Arriba a la izquierda | El objetivo y su progreso |
 | Arriba en el centro | Lo último que ha pasado y las publicaciones de los demás. En móvil vertical va encima de los botones |
-| Arriba a la derecha | El [mapa](mapa.md) pequeño, con lo que [falta para llegar](mapa.md#dónde-parar-y-cuánto-falta), el menú, el reloj de los [controles de tiempo](#controles-de-tiempo) y la tensión cuando empieza a subir |
+| Arriba a la derecha | El [mapa](mapa.md) pequeño, con lo que [falta para llegar](mapa.md#dónde-parar-y-cuánto-falta), el botón «Primera persona», el menú, el reloj de los [controles de tiempo](#controles-de-tiempo) y la tensión cuando empieza a subir |
 | Abajo a la izquierda | La tarjeta de quien se maneja: estado, energía, miedo, lo que lleva y con quién viene |
 | Abajo | La [barra](#pocos-botones): «Pedir» y, como mucho, otros cuatro botones |
 | Sobre las cosas de la calle | Una [marca](cosas-de-la-calle.md#las-marcas) en las cinco más cercanas que se pueden usar |
@@ -69,7 +69,7 @@ La barra de abajo tiene cinco botones como mucho. «Pedir» está siempre. Los o
 - Lo reciente que en ese momento no se puede hacer no se enseña. Vuelve cuando se puede.
 - Lo que se hace con un contenedor o una valla no se sugiere: se elige [pinchando en ellos](cosas-de-la-calle.md).
 - Al pinchar en un objeto que se usa sobre algo, la barra se cambia por los [sitios donde usarlo](cosas-de-la-calle.md#usar-lo-que-se-lleva) hasta que se elige o se cancela.
-- «Interactuar» no está en la barra. Sale al pinchar en alguien, y en [primera persona](primera-persona.md).
+- «Interactuar» no está en la barra. Sale al pinchar en alguien, y en [primera persona](primera-persona.md), que tiene su botón encima de «Menú». En los móviles en horizontal y en los más pequeños es solo un ojo.
 
 El reparto está en `barra`, en `src/fijadas.js`.
 

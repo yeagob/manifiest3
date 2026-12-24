@@ -2,7 +2,7 @@
 titulo: DNI de una persona
 resumen: El único panel que cuenta quién es alguien. Quién lo enseña, qué se lee y qué pasa con quien no lleva el documento.
 estado: hecho
-actualizado: 2026-12-23
+actualizado: 2026-12-24
 codigo: [src/ficha.js, src/documento.js]
 skills: [mobile-friendly]
 ---
@@ -37,7 +37,7 @@ Quién es de tu grupo lo dice `mine(s, p)`, en `src/nucleo.js`. `tuya`, en `src/
 
 Al tocar a alguien sale una etiqueta sobre su cabeza con el nombre, los iconos y el texto de [lo que hace](estados.md), y sus botones. «Interactuar» lleva a quien se maneja hasta allí y empieza la conversación. Cambia a «Ayudar», «Escuchar» o «Rodear» según lo que le pase.
 
-También la tienen la capitana, Darío, quien conduce un coche parado y las [cosas de la calle](cosas-de-la-calle.md), que ofrecen directamente lo que se puede hacer. Si no sirven para nada, pinchar en ellas hace caminar.
+También la tienen la capitana, Darío, quien conduce un coche parado y las [cosas de la calle](cosas-de-la-calle.md), que ofrecen directamente lo que se puede hacer. Si no sirven para nada, pinchar en ellas hace caminar, salvo en una mani tranquila, donde lo dicen.
 
 «Manejar a…» cambia de persona. Lo confirman un aviso con su cara, «Ahora manejas a…», y la tarjeta de abajo, que siempre dice «Manejas a» encima del nombre. El aviso sale también si el cambio lo provoca una tecla o la propia partida.
 

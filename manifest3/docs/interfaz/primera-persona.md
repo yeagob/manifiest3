@@ -2,7 +2,7 @@
 titulo: Primera persona
 resumen: La vista en la que se elige con quién hablar y se habla: quién sale, cuándo corre el tiempo, cómo se entra y se sale, y por qué no se juega siempre así.
 estado: hecho
-actualizado: 2026-12-23
+actualizado: 2026-12-24
 codigo: [src/alrededor.js, src/ojos.js, src/ojos.css, qa/ojos.mjs, tests/alrededor.test.js]
 skills: [mobile-friendly]
 ---
@@ -28,7 +28,7 @@ Estás en: [Documentación de Manifiest](../INDICE.md) › [Interfaz](INDICE.md)
 
 <!-- navegacion:fin -->
 
-La primera persona es la calle vista con los ojos de quien se maneja, para elegir con quién hablar o qué usar, y para hablar. Se abre pinchando en quien se maneja y eligiendo «Primera persona», o con la E si no hay nada elegido. Al entrar, el tiempo se para y la gente te mira. Al empezar a hablar, el tiempo vuelve a correr y la mani sigue. Nunca se habla con nadie que no se haya elegido.
+La primera persona es la calle vista con los ojos de quien se maneja, para elegir con quién hablar o qué usar, y para hablar. Se abre con el botón «Primera persona», siempre a la vista, pinchando en quien se maneja o con la E si no hay nada elegido. Al entrar, el tiempo se para y la gente te mira. Al empezar a hablar, el tiempo vuelve a correr y la mani sigue. Nunca se habla con nadie que no se haya elegido.
 
 ## Quién sale
 

@@ -11,7 +11,7 @@ export function makeControl({lienzo,scene,estado,hacer,v,activo,al}){
   const que=(X,Y)=>{const s=estado(),q=scene.tocar(s,X,Y);if(q&&!['suelo','local','muro','fachada'].includes(q.k))return q;const w=scene.mundo(X,Y);if(sobrePancarta(s,w))return {k:'pancarta'};return q||{k:'suelo',x:w.x,y:w.y};};
   function andar(w,run){v.mira=null;meta={x:clamp(w.x,-400,edge(estado())),y:clamp(w.y,.35,5.6),run,t:0};v.marca={x:meta.x,y:meta.y,t:1};}
   function irA(id){v.mira=null;meta={id,t:0,cerca:0};}
-  function irCosa(w,vale,al){const a=lead(estado());if(!a)return;if(vale()){quieto();al();return;}andar(w,Math.abs(w.x-a.x)>6);Object.assign(meta,{vale,al});}
+  function irCosa(w,vale,al,sigue=null){const a=lead(estado());if(!a)return;if(vale()){quieto();al();return;}andar(w,Math.abs(w.x-a.x)>6);Object.assign(meta,{vale,al,sigue});}
   function toque(X,Y,tipo){
     if(al.quieta?.()){const q=que(X,Y);if(q.k==='persona')al.elegir(q.p.id);else if(q.k==='pancarta')al.leer(tipo!=='mouse');else al.soltar?.();return;}
     if(al.apuntando?.()){al.apunta(scene.tocar(estado(),X,Y,true)||{k:'suelo'},scene.mundo(X,Y));return;}
@@ -70,6 +70,7 @@ export function makeControl({lienzo,scene,estado,hacer,v,activo,al}){
       if(gap(p,a)<(p.who?2.6:1.5)){const n=near(s);meta.cerca+=dt;if(n&&n.p===p||meta.cerca>.25){const id=meta.id;meta=null;if(!hacer('hablar',id)&&!s.talk)hacer('conversar',id);}return {x:0,y:0,run:false};}
       const [x,y]=rodeo(a,p.x,p.y,block(s,'cabeza'));return {x:x-a.x,y:(y-a.y)*1.6,run:gap(p,a)>9};
     }
+    if(meta.sigue){const w=meta.sigue();if(w){meta.x=w.x;meta.y=w.y;}}
     if(meta.al&&meta.vale()||Math.hypot(meta.x-a.x,meta.y-a.y)<.35){const f=meta.al;meta=null;f?.();return {x:0,y:0,run:false};}
     const [mx,my]=rodeo(a,meta.x,meta.y,block(s,'cabeza'));return {x:mx-a.x,y:(my-a.y)*1.6,run:meta.run};
   }

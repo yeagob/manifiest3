@@ -2,7 +2,7 @@
 titulo: Cosas de la calle
 resumen: Cómo se ve qué se puede usar, qué sale al pinchar en una cosa y qué pasa al pinchar en un objeto del inventario.
 estado: hecho
-actualizado: 2026-12-23
+actualizado: 2026-12-24
 codigo: [src/cosas.js, src/usos.js, tests/cosas.test.js, qa/cosas.mjs]
 skills: [ampliar-objetos, ampliar-acciones]
 ---
@@ -44,6 +44,7 @@ Al pinchar salen los botones con lo que se puede hacer, sin tener que estar al l
 | Fachada | Pegar un cartel, pintar |
 
 - **Si lo puede hacer otra persona de tu grupo** que esté cerca, el botón lo dice: «Quemar con Leo». Al pulsarlo se pasa a manejarla y va ella.
+- **En una mani tranquila**, si no hay nada que hacer con una pieza, la etiqueta lo dice. No lleva marca.
 - **Si no se puede**, la etiqueta dice por qué: que falta un mechero o que esa persona no se atreve.
 - Caminar a otro sitio cancela lo que se iba a hacer.
 

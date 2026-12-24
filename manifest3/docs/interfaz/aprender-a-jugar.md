@@ -2,7 +2,7 @@
 titulo: Aprender a jugar
 resumen: Cómo se enseña cada control en su momento: la guía de cada objetivo, la flecha, el botón resaltado y las piezas que se van abriendo.
 estado: hecho
-actualizado: 2026-12-23
+actualizado: 2026-12-24
 codigo: [src/guia.js, src/pantalla.js, src/style.css, src/etapas.js]
 skills: [ampliar-misiones, mobile-friendly]
 ---
@@ -82,7 +82,7 @@ Tras «¡Vamos!», el grupo deja lo que estaba haciendo y se junta durante dos s
 | | Haced el recorrido hasta la plaza de la Vila | «¡Parad!», las consignas, el reloj de los controles de tiempo y «Volver con tu grupo», si te alejas |
 | La víspera | Pon la mani en marcha | Energía y miedo |
 | | Reparte panfletos en la acera | El botón de repartir panfletos |
-| Papel y cola | Pega dos carteles | Las demás acciones de cada persona, el móvil y los avisos de redes |
+| Papel y cola | Pega dos carteles | Las demás acciones de cada persona en la barra y los avisos de redes |
 | | Pide a tu gente que venga contigo | Con quién viene cada persona y lo que se le pide a su grupo |
 | El compás | Cambia el ritmo de la batucada | «¡Ruido!» |
 | La fila azul | Sube al micro del camión | Los demás gritos: corred y sentaos |
@@ -93,7 +93,7 @@ Lo que se abre sigue abierto en las misiones siguientes. En las misiones fuera d
 
 Todo está en `src/guia.js`. `GUIAS` tiene la frase, el botón y la persona de cada objetivo; puede ser una función si la frase depende de lo que pasa, como cuando la mani está parada. `ABRE` dice en qué objetivo se presenta cada pieza. `guia(s)` y `abierto(s,pieza)` son lo que lee `src/pantalla.js`, que dibuja la flecha y esconde lo cerrado. Las teclas de lo que está cerrado tampoco responden.
 
-El DNI no se cierra nunca: se abre desde la primera mani.
+Lo que se lleva no se cierra nunca: el DNI, el móvil y los demás objetos se usan desde la primera mani. Tampoco el botón «Primera persona». El megáfono abre «Pedir», así que hasta que se enseña responde que hará falta al echar a andar.
 
 Una pieza que no aparece en `ABRE` se ve siempre.
 

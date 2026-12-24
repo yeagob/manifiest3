@@ -61,7 +61,7 @@ export const GUIAS={
 const ABRE={
   gatos:{andar:['objetos','hacer:cacerola'],vamos:['pedir','grito:vamos','mapa'],llegar:['ritmo','volver','consigna','grito:parad']},
   vispera:{vamos:['medidas'],panfletos:['hacer:panfletos']},
-  papel:{cartel:['acciones','movil'],gente:['gente']},
+  papel:{cartel:['acciones','avisos'],gente:['gente']},
   compas:{tambor:['grito:ruido']},
   cordon:{micro:['grito:corred','grito:sentaos']}
 };

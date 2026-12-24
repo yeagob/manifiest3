@@ -2,7 +2,7 @@
 titulo: Controles
 resumen: Cómo se maneja el juego con el dedo, el ratón y el teclado, y qué equivale a qué.
 estado: hecho
-actualizado: 2026-12-23
+actualizado: 2026-12-24
 codigo: [src/control.js, src/sim.js, src/lona.js]
 skills: [mobile-friendly]
 ---
@@ -35,7 +35,7 @@ Se selecciona y se maneja a una sola persona. Todo lo que hace el ratón se pued
 | Interactuar con alguien | Tocarle y elegir «Interactuar» | Clic y «Interactuar» |
 | Hacer algo con una [cosa de la calle](cosas-de-la-calle.md) | Tocarla, o tocar su marca, y elegir | Igual, con clic |
 | [Usar](cosas-de-la-calle.md#usar-lo-que-se-lleva) lo que se lleva | Tocar el objeto en la tarjeta y, si hace falta, elegir dónde | Igual, con clic |
-| Mirar en [primera persona](primera-persona.md) | Tocar a quien se maneja y elegir «Primera persona» | Igual |
+| Mirar en [primera persona](primera-persona.md) | El botón «Primera persona», o tocar a quien se maneja | Igual |
 | [Fijar](pantalla.md#órdenes-a-mano) un botón de abajo | Dejarlo apretado | Su chincheta |
 | Mirar otra parte de la calle | Arrastrar | Arrastrar |
 | Acercar o alejar | Pellizcar | Rueda |

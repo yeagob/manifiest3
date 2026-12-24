@@ -36,11 +36,16 @@ test('de una clave se vuelve siempre a la misma cosa',()=>{
 });
 test('mirar lo que hay cerca no cambia la partida, y nunca marca más de cinco cosas',()=>{for(const l of ['gatos','papel','desalojo','grande']){const {s}=nueva(l),a=JSON.stringify(s);assert(cosasCerca(s).length<=5);assert.equal(JSON.stringify(s),a);}});
 test('todo lo que se puede llevar y no es personal tiene un uso',()=>{for(const k of Object.keys(OBJETOS))if(!['dni','movil'].includes(k))assert(USOS[k],k);});
-test('en la primera mani la cacerola se usa y el resto espera su turno',()=>{const s=newGame('gatos',null,3);assert(puedeUsar(s,'cacerola'));assert(!puedeUsar(s,'spray'));});
 test('en el desalojo no se pide avanzar ni se dibuja una ruta hacia delante',()=>{
   const {s}=nueva('desalojo','eli'),m=rutaDibujada(s,320,200,true,60);assert.equal(orden(s,'vamos'),null);assert(m.includes('VUESTRA PUERTA')&&!m.includes('FINAL')&&!m.includes('class="acordada"'));assert(rutaDibujada(nueva('papel').s,320,200,true,60).includes('FINAL'));
 });
 test('las pintadas del suelo y los carteles de un contenedor los encuentra quien viene después',()=>{
   const doc=maniDe('c-barrioentero'),r=limpiarResultado({final:{kind:'mision'},marcas:[['suelo',30,3,2],['cartel',1,1,1,0],['cartel',9,1,1,99],['tiza',3,3,1,0]]},doc,'acera');assert.deepEqual(r.marcas,[['suelo',30,3,2],['cartel',1,1,1,0],['cartel',9,1,1],['tiza',3,3,1]]);
   const s=empezarParte({doc,equipo:'cuidados',semilla:5,huellas:[{equipo:'acera',resultado:r}]});assert.equal(s.marks.length,4);assert.equal(s.marks[1].o,0);assert.equal(s.marks[1].x,s.objects[0].x);
+});
+test('en las primeras manis se abre todo lo que se lleva y los contenedores responden',()=>{
+  for(const l of ['gatos','vispera']){
+    const s=newGame(l,null,5);s.ev=null;s.stage=0;for(const id of [s.ctrl,'monica'])for(const k of get(s,id).items)assert(['dni','movil'].includes(k)||puedeUsar(s,k,get(s,id)),l+' '+id+' '+k);
+    const q=cosa(s,'contenedor');assert(sirve(s,q));assert.match(opciones(s,q).sub,/tranquila/);assert.equal(cosasCerca(s).length,0);
+  }
 });

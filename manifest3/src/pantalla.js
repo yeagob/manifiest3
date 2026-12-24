@@ -19,7 +19,7 @@ import {sanear,fijar,anotar,orden,propias,barra,DE_VOZ,DE_GRUPO,HUECOS} from './
 import {cara,icono} from './ficha.js';
 import {leer as leerRedes,redes,cuenta,llevaMovil} from './redes.js';
 const $=q=>document.querySelector(q);
-const PIEZAS=['mapa','ritmo','objetos','medidas','gente','volver'],CIERRA={mapa:'mapa',saltar:'mapa',pedir:'pedir',gente:'gente',volver:'volver',movil:'movil'};
+const PIEZAS=['mapa','ritmo','objetos','medidas','gente','volver'],CIERRA={mapa:'mapa',saltar:'mapa',pedir:'pedir',gente:'gente',volver:'volver'};
 const PARADAS=new Set(['ans','dejar','dar','soltar','ir','cosa','relevo','usar','atender','llamar','accion','compartir','hablar','coger','hacer','pedir','grito','gente','volver']);
 const ICONO={reloj:'<svg class="trazo" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 6.5V12l4 2.5"/></svg>',pausa:'<svg viewBox="0 0 24 24"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>',sigue:'<svg viewBox="0 0 24 24"><path d="M6 3l14 9-14 9z"/></svg>'};
 const APRETAR=450;
@@ -57,9 +57,9 @@ export function makePantalla({scene,estado,hacer,v,menu=()=>{},sonar=()=>{},cama
     const s=estado(),p=lead(s),u=USOS[k];ojos?.cierra();pedir=false;cosa=null;elegida='';if(usando===k){usando='';return;}usando='';
     if(!p?.items.includes(k))return;if(!u||!puedeUsar(s,k)){abrir(ficha(s,p.id,k),'ficha');return;}if(modal)cerrar();
     if(!able(p)){avisa('Ahora no puede.');return;}if(k==='camara'){accion('hacer:foto');return;}
-    if(u.pedir){pedir=true;avisa('Elige qué pedir. Con el megáfono se oye el doble de lejos.');return;}
+    if(u.pedir){if(!abierto(s,'pedir')){avisa('Te hará falta en cuanto la mani eche a andar.');return;}pedir=true;avisa('Elige qué pedir. Con el megáfono se oye el doble de lejos.');return;}
     if(u.en){if(dianas(s,k).length)usando=k;else avisa(sinDianas(s,k));return;}
-    if(u.acera){const q=enLaAcera(s);if(!q){avisa('No queda nadie mirando en la acera.');return;}v.mira=null;const cerca=()=>Math.hypot(q.x-lead(estado()).x,q.y-lead(estado()).y)<2.6;control.irCosa({x:q.x+(p.x<q.x?-1:1),y:Math.max(.8,q.y+.5)},cerca,()=>{accion('hacer:'+u.ids[0]);});return;}
+    if(u.acera){const q=enLaAcera(s);if(!q){avisa('No queda nadie mirando en la acera.');return;}v.mira=null;const va=()=>{const s=estado(),a=lead(s),q=enLaAcera(s);return q&&a?{x:q.x+(a.x<q.x?-1:1),y:Math.max(.8,q.y+.5),d:Math.hypot(q.x-a.x,q.y-a.y)}:null;};control.irCosa(va(),()=>(va()?.d??99)<2.6,()=>{accion('hacer:'+u.ids[0]);},va);return;}
     if(hacer('accion',u.ids[0])!==false)usada('hacer:'+u.ids[0]);else if(p.act)avisa('Termina antes lo que estás haciendo.');
   }
   function elegir(id){usando='';cosa=null;elegida=elegida===id?'':id;pintar();}
@@ -193,7 +193,7 @@ export function makePantalla({scene,estado,hacer,v,menu=()=>{},sonar=()=>{},cama
     if(usando&&!p.items.includes(usando))usando='';marcar(s);
     const l=s.log[0],corto=l&&s.time-l.t<7&&!l.text.startsWith('[Obj')&&!recado?l:recado&&{kind:'',text:recado.text};
     poner('#aviso',corto?'<p class="'+corto.kind+'">'+esc(corto.text.replace(/^\[(.+?)\] /,'$1: '))+'</p>':'');
-    const post=redes(s).posts[0],suyo=post&&abierto(s,'movil')&&s.time-post.t<8&&post.t>leidoHasta&&post.by!==p.id&&llevaMovil(s)&&cuenta(post.by).id;
+    const post=redes(s).posts[0],suyo=post&&abierto(s,'avisos')&&s.time-post.t<8&&post.t>leidoHasta&&post.by!==p.id&&llevaMovil(s)&&cuenta(post.by).id;
     poner('#noticia',suyo?'<button data-a="movil:'+(post.red||'redes')+'"><img src="'+cara(suyo)+'" alt=""><span><b>'+esc(cuenta(post.by).name)+(post.foto?' ha subido una foto':'')+'</b><small>'+esc(post.text)+'</small></span></button>':'');
     document.body.classList.toggle('separada',separada(s));poner('#yo',mini(s,usando)+(separada(s)?'<button class="volver" data-a="volver">Volver con tu grupo</button>':''));
     document.body.classList.toggle('quieta',quieta);if(quieta)poner('#acciones','<p class="parado">En pausa. Mira a quien quieras</p><button class="main'+(freno>0?' ya':'')+'" data-a="quieta">Seguir<kbd>P</kbd></button>');else poner('#acciones',botones(s));

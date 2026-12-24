@@ -17,7 +17,7 @@ test('del contenedor se elige qué hacer igual de cerca que de lejos',()=>{
   p.y=o.y;for(const d of [20,1]){p.x=o.x-d;assert(sirve(s,q));const l=opciones(s,q).ops.map(a=>a.id);assert(l.includes('rebuscar')&&l.includes('arrastrar'),l.join());}assert(!ks(barra(s,[],[])).includes('hacer:rebuscar'));
   p.empuja=s.objects.indexOf(o)+1;o.por=p.id;assert(ks(barra(s,['vamos','parad','ruido','sentaos'],[])).includes('hacer:arrastrar'));
 });
-test('en una mani tranquila los contenedores son decorado',()=>{const s=newGame('gatos',null,3),o=s.objects.find(o=>o.k==='contenedor');assert(o&&!sirve(s,{k:'objeto',o}));});
+test('en una mani tranquila los contenedores no ofrecen nada y lo dicen',()=>{const s=newGame('gatos',null,3),o=s.objects.find(o=>o.k==='contenedor');assert(sirve(s,{k:'objeto',o}));const l=opciones(s,{k:'objeto',o});assert(!l.ops.length&&l.sub);});
 test('en un desalojo, sacar a quien tiene miedo y el banco salen aunque la barra esté llena',()=>{
   const s=newGame('desalojo',null,3),p=lead(s),q=s.people.find(q=>q.role==='mani'&&!q.kid&&q!==p),l=s.locales.find(l=>l.tipo==='banco'),llena=usa('vamos','parad','ruido','sentaos');s.stage=1;s.tension=70;
   q.doubt=40;p.x=q.x-.5;p.y=q.y;assert(ks(barra(s,[],llena)).includes('hacer:sacar'));

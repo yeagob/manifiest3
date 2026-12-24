@@ -5,7 +5,6 @@ import {OBJETOS} from './objetos.js';
 import {LEVELS} from './levels.js';
 import {accion} from './acciones.js';
 import {nombreLocal} from './locales.js';
-import {permitida} from './fijadas.js';
 export const A_LA_VISTA=14;
 export const MARCADAS=5;
 const EN_PARED=['cartel','pintada'],AYUDA=26,ALTURA=.8;
@@ -53,7 +52,7 @@ export function evaluar(s,p,q,id){
     if(!recogible(q.k==='suelto'?{...s,suelo:[q.o],objects:[]}:{...s,suelo:[],objects:[q.o]},c))return {si:false,no:motivo(s,p,q,id)};return {si:true,no:''};
   }
   if(q.k==='agente'&&id==='flor')Object.assign(c,{x:q.o.x,y:q.o.y});
-  const a=accion(id);if(!permitida(s,p,id))return {si:false,no:''};if(!a.who(s,c))return {si:false,no:motivo(s,p,q,id)};
+  const a=accion(id);if(!a.who(s,c))return {si:false,no:motivo(s,p,q,id)};
   const no=a.can?.(s,c)||'';return {si:!no,no};
 }
 export const listo=(s,q,id)=>{
@@ -69,10 +68,11 @@ export function opciones(s,q){
   for(const id of listaDe(q)){
     const e=evaluar(s,p,q,id);if(e.si){ops.push({id,a:'cosa:'+c+'|'+id,name:verbo(q,id)});continue;}
     if(id==='pintada'&&ops.some(w=>w.id==='mural'))continue;
-    const r=amigas.find(r=>evaluar(s,r,q,id).si);if(r)otras.push({id,con:r.id,a:'relevo:'+r.id+'|'+c+'|'+id,name:verbo(q,id)+' con '+r.name});else if(e.no)no.push(e.no);
+    const r=amigas.find(r=>evaluar(s,r,q,id).si);if(r)otras.push({id,con:r.id,a:'relevo:'+r.id+'|'+c+'|'+id,name:verbo(q,id)+' con '+r.name});else if(e.no&&!(id==='barricada'&&LEVELS[s.level].calma))no.push(e.no);
   }
   const name=q.k==='objeto'?o.k==='escombros'?'Escombros':MUEBLES[o.k]?.name||'':q.k==='suelto'?OBJETOS[o.k].name:q.k==='local'?nombreLocal(o):q.k==='muro'?'Muro libre':q.k==='agente'?'Policía':q.k==='calzada'?'El suelo':'Fachada';
-  return {name,sub:no[0]?no[0]+'.':'',ops:[...ops,...otras]};
+  const tranquila=q.k==='objeto'&&LEVELS[s.level].calma&&!ops.length&&!otras.length&&!no.length;
+  return {name,sub:tranquila?'Hoy la mani es tranquila: se queda donde está.':no[0]?no[0]+'.':'',ops:[...ops,...otras]};
 }
 export function sirve(s,q){
   const p=lead(s);if(!p||!able(p)||!q)return false;const o=q.o;
