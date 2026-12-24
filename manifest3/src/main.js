@@ -57,6 +57,7 @@ function asamblea(id,indice=0,refuerzo=0){
   const para=ORDEN[ORDEN.indexOf(id)+1];P.parar();P.cerrar();modo='asamblea';
   abrirAsamblea({id,indice,refuerzo,base:personasDe(para),calma:()=>opt.calm,sonar:(k,d)=>sonido.suena(k,d),guardar:(escena,n)=>store.set('auto',{asamblea:id,escena,refuerzo:n}),alSalir:n=>{store.set('auto',null);store.set('carry',{...store.get('carry'),refuerzo:{para,n}});mision(para);}});
 }
+function final(id){P.parar();P.cerrar();modo='asamblea';abrirAsamblea({id,calma:()=>opt.calm,sonar:(k,d)=>sonido.suena(k,d),alSalir:inicio});}
 function contar(){P.abrir('<p class="quote">'+U.INTRO[intro]+'</p><div class="choices row">'+boton('introNext','Seguir')+boton('introSkip','Saltar','','alt')+'</div>','intro');}
 function editor(ini=null){P.parar();P.cerrar();modo='editor';abrirEditor({sonido,inicio:ini,cerrar:inicio,publicar:acompanada?publicar:null,describir:pedirSitio,puedeDescribir:hayDescriptor,escena,lienzo:$('#stage'),jugar:(doc,equipo,ctx=null)=>jugar(empezarDoc(doc,equipo,ctx?.carry||null,semilla()),{doc,equipo,ctx})});}
 const parte=r=>jugar(empezarParte(r),r);
@@ -83,6 +84,7 @@ function menu(a){
     case 'archive':P.abrir(U.archive(store.get('best',[])),'archive');break;
     case 'credits':P.abrir(U.credits(),'credits');break;
     case 'asamblea':P.abrir(U.asamblea(s),'asamblea','wide');break;
+    case 'final':final(s.level);break;
     case 'editor':editor();break;
     case 'compania':compania();break;
     case 'sala':regresar();break;

@@ -15,8 +15,8 @@ const DICE={
 };
 const MOTIVO={
   trabajo:['Hoy no he ido a trabajar. He venido a que mañana haya trabajo.','Llevo años fichando a mi hora. Hoy ficho aquí.','Si cierran la imprenta, luego viene el taller de al lado.','A mi lado va gente con la que nunca había hablado en el turno.','Me duelen los pies como cualquier lunes. Hoy me da igual.'],
-  barrio:['Este es mi barrio y pienso seguir viviendo en él.','He contado los carteles de «Se vende» de mi calle. Son once.','La panadera ha cerrado un rato para venir. Eso es un barrio.','Me han saludado desde un balcón. No sé quién era. He saludado.','Aquí aprendí a montar en bici. No pienso irme.'],
-  gente:['He venido con mi gente. Y he encontrado a más.','Venía a acompañar y ya no me quiero ir.','Alguien me ha dado agua sin preguntarme nada.','He dicho que me quedaba un ratito. Eso fue hace un rato largo.','Si te lo estás pensando, vente. Yo también me lo pensé.']
+  barrio:['Este es mi barrio y pienso seguir viviendo en él.','Los viernes hay baile en la imprenta. Quiero que lo siga habiendo.','La panadera ha cerrado un rato para venir. Eso es un barrio.','Me han saludado desde un balcón. No sé quién era. He saludado.','Aquí aprendí a montar en bici. No pienso irme.'],
+  gente:['He venido con mi gente. Y he encontrado a más.','Venía a acompañar y ya no me quiero ir.','Alguien me ha dado agua sin preguntarme nada.','Mi madre aprendió a leer en la imprenta. Hoy he venido por ella.','Si te lo estás pensando, vente. Yo también me lo pensé.']
 };
 export const AQUI='Estamos aquí ahora mismo. Baja, que se te oiga.';
 const propia=(s,p)=>{const l=MOTIVO[who(p.id).motive]||MOTIVO.gente;return l[(suma(p.id)+redes(s).n)%l.length];};
@@ -26,15 +26,15 @@ export function frases(s,p,f=null){
 }
 export const CUENTAS={
   portal9:{name:'Carmen, portal 9',user:'@portal9',red:'corrillo',color:'#8a4a56'},radio:{name:'Radio San Telmo',user:'@radiosantelmo',red:'revuelo',color:'#2d5b80'},insti:{name:'Insti San Telmo',user:'@instisantelmo',red:'postal',color:'#8a9f4a'},
-  mercado:{name:'Mercado de San Telmo',user:'@mercadosantelmo',red:'corrillo',color:'#7d8b4d'},linea7:{name:'La línea 7 vive',user:'@lalinea7vive',red:'revuelo',color:'#46647d'},orden:{name:'Vecino tranquilo',user:'@vecinotranquilo',red:'corrillo',color:'#54585a'},solaria:{name:'Solaria Inversiones',user:'@solaria',red:'postal',color:'#5f7f8a'}
+  mercado:{name:'Mercado de San Telmo',user:'@mercadosantelmo',red:'corrillo',color:'#7d8b4d'},linea7:{name:'La línea 7 vive',user:'@lalinea7vive',red:'revuelo',color:'#46647d'},orden:{name:'Vecino tranquilo',user:'@vecinotranquilo',red:'corrillo',color:'#54585a'},solaria:{name:'Solaria Inversiones',user:'@solaria',red:'postal',color:'#5f7f8a'},ladrillo:{name:'Banco Ladrillo',user:'@bancoladrillo',red:'postal',color:'#8a5a34'}
 };
 export const ECOS={
   sumar:[['mercado','He cerrado el puesto un rato. Bajo.'],['linea7','Otra persona que baja del autobús y se queda.']],
   consigna:[['portal9','Se oye desde mi cocina. Ya me la sé.'],['insti','En el recreo la estamos cantando también.']],
-  unisono:[['radio','Hemos abierto el micro a la ventana. Es una sola voz.']],
+  unisono:[['radio','Hemos abierto el micro a la ventana. Es una sola voz.'],['portal9','El coro de los miércoles nunca ha sonado así.']],
   bailar:[['portal9','A mi edad y con estas rodillas. Pues he bailado.'],['orden','Eso es una fiesta, no una protesta.']],
   teatro:[['insti','El alcalde de cartón habla mejor que el de verdad.']],roda:[['mercado','La profe de mi patio, en mitad de la calle.']],gigantes:[['linea7','Hay un gigante mirando por mi ventana. Segundo piso.']],
-  mural:[['mercado','Ese muro llevaba once años gris.'],['solaria','Lamentamos los daños a una fachada en proceso de mejora.']],pintada:[['orden','¿Y quién limpia eso?'],['insti','La letra es buena, hay que decirlo.']],cartel:[['mercado','El mercado ha amanecido empapelado.']],
+  mural:[['mercado','Ese muro llevaba once años gris.'],['solaria','Lamentamos los daños a una fachada en proceso de mejora.']],pintada:[['orden','¿Y quién limpia eso?'],['insti','La letra es buena, hay que decirlo.']],cartel:[['mercado','El mercado ha amanecido empapelado.'],['ladrillo','La vida cultural del barrio nos importa. Por eso la trasladamos.']],
   pitada:[['linea7','He pitado yo también. Que me abran otro parte.']],trafico:[['orden','Llevo media hora parado.'],['linea7','Llevamos un año sin autobús y nadie pitaba.']],
   sentada:[['radio','La calle entera se ha sentado. Lo contamos en directo.']],flor:[['portal9','Yo vendía esas flores. Pues mira dónde han acabado.']],
   fuego:[['orden','Lo sabía. Lo dije.'],['mercado','Así no. Ahí trabaja gente.']],barricada:[['solaria','Pedimos a las autoridades que garanticen la normalidad.']],rescate:[['insti','Lo han rodeado sin tocar a nadie. Lo he visto.']],cuidar:[['portal9','Se ha caído alguien y han parado diez. Así, sí.']],discurso:[['radio','Ese discurso lo ponemos mañana a primera hora.']],
