@@ -91,7 +91,6 @@ Cada partida apunta el idioma en el que se guardó. Al abrirla en otro, `traslad
 | Contenedor | Skip |
 | La imprenta no se cierra | The press stays open |
 | La sala | The back room |
-| Taller de la memoria | Memory workshop |
 | Peto | Steward's bib |
 | Batucada | Drum band |
 | Camión | Lorry |

@@ -54,7 +54,7 @@ Una palabra por concepto, igual en los documentos, en la pantalla y en las conve
 
 | Palabra | Significa | En el código |
 |---|---|---|
-| La sala | La parte de atrás de la imprenta, donde el barrio aprende, canta, baila y toma café | `sala`, en `lugares.js` |
+| La sala | La parte de atrás de la imprenta, con los talleres, los ensayos y el baile | `sala`, en `lugares.js` |
 | Ambiente | El ánimo de la mani | `ambient` |
 | Conciencia local | Cuánto apoya el barrio | `local` |
 | Repercusión | Cuánto se habla de la mani fuera | `media` |

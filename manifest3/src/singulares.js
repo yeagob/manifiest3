@@ -15,7 +15,7 @@ export function imprenta(th,venta=true){
     letras(g,tr('IMPRENTA SAN TELMO'),24,H-3.35*PX,W-48,44,[CREAM,GOLD,CREAM,RED,INK],19);yield;
     cut(g,rect(W*.05,H-2.85*PX,W*.42,2.85*PX+6,2),shade(col,-.55),{seed:8,print:papel('tabla'),printScale:.6});cut(g,rect(W*.08,H-2.6*PX,W*.36,1.7*PX,1),mix(tint,'#7f9796',.35),{seed:9,dots:.2,shadow:1});
     for(let i=0;i<4;i++)cut(g,rect(W*.1+i*68,H-1.5*PX-(i%2)*10,54,40+(i%2)*10,2),CREAM,{seed:i+20,shadow:2,text:.55,textScale:.4});
-    cut(g,rect(W*.56,H-2.85*PX,W*.36,2.85*PX+6,1),'#6d5a50',{seed:10,print:papel('chapa'),printScale:.5});yield;if(venta){label(g,tr('EN VENTA'),W*.74,H-1.9*PX,184,44,{color:RED,ink:CREAM,rot:-.07});label(g,tr('BANCO LADRILLO'),W*.74,H-1.3*PX,150,26,{color:CREAM,rot:-.04});}label(g,tr('CENTRO CULTURAL'),W*.27,H-2.3*PX,196,34,{color:GOLD,rot:.03});label(g,tr('CAFÉ A LAS CINCO'),W*.27,H-1.72*PX,160,28,{color:CREAM,rot:-.04});capas(g,W*.58,H-88,W*.32,82,5);
+    cut(g,rect(W*.56,H-2.85*PX,W*.36,2.85*PX+6,1),'#6d5a50',{seed:10,print:papel('chapa'),printScale:.5});yield;if(venta){label(g,tr('EN VENTA'),W*.74,H-2.1*PX,184,44,{color:RED,ink:CREAM,rot:-.07});label(g,tr('PRONTO, UN BANCO'),W*.74,H-1.5*PX,150,26,{color:CREAM,rot:-.04});}label(g,tr('CENTRO CULTURAL'),W*.27,H-2.3*PX,196,34,{color:GOLD,rot:.03});label(g,tr('HOY, CONCIERTO'),W*.27,H-1.72*PX,160,28,{color:CREAM,rot:-.04});capas(g,W*.58,H-88,W*.32,82,5);
   },{color:col,papel:'tipos'});
 }
 export function ministerio(){

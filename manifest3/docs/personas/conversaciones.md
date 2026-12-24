@@ -93,7 +93,7 @@ Las obras se nombran pocas veces y siempre como resumen de quien habla, nunca co
 
 También hay información real: la huelga minera asturiana de 1962 la cuenta Francisco, el artículo 21 de la Constitución lo explica Nadia, y los derechos de una persona detenida, Noa.
 
-Quien va a la sala de [la imprenta](../historia/la-imprenta.md) lo cuenta primero, con las conversaciones `sala-…` de `src/charlas-imprenta.js`. Al agotarlas sale su conversación de siempre. Adela, que solo habla de eso, tiene ahí la suya.
+Quien va a los talleres de [la imprenta](../historia/la-imprenta.md) lo cuenta primero, con las conversaciones `sala-…` de `src/charlas-imprenta.js`. Al agotarlas sale su conversación de siempre.
 
 ## Cómo se usa desde otra parte
 

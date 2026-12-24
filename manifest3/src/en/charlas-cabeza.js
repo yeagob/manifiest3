@@ -142,7 +142,6 @@ export const EN={
   'Ellos también tienen veinte años.':'They’re twenty years old too.',
   'Baja la voz.':'He lowers his voice.',
   'Vale. Es raro: tengo miedo y a la vez hacía mucho que no me sentía tan despierto. Como si hasta hoy hubiera estado en modo avión.':'OK. It’s strange: I’m scared, and at the same time I haven’t felt so awake in ages. As if I’d been in flight mode until today.',
-  'No lo había pensado. Alguno iría a mi instituto. Nos dijeron a todos que buscáramos algo seguro. A él le dieron un casco y a mí un finiquito.':'I hadn’t thought of that. One of them might have gone to my school. They told us all to find something safe. They gave him a helmet and me a redundancy slip.',
   'He enterrado a tres alcaldes. Este tampoco me va a echar.':'I\'ve buried three mayors. This one isn\'t getting me out either.',
   '¿De qué está hecha esa bandera?':'What’s that flag made of?',
   '¿No te cansas de luchar?':'Don’t you get tired of fighting?',
@@ -186,5 +185,6 @@ export const EN={
   'Si te pierdes hoy, quedamos en la pancarta.':'If you get lost today, we’ll meet at the banner.',
   'Sí. Su hijo va en esta mani, con su delantal. Todavía no se lo he dicho. ¿Cómo se le dice a alguien «tu madre me salvó» entre dos consignas?':'Yes. Her son’s on this march, wearing his apron. I still haven’t told him. How do you tell someone “your mother saved me” between two chants?',
   'Sí. Me dio una mandarina y no me soltó la mano hasta que apareció mi padre. Llevaba un delantal como el tuyo. Igual que el tuyo, de hecho. Luego te cuento una cosa.':'Yes. She gave me a mandarin and didn’t let go of my hand until my dad turned up. She wore an apron like yours. Just like yours, in fact. I’ll tell you something later.',
-  'Hecho. Es curioso: perderse entre gente que va a lo suyo da pánico. Perderse entre gente que va contigo casi es otra palabra.':'Deal. It’s funny: getting lost among people who are minding their own business is terrifying. Getting lost among people who are with you is almost another word.'
+  'Hecho. Es curioso: perderse entre gente que va a lo suyo da pánico. Perderse entre gente que va contigo casi es otra palabra.':'Deal. It’s funny: getting lost among people who are minding their own business is terrifying. Getting lost among people who are with you is almost another word.',
+  'No lo había pensado. Alguno iría a mi instituto. Nos dijeron a todos que buscáramos algo seguro. A él le dieron un casco y a mí las uñas azules.':'I hadn’t thought of that. One of them might have gone to my school. They told us all to find something secure. He got a helmet and I got blue fingernails.'
 };

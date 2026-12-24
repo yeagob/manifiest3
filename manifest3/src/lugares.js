@@ -40,9 +40,9 @@ function piano(g,x,y){
 function sala(g,noche){
   muro(g,'empapelado','#cf9f62');piso(g,'tabla','#8f6d4c');cut(g,rect(-20,SUELO-120,ANCHO+40,122,2),'#8a5a40',{seed:80,shadow:4,print:papel('tabla'),printScale:.5});
   cut(g,rect(40,150,290,250,2),'#5a4436',{seed:85,shadow:6});for(let i=0;i<4;i++)cut(g,rect(54+i%2*136,164+Math.floor(i/2)*114,126,104,1),noche?'#2f3150':'#e9c886',{seed:i+86,shadow:1,dots:.2});
-  label(g,tr('AQUÍ NO SE PREGUNTA'),510,196,300,40,{color:RED,ink:CREAM,rot:-.02});label(g,tr('CUÁNTO TIENES'),510,240,226,38,{color:RED,ink:CREAM,rot:.015});
+  label(g,tr('PASA Y APRENDE ALGO'),510,196,300,40,{color:RED,ink:CREAM,rot:-.02});label(g,tr('O ENSÉÑALO'),510,240,226,38,{color:RED,ink:CREAM,rot:.015});
   cut(g,rect(700,150,540,280,2),CREAM,{seed:91,shadow:6,print:papel('kraft'),printScale:.6,printA:.5});
-  [[tr('LUNES'),tr('LETRAS'),RED],[tr('MARTES'),tr('COSTURA'),GOLD],[tr('MIÉRCOLES'),tr('CORO'),BLUE],[tr('JUEVES'),tr('MEMORIA'),'#7d8b4d'],[tr('VIERNES'),tr('BAILE'),'#8a4a56']].forEach(([d,q,c],i)=>{label(g,d,816,184+i*53,184,38,{color:c,ink:c===GOLD?INK:CREAM,rot:(i%2?1:-1)*.015});label(g,q,1070,184+i*53,250,38,{color:'#fff6dc',rot:(i%2?-1:1)*.012});});
+  [[tr('LUNES'),tr('TEATRO'),RED],[tr('MARTES'),tr('PINTURA'),GOLD],[tr('MIÉRCOLES'),tr('MÚSICA'),BLUE],[tr('JUEVES'),tr('GRABADO'),'#7d8b4d'],[tr('VIERNES'),tr('BAILE'),'#8a4a56']].forEach(([d,q,c],i)=>{label(g,d,816,184+i*53,184,38,{color:c,ink:c===GOLD?INK:CREAM,rot:(i%2?1:-1)*.015});label(g,q,1070,184+i*53,250,38,{color:'#fff6dc',rot:(i%2?-1:1)*.012});});
   g.strokeStyle=INK;g.lineWidth=3;g.beginPath();g.moveTo(-10,40);g.quadraticCurveTo(800,140,ANCHO+10,34);g.stroke();for(let i=0;i<20;i++){const x=30+i*80,u=(x+10)/(ANCHO+20),y=40*(1-u)**2+280*u*(1-u)+34*u*u;cut(g,[[x-22,y],[x+22,y],[x,y+44]],[RED,GOLD,BLUE,'#7d8b4d',CREAM][i%5],{seed:i+100,shadow:2,text:i%5===4?.4:0,textScale:.3});}
   piano(g,70,SUELO+14);estante(g,1300,250,270,31,9);estante(g,1300,366,270,37,14);
   cut(g,rect(1290,SUELO-150,300,18,2),'#6d4a34',{seed:120,shadow:5});for(const x of [1306,1560])cut(g,rect(x,SUELO-134,14,140,1),'#5a3c2a',{seed:x,shadow:2});

@@ -39,11 +39,8 @@ export const EN={
   'Esta vez ha venido alguien más.':'This time someone else has come.',
   'Papel y cola':'Paper and paste',
   'La cuadrilla de Manuel':'Manuel\'s crew',
-  'Que el mercado sepa qué se pierde si el banco vende la imprenta.':'Let the market know what is lost if the bank sells the print shop.',
-  'El día del cierre, por la mañana':'Closing day, in the morning',
   'El compás':'The beat',
   'Que toda la mani diga lo mismo de la imprenta.':'Get the whole march saying the same thing about the print shop.',
-  'El día del cierre, a mediodía':'Closing day, at midday',
   'La lección de hoy':'Today\'s lesson',
   'Maestras y maestros de San Telmo':'Teachers of San Telmo',
   'Hoy la clase se da en la calle.':'Today class is held in the street.',
@@ -63,8 +60,6 @@ export const EN={
   'Bloque tapado':'Masked bloc',
   'Proteger la cola y descubrir quién no es quien dice.':'Protect the tail and find out who isn\'t who they say they are.',
   'La fila azul':'The blue line',
-  'El pleno decide hoy si el banco puede vaciar la imprenta. Delante hay una fila de escudos.':'Today the council decides whether the bank can empty the print shop. There\'s a line of shields in the way.',
-  'El día del cierre, por la tarde':'Closing day, in the afternoon',
   'El desalojo':'The eviction',
   'Quienes guardan la puerta':'The ones guarding the door',
   'Vienen a cerrar la imprenta y estáis delante. Aguantar, ir contra el banco o sacar a quien tiene miedo: tú decides.':'They\'re coming to close the print shop and you\'re in the way. Hold out, go for the bank or get frightened people out: you decide.',
@@ -101,5 +96,10 @@ export const EN={
   'LA TINTA MANDA':'INK IS IN CHARGE',
   'AQUÍ VIVO':'I LIVE HERE',
   'NI UN PISO MÁS':'NOT ONE MORE FLAT',
-  '¿Y MI CASA?':'WHAT ABOUT MY HOME?'
+  '¿Y MI CASA?':'WHAT ABOUT MY HOME?',
+  'Que el mercado sepa qué se pierde si un banco compra la imprenta.':'Let the market know what will be lost if a bank buys the print shop.',
+  'El día del pleno, por la mañana':'Council day, in the morning',
+  'El día del pleno, a mediodía':'Council day, at midday',
+  'El día del pleno, por la tarde':'Council day, in the afternoon',
+  'El pleno vota hoy si vende la imprenta al banco. Delante hay una fila de escudos.':'Today the council votes on selling the print shop to the bank. There\'s a line of shields in front.'
 };
