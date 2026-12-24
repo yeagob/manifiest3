@@ -154,5 +154,7 @@ export const EN={
   'En San Telmo hay una imprenta que es mucho más que una imprenta. En la sala de atrás se aprende a leer, se canta, los viernes se baila y a las cinco hay café.':'In San Telmo there\'s a print shop that is much more than a print shop. In the back room people learn to read, they sing, they dance on Fridays, and at five there\'s coffee.',
   'La abrió Remedios, la dueña, con una llave y sin firmar un papel. Ella ya no está, y el edificio es de un banco. Dicen que lo quiere vender.':'Remedios, the owner, opened it with a key and without signing a thing. She\'s gone now, and the building belongs to a bank. They say it wants to sell.',
   'Eli es tipógrafa allí. Los jueves va también su madre, que ya no recuerda cómo se llama su hija. Pero a la imprenta sabe volver.':'Eli is a typographer there. On Thursdays her mother comes too. She no longer remembers her daughter\'s name, but she can still find her way to the print shop.',
-  'Eli ha convocado una marcha. La última vez no vino nadie.':'Eli has called a march. Last time, nobody came.'
+  'Eli ha convocado una marcha. La última vez no vino nadie.':'Eli has called a march. Last time, nobody came.',
+  'Desde el otro lado':'From the other side',
+  'La misma calle, al mando de la policía. Tú decides qué órdenes cumples.':'The same street, in command of the police. You decide which orders you follow.'
 };

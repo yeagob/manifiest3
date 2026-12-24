@@ -59,6 +59,8 @@ Estas están construidas y todavía no tienen sitio en la progresión. Están ab
 | [El desalojo](el-desalojo.md) | Quienes guardan la puerta | Disturbios: cuatro cargas ante la imprenta |
 | Diez mil | Toda la mani | Todo a la vez, con rutas y carga final |
 
+Aparte, en «Desde el otro lado», está «El turno de Ferrer», la tarde de «La fila azul» [al mando de la policía](../../policia/al-mando.md).
+
 ## Cómo se añade una
 
 Los pasos están en la skill [ampliar-misiones](../../../../.claude/skills/ampliar-misiones/SKILL.md). Una misión se define en `LEVELS` y sus objetivos en `MISIONES`. `ORDEN` es la progresión y `APARTE`, las que están para probar.

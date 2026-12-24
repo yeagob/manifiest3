@@ -90,5 +90,6 @@ Las decisiones de Santiago, que van en [Decisiones](../../vision/decisiones.md).
 | [La persona elegida sale abajo](2026-12-24-1354-la-persona-elegida-sale-abajo.md) | Las cuatro barras a media anchura, el cambio de persona desde «Viene con» y el panel de abajo con «Ver» e «Interactuar». | hecho |
 | [Muros libres y lanzar apuntando](2026-12-24-1358-muros-libres-y-lanzar-apuntando.md) | Un muro libre se usa sin llevar nada y las piedras se lanzan viendo la trayectoria | hecho |
 | [La sala de la imprenta y Adela](2026-12-24-1400-la-sala-de-la-imprenta-y-adela.md) | La imprenta pasa a ser el centro cultural del barrio: se dibujan la sala, el cartel de venta y a la madre de Eli. | hecho |
+| [El turno de Ferrer](2026-12-24-1403-el-turno-de-ferrer.md) | Primera versión de la misión en la que se manda a la policía: despliegue, órdenes, portada y vuelta de los agentes. | hecho |
 
 <!-- arbol:fin -->
