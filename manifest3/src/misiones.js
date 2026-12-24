@@ -2,23 +2,24 @@ import {who} from './gente.js';
 import {LEVELS} from './levels.js';
 import {OBJETOS} from './objetos.js';
 import {lead,gap,block,column,able,log,mine,holds,has,dar,isActivist} from './nucleo.js';
+import {tr} from './idioma.js';
 export const NEED={mural:{item:'spray'},musica:{item:'musica'},ovni:{item:'ovni'},discurso:{item:'megafono'},bocina:{item:'bocina'},ruido:{item:'cacerola'},barricada:{tag:'tapado'},fuego:{item:'mechero',fuerte:true},escaparate:{item:'piedra',fuerte:true},incendio:{item:'mechero',fuerte:true},cartel:{item:'cartel'},megafono:{item:'megafono'},pintada:{item:'spray'},panfletos:{item:'panfleto'},pasar:{item:'cartel'},tambor:{item:'tambor'},tiza:{item:'tiza'},foto:{item:'camara'},poema:{item:'poema'},clase:{tag:'docente'},
   roda:{tag:'capoeira'},gigantes:{tag:'gigante'},teatro:{tag:'teatro'},filas:{tag:'orden'},directo:{tag:'directo'},micro:{tag:'camion'},llegan:{tag:'directo'}};
-const RELEVO={docente:'recoge la tiza y sigue la clase',capoeira:'se sabe los pasos. Puede abrir la roda',gigante:'se mete dentro del gigante',teatro:'se pone la careta del alcalde',orden:'se pone un peto',directo:'saca el móvil y sigue el directo',camion:'se queda a cargo del camión',tapado:'se cubre la cara'};
+const RELEVO={docente:n=>tr('{name} recoge la tiza y sigue la clase.',{name:n}),capoeira:n=>tr('{name} se sabe los pasos. Puede abrir la roda.',{name:n}),gigante:n=>tr('{name} se mete dentro del gigante.',{name:n}),teatro:n=>tr('{name} se pone la careta del alcalde.',{name:n}),orden:n=>tr('{name} se pone un peto.',{name:n}),directo:n=>tr('{name} saca el móvil y sigue el directo.',{name:n}),camion:n=>tr('{name} se queda a cargo del camión.',{name:n}),tapado:n=>tr('{name} se cubre la cara.',{name:n})};
 export function relevo(s,n){
   if(!n||s.tick%60)return;const l=s.people.filter(p=>p.role==='mani'&&mine(s,p)&&able(p)),sirve=p=>n.item?holds(p,n.item)&&(!n.fuerte||isActivist(p)):has(p,n.tag);if(!l.length||l.some(sirve))return;
   const a=lead(s),q=l.filter(p=>p!==a&&(!p.kid||n.item==='tiza')).sort((p,r)=>gap(p,a)-gap(r,a))[0]||a;
-  if(n.fuerte)q.activism=Math.max(70,q.activism);if(n.item){dar(q,n.item);log(s,q.name+' llevaba en la mochila: '+OBJETOS[n.item].name.toLowerCase()+'.','goal');}else {q.tag=n.tag;log(s,q.name+' '+RELEVO[n.tag]+'.','goal');}
+  if(n.fuerte)q.activism=Math.max(70,q.activism);if(n.item){dar(q,n.item);log(s,tr('{name} llevaba en la mochila: {name2}.',{name:q.name,name2:OBJETOS[n.item].name.toLowerCase()}),'goal');}else {q.tag=n.tag;log(s,RELEVO[n.tag](q.name),'goal');}
 }
 export const S=(id,text,done,prog,enter,guide)=>({id,text,done,prog,enter,guide,need:NEED[id]});
 export const H=(k,n,text,guide,enter)=>S(k,text,s=>(s.deeds[k]||0)>=n,s=>(s.deeds[k]||0)/n,enter,guide);
 const focus=s=>s.people.filter(p=>LEVELS[s.level].foco.includes(p.b)&&able(p)&&p.id!==s.ctrl);
-export function duda(s,p,t=90){p.doubt=t;p.doubtWhy=who(p.id).fear;p.pose='';p.raised=false;s.speech.push({id:p.id,text:who(p.id).fearText,t:9});log(s,p.name+' duda. Acércate y escucha.','bad');}
+export function duda(s,p,t=90){p.doubt=t;p.doubtWhy=who(p.id).fear;p.pose='';p.raised=false;s.speech.push({id:p.id,text:who(p.id).fearText,t:9});log(s,tr('{name} duda. Acércate y escucha.',{name:p.name}),'bad');}
 const cerca=(s,f)=>focus(s).filter(f).sort((a,b)=>gap(a,lead(s))-gap(b,lead(s)))[0];
-export const MISIONES={
+export const MISIONES=tr({
   papel:[
-    H('cartel',2,'Pega dos carteles','Camina hasta la fachada y pega los carteles. Llevas unos cuantos y se gastan.'),
-    H('pasar',1,'Pasa un objeto a alguien de tu gente','Abre tu ficha, elige un objeto y dáselo a quien tengas al lado.'),
+    H('cartel',2,'Pega dos carteles','Pulsa los carteles en tu tarjeta y elige dónde. Llevas unos cuantos y se gastan.'),
+    H('pasar',1,'Pasa un objeto a alguien de tu gente','Arrástralo desde tu tarjeta hasta quien tengas al lado.'),
     S('pintada','Haced una pintada o un mural',s=>s.deeds.pintada||s.deeds.mural,null,null,'Quien lleve el espray, junto a la pared.'),
     S('gente','Pide a tu gente que venga contigo',s=>s.deeds.gente)
   ],
@@ -44,8 +45,8 @@ export const MISIONES={
   cuidar:[
     H('tiza',2,'Que las criaturas pinten el suelo','Camina como alguien pequeño con tizas.'),
     H('calmar',1,'Escucha a quien duda','Ve con quien lleva la señal roja y busca la frase que calma ese miedo.',s=>{const p=cerca(s,p=>!p.kid&&gap(p,lead(s))>2&&gap(p,lead(s))<9)||focus(s)[0];if(p)duda(s,p);}),
-    H('cuidar',1,'Alguien ha tropezado. Ayuda','Teo y la gente de cuidados están en la cola, pero puede ayudar cualquiera.',s=>{const p=cerca(s,p=>!p.kid&&!p.doubt&&gap(p,lead(s))>2.5&&gap(p,lead(s))<10)||focus(s)[1];if(p){p.hurt=true;p.pose='';p.ord='sola';log(s,p.name+' ha tropezado con un bordillo.','bad');}}),
-    H('filas',1,'La cola se queda atrás. Cierra filas','Salta a la cola desde el mapa. Quien lleva peto puede avisar a los bloques.',s=>{const c=block(s,'cola');c.st='para';c.hueco=true;log(s,'La cola se ha parado. Se está abriendo un hueco.','bad');}),
+    H('cuidar',1,'Alguien ha tropezado. Ayuda','Teo y la gente de cuidados están en la cola, pero puede ayudar cualquiera.',s=>{const p=cerca(s,p=>!p.kid&&!p.doubt&&gap(p,lead(s))>2.5&&gap(p,lead(s))<10)||focus(s)[1];if(p){p.hurt=true;p.pose='';p.ord='sola';log(s,tr('{name} ha tropezado con un bordillo.',{name:p.name}),'bad');}}),
+    H('filas',1,'La cola se queda atrás. Cierra filas','Salta a la cola desde el mapa. Quien lleva peto puede avisar a los bloques.',s=>{const c=block(s,'cola');c.st='para';c.hueco=true;log(s,tr('La cola se ha parado. Se está abriendo un hueco.'),'bad');}),
     S('juntas','Que la cola alcance al resto',s=>{const l=column(s),i=l.findIndex(b=>b.kind==='cola');return l[i-1].x-l[i-1].len-l[i].x<2;},s=>0,null,'Grita «¡Vamos!» desde la cola si hace falta.')
   ],
   directo:[
@@ -71,4 +72,4 @@ export const MISIONES={
     S('cordon','Consigue que el cordón se abra',s=>s.open,s=>s.sitT/8,null,'Habla con la capitana, busca una flor, sentaos o juntad a seis activistas.'),
     S('entrar','Que el sindicato entre en la plaza',s=>block(s,'sindicato').x>LEVELS.cordon.plaza.x,s=>0,null,'Grita «¡Vamos!» si tu bloque se ha quedado parado.')
   ]
-};
+});

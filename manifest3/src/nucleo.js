@@ -2,6 +2,7 @@ import {FEARS} from './cast.js';
 import {who,defOf,KINDS,LEMAS,PANDA} from './gente.js';
 import {LEVELS} from './levels.js';
 import {OBJETOS} from './objetos.js';
+import {tr} from './idioma.js';
 export const DT=1/30;
 export const VERSION=11;
 export const Y0=.75;
@@ -26,12 +27,14 @@ export const mid=b=>b.x-b.len/2;
 export const free=p=>p.role==='mani'&&!p.held&&!p.hurt;
 export const able=p=>free(p)&&!p.doubt;
 export const isActivist=p=>p.activism>=70;
+export const enFachada=m=>m.k!=='tiza'&&m.k!=='suelo'&&m.o===undefined;
+export const elegido=(s,p)=>p.en?.[0]==='o'?s.objects[+p.en.slice(1)]:null;
 export const holds=(p,k)=>p.items.includes(k);
 export const has=(p,t)=>who(p.id).tags.includes(t)||p.tag===t;
 export const deMision=(s,p)=>{const f=LEVELS[s.level].foco;return !f||f.includes(p.b);};
 export const mine=(s,p)=>{const a=lead(s);return !!a&&p.role==='mani'&&(p.id===a.id||grupo(a).includes(p.id));};
 export const queda=(p,k)=>OBJETOS[k].uses?p.cant[k]??OBJETOS[k].uses:0;
-export function gastar(s,p,k){if(!OBJETOS[k].uses)return;const n=queda(p,k)-1;p.cant[k]=n;if(n<=0){delete p.cant[k];p.items=p.items.filter(i=>i!==k);if(OBJETOS[k].uses>1)log(s,'A '+p.name+' se le ha acabado: '+OBJETOS[k].name.toLowerCase()+'.','');}}
+export function gastar(s,p,k){if(!OBJETOS[k].uses)return;const n=queda(p,k)-1;p.cant[k]=n;if(n<=0){delete p.cant[k];p.items=p.items.filter(i=>i!==k);if(OBJETOS[k].uses>1)log(s,tr('A {name} se le ha acabado: {objeto}.',{name:p.name,objeto:OBJETOS[k].name.toLowerCase()}),'');}}
 export function dar(p,k,n){if(p.items.includes(k)){if(OBJETOS[k].uses)p.cant[k]=queda(p,k)+(n??OBJETOS[k].uses);return;}p.items.push(k);if(n!==undefined&&OBJETOS[k].uses)p.cant[k]=n;}
 export const grupo=p=>PANDA[who(p.id).pan]||[p.id];
 export const lemaOf=s=>LEMAS.find(l=>l.id===s.lema)||LEMAS[0];
@@ -41,30 +44,31 @@ export function suena(s,id,x=null,dato=''){const l=s.sonidos??=[];s.sonidoN=(s.s
 export const bump=(s,k,n)=>{s[k]=clamp(s[k]+n,0,100);};
 export function deed(s,k,n=1){
   const first=!s.deeds[k];s.deeds[k]=(s.deeds[k]||0)+n;s.segDeeds[k]=(s.segDeeds[k]||0)+n;
-  if(first&&DEEDS[k])log(s,'[Descubierto] '+DEEDS[k].name+'.','done');
+  if(first&&DEEDS[k])log(s,tr('[Descubierto] {name}.',{name:DEEDS[k].name}),'done');
 }
-export const DEEDS={
+export const DEEDS=tr({
   hablar:{name:'Escuchar una historia',how:'Acércate a alguien de la mani y habla.'},sumar:{name:'Sumar a alguien de la acera',how:'Habla con quien mira y acierta por qué lucharía.'},
   calmar:{name:'Calmar un miedo',how:'Ve con quien lleva la señal roja.'},gente:{name:'Mover a tu gente',how:'Quien lleva un grupo puede pedirle que le siga.'},
   gritar:{name:'Mover la mani a gritos',how:'Grita «¡Vamos!» desde la cabeza.'},consigna:{name:'Lanzar una consigna',how:'Grita una consigna y mira hasta dónde llega.'},unisono:{name:'Toda la mani a una voz',how:'Que tres de cada cuatro canten lo mismo.'},
   publicar:{name:'Compartir en las redes',how:'Desde el móvil de cualquier persona adulta.'},convocar:{name:'Llamar a la gente desde las redes',how:'Desde el móvil, con «Estamos aquí».'},
   pasar:{name:'Pasar un objeto',how:'Desde tu ficha, a quien tengas al lado.'},bocina:{name:'Tocar la bocina',how:'Un toque y mira todo el mundo.'},filas:{name:'Cerrar filas',how:'Quien lleva peto avisa de bloque en bloque.'},infiltrado:{name:'Descubrir a alguien infiltrado',how:'Fíjate en quién no canta.'},
   bailar:{name:'Atreverse a bailar',how:'Con música cerca. Se contagia.'},ruido:{name:'Una cacerolada',how:'Grita «¡Ruido!» o usa una cacerola.'},tambor:{name:'Cambiar el ritmo de la batucada',how:'Camina como alguien con tambor.'},
-  panfletos:{name:'Repartir panfletos',how:'Cerca de la acera, a quien mira.'},cartel:{name:'Pegar un cartel',how:'Junto a una fachada.'},pintada:{name:'Hacer una pintada',how:'Con espray, junto a cualquier fachada.'},mural:{name:'Pintar un mural',how:'Con espray, en un muro libre.'},tiza:{name:'Pintar el suelo con tiza',how:'Las criaturas llevan tizas.'},
+  panfletos:{name:'Repartir panfletos',how:'Cerca de la acera, a quien mira.'},cartel:{name:'Pegar un cartel',how:'En una fachada, un contenedor o una valla.'},pintada:{name:'Hacer una pintada',how:'Con espray, en una fachada, un contenedor o el suelo.'},mural:{name:'Pintar un mural',how:'Con espray, en un muro libre.'},tiza:{name:'Pintar el suelo con tiza',how:'Las criaturas llevan tizas.'},
   trafico:{name:'Parar el tráfico',how:'En la avenida, alguien tiene que ponerse delante.'},
   pitada:{name:'Que pite un coche',how:'Habla con quien conduce en el atasco.'},clase:{name:'Una clase en la calle',how:'Cualquiera de la escuela pública puede darla.'},teatro:{name:'Teatro en mitad de la calle',how:'El bloque de artistas sabe abrir corro.'},roda:{name:'Una roda de capoeira',how:'Yara y su gente.'},gigantes:{name:'Bailar un gigante',how:'Alguien tiene que ir dentro.'},
   micro:{name:'Hablar desde el camión',how:'Alguien del sindicato, cerca del camión.'},foto:{name:'Hacer una foto',how:'Con el móvil de cualquiera o con la cámara de Lidia.'},directo:{name:'Emitir en directo',how:'Vera sabe cómo.'},sentada:{name:'Una sentada',how:'Grita «¡Sentaos!».'},
   flor:{name:'Dar una flor a un agente',how:'Ángel la compró esta mañana.'},poema:{name:'Leer un poema',how:'Olga lleva un cuaderno.'},ovni:{name:'Hacer volar un OVNI',how:'Es de cartón. Pregunta en el instituto.'},discurso:{name:'Dar un discurso',how:'Con un megáfono.'},musica:{name:'Poner música',how:'Con un radiocasete.'},
-  barricada:{name:'Levantar una barricada',how:'Empuja dos contenedores o vallas de obra a la calzada, uno junto a otro.'},rebuscar:{name:'Rebuscar en un contenedor',how:'Con la calle revuelta, junto a un contenedor.'},escaparate:{name:'Romper un escaparate',how:'Con una piedra, o con el palo de una pancarta.'},incendio:{name:'Quemar un local',how:'Con el cristal roto, mechero y líquido.'},fuego:{name:'Quemar un contenedor',how:'Solo quien tiene mucho activismo. Tiene un precio.'},rescate:{name:'Rodear a quien detienen',how:'Con tres personas al lado.'},cuidar:{name:'Levantar a quien cae',how:'Acércate y ayuda.'},sacar:{name:'Sacar a alguien del peligro',how:'En un desalojo, acompaña a quien tiene miedo hasta la salida.'}
-};
+  barricada:{name:'Levantar una barricada',how:'Empuja dos contenedores o vallas de obra a la calzada, uno junto a otro.'},rebuscar:{name:'Rebuscar en un contenedor',how:'Con la calle revuelta, junto a un contenedor.'},escaparate:{name:'Romper un escaparate',how:'Con una piedra, o con el palo de una pancarta.'},incendio:{name:'Quemar un local',how:'Con el cristal roto, mechero y líquido.'},fuego:{name:'Quemar algo en la calle',how:'Solo quien tiene mucho activismo. Tiene un precio.'},rescate:{name:'Rodear a quien detienen',how:'Con tres personas al lado.'},cuidar:{name:'Levantar a quien cae',how:'Acércate y ayuda.'},sacar:{name:'Sacar a alguien del peligro',how:'En un desalojo, acompaña a quien tiene miedo hasta la salida.'}
+});
 export const LEN=s=>LEVELS[s.level].length;
 export const edge=s=>{const L=LEVELS[s.level];return s.open||!L.cordon?L.length-2:L.cordon-1;};
 export const headMax=s=>{const L=LEVELS[s.level];return L.tope||L.parar?L.tope||L.length-2:s.open||!L.cordon?L.plaza.to:L.cordon-3.4;};
 export const llegada=s=>{const L=LEVELS[s.level],b=block(s,'cabeza');return (s.open||!L.cordon)&&!!b&&b.on&&b.x>=headMax(s)-.5;};
 export const ATREVE=60;
+export const ABUCHEO=tr('¡SOLTADLE!');
 export const animo=p=>Math.min(100,p.activism+(p.brio||0));
 export const canta=(s,p)=>p.id===s.ctrl||animo(p)>=ATREVE;
-export function coro(s,b){if(!b.in)return Math.round(b.n*.6);let n=0;for(const p of s.people)if(p.b===b.id&&p.role==='mani'&&canta(s,p))n++;return n;}
+export function coro(s,b){if(b.chant===ABUCHEO)return b.n;if(!b.in)return Math.round(b.n*.6);let n=0;for(const p of s.people)if(p.b===b.id&&p.role==='mani'&&canta(s,p))n++;return n;}
 export const meta=s=>{const L=LEVELS[s.level],{x,to}=L.parar||L.plaza,h=block(s,'cabeza').x;return {x,to,faltan:Math.max(0,x-h),dentro:h>=x&&h<=to,pasada:h>to};};
 export const plantada=s=>s.pace===0&&block(s,'cabeza').v<.1;
 export const enMeta=s=>!!LEVELS[s.level].parar&&meta(s).dentro&&plantada(s);

@@ -2,7 +2,7 @@
 titulo: Capturas de policía
 resumen: Capturas de la policía y de las personas infiltradas.
 estado: en-curso
-actualizado: 2026-12-23
+actualizado: 2026-12-24
 codigo: []
 skills: []
 ---
@@ -18,6 +18,11 @@ Estás en: [Documentación de Manifiest](../../INDICE.md) › [Arte](../INDICE.m
 - [Persona infiltrada descubierta](#persona-infiltrada-descubierta)
 - [Línea y furgón](#línea-y-furgón)
 - [El cordón](#el-cordón)
+- [La línea detrás de la mani](#la-línea-detrás-de-la-mani)
+- [La carga](#la-carga)
+- [Disolver por los lados](#disolver-por-los-lados)
+- [Una detención](#una-detención)
+- [Al mando de la policía](#al-mando-de-la-policía)
 - [Relacionado](#relacionado)
 
 <!-- navegacion:fin -->
@@ -45,6 +50,68 @@ El cordón del final de la ruta, antes de la plaza.
 ![Una fila apretada de escudos corta la calle ante Ana](../../capturas/policia/cordon.jpg)
 
 La misión de la fila azul, con Ana frente al cordón.
+
+## La línea detrás de la mani
+
+![Una fila de escudos y un furgón siguen a la última fila de la mani](../../capturas/policia/linea-detras.jpg)
+
+Con mucha tensión, la fila cierra la calle detrás de la cola y la sigue.
+
+## La carga
+
+![Los agentes, en fila cerrada, antes de avanzar](../../capturas/policia/carga-forma.jpg)
+
+Se ha autorizado la carga y la línea se cierra.
+
+![La fila entera avanza a la vez contra la pancarta](../../capturas/policia/carga-avanza.jpg)
+
+Avanza toda junta mientras Lidia lo graba.
+
+![Los agentes avanzan desde atrás hacia la cola](../../capturas/policia/carga-desde-atras.jpg)
+
+La carga corriente empieza detrás de la cola.
+
+## Disolver por los lados
+
+![Los agentes salen de una calle lateral entre la batucada y los maestros](../../capturas/policia/disolver-entra.jpg)
+
+Entran por una calle lateral y parten la mani.
+
+![Dos filas de agentes se alejan una de otra](../../capturas/policia/disolver.jpg)
+
+Cada fila empuja hacia una punta, y las dos quedan abiertas.
+
+![Un cartel de salida en una calle lateral](../../capturas/policia/salida.jpg)
+
+Las calles por las que se puede salir quedan señaladas.
+
+## Una detención
+
+![Están deteniendo a Leo y la mani grita que le suelten](../../capturas/policia/detencion.jpg)
+
+El aviso dice a quién detienen y cuánto queda para rodearle.
+
+## Al mando de la policía
+
+![El despliegue, con el plano y los cinco equipos](../../capturas/policia/turno-despliegue.jpg)
+
+![Dos equipos en línea ante la pancarta, con la orden de disolver](../../capturas/policia/turno-orden-de-disolver.jpg)
+
+![Las calles por las que se deja salir a la gente](../../capturas/policia/turno-salidas.jpg)
+
+![Los seis agentes de un equipo, con su vida y sus barras](../../capturas/policia/turno-agentes.jpg)
+
+![La reserva empuja hacia las salidas](../../capturas/policia/turno-dispersion.jpg)
+
+![La portada](../../capturas/policia/turno-portada.jpg)
+
+![La vuelta al cuartel](../../capturas/policia/turno-vuelta.jpg)
+
+![En vertical](../../capturas/policia/turno-vertical.jpg)
+
+![En horizontal](../../capturas/policia/turno-horizontal.jpg)
+
+Cómo se juega está en [Al mando de la policía](../../policia/al-mando.md).
 
 ## Relacionado
 

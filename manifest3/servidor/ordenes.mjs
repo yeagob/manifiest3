@@ -1,9 +1,9 @@
 import {createHash,randomInt} from 'node:crypto';
 import {validar,sanearCampana,revisarCampana,bloqueDe,nombreBloque} from '../src/formato.js';
-import {textoDe} from '../src/objetivos.js';
 import {validar as validarPerfil,revisarApodo,FRASES} from '../src/perfil.js';
 import {limpiarResultado,limpiarCarry,cerrarJornada} from '../src/huellas.js';
 import {maniDe} from '../src/manis.js';
+import {tr} from '../src/idioma.js';
 const KB=1024,HORA=3600000,LETRAS='ABCDEFGHJKMNPQRSTVWXYZ',CIFRAS='abcdefghjkmnpqrstvwxyz23456789';
 export const TOPES={resultado:60*KB,doc:64*KB,campana:256*KB};
 const CLASES={todo:{ventana:HORA,max:900},crear:{ventana:24*HORA,max:40},frase:{ventana:HORA,max:60}};
@@ -24,7 +24,7 @@ function codigoDe(v,largo,texto){
   if(c.length!==largo||[...c].some(l=>!LETRAS.includes(l)))no(404,'no-existe',texto);
   return c;
 }
-const SIN_CONVOCATORIA='No hay ninguna convocatoria con ese código.',SIN_PUBLICACION='No hay ninguna mani publicada con ese código.';
+const SIN_CONVOCATORIA=tr('No hay ninguna convocatoria con ese código.'),SIN_PUBLICACION=tr('No hay ninguna mani publicada con ese código.');
 const deConvocatoria=v=>codigoDe(v,5,SIN_CONVOCATORIA),dePublicacion=v=>codigoDe(v,7,SIN_PUBLICACION);
 export async function identificar(c,clase){
   if(!c.clave)return null;
@@ -33,7 +33,7 @@ export async function identificar(c,clase){
     ['INSERT INTO uso(perfil,clase,ventana,cuenta) SELECT id,?,?,1 FROM perfiles WHERE clave=? ON CONFLICT(perfil,clase) DO UPDATE SET cuenta=CASE WHEN uso.ventana=excluded.ventana THEN uso.cuenta+1 ELSE 1 END,ventana=excluded.ventana',[clase,tramo,c.clave]],
     ['SELECT '+DE_PERSONA+',u.cuenta FROM perfiles p LEFT JOIN uso u ON u.perfil=p.id AND u.clase=? WHERE p.clave=?',[clase,c.clave]]
   ]);
-  if(p?.cuenta>max)no(429,'demasiadas','Has hecho demasiadas peticiones. Espera un rato y vuelve a intentarlo.');
+  if(p?.cuenta>max)no(429,'demasiadas',tr('Has hecho demasiadas peticiones. Espera un rato y vuelve a intentarlo.'));
   return p?persona(p):null;
 }
 const vista=(codigos,entera=true)=>{
@@ -107,14 +107,14 @@ const respuesta=(c,r)=>({convocatoria:montar(r,c.yo)});
 const mio=(r,yo,jornada=r[0].filas[0].jornada)=>r[1].filas.find(a=>a.id===yo.id&&a.jornada===jornada);
 function abierta(r){
   const q=r[0].filas[0];
-  if(q.fase==='terminada')no(409,'terminada','Esta convocatoria ya ha terminado.');
-  if(q.fase==='caducada')no(409,'caducada','El plazo se acabó sin que jugara nadie. Hay que convocar otra vez.');
+  if(q.fase==='terminada')no(409,'terminada',tr('Esta convocatoria ya ha terminado.'));
+  if(q.fase==='caducada')no(409,'caducada',tr('El plazo se acabó sin que jugara nadie. Hay que convocar otra vez.'));
   return q;
 }
 function repasar(raw,varias){
-  if(!esObjeto(raw))no(400,'mani-mala','Esa mani no se puede leer.');
+  if(!esObjeto(raw))no(400,'mani-mala',tr('Esa mani no se puede leer.'));
   const campana=raw.tipo==='campana',tope=campana?TOPES.campana:TOPES.doc;
-  const medir=d=>{if(pesa(d)>tope)no(413,'mani-grande',campana?'La campaña ocupa demasiado.':'La mani ocupa demasiado.');};
+  const medir=d=>{if(pesa(d)>tope)no(413,'mani-grande',campana?tr('La campaña ocupa demasiado.'):tr('La mani ocupa demasiado.'));};
   medir(raw);
   let doc,aviso;
   if(campana){
@@ -132,10 +132,10 @@ function repasar(raw,varias){
   return doc;
 }
 async function elegida(c,mani){
-  if(!esObjeto(mani))no(400,'sin-mani','Elige qué mani quieres convocar.');
+  if(!esObjeto(mani))no(400,'sin-mani',tr('Elige qué mani quieres convocar.'));
   if(typeof mani.id==='string'){
     const doc=maniDe(mani.id);
-    if(!doc)no(404,'no-existe','Esa mani no está en el juego.');
+    if(!doc)no(404,'no-existe',tr('Esa mani no está en el juego.'));
     return validar(doc).doc;
   }
   if(mani.codigo!==undefined){
@@ -149,12 +149,12 @@ async function conCodigo(largo,guardar){
   for(let i=0;i<8;i++){const codigo=azar(largo,LETRAS);if((await guardar(codigo)).cambios)return codigo;}
   throw Error('No queda ningún código libre');
 }
-const ficha=doc=>({name:doc.nivel.name,equipos:doc.equipos.map(e=>({id:e.id,name:e.name,bloques:e.foco.map(f=>nombreBloque(bloqueDe(doc,f))),objetivos:e.objetivos.map(textoDe)}))});
+const ficha=doc=>({name:doc.nivel.name,equipos:doc.equipos.map(e=>({id:e.id,name:e.name,bloques:e.foco.map(f=>nombreBloque(bloqueDe(doc,f))),objetivos:e.objetivos}))});
 export const ORDENES={
   perfil:{clase:'todo',libre:true,async hacer(c,{perfil}){
-    if(!c.clave)no(401,'sin-clave','Falta la clave de tu perfil.');
+    if(!c.clave)no(401,'sin-clave',tr('Falta la clave de tu perfil.'));
     const p=validarPerfil(perfil),mal=revisarApodo(esObjeto(perfil)?perfil.apodo:'');
-    if(mal||!p.apodo)no(400,'apodo',mal||'Ese apodo no se puede usar.');
+    if(mal||!p.apodo)no(400,'apodo',mal||tr('Ese apodo no se puede usar.'));
     if(!c.yo)c.nuevoPerfil();
     const [,{filas:[q]}]=await c.base.varias([
       ['INSERT INTO perfiles(id,clave,apodo,cara,color,lema,manis,creado) VALUES(?,?,?,?,?,?,0,?) ON CONFLICT(clave) DO UPDATE SET apodo=excluded.apodo,cara=excluded.cara,color=excluded.color,lema=excluded.lema',[azar(12,CIFRAS),c.clave,p.apodo,p.cara,p.color,p.lema,c.ahora]],
@@ -171,7 +171,7 @@ export const ORDENES={
     return {perfil:c.yo,compania:compania.filas.map(f=>({...persona(f),veces:f.veces})),convocatorias:codigos.map(q=>montar(r,c.yo,q))};
   }},
   convocar:{clase:'crear',async hacer(c,{mani,plazo}){
-    if(typeof plazo!=='number'||!(plazo>=1&&plazo<=336))no(400,'plazo','El plazo tiene que estar entre 1 hora y 14 días.');
+    if(typeof plazo!=='number'||!(plazo>=1&&plazo<=336))no(400,'plazo',tr('El plazo tiene que estar entre 1 hora y 14 días.'));
     const doc=await elegida(c,mani),campana=doc.tipo==='campana',fichas=(campana?doc.pasos.map(p=>p.mani):[doc]).map(ficha),ms=Math.round(plazo*HORA);
     const codigo=await conCodigo(5,q=>c.base.consultar("INSERT INTO convocatorias(codigo,convoca,name,tipo,fase,jornada,jornadas,cerrada,plazo,vence,creada,resumen,doc) VALUES(?,?,?,?,'abierta',1,?,0,?,?,?,?,?) ON CONFLICT DO NOTHING",[q,c.yo.id,campana?doc.name:doc.nivel.name,campana?'campana':'mani',fichas.length,ms,c.ahora+ms,c.ahora,JSON.stringify(fichas),JSON.stringify(doc)]));
     return respuesta(c,await leer(c,codigo));
@@ -180,64 +180,64 @@ export const ORDENES={
   sentarse:{clase:'todo',async hacer(c,d){
     const codigo=deConvocatoria(d.codigo),r=await leer(c,codigo),q=abierta(r),puesto=mio(r,c.yo);
     const equipo=JSON.parse(q.resumen)[q.jornada-1].equipos.find(e=>e.id===d.equipo)?.id;
-    if(!equipo)no(404,'sin-grupo','Ese grupo no está en esta mani.');
+    if(!equipo)no(404,'sin-grupo',tr('Ese grupo no está en esta mani.'));
     if(puesto?.equipo===equipo)return respuesta(c,r);
-    if(puesto)no(409,'ya-tienes-grupo',jugado(puesto)?'Ya has jugado esta jornada.':'Ya llevas otro grupo. Suéltalo antes de elegir este.');
+    if(puesto)no(409,'ya-tienes-grupo',jugado(puesto)?tr('Ya has jugado esta jornada.'):tr('Ya llevas otro grupo. Suéltalo antes de elegir este.'));
     const w=await escribir(c,codigo,[["INSERT INTO asientos(codigo,jornada,equipo,perfil,fuera,fecha) SELECT codigo,jornada,?,?,0,? FROM convocatorias WHERE codigo=? AND jornada=? AND cerrada<jornada AND fase='abierta' AND vence>? AND EXISTS(SELECT 1 FROM perfiles WHERE id=?) ON CONFLICT DO NOTHING",[equipo,c.yo.id,c.ahora,codigo,q.jornada,c.ahora,c.yo.id]]]);
     const nuevo=mio(w.r,c.yo,q.jornada);
     if(w.cambios||nuevo?.equipo===equipo)return respuesta(c,w.r);
-    if(abierta(w.r).jornada!==q.jornada)no(409,'jornada-cerrada','Esa jornada acaba de cerrarse. Elige grupo en la siguiente.');
-    if(nuevo)no(409,'ya-tienes-grupo','Ya llevas otro grupo. Suéltalo antes de elegir este.');
-    no(409,'ocupado','Ese grupo ya lo lleva otra persona.');
+    if(abierta(w.r).jornada!==q.jornada)no(409,'jornada-cerrada',tr('Esa jornada acaba de cerrarse. Elige grupo en la siguiente.'));
+    if(nuevo)no(409,'ya-tienes-grupo',tr('Ya llevas otro grupo. Suéltalo antes de elegir este.'));
+    no(409,'ocupado',tr('Ese grupo ya lo lleva otra persona.'));
   }},
   levantarse:{clase:'todo',async hacer(c,d){
     const codigo=deConvocatoria(d.codigo),r=await leer(c,codigo),q=abierta(r);
     if(!mio(r,c.yo))return respuesta(c,r);
     const w=await escribir(c,codigo,[['DELETE FROM asientos WHERE codigo=? AND jornada=? AND perfil=? AND NOT EXISTS(SELECT 1 FROM jugadas j WHERE j.codigo=asientos.codigo AND j.jornada=asientos.jornada AND j.equipo=asientos.equipo)',[codigo,q.jornada,c.yo.id]]]);
-    if(jugado(mio(w.r,c.yo,q.jornada)))no(409,'ya-jugado','Ya has jugado con este grupo y no se puede soltar.');
+    if(jugado(mio(w.r,c.yo,q.jornada)))no(409,'ya-jugado',tr('Ya has jugado con este grupo y no se puede soltar.'));
     return respuesta(c,w.r);
   }},
   jugar:{clase:'todo',async hacer(c,d){
     const codigo=deConvocatoria(d.codigo),r=await leer(c,codigo),{jornada}=abierta(r),puesto=mio(r,c.yo);
-    if(!puesto)no(403,'sin-asiento','Elige un grupo antes de jugar.');
-    if(jugado(puesto))no(409,'ya-jugado','Ya has jugado esta jornada.');
+    if(!puesto)no(403,'sin-asiento',tr('Elige un grupo antes de jugar.'));
+    if(jugado(puesto))no(409,'ya-jugado',tr('Ya has jugado esta jornada.'));
     const {doc,huellas,carry}=await partida(c,codigo,jornada);
     return {doc,equipo:puesto.equipo,semilla:semillaDe(codigo,jornada),huellas,carry,jornada};
   }},
   entregar:{clase:'todo',async hacer(c,d){
     const codigo=deConvocatoria(d.codigo),jornada=d.jornada;
-    if(!Number.isInteger(jornada)||jornada<1)no(400,'jornada','Falta decir de qué jornada es el resultado.');
-    if(!esObjeto(d.resultado))no(400,'resultado','Ese resultado no se puede leer.');
-    if(pesa(d.resultado)>TOPES.resultado)no(413,'resultado-grande','El resultado ocupa demasiado.');
+    if(!Number.isInteger(jornada)||jornada<1)no(400,'jornada',tr('Falta decir de qué jornada es el resultado.'));
+    if(!esObjeto(d.resultado))no(400,'resultado',tr('Ese resultado no se puede leer.'));
+    if(pesa(d.resultado)>TOPES.resultado)no(413,'resultado-grande',tr('El resultado ocupa demasiado.'));
     const r=await leer(c,codigo),q=r[0].filas[0],puesto=mio(r,c.yo,jornada);
     if(jugado(puesto))return respuesta(c,r);
-    const tarde=()=>no(409,'fuera-de-plazo','El plazo de esa jornada ya se ha cerrado y el resultado no se puede entregar.');
+    const tarde=()=>no(409,'fuera-de-plazo',tr('El plazo de esa jornada ya se ha cerrado y el resultado no se puede entregar.'));
     if(q.fase!=='abierta'||jornada<q.jornada)tarde();
-    if(jornada>q.jornada)no(400,'jornada','Esa jornada todavía no ha empezado.');
-    if(!puesto)no(403,'sin-asiento','No llevas ningún grupo en esta jornada.');
+    if(jornada>q.jornada)no(400,'jornada',tr('Esa jornada todavía no ha empezado.'));
+    if(!puesto)no(403,'sin-asiento',tr('No llevas ningún grupo en esta jornada.'));
     const {doc}=await partida(c,codigo,jornada),limpio=limpiarResultado(d.resultado,doc,puesto.equipo);
-    if(!limpio)no(400,'resultado','Ese resultado no se puede leer.');
+    if(!limpio)no(400,'resultado',tr('Ese resultado no se puede leer.'));
     const w=await escribir(c,codigo,[
       ["INSERT INTO jugadas(codigo,jornada,equipo,perfil,fecha,resultado) SELECT a.codigo,a.jornada,a.equipo,a.perfil,?,? FROM asientos a JOIN convocatorias c ON c.codigo=a.codigo AND c.jornada=a.jornada WHERE a.codigo=? AND a.jornada=? AND a.equipo=? AND a.perfil=? AND c.fase='abierta' AND c.cerrada<c.jornada AND c.vence>? ON CONFLICT DO NOTHING",[c.ahora,JSON.stringify(limpio),codigo,jornada,puesto.equipo,c.yo.id,c.ahora]]
     ]);
     if(w.cambios||jugado(mio(w.r,c.yo,jornada)))return respuesta(c,w.r);
     if(w.r[0].filas[0].fase!=='abierta'||w.r[0].filas[0].jornada!==jornada)tarde();
-    no(403,'sin-asiento','No llevas ningún grupo en esta jornada.');
+    no(403,'sin-asiento',tr('No llevas ningún grupo en esta jornada.'));
   }},
   cerrar:{clase:'todo',async hacer(c,d){
     const codigo=deConvocatoria(d.codigo),r=await leer(c,codigo),q=r[0].filas[0];
-    if(q.id!==c.yo.id)no(403,'no-convocas','Solo puede cerrar la jornada quien la ha convocado.');
+    if(q.id!==c.yo.id)no(403,'no-convocas',tr('Solo puede cerrar la jornada quien la ha convocado.'));
     if(q.fase!=='abierta')return respuesta(c,r);
     const w=await escribir(c,codigo,[["UPDATE convocatorias SET cerrada=jornada WHERE codigo=? AND jornada=? AND convoca=? AND cerrada<jornada AND fase='abierta' AND EXISTS(SELECT 1 FROM jugadas WHERE codigo=? AND jornada=?)",[codigo,q.jornada,c.yo.id,codigo,q.jornada]]]);
     const n=w.r[0].filas[0];
-    if(!w.cambios&&n.fase==='abierta'&&n.jornada===q.jornada)no(409,'sin-jugadas','Todavía no ha jugado nadie. No hay nada que cerrar.');
+    if(!w.cambios&&n.fase==='abierta'&&n.jornada===q.jornada)no(409,'sin-jugadas',tr('Todavía no ha jugado nadie. No hay nada que cerrar.'));
     return respuesta(c,w.r);
   }},
   frase:{clase:'frase',async hacer(c,d){
     const codigo=deConvocatoria(d.codigo);
-    if(!FRASES.some(f=>f.id===d.frase))no(400,'frase','Esa frase no está en la lista.');
+    if(!FRASES.some(f=>f.id===d.frase))no(400,'frase',tr('Esa frase no está en la lista.'));
     const w=await escribir(c,codigo,[['INSERT INTO tablon(id,codigo,perfil,frase,fecha) SELECT ?,c.codigo,p.id,?,? FROM convocatorias c JOIN perfiles p ON p.id=? WHERE c.codigo=? AND (c.convoca=p.id OR EXISTS(SELECT 1 FROM asientos a WHERE a.codigo=c.codigo AND a.perfil=p.id AND a.fuera=0)) ON CONFLICT DO NOTHING',[azar(16,CIFRAS),d.frase,c.ahora,c.yo.id,codigo]]]);
-    if(!w.cambios)no(403,'sin-asiento','Elige un grupo antes de escribir en el tablón.');
+    if(!w.cambios)no(403,'sin-asiento',tr('Elige un grupo antes de escribir en el tablón.'));
     return respuesta(c,w.r);
   }},
   salir:{clase:'todo',async hacer(c,d){

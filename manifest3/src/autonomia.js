@@ -5,7 +5,8 @@ import {chantsOf} from './gritos.js';
 import {walkTo} from './policia.js';
 import {COMMON,who} from './gente.js';
 import {caracter} from './caracter.js';
-import {rnd,clamp,gap,get,lead,block,column,mid,able,holds,grupo,dar,queda,gastar,bump,say,pick,haySon} from './nucleo.js';
+import {rnd,clamp,gap,get,lead,block,column,mid,able,holds,grupo,dar,queda,gastar,bump,say,pick,haySon,enFachada} from './nucleo.js';
+import {tr} from './idioma.js';
 const FACHADA=1.1,ALCANCE=24;
 export const A_LA_VEZ=4;
 const puestos=s=>s.asientos||[{ctrl:s.ctrl,eye:s.eye,talk:s.talk||s.charla}];
@@ -13,7 +14,7 @@ export function autonomo(s,id,llevados=s.asientos?.flatMap(a=>a.foco||[])){
   const l=llevados||LEVELS[s.level].foco;return l?!l.includes(id):id!==lead(s)?.b;
 }
 const marca=(s,m)=>{s.marks.push(m);if(s.marks.length>160)s.marks.shift();};
-const libre=(s,x,r)=>!s.marks.some(m=>m.k!=='tiza'&&Math.abs(m.x-x)<r);
+const libre=(s,x,r)=>!s.marks.some(m=>enFachada(m)&&Math.abs(m.x-x)<r);
 const quieta=s=>!!LEVELS[s.level].auto||!s.pace;
 const corro=(s,b,k,r,dur)=>{b.st='corro';b.act={k,t:0,dur};s.shows.push({k,b:b.id,by:'',x:mid(b),y:3.4,r,t:0,dur});};
 const acera=(s,p)=>s.people.filter(q=>q.role==='calle'&&gap(q,p)<4.4);
@@ -40,7 +41,7 @@ export const DE_PANDILLA=[
   {id:'retratar',tipos:[],peso:1,suave:true,gusto:c=>c.expresivo*2,espera:9,pose:'record',dur:1.8,puede:(s,p)=>!p.kid&&(holds(p,'movil')||holds(p,'camara'))},
   {id:'charlar',tipos:[],peso:1,suave:true,gusto:c=>c.sociable*2,espera:7,pose:'talk',dur:4,puede:(s,p)=>{const m=who(p.id).mate,q=m&&get(s,m);return !!q&&able(q)&&gap(p,q)<2.4;}},
   {id:'dar',tipos:[],peso:2,gusto:c=>c.cuidado*2,espera:20,pose:'talk',dur:.8,puede:(s,p)=>!!receptor(s,p),
-    hacer(s,p){const q=receptor(s,p);if(!q)return;const k=cedible(s,p,q),n=queda(p,k);p.items=p.items.filter(i=>i!==k);delete p.cant[k];dar(q,k,n);say(s,q,pick(s,['Trae, me encargo.','Lo llevo yo un rato.','Pásamelo.']),2.4);}}
+    hacer(s,p){const q=receptor(s,p);if(!q)return;const k=cedible(s,p,q),n=queda(p,k);p.items=p.items.filter(i=>i!==k);delete p.cant[k];dar(q,k,n);say(s,q,pick(s,[tr('Trae, me encargo.'),tr('Lo llevo yo un rato.'),tr('Pásamelo.')]),2.4);}}
 ];
 const estado=s=>s.autonomia||(s.autonomia={bloque:16,pandilla:6,esperas:{},activo:null,recados:[]});
 function elegir(s,a,lista,tipo,clave,x,peso=c=>c.peso){

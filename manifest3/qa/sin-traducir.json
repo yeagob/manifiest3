@@ -1,0 +1,149 @@
+{
+ "pendientes": [],
+ "normales": {
+  "ui.js": [
+   "<label class=\"slider\">Idioma / Language<select data-idioma>"
+  ],
+  "objetos.js": [
+   "TRWAGMYFPDXBNJZSQVHLCKE"
+  ],
+  "documento.js": [
+   "UTC"
+  ],
+  "vistas.js": [
+   "moño",
+   "pañuelo"
+  ],
+  "compania.js": [
+   "POST",
+   "Bearer"
+  ],
+  "marcas.js": [
+   "La hoja de la calle no cabe",
+   "Verdana, \"DejaVu Sans\","
+  ],
+  "atlas.js": [
+   "El atlas no cabe en la página",
+   "Falta la pieza"
+  ],
+  "cabezas.js": [
+   "moño",
+   "pañuelo"
+  ],
+  "puppet.js": [
+   "moño",
+   "pañuelo"
+  ],
+  "calle.js": [
+   "CINE SAN TELMO",
+   "INSTITUTO SAN TELMO",
+   "SOLARIA · INVERSIONES"
+  ],
+  "edificios.js": [
+   "CINE SAN TELMO",
+   "INSTITUTO SAN TELMO",
+   "SOLARIA · INVERSIONES"
+  ],
+  "coro.js": [
+   "aeiouáéíóúü",
+   "aeoáéóíú"
+  ],
+  "grabaciones.js": [
+   "sin sitio"
+  ],
+  "microfono.js": [
+   "sin micrófono"
+  ],
+  "papeles.js": [
+   "AÑBCQRSG&TMOPE¡!?278"
+  ],
+  "perfil.js": [
+   "NFC"
+  ],
+  "prendas.js": [
+   "Arial",
+   "Georgia"
+  ],
+  "vestuario.js": [
+   "NOPASARLIB",
+   "Arial",
+   "Georgia"
+  ],
+  "sitio.js": [
+   "POST"
+  ],
+  "sonido.js": [
+   "sin sonido"
+  ],
+  "trazado.js": [
+   "NFD"
+  ],
+  "redes.js": [
+   "NFD"
+  ],
+  "portada.js": [
+   "</div><div class=\"pr-fecha\"><span>San Telmo</span><span>"
+  ],
+  "agentes.js": [
+   "Ruiz",
+   "Inma Ruiz",
+   "Óscar Peral",
+   "Nerea Gil",
+   "Tomás Arce",
+   "Sonia Vela",
+   "Hugo Mena",
+   "Soto",
+   "Nuria Soto",
+   "Iván Luque",
+   "Marta Coll",
+   "Raúl Benet",
+   "Alba Rico",
+   "Dani Ferrán",
+   "Vidal",
+   "Pablo Vidal",
+   "Lucía Mora",
+   "Sergio Pons",
+   "Elena Bru",
+   "Joan Marí",
+   "Teresa Lago",
+   "Luna",
+   "Carla Luna",
+   "Mario Ochoa",
+   "Pilar Cano",
+   "Andrés Roig",
+   "Irene Sanz",
+   "Víctor Plaza",
+   "Peña",
+   "Julio Peña",
+   "Rocío Vera",
+   "Noel Prats",
+   "Clara Font",
+   "Bruno Salas",
+   "Amaya Ortiz"
+  ],
+  "editor.js": [
+   "SELECT",
+   "NFD"
+  ],
+  "sala.js": [
+   "rojo grande"
+  ],
+  "formato.js": [
+   "El Puerto",
+   "La Cantera",
+   "Las Eras",
+   "Vallehondo",
+   "El Carmen",
+   "Tejares",
+   "La Estación",
+   "Los Olmos",
+   "Barrionuevo",
+   "La Marina",
+   "El Molino",
+   "Santa Rita",
+   "Las Cocheras",
+   "El Ensanche",
+   "La Alameda"
+  ]
+ }
+}

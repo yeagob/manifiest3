@@ -20,20 +20,18 @@ Estás en: [Documentación de Manifiest](../../INDICE.md) › [Arte](../INDICE.m
 - [DNI y ficha en vertical](#dni-y-ficha-en-vertical)
 - [Cambio de persona en vertical](#cambio-de-persona-en-vertical)
 - [La mani grande en horizontal](#la-mani-grande-en-horizontal)
+- [La persona elegida](#la-persona-elegida)
 - [Dar arrastrando con el dedo](#dar-arrastrando-con-el-dedo)
 - [Dar arrastrando en horizontal](#dar-arrastrando-en-horizontal)
 - [La calle en vertical](#la-calle-en-vertical)
 - [Iconos de estado en vertical](#iconos-de-estado-en-vertical)
 - [Pedir en vertical](#pedir-en-vertical)
-- [El mapa en vertical, como línea](#el-mapa-en-vertical-como-línea)
-- [El mapa en vertical, con calles](#el-mapa-en-vertical-con-calles)
+- [El mapa en vertical](#el-mapa-en-vertical)
 - [La cabeza en horizontal](#la-cabeza-en-horizontal)
-- [La cabeza en horizontal, con el plano](#la-cabeza-en-horizontal-con-el-plano)
 - [El mapa en horizontal](#el-mapa-en-horizontal)
 - [La pantalla más pequeña](#la-pantalla-más-pequeña)
 - [Calles al fondo en horizontal](#calles-al-fondo-en-horizontal)
-- [La batucada en vertical](#la-batucada-en-vertical)
-- [La batucada en horizontal](#la-batucada-en-horizontal)
+- [La batucada](#la-batucada)
 - [Una conversación en vertical](#una-conversación-en-vertical)
 - [Una conversación en horizontal](#una-conversación-en-horizontal)
 - [La asamblea en vertical](#la-asamblea-en-vertical)
@@ -46,6 +44,7 @@ Estás en: [Documentación de Manifiest](../../INDICE.md) › [Arte](../INDICE.m
 - [Dar algo en primera persona](#dar-algo-en-primera-persona)
 - [Rebuscar en horizontal](#rebuscar-en-horizontal)
 - [Una barricada en vertical](#una-barricada-en-vertical)
+- [Aviso de detención](#aviso-de-detención)
 - [Relacionado](#relacionado)
 
 <!-- navegacion:fin -->
@@ -84,6 +83,14 @@ El aviso queda encima de la tarjeta.
 
 ![Trescientas ochenta y ocho personas en un móvil en horizontal](../../capturas/movil/mani-grande.jpg)
 
+## La persona elegida
+
+![Carmen elegida en un móvil, con su panel encima de la tarjeta de Eli](../../capturas/movil/persona-elegida.jpg)
+
+![Lo que se ve de Carmen con el móvil tumbado](../../capturas/movil/persona-elegida-horizontal.jpg)
+
+Ocupa el sitio de los botones hasta que se cierra. Con «Ver» abierto se esconden sus barras.
+
 ## Dar arrastrando con el dedo
 
 ![El espray arrastrado hasta Paloma en un móvil en vertical](../../capturas/movil/dar-arrastrando.jpg)
@@ -94,7 +101,7 @@ En vertical, los botones de acción se esconden mientras se arrastra.
 
 ![El espray arrastrado hasta Paloma en un móvil en horizontal](../../capturas/movil/dar-arrastrando-horizontal.jpg)
 
-En horizontal, «Viene con» aparece al empezar a arrastrar.
+En horizontal, «Viene con» aparecía al empezar a arrastrar. Ahora está siempre.
 
 ## La calle en vertical
 
@@ -114,13 +121,11 @@ La etiqueta de Celia y la tarjeta de Manuel, con sus iconos.
 
 El panel sube desde abajo y se desplaza con el dedo.
 
-## El mapa en vertical, como línea
+## El mapa en vertical
 
 ![Mapa esquemático en un móvil](../../capturas/movil/vertical-mapa.jpg)
 
-Primera versión del mapa.
-
-## El mapa en vertical, con calles
+Primera versión del mapa. Después, con calles:
 
 ![Mapa de Valencia en un móvil](../../capturas/movil/vertical-mapa-2.jpg)
 
@@ -131,8 +136,6 @@ El plano ocupa el ancho entero y los botones de salto quedan debajo.
 ![La pancarta en un móvil en horizontal](../../capturas/movil/horizontal-cabeza.jpg)
 
 La pancarta se estrecha para dejar sitio a la calle.
-
-## La cabeza en horizontal, con el plano
 
 ![La pancarta y el mapa de calles pequeño](../../capturas/movil/horizontal-cabeza-2.jpg)
 
@@ -154,13 +157,11 @@ El tamaño mínimo que se comprueba.
 
 ![La mani y las calles que se abren detrás, en un móvil horizontal](../../capturas/movil/calles-al-fondo.jpg)
 
-## La batucada en vertical
+## La batucada
 
 ![Bruno y la batucada en un móvil en vertical](../../capturas/movil/vertical.jpg)
 
 La misión de la batucada, con la tarjeta de Bruno abajo.
-
-## La batucada en horizontal
 
 ![Bruno y la batucada en un móvil en horizontal](../../capturas/movil/horizontal.jpg)
 
@@ -236,6 +237,12 @@ Las dos acciones caben en la fila de siempre.
 ![Un contenedor y una valla frenan a los agentes en un móvil vertical](../../capturas/movil/barricada-vertical.jpg)
 
 El aviso queda sobre los botones y no tapa la barricada.
+
+## Aviso de detención
+
+![El aviso de detención, encima de las acciones, en un móvil en vertical](../../capturas/movil/detencion-vertical.jpg)
+
+El aviso queda al alcance del pulgar y lleva hasta la persona detenida.
 
 ## Relacionado
 

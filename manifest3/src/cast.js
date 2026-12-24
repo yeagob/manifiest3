@@ -1,4 +1,5 @@
-export const FEARS = {
+import {tr} from './idioma.js';
+export const FEARS = tr({
   police: {name:'Los uniformes', calm:'Ponte en el centro, lejos de los cascos.'},
   crowd: {name:'Las aglomeraciones', calm:'Vamos por el borde, que ahí se respira.'},
   fire: {name:'El fuego', calm:'Nos alejamos del humo. Voy contigo.'},
@@ -10,24 +11,24 @@ export const FEARS = {
   time: {name:'No llegar a tiempo', calm:'Ve con calma: alguien te cubre en casa.'},
   charge: {name:'Una carga policial', calm:'Si corren, nos sentamos y nos agarramos.'},
   tired: {name:'El cansancio', calm:'Descansa. La marcha espera por ti.'}
-};
-export const MOTIVES = {
+});
+export const MOTIVES = tr({
   trabajo: {name:'El trabajo', say:'Por el trabajo: hoy cierran la imprenta, mañana será otra puerta.'},
-  barrio: {name:'El barrio', say:'Por el barrio: si no salimos, San Telmo se vende por parcelas.'},
-  gente: {name:'La gente', say:'Por la gente: nadie debería pasar por esto a solas.'}
-};
+  barrio: {name:'El barrio', say:'Por el barrio: si venden la imprenta, ¿dónde nos vamos a ver?'},
+  gente: {name:'La gente', say:'Por la gente: hay quien solo habla con alguien cuando va a la sala.'}
+});
 const c = (id,name,age,job,salary,belief,motive,mate,fear,valor,activism,items,why,hint,fearText,story,look) =>
   ({id,name,age,job,salary,belief,motive,mate,fear,valor,activism,items,why,hint,fearText,story,look});
 const L = (hair,hairC,skin,top,topC,build=1,extra='') => ({hair,hairC,skin,top,topC,build,extra});
 const K='#25201f', BR='#5a3a28', GR='#a49b8b', RD='#8f3b26', BL='#c99b4e';
 const S1='#a06b45', S2='#c08a63', S3='#7a4a32', S4='#d3a27c';
-export const CAST = [
+export const CAST = tr([
   c('eli','Eli',34,'Tipógrafa',1040,'En sí misma','trabajo','monica','alone',78,72,['megafono','movil'],
     'Quiere que la imprenta siga abierta: aprendió a leer entre sus cajas de letras.','La imprenta no se cierra sin que nos oigan.',
     'Miro atrás y no veo a nadie. ¿Y si me quedo sola?',
     ['Su madre la llevaba al taller cuando no había con quién dejarla. Aprendió la eme antes que su nombre.',
      'Hace doce años convocó una protesta y no vino nadie. Se quedó una hora con la pancarta, por si acaso.',
-     'Lleva en el bolsillo la letra E de plomo que le dio su madre el último día de trabajo.'],L('gorra',K,S1,'chaqueta','#b7392f',1,'cuello')),
+     'Lleva en el bolsillo la letra E de plomo que le dio su madre el último día de trabajo.'],L('gorra',K,S1,'chaqueta','#b7392f',.92,'cuello')),
   c('monica','Mónica',36,'Librera',930,'En las palabras','barrio','eli','fire',66,58,['pancarta'],
     'La subida del alquiler se come la librería. Quiere que el barrio siga teniendo dónde pararse.','Otro local vacío y esto será un aparcamiento.',
     'Ese humo... Yo ya sé cómo acaba el papel cuando arde.',
@@ -155,19 +156,25 @@ export const CAST = [
     ['Subraya los códigos en cuatro colores. El rojo es para lo que no se cumple.',
      'De pequeña traducía las cartas del banco. Se inventaba las partes malas.',
      'Quiere defender a alguien antes de cumplir veinticinco. Hoy podría ser el día.'],L('velo','#59405f',S2,'abrigo','#7b5a86',.97,'')),
-  c('lola','Lola',56,'Limpiadora del Ayuntamiento',870,'En lo que oye','trabajo','pepa','camera',43,20,[],
+  c('lola','Lola',56,'Limpiadora del Ayuntamiento',870,'En lo que oye','trabajo','pepa','camera',50,48,[],
     'Limpia los despachos donde se decide todo. Lleva tres meses sin cobrar.','Yo vacío esa papelera, reina. Sé lo que tiran.',
     'Mi jefe lee el periódico cada mañana. De arriba abajo.',
     ['Entra a las cinco y sale antes de que nadie tenga que saludarla.',
      'Encontró el plano del mercado roto en cuatro. Lo pegó con celo.',
      'Ese plano está en su bolso. Se lo daría a María, si se atreviera a hablarle.'],L('media',RD,S4,'bata','#7a8f7c',1.1,'')),
-  c('pepa','Pepa',58,'Taquillera',990,'En el cine de los lunes','barrio','lola','alone',49,22,['pancarta'],
+  c('pepa','Pepa',58,'Taquillera',990,'En el cine de los lunes','barrio','lola','alone',58,64,['pancarta'],
     'El cine será un hotel. Guarda la última entrada vendida.','Fila siete, asiento cuatro. Hoy ahí hay un andamio.',
     'Cuando apagaron la pantalla también me quedé la última.',
     ['Ha visto el final de todas las películas y el principio de ninguna.',
      'El día del cierre solo vino Lola. Pagó la entrada.',
      'Se sabe de memoria un diálogo que nunca ha usado. Hoy lo lleva en la pancarta.'],L('rizos',GR,S4,'abrigo','#b0653f',1.04,'')),
 
+  c('adela','Adela',72,'Cajista jubilada',870,'En las letras','gente','carmen','alone',54,40,[],
+    'Los jueves va al taller de la memoria de la imprenta. Ya no recuerda el nombre de su hija.','Perdona, ¿tú trabajas en la imprenta? Yo entro a las siete.',
+    '¿Dónde estoy? Había una chica conmigo. La de la tinta.',
+    ['Compuso páginas durante treinta y un años. Leía mejor al revés que al derecho.',
+     'Mete la mano en la caja de letras y saca siempre la E.',
+     'La E es de Eli, su hija. Eli la deja en la caja cada jueves, antes de que ella llegue.'],L('coleta',GR,S1,'jersey','#b7392f',.94,'gafas')),
   c('lia','Lía',39,'Encuadernadora',1080,'En el sindicato','trabajo','leo','time',68,76,['pancarta'],
     'Lleva quince años cosiendo libros que no puede comprar.','El turno de tarde está al completo.',
     'Tengo a la niña en el colegio hasta las cinco.',
@@ -258,7 +265,7 @@ export const CAST = [
     ['Llegó con una maleta y un berimbau. La maleta la perdió.',
      'Enseña a caer antes que a saltar. Dice que es lo único que sirve fuera de clase.',
      'A su alumna mayor, de setenta y un años, la llama maestra.'],L('trenzas',K,S3,'camiseta','#e3b75c',.98,''))
-];
+]);
 export const byId = Object.fromEntries(CAST.map(x => [x.id, x]));
 CAST.forEach(x=>{x.tags=[];});
 const tag=(k,...l)=>l.forEach(i=>byId[i].tags.push(k));
@@ -266,15 +273,18 @@ tag('cabecera','monica','francisco','felipe','miguel');tag('teatro','olga');tag(
 byId.bruno.items=['tambor'];byId.lola.items=['cacerola'];byId.maria.items=['cacerola'];byId.lia.items=['cartel'];byId.jordi.items=['cartel'];byId.rosa.items=['panfleto'];byId.dani.items=['mechero'];byId.sira.items=['spray','cartel'];byId.ioana.items=['cacerola'];byId.teo.items=['movil'];byId.ana.items=['megafono','bocina'];byId.samir.items=['panfleto','cartel'];
 CAST.forEach(x=>{if(!['sira','dani','ioana'].includes(x.id))x.items.unshift('dni');});
 CAST.forEach(x=>{if(!x.kid&&!x.items.includes('movil'))x.items.push('movil');});
-export const NPC = {
+export const NPC = tr({
   lidia:{id:'lidia',name:'Lidia',job:'Radio San Telmo',look:L('media',RD,S2,'abrigo','#c19a4c',1,'gafas')},
   dario:{id:'dario',name:'Darío',job:'Repartidor',look:L('gorra','#8f3b26',S1,'camiseta','#c79a48',1,'mochila')},
   ferrer:{id:'ferrer',name:'Capitana Ferrer',job:'Al mando del cordón',look:L('casco','#2d5b80',S2,'uniforme','#254c70',1.05,'')},
   ruiz:{id:'ruiz',name:'Agente Ruiz',job:'Prima de Luis',look:L('casco','#2d5b80',S4,'uniforme','#254c70',1,'')}
-};
-export const REPLIES = {
+});
+for(const i of ['adela','eli','monica','ines','ioana','alexis','maria','carmen','rosa','nadia','lola','pepa','lia','ana','sira','consuelo','noa','olga','lidia','vera','yara'])byId[i].aire='fem';
+for(const i of ['angel','juan','miguel'])byId[i].aire='andro';
+for(const i of ['lidia','ferrer','ruiz'])NPC[i].aire='fem';
+export const REPLIES = tr({
   thanks:['Vale. Un rato más.','Gracias. De verdad.','Está bien. Pero no me sueltes.','Contigo sí.'],
   wrong:['No es eso...','Ya, pero no se me pasa.','Eso no me ayuda ahora.'],
   join:['Espera, que cojo el abrigo.','Venga. Voy.','Llevaba tiempo esperando que alguien lo dijera.','Hazme sitio.'],
   no:['Puede ser. Déjame pensarlo.','Eso no me toca a mí.','Hoy no lo veo claro.']
-};
+});

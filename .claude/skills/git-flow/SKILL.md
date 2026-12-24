@@ -5,7 +5,7 @@ description: Cómo trabajar con Git en Manifiest siguiendo Git Flow, con main pa
 
 # Git Flow en Manifiest
 
-Repositorio: `yeagob/manifiest3`, privado. `gh` y `git` ya tienen la sesión iniciada en este ordenador.
+Repositorio: `yeagob/manifiest3`, público: todo lo que se sube, también issues y pull requests, lo puede ver cualquiera. `gh` y `git` ya tienen la sesión iniciada en este ordenador.
 
 | Rama | Sale de | Vuelve a | Para qué |
 |---|---|---|---|
@@ -16,6 +16,13 @@ Repositorio: `yeagob/manifiest3`, privado. `gh` y `git` ya tienen la sesión ini
 | `hotfix/<versión>` | `main` | `main` y `develop` | Arreglo urgente de lo ya desplegado |
 
 Los nombres van en minúsculas, sin tildes y con guiones: `feature/12-cordon-en-movil`.
+
+## Quién da el visto bueno
+
+- **Hacia `develop`:** quien hace el trabajo fusiona su pull request en cuanto pasan las pruebas y la documentación está en «Correcto». No espera a Santiago, que prueba el resultado en `develop`.
+- **Hacia `main`:** solo con el visto bueno de Santiago para esa versión.
+
+Si las pruebas fallan, no se fusiona, aunque el fallo parezca de otra sesión: se averigua de quién es y se le avisa.
 
 ## La carpeta compartida
 
@@ -63,50 +70,26 @@ Desde `D:\Projects\Manifiest 2`, con la issue 12 de ejemplo:
    gh pr create --base develop --title "Ampliar los botones del cordón en móvil" --body "Closes #12"
    ```
 
-8. Cuando Santiago dé el visto bueno, `gh pr merge <número> --merge`. La issue se cierra sola, porque `develop` es la rama por defecto en GitHub.
+8. Con las pruebas pasadas, `gh pr merge <número> --merge`. La issue se cierra sola, porque `develop` es la rama por defecto en GitHub.
 9. Desde la carpeta compartida: `git pull --no-rebase origin develop`, `git worktree remove .claude/worktrees/12-cordon-en-movil`, `git branch -d feature/12-cordon-en-movil` y `git push origin --delete feature/12-cordon-en-movil`. Si `worktree remove` avisa de cambios sin entregar, míralos antes de seguir.
 
 Una issue, una rama y un pull request. Lo que se descubra por el camino y no sea de esa issue va en otra.
 
 ## Archivos generados
 
-- **`Jugar.html`** no se incluye en las ramas de issue, porque chocaría en todas. Se rehace con `npm run entregar` al preparar la versión. Si una prueba lo ha cambiado en la copia de la issue, `git restore manifest3/Jugar.html`.
+- **`Jugar.html`** no se incluye en las ramas de issue, porque chocaría en todas. Se rehace con `npm run entregar` desde `develop` ya fusionado, en un pull request propio que solo lleva ese archivo, para que Santiago pruebe lo último. Si choca, se vuelve a generar desde el `develop` nuevo. Si una prueba lo ha cambiado en la copia de la issue, `git restore manifest3/Jugar.html`.
 - **Índices de la documentación:** si chocan, acepta cualquiera de los dos lados y ejecuta `indices`.
 - **`docs/proceso/imagenes/registro.json`:** si choca, conserva las entradas de los dos lados.
 
-## Sacar una versión
+## Versiones y arreglos urgentes
 
-Solo cuando Santiago lo pida. La versión es la de `manifest3/package.json`, y sube el segundo número con novedades y el tercero con arreglos.
+`release/*` y `hotfix/*` cambian el número, terminan en `main` con su etiqueta y vuelven a `develop`. Los pasos están en la skill `control-de-versiones`.
 
-1. Crea la rama en su propia copia:
-
-   ```
-   git fetch origin
-   git worktree add --no-track -b release/0.4.0 .claude/worktrees/release-0.4.0 origin/develop
-   ```
-
-2. En ella, cambia `version` en `manifest3/package.json`, ejecuta `npm test` y `npm run entregar`, y haz el commit con `Jugar.html` incluido. Solo se admiten arreglos, no novedades.
-3. Súbela y abre el pull request con `--base main`. Se fusiona con `gh pr merge <número> --merge`.
-4. Etiqueta lo fusionado:
-
-   ```
-   git fetch origin main
-   git tag -a v0.4.0 origin/main -m "Versión 0.4.0"
-   git push origin v0.4.0
-   ```
-
-5. Lleva la misma rama a `develop` con otro pull request, `--base develop`, y fusiónalo.
-6. Borra la copia y la rama como en una issue. Si el `pull` de la carpeta compartida choca solo con `Jugar.html`, comprueba que nadie lo esté entregando y usa `git restore manifest3/Jugar.html`.
-
-Fusionar en `main` no publica nada por sí mismo. El despliegue se hace cuando Santiago lo pide, con los pasos de `manifest3/docs/tecnica/publicar-en-internet.md`.
-
-## Arreglo urgente
-
-Igual que una versión, pero la rama es `hotfix/0.4.1`, sale de `origin/main` y solo lleva ese arreglo. También termina en `main`, con su etiqueta, y en `develop`.
+Fusionar en `main` publica el juego en internet. `develop` y las demás ramas no despliegan nada.
 
 ## Lo que nunca se sube
 
-`manifest3/.env`, `manifest3/datos`, `manifest3/publico`, `.vercel` y las compilaciones `prueba*.html`. Están en `.gitignore`; no se añaden con `git add -f`. Las claves tampoco se escriben en mensajes, issues ni pull requests.
+`Media Refs`, `manifest3/.env`, `manifest3/datos`, `manifest3/publico`, `.vercel` y las compilaciones `prueba*.html`. Están en `.gitignore`; no se añaden con `git add -f`. Las claves tampoco se escriben en mensajes, issues ni pull requests.
 
 Si una clave llega a GitHub, borrarla en otro commit no sirve: hay que avisar a Santiago para que la anule y cree otra.
 

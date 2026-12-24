@@ -8,7 +8,7 @@ async function empieza(p,m){await p.open(process.env.PAGINA||'Jugar.html');await
 const PRUEBAS={
   async inventario(p,n){
     await empieza(p,'papel');await p.ev("qa.P.accion('ficha:'+qa.s.ctrl)");await sleep(500);
-    const k=await en(p,"return L().items.find(k=>!['dni','movil','camara','poema'].includes(k))");await p.press('obj:'+await p.ev('qa.s.ctrl')+'|'+k);await sleep(400);await p.shot(out+'/inventario-'+n+'.jpg');
+    const k=await en(p,"return L().items.find(k=>!['dni','movil','camara','poema'].includes(k))");await p.ev("qa.P.accion('obj:"+await p.ev('qa.s.ctrl')+'|'+k+"')");await sleep(400);await p.shot(out+'/inventario-'+n+'.jpg');
     assert.equal(await p.ev("document.querySelectorAll('#modal [data-a^=\"dar:\"]').length"),0,'sigue la lista de dar');return k;
   },
   async arrastrar(p,n){
@@ -18,8 +18,8 @@ const PRUEBAS={
     const lleva=async(de,a,foto)=>{await baja(...de);const c=await a(0);for(let i=1;i<=6;i++){await mueve(de[0]+(c[0]-de[0])*i/6,de[1]+(c[1]-de[1])*i/6);await sleep(40);}const d=await a(1);await mueve(...d);await sleep(250);if(foto)await p.shot(out+'/'+foto+'-'+n+'.jpg');await sube(...d);await sleep(400);};
     if(dedo)await p.send('Emulation.setTouchEmulationEnabled',{enabled:true,maxTouchPoints:5});
     await empieza(p,'papel');await sleep(6000);const k=await en(p,"return L().items.find(k=>!['dni','movil','camara','poema'].includes(k))");
-    const id=await en(p,`const g=[...document.querySelectorAll('#yo .gente [data-a]')].map(b=>b.dataset.a.slice(6));return g.find(i=>{const q=G(i);return !q.items.includes('${k}')&&q.items.length<5;})`);assert.ok(id,'nadie a quien dar');
-    const obj='.lleva [data-a$="|'+k+'"]',cara='#yo .gente [data-a="tocar:'+id+'"]',tiene=i=>en(p,`return G('${i}').items.includes('${k}')`),yo=await p.ev('qa.s.ctrl');
+    const id=await en(p,`const g=[...document.querySelectorAll('#yo .gente [data-a]')].map(b=>b.dataset.a.slice(7));return g.find(i=>{const q=G(i);return !q.items.includes('${k}')&&q.items.length<5;})`);assert.ok(id,'nadie a quien dar');
+    const obj='.lleva [data-a$="|'+k+'"]',cara='#yo .gente [data-a="llevar:'+id+'"]',tiene=i=>en(p,`return G('${i}').items.includes('${k}')`),yo=await p.ev('qa.s.ctrl');
     const hasta=async i=>i?await centro(cara):(await centro(cara))||[innerX,innerY];const [innerX,innerY]=await p.ev('[innerWidth/2,innerHeight/2]');
     await lleva(await centro(obj),hasta,'arrastrar');assert.equal(await p.ev('qa.modal'),'dar','no pide confirmación');assert.ok(!await tiene(id),'se pasa sin confirmar');await p.shot(out+'/confirmar-'+n+'.jpg');
     await p.press('close');await sleep(300);assert.ok(await tiene(yo),'al decir que no, se pierde');

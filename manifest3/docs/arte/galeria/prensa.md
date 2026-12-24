@@ -1,8 +1,8 @@
 ---
 titulo: Capturas de prensa y redes
-resumen: La cámara de 360 grados, el selfi, las redes, los avisos y la portada con la foto de la partida.
+resumen: La cámara de 360 grados, el selfi, la red, las noticias, los avisos y la portada con la foto de la partida.
 estado: hecho
-actualizado: 2026-12-22
+actualizado: 2026-12-24
 codigo: []
 skills: []
 ---
@@ -21,7 +21,8 @@ Estás en: [Documentación de Manifiest](../../INDICE.md) › [Arte](../INDICE.m
 - [El móvil de cualquiera](#el-móvil-de-cualquiera)
 - [El visor en un móvil](#el-visor-en-un-móvil)
 - [Compartir](#compartir)
-- [Postal](#postal)
+- [Corrillo](#corrillo)
+- [Noticias](#noticias)
 - [Un aviso](#un-aviso)
 - [El aviso de un compañero](#el-aviso-de-un-compañero)
 - [El cristal de una tienda del barrio](#el-cristal-de-una-tienda-del-barrio)
@@ -29,6 +30,8 @@ Estás en: [Documentación de Manifiest](../../INDICE.md) › [Arte](../INDICE.m
 - [Arde una gran marca](#arde-una-gran-marca)
 - [Elegir la portada](#elegir-la-portada)
 - [La portada](#la-portada)
+- [Compartir fuera del juego](#compartir-fuera-del-juego)
+- [La portada que se envía](#la-portada-que-se-envía)
 - [Relacionado](#relacionado)
 
 <!-- navegacion:fin -->
@@ -49,7 +52,7 @@ El mismo instante, girando hacia el otro lado.
 
 ## La foto hecha
 
-![La foto revelada, con los botones Repetir, Compartir y Seguir la marcha](../../capturas/prensa/foto-hecha.jpg)
+![La foto revelada, con los botones Repetir, Publicar, Compartir y Seguir la marcha](../../capturas/prensa/foto-hecha.jpg)
 
 Se puede repetir sin que haya pasado el tiempo.
 
@@ -73,21 +76,27 @@ Los mandos quedan al alcance del pulgar.
 
 ## Compartir
 
-![La foto, cuatro frases posibles y tres redes](../../capturas/prensa/compartir.jpg)
+![La foto, las frases posibles y el botón Publicar en Corrillo](../../capturas/prensa/compartir.jpg)
 
-Se elige qué escribir y en qué red.
+Se elige qué escribir.
 
-## Postal
+## Corrillo
 
-![La red Postal con la foto de Lidia publicada](../../capturas/prensa/postal.jpg)
+![Corrillo con la foto de Lidia publicada](../../capturas/prensa/corrillo.jpg)
 
 La foto ya compartida.
+
+## Noticias
+
+![Noticias de La Voz del Barrio y Radio San Telmo](../../capturas/prensa/noticias.jpg)
+
+Aquí solo se lee. El mural, la pitada y los carteles se dieron por hechos desde el guion de la prueba.
 
 ## Un aviso
 
 ![Aviso: Vera ha subido una foto](../../capturas/prensa/aviso.jpg)
 
-Tocarlo abre la red donde se publicó.
+Tocarlo abre Corrillo.
 
 ## El aviso de un compañero
 
@@ -124,6 +133,18 @@ Cada foto dice qué provocaría.
 ![La Voz del Barrio con la foto de los gigantes](../../capturas/prensa/portada.jpg)
 
 El periódico del día siguiente.
+
+## Compartir fuera del juego
+
+![Panel de compartir con la foto, los botones de copiar y guardar y seis canales](../../capturas/prensa/compartir-fuera.jpg)
+
+Lo que sale en el ordenador. En el móvil se abre la hoja de compartir del teléfono.
+
+## La portada que se envía
+
+![La Voz del Barrio como imagen, con la dirección del juego al pie](../../capturas/prensa/portada-para-enviar.jpg)
+
+La página que recibe la otra persona.
 
 ## Relacionado
 

@@ -1,6 +1,7 @@
 import {INK,CREAM,RED,GOLD,BLUE,seeded,shade,mix,cut,rect,label,sans} from './paper.js';
 import {pegado,papel,cartel} from './papeles.js';
 import {PX,GENERO,ESCAPARATE,circ} from './fachadas.js';
+import {tr} from './idioma.js';
 const letra=(g,t,x,y,z,color,ancho=1e4,peso='900')=>{g.fillStyle=color;g.textAlign='center';g.textBaseline='middle';g.font=sans(z,peso);const m=g.measureText(t).width;if(m>ancho)g.font=sans(z*ancho/m,peso);g.fillText(t,x,y);};
 const LOGO={
   pera(g,x,y,s,f){const p=[[0,-1],[.24,-.9],[.34,-.6],[.4,-.25],[.66,.1],[.78,.5],[.62,.86],[.25,1],[-.25,1],[-.62,.86],[-.78,.5],[-.66,.1],[-.4,-.25],[-.34,-.6],[-.24,-.9]].map(([a,b])=>[x+a*s,y+b*s]);cut(g,p,'#3b3d42',{seed:3,amp:.5,shadow:2});cut(g,circ(x+s*.82,y+s*.12,s*.36),f,{seed:4,amp:.6,shadow:0});cut(g,[[x+s*.04,y-s*1.02],[x+s*.22,y-s*1.5],[x+s*.62,y-s*1.58],[x+s*.44,y-s*1.14]],'#6f8f56',{seed:5,amp:.4,shadow:1});},
@@ -15,21 +16,21 @@ const LOGO={
 const fila=(n,f)=>{for(let i=0;i<n;i++)f(i);};
 const folletos=(g,v,l,color)=>fila(l.length,i=>{const w=v.w/l.length-10,x=v.x+5+i*v.w/l.length,y=v.y+18+(i%2)*12;cut(g,rect(x,y,w,v.h-46,1),CREAM,{seed:i+40,shadow:2,print:papel('folleto'),printScale:.35,printA:.6});cut(g,rect(x+5,y+6,w-10,30,1),i%2?color:shade(color,.25),{seed:i+43,shadow:0,dots:.3,dotScale:.6});letra(g,l[i][0],x+w/2,y+50,17,RED,w-8);letra(g,l[i][1],x+w/2,y+68,10,INK,w-8);});
 export const TIPOS_LOCAL={
-  ladrillo:{rotulo:'BANCO LADRILLO',fondo:'#b9a17c',color:'#7a3526',tinta:CREAM,papel:'billete',casa:'piedra',cajero:true,dentro:(g,v)=>folletos(g,v,[['30 AÑOS','DE HIPOTECA'],['Y 30 MÁS','POR SI ACASO']],'#b5553a')},
-  comision:{rotulo:'CAJA COMISIÓN',fondo:'#7f9a90',color:'#244c48',tinta:GOLD,papel:'expediente',casa:'ensanche',cajero:true,dentro:(g,v)=>folletos(g,v,[['3 €','POR ENTRAR'],['5 €','POR SALIR'],['7 €','POR MIRAR']],'#3f7a70')},
-  pera:{rotulo:'Pera',fondo:'#c9ccca',color:'#e9e6dc',tinta:'#3b3d42',papel:'seda',casa:'oficina',lisa:true,dentro(g,v){LOGO.pera(g,v.x+v.w*.5,v.y+42,20,'#bccfc4');cut(g,rect(v.x+6,v.y+v.h-34,v.w-12,10,1),'#a98a62',{seed:4,shadow:2,print:papel('tabla'),printScale:.3});fila(5,i=>cut(g,rect(v.x+18+i*(v.w-34)/5,v.y+v.h-56,13,22,1),i%2?INK:'#e9e6dc',{seed:i,shadow:1}));}},
-  grasa:{rotulo:'REY GRASA',fondo:'#c1543a',color:GOLD,tinta:'#7a2620',papel:'carton',casa:'bloque',dentro(g,v){folletos(g,{...v,w:v.w*.62},[['MENÚ XXL','SUELDO XS']],'#b7392f');LOGO.grasa(g,v.x+v.w*.8,v.y+v.h*.62,20);}},
-  trapo:{rotulo:'TRAPO&YA',fondo:'#8d6f8a',color:INK,tinta:CREAM,papel:'retales',casa:'colmena',dentro(g,v){g.strokeStyle=INK;g.lineWidth=3;g.beginPath();g.moveTo(v.x+4,v.y+18);g.lineTo(v.x+v.w-4,v.y+17);g.stroke();fila(5,i=>{const x=v.x+22+i*(v.w-40)/4.2,c=[RED,BLUE,GOLD,'#6e9394','#c98f6c'][i];cut(g,[[x-14,v.y+26],[x,v.y+19],[x+14,v.y+26],[x+11,v.y+74],[x-11,v.y+74]],c,{seed:i,shadow:2,text:.2,textScale:.4});});label(g,'TODO A MITAD DE SUELDO',v.x+v.w/2,v.y+v.h-22,v.w-14,24,{color:RED,ink:CREAM,rot:-.03});}},
-  espuma:{rotulo:'CAFÉ SIRENITO',fondo:'#4f7a64',color:'#24513f',tinta:CREAM,papel:'kraft',casa:'tinta',dentro(g,v){fila(4,i=>{const x=v.x+16+i*(v.w-36)/3.6,y=v.y+v.h-24;cut(g,[[x-9,y-34],[x+11,y-34],[x+7,y],[x-5,y]],CREAM,{seed:i,shadow:2});cut(g,circ(x+1,y-18,6),'#2f6b52',{seed:i,shadow:0});cut(g,circ(x+1,y-38,12,7),'#fff6e0',{seed:i+5,shadow:1});});label(g,'AGUA CON CAFÉ · 6,50',v.x+v.w/2,v.y+26,v.w-16,26,{color:CREAM});}},
-  solaria:{rotulo:'SOLARIA PISOS',fondo:'#7f9ca3',color:'#3f5f6a',tinta:GOLD,papel:'mapa',casa:'oficina',dentro:(g,v)=>folletos(g,v,[['1.400 €','TRASTERO'],['2.100 €','CON VENTANA'],['HABLEMOS','CON AIRE']],'#5f7f8a')},
-  llave:{rotulo:'TU LLAVE FUERA',fondo:'#a96a72',color:'#8a3a4a',tinta:CREAM,papel:'entradas',casa:'colmena',dentro:(g,v)=>folletos(g,v,[['VENDA HOY','LLORE LUEGO'],['SE FUE','LA VECINA']],'#8a3a4a')},
-  pan:{rotulo:'PANADERÍA LOLA',fondo:'#c79a5a',color:GOLD,tinta:INK,papel:'tabla',toldo:'#b9683c',genero:'pan',nota:'HOY FIO'},
-  libros:{rotulo:'LIBRERÍA EL MARGEN',fondo:'#6f7f6a',color:CREAM,tinta:INK,papel:'cuaderno',toldo:'#4f6a5a',genero:'libro',nota:'ABIERTO'},
-  bar:{rotulo:'BAR MANOLO',fondo:'#a8553c',color:RED,tinta:CREAM,papel:'azulejo',toldo:RED,genero:'taza',nota:'HAY CALDO'},
-  mercero:{rotulo:'MERCERÍA PURI',fondo:'#b98a94',color:'#e3bdb2',tinta:INK,papel:'empapelado',toldo:'#7d5a78',genero:'boton',nota:'AGUJAS'}
+  ladrillo:{rotulo:tr('BANCO LADRILLO'),fondo:'#b9a17c',color:'#7a3526',tinta:CREAM,papel:'billete',casa:'piedra',cajero:true,dentro:(g,v)=>folletos(g,v,[[tr('30 AÑOS'),tr('DE HIPOTECA')],[tr('Y 30 MÁS'),tr('POR SI ACASO')]],'#b5553a')},
+  comision:{rotulo:tr('CAJA COMISIÓN'),fondo:'#7f9a90',color:'#244c48',tinta:GOLD,papel:'expediente',casa:'ensanche',cajero:true,dentro:(g,v)=>folletos(g,v,[['3 €',tr('POR ENTRAR')],['5 €',tr('POR SALIR')],['7 €',tr('POR MIRAR')]],'#3f7a70')},
+  pera:{rotulo:tr('Pera'),fondo:'#c9ccca',color:'#e9e6dc',tinta:'#3b3d42',papel:'seda',casa:'oficina',lisa:true,dentro(g,v){LOGO.pera(g,v.x+v.w*.5,v.y+42,20,'#bccfc4');cut(g,rect(v.x+6,v.y+v.h-34,v.w-12,10,1),'#a98a62',{seed:4,shadow:2,print:papel('tabla'),printScale:.3});fila(5,i=>cut(g,rect(v.x+18+i*(v.w-34)/5,v.y+v.h-56,13,22,1),i%2?INK:'#e9e6dc',{seed:i,shadow:1}));}},
+  grasa:{rotulo:tr('REY GRASA'),fondo:'#c1543a',color:GOLD,tinta:'#7a2620',papel:'carton',casa:'bloque',dentro(g,v){folletos(g,{...v,w:v.w*.62},[[tr('MENÚ XXL'),tr('SUELDO XS')]],'#b7392f');LOGO.grasa(g,v.x+v.w*.8,v.y+v.h*.62,20);}},
+  trapo:{rotulo:tr('TRAPO&YA'),fondo:'#8d6f8a',color:INK,tinta:CREAM,papel:'retales',casa:'colmena',dentro(g,v){g.strokeStyle=INK;g.lineWidth=3;g.beginPath();g.moveTo(v.x+4,v.y+18);g.lineTo(v.x+v.w-4,v.y+17);g.stroke();fila(5,i=>{const x=v.x+22+i*(v.w-40)/4.2,c=[RED,BLUE,GOLD,'#6e9394','#c98f6c'][i];cut(g,[[x-14,v.y+26],[x,v.y+19],[x+14,v.y+26],[x+11,v.y+74],[x-11,v.y+74]],c,{seed:i,shadow:2,text:.2,textScale:.4});});label(g,tr('TODO A MITAD DE SUELDO'),v.x+v.w/2,v.y+v.h-22,v.w-14,24,{color:RED,ink:CREAM,rot:-.03});}},
+  espuma:{rotulo:tr('CAFÉ SIRENITO'),fondo:'#4f7a64',color:'#24513f',tinta:CREAM,papel:'kraft',casa:'tinta',dentro(g,v){fila(4,i=>{const x=v.x+16+i*(v.w-36)/3.6,y=v.y+v.h-24;cut(g,[[x-9,y-34],[x+11,y-34],[x+7,y],[x-5,y]],CREAM,{seed:i,shadow:2});cut(g,circ(x+1,y-18,6),'#2f6b52',{seed:i,shadow:0});cut(g,circ(x+1,y-38,12,7),'#fff6e0',{seed:i+5,shadow:1});});label(g,tr('AGUA CON CAFÉ')+' · 6,50',v.x+v.w/2,v.y+26,v.w-16,26,{color:CREAM});}},
+  solaria:{rotulo:tr('SOLARIA PISOS'),fondo:'#7f9ca3',color:'#3f5f6a',tinta:GOLD,papel:'mapa',casa:'oficina',dentro:(g,v)=>folletos(g,v,[['1.400 €',tr('TRASTERO')],['2.100 €',tr('CON VENTANA')],[tr('HABLEMOS'),tr('CON AIRE')]],'#5f7f8a')},
+  llave:{rotulo:tr('TU LLAVE FUERA'),fondo:'#a96a72',color:'#8a3a4a',tinta:CREAM,papel:'entradas',casa:'colmena',dentro:(g,v)=>folletos(g,v,[[tr('VENDA HOY'),tr('LLORE LUEGO')],[tr('SE FUE'),tr('LA VECINA')]],'#8a3a4a')},
+  pan:{rotulo:tr('PANADERÍA LOLA'),fondo:'#c79a5a',color:GOLD,tinta:INK,papel:'tabla',toldo:'#b9683c',genero:'pan',nota:tr('HOY FIO')},
+  libros:{rotulo:tr('LIBRERÍA EL MARGEN'),fondo:'#6f7f6a',color:CREAM,tinta:INK,papel:'cuaderno',toldo:'#4f6a5a',genero:'libro',nota:tr('ABIERTO')},
+  bar:{rotulo:tr('BAR MANOLO'),fondo:'#a8553c',color:RED,tinta:CREAM,papel:'azulejo',toldo:RED,genero:'taza',nota:tr('HAY CALDO')},
+  mercero:{rotulo:tr('MERCERÍA PURI'),fondo:'#b98a94',color:'#e3bdb2',tinta:INK,papel:'empapelado',toldo:'#7d5a78',genero:'boton',nota:tr('AGUJAS')}
 };
 export const ESTADOS_LOCAL=['intacto','pintado','roto','ardiendo','quemado'];
-const PINTADAS=['LADRONES','NO SE VENDE','FUERA','BASTA YA'];
+const PINTADAS=[tr('LADRONES'),tr('NO SE VENDE'),tr('FUERA'),tr('BASTA YA')];
 function llama(g,x,y,s,seed){const r=seeded(seed*7+1);for(const [k,c] of [[1,RED],[.7,'#d9702f'],[.42,GOLD]]){const w=s*.42*k,h=s*k;cut(g,[[x-w,y],[x-w*1.1,y-h*.4],[x-w*.5,y-h*.3-r()*8],[x-w*.25,y-h*.95],[x+w*.2,y-h*.5],[x+w*.6,y-h*(.75+r()*.2)],[x+w,y-h*.3],[x+w*.85,y]],c,{seed:seed+k*10,amp:2,step:8,shadow:k===1?3:0,dots:.14});}}
 function roto(g,v,seed,color){
   const r=seeded(seed*5+9),x=v.x+v.w*.52,y=v.y+v.h*.5,p=[];for(let i=0;i<18;i++){const a=i/18*Math.PI*2,q=i%2?.26+r()*.1:.42+r()*.12;p.push([x+Math.cos(a)*v.w*q,y+Math.sin(a)*v.h*q*1.05]);}
@@ -45,11 +46,11 @@ function estropear(g,c,m,v,d,y,l,estado){
     cut(g,rect(v.x-6,v.y-6,v.w+12,v.h+12,3),'#1d1918',{seed,amp:4,shadow:1});cut(g,rect(d.x,d.y,d.w,d.h,2),'#1d1918',{seed:seed+1,amp:3,shadow:0});
     for(const [a,w] of [[v.x+v.w/2,v.w],[d.x+d.w/2,d.w]])cut(g,[[a-w*.5,y+60],[a-w*.42,y+20],[a-w*.16,y-22],[a+w*.05,y+4],[a+w*.24,y-46],[a+w*.46,y+26],[a+w*.52,y+60]],'#2a2423',{seed:seed+Math.round(a),amp:6,step:12,shadow:0,print:papel('lija'),printScale:.5});
     for(let i=0;i<3;i++){g.save();g.translate(v.x+v.w/2,v.y+24+i*40);g.rotate((r()-.5)*.24);cut(g,rect(-v.w*.56,-11,v.w*1.12,22,1),'#a07a50',{seed:seed+i,shadow:4,print:papel('tabla'),printScale:.4});g.restore();}
-    label(g,l.tipo==='comercio'?'GRACIAS POR TANTO':'VOLVEMOS EN BREVE',W*.42,v.y+v.h*.56,W*.52,28,{color:CREAM,rot:.05});
+    label(g,l.tipo==='comercio'?tr('GRACIAS POR TANTO'):tr('VOLVEMOS EN BREVE'),W*.42,v.y+v.h*.56,W*.52,28,{color:CREAM,rot:.05});
   }
 }
 export const bajo=function*(g,c,o){
-  const {W,H,seed}=c,l=o.local,m=TIPOS_LOCAL[l.marca]||{rotulo:(l.name||'TIENDA').toUpperCase(),fondo:c.col,color:CREAM,tinta:INK,papel:'tabla',toldo:'#5d6f86',nota:'ABIERTO'},y=H-3.4*PX,v={x:W*.09,y:y+66,w:W*.5,h:124},d={x:W*.67,y:y+64,w:W*.23,h:H-y-60},q=l.estado==='quemado',f=x=>q?mix(x,'#2a2423',.62):x,cristal=mix(c.th.tint,'#8fb0b0',.45);
+  const {W,H,seed}=c,l=o.local,m=TIPOS_LOCAL[l.marca]||{rotulo:(l.name||tr('TIENDA')).toUpperCase(),fondo:c.col,color:CREAM,tinta:INK,papel:'tabla',toldo:'#5d6f86',nota:tr('ABIERTO')},y=H-3.4*PX,v={x:W*.09,y:y+66,w:W*.5,h:124},d={x:W*.67,y:y+64,w:W*.23,h:H-y-60},q=l.estado==='quemado',f=x=>q?mix(x,'#2a2423',.62):x,cristal=mix(c.th.tint,'#8fb0b0',.45);
   cut(g,rect(W*.03,y,W*.94,H-y+6,1),f(m.fondo),{seed:seed+2,shadow:4,print:papel(m.papel),printScale:.5,printA:m.lisa?.4:.7});yield;
   cut(g,rect(v.x-6,v.y-6,v.w+12,v.h+12,1),f(shade(m.color,m.lisa?-.3:-.25)),{seed:seed+3,shadow:2});cut(g,rect(v.x,v.y,v.w,v.h,1),cristal,{seed:seed+4,shadow:0,dots:.12});if(!q){if(m.dentro)m.dentro(g,m.cajero?{...v,w:v.w-36}:v);else {if(m.genero&&!(ESCAPARATE[m.genero]&&pegado(g,ESCAPARATE[m.genero],v.x+6,v.y+6,v.w-12,v.h-12,seed+8)))GENERO[m.genero](g,v.x+18,v.y+v.h-8);cartel(g,v.x+v.w-58,v.y+34,48,66,seed%10,seed);}}yield;
   cut(g,rect(d.x-5,d.y-5,d.w+10,d.h+5,1),f(shade(m.color,-.3)),{seed:seed+5,shadow:2});cut(g,rect(d.x,d.y,d.w,d.h,1),m.toldo?f('#5a3f30'):f('#3f4a50'),{seed:seed+6,shadow:0,print:papel(m.toldo?'tabla':'folleto'),printScale:.35,printA:.6});cut(g,rect(d.x+7,d.y+10,d.w-14,m.toldo?66:110,1),mix(cristal,'#3f4a50',q?.8:.2),{seed:seed+7,shadow:0});

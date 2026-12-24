@@ -1,6 +1,6 @@
 ---
 name: ampliar-edificios
-description: Cómo añadir o cambiar edificios de Manifiest, un papel, un tipo de fachada, un edificio con nombre, el aspecto de un local o su reparto por la calle. Úsala al tocar src/papeles.js, src/fachadas.js, src/singulares.js, src/comercios.js, src/edificios.js o src/calle.js.
+description: Cómo añadir o cambiar edificios de Manifiest, un papel, un tipo de fachada, un edificio con nombre, el aspecto de un local o su reparto por la calle. Úsala al tocar src/papeles.js, src/costados.js, src/fachadas.js, src/singulares.js, src/comercios.js, src/edificios.js o src/calle.js.
 ---
 
 # Ampliar edificios
@@ -28,9 +28,13 @@ Cómo funciona: `manifest3/docs/arte/ciudad/edificios.md`. De qué está hecho: 
 3. Míralo con `node qa/ciudad.mjs fachadas qa/ciudad`.
 4. Si debe salir en calles reales, añádelo a `EDIFICIOS`, en `src/sitio.js`, y explícalo en `TIPOS`, en `mapas/describir.mjs`. Una tienda nueva va en `TIENDAS_SITIO`. Los colores que puede elegir la descripción están en `TONOS`.
 
+## Una pared lateral
+
+Sale sola del papel de la fachada, con `costado`, en `src/costados.js`. Con un papel nuevo, añade a `FOTOS` los trozos de muro que se le pegan. Dibújala en grises: el color lo pone cada casa y el blanco puro queda reservado al borde roto.
+
 ## Un edificio con nombre
 
-1. Dibújalo en `src/singulares.js` con `pieza(ancho, alto, arriba, lado, pasos)`, a 70 píxeles por metro.
+1. Dibújalo en `src/singulares.js` con `pieza(ancho, alto, arriba, lado, pasos, {color, papel, borde, mete})`, a 70 píxeles por metro. `color` y `papel` son los de su pared lateral; `borde` y `mete` solo hacen falta si sus extremos no llegan a la altura o al ancho de la pieza.
 2. Si puede venir de un mapa real, añádelo a `HITOS` y su escala a `ENCAJE`, en `src/calle.js`.
 3. Si es fijo de un tramo, añádelo a `fijos`, en `actualizar`, y pide a quien lleva `src/locales.js` que lo ponga en `FIJOS` con su ancho real en la calle.
 
@@ -51,6 +55,6 @@ La marca se crea con la skill `ampliar-locales`. Después, en `src/comercios.js`
 
 ## Comprobar
 
-1. `node --test tests/calle.test.js`: cada local en su sitio, sin agujeros y con calles que se abren, en todos los niveles y rutas.
+1. `node --test tests/calle.test.js`: cada local en su sitio, sin rendijas, con pared lateral donde sobresale y con calles que se abren, en todos los niveles y rutas.
 2. `node qa/escenario.mjs todo qa/ciudad/prueba`, que pinta la calle con el motor del juego. Mira las imágenes.
 3. Archiva las láminas, rehaz las de `docs/capturas/ciudad` y documenta con la skill `documentacion`.

@@ -52,6 +52,7 @@ Cuando alguien duda, hay que acercarse y entender qué le pasa. Si no, se va.
 - Zonas y bloques con carácter propio: batucada, camión con altavoz, gigantes, familias, bloque tapado.
 - Manejar a una sola persona, que mueve a su grupo o, gritando, a toda la mani.
 - Periodistas e influencers, con fotos de la propia partida en la portada.
+- Un [dron](manifest3/docs/interfaz/dron.md) con filtros, una biblioteca de portadas y fotos, y el [vídeo](manifest3/docs/historia/video-de-la-mani.md) de cada mani al terminarla.
 - Mapa con la ruta acordada y las alternativas.
 - Misiones centradas cada una en un grupo, hasta llegar a manejar una mani gigante.
 - Personajes con recortes de prensa propios de su grupo y cabezas generadas, todas distintas.
@@ -71,7 +72,7 @@ npm test
 
 El resto de órdenes está en [Compilar y probar](manifest3/docs/produccion/compilar-y-probar.md).
 
-El repositorio sigue Git Flow, con una rama por issue: [Ramas y versiones](manifest3/docs/produccion/ramas-y-versiones.md).
+El repositorio sigue Git Flow, con una rama por issue, y las versiones empiezan en la 0.0.1 alfa: [Ramas y versiones](manifest3/docs/produccion/ramas-y-versiones.md).
 
 Todo lo que se define o se construye queda documentado. Empieza siempre por el [índice de la documentación](manifest3/docs/INDICE.md); estos son buenos primeros pasos:
 
@@ -87,15 +88,16 @@ Para trabajar con Claude, las reglas están en [`CLAUDE.md`](CLAUDE.md) y las sk
 |---|---|
 | `manifest3` | El juego actual y su documentación |
 | `Astra-Nivel1`, `Astra-PoC`, `Prototype` | Versiones anteriores, como referencia |
-| `Media Refs` | Vídeos del juego original |
 
 ## Licencia
 
-Manifiest es software libre, creado por [Santiago Dopazo](https://github.com/yeagob) y publicado con la [GNU GPL v3](LICENSE). Puedes usarlo, cambiarlo y compartirlo; si distribuyes tu versión, su código tiene que ser abierto y llevar la misma licencia. Los vídeos de `Media Refs` quedan fuera. El detalle está en [Licencia](manifest3/docs/produccion/licencia.md).
+Manifiest es software libre, creado por [Santiago Dopazo](https://github.com/yeagob) y publicado con la [GNU GPL v3](LICENSE). Puedes usarlo, cambiarlo y compartirlo; si distribuyes tu versión, su código tiene que ser abierto y llevar la misma licencia. El detalle está en [Licencia](manifest3/docs/produccion/licencia.md).
 
 ## De dónde viene
 
 Manifiest es el primer videojuego que creó Santiago, hace unos quince años. Lo hizo en Unity y en enero de 2015 publicó su código para que cualquiera pudiera continuarlo. Esta versión lo recrea y conserva a parte de su reparto: Eli, Mónica, Marcos, Vicente, Manuel, Felipe, Francisco y Ángel ya marchaban entonces.
+
+El juego original se puede ver en dos vídeos: [primero](https://youtu.be/7WNl2SlQjFE) y [segundo](https://youtu.be/tfZtwnblw9Q).
 
 San Telmo, su gente y su prensa son ficción.
 

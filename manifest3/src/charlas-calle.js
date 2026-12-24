@@ -1,5 +1,6 @@
 import {C} from './dialogo.js';
-export const CALLE=[
+import {tr} from './idioma.js';
+export const CALLE=tr([
 C('sira',{
   hola:['Trabajo con chavales a los que el barrio se les ha quedado sin sitio. Hoy lo buscamos aquí.',[['¿Qué les dices tú?','dices'],['¿Por qué os tapáis la cara?','cara'],['¿Qué te pasó en la mano?','mano']],{acota:'Dibuja en el aire con la izquierda.'}],
   vuelve:['Otra vez por aquí. Eso ya es confianza.'],
@@ -130,4 +131,4 @@ C('vera',{
   segunda:['Pues contesta a quien escribe de madrugada, uno por uno. Gente que solo quiere que alguien esté. Eso no lo grabo.',[],{cuenta:3,calma:25}],
   deverdad:['Ninguna entera. Hice de mí un escaparate y ahora vivo en la trastienda. Creo que ser alguien es poder entrar y salir. Hoy, por ejemplo, llevo la cara lavada.',[],{calma:15,valor:8}]
 })
-];
+]);

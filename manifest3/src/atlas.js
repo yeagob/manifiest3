@@ -1,9 +1,9 @@
 import {canvas,cut} from './paper.js';
 import {TIPOS,tipoDe} from './vestuario.js';
-import {partes,HAIRS,GORROS,CARAS,EYES,CIERRES,MOUTHS,SHOUTS,NOSES} from './cabezas.js';
+import {partes,GESTOS,FINA,HAIRS,GORROS,CARAS,EYES,CIERRES,MOUTHS,SHOUTS,NOSES} from './cabezas.js';
 import {torso,adorno,recorte,manga,antebrazo,muslo,espinilla,ZAPATOS,CORTAS,mochila,panuelo,brazalete,mano,gigantes} from './prendas.js';
 import {ENSERES} from './enseres.js';
-import {MASAS,masa,FLECOS,fleco,CARASF,caraF,narizF,nucaE,barbaF,gafasF,gorroV,tapadoV,cascoV,auricularesV,zapatoV,capuchaE,cuelloE,bandaE,mochilaE,correaF,pancartaE,giganteE,manoMovil,manoDedos} from './vistas.js';
+import {MASAS,masa,ABIERTAS,abierta,FLECOS,fleco,CARASF,caraF,caraFina,narizF,nucaE,barbaF,gafasF,gorroV,tapadoV,cascoV,auricularesV,zapatoV,capuchaE,cuelloE,bandaE,mochilaE,correaF,pancartaE,giganteE,manoMovil,manoDedos} from './vistas.js';
 import {VEHICULOS} from './vehiculos.js';
 import {CAST,NPC} from './cast.js';
 export const LADO=2048;
@@ -15,10 +15,10 @@ export const prendasDe=()=>{
 };
 function trazos(){
   const l=[],q=(n,draw,box=[1.3,1.6,.65,.95],pag=0)=>l.push({n,draw,box,pag});
-  const cab=partes((g,...a)=>g.poner(...a)),vieja=(n,p)=>q(n,(g,R)=>p.draw(g,R));
-  for(let i=0;i<CARAS;i++)vieja('cara'+i,cab.cara(i));for(let i=0;i<EYES;i++)vieja('ojos'+i,cab.ojos(i));for(let i=0;i<CIERRES;i++)vieja('cierre'+i,cab.cierre(i));for(let i=0;i<MOUTHS;i++)vieja('boca'+i,cab.boca(i));for(let i=0;i<SHOUTS;i++)vieja('grito'+i,cab.grito(i));
+  const cab=partes((g,...a)=>g.poner(...a)),vieja=(n,p,...sitio)=>q(n,(g,R)=>p.draw(g,R),...sitio);
+  for(let i=0;i<CARAS;i++)vieja('cara'+i,cab.cara(i));for(let i=0;i<FINA.length;i++)vieja('cara.fina'+i,cab.fina(i));for(let i=0;i<EYES;i++)for(const e of ['',...GESTOS])vieja('ojos'+i+e,cab.ojos(i,e),[.5,.32,.22,.44],1);for(let i=0;i<CIERRES;i++)vieja('cierre'+i,cab.cierre(i));for(let i=0;i<MOUTHS;i++)vieja('boca'+i,cab.boca(i),[.4,.3,.14,.2],1);for(const k of ['grito','coro','risa','susto'])for(let i=0;i<SHOUTS;i++)vieja(k+i,cab[k](i),[.4,.3,.14,.2],1);
   for(let i=0;i<NOSES;i++)vieja('nariz'+i,cab.nariz(i));for(const k of HAIRS)vieja('pelo.'+k,cab.pelo(k));for(let i=0;i<4;i++)vieja('barba'+i,cab.barba(i));for(const k of GORROS)vieja('gorro.'+k,cab.gorro(k));
-  for(let i=0;i<3;i++)vieja('gafas'+i,cab.gafas(i));for(const k of ['auriculares','antifaz','tapado','antidisturbios'])vieja(k,cab[k]());for(const k of ['antifaz','tapado'])vieja(k+'C',cab[k](true));
+  for(let i=0;i<3;i++)vieja('gafas'+i,cab.gafas(i));for(const k of ['auriculares','antifaz','tapado','antidisturbios'])vieja(k,cab[k]());for(const k of ['antifaz','tapado'])for(const e of ['C',...GESTOS])vieja(k+e,cab[k](e));
   for(const [t,tops] of Object.entries(prendasDe())){
     for(const k of tops){q('torso.'+t+'.'+k,torso(t,k));q('adorno.'+t+'.'+k,adorno(t,k));}
     if([...tops].some(k=>CORTAS.includes(k)))q('manga.'+t,manga(t,true));q('brazo.'+t,manga(t,false));q('ante.'+t,antebrazo(t));q('muslo.'+t,muslo(t));q('espinilla.'+t,espinilla(t));
@@ -28,8 +28,8 @@ function trazos(){
   for(const [k,f] of Object.entries(ZAPATOS))q('zapato.'+k,f);
   q('mochila',mochila);q('panuelo',panuelo);q('brazalete',brazalete);q('mano',mano);
   for(const [k,f] of Object.entries(ENSERES))q('obj.'+k,f,[2,1.95,.8,1.6]);
-  for(const k of MASAS)q('masa.'+k,masa(k));for(const k of FLECOS)q('fleco.'+k,fleco(k));for(let i=0;i<CARASF;i++)q('caraF'+i,caraF(i));for(let i=0;i<3;i++){q('narizF'+i,narizF(i));q('gafasF'+i,gafasF(i));}for(let i=0;i<4;i++)q('barbaF'+i,barbaF(i));
-  for(const k of GORROS){q('gorroF.'+k,gorroV(k,false));q('gorroE.'+k,gorroV(k,true));}q('tapadoF',tapadoV(false));q('tapadoFC',tapadoV(false,true));q('tapadoE',tapadoV(true));q('antidisturbiosF',cascoV(false));q('antidisturbiosE',cascoV(true));
+  for(const k of MASAS)q('masa.'+k,masa(k));for(const k of ABIERTAS)q('masaF.'+k,abierta(k));for(const k of FLECOS)q('fleco.'+k,fleco(k));for(let i=0;i<CARASF;i++)q('caraF'+i,caraF(i));for(let i=0;i<FINA.length;i++)q('caraF.fina'+i,caraFina(i));for(let i=0;i<3;i++){q('narizF'+i,narizF(i));q('gafasF'+i,gafasF(i));}for(let i=0;i<4;i++)q('barbaF'+i,barbaF(i));
+  for(const k of GORROS){q('gorroF.'+k,gorroV(k,false));q('gorroE.'+k,gorroV(k,true));}for(const e of ['','C',...GESTOS])q('tapadoF'+e,tapadoV(false,e));q('tapadoE',tapadoV(true));q('antidisturbiosF',cascoV(false));q('antidisturbiosE',cascoV(true));
   for(const [k,f] of Object.entries({nucaE,auricularesV,zapatoV,capuchaE,cuelloE,bandaE,mochilaE,correaF}))q(k,f);q('obj.pancartaE',pancartaE,[1.4,1.6,.7,1.4]);
   for(let i=0;i<3;i++)q('giganteE'+i,giganteE(i),[1.7,3.3,.85,3.2],1);q('mano.movil',manoMovil,[1.2,2,.6,1.8],1);q('mano.dedos',manoDedos,[1.6,1.9,.8,.9],1);
   gigantes.forEach((o,i)=>q('gigante'+i,o.draw,[1.7,3.3,.85,3.2],1));
@@ -56,7 +56,7 @@ export const atlasPasos=function*(res=128){
   for(const pag of [0,1]){
     const g=paginas[pag].getContext('2d');let x=HUECO,y=HUECO,f=0;
     for(const p of l.filter(p=>p.pag===pag).sort((a,b)=>b.H-a.H)){
-      if(x+p.W+HUECO>LADO){x=HUECO;y+=f+HUECO;f=0;}if(y+p.H+HUECO>LADO)throw Error('El atlas no cabe en la página '+pag+': '+p.n);
+      if(x+p.W+HUECO>LADO){x=HUECO;y+=f+HUECO;f=0;}if(y+p.H+HUECO>LADO)throw Error(`El atlas no cabe en la página ${pag}: ${p.n}`);
       g.drawImage(p.img,x,y);const q=piezas[p.n]={i:lista.length,nombre:p.n,pag,u0:x/LADO,v0:y/LADO,u1:(x+p.W)/LADO,v1:(y+p.H)/LADO,ox:p.ox,oy:p.oy,w:p.w,h:p.h};lista.push(q);x+=p.W+HUECO;f=Math.max(f,p.H);
     }
     paginas[pag].usado=y+f;yield n;
@@ -66,4 +66,4 @@ export const atlasPasos=function*(res=128){
 export function atlas(res=128){
   if(hecho)return hecho;const p=atlasPasos(res);let q;do q=p.next();while(!q.done);return q.value;
 }
-export const pieza=n=>{const p=atlas().piezas[n];if(!p)throw Error('Falta la pieza '+n);return p;};
+export const pieza=n=>{const p=atlas().piezas[n];if(!p)throw Error(`Falta la pieza ${n}`);return p;};

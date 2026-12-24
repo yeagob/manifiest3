@@ -1,6 +1,7 @@
+import {tr} from './idioma.js';
 const PREFIJO='manifest3:',TOPE=200,BLOQUES=['vecindario','batucada','sindicato','instituto'];
-export const COLORES=[{hex:'#b7392f',nombre:'Rojo'},{hex:'#2d5b80',nombre:'Azul'},{hex:'#5f6f33',nombre:'Oliva'},{hex:'#e3b75c',nombre:'Mostaza'},{hex:'#6b4a7d',nombre:'Violeta'},{hex:'#2f7a78',nombre:'Verde agua'},{hex:'#c8672a',nombre:'Naranja'},{hex:'#c7698a',nombre:'Rosa'}];
-export const FRASES=[
+export const COLORES=tr([{hex:'#b7392f',nombre:'Rojo'},{hex:'#2d5b80',nombre:'Azul'},{hex:'#5f6f33',nombre:'Oliva'},{hex:'#e3b75c',nombre:'Mostaza'},{hex:'#6b4a7d',nombre:'Violeta'},{hex:'#2f7a78',nombre:'Verde agua'},{hex:'#c8672a',nombre:'Naranja'},{hex:'#c7698a',nombre:'Rosa'}]);
+export const FRASES=tr([
   {id:'jugado',texto:'¡Ya he jugado!'},
   {id:'toca',texto:'Te toca'},
   {id:'libre',texto:'Queda un grupo libre'},
@@ -9,7 +10,7 @@ export const FRASES=[
   {id:'policia',texto:'La policía está nerviosa'},
   {id:'plazo',texto:'Juego antes de que acabe el plazo'},
   {id:'gracias',texto:'Gracias por venir'}
-];
+]);
 const objeto=v=>v&&typeof v==='object'&&!Array.isArray(v)?v:{};
 const lista=v=>Array.isArray(v)?v:[];
 const cuenta=v=>{const n=Math.floor(Number(v));return Number.isFinite(n)?Math.min(999999,Math.max(0,n)):0;};
@@ -28,7 +29,7 @@ const conocida=q=>{const o=objeto(q),id=clave(o.id),a=apodo(o.apodo);return id&&
 const llevado=q=>{const o=objeto(q),id=clave(o.id);return id?{id,name:corto(o.name,40)||id,veces:Math.max(1,cuenta(o.veces))}:null;};
 export function revisarApodo(v){
   const n=[...limpio(v)].length;
-  return n<2?'El apodo necesita al menos 2 caracteres.':n>18?'El apodo puede tener 18 caracteres como máximo.':'';
+  return n<2?tr('El apodo necesita al menos 2 caracteres.'):n>18?tr('El apodo puede tener 18 caracteres como máximo.'):'';
 }
 export function nuevaCara(actual=''){
   let id;do id=BLOQUES[azar(BLOQUES.length)]+'.'+azar(24);while(id===actual);

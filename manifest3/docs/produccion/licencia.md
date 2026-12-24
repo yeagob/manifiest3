@@ -43,7 +43,6 @@ A quien distribuye el juego o una versión suya:
 | Muros reales | Texturas de Poly Haven, CC0. Están en [Papeles de la ciudad](../arte/ciudad/papeles.md) |
 | Carteles antiguos | En Wikimedia Commons constan en dominio público. Autores y enlaces, en [Papeles de la ciudad](../arte/ciudad/papeles.md) |
 | Músicas y páginas de revista | Generadas con Gemini. Las condiciones de las músicas están en [Músicas](../arte/musicas.md) |
-| Vídeos de `Media Refs` | No entran en la licencia. Son grabaciones del juego original y enseñan fotos y material de otras personas |
 
 ## Relacionado
 

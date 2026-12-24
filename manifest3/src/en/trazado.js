@@ -1,0 +1,21 @@
+export const EN={
+  'Plaza':'Square',
+  'Calle sin nombre':'Unnamed street',
+  'Deja tres huellas: carteles, pintadas o panfletos':'Leave three marks: posters, graffiti or leaflets',
+  'Hay mercado, mucha gente en la acera y paredes libres.':'There\'s a market, plenty of people on the pavement and free walls.',
+  'Convence a cinco personas de la acera':'Win over five people on the pavement',
+  'Hay un instituto entero mirando por la ventana.':'There\'s a whole school looking out of the window.',
+  'Que cinco coches piten con vosotros':'Get five cars honking with you',
+  'Tráfico parado y todo el mundo mirando.':'Traffic at a standstill and everyone watching.',
+  'Levanta una barricada para proteger la cola':'Build a barricade to protect the tail',
+  'Estrecho y sin prensa.':'Narrow and no press.',
+  'Casas a los dos lados y vecinas en los balcones.':'Houses on both sides and neighbours on the balconies.',
+  'Edificios altos y oficinas.':'Tall buildings and offices.',
+  'Una calle':'A street',
+  'El final de la ruta.':'The end of the route.',
+  'Fuera de lo acordado.':'Off the agreed route.',
+  'La ruta acordada.':'The agreed route.',
+  'El punto de salida.':'The starting point.',
+  'Son {real} metros.':'It is {real} metres long.',
+  'La mani llega a {name}. ¿Por dónde seguimos?':'The march reaches {name}. Which way do we go?'
+};

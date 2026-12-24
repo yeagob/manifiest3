@@ -2,10 +2,12 @@ import {who} from './gente.js';
 import {OBJETOS} from './objetos.js';
 import {lead,get,gap,block,rnd,pick,clamp,log,say,bump,deed,grupo} from './nucleo.js';
 import {trato,esDuradero} from './trato.js';
+import {registrar} from './relato.js';
+import {tr} from './idioma.js';
 export const PRUEBAS=3;
 const AVISO=38,ENFADO=60;
 const propio=p=>p.items.filter(k=>OBJETOS[k]?.kind==='reparto');
-export const PISTAS=[
+export const PISTAS=tr([
   {id:'botas',tipo:'aspecto',comun:false,texto:'Lleva las botas recién estrenadas. Iguales que las de la fila azul.'},
   {id:'ropa',tipo:'aspecto',comun:true,texto:'Toda la ropa es nueva. Aún se le marca el doblez de la tienda.'},
   {id:'etiqueta',tipo:'aspecto',comun:true,texto:'Se ha tapado la cara, pero no se ha acordado de quitar la etiqueta de la capucha.'},
@@ -18,12 +20,12 @@ export const PISTAS=[
   {id:'nombres',tipo:'conversacion',comun:true,dice:'¿Y tú cómo te llamas? ¿Y tus amigos?',texto:'Pregunta por los nombres antes de decir el suyo.'},
   {id:'despues',tipo:'conversacion',comun:false,dice:'¿Dónde quedáis después? ¿Quién guarda el material?',texto:'Quiere saber dónde se guarda el material.'},
   {id:'organiza',tipo:'conversacion',comun:true,dice:'¿Quién organiza esto? ¿Tú le conoces?',texto:'Pregunta quién organiza el bloque.'}
-];
+]);
 export const TIPOS=['aspecto','conducta','inventario','conversacion'];
-const NORMAL=['Lleva la suela gastada y un pin de otra mani.','Canta con los ojos cerrados. Se la sabe entera.','Comparte el agua con quien tiene al lado.','Mira todo el rato si su gente sigue ahí.','Tiene pintura seca en las uñas.'];
+const NORMAL=tr(['Lleva la suela gastada y un pin de otra mani.','Canta con los ojos cerrados. Se la sabe entera.','Comparte el agua con quien tiene al lado.','Mira todo el rato si su gente sigue ahí.','Tiene pintura seca en las uñas.']);
 const pista=id=>PISTAS.find(q=>q.id===id);
 const esa=(s,p)=>!!s.infil&&s.infil.id===p.id;
-const ALIAS={f:['Mercedes','Sonia','Patricia','Beatriz'],m:['Fernando','Óscar','Alberto','Rodrigo']};
+const ALIAS=tr({f:['Mercedes','Sonia','Patricia','Beatriz'],m:['Fernando','Óscar','Alberto','Rodrigo']});
 export const nombreDni=(s,p)=>esa(s,p)&&s.infil.rasgos.includes('dni')?s.infil.alias:who(p.id).name;
 export const oculto=(s,id)=>!!s.infil&&!s.infil.found&&s.infil.id===id;
 export function rasgos(s,p){
@@ -54,26 +56,26 @@ function provocar(s,p,dt){
   const f=s.infil,a=lead(s),near=a&&a!==p&&gap(a,p)<3.5;
   if(f.plan!==null){
     f.plan-=dt;
-    if(near){f.plan=null;f.plant=50;say(s,p,'Era broma. No he dicho nada.');log(s,p.name+' se calla en cuanto te acercas.','');return;}
+    if(near){f.plan=null;f.plant=50;say(s,p,tr('Era broma. No he dicho nada.'));log(s,tr('{name} se calla en cuanto te acercas.',{name:p.name}),'');return;}
     if(f.plan>0)return;
     f.plan=null;f.plant=70;const o=s.objects.filter(o=>o.k==='contenedor'&&!o.dead&&!o.fire&&!o.bar&&Math.abs(o.x-p.x)<9).sort((a,b)=>Math.abs(a.x-p.x)-Math.abs(b.x-p.x))[0];
-    if(o&&!f.quemado){f.quemado=true;o.fire=30;bump(s,'tension',12);bump(s,'local',-6);log(s,'Arde un contenedor. Nadie del bloque sabe quién ha sido.','bad');}
-    else {bump(s,'tension',6);log(s,'Alguien del bloque insulta a los agentes y se esconde detrás de los demás.','bad');}
+    if(o&&!f.quemado){f.quemado=true;o.fire=30;s.excusa=s.time;registrar(s,'mani',o.x,'fuego');bump(s,'tension',12);bump(s,'local',-6);log(s,tr('Arde un contenedor. Nadie del bloque sabe quién ha sido.'),'bad');}
+    else {bump(s,'tension',6);log(s,tr('Alguien del bloque insulta a los agentes y se esconde detrás de los demás.'),'bad');}
     return;
   }
   f.plant-=dt;if(f.plant>0||near||p.v>1.5)return;
-  f.plan=7;say(s,p,'¿A qué esperamos? Vamos a quemar algo.',5);log(s,'Alguien del bloque anima a quemar cosas. Acércate y se le pasará.','bad');
+  f.plan=7;say(s,p,tr('¿A qué esperamos? Vamos a quemar algo.'),5);log(s,tr('Alguien del bloque anima a quemar cosas. Acércate y se le pasará.'),'bad');
 }
 export function infilStep(s,dt){
   calmarEnfados(s);
   const f=s.infil;if(!f||f.found)return;const p=get(s,f.id);
   f.t-=dt;if(f.t<=0){
-    f.t=AVISO;bump(s,'tension',7);log(s,'Alguien está avisando a la policía desde dentro.','bad');
-    const a=lead(s),id=f.rasgos.find(i=>pista(i).tipo==='conducta');if(p&&a&&a!==p&&gap(a,p)<5&&anotar(s,p,id))log(s,'Lo has visto de cerca. '+p.name+': '+pista(id).texto,'goal');
+    f.t=AVISO;bump(s,'tension',7);log(s,tr('Alguien está avisando a la policía desde dentro.'),'bad');
+    const a=lead(s),id=f.rasgos.find(i=>pista(i).tipo==='conducta');if(p&&a&&a!==p&&gap(a,p)<5&&anotar(s,p,id))log(s,tr('Lo has visto de cerca. {name}: {texto}',{name:p.name,texto:pista(id).texto}),'goal');
   }
   if(!p||p.role!=='mani')return;
   p.fear=0;
-  if(p.held&&p.held.t>3){const c=s.cops.find(c=>c.id===p.held.by);p.held=null;if(c){c.mode=c.base;c.target=null;c.cool=14;}log(s,'Paran a '+p.name+' y le sueltan sin pedirle nada.','bad');return;}
+  if(p.held&&p.held.t>3){const c=s.cops.find(c=>c.id===p.held.by);p.held=null;if(c){c.mode=c.base;c.target=null;c.cool=14;}log(s,tr('Paran a {name} y le sueltan sin pedirle nada.',{name:p.name}),'bad');return;}
   if(!p.hurt&&!p.held)provocar(s,p,dt);
 }
 export function esquiva(s,a,p){
@@ -86,10 +88,10 @@ function apartarse(s,p){
 }
 function rumor(s,p){
   const f=s.infil,q=get(s,f.id),a=lead(s);if(!q||s.time-f.rumor<12)return;f.rumor=s.time;
-  log(s,p.name+' te cuenta que alguien va preguntando cosas raras. '+(gap(q,a)<3?'Está muy cerca.':q.x>a.x?'Va más adelante.':'Va más atrás.'),'');
+  log(s,gap(q,a)<3?tr('{name} te cuenta que alguien va preguntando cosas raras. Está muy cerca.',{name:p.name}):q.x>a.x?tr('{name} te cuenta que alguien va preguntando cosas raras. Va más adelante.',{name:p.name}):tr('{name} te cuenta que alguien va preguntando cosas raras. Va más atrás.',{name:p.name}),'');
 }
 function fijarse(s,p){
-  const f=s.infil,ya=f.mirada?.id===p.id&&f.mirada.t===s.time;let text='Si sigues mirando se va a dar cuenta. Vuelve en un momento.';
+  const f=s.infil,ya=f.mirada?.id===p.id&&f.mirada.t===s.time;let text=tr('Si sigues mirando se va a dar cuenta. Vuelve en un momento.');
   if(!ya){
     f.mirada={id:p.id,t:s.time};const id=rasgos(s,p).find(i=>pista(i).tipo!=='conversacion'&&!vistas(s,p).includes(i));
     if(id)anotar(s,p,id);text=id?pista(id).texto:NORMAL[p.h%NORMAL.length];
@@ -106,11 +108,11 @@ function senalar(s,p){
   const f=s.infil;
   if(esa(s,p)&&sospecha(s,p).seguro){
     f.found=true;f.plan=null;deed(s,'infiltrado');p.role='gone';p.pose='';p.act=null;p.held=null;p.tx=p.x-30;s.out[p.id]='gone';block(s,p.b).n--;
-    say(s,p,'Os estáis equivocando...',4);bump(s,'tension',-14);bump(s,'ambient',10);log(s,p.name+' se quita la capucha y se marcha hacia los furgones.','goal');return;
+    say(s,p,tr('Os estáis equivocando...'),4);bump(s,'tension',-14);bump(s,'ambient',10);log(s,tr('{name} se quita la capucha y se marcha hacia los furgones.',{name:p.name}),'goal');return;
   }
   f.fallos++;(s.enfados||(s.enfados={}))[p.id]=s.time+ENFADO;p.no=true;if(!esa(s,p))p.fear=clamp(p.fear+20,0,100);
   bump(s,'ambient',-9);if(f.fallos>1)bump(s,'tension',4);
-  say(s,p,'¿Yo? Llevo diez años en esto.',4);log(s,'Señalas a '+p.name+' sin pruebas suficientes y el bloque no te sigue. Hacen falta '+PRUEBAS+' pistas de la misma persona.','bad');
+  say(s,p,tr('¿Yo? Llevo diez años en esto.'),4);log(s,tr('Señalas a {name} sin pruebas suficientes y el bloque no te sigue. Hacen falta {PRUEBAS} pistas de la misma persona.',{name:p.name,PRUEBAS}),'bad');
 }
 export function charlar(s,e,i,p){
   if(i!==0&&i!==1&&i!==2)return false;

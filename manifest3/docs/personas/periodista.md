@@ -2,7 +2,7 @@
 titulo: Periodista
 resumen: Quién es Lidia, qué la distingue, cómo se maneja y qué cambia en la mani cuando alguien lleva la cámara.
 estado: hecho
-actualizado: 2026-12-22
+actualizado: 2026-12-23
 codigo: []
 skills: []
 ---
@@ -36,12 +36,14 @@ Lleva la cámara, que es un objeto personal y no se presta. Cualquier persona ad
 
 ## Con qué se relaciona
 
+- Con la [policía](../policia/tactica.md#delante-de-una-cámara): se contiene cuando hay una cámara cerca, salvo en una carga.
+- Con [quién empezó](../historia/quien-empezo.md): lo primero que graba decide de qué lado se pone la prensa.
 - Con el [influencer](influencer.md): tiene muchos más seguidores, así que una foto suya llega más lejos si la comparte Vera.
 - Con la [portada](../historia/portada-del-dia-siguiente.md): quien juega elige cuál de sus fotos la ocupa.
 
 ## Cuándo se maneja
 
-Protagoniza la misión «Lo que no se ve no ha pasado», junto a Vera, y está en la mani grande del final. En las demás misiones las fotos se hacen con el móvil.
+Protagoniza la misión «Lo que no se ve no ha pasado», junto a Vera, y está en la mani grande del final. También va en el grupo de [El desalojo](../historia/misiones/el-desalojo.md). En las demás misiones las fotos se hacen con el móvil.
 
 ## Relacionado
 

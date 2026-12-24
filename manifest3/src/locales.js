@@ -2,18 +2,19 @@ import {LEVELS} from './levels.js';
 import {RUTAS} from './rutas.js';
 import {clamp,bump,deed,log,say,get,pick,able,suena} from './nucleo.js';
 import {witness} from './policia.js';
-export const MARCAS={
+import {tr} from './idioma.js';
+export const MARCAS=tr({
   banco:[{id:'ladrillo',name:'Banco Ladrillo'},{id:'comision',name:'Caja Comisión'}],
   multinacional:[{id:'pera',name:'Pera'},{id:'grasa',name:'Rey Grasa'},{id:'trapo',name:'Trapo&Ya'},{id:'espuma',name:'Café Sirenito'}],
   inmobiliaria:[{id:'solaria',name:'Solaria Pisos'},{id:'llave',name:'Tu Llave Fuera'}],
   comercio:[{id:'pan',name:'Panadería Lola'},{id:'libros',name:'Librería El Margen'},{id:'bar',name:'Bar Manolo'},{id:'mercero',name:'Mercería Puri'}]
-};
-export const CLASES={
+});
+export const CLASES=tr({
   banco:{name:'Banco',pintar:{local:3,tension:2},romper:{local:1,media:6,tension:10},quemar:{local:-8,media:14,tension:24}},
   multinacional:{name:'Multinacional',pintar:{local:2,media:1,tension:3},romper:{local:-1,media:9,tension:12},quemar:{local:-10,media:16,tension:25}},
   inmobiliaria:{name:'Inmobiliaria',pintar:{local:4,tension:2},romper:{local:3,media:5,tension:10},quemar:{local:-6,media:12,tension:22}},
   comercio:{name:'Comercio del barrio',pintar:{local:-4,tension:1},romper:{local:-14,media:6,tension:8,ambient:-8},quemar:{local:-32,media:14,tension:20,ambient:-16}}
-};
+});
 const MEZCLA=['comercio','banco','comercio','multinacional','inmobiliaria','comercio','multinacional','banco','comercio','inmobiliaria','multinacional'];
 const FIJOS={mercado:[36,8],instituto:[22,12],compas:[22,12],solaria:[30,12],corro:[30,12]},SIN=['solar','ministerio','plaza'];
 const nuevo=l=>({pintado:false,roto:false,fuego:0,quemado:false,...l});
@@ -40,12 +41,12 @@ function efecto(s,p,l,k){
   if(k==='pintar')return;
   const barrio=l.tipo==='comercio',cerca=s.people.filter(q=>q!==p&&Math.abs(q.x-p.x)<9);
   for(const q of cerca){if(q.role==='calle')q.support=clamp(q.support-(barrio?45:8),0,100);else if(q.role==='mani')q.fear=clamp(q.fear+(q.kid?10:barrio?9:4),0,100);}
-  const q=barrio&&cerca.find(q=>q.role==='calle'||able(q)&&!q.kid);if(q)say(s,q,pick(s,['¡Que ese es del barrio!','¿Y a esa gente qué le has pedido?','Ahí compro yo el pan.']),4);
+  const q=barrio&&cerca.find(q=>q.role==='calle'||able(q)&&!q.kid);if(q)say(s,q,pick(s,[tr('¡Que ese es del barrio!'),tr('¿Y a esa gente qué le has pedido?'),tr('Ahí compro yo el pan.')]),4);
 }
-export function pintarLocal(s,p,l){l.pintado=true;efecto(s,p,l,'pintar');log(s,p.name+' pinta la fachada de '+nombreLocal(l)+'.',l.tipo==='comercio'?'bad':'');}
+export function pintarLocal(s,p,l){l.pintado=true;efecto(s,p,l,'pintar');log(s,tr('{name} pinta la fachada de {nombreLocal}.',{name:p.name,nombreLocal:nombreLocal(l)}),l.tipo==='comercio'?'bad':'');}
 export function romperLocal(s,by,l){
   if(l.roto)return;const p=get(s,by);l.roto=true;suena(s,'cristal',l.x);s.stats.locales=(s.stats.locales||0)+1;deed(s,'escaparate');
-  if(p){efecto(s,p,l,'romper');log(s,l.tipo==='comercio'?p.name+' rompe el escaparate de '+nombreLocal(l)+'. Era del barrio.':'Cae el escaparate de '+nombreLocal(l)+'.','bad');witness(s,p,20);}
+  if(p){efecto(s,p,l,'romper');log(s,l.tipo==='comercio'?tr('{name} rompe el escaparate de {nombreLocal}. Era del barrio.',{name:p.name,nombreLocal:nombreLocal(l)}):tr('Cae el escaparate de {nombreLocal}.',{nombreLocal:nombreLocal(l)}),'bad');witness(s,p,20,'cristal');}
 }
-export function quemarLocal(s,p,l){l.fuego=60;suena(s,'llamas',l.x);s.stats.burned++;deed(s,'incendio');efecto(s,p,l,'quemar');log(s,'Arde '+nombreLocal(l)+'.','bad');witness(s,p,24);}
+export function quemarLocal(s,p,l){l.fuego=60;suena(s,'llamas',l.x);s.stats.burned++;deed(s,'incendio');efecto(s,p,l,'quemar');log(s,tr('Arde {nombreLocal}.',{nombreLocal:nombreLocal(l)}),'bad');witness(s,p,24,'fuego');}
 export function localesStep(s,dt){for(const l of s.locales||[])if(l.fuego>0){l.fuego-=dt;if(l.fuego<=0){l.fuego=0;l.quemado=true;}}}

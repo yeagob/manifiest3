@@ -76,5 +76,22 @@ Las decisiones de Santiago, que van en [Decisiones](../../vision/decisiones.md).
 | [Barra de cinco botones](2026-12-23-1710-barra-de-cinco-botones.md) | La barra de abajo con «Pedir», lo fijado y lo último que se ha hecho, e «Interactuar» al pinchar en alguien o en algo. | hecho |
 | [Familias sin corona](2026-12-23-1942-familias-sin-corona.md) | Se quita la corona de papel que llevaban algunas personas de las familias. | hecho |
 | [Juguetes y niños a hombros](2026-12-23-2207-juguetes-y-ninos-a-hombros.md) | Las familias llevan molinillos, ositos y globos, y algunos adultos van con una criatura a hombros. | hecho |
+| [Niños en primera fila](2026-12-23-2327-ninos-en-primera-fila.md) | Los niños de las familias van en las filas de delante, casi todos con globo, y detrás quienes llevan a una criatura a hombros. | hecho |
+| [Eli se reconoce como una chica](2026-12-23-2352-eli-se-reconoce-como-una-chica.md) | Eli deja de parecer que lleva barba: pelo largo, cara más fina y sin trama, ojos con pestañas y labios rojos. | hecho |
+| [La policía forma línea y la prensa toma partido](2026-12-24-0002-la-policia-forma-linea-y-la-prensa-toma-partido.md) | Línea de escudos, carga conjunta, aviso de detención y entradilla de la portada. | hecho |
+| [Paredes laterales de papel roto](2026-12-24-0002-paredes-laterales-de-papel-roto.md) | Las casas doblan la esquina con una pared que acaba en papel roto, y se cierran las rendijas entre fachadas. | hecho |
+| [Pinchar en las cosas de la calle](2026-12-24-0022-pinchar-en-las-cosas-de-la-calle.md) | Marcas sobre lo que se puede usar, objetos que se usan al pincharlos y cosas en primera persona. | hecho |
+| [Caras que cambian de expresión](2026-12-24-0908-caras-que-cambian-de-expresion.md) | Cada persona tiene cara normal, contenta, asustada y cantando, y otra mirada además del parpadeo. | hecho |
+| [Más caras femeninas y andróginas](2026-12-24-0908-mas-caras-femeninas-y-androginas.md) | El reparto y la multitud ganan caras finas, ojos con pestañas y peinados largos, y desaparece la trama que parecía barba. | hecho |
+| [Paridad en «Cuatro gatos»](2026-12-24-0944-paridad-en-cuatro-gatos.md) | Lola y Pepa entran entre las diez de siempre, con sus frases en la asamblea. | hecho |
+| [La ruta se elige en el mapa](2026-12-24-1341-la-ruta-se-elige-en-el-mapa.md) | En los cruces, los botones grandes dejan paso al mapa: se pulsa la propia ruta. | hecho |
+| [Móvil con una sola red y noticias](2026-12-24-1343-movil-con-una-sola-red-y-noticias.md) | El móvil pasa de tres redes a una, con una pestaña de noticias que solo se leen y el botón Cerrar. | hecho |
+| [Compartir el juego, las fotos y las portadas](2026-12-24-1346-compartir-el-juego-las-fotos-y-las-portadas.md) | Iconos de la portada, botón de compartir en las fotos y el periódico, y las imágenes que se envían. | hecho |
+| [La persona elegida sale abajo](2026-12-24-1354-la-persona-elegida-sale-abajo.md) | Las cuatro barras a media anchura, el cambio de persona desde «Viene con» y el panel de abajo con «Ver» e «Interactuar». | hecho |
+| [Muros libres y lanzar apuntando](2026-12-24-1358-muros-libres-y-lanzar-apuntando.md) | Un muro libre se usa sin llevar nada y las piedras se lanzan viendo la trayectoria | hecho |
+| [La sala de la imprenta y Adela](2026-12-24-1400-la-sala-de-la-imprenta-y-adela.md) | La imprenta pasa a ser el centro cultural del barrio: se dibujan la sala, el cartel de venta y a la madre de Eli. | hecho |
+| [El turno de Ferrer](2026-12-24-1403-el-turno-de-ferrer.md) | Primera versión de la misión en la que se manda a la policía: despliegue, órdenes, portada y vuelta de los agentes. | hecho |
+| [La policía detrás y con salidas](2026-12-24-1406-la-policia-detras-y-con-salidas.md) | La línea y la primera carga vienen desde atrás; por los lados solo se entra para disolver, con las salidas marcadas. | hecho |
+| [Dron, biblioteca y vídeo de la mani](2026-12-24-1414-dron-biblioteca-y-video-de-la-mani.md) | El dron con filtros, la biblioteca de portadas y fotos, y el vídeo aéreo que resume cada mani. | hecho |
 
 <!-- arbol:fin -->

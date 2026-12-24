@@ -30,6 +30,9 @@ La biografía de cada personaje, que va en [Personas](../personas/INDICE.md).
 |---|---|---|
 | [Asambleas](asambleas.md) | Lo que se cuenta entre una mani y la siguiente: días que pasan, asamblea, qué falló y qué se decide. | en-curso |
 | [Capítulos](capitulos.md) | Qué parte de la historia se puede jugar, cuál es propuesta y dónde está escrita cada una. | en-curso |
+| [La imprenta](la-imprenta.md) | Qué es la imprenta para San Telmo, quién va, por qué la vende un banco, qué razones hay en cada lado y cómo avanza la campaña. | en-curso |
 | [Portada del día siguiente](portada-del-dia-siguiente.md) | Cómo se elige la foto real de la portada, de dónde salen el titular y el texto, y qué consecuencias tiene. | hecho |
+| [Quién empezó](quien-empezo.md) | Qué graban las cámaras, cómo decide la prensa de qué lado se pone y qué cambia eso. | hecho |
+| [Vídeo de la mani](video-de-la-mani.md) | Cómo se ve al terminar un resumen de la mani desde un dron, qué momentos elige y cómo se rueda. | hecho |
 
 <!-- arbol:fin -->

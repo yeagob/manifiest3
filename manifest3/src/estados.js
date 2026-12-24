@@ -1,9 +1,10 @@
 import {holds} from './nucleo.js';
 import {poseOf} from './sim.js';
+import {tr} from './idioma.js';
 const en=(...l)=>(s,p,q)=>l.includes(q),hace=(...l)=>(s,p)=>!!p.act&&l.includes(p.act.k);
 const monta=k=>(s,p)=>s.shows.some(q=>q.k===k&&q.by===p.id);
 const abre=(s,p)=>!!s.porta?.includes(p.id);
-export const ESTADOS=[
+export const ESTADOS=tr([
   {id:'suelo',name:'En el suelo',tono:'mal',si:en('ko'),dibujo:'<path d="M10 3v14M3 10h14"/>'},
   {id:'detencion',name:'Le están deteniendo',tono:'mal',si:en('held'),dibujo:'<circle cx="5.5" cy="11" r="3.5"/><circle cx="14.5" cy="11" r="3.5"/><path d="M9 11h2"/>'},
   {id:'duda',name:'Duda',tono:'mal',si:(s,p)=>p.doubt>0,dibujo:'<path d="M6 7a4 4 0 1 1 5.6 3.7C10.5 11.2 10 11.8 10 13M10 16.5v.8"/>'},
@@ -37,7 +38,7 @@ export const ESTADOS=[
   {id:'corre',name:'Corriendo',si:(s,p)=>p.v>3.4,dibujo:'<circle cx="13" cy="3.5" r="1.8"/><path d="M5 8l5-2 3 3.5 4 .5M10 6.5L8.5 12l3.5 2v4M8.5 12L7 15H3"/>'},
   {id:'camina',name:'Caminando',si:(s,p)=>p.v>.1&&p.v<=3.4,dibujo:'<circle cx="10" cy="3.5" r="1.8"/><path d="M10 6.5V12l-3.5 5.5M10 12l3.5 5.5M6 10.5l4-3 4 3"/>'},
   {id:'quieta',name:'En pie',si:(s,p)=>p.v<=.1,dibujo:'<circle cx="10" cy="3.5" r="1.8"/><path d="M10 6.5v11M7 8v4.5M13 8v4.5"/>'}
-];
+]);
 export function estadosDe(s,p,n=3){
   if(p.role!=='mani')return [];const q=poseOf(s,p),l=[];
   for(const e of ESTADOS)if(e.si(s,p,q)&&!(e.id==='hace'&&l.length)&&!(e.id==='quieta'&&l.length)){l.push(e);if(l.length===n)break;}

@@ -1,5 +1,6 @@
 import {CIUDADES} from './ciudades.js';
 import {SITIOS} from './sitios.js';
+import {tr} from './idioma.js';
 export const EDIFICIOS=['vecinal','ensanche','estrecha','bloque','oficina','tinta','piedra','retales','colmena','madera','medianera','nave'];
 export const TONOS={ocre:'#c9a45f',albero:'#d8bd86',crema:'#d6c9a4',piedra:'#a99c84',gris:'#8a8d8a',ladrillo:'#a9583f',teja:'#b9764f',salmon:'#cf9a80',almagra:'#8d4a3c',verde:'#8f9a72',azul:'#7f95a0',tostado:'#9c7a55'};
 export const TIENDAS_SITIO=['pan','bazar','libro','reloj','zapato','cruz','camisa','taza','boton','llave'];
@@ -24,8 +25,8 @@ export function fichaDeRuta(tramos){
   for(const g of tramos)for(const o of g.opts){
     const k=o.via.real/o.via.w;
     for(const c of o.via.calles){
-      if(c.name==='Calle sin nombre'||c.name==='Plaza')continue;const q=m.get(c.name)||{calle:c.name,metros:0,ancho:c.ancho,plantas:c.plantas,tipo:c.tipo,cruza:[],cerca:[]};m.set(c.name,q);q.metros+=Math.round((c.to-c.x)*k);
-      const en=l=>l.filter(h=>h.x>=c.x&&h.x<=c.to).map(h=>h.name);q.cruza=[...new Set([...q.cruza,...en(o.via.cruces)])].filter(n=>n!=='Calle sin nombre').slice(0,6);q.cerca=[...new Set([...q.cerca,...en(o.via.hitos)])].slice(0,6);
+      if(c.name===tr('Calle sin nombre')||c.name===tr('Plaza'))continue;const q=m.get(c.name)||{calle:c.name,metros:0,ancho:c.ancho,plantas:c.plantas,tipo:c.tipo,cruza:[],cerca:[]};m.set(c.name,q);q.metros+=Math.round((c.to-c.x)*k);
+      const en=l=>l.filter(h=>h.x>=c.x&&h.x<=c.to).map(h=>h.name);q.cruza=[...new Set([...q.cruza,...en(o.via.cruces)])].filter(n=>n!==tr('Calle sin nombre')).slice(0,6);q.cerca=[...new Set([...q.cerca,...en(o.via.hitos)])].slice(0,6);
     }
   }
   return [...m.values()].sort((a,b)=>b.metros-a.metros);
@@ -33,6 +34,6 @@ export function fichaDeRuta(tramos){
 const enCasa=()=>typeof location!=='undefined'&&location.protocol==='http:'&&['127.0.0.1','localhost'].includes(location.hostname);
 export async function hayDescriptor(){if(!enCasa())return false;try{const r=await fetch('/api/sitio');return r.ok&&(await r.json()).hay===true;}catch{return false;}}
 export async function pedirSitio(mapa){
-  let r,d;try{r=await fetch('/api/sitio',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(mapa)});d=await r.json();}catch{throw Error('No se ha podido hablar con el servidor.');}
-  const s=r.ok&&sanearSitio(d.sitio,mapa.ciudad);if(!s)throw Error(d.error||'No ha llegado ninguna descripción.');return s;
+  let r,d;try{r=await fetch('/api/sitio',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(mapa)});d=await r.json();}catch{throw Error(tr('No se ha podido hablar con el servidor.'));}
+  const s=r.ok&&sanearSitio(d.sitio,mapa.ciudad);if(!s)throw Error(d.error||tr('No ha llegado ninguna descripción.'));return s;
 }
