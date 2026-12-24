@@ -47,6 +47,8 @@ Cada persona del reparto tiene vida propia: oficio, motivo, miedo, alguien de co
 
 ## Cómo se añade a alguien
 
+Antes de escribir la ficha, se usa obligatoriamente la skill [Herbert Marcuse](../../../.claude/skills/herbert-marcuse/SKILL.md) y se registra su trazabilidad narrativa en la documentación, según [Herbert Marcuse y las personas de Manifiest](herbert-marcuse.md).
+
 1. Se añade su ficha a `CAST` con todos los campos y tres recortes.
 2. Su `fear`, su `motive` y sus `items` tienen que existir en las listas compartidas, y `mate` tiene que ser alguien del reparto.
 3. Se coloca en un nivel, dentro de `src/levels.js`.
@@ -55,6 +57,7 @@ Cada persona del reparto tiene vida propia: oficio, motivo, miedo, alguien de co
 
 ## Relacionado
 
+- [Herbert Marcuse y las personas de Manifiest](herbert-marcuse.md): concepción y evolución de las personas del reparto.
 - [Simulación](../tecnica/simulacion.md): cómo actúan el miedo y la duda.
 - [Glosario](../vision/glosario.md): qué significa cada valor.
 - [Dirección de arte](../arte/direccion-de-arte.md): cómo se ve cada persona.

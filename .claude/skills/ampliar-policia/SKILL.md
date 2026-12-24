@@ -7,7 +7,7 @@ description: Añadir o cambiar unidades, vehículos, tácticas o reacciones de l
 
 Todas las órdenes se ejecutan desde `D:\Projects\Manifiest 2\manifest3`. El código no lleva comentarios.
 
-Para los agentes infiltrados, usa `ampliar-infiltrados`.
+Para los agentes infiltrados, usa `ampliar-infiltrados`. Si defines agentes nuevos con identidad, historia o arco, se aplica obligatoriamente `herbert-marcuse`: también son personas con contradicciones, responsabilidad y posibilidades de evolución.
 
 Cuando la policía la manda quien juega, las reglas están en `src/mando.js` y no pasan por `copsStep`. Una orden nueva se añade a `PUEDE` y a `mandar`, y su botón a `ORDENES`, en `src/turno.js`. Los agentes están en `src/agentes.js`. Se explica en `docs/policia/al-mando.md` y se prueba con `tests/mando.test.js` y `qa/turno.mjs`.
 

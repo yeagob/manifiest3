@@ -63,7 +63,7 @@ Aquí empieza cualquier trabajo sobre el juego. Elige la carpeta por lo que nece
 | [Manifestación](manifestacion/INDICE.md) | Cómo es la mani por dentro: zonas, bloques, consignas, energía y movimiento del conjunto. | 6 |
 | [Multijugador](multijugador/INDICE.md) | Jugar con otras personas: partidas, quién lleva qué grupo, perfil de usuario y vida social. | 4 |
 | [Mundo](mundo/INDICE.md) | Lugares, rutas acordadas y alternativas, tráfico y objetos de la calle. | 6 |
-| [Personas](personas/INDICE.md) | Quién marcha: reparto, grupos, rasgos, miedos, motivos y papeles como periodista o influencer. | 6 |
+| [Personas](personas/INDICE.md) | Quién marcha: reparto, grupos, rasgos, miedos, motivos y papeles como periodista o influencer. | 7 |
 | [Policía](policia/INDICE.md) | Unidades, vehículos, cordones, detenciones y cargas, y qué las provoca. | 4 |
 | [Proceso](proceso/INDICE.md) | Archivo de todas las versiones de las imágenes, en orden, con los pasos que se dieron y cómo se hizo cada una. | 70 |
 | &nbsp;&nbsp;↳ [Pasos](proceso/pasos/INDICE.md) | Un documento por paso, del primero al último: qué se buscaba, cómo se hizo, qué cambió y sus imágenes. | 69 |
