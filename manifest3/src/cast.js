@@ -272,6 +272,9 @@ export const NPC = {
   ferrer:{id:'ferrer',name:'Capitana Ferrer',job:'Al mando del cordón',look:L('casco','#2d5b80',S2,'uniforme','#254c70',1.05,'')},
   ruiz:{id:'ruiz',name:'Agente Ruiz',job:'Prima de Luis',look:L('casco','#2d5b80',S4,'uniforme','#254c70',1,'')}
 };
+for(const i of ['eli','monica','ines','ioana','alexis','maria','carmen','rosa','nadia','lola','pepa','lia','ana','sira','consuelo','noa','olga','lidia','vera','yara'])byId[i].aire='fem';
+for(const i of ['angel','juan','miguel'])byId[i].aire='andro';
+for(const i of ['lidia','ferrer','ruiz'])NPC[i].aire='fem';
 export const REPLIES = {
   thanks:['Vale. Un rato más.','Gracias. De verdad.','Está bien. Pero no me sueltes.','Contigo sí.'],
   wrong:['No es eso...','Ya, pero no se me pasa.','Eso no me ayuda ahora.'],
