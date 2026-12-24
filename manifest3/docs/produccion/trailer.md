@@ -22,28 +22,33 @@ Estás en: [Documentación de Manifiest](../INDICE.md) › [Producción](INDICE.
 
 <!-- navegacion:fin -->
 
-Dura 1 minuto y 52 segundos, en horizontal, a 1080p y 60 cuadros por segundo. Todas las imágenes salen del juego. Lo narra Mónica, en español. La primera versión le gustó a Santiago. La segunda, del 24 de diciembre, es igual pero con la Eli y los edificios nuevos. No está publicado en ningún sitio.
+Dura 1 minuto y 52 segundos, en horizontal, a 1080p y 60 cuadros por segundo. Lo narra Mónica, en español. No está publicado en ningún sitio.
+
+Hay dos versiones. La primera, del 23 de diciembre, le encantó a Santiago y se conserva. La segunda, la que montan estos archivos, sigue el [guion del segundo tráiler](guion-del-trailer.md): la imprenta como casa del barrio.
 
 ## Qué cuenta
 
-| Segundos | Qué se ve | Qué dice Mónica |
-|---|---|---|
-| 0–12 | Eli sola con su pancarta, en blanco y negro de periódico | La última vez no vino nadie. Eli se quedó una hora con la pancarta. Por si acaso |
-| 12–20 | Entra el color. La imprenta con el cartel de cierre y diez personas en una calle enorme | Hoy quieren cerrar la imprenta. Y somos diez |
-| 20–32 | Mónica, Francisco y Manuel con su miedo y su motivo; la víspera y la asamblea | Una librera. Un minero jubilado. Un rotulista en paro. Cada cual, con su miedo. Pero el miedo pesa menos si se reparte |
-| 32–56 | Lo que se puede hacer, de 36 a 100 personas | |
-| 56–72 | «El desalojo» y sus tres salidas | Van a venir a por la puerta. Puedes aguantar. Puedes quemarlo todo. O puedes sacar de aquí a quien tiene miedo. Tú decides |
-| 72–80 | Una sola voz canta en el corro; Eli sola otra vez | La última vez no vino nadie. Cuéntanos ahora |
-| 80–104 | La misma pancarta y la grúa que sube hasta ver diez mil personas; tiras de gente que llenan la pantalla | |
-| 104–112 | El título | ¿Vienes? |
+Lo que dice Mónica está, con sus segundos, en el [guion](guion-del-trailer.md#narración).
 
-El primer plano de los diez y el de los diez mil empiezan igual a propósito: la respuesta a la primera frase es la imagen.
+| Segundos | Qué se ve |
+|---|---|
+| 0–13 | Adela y Eli solas en la sala de la imprenta, en blanco y negro. La caja de letras y la E, que se pone roja |
+| 13–20 | Solo conservan el color los rojos. Entra todo el color con la sala llena |
+| 20–26 | Felipe, Carmen y Rosa, con su día: letras, café y baile |
+| 26–32 | El cartel de «EN VENTA» y la fachada con el precio |
+| 32–56 | Lo que se puede hacer, de 36 a 100 personas, y la portada del periódico |
+| 56–72 | «El desalojo»: aguantar, empujar un contenedor en primera persona, sacar a la gente mayor y la carga |
+| 72–80 | La sala casi en silencio. Adela mira a Eli y Eli vuelve a tener color |
+| 80–104 | La pancarta y la grúa hasta ver diez mil personas, con «AQUÍ APRENDIERON», «AQUÍ SE CONOCIERON» y «Y AQUÍ SE QUEDAN» |
+| 104–112 | El título y «JUEGA AHORA EN TU NAVEGADOR, GRATIS» |
 
 ## Cómo se graba
 
 `construir.mjs` compila el juego aparte, en `prueba-trailer.html`, con más resolución y con la cámara libre. No toca `Jugar.html` ni `src`. `camara.mjs` lo abre con un reloj propio que avanza cuadro a cuadro, así que la imagen no pierde fluidez aunque cada cuadro tarde. `tomas.mjs` describe cada plano: la misión, cómo se prepara la calle y por dónde va la cámara.
 
-Para algunos planos se aparta gente, policía o contenedores que tapaban la cámara, y el incendio del banco se provoca. En «Aguantar», la carga no se da por terminada mientras dura el plano. `TOMA.cara` fija la expresión de una persona: Eli sale asustada cuando está sola, porque su cara de siempre sonríe, y Mónica también al poner a salvo a la gente. No se dibuja nada que el juego no tenga. Los retoques de color, los rótulos y los papeles rasgados son del montaje.
+Para algunos planos se aparta gente, policía o contenedores que tapaban la cámara, y el incendio del banco se provoca. En «Aguantar», la carga no se da por terminada mientras dura el plano. `TOMA.cara` fija la expresión de una persona: sirve para que nadie sonría en un momento triste.
+
+Las escenas de la sala usan el dibujo de las asambleas, con las personas colocadas para el tráiler y sin el panel de la charla. La caja de letras es lo único que el juego no tiene: la dibuja el montaje con el mismo papel. También son del montaje los retoques de color, los rótulos y los papeles rasgados.
 
 ## Música, voz y sonido
 
@@ -64,12 +69,13 @@ Desde `manifest3`, con una carpeta de trabajo fuera del repositorio:
 
 Los cuadros ocupan unos 7,5 GB y se graban en unos 10 minutos con cuatro procesos. `rodar.mjs pose` guarda tres imágenes por plano para revisar el encuadre y `montar.mjs fotos` saca los segundos que se le pidan ya montados. Las dos órdenes largas se pueden repartir en varios procesos, dando a cada uno unos planos o un tramo.
 
-La variable `ORIGEN` permite grabar desde otra copia del juego. La segunda versión se grabó desde `develop` del 24 de diciembre.
+La variable `ORIGEN` permite grabar desde otra copia del juego.
 
 Si cambia el ritmo de una misión, hay que revisar los segundos de `dir.corre` de sus planos: al cambiar la policía, los de «El desalojo» se quedaron sin agentes delante.
 
 ## Relacionado
 
+- [Guion del segundo tráiler](guion-del-trailer.md): la idea, las frases y los planos.
 - [Músicas](../arte/musicas.md): las que sí suenan en el juego.
 - [Sonido](../arte/sonido.md): cómo se sintetizan los cánticos.
 - [Historia](../historia/INDICE.md): la historia que resume el tráiler.

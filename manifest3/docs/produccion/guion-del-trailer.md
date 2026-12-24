@@ -1,9 +1,9 @@
 ---
 titulo: Guion del segundo tráiler
 resumen: Guion, narración y planos del tráiler sobre la imprenta como casa del barrio, con los segundos de cada frase.
-estado: propuesta
+estado: hecho
 actualizado: 2026-12-24
-codigo: []
+codigo: [trailer/guion.mjs, trailer/pedidos.json]
 skills: []
 ---
 # Guion del segundo tráiler
@@ -61,6 +61,8 @@ La lee Mónica, la voz `Sulafat`, grave, cercana y contenida, sin dramatizar. Cu
 
 Entre el 32 y el 56 no habla nadie. Entre el 80 y el 104, tampoco.
 
+Al grabar la voz, las entradas se movieron hasta un segundo y medio para que ninguna frase pise a otra. Los segundos exactos están en `VOCES`, en `trailer/guion.mjs`. «Eli» entra en el 78,3, a la vez que el color.
+
 ## Planos
 
 | Segundos | Qué se ve | De dónde sale |
@@ -72,13 +74,15 @@ Entre el 32 y el 56 no habla nadie. Entre el 80 y el 104, tampoco.
 | 20–26 | Tres fichas: Felipe, Carmen y Rosa | Como las del primero |
 | 26–28 | La persiana con el cartel «EN VENTA», y Adela y Eli delante | Escena «Jueves 7», a la salida, lugar `imprenta` |
 | 28–32 | La fachada entera, con Eli muy pequeña | «Cuatro gatos» |
-| 32–56 | Lo que se puede hacer, de 10 a 100 personas, con los mismos verbos | Como en el primero |
+| 32–56 | Lo que se puede hacer, de 36 a 100 personas, con los mismos verbos | Como en el primero |
 | 56–60 | La fila de escudos | «La fila azul» |
 | 60–72 | La puerta aguanta, alguien sale del brazo de otra persona, la carga | «El desalojo» |
 | 72–80 | Silencio. La sala, Adela con la letra y Eli a su lado. En «Eli», un primer plano de Eli | Escena final, «Jueves 28» |
 | 80–94 | La misma pancarta y la grúa que sube hasta las diez mil personas | Como en el primero |
 | 94–104 | Las tiras de gente | Como en el primero |
 | 104–112 | El título | Como en el primero |
+
+Al montarlo se añadieron dos momentos que pidió Santiago: la portada del periódico en el 46,75 y un contenedor empujado en primera persona en el 62.
 
 ## Rótulos
 

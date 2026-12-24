@@ -1,29 +1,31 @@
 export const DURA=112.2;
 export const PLANOS=[
-  [0,'sola',{negro:1,k:.94,entra:1.4}],[5.2,'acera',{negro:1}],[8.4,'cara',{negro:1,sale:.35}],
-  [12,'imprenta',{rasga:'color'}],[16,'diez',{k:1}],
-  [20,'monica',{ficha:0}],[22,'francisco',{ficha:1}],[24,'manuel',{ficha:2}],
-  [26,'vispera',{de:.6}],[28,'taller',{zoom:[1,1.22,.5,.62]}],
+  [0,'adela',{negro:1,k:.98,entra:1.4}],[5.2,'cerca',{negro:1}],[10,'caja',{letra:12.4}],
+  [13.4,'roja',{negro:1,rojo:1,color:[14.4,15.4]}],[16,'llena',{}],
+  [20,'felipe',{ficha:0}],[22,'carmen',{ficha:1}],[24,'rosa',{ficha:2}],
+  [26,'cartel',{}],[28,'fachada',{precio:28.4}],
   [32,'frente',{rasga:'rojo'}],[34,'charla',{zoom:[1.6,1.85,.5,.0],verbo:'HABLA'}],[36,'pintada',{verbo:'PINTA',lado:1}],[38,'juego',{zoom:[1.5,1.12,.42,.8],verbo:'HAZ RUIDO'}],
-  [40,'batucada',{de:.6}],[41,'tambores',{de:.7}],[42,'gigantes',{verbo:'CANTA'}],[44,'familias',{verbo:'CUIDA'}],[46,'camion',{}],
+  [40,'batucada',{de:.6}],[41,'tambores',{de:.7}],[42,'gigantes',{verbo:'CANTA'}],[44,'familias',{verbo:'CUIDA'}],[46,'camion',{diario:46.75}],
   [48,'editor',{zoom:[1,1.45,.3,.35],verbo:'CREA TU PROPIA MANI'}],[50,'dentro',{}],[52,'cien',{}],
-  [56,'fila',{rasga:'negro',oscuro:1}],[60,'aguantar',{oscuro:1,opcion:0,de:.3}],[62,'quemar',{oscuro:.25,opcion:1}],[65,'sacar',{oscuro:1,opcion:2}],[69,'embate',{oscuro:1,tiembla:1,de:.3}],[70.5,'carga',{oscuro:1,tiembla:.5}],
-  [72,'corazon',{de:3.2,oscuro:.6,entra:.5}],[75.5,'sola',{negro:1,de:3.2}],[78.2,'corazon',{de:6.3,oscuro:.6,sale:.12}],
+  [56,'fila',{rasga:'negro',oscuro:1}],[60,'aguantar',{oscuro:1,de:.3}],[62,'empuja',{oscuro:1,tiembla:.35}],[63.5,'sacar',{oscuro:1}],[67.5,'embate',{oscuro:1,tiembla:1,de:.3}],[69.5,'carga',{oscuro:1,tiembla:.5}],
+  [72,'silencio',{negro:1,rojo:1,entra:.7}],[75.6,'mira',{negro:1,rojo:1}],[77.4,'nombre',{negro:1,rojo:1,color:[78.3,79.3],sale:.12}],
   [80,'revela',{rasga:'rojo'}],[88,'rio',{}],[90,'dentro',{de:.2}],[91,'familias',{de:.8}],[92,'tambores',{de:.2}],[93,'gigantes',{de:1.3}],
   [94,'filas',{tiras:1}],[104,'fin',{}]
 ];
 export const FICHAS=[
-  {nombre:'MÓNICA',edad:36,oficio:'Librera',miedo:'el fuego',por:'el barrio'},
-  {nombre:'FRANCISCO',edad:64,oficio:'Minero jubilado',miedo:'una carga policial',por:'el trabajo'},
-  {nombre:'MANUEL',edad:31,oficio:'Rotulista en paro',miedo:'los uniformes',por:'el trabajo'}
+  {nombre:'FELIPE',edad:45,oficio:'Peón de obra',cuando:'Los lunes,',que:'letras'},
+  {nombre:'CARMEN',edad:78,oficio:'Modista jubilada',cuando:'A las cinco,',que:'café'},
+  {nombre:'ROSA',edad:44,oficio:'Conductora de autobús',cuando:'Los viernes,',que:'baile'}
 ];
-export const CUENTAS=[[17.2,20,'10'],[26,28,'14'],[32,34,'36'],[38,40,'60'],[52.5,56,'100']];
-export const OPCIONES=['AGUANTAR','QUEMARLO TODO','PONERLA A SALVO'];
-export const FRASES=[[90,92,'TODAS CON NOMBRE'],[92,94,'TODAS CON MIEDO'],[98,103.6,'Y TODAS AQUÍ']];
+export const CUENTAS=[[32,34,'36'],[38,40,'60'],[52.5,56,'100']];
+export const FRASES=[[90,92,'AQUÍ APRENDIERON'],[92,94,'AQUÍ SE CONOCIERON'],[98,103.6,'Y AQUÍ SE QUEDAN']];
+export const LLAMADA=[108.6,'JUEGA AHORA EN TU NAVEGADOR, GRATIS'];
 export const VOCES=[
-  ['1b',.2,3.2,1.5],['1b',3.95,6.75,5.5],['1b',7.6,8.6,9.3],
-  ['2b',.22,3.2,12.5],['2b',4.03,5.4,16.45],
-  ['3b',.3,1.6,20.3],['3b',3.3,5.1,22.2],['3b',6.88,8.85,24.1],['3b',10.8,13.1,26.05],['3b',14.9,16,28.45],['3b',16.39,17.5,29.65],['3b',17.79,19.1,30.8],
-  ['4a',.18,2.65,57],['4a',4.05,5.7,60.25],['4a',7.14,9.35,62.4],['4a',10.97,14.45,65.3],['4a',15.95,17.1,70.75],
-  ['1b',.2,3.2,75.45],['5c',.28,2.05,78.35],['6a',.93,1.95,108.1]
+  ['n1-2',.22,.86,1],['n1-2',1.24,3.6,1.85],['n1-2',6.7,7.86,5.4],['n1-2',8.14,9.12,6.8],['n1-2',9.74,11.62,8.05],['n1-2',14.76,16.1,10.45],['n1-2',19.24,19.76,12.42],['n1-2',22.94,23.6,13.75],
+  ['n2-1',.22,2.42,16.2],['n2-1',3.14,4.82,18.5],
+  ['n3-2',.22,.74,20.15],['n3-2',1.12,3.06,20.75],['n3-2',4.86,5.38,22.6],['n3-2',5.84,7.5,23.15],['n3-2',9.56,10.06,24.85],['n3-2',10.44,12.5,25.3],
+  ['n4-2',.24,1.86,27.2],['n4-2',3.44,4.76,29.05],['n4-2',6.7,8.24,30.3,3],
+  ['n5-2',.26,3.16,57],['n5-2',4.42,7.24,60.25],['n5-2',8.54,9.38,63.55],['n5-2',9.88,11.9,64.5],['n5-1',16.5,18.92,67.1],['n5-1',20.18,21.9,70.15],
+  ['n6-2',.24,1.56,72.4,-3],['n6-2',1.84,4.18,73.85,-3],['n6-2',10.66,11.4,76.1,-3],['n6-2',16.14,16.86,77.2,-3],['n6-2',21.06,21.6,78.3,-1],
+  ['n7-2',.2,2.76,105,2.5],['n7-2',3.92,4.62,107.7],['n7-2',5.76,7.48,108.85],['n7-2',8,8.8,110.6]
 ];

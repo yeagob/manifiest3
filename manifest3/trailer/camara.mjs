@@ -20,6 +20,14 @@ const MANO=`window.dir={
   cabeza(){return qa.s.blocks[0].x;},
   pon(id,x,y,dir=1){const p=dir_.de(id);p.x=p.ox=x;p.y=p.oy=y;p.dir=dir;p.stay=true;p.ord='sola';return p;},
   despeja(){const l=qa.s.people.filter(p=>p.role==='calle'&&p.y>.6);for(const p of l){p.y=p.oy=.35;}qa.s.npcs=qa.s.npcs.filter(n=>n.y<=.6);},
+  sala(lugar,gente,mas={}){
+    TOMA.escenas=[{dia:'',numero:'',hora:'',texto:'',lugar,gente,...mas}];window.__as({id:'gatos',alSalir(){}});const e=document.createElement('style');e.textContent='#asamblea .as-panel{transform:translateY(9000px)!important}#asamblea .as-dia,#asamblea .as-saltar{visibility:hidden}#asamblea canvas{width:3840px!important;height:2160px!important;inset:auto!important;left:0!important;top:0!important;transform-origin:0 0}';document.head.append(e);
+    const xs=gente.map(p=>p.x),v=3840/2.7;TOMA.x0=Math.max(0,Math.min(1600-v,(Math.min(...xs)+Math.max(...xs))/2-v/2));for(let i=0;i<20;i++)avanza(1/20);
+  },
+  acerca(x,y,e){
+    e=Math.max(1.351,e);const w=960/e,h=540/e,v=3840/2.7;x=Math.max(TOMA.x0+w,Math.min(TOMA.x0+v-w,x));y=Math.max(h,Math.min(800-h,y));
+    document.querySelector('#asamblea canvas').style.transform='translate('+(960-(x-TOMA.x0)*e)+'px,'+(540-y*e)+'px) scale('+e/2.7+')';
+  },
   calla(){qa.s.speech=[];qa.s.log=[];}
 };
 window.dir_=window.dir;window.suave=u=>u*u*(3-2*u);window.mez=(a,b,u)=>a+(b-a)*u;
