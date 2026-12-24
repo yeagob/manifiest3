@@ -58,6 +58,7 @@ Desde `manifest3`, después de `node build.mjs`:
 | `node qa/fijadas.mjs <tamaño> <carpeta>` | Que no haya más de cinco botones, lo reciente, fijar con la chincheta y con el dedo, e interactuar. Usa `prueba.html` |
 | `node qa/tiempo.mjs <tamaño> <carpeta>` | Las velocidades y que en pausa no cambie nada. Usa `prueba.html` |
 | `node qa/llegada.mjs <tamaño> <carpeta>` | La distancia, el final en el mapa y los botones de parar y seguir. Usa `prueba.html` |
+| `node qa/cruce.mjs <tamaño> <carpeta>` | Elegir la ruta en un cruce, por la línea y por el letrero. Usa `prueba.html` |
 | `node qa/paneles.mjs <tamaño> <carpeta>` | Que todo se cierra al pinchar fuera sin caminar, el DNI, el cambio de persona y el objetivo destacado. Usa `prueba.html` |
 | `node qa/teclado.mjs` | Teclado, paso del ratón y dar un objeto |
 
