@@ -15,6 +15,7 @@ Estás en: [Documentación de Manifiest](../INDICE.md) › [Visión](INDICE.md)
 **Contenido**
 
 - [Cómo se apunta](#cómo-se-apunta)
+- [24 de diciembre de 2026](#24-de-diciembre-de-2026)
 - [23 de diciembre de 2026](#23-de-diciembre-de-2026)
 - [22 de diciembre de 2026](#22-de-diciembre-de-2026)
   - [Tras jugar «Cuatro gatos»](#tras-jugar-cuatro-gatos)
@@ -35,6 +36,13 @@ Registro de lo que Santiago ha decidido. Que algo esté aquí significa que lo q
 ## Cómo se apunta
 
 Lo más reciente va arriba, agrupado por día. Cada fila dice qué se decidió y a qué carpeta afecta. Si una decisión cambia otra anterior, la nueva lo dice y la antigua se tacha. Las propuestas y suposiciones de Claude no van aquí hasta que Santiago las acepta.
+
+## 24 de diciembre de 2026
+
+| Decisión | Afecta a |
+|---|---|
+| Tiene que haber más paridad: más caras y pelos que parezcan femeninos o andróginos | [Cabezas](../arte/personajes/cabezas.md#caras-femeninas-y-andróginas) |
+| Cada persona tiene al menos cuatro caras, normal, cantando, contenta y asustada, y sus ojos tienen alguna variante además del parpadeo. Las caras no pueden verse fijas, sobre todo en la asamblea | [Cabezas](../arte/personajes/cabezas.md#las-expresiones), [Asambleas](../historia/asambleas.md) |
 
 ## 23 de diciembre de 2026
 
@@ -225,18 +233,7 @@ Santiago jugó la primera mani y probó el editor. En la mani encontró problema
 
 ### Arte
 
-| Decisión | Afecta a |
-|---|---|
-| Los edificios parecen hechos con manualidades: cada textura es un tipo de papel, de recorte o de revista, o trozos de muros, vallas y carteles reales, mezclando realidad y ficción | [Papeles de la ciudad](../arte/ciudad/papeles.md) |
-| Se descargan imágenes reales para los recortes y los muros, con la calidad reducida al máximo para que pesen lo mínimo | [Papeles de la ciudad](../arte/ciudad/papeles.md), [Personajes](../arte/personajes/INDICE.md) |
-| Las casas varían mucho de altura y de material. A veces cubren el cielo y salen por arriba, y hay huecos de calles para que respire | [Edificios](../arte/ciudad/edificios.md) |
-| Cada lámina de personajes tiene también su versión con la ciudad detrás, y la ciudad tiene láminas sola | [Láminas de la ciudad](../arte/galeria/ciudad.md) |
-| Las texturas de los personajes llevan recortes de revista y de periódico según su tipo y su grupo | [Personajes](../arte/personajes/INDICE.md) |
-| Cada tipo de personaje tiene identidad visual propia | [Personajes](../arte/personajes/INDICE.md) |
-| La documentación de arte explica los colores, las texturas y el porqué de cada forma y cada vestuario | [Personajes](../arte/personajes/INDICE.md) |
-| Las cabezas se generan de forma procedural, muy variadas y lo más optimizadas posible, salvo las tapadas | [Personajes](../arte/personajes/INDICE.md) |
-| Las maestras y los maestros tienen facción propia, como reconocimiento a quienes más se han manifestado en el último año | [Maestras y maestros](../manifestacion/maestros.md) |
-| Los personajes se mueven como recortes al estilo de South Park: a saltitos, torpes y bruscos, sin interpolaciones ni grandes animaciones. Cada persona camina con su cadencia y al correr va más rápido | [Arte](../arte/INDICE.md), [Técnica](../tecnica/INDICE.md) |
+Están en [Decisiones de arte](decisiones-de-arte.md).
 
 ### Multijugador, editor, técnica y forma de trabajar
 
@@ -244,5 +241,6 @@ Están en [Decisiones técnicas](decisiones-tecnicas.md).
 
 ## Relacionado
 
+- [Decisiones de arte](decisiones-de-arte.md): ciudad, personajes y movimiento.
 - [Decisiones técnicas](decisiones-tecnicas.md): multijugador, editor, código y forma de trabajar.
 - [Pilares](pilares.md): la idea del juego que resulta de estas decisiones.

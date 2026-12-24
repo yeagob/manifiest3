@@ -77,5 +77,7 @@ Las decisiones de Santiago, que van en [Decisiones](../../vision/decisiones.md).
 | [Familias sin corona](2026-12-23-1942-familias-sin-corona.md) | Se quita la corona de papel que llevaban algunas personas de las familias. | hecho |
 | [Juguetes y niños a hombros](2026-12-23-2207-juguetes-y-ninos-a-hombros.md) | Las familias llevan molinillos, ositos y globos, y algunos adultos van con una criatura a hombros. | hecho |
 | [Eli se reconoce como una chica](2026-12-23-2352-eli-se-reconoce-como-una-chica.md) | Eli deja de parecer que lleva barba: pelo largo, cara más fina y sin trama, ojos con pestañas y labios rojos. | hecho |
+| [Caras que cambian de expresión](2026-12-24-0908-caras-que-cambian-de-expresion.md) | Cada persona tiene cara normal, contenta, asustada y cantando, y otra mirada además del parpadeo. | hecho |
+| [Más caras femeninas y andróginas](2026-12-24-0908-mas-caras-femeninas-y-androginas.md) | El reparto y la multitud ganan caras finas, ojos con pestañas y peinados largos, y desaparece la trama que parecía barba. | hecho |
 
 <!-- arbol:fin -->

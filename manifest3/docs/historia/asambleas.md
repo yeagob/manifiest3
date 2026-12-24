@@ -81,6 +81,7 @@ Empieza al pulsar «Lo que pasó después» tras «Cuatro gatos», y al terminar
 
 - «Seguir» avanza, y «Saltar» va directo a la mani siguiente. Con teclado sirven Intro, los números de las respuestas y Escape.
 - La escena se centra en quien habla, con un corte brusco. En el taller le cae la luz de la lámpara y se levanta de la silla.
+- Las caras siguen la conversación. Con una duda, la gente se asusta; con un acierto del 75 o el 100 %, se alegra, y con uno del 25 %, se preocupa. Quien habla mueve la boca, y todo el mundo parpadea y mira a los lados. El retrato del texto lleva la misma cara.
 - Si se deja a medias, «Continuar» vuelve al mismo día. La asamblea empieza otra vez desde su primera frase.
 
 ## Cómo funciona
@@ -89,6 +90,7 @@ Empieza al pulsar «Lo que pasó después» tras «Cuatro gatos», y al terminar
 - La charla se convierte en una conversación del [sistema de conversaciones](../personas/conversaciones.md), con varias voces.
 - `lugares.js` dibuja los fondos y la pizarra. `escenario.js` coloca a la gente encima y `asamblea.js` lleva la pantalla.
 - El refuerzo viaja en `carry.refuerzo`, con la misión a la que va. `newGame` lo suma al bloque marcado con `refuerza` o, si no hay, al último activo. El valor por defecto es el campo `refuerzo` del nivel.
+- `tono` es la cara de un turno. La lleva quien habla y también el resto, salvo que `animo` diga otra. Si no hay ninguno, decide el acierto. En las escenas sin charla, `animo` se pone en cada persona.
 - La postura `silla`, en `figura.js`, es la de quien está sentado.
 
 `node qa/asambleas.mjs prueba.html` recorre todas en seis tamaños de pantalla y comprueba que el texto cabe, que los botones son grandes, que se retoma y que se salta. Con una carpeta detrás guarda una captura de cada paso.
