@@ -5,7 +5,7 @@ description: Cómo se numeran las versiones de Manifiest (tres cifras, «dev» e
 
 # Control de versiones en Manifiest
 
-Las ramas, los commits y los pull requests siguen la skill `git-flow`. Aquí está lo que va encima: el número, la etiqueta y el despliegue.
+Las ramas, los commits y los pull requests siguen la skill `git-flow`. Lo que trae cada versión lo registra la skill `changelog`. Aquí está lo que va encima: el número, la etiqueta y el despliegue.
 
 ## El número
 
@@ -18,7 +18,7 @@ Está en un solo sitio: `version`, en `manifest3/package.json`. Al compilar pasa
 | Etiqueta en `main` | `v0.0.1-alfa` | |
 
 - Son siempre tres cifras.
-- Cada despliegue de `main` es una versión nueva y sube la tercera cifra. No se repite un número ni se fusiona en `main` sin cambiarlo.
+- Cada despliegue de `main` es una versión nueva y sube la tercera cifra. Solo se repite el número si su despliegue falló y aún no tiene etiqueta.
 - La primera y la segunda cifra suben solo cuando Santiago lo diga. Al subir una, las de su derecha vuelven a cero.
 - «alfa» se mantiene hasta que Santiago diga que el juego cambia de etapa.
 - En `develop` no se ponen etiquetas ni se cambia el número en cada issue.
@@ -36,9 +36,9 @@ Solo con el visto bueno de Santiago, porque fusionar en `main` la publica. Con l
    git worktree add --no-track -b release/0.0.1 .claude/worktrees/release-0.0.1 origin/develop
    ```
 
-2. Desde `manifest3`, quita «dev» y pon la etapa: `npm version 0.0.1-alfa --no-git-tag-version`. Ejecuta `npm test` y `npm run entregar`, y haz el commit con `Jugar.html` incluido. Solo se admiten arreglos, no novedades.
+2. Desde `manifest3`, quita «dev» y pon la etapa: `npm version 0.0.1-alfa --no-git-tag-version`. La misma orden pasa a `CHANGELOG.md` lo apuntado en `changelog.d`; léelo y corrige lo que no se entienda. Ejecuta `npm test` y `npm run entregar`, y haz el commit con `Jugar.html`, `CHANGELOG.md` y `changelog.d` incluidos. Solo se admiten arreglos, no novedades.
 3. Súbela y abre el pull request con `--base main`. Cuando Santiago dé el visto bueno, `gh pr merge <número> --merge`.
-4. Comprueba el despliegue con los pasos de `manifest3/docs/tecnica/publicar-en-internet.md`. Si falla, se arregla y se repite con el mismo número.
+4. Comprueba el despliegue con los pasos de `manifest3/docs/tecnica/publicar-en-internet.md`. Si falla, se arregla y se repite con el mismo número, y el arreglo se añade a la misma sección del changelog.
 5. Cuando esté en línea, etiqueta lo fusionado:
 
    ```
@@ -52,7 +52,7 @@ Solo con el visto bueno de Santiago, porque fusionar en `main` la publica. Con l
 
 ## Arreglo urgente
 
-Los mismos pasos, pero la rama es `hotfix/0.0.2`, sale de `origin/main` y solo lleva ese arreglo. Toma el número que `develop` tenía reservado, así que en el paso 6 `develop` pasa al siguiente, `0.0.3-dev`.
+Los mismos pasos, pero la rama es `hotfix/0.0.2`, sale de `origin/main` y solo lleva ese arreglo, apuntado en `changelog.d` antes de cambiar el número. Toma el número que `develop` tenía reservado, así que en el paso 6 `develop` pasa al siguiente, `0.0.3-dev`.
 
 ## Qué se despliega
 

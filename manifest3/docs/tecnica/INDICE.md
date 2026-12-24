@@ -27,6 +27,7 @@ Las reglas de juego vistas por quien juega, que van en su categoría.
 | [API del multijugador](api-del-multijugador.md) | Qué se guarda, qué órdenes admite el servidor y cómo se arranca en el propio ordenador o en Vercel. | en-curso |
 | [Arquitectura](arquitectura.md) | Qué hace cada archivo de src, cómo se reparten el trabajo y qué reglas sigue el código. | en-curso |
 | [Base de datos](base-de-datos.md) | Qué base de datos gratuita conviene al multijugador en Vercel, comparada con las demás, y por qué. | propuesta |
+| [Buscadores y miniaturas](buscadores-y-miniaturas.md) | Qué texto, icono y miniatura enseñan Google y las redes al compartir el juego, en cada idioma, y cómo se rehacen. | hecho |
 | [Captura de fotos](captura-de-fotos.md) | Cómo una foto de la partida pasa a ser una imagen, dónde se guarda y qué debe entregar la escena. | hecho |
 | [Dibujo en WebGL](dibujo-webgl.md) | Cómo se pinta la calle con miles de personas, qué ofrece escena.js a los demás y cómo se carga cada zona. | en-curso |
 | [Localización](localizacion.md) | Cómo salen todos los textos del juego en castellano e inglés, dónde está cada traducción y qué impide que falte una. | hecho |

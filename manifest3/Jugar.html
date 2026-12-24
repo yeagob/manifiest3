@@ -2702,7 +2702,7 @@ const EN={
   'Imagen copiada. Ya puedes pegarla.':'Image copied. You can paste it now.',
   'El navegador no deja copiar la imagen. Prueba con «Guardar imagen».':'The browser won\'t let us copy the image. Try “Save image”.',
   'Enlace copiado.':'Link copied.',
-  'Cópialo de aquí: {DIRECCION}':'Copy it from here: {DIRECCION}',
+  'Cópialo de aquí: {enlace}':'Copy it from here: {enlace}',
   'Imagen guardada en las descargas.':'Image saved to your downloads.',
   'No se ha podido abrir. Prueba con otra opción.':'Couldn\'t open it. Try another option.'
 };
@@ -6449,7 +6449,16 @@ const IDIOMAS={es:{nombre:'Castellano',region:'es-ES'},en:{nombre:'English',regi
 const CATALOGOS={es:{},en:EN};
 const valido=k=>Object.hasOwn(IDIOMAS,k);
 const guardado=()=>{try{return JSON.parse(globalThis.localStorage?.getItem(CLAVE)??'null');}catch{return null;}};
-let actual=valido(guardado())?guardado():'es';
+const CERCANOS=['ca','gl','eu'];
+const enCamino=ruta=>/^\/([a-z]{2})\/?$/.exec(ruta||'')?.[1];
+const delEnlace=({pathname,search}={})=>[new URLSearchParams(search||'').get('lang')?.toLowerCase().slice(0,2),enCamino(pathname)].find(k=>k&&valido(k))||'';
+function delNavegador(lista){
+  const l=(lista||[]).map(q=>q.toLowerCase().split('-')[0]);
+  return l.length?l.find(valido)||(l.some(k=>CERCANOS.includes(k))?'es':'en'):'es';
+}
+const elegir=(enlace,suyo,lista)=>delEnlace(enlace)||(valido(suyo)?suyo:delNavegador(lista));
+function conIdioma(enlace,k){const u=new URL(enlace);if(valido(enCamino(u.pathname)))u.pathname='/';u.searchParams.set('lang',k);u.hash='';return u.href;}
+let actual=elegir(globalThis.location,guardado(),globalThis.document&&globalThis.navigator?.languages);
 const idioma=()=>actual;
 const region=()=>IDIOMAS[actual].region;
 function ponerIdioma(k){if(!valido(k))return false;actual=k;try{localStorage.setItem(CLAVE,JSON.stringify(k));return true;}catch{return false;}}
@@ -6469,12 +6478,12 @@ function trasladar(o,de,a=actual){
   return recorrer(o,t=>{const k=vuelta.get(t)??t;return Object.hasOwn(llega,k)?llega[k]:k;});
 }
 function traducirPagina(raiz=document){
-  document.documentElement.lang=actual;
+  document.documentElement.lang=actual;const titulo=document.querySelector('title')?.dataset[actual];if(titulo)document.title=titulo;
   for(const e of raiz.querySelectorAll('[aria-label],[title]'))for(const a of ['aria-label','title'])if(e.hasAttribute(a))e.setAttribute(a,tr(e.getAttribute(a)));
   for(const e of raiz.querySelectorAll('[data-tr]'))e.textContent=tr(e.textContent);
 }
 
-return {IDIOMAS,idioma,region,ponerIdioma,esTexto,tr,trasladar,traducirPagina};})();
+return {IDIOMAS,delEnlace,delNavegador,elegir,conIdioma,idioma,region,ponerIdioma,esTexto,tr,trasladar,traducirPagina};})();
 const M_paper_js=(()=>{
 const {tr}=M_idioma_js;
 const INK='#25201f';
@@ -14539,8 +14548,9 @@ const asambleaTras=id=>ASAMBLEAS[id]||null;
 return {ASAMBLEAS,FINALES,decisiones,suma,asambleaTras};})();
 const M_compartir_js=(()=>{
 const {canvas,INK,CREAM,RED}=M_paper_js;
-const {tr}=M_idioma_js;
+const {idioma,tr}=M_idioma_js;
 const DIRECCION='https://manifiest3.vercel.app',REPOSITORIO='https://github.com/yeagob/manifiest3',FALLOS='';
+const enlaceJuego=()=>DIRECCION+'/'+idioma();
 const CORTA=DIRECCION.replace('https://',''),JUEGO=tr('Manifiest: una mani de papel en la que cada persona tiene su historia.');
 const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
 const ICONOS={
@@ -14552,9 +14562,9 @@ const enlace=(url,icono,nombre)=>'<a href="'+esc(url)+'" target="_blank" rel="no
 const botonCompartir=(accion,texto='',css='')=>'<button data-a="'+accion+'" class="compartir '+css+'"'+(texto?'':' aria-label="'+tr('Compartir')+'" title="'+tr('Compartir')+'"')+'>'+ICONOS.compartir+(texto?'<b>'+texto+'</b>':'')+'</button>';
 const enlacesPortada=(fallos=FALLOS)=>'<nav class="enlaces" aria-label="'+tr('Compartir y colaborar')+'">'+botonCompartir('enviar:juego')+enlace(REPOSITORIO,'github',tr('Código en GitHub'))+(fallos?enlace(fallos,'bicho',tr('Avisar de un fallo')):'')+'</nav>';
 const conCompartir=(imagen,n)=>'<span class="con-compartir">'+imagen+botonCompartir('enviar:foto:'+n)+'</span>';
-const mensaje=texto=>texto+' '+DIRECCION;
+const mensaje=texto=>texto+' '+enlaceJuego();
 function canales(titulo,texto){
-  const m=encodeURIComponent(mensaje(texto)),t=encodeURIComponent(texto),u=encodeURIComponent(DIRECCION);
+  const m=encodeURIComponent(mensaje(texto)),t=encodeURIComponent(texto),u=encodeURIComponent(enlaceJuego());
   return [['WhatsApp','https://wa.me/?text='+m],['Telegram','https://t.me/share/url?url='+u+'&text='+t],['X','https://x.com/intent/post?text='+t+'&url='+u],['Facebook','https://www.facebook.com/sharer/sharer.php?u='+u],['Bluesky','https://bsky.app/intent/compose?text='+m],[tr('Correo'),'mailto:?subject='+encodeURIComponent(titulo)+'&body='+m]];
 }
 function partir(texto,ancho,mide){
@@ -14594,7 +14604,7 @@ function crearCompartir({sonar=()=>{}}={}){
   const e=document.createElement('div');e.id='compartir';e.hidden=true;e.innerHTML='<section class="papel" role="dialog" aria-modal="true" aria-label="'+tr('Compartir')+'"></section>';document.body.append(e);
   const caja=e.firstChild;let turno=0,datos=null,foco=null,vista='';
   const dedo=matchMedia('(pointer:coarse)').matches,puede=d=>{try{return !!navigator.share&&(!navigator.canShare||navigator.canShare(d));}catch{return false;}};
-  const paquete=d=>{const f=d.jpg&&{files:[new File([d.jpg],d.nombre+'.jpg',{type:'image/jpeg'})],title:d.titulo,text:mensaje(d.texto)};return f?puede(f)?f:null:puede({title:d.titulo,text:d.texto,url:DIRECCION})?{title:d.titulo,text:d.texto,url:DIRECCION}:null;};
+  const paquete=d=>{const f=d.jpg&&{files:[new File([d.jpg],d.nombre+'.jpg',{type:'image/jpeg'})],title:d.titulo,text:mensaje(d.texto)};return f?puede(f)?f:null:puede({title:d.titulo,text:d.texto,url:enlaceJuego()})?{title:d.titulo,text:d.texto,url:enlaceJuego()}:null;};
   function cierra(){if(e.hidden)return;turno++;e.hidden=true;caja.innerHTML='';datos=null;if(vista)URL.revokeObjectURL(vista);vista='';foco?.focus?.({preventScroll:true});foco=null;}
   const dice=t=>{const p=caja.querySelector('[role=status]');if(p)p.textContent=t;};
   function panel(d){
@@ -14613,7 +14623,7 @@ function crearCompartir({sonar=()=>{}}={}){
   }
   async function copiar(){try{await navigator.clipboard.write([new ClipboardItem({'image/png':pasar(datos.lienzo,'image/png')})]);dice(tr('Imagen copiada. Ya puedes pegarla.'));}catch{dice(tr('El navegador no deja copiar la imagen. Prueba con «Guardar imagen».'));}}
   async function copiarEnlace(){
-    try{await navigator.clipboard.writeText(DIRECCION);dice(tr('Enlace copiado.'));}catch{const t=document.createElement('textarea');t.value=DIRECCION;caja.append(t);t.select();let si=false;try{si=document.execCommand('copy');}catch{}t.remove();dice(si?tr('Enlace copiado.'):tr('Cópialo de aquí: {DIRECCION}',{DIRECCION}));}
+    try{await navigator.clipboard.writeText(enlaceJuego());dice(tr('Enlace copiado.'));}catch{const t=document.createElement('textarea');t.value=enlaceJuego();caja.append(t);t.select();let si=false;try{si=document.execCommand('copy');}catch{}t.remove();dice(si?tr('Enlace copiado.'):tr('Cópialo de aquí: {enlace}',{enlace:enlaceJuego()}));}
   }
   function guardar(){const a=document.createElement('a');a.href=vista;a.download=datos.nombre+'.jpg';document.body.append(a);a.click();a.remove();dice(tr('Imagen guardada en las descargas.'));}
   const manda={cerrar:cierra,copiar,guardar,enlace:copiarEnlace,async sistema(){const d=datos;if(await sistema(d)){if(d===datos)cierra();}else dice(tr('No se ha podido abrir. Prueba con otra opción.'));}};
@@ -14626,7 +14636,7 @@ function crearCompartir({sonar=()=>{}}={}){
   return {compartir,cierra,get abierto(){return !e.hidden;}};
 }
 
-return {DIRECCION,botonCompartir,enlacesPortada,conCompartir,mensaje,canales,partir,laminaFoto,laminaPortada,crearCompartir};})();
+return {DIRECCION,enlaceJuego,botonCompartir,enlacesPortada,conCompartir,mensaje,canales,partir,laminaFoto,laminaPortada,crearCompartir};})();
 const M_ui_js=(()=>{
 const {MOTIVES,FEARS,NPC,byId}=M_cast_js;
 const {who,LEMAS}=M_gente_js;
@@ -17549,7 +17559,7 @@ const {redes}=M_redes_js;
 const {who}=M_gente_js;
 const {optOf}=M_rutas_js;
 const {crearTurno,parteHtml}=M_turno_js;
-const {tr,idioma,region,ponerIdioma,trasladar,traducirPagina}=M_idioma_js;
+const {tr,idioma,region,ponerIdioma,conIdioma,trasladar,traducirPagina}=M_idioma_js;
 const U=M_ui_js;
 const $=q=>document.querySelector(q),KEY='manifest3:';
 const store={get(k,d){try{return JSON.parse(localStorage.getItem(KEY+k))??d;}catch{return d;}},set(k,v){try{localStorage.setItem(KEY+k,JSON.stringify(v));return true;}catch{return false;}}};
@@ -17687,11 +17697,11 @@ function fotograma(ahora){
   }
   sonido.oir(s,{calle:vivo&&(juego||mando),menu:!juego&&!mando||!!s.ended});
 }
-function cambiarIdioma(k){if(k===idioma())return;persistir();if(ponerIdioma(k)){sessionStorage.setItem(KEY+'vuelve',modo);location.reload();}}
+function cambiarIdioma(k){if(k===idioma())return;persistir();if(ponerIdioma(k)){sessionStorage.setItem(KEY+'vuelve',modo);location.replace(conIdioma(location.href,k));}}
 document.addEventListener('change',e=>{if(e.target.dataset?.idioma!==undefined)cambiarIdioma(e.target.value);});
 escena.ajustar();aplicar();inicio();requestAnimationFrame(fotograma);
 {const m=sessionStorage.getItem(KEY+'vuelve');sessionStorage.removeItem(KEY+'vuelve');if(m){if(m==='juego'||m==='turno')retomar(store.get('auto'));menu('options');}}
-const invitacion=location.hash.match(/^#mani=([a-z]{5,7})$/i)?.[1];if(invitacion){history.replaceState(null,'',location.pathname);if(acompanada)compania(invitacion);}
+const invitacion=location.hash.match(/^#mani=([a-z]{5,7})$/i)?.[1];if(invitacion){history.replaceState(null,'',location.pathname+location.search);if(acompanada)compania(invitacion);}
 if(location.hash==='#qa')window.qa={dron,video,cinta,vitrina,pasa:()=>step(s,{x:0,y:0,run:false}),get parar(){return LEVELS[s?.level]?.parar;},v,P,sonido,escena,camara,ojos,turno,hoja,hacer,ordenar,lead,mia:p=>mine(s,p),mision,jugar,menu,get s(){return s;},get modal(){return P.modal;},get modo(){return modo;}};
 
 return {};})();})();</script></body></html>

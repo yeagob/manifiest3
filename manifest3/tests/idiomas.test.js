@@ -1,6 +1,6 @@
 import test from 'node:test';import assert from 'node:assert/strict';
 import {readFileSync,readdirSync} from 'node:fs';
-import {IDIOMAS,tr,trasladar,ponerIdioma,idioma} from '../src/idioma.js';
+import {IDIOMAS,tr,trasladar,ponerIdioma,idioma,delNavegador,elegir,conIdioma} from '../src/idioma.js';
 import {EN} from '../src/en.js';
 import {RAIZ,archivos,repasar,pagina,catalogo,huecos,literales} from '../qa/textos.mjs';
 const LISTA=JSON.parse(readFileSync(new URL('../qa/sin-traducir.json',import.meta.url),'utf8')),otros=Object.keys(IDIOMAS).filter(k=>k!=='es');
@@ -26,4 +26,13 @@ test('tr traduce frases, rellena huecos y recorre datos sin tocar claves interna
 test('una partida guardada en un idioma se abre en otro',()=>{const s={log:['Opciones'],n:1,id:'puntos'};trasladar(s,'es','en');assert.deepEqual(s,{log:['Options'],n:1,id:'puntos'});trasladar(s,'en','es');assert.deepEqual(s,{log:['Opciones'],n:1,id:'puntos'});});
 test('el buscador de textos entiende comillas, plantillas y expresiones regulares',()=>{
   assert.deepEqual(literales("const a=/'[/']/g.test(b)?tr('Hola {n}',{n:'x'}):`uno ${tr('dos')} tres`;").map(q=>[q.q,q.dentro,q.clave]),[['Hola {n}',true,true],['x',true,false],['uno ',false,false],['dos',true,true],[' tres',false,false]]);
+});
+test('el idioma sale del enlace, después de lo elegido y después del navegador',()=>{
+  const e=(ruta,search='')=>({pathname:ruta,search});
+  assert.equal(elegir(e('/','?lang=en'),'es',['es-ES']),'en');assert.equal(elegir(e('/en'),'es',['es-ES']),'en');assert.equal(elegir(e('/en/','?lang=ES'),null,['en']),'es');
+  assert.equal(elegir(e('/'),'es',['en-US']),'es');assert.equal(elegir(e('/','?lang=xx'),null,['en-US','es']),'en');assert.equal(elegir(e('/C:/juegos/Jugar.html'),null,['fr-FR','es-MX']),'es');assert.equal(elegir(undefined,null,undefined),'es');
+  assert.equal(delNavegador(['ca-ES']),'es');assert.equal(delNavegador(['de-DE','fr']),'en');
+});
+test('al cambiar de idioma el enlace lo dice',()=>{
+  assert.equal(conIdioma('https://a.es/en?x=1#qa','es'),'https://a.es/?x=1&lang=es');assert.equal(conIdioma('file:///C:/a/Jugar.html?lang=es','en'),'file:///C:/a/Jugar.html?lang=en');
 });

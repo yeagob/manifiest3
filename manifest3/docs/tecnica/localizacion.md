@@ -30,7 +30,15 @@ El juego está en castellano y en inglés. El idioma se elige en Opciones, y una
 
 ## Qué se ve
 
-En Opciones, desde la portada o desde la pausa, hay un selector «Idioma / Language». Al cambiarlo, el juego se vuelve a cargar en el otro idioma y sigue donde estaba, con la partida en marcha. La elección se guarda en el navegador. La primera vez sale en castellano.
+En Opciones, desde la portada o desde la pausa, hay un selector «Idioma / Language». Al cambiarlo, el juego se vuelve a cargar en el otro idioma y sigue donde estaba, con la partida en marcha. La elección se guarda en el navegador y queda en la dirección, con `?lang=es` o `?lang=en`.
+
+El idioma con el que se abre sale de aquí, por este orden:
+
+1. El enlace: `?lang=en`, o la dirección `/en`.
+2. Lo elegido antes en Opciones.
+3. El primer idioma del navegador que esté en el juego. Si no hay ninguno, castellano para quien lo tiene en catalán, gallego o euskera, e inglés para los demás. Suposición: Santiago solo pidió el idioma del navegador.
+
+Abrir un enlace con idioma no cambia lo elegido en Opciones.
 
 ## Cómo funciona
 
@@ -41,6 +49,7 @@ El texto castellano se escribe donde se usa, dentro de `tr`, y es la clave de su
 | `src/idioma.js` | Los idiomas que hay, el que está elegido y `tr` |
 | `src/en/` | Las traducciones al inglés: un archivo por cada uno de `src`, con su mismo nombre. `index.js` es el de la página |
 | `src/en.js` | Une los anteriores |
+| `servidor/cabecera.mjs` | Los textos que leen buscadores y redes, en cada idioma. No pasan por `tr`: los explica [Buscadores y miniaturas](buscadores-y-miniaturas.md) |
 | `qa/textos.mjs` | Lee el código y dice qué texto no pasa por `tr`, cuál no tiene traducción y cuál sobra |
 | `qa/sin-traducir.json` | Los literales que parecen un texto y no lo son, como un tipo de letra. La lista `pendientes` está vacía: no queda ningún archivo por pasar |
 | `tests/idiomas.test.js` | Hace fallar `npm test` si falta algo de lo anterior |

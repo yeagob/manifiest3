@@ -4,7 +4,7 @@ resumen: Qué contiene cada rama de Git Flow, cómo se numeran las versiones, qu
 estado: hecho
 actualizado: 2026-12-24
 codigo: [package.json, vercel.json]
-skills: [git-flow, control-de-versiones]
+skills: [git-flow, control-de-versiones, changelog]
 ---
 # Ramas y versiones
 
@@ -16,6 +16,7 @@ Estás en: [Documentación de Manifiest](../INDICE.md) › [Producción](INDICE.
 
 - [Ramas](#ramas)
 - [Versiones](#versiones)
+- [Changelog](#changelog)
 - [Varias sesiones a la vez](#varias-sesiones-a-la-vez)
 - [Qué no se sube](#qué-no-se-sube)
 - [Relacionado](#relacionado)
@@ -50,6 +51,14 @@ Suposición: cada versión sube la tercera cifra, y las otras dos suben cuando l
 El 24 de diciembre de 2026 Santiago decidió empezar de nuevo la numeración, porque el juego está en alfa. Antes hubo tres versiones, 0.4.0, 0.4.1 y 0.4.2. Sus etiquetas siguen en GitHub y son anteriores a la 0.0.1, aunque su número sea mayor.
 
 Los pasos están en la [skill de control de versiones](../../../.claude/skills/control-de-versiones/SKILL.md).
+
+## Changelog
+
+[CHANGELOG.md](../../../CHANGELOG.md) dice qué ha cambiado en cada versión. Santiago lo pidió el 24 de diciembre de 2026, siguiendo el de su proyecto Sótano, para que quede registrado todo lo que se va añadiendo.
+
+Cada cambio, tenga issue o no, se apunta en un archivo propio de `changelog.d`. Así varias sesiones apuntan a la vez sin chocar. Al cambiar el número con `npm version`, lo apuntado pasa a la sección de esa versión. Las pruebas fallan si un número que no es «dev» no tiene su sección.
+
+Los pasos están en la [skill de changelog](../../../.claude/skills/changelog/SKILL.md).
 
 ## Varias sesiones a la vez
 
