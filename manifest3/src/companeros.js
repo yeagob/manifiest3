@@ -7,6 +7,7 @@ import {walkTo} from './policia.js';
 import {caracter,presion} from './caracter.js';
 import {VOZ} from './voces.js';
 import {rnd,clamp,gap,get,lead,block,able,holds,queda,gastar,edge,pick,say,log,bump,Y0,Y1,hablando} from './nucleo.js';
+import {tr} from './idioma.js';
 export const MAXIMO=12;
 export const CORREA=9;
 export const UMBRAL=.38;
@@ -54,7 +55,7 @@ export const COMPORTAMIENTOS=[
     con:(s,p)=>cerca(s,p,VISTA,q=>q.hurt&&!q.helped&&q.role==='mani'&&!ocupada(s,'auxiliar',q.id,p.id)),sigue:(s,p,q)=>q.hurt&&!q.helped,
     empieza(s,p){say(s,p,pick(s,VOZ.auxiliar),3);},hacer(s,p,q){
       if(s.level==='cuidar'&&!s.deeds.cuidar||s.ev)return;if(sobra(p,'botiquin'))gastar(s,p,'botiquin');
-      q.hurt=false;q.helped=true;q.energy=Math.max(35,q.energy*.6);q.fear=20;q.ord='fila';s.stats.helped.push(q.id);bump(s,'ambient',2);log(s,p.name+' levanta a '+q.name+' por su cuenta.','join');}},
+      q.hurt=false;q.helped=true;q.energy=Math.max(35,q.energy*.6);q.fear=20;q.ord='fila';s.stats.helped.push(q.id);bump(s,'ambient',2);log(s,tr('{name} levanta a {name2} por su cuenta.',{name:p.name,name2:q.name}),'join');}},
   {id:'rodear',urge:true,espera:8,vel:4.4,pose:'alto',dur:6,vale:(s,p,c,q)=>.2+c.arrojo*.6+c.compromiso*.2+(dela(s,q)?.25:0)-(['police','papers','shout'].includes(who(p.id).fear)?.3:0),
     con:(s,p)=>cerca(s,p,VISTA,q=>!!q.held),sigue:(s,p,q)=>!!q.held,lado:1.4,empieza(s,p){say(s,p,pick(s,VOZ.rodear),2.6);}},
   {id:'foto',espera:60,comun:30,quieto:true,pose:'record',dur:1.8,puede:(s,p,c)=>puedeFoto(p)&&(conCamara(p)||c.expresivo>.2),

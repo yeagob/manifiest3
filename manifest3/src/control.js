@@ -3,6 +3,7 @@ import {near} from './sim.js';
 import {sobrePancarta} from './pancarta.js';
 import {rodeo} from './lona.js';
 import {extremos} from './mapa.js';
+import {tr} from './idioma.js';
 const LENTO=24;
 export function makeControl({lienzo,scene,estado,hacer,v,activo,al}){
   const dedos=new Map(),teclas=new Set();let gesto=null,meta=null,pinza=null,ultimo=null,arrastre=null;

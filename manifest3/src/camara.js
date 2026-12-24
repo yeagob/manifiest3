@@ -2,10 +2,11 @@ import {canvas} from './paper.js';
 import {encuadre,ojo,mejorAngulo,conCamara,CAMPO} from './prensa.js';
 import {clamp,lead,holds} from './nucleo.js';
 import {botonCompartir} from './compartir.js';
+import {tr} from './idioma.js';
 const FW=960,FH=640,CLAVE='manifest3:fotos',ROLLOS=3;
 export function crearCamara({escena,hacer,v,alCerrar=()=>{},calma=()=>false}){
   const e=document.createElement('div');e.id='pr-visor';e.hidden=true;
-  e.innerHTML='<div class="pr-marco"><i></i><i></i><i></i><i></i><b class="pr-rec"></b><span class="pr-pie"></span></div><div class="pr-mandos"><button data-pr="salir">Guardar la cámara</button><button data-pr="tirar" class="pr-tirar" aria-label="Hacer la foto"><i></i></button><button data-pr="selfie">Selfi</button></div><div class="pr-copia" hidden><figure><img alt=""><figcaption></figcaption></figure><div class="pr-luego"></div></div><div class="pr-flash"></div>';
+  e.innerHTML='<div class="pr-marco"><i></i><i></i><i></i><i></i><b class="pr-rec"></b><span class="pr-pie"></span></div><div class="pr-mandos"><button data-pr="salir">'+tr('Guardar la cámara')+'</button><button data-pr="tirar" class="pr-tirar" aria-label="'+tr('Hacer la foto')+'"><i></i></button><button data-pr="selfie">'+tr('Selfi')+'</button></div><div class="pr-copia" hidden><figure><img alt=""><figcaption></figcaption></figure><div class="pr-luego"></div></div><div class="pr-flash"></div>';
   document.body.append(e);
   const $=q=>e.querySelector(q),marco=$('.pr-marco'),pie=$('.pr-pie'),rec=$('.pr-rec'),flash=$('.pr-flash'),tirar=$('.pr-tirar'),copia=$('.pr-copia'),girar=$('[data-pr=selfie]');
   const r={ang:0,alto:0,campo:1.1,selfie:false},dedos=new Map();let s=null,abierta=false,pellizco=0,ultimo='',hechas=new Map(),rollo='',mia=null;
@@ -28,18 +29,18 @@ export function crearCamara({escena,hacer,v,alCerrar=()=>{},calma=()=>false}){
     if(!hacer('foto',r.ang,r.campo,r.selfie?1:0)){mia=null;return;}
     revisa(s);const f=s.photos.find(q=>q.n===s.flash);
     if(!calma()){flash.classList.remove('va');void flash.offsetWidth;flash.classList.add('va');}
-    if(!f){$('.pr-pie').textContent='El carrete está lleno de fotos mejores.';return;}
+    if(!f){$('.pr-pie').textContent=tr('El carrete está lleno de fotos mejores.');return;}
     copia.querySelector('img').src=hechas.get(f.n)||'';copia.querySelector('figcaption').textContent=f.cap;
-    $('.pr-luego').innerHTML='<button data-pr="otra">Repetir</button>'+(holds(lead(s),'movil')?'<button data-pr="deja" data-a="movil:subir:'+f.n+':0">Publicar</button>':'')+botonCompartir('enviar:foto:'+f.n,'Compartir')+'<button data-pr="salir">Seguir la marcha</button>';copia.hidden=false;
+    $('.pr-luego').innerHTML='<button data-pr="otra">'+tr('Repetir')+'</button>'+(holds(lead(s),'movil')?'<button data-pr="deja" data-a="movil:subir:'+f.n+':0">'+tr('Publicar')+'</button>':'')+botonCompartir('enviar:foto:'+f.n,tr('Compartir'))+'<button data-pr="salir">'+tr('Seguir la marcha')+'</button>';copia.hidden=false;
   }
   function abre(q){
     const p=lead(q);if(!p||q.photoT>0)return;s=q;abierta=true;r.alto=0;r.selfie=false;const c=conCamara(p);r.campo=1.1;r.ang=mejorAngulo(q,p,r.campo);
-    e.hidden=false;copia.hidden=true;e.classList.toggle('pr-prensa',c);rec.textContent=c?'Cámara de prensa':'Móvil de '+p.name;girar.hidden=!holds(p,'movil');document.body.classList.add('pr-mirando');ultimo='';pon();pinta(q,true);
+    e.hidden=false;copia.hidden=true;e.classList.toggle('pr-prensa',c);rec.textContent=c?tr('Cámara de prensa'):tr('Móvil de {name}',{name:p.name});girar.hidden=!holds(p,'movil');document.body.classList.add('pr-mirando');ultimo='';pon();pinta(q,true);
   }
   function cierra(){if(!abierta)return;abierta=false;v.giro=null;e.hidden=true;dedos.clear();document.body.classList.remove('pr-mirando');alCerrar();}
   function pinta(q){
     s=q;if(!abierta)return;if(q.ended||q.ev){cierra();return;}pon();
-    const p=lead(q);if(!p){cierra();return;}const f=encuadre(q,ojo(p,r.ang,r.campo)),t=(r.selfie?p.name+'. ':'')+f.pie+(f.n>9?' · '+f.n+' personas':'');
+    const p=lead(q);if(!p){cierra();return;}const f=encuadre(q,ojo(p,r.ang,r.campo)),t=(r.selfie?p.name+'. ':'')+f.pie+(f.n>9?' · '+tr('{n} personas',{n:f.n}):'');
     tirar.disabled=escena.cargando<1;if(t!==ultimo){ultimo=t;pie.textContent=t;}girar.classList.toggle('on',r.selfie);
   }
   function revisa(q){
