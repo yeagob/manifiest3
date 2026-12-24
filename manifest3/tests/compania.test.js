@@ -361,3 +361,85 @@ test('el arranque local sirve el juego y la API y ningún otro archivo',async()=
     assert.ok((await readdir(d)).includes('manifiest.db'));
   }finally{h.kill();await fin;}
 });
+
+const mandar=(foto,valor,clase='marcha',objetivo=0)=>({id:foto.siguiente,base:foto.revision,valor,clase,objetivo});
+for(const tipo of ['local','turso']){
+  test(tipo+': mani compartida, dos órdenes opuestas y una sola revisión recuperable',async()=>{
+    const {gente,reloj,base,errores}=await montar(tipo),[a,b,c]=await gente();
+    const {convocatoria:{codigo,compartida}}=await a.convocar({mani:{id:MANI},plazo:1,compartida:true});
+    assert.equal(compartida,true);
+    const d={codigo,jornada:1},ver={...d,observar:true};
+    await sentar([a,b],codigo);
+    await falla(c.pulso(d),'sin-asiento',403);
+    await falla(a.entregar({...d,resultado:resultado()}),'modo',409);
+    const [{foto:x},{foto:y}]=await Promise.all([a.jugar(d),b.jugar(d)]);
+    const una=mandar(x,'parar'),otra=mandar(y,'seguir');
+    reloj.t+=4000;
+    const [r,t]=await Promise.all([a.pulso({...d,orden:una,fecha:1e15}),b.pulso({...d,orden:otra,revision:99})]);
+    assert.deepEqual([r.revision,t.revision].sort(),[3,4]);
+    const [i,j]=await Promise.all([a.pulso(ver),b.pulso(ver)]);
+    assert.equal(i.revision,j.revision);
+    assert.deepEqual(i.jugadores,j.jugadores);
+    assert.equal(i.avance,4);
+    assert.equal(i.marcha,r.revision>t.revision?'parar':'seguir');
+    assert.equal(i.eventos[0].sustituida,4);
+    assert.equal(i.eventos[1].sustituye,3);
+    assert.equal(i.eventos[1].fecha,reloj.t);
+    assert.deepEqual(i.eventos.map(e=>e.apodo).sort(),['Ana','Bea']);
+    assert.equal((await a.pulso({...d,orden:una})).revision,4);
+    await falla(a.pulso({...d,orden:{...una,valor:'seguir'}}),'repetida',409);
+    await falla(a.pulso({...d,orden:mandar(i,999,'zona')}),'orden-mani',400);
+    const [p,q]=i.jugadores;
+    assert.notEqual(p.zona,q.zona);
+    const zona=p.zona,cliente=p.equipo==='grupo-1'?b:a;
+    await cliente.pulso({...d,orden:mandar(await cliente.pulso(ver),zona,'zona')});
+    reloj.t+=4000;
+    const juntas=await a.pulso({...d,desde:4});
+    assert.equal(juntas.eventos.length,1);
+    assert.equal(juntas.jugadores[0].x,juntas.jugadores[1].x);
+    assert.equal(juntas.jugadores[0].zona,juntas.jugadores[1].zona);
+    reloj.t+=60000;
+    const vuelve=await a.pulso({...d,orden:mandar(juntas,'parar')});
+    assert.equal(vuelve.avance,juntas.avance);
+    assert.ok(vuelve.eventos.at(-1).rechazada);
+    assert.equal(vuelve.jugadores.filter(p=>p.conectado).length,1);
+    const inicio=[base.llamadas,base.escritas];
+    const muestra=await a.pulso(d);
+    console.log(tipo,'pulso',base.llamadas-inicio[0],'llamadas',base.escritas-inicio[1],'filas escritas',Buffer.byteLength(JSON.stringify(muestra)),'bytes');
+    await b.levantarse(d);
+    await falla(b.pulso(d),'sin-asiento',403);
+    await a.cerrar(d);
+    await falla(a.pulso(d),'jornada-cerrada',409);
+    assert.deepEqual(errores,[]);
+  });
+}
+test('una mani se recupera del archivo sin memoria del servidor y el registro queda acotado',async()=>{
+  const ruta=join(await carpeta(),'viva.db'),reloj={ahora:hoy+=40*24*HORA};
+  const iniciar=async()=>{
+    const base=await abrirLocal(ruta),s=await arrancar({puerto:0,base,opciones:reloj});
+    const cliente=clave=>crearCompania({clave,url:s.url,almacen:nuevoAlmacen(),eventos:null});
+    return {cliente,cerrar:async()=>{await s.cerrar();base.cerrar();}};
+  };
+  const clave=hex(),s=await iniciar(),a=s.cliente(clave);
+  let d,f;
+  try{
+    await a.perfil({apodo:'Ana'});
+    const {convocatoria:{codigo}}=await a.convocar({mani:{id:MANI},plazo:1,compartida:true});
+    d={codigo,jornada:1};
+    await sentar([a],codigo);
+    f=(await a.jugar(d)).foto;
+    for(let i=0;i<36;i++)f=await a.pulso({...d,orden:mandar(f,i%2?'seguir':'parar')});
+  }finally{await s.cerrar();}
+  const nuevo=await iniciar();
+  try{
+    const b=nuevo.cliente(clave),r=await b.pulso({...d,observar:true,desde:1});
+    assert.equal(r.eventos.length,32);
+    assert.ok(r.resincronizada);
+    assert.equal(r.revision,f.revision);
+    assert.equal(r.siguiente,f.siguiente);
+    assert.deepEqual(r.jugadores,f.jugadores);
+    await falla(b.pulso({...d,orden:{...mandar(r,'parar'),id:'1:1'}}),'repetida',409);
+    reloj.ahora+=HORA;
+    assert.equal((await b.ver(d)).convocatoria.fase,'terminada');
+  }finally{await nuevo.cerrar();}
+});

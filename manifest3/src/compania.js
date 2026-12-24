@@ -79,7 +79,8 @@ export function crearCompania({url=globalThis.location?.href,clave,pedir=(...a)=
   return {
     perfil:perfil=>ordenar('perfil',{perfil}),
     yo:()=>ordenar('yo'),
-    convocar:({mani,plazo})=>ordenar('convocar',{mani,plazo}),
+    convocar:({mani,plazo,compartida})=>ordenar('convocar',{mani,plazo,compartida}),
+    pulso:datos=>una('pulso',datos),
     ver:({codigo})=>ordenar('ver',{codigo}),
     sentarse:({codigo,equipo})=>ordenar('sentarse',{codigo,equipo}),
     levantarse:({codigo})=>ordenar('levantarse',{codigo}),

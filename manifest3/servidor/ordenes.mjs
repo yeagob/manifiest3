@@ -1,3 +1,4 @@
+import {mapaCompartido,sincronizar,avanzarMani} from './mani-compartida.mjs';
 import {createHash,randomInt} from 'node:crypto';
 import {validar,sanearCampana,revisarCampana,bloqueDe,nombreBloque} from '../src/formato.js';
 import {validar as validarPerfil,revisarApodo,FRASES} from '../src/perfil.js';
@@ -6,7 +7,7 @@ import {maniDe} from '../src/manis.js';
 import {tr} from '../src/idioma.js';
 const KB=1024,HORA=3600000,LETRAS='ABCDEFGHJKMNPQRSTVWXYZ',CIFRAS='abcdefghjkmnpqrstvwxyz23456789';
 export const TOPES={resultado:60*KB,doc:64*KB,campana:256*KB};
-const CLASES={todo:{ventana:HORA,max:900},crear:{ventana:24*HORA,max:40},frase:{ventana:HORA,max:60}};
+const CLASES={pulso:{ventana:HORA,max:1200},todo:{ventana:HORA,max:900},crear:{ventana:24*HORA,max:40},frase:{ventana:HORA,max:60}};
 export class Fallo extends Error{
   constructor(http,error,texto){super(texto);this.http=http;this.error=error;this.texto=texto;}
 }
@@ -59,7 +60,7 @@ function montar([conv,asientos,cierres,tablon],yo,codigo=conv.filas[0].codigo){
     const {carry,...cierre}=JSON.parse(q.cierre);
     return {...cierre,jornada:q.jornada,fecha:q.fecha,name:jornadas[q.jornada-1].name,equipos:cierre.equipos.map(e=>({...e,de:puesto(q.jornada,e.equipo)?.de??null}))};
   }):[];
-  return {codigo:c.codigo,name:c.name,tipo:c.tipo,fase:c.fase,jornada:c.jornada,jornadas:c.jornadas,vence:c.vence,convoca,yo:yo?.id??null,equipos,gente:[...gente.values()],tablon:frases,cierres:portadas};
+  return {compartida:!!jornadas[c.jornada-1].mapa,codigo:c.codigo,name:c.name,tipo:c.tipo,fase:c.fase,jornada:c.jornada,jornadas:c.jornadas,vence:c.vence,convoca,yo:yo?.id??null,equipos,gente:[...gente.values()],tablon:frases,cierres:portadas};
 }
 async function partida(c,codigo,jornada){
   const [conv,jugadas,previo]=await c.base.varias([
@@ -92,6 +93,11 @@ async function alDia(c,codigo,r){
   const q=r[0].filas[0];
   if(!q)no(404,'no-existe',SIN_CONVOCATORIA);
   if(q.fase!=='abierta')return r;
+  if(JSON.parse(q.resumen)[q.jornada-1].mapa){
+    if(q.vence>c.ahora)return r;
+    await avanzarMani(c,codigo,q.jornada);
+    return c.base.varias(vista([codigo]));
+  }
   const equipos=JSON.parse(q.resumen)[q.jornada-1].equipos.length,hechas=r[1].filas.filter(a=>a.jornada===q.jornada&&jugado(a)).length;
   if(q.cerrada<q.jornada&&q.vence>c.ahora&&hechas<equipos)return r;
   if(q.cerrada<q.jornada)await c.base.consultar("UPDATE convocatorias SET cerrada=jornada WHERE codigo=? AND jornada=? AND fase='abierta' AND (vence<=? OR (SELECT COUNT(*) FROM jugadas WHERE codigo=? AND jornada=?)>=?)",[codigo,q.jornada,c.ahora,codigo,q.jornada,equipos]);
@@ -150,6 +156,14 @@ async function conCodigo(largo,guardar){
   throw Error('No queda ningún código libre');
 }
 const ficha=doc=>({name:doc.nivel.name,equipos:doc.equipos.map(e=>({id:e.id,name:e.name,bloques:e.foco.map(f=>nombreBloque(bloqueDe(doc,f))),objetivos:e.objetivos}))});
+function falloMani(tipo){
+  if(tipo==='asiento')no(403,'sin-asiento',tr('Elige un grupo antes de jugar.'));
+  if(tipo==='cerrada')no(409,'jornada-cerrada',tr('Esa jornada acaba de cerrarse. Elige grupo en la siguiente.'));
+  if(tipo==='modo')no(409,'modo',tr('La convocatoria usa otro modo de juego.'));
+  if(tipo==='repetida')no(409,'repetida',tr('La orden ya ha cambiado. Actualizando la mani…'));
+  if(tipo==='ocupada')no(503,'ocupada',tr('La mani está ocupada. Volvemos a intentarlo…'));
+  no(400,'orden-mani',tr('Esa orden no vale para esta mani.'));
+}
 export const ORDENES={
   perfil:{clase:'todo',libre:true,async hacer(c,{perfil}){
     if(!c.clave)no(401,'sin-clave',tr('Falta la clave de tu perfil.'));
@@ -170,9 +184,9 @@ export const ORDENES={
     const codigos=mias.filas.map(f=>f.codigo),r=codigos.length?await c.base.varias(vista(codigos,false)):[];
     return {perfil:c.yo,compania:compania.filas.map(f=>({...persona(f),veces:f.veces})),convocatorias:codigos.map(q=>montar(r,c.yo,q))};
   }},
-  convocar:{clase:'crear',async hacer(c,{mani,plazo}){
+  convocar:{clase:'crear',async hacer(c,{mani,plazo,compartida}){
     if(typeof plazo!=='number'||!(plazo>=1&&plazo<=336))no(400,'plazo',tr('El plazo tiene que estar entre 1 hora y 14 días.'));
-    const doc=await elegida(c,mani),campana=doc.tipo==='campana',fichas=(campana?doc.pasos.map(p=>p.mani):[doc]).map(ficha),ms=Math.round(plazo*HORA);
+    const doc=await elegida(c,mani),campana=doc.tipo==='campana',fichas=(campana?doc.pasos.map(p=>p.mani):[doc]).map(d=>compartida===true?{...ficha(d),mapa:mapaCompartido(d)}:ficha(d)),ms=Math.round(plazo*HORA);
     const codigo=await conCodigo(5,q=>c.base.consultar("INSERT INTO convocatorias(codigo,convoca,name,tipo,fase,jornada,jornadas,cerrada,plazo,vence,creada,resumen,doc) VALUES(?,?,?,?,'abierta',1,?,0,?,?,?,?,?) ON CONFLICT DO NOTHING",[q,c.yo.id,campana?doc.name:doc.nivel.name,campana?'campana':'mani',fichas.length,ms,c.ahora+ms,c.ahora,JSON.stringify(fichas),JSON.stringify(doc)]));
     return respuesta(c,await leer(c,codigo));
   }},
@@ -202,14 +216,20 @@ export const ORDENES={
     if(!puesto)no(403,'sin-asiento',tr('Elige un grupo antes de jugar.'));
     if(jugado(puesto))no(409,'ya-jugado',tr('Ya has jugado esta jornada.'));
     const {doc,huellas,carry}=await partida(c,codigo,jornada);
+    if(JSON.parse(r[0].filas[0].resumen)[jornada-1].mapa){
+      const foto=await sincronizar(c,codigo,{jornada},falloMani);
+      return {doc,equipo:puesto.equipo,semilla:semillaDe(codigo,jornada),jornada,foto};
+    }
     return {doc,equipo:puesto.equipo,semilla:semillaDe(codigo,jornada),huellas,carry,jornada};
   }},
+  pulso:{clase:'pulso',async hacer(c,d){return sincronizar(c,deConvocatoria(d.codigo),d,falloMani);}},
   entregar:{clase:'todo',async hacer(c,d){
     const codigo=deConvocatoria(d.codigo),jornada=d.jornada;
     if(!Number.isInteger(jornada)||jornada<1)no(400,'jornada',tr('Falta decir de qué jornada es el resultado.'));
     if(!esObjeto(d.resultado))no(400,'resultado',tr('Ese resultado no se puede leer.'));
     if(pesa(d.resultado)>TOPES.resultado)no(413,'resultado-grande',tr('El resultado ocupa demasiado.'));
     const r=await leer(c,codigo),q=r[0].filas[0],puesto=mio(r,c.yo,jornada);
+    if(JSON.parse(q.resumen)[q.jornada-1].mapa)falloMani('modo');
     if(jugado(puesto))return respuesta(c,r);
     const tarde=()=>no(409,'fuera-de-plazo',tr('El plazo de esa jornada ya se ha cerrado y el resultado no se puede entregar.'));
     if(q.fase!=='abierta'||jornada<q.jornada)tarde();
@@ -228,6 +248,10 @@ export const ORDENES={
     const codigo=deConvocatoria(d.codigo),r=await leer(c,codigo),q=r[0].filas[0];
     if(q.id!==c.yo.id)no(403,'no-convocas',tr('Solo puede cerrar la jornada quien la ha convocado.'));
     if(q.fase!=='abierta')return respuesta(c,r);
+    if(JSON.parse(q.resumen)[q.jornada-1].mapa){
+      await avanzarMani(c,codigo,q.jornada,c.yo.id);
+      return respuesta(c,await leer(c,codigo));
+    }
     const w=await escribir(c,codigo,[["UPDATE convocatorias SET cerrada=jornada WHERE codigo=? AND jornada=? AND convoca=? AND cerrada<jornada AND fase='abierta' AND EXISTS(SELECT 1 FROM jugadas WHERE codigo=? AND jornada=?)",[codigo,q.jornada,c.yo.id,codigo,q.jornada]]]);
     const n=w.r[0].filas[0];
     if(!w.cambios&&n.fase==='abierta'&&n.jornada===q.jornada)no(409,'sin-jugadas',tr('Todavía no ha jugado nadie. No hay nada que cerrar.'));
