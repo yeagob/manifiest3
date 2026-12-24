@@ -2,7 +2,7 @@
 titulo: Capítulos
 resumen: Qué parte de la historia se puede jugar, cuál es propuesta y dónde está escrita cada una.
 estado: en-curso
-actualizado: 2026-12-22
+actualizado: 2026-12-24
 codigo: [src/etapas.js]
 skills: []
 ---
@@ -31,6 +31,7 @@ Se puede jugar una progresión corta de cinco misiones y, aparte, las demás de 
 | Días entre las dos, con la [asamblea](asambleas.md) | En el juego |
 | Prólogo. La víspera | En el juego |
 | 1. El primer día | En el juego, repartido en misiones de grupo |
+| Campaña. [El bloque de doña Pura](misiones/el-bloque-de-dona-pura.md) | Elegida por Santiago, sin construir |
 | 2. El mercado no se vende | Propuesta |
 | 3. Quién lo cuenta | Propuesta |
 | 4. La noche de los papeles | Propuesta |

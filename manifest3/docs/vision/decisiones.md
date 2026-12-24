@@ -2,7 +2,7 @@
 titulo: Decisiones
 resumen: Lo que Santiago ha pedido, elegido o descartado, con su fecha. Se lee antes de cambiar diseño.
 estado: hecho
-actualizado: 2026-12-23
+actualizado: 2026-12-24
 codigo: []
 skills: []
 ---
@@ -40,6 +40,7 @@ Lo más reciente va arriba, agrupado por día. Cada fila dice qué se decidió y
 
 | Decisión | Afecta a |
 |---|---|
+| La imprenta se queda como primera campaña. Las siguientes tratan de causas mayores: los desahucios, el precio de la vida y la especulación inmobiliaria. El 24 de diciembre elige preparar primero «El bloque de doña Pura», sobre los desahucios | [El bloque de doña Pura](../historia/misiones/el-bloque-de-dona-pura.md), [Capítulos](../historia/capitulos.md) |
 | Ninguna facción lleva coronas. No se entendía quiénes eran | [Personajes](../arte/personajes/INDICE.md) |
 | Las familias llevan juguetes o algo infantil, como un molinillo de papel o un osito de peluche, y hay padres y madres con una criatura a hombros | [Tipos de personaje](../arte/personajes/tipos.md#familias-juguetes-y-niños-a-hombros) |
 | Hay una misión para probar cómo se viven los disturbios, «El desalojo»: la policía viene a cerrar la imprenta y el disturbio llega seguro. Se puede aguantar el cordón, ir contra el banco que se queda con el local o sacar a quien tiene miedo, y el final cuenta si la imprenta resiste, cuánta gente vuelve a casa y qué dice la portada | [El desalojo](../historia/misiones/el-desalojo.md) |
