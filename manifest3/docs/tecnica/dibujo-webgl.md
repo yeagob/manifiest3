@@ -54,7 +54,7 @@ Estás en: [Documentación de Manifiest](../INDICE.md) › [Técnica](INDICE.md)
 | `zoom` | De 0.3 a 1.35 |
 | `sobre` | Id de la persona bajo el ratón o el dedo |
 | `limpio` | Sin bocadillos, avisos ni contornos |
-| `giro` | `null`, o la vista de 360 grados: `{id, ang, alto, campo, selfie}`. La [primera persona](../interfaz/primera-persona.md) añade `ojos`, `miran`, `elige`, `mios` y `foco`, y durante el paneo `x`, `y`, `sube` y `oculta` |
+| `giro` | `null`, o la vista de 360 grados: `{id, ang, alto, campo, selfie}`. La [primera persona](../interfaz/primera-persona.md) añade `ojos`, `miran`, `elige`, `mios` y `foco`, y durante el paneo `x`, `y`, `sube` y `oculta`. El [dron](../interfaz/dron.md) pone `dron`, `x`, `y`, `sube` y `toma`, sin `id` |
 | `asoma` | De 0 a 1: cuánto se acerca la cámara a quien se maneja antes de pasar a primera persona |
 | `abajo` | Píxeles tapados por los mandos en la parte baja |
 | `calma` | Sin temblores, para quien pide menos movimiento |
@@ -106,6 +106,8 @@ Se activa con `v.giro`. La cámara se pone en la posición de la persona `id`, a
 - `ang`: hacia dónde mira, en radianes. 0 es hacia la cabeza de la mani y crece hacia la derecha.
 - `alto`: inclinación.
 - `campo`: ángulo horizontal de todo el ancho. Por defecto, 1,2.
+- `dron`: la cámara va suelta, en `x`, `y` y `sube` metros por encima de los ojos. Nadie se oculta ni se gira hacia ella.
+- `toma`: al cambiar, la vista salta al nuevo encuadre en vez de seguir al anterior. Lo usa el vídeo.
 - `selfie`: la cámara se pone delante de la persona y mira hacia ella.
 
 La gente son figuras planas giradas hacia la cámara. Quien está a menos de 9 metros suele mirar a la cámara; el resto se ve de frente, de espaldas o de lado según camine. No se dibuja a quien está a menos de 1,25 metros, porque taparía la foto. La acera de enfrente repite las mismas fachadas desplazadas 17 metros.

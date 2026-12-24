@@ -27,6 +27,7 @@ La explicación de cómo funciona lo que se ve, que va en su categoría. Las im�
 | [Capturas de acciones](acciones.md) | Capturas de lo que se puede hacer: inventario, objetos y trato con la gente. | en-curso |
 | [Capturas de bloques](bloques.md) | Cada tipo de bloque de la mani dentro del juego. | en-curso |
 | [Láminas de la ciudad](ciudad.md) | La ciudad sola, sus papeles y edificios, y cada tipo de personaje con la ciudad detrás. | hecho |
+| [Capturas del dron](dron.md) | El vuelo, los filtros, la biblioteca y el vídeo de la mani, en ordenador y en móvil. | hecho |
 | [Capturas del editor](editor.md) | Capturas del editor de manis y campañas, y de una mani creada mientras se juega. | hecho |
 | [Capturas de historia](historia.md) | Capturas de escenas, finales y portadas del periódico. | en-curso |
 | [Capturas de interfaz](interfaz.md) | Capturas de la pantalla de juego: fichas, preguntas y paneles. | en-curso |

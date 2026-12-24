@@ -25,7 +25,7 @@ El rendimiento del dibujo, que va en [Técnica](../tecnica/INDICE.md).
 | Carpeta | Qué encontrarás | Documentos |
 |---|---|---|
 | [Ciudad](ciudad/INDICE.md) | De qué papel está hecha cada fachada, calle y cielo, qué piezas hay y cómo se combinan. | 2 |
-| [Galería](galeria/INDICE.md) | Todas las capturas y láminas del juego por secciones, con lo que se ve en cada una. | 16 |
+| [Galería](galeria/INDICE.md) | Todas las capturas y láminas del juego por secciones, con lo que se ve en cada una. | 17 |
 | [Personajes](personajes/INDICE.md) | Vestuario, recortes, texturas, colores y cabezas de cada tipo de persona, y el porqué de cada elección. | 3 |
 
 | Documento | Qué encontrarás | Estado |

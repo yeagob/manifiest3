@@ -87,5 +87,6 @@ Las decisiones de Santiago, que van en [Decisiones](../../vision/decisiones.md).
 | [La ruta se elige en el mapa](2026-12-24-1341-la-ruta-se-elige-en-el-mapa.md) | En los cruces, los botones grandes dejan paso al mapa: se pulsa la propia ruta. | hecho |
 | [Móvil con una sola red y noticias](2026-12-24-1343-movil-con-una-sola-red-y-noticias.md) | El móvil pasa de tres redes a una, con una pestaña de noticias que solo se leen y el botón Cerrar. | hecho |
 | [Compartir el juego, las fotos y las portadas](2026-12-24-1346-compartir-el-juego-las-fotos-y-las-portadas.md) | Iconos de la portada, botón de compartir en las fotos y el periódico, y las imágenes que se envían. | hecho |
+| [Dron, biblioteca y vídeo de la mani](2026-12-24-1414-dron-biblioteca-y-video-de-la-mani.md) | El dron con filtros, la biblioteca de portadas y fotos, y el vídeo aéreo que resume cada mani. | hecho |
 
 <!-- arbol:fin -->
