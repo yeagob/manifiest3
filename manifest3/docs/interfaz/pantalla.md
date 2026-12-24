@@ -36,16 +36,17 @@ La pantalla deja la calle libre y enseña solo lo que sirve para la persona que 
 | Arriba a la izquierda | El objetivo y su progreso |
 | Arriba en el centro | Lo último que ha pasado y las publicaciones de los demás. En móvil vertical va encima de los botones |
 | Arriba a la derecha | El [mapa](mapa.md) pequeño, con lo que [falta para llegar](mapa.md#dónde-parar-y-cuánto-falta), el botón «Primera persona», el menú, el reloj de los [controles de tiempo](#controles-de-tiempo) y la tensión cuando empieza a subir |
-| Abajo a la izquierda | La tarjeta de quien se maneja: estado, energía, miedo, lo que lleva y con quién viene |
+| Abajo a la izquierda | La tarjeta de quien se maneja: estado, las cuatro barras de energía, miedo, activismo y valor, lo que lleva y con quién viene |
+| Abajo, junto a la tarjeta | La [persona elegida](ficha.md#la-persona-elegida), con «Ver» e «Interactuar». En móvil y en ventanas estrechas ocupa el sitio de la barra hasta que se cierra |
 | Abajo | La [barra](#pocos-botones): «Pedir» y, como mucho, otros cuatro botones |
 | Sobre las cosas de la calle | Una [marca](cosas-de-la-calle.md#las-marcas) en las cinco más cercanas que se pueden usar |
-| Sobre lo que se pincha | Su [etiqueta](ficha.md#la-etiqueta), con «Interactuar» si es una persona o con lo que se puede hacer si es una cosa |
+| Sobre lo que se pincha | El nombre y los iconos, si es una persona. Si es una cosa, lo que se puede hacer con ella |
 
 Todo lo demás se abre encima y para la partida: preguntas, [DNI](ficha.md), [teléfono](telefono.md), pausa y ayuda.
 
 ## Cerrar un panel
 
-Pinchar fuera de cualquier panel lo cierra y devuelve a la calle: el DNI, el teléfono, la pausa y lo que se abre desde ella, el mapa, «Pedir» y la etiqueta de una persona.
+Pinchar fuera de cualquier panel lo cierra y devuelve a la calle: el DNI, el teléfono, la pausa y lo que se abre desde ella, el mapa, «Pedir», la persona elegida y la etiqueta de una cosa.
 
 | Caso | Qué pasa al pinchar fuera |
 |---|---|
@@ -115,9 +116,11 @@ Cuando otra persona publica algo, aparece ocho segundos su cara con lo que ha es
 
 Durante tres segundos y medio sale «Ahora manejas a…» con su cara, en el sitio de los avisos. La tarjeta de abajo dice siempre «Manejas a».
 
+La forma más rápida de cambiar es pinchar en una cara de «Viene con», en la tarjeta. Si esa persona no puede ayudar en ese momento, porque duda o se ha caído, queda elegida en vez de manejarse.
+
 ## Cómo funciona
 
-`makePantalla`, en `src/pantalla.js`, pinta unas ocho veces por segundo y solo cambia el HTML que ha variado. Lee la partida y la cambia únicamente con órdenes. Los botones llevan `data-a` y un solo escuchador los atiende. Mientras hay un botón apretado no se rehacen la barra, la tarjeta, la etiqueta ni las marcas, para que el clic no se pierda. `src/ui.js` escribe los menús y las preguntas.
+`makePantalla`, en `src/pantalla.js`, pinta unas ocho veces por segundo y solo cambia el HTML que ha variado. Lee la partida y la cambia únicamente con órdenes. Los botones llevan `data-a` y un solo escuchador los atiende. Mientras hay un botón apretado no se rehacen la barra, la tarjeta, la persona elegida, la etiqueta ni las marcas, para que el clic no se pierda. `src/ui.js` escribe los menús y las preguntas.
 
 La pantalla mide cuánto tapa por abajo y se lo dice a la escena en `v.abajo`, para que la calle quede por encima de los botones.
 

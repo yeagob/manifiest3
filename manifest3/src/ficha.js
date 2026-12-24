@@ -21,6 +21,7 @@ export function cara(id,gesto=''){
 export const icono=k=>{if(!dibujos.has(k))dibujos.set(k,'<img class="icono" alt="" src="'+pintarIcono(k,96).toDataURL('image/png')+'">');return dibujos.get(k);};
 export const foto=(id,n='')=>'<img src="'+cara(id)+'" alt="'+esc(n)+'">';
 const barra=(n,v,css)=>'<span>'+n+'</span><i class="meter '+css+'"><i style="width:'+Math.round(v)+'%"></i></i>';
+const medidas=p=>'<div class="stats cuatro">'+[['Energía',p.energy,'a'],['Miedo',p.fear,'d'],['Activismo',animo(p),'b'],['Valor',p.valor,'c']].map(q=>'<div>'+barra(...q)+'</div>').join('')+'</div>';
 export function estado(s,p){
   if(p.role==='gone')return 'Se ha ido a casa';if(p.role==='arrested')return 'En comisaría';if(p.role==='calle')return 'Mira desde la acera';
   return estadosDe(s,p,1)[0]?.name||'En pie';
@@ -32,9 +33,9 @@ export const llevaHtml=(s,p,usando='')=>p.items.map(k=>'<button data-a="'+abre(p
 export function mini(s,usando=''){
   const p=lead(s),c=who(p.id),b=block(s,p.b),g=grupo(p).filter(i=>i!==p.id).map(i=>get(s,i)).filter(q=>q&&q.role==='mani');
   return '<button class="yo" data-a="ficha:'+p.id+'" aria-label="Ver el DNI de '+c.name+'">'+foto(p.id)+'<span class="quien"><i>Manejas a</i><b>'+c.name+'</b><small>'+(b?nameOf(b):'')+'</small><em>'+iconosDe(s,p)+'<span>'+estado(s,p)+'</span></em></span></button>'+
-    '<div class="stats">'+barra('Energía',p.energy,'a')+barra('Miedo',p.fear,'d')+'</div>'+
+    medidas(p)+
     '<div class="lleva" aria-label="Lo que lleva">'+llevaHtml(s,p,usando)+'</div>'+
-    (g.length?'<div class="gente"><small>Viene con</small>'+g.slice(0,5).map(q=>'<button data-a="tocar:'+q.id+'" title="'+q.name+'" aria-label="'+q.name+'" class="'+(q.doubt>0?'duda':'')+'">'+foto(q.id)+'</button>').join('')+'</div>':'<div class="gente sola"><small>Ha venido por su cuenta</small></div>');
+    (g.length?'<div class="gente"><small>Viene con</small>'+g.slice(0,5).map(q=>'<button data-a="llevar:'+q.id+'" title="Manejar a '+q.name+'" aria-label="Manejar a '+q.name+'" class="'+(q.doubt>0?'duda':'')+'">'+foto(q.id)+'</button>').join('')+'</div>':'<div class="gente sola"><small>Ha venido por su cuenta</small></div>');
 }
 function detalle(s,p,k){
   const O=OBJETOS[k],yo=p.id===lead(s)?.id,o=inventario(s,p).find(q=>q.id===k);let t='<div class="detalle"><div class="grande">'+icono(k)+'</div><div><b>'+O.name+'</b><p>'+O.text+'</p>';
@@ -57,8 +58,17 @@ export function ficha(s,id,k=''){
     '<h3>Su historia</h3>'+c.story.map((t,i)=>i<p.known?'<p class="frag">'+t+'</p>':'<p class="frag locked">Un recorte que aún no has leído.</p>').join('')+
     '<div class="choices row pie">'+(id!==lead(s)?.id&&dentro&&able(p)&&mine(s,p)?boton('llevar:'+id,'Manejar a '+c.name,'Pasas a ser esta persona'):'')+boton('close','Volver a la calle','','alt')+'</div>';
 }
-export function etiqueta(s,p){
-  const c=who(p.id),yo=p.id===lead(s)?.id,mia=tuya(s,p),t=yo?null:trato(s,lead(s),p),calla=t&&!t.ok;
-  const l=(yo||calla?'':'<button data-a="ir:'+p.id+'">'+(p.hurt?'Ayudar':p.doubt>0?'Escuchar':p.held?'Rodear':'Interactuar')+'</button>')+(yo&&able(p)?'<button data-a="hablar">Primera persona</button>':'')+(!yo&&mia&&able(p)?'<button class="ser" data-a="llevar:'+p.id+'">Manejar a '+c.name+'</button>':'')+(mia?'<button data-a="ficha:'+p.id+'">DNI</button>':'');
-  return '<b>'+c.name+'</b>'+iconosDe(s,p)+'<small>'+(yo?'Es quien manejas · ':'')+estado(s,p)+(p.role==='mani'&&!mia?' · va por su cuenta':'')+(calla?'<br><q>'+esc(t.frase)+'</q>':'')+'</small>'+(l?'<div>'+l+'</div>':'');
+const verbo=p=>p.hurt?'Ayudar':p.doubt>0?'Escuchar':p.held?'Rodear':'Interactuar';
+const lista=l=>l.length>1?l.slice(0,-1).join(', ')+' y '+l.at(-1):l[0];
+function detalles(s,p,mia){
+  const c=who(p.id),b=block(s,p.b),g=grupo(p).filter(i=>i!==p.id&&get(s,i)).map(i=>esc(who(i).name)),hace=estadosDe(s,p).map(e=>e.name),dentro=p.role==='mani',sabe=p.known>0||p.faced||p.doubt>0;
+  const l=[dentro&&b?['Va en',esc(nameOf(b))+(mia?', en tu grupo':', por su cuenta')]:null,g.length?['Viene con',lista(g)]:['Viene','sin compañía'],hace.length?['Ahora',hace.join(' · ')]:null,...(sabe?[['Lucha por',c.why],['Teme',FEARS[c.fear].name]]:[['Motivos','Habla para descubrirlos']])];
+  return '<div class="detalles"><dl>'+l.filter(Boolean).map(([k,v])=>'<dt>'+k+'</dt><dd>'+v+'</dd>').join('')+'</dl>'+
+    (mia?'<div class="mando">'+(able(p)?'<button class="ser" data-a="llevar:'+p.id+'">Manejar a '+esc(c.name)+'</button>':'')+'<button data-a="ficha:'+p.id+'">DNI</button></div>':'')+'</div>';
+}
+export function persona(s,p,viendo=false){
+  const c=who(p.id),yo=p.id===lead(s)?.id,mia=tuya(s,p),t=yo?null:trato(s,lead(s),p),calla=t&&!t.ok,b=block(s,p.b);
+  return '<button class="cierra" data-a="tocar:'+p.id+'" aria-label="Cerrar">×</button><div class="yo">'+foto(p.id)+'<span class="quien"><b>'+esc(c.name)+'</b><small>'+(yo?'Es quien manejas':p.role==='mani'&&b?esc(nameOf(b)):'')+'</small><em>'+iconosDe(s,p)+'<span>'+estado(s,p)+'</span></em></span></div>'+
+    (p.role==='mani'?medidas(p):'')+(calla?'<q>'+esc(t.frase)+'</q>':'')+(viendo&&!yo?detalles(s,p,mia):'')+
+    '<div class="mando">'+(yo?'<button data-a="ficha:'+p.id+'">DNI</button>'+(able(p)?'<button data-a="hablar">Primera persona</button>':''):'<button data-a="detalles" class="'+(viendo?'on':'')+'" aria-expanded="'+viendo+'">Ver</button>'+(calla?'':'<button class="main" data-a="ir:'+p.id+'">'+verbo(p)+'<kbd>E</kbd></button>'))+'</div>';
 }

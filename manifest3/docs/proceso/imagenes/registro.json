@@ -8782,5 +8782,33 @@
  "2026-12-24-0908-mas-caras-femeninas-y-androginas/reparto-antes.jpg": {
   "sha": "606e56c03245419bbe271d0970c2ed69e4cba837",
   "fecha": "2026-12-24T08:09:13.840Z"
+ },
+ "2026-12-24-1354-la-persona-elegida-sale-abajo/interfaz-persona-elegida-ver.jpg": {
+  "sha": "93886a97960b47cbfb013a3eba7537431cc581c7",
+  "fecha": "2026-12-24T12:54:44.396Z",
+  "publicada": [
+   "capturas/interfaz/persona-elegida-ver.jpg"
+  ]
+ },
+ "2026-12-24-1354-la-persona-elegida-sale-abajo/interfaz-persona-elegida.jpg": {
+  "sha": "ced533a1909475865994b7666cc38f13bfe54714",
+  "fecha": "2026-12-24T12:54:44.393Z",
+  "publicada": [
+   "capturas/interfaz/persona-elegida.jpg"
+  ]
+ },
+ "2026-12-24-1354-la-persona-elegida-sale-abajo/movil-persona-elegida-horizontal.jpg": {
+  "sha": "8c722d4881e2f9cce555b6183781c010dad14fe2",
+  "fecha": "2026-12-24T12:54:44.401Z",
+  "publicada": [
+   "capturas/movil/persona-elegida-horizontal.jpg"
+  ]
+ },
+ "2026-12-24-1354-la-persona-elegida-sale-abajo/movil-persona-elegida.jpg": {
+  "sha": "aca802803316734d34b51d7085a8b90641114b63",
+  "fecha": "2026-12-24T12:54:44.398Z",
+  "publicada": [
+   "capturas/movil/persona-elegida.jpg"
+  ]
  }
 }

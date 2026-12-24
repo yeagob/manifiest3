@@ -17,7 +17,7 @@ export function makeControl({lienzo,scene,estado,hacer,v,activo,al}){
     if(al.apuntando?.()){al.apunta(scene.tocar(estado(),X,Y,true)||{k:'suelo'},scene.mundo(X,Y));return;}
     const s=estado(),q=que(X,Y),ahora=performance.now(),doble=ultimo&&ahora-ultimo.t<330&&Math.hypot(X-ultimo.X,Y-ultimo.Y)<30;ultimo={t:ahora,X,Y};
     if(q.k==='persona'){if(doble)al.llevar(q.p.id);else al.elegir(q.p.id);return;}
-    if(q.k==='pancarta'){al.leer(tipo!=='mouse');return;}
+    if(q.k==='pancarta'){al.soltar?.();al.leer(tipo!=='mouse');return;}
     if(cosa(q)&&al.cosa?.(q))return;
     if(al.soltar?.())return;const w=scene.mundo(X,Y);andar(w,doble);
     if(!lead(s))meta=null;

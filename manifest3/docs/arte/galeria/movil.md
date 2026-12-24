@@ -85,6 +85,18 @@ El aviso queda encima de la tarjeta.
 
 ![Trescientas ochenta y ocho personas en un móvil en horizontal](../../capturas/movil/mani-grande.jpg)
 
+## La persona elegida en vertical
+
+![Carmen elegida en un móvil, con su panel encima de la tarjeta de Eli](../../capturas/movil/persona-elegida.jpg)
+
+Ocupa el sitio de los botones hasta que se cierra, y la calle sube.
+
+## La persona elegida en horizontal
+
+![Lo que se ve de Carmen con el móvil tumbado](../../capturas/movil/persona-elegida-horizontal.jpg)
+
+Con «Ver» abierto se esconden sus barras.
+
 ## Dar arrastrando con el dedo
 
 ![El espray arrastrado hasta Paloma en un móvil en vertical](../../capturas/movil/dar-arrastrando.jpg)
@@ -95,7 +107,7 @@ En vertical, los botones de acción se esconden mientras se arrastra.
 
 ![El espray arrastrado hasta Paloma en un móvil en horizontal](../../capturas/movil/dar-arrastrando-horizontal.jpg)
 
-En horizontal, «Viene con» aparece al empezar a arrastrar.
+En horizontal, «Viene con» aparecía al empezar a arrastrar. Ahora está siempre.
 
 ## La calle en vertical
 

@@ -77,6 +77,16 @@ Lejos de la cabeza no hay pancarta y la calle queda libre.
 
 Al tocar a alguien salen su nombre y lo que se puede hacer con esa persona.
 
+## La persona elegida, abajo
+
+![Carmen, elegida entre la cabecera, con sus cuatro barras y los botones Ver e Interactuar junto a la tarjeta de Eli](../../capturas/interfaz/persona-elegida.jpg)
+
+Sustituye a la etiqueta con botones. La calle queda libre.
+
+![El mismo panel con Ver abierto: en qué bloque va, con quién viene y qué hace](../../capturas/interfaz/persona-elegida-ver.jpg)
+
+«Ver» despliega lo que se sabe de Carmen sin salir de la calle.
+
 ## Lo que está haciendo
 
 ![Manuel baila y Celia agita su bandera, con sus iconos](../../capturas/interfaz/estados.jpg)

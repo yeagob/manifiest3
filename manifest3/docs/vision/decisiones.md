@@ -41,6 +41,9 @@ Lo más reciente va arriba, agrupado por día. Cada fila dice qué se decidió y
 
 | Decisión | Afecta a |
 |---|---|
+| Las cuatro barras de una persona, energía, miedo, activismo y valor, se ven a la vez, cada una a la mitad de ancho | [Pantalla](../interfaz/pantalla.md) |
+| Pinchar en alguien de «Viene con» pasa directamente a manejar a esa persona | [Pantalla](../interfaz/pantalla.md#al-cambiar-de-persona) |
+| Los paneles no tapan la manifestación. Al pinchar en alguien, su cara, su estado, «Ver» e «Interactuar» salen en el panel de abajo | [Persona elegida](../interfaz/ficha.md#la-persona-elegida) |
 | Tiene que haber más paridad: más caras y pelos que parezcan femeninos o andróginos | [Cabezas](../arte/personajes/cabezas.md#caras-femeninas-y-andróginas) |
 | Cada persona tiene al menos cuatro caras, normal, cantando, contenta y asustada, y sus ojos tienen alguna variante además del parpadeo. Las caras no pueden verse fijas, sobre todo en la asamblea | [Cabezas](../arte/personajes/cabezas.md#las-expresiones), [Asambleas](../historia/asambleas.md) |
 
@@ -72,7 +75,7 @@ Lo más reciente va arriba, agrupado por día. Cada fila dice qué se decidió y
 | El mapa indica con mucha claridad el final de la ruta, donde hay que parar, y cuánto falta | [Mapa](../interfaz/mapa.md) |
 | Se pueden fijar en cualquier momento órdenes como «¡Vamos!» y «¡Parad!» para tenerlas a mano. Es una prueba: se queda si se entiende bien | [Pantalla](../interfaz/pantalla.md) |
 | La barra de abajo tiene cinco botones como mucho. «Pedir» está siempre; los demás son lo fijado y lo último que se ha hecho. Se fija con un botoncito o dejando el dedo apretado | [Pantalla](../interfaz/pantalla.md#pocos-botones) |
-| «Interactuar» sustituye a «Hablar» y sale solo al pinchar en alguien o en algo, como un contenedor, o en primera persona | [Etiqueta](../interfaz/ficha.md#la-etiqueta) |
+| «Interactuar» sustituye a «Hablar» y sale solo al pinchar en alguien o en algo, como un contenedor, o en primera persona | [Persona elegida](../interfaz/ficha.md#la-persona-elegida) |
 | Los controles de tiempo se pueden ocultar y tienen pausa y seguir en un botón, ×2 y ×3. En pausa se congela todo, pero se recorre la mani, se pincha en la gente y se ven inventarios | [Pantalla](../interfaz/pantalla.md) |
 
 ## 22 de diciembre de 2026
