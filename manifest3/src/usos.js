@@ -3,7 +3,7 @@ import {LEVELS} from './levels.js';
 import {destinos} from './cosas.js';
 import {tr} from './idioma.js';
 export const RADIO=30;
-const FUEGO={ids:['fuego','incendio'],en:['objeto','local'],que:tr('Elige qué quemar')},LANZA={ids:['piedra','escaparate'],en:['agente','local'],que:tr('Elige contra qué tirarla')};
+const FUEGO={ids:['fuego','incendio'],en:['objeto','local'],que:tr('Elige qué quemar')},LANZA={ids:['piedra'],lanza:true};
 export const USOS=tr({
   cacerola:{ids:['cacerola']},bocina:{ids:['bocina']},tiza:{ids:['tiza']},tambor:{ids:['tambor']},musica:{ids:['musica']},ovni:{ids:['ovni']},poema:{ids:['poema']},botiquin:{ids:['botiquin']},pancarta:{ids:['alzar']},bandera:{ids:['alzar']},camara:{ids:['foto']},
   megafono:{ids:['cantar'],pedir:true},panfleto:{ids:['panfletos'],acera:true},

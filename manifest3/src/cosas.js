@@ -1,6 +1,6 @@
-import {lead,able,gap,grupo,get,clamp,puedeAtacar,has} from './nucleo.js';
+import {lead,able,gap,grupo,get,clamp,puedeAtacar} from './nucleo.js';
 import {who} from './gente.js';
-import {recogible} from './inventario.js';
+import {recogible,noCabe} from './inventario.js';
 import {OBJETOS} from './objetos.js';
 import {LEVELS} from './levels.js';
 import {accion} from './acciones.js';
@@ -13,8 +13,8 @@ const MUEBLES=tr({
   contenedor:{name:'Contenedor',ops:['fuego','rebuscar','arrastrar',...EN_PARED,'barricada']},obra:{name:'Valla de obra',ops:['fuego','arrastrar',...EN_PARED]},
   puesto:{name:'Puesto del mercado',ops:['fuego']},pales:{name:'Palés',ops:['fuego']},papelera:{name:'Papelera',ops:['fuego']}
 });
-const SITIOS={local:['escaparate','incendio',...EN_PARED],muro:['mural',...EN_PARED],fachada:EN_PARED,calzada:['pintada'],agente:['piedra','flor']};
-const CORTO=tr({fuego:'Quemar',incendio:'Quemar',escaparate:'Romper el cristal',rebuscar:'Rebuscar',arrastrar:'Empujar',cartel:'Pegar un cartel',pintada:'Pintar',mural:'Pintar un mural',barricada:'Barricada',coger:'Coger',piedra:'Tirar',flor:'Dar la flor'});
+const SITIOS={local:['escaparate','incendio',...EN_PARED],muro:['mural',...EN_PARED],fachada:EN_PARED,calzada:['pintada'],agente:['flor']};
+const CORTO=tr({fuego:'Quemar',incendio:'Quemar',escaparate:'Romper el cristal',rebuscar:'Rebuscar',arrastrar:'Empujar',cartel:'Pegar un cartel',pintada:'Pintar',mural:'Pintar un mural',barricada:'Barricada',coger:'Coger',flor:'Dar la flor'});
 const ICONOS={fuego:'mechero',incendio:'mechero',coger:'piedra',cartel:'cartel',mural:'spray',pintada:'spray',escaparate:'palo',piedra:'piedra',flor:'flor',rebuscar:'trasto',arrastrar:'trasto',barricada:'trasto'};
 const ATAQUE=['fuego','incendio','escaparate','rebuscar','arrastrar'];
 const sano=o=>!!MUEBLES[o.k]&&!o.dead&&!(o.fire>0)&&!o.por;
@@ -40,7 +40,7 @@ export function destino(s,q,p=lead(s)){
 }
 const listaDe=q=>q.k==='objeto'?q.o.k==='escombros'?['coger']:MUEBLES[q.o.k]?.ops||[]:q.k==='suelto'?['coger']:SITIOS[q.k]||[];
 function motivo(s,p,q,id){
-  if(p.kid)return '';if(id==='coger')return q.k==='objeto'&&!has(p,'tapado')&&p.activism<70&&!LEVELS[s.level].calma?tr('{name} no se atreve',{name:p.name}):'';
+  if(id==='coger')return p.id===s.ctrl?noCabe(s,q.k==='objeto'?'piedra':q.o.k,p):'';if(p.kid)return '';
   if(ATAQUE.includes(id)){if(LEVELS[s.level].calma)return '';if(!puedeAtacar(s,p))return tr('{name} no se atreve',{name:p.name});}
   if(id==='escaparate')return q.o.roto?'':tr('Hace falta algo con qué romperlo');
   if(id==='incendio')return q.o.quemado||q.o.fuego?'':!q.o.roto?'':tr('Hace falta un mechero');
@@ -71,14 +71,14 @@ export function opciones(s,q){
     if(id==='pintada'&&ops.some(w=>w.id==='mural'))continue;
     const r=amigas.find(r=>evaluar(s,r,q,id).si);if(r)otras.push({id,con:r.id,a:'relevo:'+r.id+'|'+c+'|'+id,name:tr('{verbo} con {name}',{verbo:verbo(q,id),name:r.name})});else if(e.no&&!(id==='barricada'&&LEVELS[s.level].calma))no.push(e.no);
   }
-  const name=q.k==='objeto'?o.k==='escombros'?tr('Escombros'):MUEBLES[o.k]?.name||'':q.k==='suelto'?OBJETOS[o.k].name:q.k==='local'?nombreLocal(o):q.k==='muro'?tr('Muro libre'):q.k==='agente'?tr('Policía'):q.k==='calzada'?tr('El suelo'):tr('Fachada');
+  const name=q.k==='objeto'?o.k==='escombros'?tr('Escombros'):MUEBLES[o.k]?.name||'':q.k==='suelto'?OBJETOS[o.k].name:q.k==='local'?nombreLocal(o):q.k==='muro'?tr('Muro libre'):q.k==='agente'?tr('Un agente'):q.k==='calzada'?tr('El suelo'):tr('Fachada');
   const tranquila=q.k==='objeto'&&LEVELS[s.level].calma&&!ops.length&&!otras.length&&!no.length;
   return {name,sub:tranquila?tr('Hoy la mani es tranquila: se queda donde está.'):no[0]?no[0]+'.':'',ops:[...ops,...otras]};
 }
 export function sirve(s,q){
   const p=lead(s);if(!p||!able(p)||!q)return false;const o=q.o;
   if(q.k==='npc')return true;if(q.k==='coche')return !!o.who&&o.v<.3;if(!['objeto','suelto','local','muro','fachada'].includes(q.k))return false;
-  const l=opciones(s,q);return q.k==='fachada'?l.ops.some(w=>!w.con):l.ops.length>0||!!l.sub;
+  const l=opciones(s,q);return l.ops.length>0||q.k!=='fachada'&&!!l.sub;
 }
 const lejos=(s,q,p)=>{const w=lugar(s,q);return Math.hypot(w.x-p.x,(Math.max(ALTURA,w.y)-p.y)*.8);};
 const todas=(s,tipos)=>[

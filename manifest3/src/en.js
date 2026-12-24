@@ -21,6 +21,7 @@ import {EN as gritos} from './en/gritos.js';
 import {EN as index} from './en/index.js';
 import {EN as infiltrado} from './en/infiltrado.js';
 import {EN as inventario} from './en/inventario.js';
+import {EN as lanzamiento} from './en/lanzamiento.js';
 import {EN as main} from './en/main.js';
 import {EN as mapa} from './en/mapa.js';
 import {EN as marcas} from './en/marcas.js';
@@ -61,6 +62,7 @@ export const EN=Object.assign({},
   index,
   infiltrado,
   inventario,
+  lanzamiento,
   main,
   mapa,
   marcas,

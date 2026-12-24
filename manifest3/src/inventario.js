@@ -6,9 +6,9 @@ export const PIEDRAS=4;
 export const ALCANCE=4;
 export const carga=p=>p.items.filter(compartible).length;
 const nombre=k=>OBJETOS[k].name.toLowerCase();
-function noCabe(s,k,p){
+export function noCabe(s,k,p){
   if(p.kid&&PELIGROSOS.includes(k))return tr('Es peligroso para una criatura');
-  const b=block(s,p.b);if(b&&!s.desalojo&&dotacionDe(b.kind,b.id).nunca.includes(k))return tr('En su bloque nadie quiere llevar eso');
+  const b=block(s,p.b);if(b&&!s.desalojo&&p.id!==s.ctrl&&dotacionDe(b.kind,b.id).nunca.includes(k))return tr('En su bloque nadie quiere llevar eso');
   if(holds(p,k))return OBJETOS[k].uses?(k==='piedra'&&queda(p,k)>=PIEDRAS?tr('No puede cargar con más piedras'):''):tr('Ya lleva uno igual');
   return carga(p)>=LIMITE?tr('No le cabe nada más'):'';
 }
@@ -37,7 +37,7 @@ export function recogible(s,p=lead(s)){
   if(!p||!able(p))return null;
   const c=(s.suelo||[]).filter(o=>gap(o,p)<1.4&&!noCabe(s,o.k,p)).sort((a,b)=>gap(a,p)-gap(b,p))[0];
   if(c)return {k:'pick',p:c,objeto:c.k,label:tr('Coger: {nombre}',{nombre:nombre(c.k)})};
-  if(!has(p,'tapado')&&p.activism<70||noCabe(s,'piedra',p))return null;
+  if(p.id!==s.ctrl&&!has(p,'tapado')&&p.activism<70||noCabe(s,'piedra',p))return null;
   const o=s.objects.find(o=>o.k==='escombros'&&!o.bar&&Math.hypot(o.x-p.x,(o.y-p.y)*.8)<1.7);
   return o?{k:'pick',p:o,objeto:'piedra',label:tr('Coger una piedra')}:null;
 }

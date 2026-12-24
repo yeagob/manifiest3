@@ -8,10 +8,14 @@ import {ACC_MOBILIARIO,ARDE,arrojadizo} from './mobiliario.js';
 import {witness,openLine} from './policia.js';
 import {ACC_DESALOJO} from './desalojo.js';
 import {canto,chantsOf} from './gritos.js';
+import {lanzada} from './lanzamiento.js';
 import {localEn,nombreLocal,pintarLocal,romperLocal,quemarLocal} from './locales.js';
 import {tr} from './idioma.js';
 const face=(s,p)=>p.y<2.3;
 export const wallAt=(s,p)=>s.walls.find(w=>Math.abs(w.x-p.x)<w.w/2+.4);
+const aLaMano=(s,p)=>s.ctrl===p.id&&!p.kid&&!['o','g'].includes(p.en?.[0])&&wallAt(s,p)?.art<0;
+const delMuro=(s,p)=>face(s,p)&&aLaMano(s,p);
+const usa=(s,p,k)=>{if(holds(p,k))gastar(s,p,k);};
 const free=(s,p,r=1.1)=>!s.marks.some(m=>enFachada(m)&&Math.abs(m.x-p.x)<r);
 const lejos=(o,p)=>Math.hypot(o.x-p.x,(o.y-p.y)*.8);
 const junto=(s,p,r,f)=>s.objects.filter(o=>f(o)&&!o.dead&&!o.fire&&lejos(o,p)<r).sort((a,b)=>(b===elegido(s,p))-(a===elegido(s,p))||lejos(a,p)-lejos(b,p))[0];
@@ -61,13 +65,13 @@ export const ACCIONES=tr([
   {id:'fuego',name:'Quemar',hint:'Se ve desde muy lejos y el barrio no lo perdona fácil.',who:(s,p)=>puedeAtacar(s,p)&&holds(p,'mechero'),can:(s,p)=>fuel(s,p)?'':tr('Busca algo que arda'),pose:'paint',dur:1.4,
     done(s,p){const o=fuel(s,p),liq=holds(p,'liquido');if(!o)return;const A=ARDE[o.k];o.fire=liq?A.dura*2:A.dura;if(liq){gastar(s,p,'liquido');bump(s,'tension',6);}const bar=o.bar;s.stats.burned++;deed(s,'fuego');for(const q of ['tension','media','local'])bump(s,q,A[q]);log(s,bar?tr('Arde la barricada. Mientras queme, no hay quien la aparte.'):tr('Arde {name}.',{name:A.name}),'bad');witness(s,p,16,'fuego');}},
   {id:'piedra',name:'Tirar la piedra',nombre:(s,p)=>arrojadizo(p)==='trasto'?tr('Tirar una botella'):tr('Tirar la piedra'),hint:'No tiene vuelta atrás.',who:(s,p)=>!p.kid&&!!arrojadizo(p),pose:'throw',dur:.5,
-    done(s,p){const c=p.en?.[0]==='c'&&s.cops.find(c=>'c'+c.id===p.en)||s.cops.filter(c=>Math.abs(c.x-p.x)<15).sort((a,b)=>gap(a,p)-gap(b,p))[0],k=arrojadizo(p);if(!k)return;gastar(s,p,k);s.stats.stones++;s.stones.push({k,x:p.x,y:p.y,x0:p.x,y0:p.y,tx:c?c.x:p.x+9,ty:c?c.y:p.y,t:0,who:c?.id,by:p.id});}},
-  {id:'mural',name:'Pintar el muro',hint:'Un mural entero. Se queda para siempre.',who:(s,p)=>holds(p,'spray')&&!!wallAt(s,p)&&wallAt(s,p).art<0,can:(s,p)=>face(s,p)?'':tr('Acércate a la fachada'),pose:'paint',dur:3,
-    done(s,p){gastar(s,p,'spray');const w=wallAt(s,p);w.art=s.stats.walls++%GRAFFITI.length;deed(s,'mural');bump(s,'local',10);bump(s,'tension',3);log(s,tr('{name} termina el mural: «{lines}».',{name:p.name,lines:GRAFFITI[w.art].lines.join(' ').toLowerCase()}),'join');witness(s,p,10);}},
-  {id:'pintada',name:'Hacer una pintada',hint:'Rápida: en una pared, un contenedor o el suelo.',who:(s,p)=>holds(p,'spray'),can:(s,p)=>soporte(s,p,'pintada').no||'',pose:'paint',dur:1.4,
-    done(s,p){const w=soporte(s,p,'pintada');if(w.no)return;gastar(s,p,'spray');mark(s,{k:'pintada',...w,n:Math.floor(rnd(s)*6)});deed(s,'pintada');const l=w.y===undefined&&localEn(s,p);if(l)pintarLocal(s,p,l);else {bump(s,'local',2);bump(s,'tension',2);}witness(s,p,9);}},
-  {id:'cartel',name:'Pegar un cartel',hint:'En una pared, un contenedor o una valla.',who:(s,p)=>holds(p,'cartel'),can:(s,p)=>soporte(s,p,'cartel').no||'',pose:'paint',dur:1.1,
-    done(s,p){const w=soporte(s,p,'cartel');if(w.no)return;gastar(s,p,'cartel');mark(s,{k:'cartel',...w,n:Math.floor(rnd(s)*4)});deed(s,'cartel');bump(s,'local',2.2);}},
+    done(s,p){const w=lanzada(s,p);if(w){gastar(s,p,w.k);s.stats.stones++;s.stones.push(w);return;}const c=p.en?.[0]==='c'&&s.cops.find(c=>'c'+c.id===p.en)||s.cops.filter(c=>Math.abs(c.x-p.x)<15).sort((a,b)=>gap(a,p)-gap(b,p))[0],k=arrojadizo(p);if(!k)return;gastar(s,p,k);s.stats.stones++;s.stones.push({k,x:p.x,y:p.y,x0:p.x,y0:p.y,tx:c?c.x:p.x+9,ty:c?c.y:p.y,t:0,who:c?.id,by:p.id});}},
+  {id:'mural',name:'Pintar el muro',hint:'Un mural entero. Se queda para siempre.',who:(s,p)=>holds(p,'spray')&&!!wallAt(s,p)&&wallAt(s,p).art<0||aLaMano(s,p),can:(s,p)=>face(s,p)?'':tr('Acércate a la fachada'),pose:'paint',dur:3,
+    done(s,p){usa(s,p,'spray');const w=wallAt(s,p);w.art=s.stats.walls++%GRAFFITI.length;deed(s,'mural');bump(s,'local',10);bump(s,'tension',3);log(s,tr('{name} termina el mural: «{lines}».',{name:p.name,lines:GRAFFITI[w.art].lines.join(' ').toLowerCase()}),'join');witness(s,p,10);}},
+  {id:'pintada',name:'Hacer una pintada',hint:'Rápida: en una pared, un contenedor o el suelo.',who:(s,p)=>holds(p,'spray')||delMuro(s,p),can:(s,p)=>soporte(s,p,'pintada').no||'',pose:'paint',dur:1.4,
+    done(s,p){const w=soporte(s,p,'pintada');if(w.no)return;usa(s,p,'spray');mark(s,{k:'pintada',...w,n:Math.floor(rnd(s)*6)});deed(s,'pintada');const l=w.y===undefined&&localEn(s,p);if(l)pintarLocal(s,p,l);else {bump(s,'local',2);bump(s,'tension',2);}witness(s,p,9);}},
+  {id:'cartel',name:'Pegar un cartel',hint:'En una pared, un contenedor o una valla.',who:(s,p)=>holds(p,'cartel')||delMuro(s,p),can:(s,p)=>soporte(s,p,'cartel').no||'',pose:'paint',dur:1.1,
+    done(s,p){const w=soporte(s,p,'cartel');if(w.no)return;usa(s,p,'cartel');mark(s,{k:'cartel',...w,n:Math.floor(rnd(s)*4)});deed(s,'cartel');bump(s,'local',2.2);}},
   {id:'tiza',name:'Pintar con tiza',hint:'En el suelo, donde pisará toda la mani.',who:(s,p)=>holds(p,'tiza'),can:(s,p)=>s.marks.some(m=>m.k==='tiza'&&gap(m,p)<1.2)?tr('Busca un trozo limpio'):'',pose:'suelo',dur:1.8,
     done(s,p){gastar(s,p,'tiza');mark(s,{k:'tiza',x:p.x+p.dir*.5,y:p.y,n:Math.floor(rnd(s)*4)});deed(s,'tiza');bump(s,'ambient',3);bump(s,'tension',-2);}},
   {id:'panfletos',name:'Repartir panfletos',hint:'A quien mira desde la acera.',who:(s,p)=>holds(p,'panfleto'),pose:'talk',dur:.7,

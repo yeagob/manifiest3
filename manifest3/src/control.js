@@ -14,6 +14,7 @@ export function makeControl({lienzo,scene,estado,hacer,v,activo,al}){
   function irA(id){v.mira=null;meta={id,t:0,cerca:0};}
   function irCosa(w,vale,al,sigue=null){const a=lead(estado());if(!a)return;if(vale()){quieto();al();return;}andar(w,Math.abs(w.x-a.x)>6);Object.assign(meta,{vale,al,sigue});}
   function toque(X,Y,tipo){
+    if(al.lanzando?.()){if(tipo==='mouse')al.lanza();return;}
     if(al.quieta?.()){const q=que(X,Y);if(q.k==='persona')al.elegir(q.p.id);else if(q.k==='pancarta')al.leer(tipo!=='mouse');else al.soltar?.();return;}
     if(al.apuntando?.()){al.apunta(scene.tocar(estado(),X,Y,true)||{k:'suelo'},scene.mundo(X,Y));return;}
     const s=estado(),q=que(X,Y),ahora=performance.now(),doble=ultimo&&ahora-ultimo.t<330&&Math.hypot(X-ultimo.X,Y-ultimo.Y)<30;ultimo={t:ahora,X,Y};
@@ -27,7 +28,7 @@ export function makeControl({lienzo,scene,estado,hacer,v,activo,al}){
   lienzo.addEventListener('pointerdown',e=>{
     if(!activo()||e.pointerType==='mouse'&&e.button!==0)return;
     const [X,Y]=punto(e);dedos.set(e.pointerId,{X,Y});try{lienzo.setPointerCapture(e.pointerId);}catch{}
-    v.tactil=e.pointerType!=='mouse';const cierra=al.tocado?.();
+    v.tactil=e.pointerType!=='mouse';const cierra=al.tocado?.();if(al.lanzando?.()&&dedos.size===1)al.punta(X,Y);
     if(dedos.size===1)gesto={cierra,X,Y,X0:X,tipo:e.pointerType,mueve:false,mira:scene.cam.x,ancho:scene.cam.ancho||20};
     else if(dedos.size===2){const [a,b]=[...dedos.values()];pinza={d:Math.hypot(a.X-b.X,a.Y-b.Y)||1,zoom:v.zoom};gesto=null;arrastre=null;}
   });
@@ -36,6 +37,7 @@ export function makeControl({lienzo,scene,estado,hacer,v,activo,al}){
     if(dedos.has(e.pointerId))dedos.set(e.pointerId,{X,Y});
     if(!activo())return;
     if(pinza&&dedos.size>=2){const [a,b]=[...dedos.values()];v.zoom=clamp(pinza.zoom*Math.hypot(a.X-b.X,a.Y-b.Y)/pinza.d,.4,1.35);return;}
+    if(al.lanzando?.()&&(gesto||e.pointerType==='mouse')){al.punta(X,Y);v.sobre='';lienzo.style.cursor='crosshair';return;}
     if(gesto){if(!gesto.mueve&&Math.hypot(X-gesto.X,Y-gesto.Y)>(gesto.tipo==='mouse'?7:12)){gesto.mueve=true;gesto.X0=X;v.mira=gesto.mira;meta=null;}if(gesto.mueve)arrastre=gesto.mira-(X-gesto.X0)/(lienzo.clientWidth||1)*gesto.ancho;return;}
     if(e.pointerType==='mouse'&&al.apuntando?.()){v.sobre='';lienzo.style.cursor='crosshair';}else if(e.pointerType==='mouse'){const q=que(X,Y);v.sobre=q.k==='persona'?q.p.id:'';al.leer(q.k==='pancarta'||sobrePancarta(estado(),scene.mundo(X,Y)),true);lienzo.style.cursor=q.k==='persona'||q.k==='pancarta'||cosa(q)&&al.sirve?.(q)?'pointer':'default';}
   });

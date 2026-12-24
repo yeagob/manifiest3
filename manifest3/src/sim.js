@@ -4,6 +4,7 @@ import {autonomiaStep,autonomo} from './autonomia.js';
 import {companerosStep} from './companeros.js';
 import {localesDe,localesDelCruce,localesStep,romperLocal} from './locales.js';
 import {recogible,recoger} from './inventario.js';
+import {aterriza} from './lanzamiento.js';
 import {infiltrar,infilStep,esquiva,charlar,oculto} from './infiltrado.js';
 import {prensaStep} from './prensa.js';
 import {redesStep} from './redes.js';
@@ -424,7 +425,7 @@ function carsStep(s,dt){
 function streetStep(s,dt){
   for(const q of s.shows){q.t+=dt;for(const p of s.people)if(p.role==='mani'&&Math.abs(p.x-q.x)<q.r+4)p.energy=clamp(p.energy+dt*1.2,0,100);}s.shows=s.shows.filter(q=>q.t<q.dur&&block(s,q.b).act);
   for(const o of s.objects)if(o.fire>0){o.fire-=dt;if(o.fire<=0){o.fire=0;o.dead=true;}}
-  for(const k of s.stones){k.t+=dt/.75;k.x=k.x0+(k.tx-k.x0)*k.t;k.y=k.y0+(k.ty-k.y0)*k.t;if(k.t>=1&&k.local!==undefined)romperLocal(s,k.by,s.locales[k.local]);else if(k.t>=1){const leve=k.k==='trasto';bump(s,'tension',(k.who?15:6)*(leve?.6:1));bump(s,'media',3);const p=get(s,k.by);if(p){suena(s,leve?'cristal':'impacto',k.x);if(k.who)log(s,leve?tr('La botella revienta contra un escudo.'):tr('La piedra golpea un escudo.'),'bad');witness(s,p,28,k.who?'piedra':'');}}}s.stones=s.stones.filter(k=>k.t<1);
+  for(const k of s.stones){k.t+=dt/.75;k.x=k.x0+(k.tx-k.x0)*k.t;k.y=k.y0+(k.ty-k.y0)*k.t;if(k.t>=1&&k.local!==undefined)romperLocal(s,k.by,s.locales[k.local]);else if(k.t>=1&&!aterriza(s,k)){const leve=k.k==='trasto';bump(s,'tension',(k.who?15:6)*(leve?.6:1));bump(s,'media',3);const p=get(s,k.by);if(p){suena(s,leve?'cristal':'impacto',k.x);if(k.who)log(s,leve?tr('La botella revienta contra un escudo.'):tr('La piedra golpea un escudo.'),'bad');witness(s,p,28,k.who?'piedra':'');}}}s.stones=s.stones.filter(k=>k.t<1);
   for(const n of s.npcs){if(n.tx!==undefined)walkTo(n,n.tx,n.ty,1.6,dt);pace(n,dt);if(!n.v)n.dir=-1;}
   mobiliarioStep(s,dt);barricadasStep(s,dt);localesStep(s,dt);redesStep(s,dt,enlist);
 }

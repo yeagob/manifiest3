@@ -13,7 +13,6 @@ export const EN={
   'Pintar un mural':'Paint a mural',
   'Barricada':'Barricade',
   'Coger':'Pick up',
-  'Tirar':'Throw',
   'Dar la flor':'Give the flower',
   '{name} no se atreve':'{name} doesn\'t dare',
   'Hace falta algo con qué romperlo':'You need something to smash it with',
@@ -26,6 +25,7 @@ export const EN={
   '{verbo} con {name}':'{verbo} with {name}',
   'Escombros':'Rubble',
   'Muro libre':'Free wall',
+  'Un agente':'An officer',
   'El suelo':'The ground',
   'Fachada':'Building front',
   'Hoy la mani es tranquila: se queda donde está.':'The march is peaceful today: it stays where it is.'
