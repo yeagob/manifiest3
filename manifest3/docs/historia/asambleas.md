@@ -2,8 +2,8 @@
 titulo: Asambleas
 resumen: Lo que se cuenta entre una mani y la siguiente: días que pasan, asamblea, qué falló y qué se decide.
 estado: en-curso
-actualizado: 2026-12-23
-codigo: [src/asambleas.js, src/asamblea.js, src/asamblea.css, src/escenario.js, src/lugares.js, tests/asambleas.test.js, qa/asambleas.mjs]
+actualizado: 2026-12-24
+codigo: [src/asambleas.js, src/asamblea.js, src/asamblea.css, src/escenario.js, src/lugares.js, tests/asambleas.test.js, tests/paridad.test.js, qa/asambleas.mjs]
 skills: [ampliar-asambleas]
 ---
 # Asambleas
@@ -46,7 +46,9 @@ Es una parte de historia en la que se toman decisiones. Sirve para cuatro cosas:
 | Miércoles 13 | Taller de la imprenta | La asamblea |
 | Miércoles 20 | El solar | Llega la gente que han traído las decisiones |
 
-La silla vacía es la de quien falta por llegar, y la ocupa Yara. Son las once personas que salen seguro en «La víspera».
+La silla vacía es la de quien falta por llegar, y la ocupa Yara. Son las once personas que salen seguro en «La víspera», seis de ellas mujeres.
+
+Lola limpia en el Ayuntamiento y sabe qué despachos se quedan vacíos y a qué hora. Pepa vendía entradas en el cine y sabe hacer que la gente se pare ante un cartel. Santiago pidió [paridad](../vision/pilares.md#paridad). Suposición: que sean ellas dos, en lugar de Vicente y Manuel, que salen en manis posteriores.
 
 ## Las decisiones
 
