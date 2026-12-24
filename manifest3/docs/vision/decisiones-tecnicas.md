@@ -47,6 +47,7 @@ Lo que Santiago ha decidido sobre multijugador, editor, código y forma de traba
 | El repositorio está en GitHub y sigue Git Flow: `main` para los despliegues principales, `develop` para el desarrollo y una rama por issue. Las issues empiezan al terminar esta iteración | [Ramas y versiones](../produccion/ramas-y-versiones.md) |
 | El 23 de diciembre de 2026: Manifiest es código abierto con la misma licencia que Sótano, la GPL v3. Quien lo reutilice y lo distribuya tiene que publicar su código con esa licencia | [Licencia](../produccion/licencia.md) |
 | Los vídeos del juego original no se suben al repositorio. Se enlazan los de YouTube | [Ramas y versiones](../produccion/ramas-y-versiones.md#qué-no-se-sube) |
+| El 24 de diciembre de 2026: todos los textos del juego están localizados, al menos al inglés, con un selector de idioma en las opciones. De momento, castellano e inglés. Una skill cuida de que lo que se haga en el futuro también lo esté | [Localización](../tecnica/localizacion.md) |
 | El código no lleva comentarios | [Arquitectura](../tecnica/arquitectura.md) |
 | Se preparan capturas durante el desarrollo, de las distintas secciones y tipos de personaje, y se le van enviando | [Galería](../arte/galeria/INDICE.md) |
 | El README es el corazón del repositorio | [README](../../../README.md) |
