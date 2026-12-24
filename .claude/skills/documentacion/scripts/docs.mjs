@@ -278,7 +278,7 @@ function check(...paths) {
     if (fs.statSync(p).isFile() && !expected.has(p)) add('skills/' + slash(f).split('/')[0], 'sobra .agents/skills/' + slash(f) + '. Ahí solo va lo que escribe «indices».');
   }
   const src = path.join(game, 'src');
-  if (fs.existsSync(src)) for (const f of fs.readdirSync(src, {recursive: true})) if (/\.(m?js|css|glsl|json)$/.test(f) && !code.has(path.resolve(src, f))) add('src/' + slash(f), 'ningún documento lo declara en «codigo».');
+  if (fs.existsSync(src)) for (const f of fs.readdirSync(src, {recursive: true})) if (/\.(m?js|css|glsl|json)$/.test(f) && !code.has(path.resolve(src, f)) && !code.has(path.dirname(path.resolve(src, f)))) add('src/' + slash(f), 'ningún documento lo declara en «codigo».');
   if (fs.existsSync(skills)) for (const e of entries(skills)) if (e.isDirectory() && fs.existsSync(path.join(skills, e.name, 'SKILL.md')) && !named.has(e.name)) add('skills/' + e.name, 'ningún documento la declara en «skills».');
   if (fs.existsSync(shots)) for (const f of fs.readdirSync(shots, {recursive: true})) {
     if (!PICTURE.test(f)) continue;
