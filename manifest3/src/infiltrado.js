@@ -2,6 +2,7 @@ import {who} from './gente.js';
 import {OBJETOS} from './objetos.js';
 import {lead,get,gap,block,rnd,pick,clamp,log,say,bump,deed,grupo} from './nucleo.js';
 import {trato,esDuradero} from './trato.js';
+import {registrar} from './relato.js';
 export const PRUEBAS=3;
 const AVISO=38,ENFADO=60;
 const propio=p=>p.items.filter(k=>OBJETOS[k]?.kind==='reparto');
@@ -57,7 +58,7 @@ function provocar(s,p,dt){
     if(near){f.plan=null;f.plant=50;say(s,p,'Era broma. No he dicho nada.');log(s,p.name+' se calla en cuanto te acercas.','');return;}
     if(f.plan>0)return;
     f.plan=null;f.plant=70;const o=s.objects.filter(o=>o.k==='contenedor'&&!o.dead&&!o.fire&&!o.bar&&Math.abs(o.x-p.x)<9).sort((a,b)=>Math.abs(a.x-p.x)-Math.abs(b.x-p.x))[0];
-    if(o&&!f.quemado){f.quemado=true;o.fire=30;bump(s,'tension',12);bump(s,'local',-6);log(s,'Arde un contenedor. Nadie del bloque sabe quién ha sido.','bad');}
+    if(o&&!f.quemado){f.quemado=true;o.fire=30;s.excusa=s.time;registrar(s,'mani',o.x,'fuego');bump(s,'tension',12);bump(s,'local',-6);log(s,'Arde un contenedor. Nadie del bloque sabe quién ha sido.','bad');}
     else {bump(s,'tension',6);log(s,'Alguien del bloque insulta a los agentes y se esconde detrás de los demás.','bad');}
     return;
   }

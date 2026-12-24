@@ -57,7 +57,7 @@ Aquí empieza cualquier trabajo sobre el juego. Elige la carpeta por lo que nece
 | &nbsp;&nbsp;↳ [Galería](arte/galeria/INDICE.md) | Todas las capturas y láminas del juego por secciones, con lo que se ve en cada una. | 16 |
 | &nbsp;&nbsp;↳ [Personajes](arte/personajes/INDICE.md) | Vestuario, recortes, texturas, colores y cabezas de cada tipo de persona, y el porqué de cada elección. | 3 |
 | [Editor](editor/INDICE.md) | Crear manifestaciones y campañas a medida: qué se puede cambiar, su formato y cómo se comparten. | 6 |
-| [Historia](historia/INDICE.md) | Capítulos, escenas, finales, portadas del periódico y qué se desbloquea en cada momento. | 6 |
+| [Historia](historia/INDICE.md) | Capítulos, escenas, finales, portadas del periódico y qué se desbloquea en cada momento. | 7 |
 | &nbsp;&nbsp;↳ [Misiones](historia/misiones/INDICE.md) | Qué grupo protagoniza cada misión, qué se aprende y qué se desbloquea hasta la mani gigante. | 3 |
 | [Interfaz](interfaz/INDICE.md) | Pantalla, controles con ratón y táctiles, mapa, cámara, menús y accesibilidad. | 11 |
 | [Manifestación](manifestacion/INDICE.md) | Cómo es la mani por dentro: zonas, bloques, consignas, energía y movimiento del conjunto. | 6 |

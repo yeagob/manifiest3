@@ -1,7 +1,8 @@
-import {CREAM,RED,GOLD,canvas,seeded} from './paper.js';
+import {CREAM,RED,GOLD,BLUE,canvas,seeded} from './paper.js';
 import {LEVELS} from './levels.js';
 import {get,lemaOf,clamp,meta,enFachada} from './nucleo.js';
 import {poseOf} from './sim.js';
+import {LLEVAR} from './policia.js';
 import {who} from './gente.js';
 import {crearGL,num,SUELTA} from './gl.js';
 import {crearCalle} from './calle.js';
@@ -90,7 +91,7 @@ export function crearEscena(cv,{calidad=elegirCalidad()}={}){
   }
   const alLado=p=>{const {lejos:a,cerca:z}=lleva,u=(p.y-a.y)/((z.y-a.y)||1),d=u>0&&u<1?telaEn(lleva,u).x-p.x:9;return d>.2&&d<.75;};
   function gesto(s,p,c,b,v){
-    if(c===1){const q=p.mode==='carga'||p.mode==='persigue'?'push':p.mode==='linea'||p.mode==='corte'?'shield':'';return ['policia',q,q?'escudo':null];}
+    if(c===1){if(p.golpe>0)return ['policia','strike','porra'];const q=p.mode==='persigue'?'push':['linea','corte','fila','carga'].includes(p.mode)||s.desalojo?.llegan&&p.base==='reserva'?'shield':'';return ['policia',q,q?'escudo':null];}
     if(c===2)return [p.id==='ferrer'?'policia':'','',p.id==='dario'&&!p.given?'panfleto':null];
     const q=poseOf(s,p,b);if(lleva&&(p===lleva.lejos||p===lleva.cerca)&&q!=='ko'&&q!=='held'&&q!=='doubt')return ['',q==='sit'?q:'porta','mastil'];if(b&&b.kind==='cabeza'&&(q===''||q==='chant')&&lleva&&alLado(p))return ['','push',null];return [p.role==='calle'?'calle':'',q,objeto(p,q)];
   }
@@ -178,7 +179,8 @@ export function crearEscena(cv,{calidad=elegirCalidad()}={}){
     for(const p of s.people){
       const j=saltitos.paso(p,reloj),X=sx(j.x,j.y);if(X<-60||X>V.W+60)continue;const Y=sy(j.y),k=ppm*sc(j.y);
       if(p.doubt>0){const y=Y-k*2.28+Math.sin(t*5)*3*d,g=Math.max(80*d,k);pon(Z.duda,X,y,g);barra(X-19*d,y+12*d,38*d,6*d,NEGRO,.75);barra(X-18*d,y+13*d,36*d*clamp(p.doubt/45,0,1),4*d,ORO);}
-      if(p.held){barra(X-24*d,Y-k*2.2,48*d,8*d,NEGRO);barra(X-22*d,Y-k*2.2+2*d,44*d*clamp(p.held.t/7,0,1),4*d,AZUL);}
+      if(p.held){barra(X-24*d,Y-k*2.2,48*d,8*d,NEGRO);barra(X-22*d,Y-k*2.2+2*d,44*d*clamp(p.held.t/LLEVAR,0,1),4*d,AZUL);pon(cinta(R,d,'DETIENEN A '+p.name.toUpperCase(),14,BLUE,CREAM),X,Y-k*2.34,d);}
+      else if(p.visto>0&&p.role==='mani'&&!p.hurt)pon(cinta(R,d,'LE HAN VISTO',12,BLUE,CREAM),X,Y-k*(p.id===yo?1.05:2.12),d);
     }
     const libre=mio&&mio.role!=='arrested'?hueco(s,V,mio):null;
     for(const b of s.speech){const p=get(s,b.id)||s.npcs.find(p=>p.id===b.id);if(!p)continue;const j=saltitos.paso(p,reloj),X=sx(j.x,j.y);if(X<-40*d||X>V.W+40*d)continue;const q=bocadillo(R,d,b.text,Math.min(230,V.W/d-60)),w=q.w*d/2,x=V.W>w*2?clamp(X,w,V.W-w):X;let y=sy(p.y)-ppm*sc(p.y)*2.1-(p.doubt?30*d:0);

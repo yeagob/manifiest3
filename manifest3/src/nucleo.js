@@ -64,9 +64,10 @@ export const edge=s=>{const L=LEVELS[s.level];return s.open||!L.cordon?L.length-
 export const headMax=s=>{const L=LEVELS[s.level];return L.tope||L.parar?L.tope||L.length-2:s.open||!L.cordon?L.plaza.to:L.cordon-3.4;};
 export const llegada=s=>{const L=LEVELS[s.level],b=block(s,'cabeza');return (s.open||!L.cordon)&&!!b&&b.on&&b.x>=headMax(s)-.5;};
 export const ATREVE=60;
+export const ABUCHEO='¡SOLTADLE!';
 export const animo=p=>Math.min(100,p.activism+(p.brio||0));
 export const canta=(s,p)=>p.id===s.ctrl||animo(p)>=ATREVE;
-export function coro(s,b){if(!b.in)return Math.round(b.n*.6);let n=0;for(const p of s.people)if(p.b===b.id&&p.role==='mani'&&canta(s,p))n++;return n;}
+export function coro(s,b){if(b.chant===ABUCHEO)return b.n;if(!b.in)return Math.round(b.n*.6);let n=0;for(const p of s.people)if(p.b===b.id&&p.role==='mani'&&canta(s,p))n++;return n;}
 export const meta=s=>{const L=LEVELS[s.level],{x,to}=L.parar||L.plaza,h=block(s,'cabeza').x;return {x,to,faltan:Math.max(0,x-h),dentro:h>=x&&h<=to,pasada:h>to};};
 export const plantada=s=>s.pace===0&&block(s,'cabeza').v<.1;
 export const enMeta=s=>!!LEVELS[s.level].parar&&meta(s).dentro&&plantada(s);

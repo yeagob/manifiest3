@@ -5,7 +5,7 @@ import {duda} from './misiones.js';
 import {end} from './etapas.js';
 export const AVISO=26;
 export const CARGAS=4;
-const DURA=16,RESPIRO=15,FRENTE=77,AGENTES=10,GOLPE=2.9,TREGUA={roto:24,fuego:34},ALA=12,PEGADA=5,MAX_MIEDO=5;
+const DURA=16,RESPIRO=15,FRENTE=77,AGENTES=10,GOLPE=4.1,TREGUA={roto:24,fuego:34},ALA=12,PEGADA=5,MAX_MIEDO=5;
 export const nuevoDesalojo=()=>({fase:'aviso',t:AVISO,puerta:100,oleada:0,hechas:0,banco:0,roto:false,fuego:false,llegan:false,salvadas:[]});
 export const puertaX=s=>LEVELS[s.level].start-6.5;
 export const banco=s=>s.locales.find(l=>l.tipo==='banco');
@@ -29,16 +29,14 @@ function distraer(s,d,t,texto){
 }
 function recoger(s){for(const c of s.cops)if(c.casa){[c.hx,c.hy]=c.casa;c.casa=null;}}
 function cargar(s,d){
-  d.fase='carga';d.oleada++;startCharge(s,DURA,false,{x:block(s,'cabeza').x,n:d.banco>0?AGENTES/2:AGENTES});asustar(s,2);
+  d.fase='carga';d.oleada++;startCharge(s,DURA,false,{x:block(s,'cabeza').x,n:d.banco>0?AGENTES/2:AGENTES,hasta:puertaX(s)+2});asustar(s,2);
 }
 function llevarse(s,l,n,texto){
   let k=0;for(const c of s.cops)if(c.base==='reserva')c.cool=0;
   for(const p of l){if(k===n)break;if(!p.held&&chase(s,p))k++;}if(k)log(s,texto,'bad');
 }
 function acabarCarga(s,d){
-  d.hechas=d.oleada;const sentada=s.blocks.filter(b=>b.on&&b.st==='sienta').map(b=>b.id);
-  if(sentada.length){const x=puertaX(s),l=s.people.filter(p=>p.role==='mani'&&able(p)&&!p.kid&&sentada.includes(p.b)&&p.x>x-4&&p.id!==s.ctrl).sort((a,b)=>b.x-a.x);llevarse(s,l,3,'Vienen a levantaros de uno en uno. Rodead a quien cojan.');}
-  else llevarse(s,conMiedo(s).filter(p=>!p.kid&&!p.fuera&&!p.hurt&&p.doubt<38).sort((a,b)=>b.x-a.x),2,'Van a por quien se ha quedado en blanco. ¡Rodeadle!');
+  d.hechas=d.oleada;
   if(d.hechas<CARGAS){d.fase='respiro';d.t=RESPIRO;return;}
   d.fase='retirada';d.t=5;recoger(s);for(const c of s.cops)if(c.base==='reserva')c.hx+=46;log(s,'Los furgones dan la vuelta. La imprenta sigue abierta.','goal');
 }
@@ -65,7 +63,7 @@ export function desalojoStep(s,dt){
   s.tension=clamp(s.tension,54,86);
   if(d.fase==='retirada'||d.fase==='cae'){if(d.fase==='cae'&&d.t<=0)end(s,'cerrada');return;}
   if(d.fase==='respiro'){if(d.t<=0)cargar(s,d);return;}
-  d.puerta=Math.max(0,d.puerta-dt*GOLPE*s.cops.filter(c=>c.mode==='carga').length/(1+fuerza(s)));
+  d.puerta=Math.max(0,d.puerta-dt*GOLPE*(s.charge?.fase==='avanza'?s.cops.filter(c=>c.mode==='carga').length:0)/(1+fuerza(s)));
   if(d.puerta<=0){d.fase='cae';d.t=9;if(s.charge)s.charge.t=99;s.cops.filter(c=>c.base==='reserva').slice(0,8).forEach((c,i)=>{c.mode=c.base;c.casa=null;c.hx=puertaX(s)-2+i*.6;c.hy=.5+i%2*.6;});llevarse(s,s.people.filter(p=>p.role==='mani'&&able(p)&&!p.kid).sort((a,b)=>Math.abs(a.x-puertaX(s))-Math.abs(b.x-puertaX(s))),3,'La puerta cede. La policía entra en la imprenta.');return;}
   if(!s.charge)acabarCarga(s,d);
 }

@@ -34,6 +34,7 @@ Se muestran todas las que se guardan, también las de compañeros, de mejor a pe
 |---|---|
 | Foto | La elegida |
 | Titular | El asunto de la foto. Si la mani acabó mal, el titular lo decide ese final. [El desalojo](misiones/el-desalojo.md) tiene los suyos |
+| Entradilla | [Quién empezó](quien-empezo.md): la policía al cargar o la mani con un incidente. Si no hubo nada de eso, no sale |
 | Pie | Qué se ve, quién la firma y qué personas con nombre salen |
 | Texto | Cómo terminó la misión y lo que pasó: quién se sumó, cómo se abrió el cordón, murales, incendios, detenciones |
 | Cifras | Las cuentas de la partida |
@@ -48,6 +49,7 @@ Se elige entre las de los compañeros y las que hizo una vecina con el móvil. S
 
 ## Relacionado
 
+- [Quién empezó](quien-empezo.md)
 - [Fotografiar](../acciones/fotografiar.md)
 - [Periodista](../personas/periodista.md)
 - [Capítulos](capitulos.md)

@@ -25,6 +25,7 @@ Estás en: [Documentación de Manifiest](../../INDICE.md) › [Arte](../INDICE.m
 - [El desalojo: la salida](#el-desalojo-la-salida)
 - [El desalojo en el móvil](#el-desalojo-en-el-móvil)
 - [El desalojo: la portada](#el-desalojo-la-portada)
+- [Quién empezó](#quién-empezó)
 - [Relacionado](#relacionado)
 
 <!-- navegacion:fin -->
@@ -98,6 +99,12 @@ Las mismas acciones y los mismos datos que en el ordenador.
 ![La Voz del Barrio titula Resiste la imprenta, arde el banco](../../capturas/historia/desalojo-portada.jpg)
 
 La portada cuenta cuántas personas durmieron en casa.
+
+## Quién empezó
+
+![Portada con una frase bajo el titular sobre lo que grabó la cámara de Lidia](../../capturas/historia/portada-entradilla.jpg)
+
+La entradilla cuenta qué se grabó primero.
 
 ## Relacionado
 

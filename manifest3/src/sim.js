@@ -9,7 +9,7 @@ import {prensaStep} from './prensa.js';
 import {redesStep} from './redes.js';
 import {LEVELS,ORDEN,bloquesDe} from './levels.js';
 import {RUTAS,PRIZES,segAt,optOf,deviated} from './rutas.js';
-import {DT,VERSION,Y0,Y1,ALREDEDOR,CORTE,clamp,gap,rnd,pick,get,lead,block,column,total,kindOf,nameOf,mid,able,holds,has,lemaOf,log,say,bump,deed,edge,headMax,crowdNear,atHead,voice,LEN,mine,deMision,grupo,haySon,disturbio,llegada,dar,queda,suena,meta,enMeta,canta,coro,hablando} from './nucleo.js';
+import {DT,VERSION,Y0,Y1,ALREDEDOR,CORTE,clamp,gap,rnd,pick,get,lead,block,column,total,kindOf,nameOf,mid,able,holds,has,lemaOf,log,say,bump,deed,edge,headMax,crowdNear,atHead,voice,LEN,mine,deMision,grupo,haySon,disturbio,llegada,dar,queda,suena,meta,enMeta,canta,coro,hablando,ABUCHEO} from './nucleo.js';
 import {GRITOS,chantsOf,canto,obey,finishWave} from './gritos.js';
 import {deploy,walkTo,pace,copsStep,cutStep,openLine,startCharge,stopCharge,wound,rescue,witness} from './policia.js';
 import {mobiliarioStep} from './mobiliario.js';
@@ -66,7 +66,7 @@ export function newGame(level=ORDEN[0],carry=null,seed=7){
     ambient:carry?.ambient??42,local:carry?.local??18,media:carry?.media??6,tension:L.tension??14,
     pace:L.auto&&!L.desalojo?1:0,paceT:0,infil:null,desalojo:L.desalojo?nuevoDesalojo():null,red:null,portada:null,momentos:null,autoFoto:0,rollo:'',horn:0,hornT:0,blocks:[],people:[],out:{},mem:{...(carry?.mem||{})},cops:[],vans:[],npcs:[],objects:[],walls:[],locales:localesDe(level),suelo:[],cars:[],stones:[],marks:[],leaflets:[],shows:[],waves:[],photos:[],porta:null,cancion:null,cantados:[],rueda:null,arranque:0,unidas:0,unidaT:0,
     shot:0,flash:0,photoT:0,orderT:0,speechT:0,voiceT:0,beat:0,beatT:0,doubtAt:0,phone:0,called:[],live:null,viewers:0,legal:false,radio:false,
-    charge:null,cut:null,cutCool:12,gapT:0,guard:!!L.auto&&!L.infiltrado,final:null,hold:0,sitT:0,traffic:0,gate:0,uni:{ch:'',share:0,best:0},open:!L.cordon,tick:0,
+    charge:null,fila:null,relato:null,excusa:-999,cut:null,cutCool:12,gapT:0,guard:!!L.auto&&!L.infiltrado,final:null,hold:0,sitT:0,traffic:0,gate:0,uni:{ch:'',share:0,best:0},open:!L.cordon,tick:0,
     stats:{joined:0,left:[],hurt:[],helped:[],arrested:[],rescued:0,walls:0,burned:0,stones:0,talks:0,faced:[],peak:0,honks:0}};
   let x=L.start;
   for(const d of blocks){
@@ -282,7 +282,7 @@ function blocksStep(s,dt){
     if(b.act){b.act.t+=dt;if(b.act.t>=b.act.dur){b.act=null;b.st='anda';}}
     let want=0;const tired=.75+b.en*.003;
     if(b.kind==='cabeza'){
-      let lim=headMax(s);const g=RUTAS[s.level],n=g.findIndex((q,k)=>!s.route[k]);if(n>0)lim=Math.min(lim,g[n].x-1);if(s.traffic>0)lim=Math.min(lim,s.gate);
+      let lim=headMax(s);const g=RUTAS[s.level],n=g.findIndex((q,k)=>!s.route[k]);if(n>0)lim=Math.min(lim,g[n].x-1);if(s.traffic>0)lim=Math.min(lim,s.gate);if(s.charge?.frente>b.x-8)lim=Math.min(lim,b.x);
       if(b.st==='sienta'&&s.pace===0)want=0;else if(s.arranque>0)s.arranque-=dt;else if(s.pace)want=Math.min(s.pace===2?2.7:1.15,Math.max(0,lim-b.x)*1.5)*tired;
       if(LEVELS[s.level].auto){if(col.some((q,k)=>k&&col[k-1].x-col[k-1].len-q.x>7&&!q.hueco))want=0;if(col.some(q=>q.hueco)&&s.time%2<1.2)want=0;}
       if(want>.02&&b.st!=='anda')b.st='anda';
@@ -302,12 +302,12 @@ function chantStep(s,dt){
   const col=column(s),n=total(s);
   for(const b of col){b.ct-=dt;if(b.ct<=0){if(b.chant){b.chant='';b.ct=4+rnd(s)*7;}else if(!LEVELS[s.level].foco||autonomo(s,b.id)){const l=chantsOf(s,b);b.chant=l[Math.floor(rnd(s)*l.length)];b.ct=13+rnd(s)*12;}}}
   if(s.tick%30===0)col.forEach((b,i)=>{
-    if(!b.chant)return;const drum=col.slice(Math.max(0,i-2),i+3).some(q=>q.kind==='batucada'),loud=b.heard?4.5:1;
-    for(const q of [col[i-1],col[i+1]])if(q&&q.chant!==b.chant&&b.x-q.x<40&&!(q.heard&&!b.heard)&&rnd(s)<(COMMON.includes(b.chant)?.03:.02)*loud*(drum?2.4:1)*(.6+s.ambient*.008)){q.chant=b.chant;q.ct=Math.max(20,b.ct+3);q.heard=b.heard;}
+    if(!b.chant||b.chant===ABUCHEO)return;const drum=col.slice(Math.max(0,i-2),i+3).some(q=>q.kind==='batucada'),loud=b.heard?4.5:1;
+    for(const q of [col[i-1],col[i+1]])if(q&&q.chant!==ABUCHEO&&q.chant!==b.chant&&b.x-q.x<40&&!(q.heard&&!b.heard)&&rnd(s)<(COMMON.includes(b.chant)?.03:.02)*loud*(drum?2.4:1)*(.6+s.ambient*.008)){q.chant=b.chant;q.ct=Math.max(20,b.ct+3);q.heard=b.heard;}
     if(b.heard&&b.ct<4)b.heard=0;
   });
   if(s.tick%15===0)for(const b of col){if(b.chant&&b.heard)calentar(s,b);b.coro=b.chant?coro(s,b):0;}
-  const m={};for(const b of col)if(b.chant)m[b.chant]=(m[b.chant]||0)+b.n;
+  const m={};for(const b of col)if(b.chant&&b.chant!==ABUCHEO)m[b.chant]=(m[b.chant]||0)+b.n;
   let ch='',v=0;for(const k in m)if(m[k]>v){v=m[k];ch=k;}s.uni={ch,share:v/n,best:Math.max(s.uni.best,v/n)};
   if(col.length>1&&s.uni.share>=.75&&!s.deeds.unisono){deed(s,'unisono');bump(s,'local',8);bump(s,'media',8);}
 }
@@ -341,6 +341,7 @@ function peopleStep(s,input,dt){
     if(p.role==='arrested'){gone=true;continue;}
     if(p.role==='calle'){street(s,p,a,b,dt);pace(p,dt);continue;}
     if(p.hurt||p.held){pace(p,dt);continue;}
+    if(p.huye>0&&p!==a){p.huye=Math.max(0,p.huye-dt);p.x-=4.2*dt;p.y=clamp(p.y+(p.h%2?.5:-.5)*dt,Y0,Y1);p.dir=-1;contener(p,cab);pace(p,dt);continue;}
     if((i+s.tick)%6===0)fearStep(s,p,x,b,dt*6);
     if(p.role!=='mani')continue;
     if(p.act){actStep(s,p,dt);if(p===a||p.act){if(p===a&&p.ord==='fila'&&b&&b.v>.1)p.x+=b.v*dt*.6;contener(p,cab);pace(p,dt);continue;}}
@@ -410,7 +411,7 @@ export function poseOf(s,p,b=block(s,p.b)){
     if(p.ord==='fila'&&b.st==='sienta'&&p.v<.3)return 'sit';
     if(b.kind==='batucada'&&holds(p,'tambor')&&b.st!=='sienta')return 'tambor';
     if(b.noise>0&&p.h%3)return holds(p,'cacerola')?'cacerola':'palmas';
-    if(b.chant&&canta(s,p))return 'chant';
+    if(b.chant&&(b.chant===ABUCHEO||canta(s,p)))return 'chant';
   }return '';
 }
 function carsStep(s,dt){
@@ -422,7 +423,7 @@ function carsStep(s,dt){
 function streetStep(s,dt){
   for(const q of s.shows){q.t+=dt;for(const p of s.people)if(p.role==='mani'&&Math.abs(p.x-q.x)<q.r+4)p.energy=clamp(p.energy+dt*1.2,0,100);}s.shows=s.shows.filter(q=>q.t<q.dur&&block(s,q.b).act);
   for(const o of s.objects)if(o.fire>0){o.fire-=dt;if(o.fire<=0){o.fire=0;o.dead=true;}}
-  for(const k of s.stones){k.t+=dt/.75;k.x=k.x0+(k.tx-k.x0)*k.t;k.y=k.y0+(k.ty-k.y0)*k.t;if(k.t>=1&&k.local!==undefined)romperLocal(s,k.by,s.locales[k.local]);else if(k.t>=1){const leve=k.k==='trasto';bump(s,'tension',(k.who?15:6)*(leve?.6:1));bump(s,'media',3);const p=get(s,k.by);if(p){suena(s,leve?'cristal':'impacto',k.x);if(k.who)log(s,leve?'La botella revienta contra un escudo.':'La piedra golpea un escudo.','bad');witness(s,p,28);}}}s.stones=s.stones.filter(k=>k.t<1);
+  for(const k of s.stones){k.t+=dt/.75;k.x=k.x0+(k.tx-k.x0)*k.t;k.y=k.y0+(k.ty-k.y0)*k.t;if(k.t>=1&&k.local!==undefined)romperLocal(s,k.by,s.locales[k.local]);else if(k.t>=1){const leve=k.k==='trasto';bump(s,'tension',(k.who?15:6)*(leve?.6:1));bump(s,'media',3);const p=get(s,k.by);if(p){suena(s,leve?'cristal':'impacto',k.x);if(k.who)log(s,leve?'La botella revienta contra un escudo.':'La piedra golpea un escudo.','bad');witness(s,p,28,k.who?'piedra':'');}}}s.stones=s.stones.filter(k=>k.t<1);
   for(const n of s.npcs){if(n.tx!==undefined)walkTo(n,n.tx,n.ty,1.6,dt);pace(n,dt);if(!n.v)n.dir=-1;}
   mobiliarioStep(s,dt);barricadasStep(s,dt);localesStep(s,dt);redesStep(s,dt,enlist);
 }
