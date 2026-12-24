@@ -7,10 +7,38 @@
       "main": true
     }
   },
-  "regions": ["dub1"],
+  "regions": [
+    "dub1"
+  ],
   "installCommand": "",
   "buildCommand": "node servidor/publicar.mjs",
   "outputDirectory": "publico",
+  "redirects": [
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "lang",
+          "value": "es"
+        }
+      ],
+      "destination": "/es",
+      "permanent": false
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "lang",
+          "value": "en"
+        }
+      ],
+      "destination": "/en",
+      "permanent": false
+    }
+  ],
   "functions": {
     "api/manifiest.mjs": {
       "maxDuration": 15

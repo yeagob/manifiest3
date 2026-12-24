@@ -8906,76 +8906,6 @@
   "sha": "9f1afa77638b4958af1139f3baffe709d0e94336",
   "fecha": "2026-12-24T12:51:16.847Z"
  },
- "2026-12-24-1414-dron-biblioteca-y-video-de-la-mani/dron-biblioteca-foto-movil.jpg": {
-  "sha": "4e7ee010212b0d61215864dfdfb038ecd3df225d",
-  "fecha": "2026-12-24T13:15:10.850Z",
-  "publicada": [
-   "capturas/dron/biblioteca-foto-movil.jpg"
-  ]
- },
- "2026-12-24-1414-dron-biblioteca-y-video-de-la-mani/dron-biblioteca.jpg": {
-  "sha": "80ccf651371975ca563335d9a6dc1e969e047407",
-  "fecha": "2026-12-24T13:15:10.848Z",
-  "publicada": [
-   "capturas/dron/biblioteca.jpg"
-  ]
- },
- "2026-12-24-1414-dron-biblioteca-y-video-de-la-mani/dron-filtro-diario-movil.jpg": {
-  "sha": "1c0c242adea32e9f877587467980234a74365cf3",
-  "fecha": "2026-12-24T13:15:10.846Z",
-  "publicada": [
-   "capturas/dron/filtro-diario-movil.jpg"
-  ]
- },
- "2026-12-24-1414-dron-biblioteca-y-video-de-la-mani/dron-filtro-tinta-roja.jpg": {
-  "sha": "4b7ea02501036cd96ef13baa0c3f54eac8a14143",
-  "fecha": "2026-12-24T13:15:10.845Z",
-  "publicada": [
-   "capturas/dron/filtro-tinta-roja.jpg"
-  ]
- },
- "2026-12-24-1414-dron-biblioteca-y-video-de-la-mani/dron-ver-el-video-movil.jpg": {
-  "sha": "8fb89cbdb6f71675a67d8a5a697174c3212c0af1",
-  "fecha": "2026-12-24T13:15:10.858Z",
-  "publicada": [
-   "capturas/dron/ver-el-video-movil.jpg"
-  ]
- },
- "2026-12-24-1414-dron-biblioteca-y-video-de-la-mani/dron-video-final.jpg": {
-  "sha": "4c0bdf307747771a19160e26ecffa4069142cf87",
-  "fecha": "2026-12-24T13:15:10.856Z",
-  "publicada": [
-   "capturas/dron/video-final.jpg"
-  ]
- },
- "2026-12-24-1414-dron-biblioteca-y-video-de-la-mani/dron-video-movil.jpg": {
-  "sha": "04f4fe1fed9a3ce220e3a2a60befbbfcfc4b14f7",
-  "fecha": "2026-12-24T13:15:10.854Z",
-  "publicada": [
-   "capturas/dron/video-movil.jpg"
-  ]
- },
- "2026-12-24-1414-dron-biblioteca-y-video-de-la-mani/dron-video.jpg": {
-  "sha": "0b4eafaeb843cdf717dd57fa5f022456e97f1d96",
-  "fecha": "2026-12-24T13:15:10.852Z",
-  "publicada": [
-   "capturas/dron/video.jpg"
-  ]
- },
- "2026-12-24-1414-dron-biblioteca-y-video-de-la-mani/dron-volar-movil.jpg": {
-  "sha": "c95450d0372e196786d303a7f09becd887ff42c6",
-  "fecha": "2026-12-24T13:15:10.843Z",
-  "publicada": [
-   "capturas/dron/volar-movil.jpg"
-  ]
- },
- "2026-12-24-1414-dron-biblioteca-y-video-de-la-mani/dron-volar.jpg": {
-  "sha": "6f5752be7f54ef8010564befc9ceb3651cf2a488",
-  "fecha": "2026-12-24T13:15:10.841Z",
-  "publicada": [
-   "capturas/dron/volar.jpg"
-  ]
- },
  "2026-12-24-1354-la-persona-elegida-sale-abajo/interfaz-persona-elegida-ver.jpg": {
   "sha": "93886a97960b47cbfb013a3eba7537431cc581c7",
   "fecha": "2026-12-24T12:54:44.396Z",
@@ -9199,5 +9129,111 @@
   "publicada": [
    "capturas/policia/salida.jpg"
   ]
+ },
+ "2026-12-24-1414-dron-biblioteca-y-video-de-la-mani/dron-biblioteca-foto-movil.jpg": {
+  "sha": "4e7ee010212b0d61215864dfdfb038ecd3df225d",
+  "fecha": "2026-12-24T13:15:10.850Z",
+  "publicada": [
+   "capturas/dron/biblioteca-foto-movil.jpg"
+  ]
+ },
+ "2026-12-24-1414-dron-biblioteca-y-video-de-la-mani/dron-biblioteca.jpg": {
+  "sha": "80ccf651371975ca563335d9a6dc1e969e047407",
+  "fecha": "2026-12-24T13:15:10.848Z",
+  "publicada": [
+   "capturas/dron/biblioteca.jpg"
+  ]
+ },
+ "2026-12-24-1414-dron-biblioteca-y-video-de-la-mani/dron-filtro-diario-movil.jpg": {
+  "sha": "1c0c242adea32e9f877587467980234a74365cf3",
+  "fecha": "2026-12-24T13:15:10.846Z",
+  "publicada": [
+   "capturas/dron/filtro-diario-movil.jpg"
+  ]
+ },
+ "2026-12-24-1414-dron-biblioteca-y-video-de-la-mani/dron-filtro-tinta-roja.jpg": {
+  "sha": "4b7ea02501036cd96ef13baa0c3f54eac8a14143",
+  "fecha": "2026-12-24T13:15:10.845Z",
+  "publicada": [
+   "capturas/dron/filtro-tinta-roja.jpg"
+  ]
+ },
+ "2026-12-24-1414-dron-biblioteca-y-video-de-la-mani/dron-ver-el-video-movil.jpg": {
+  "sha": "8fb89cbdb6f71675a67d8a5a697174c3212c0af1",
+  "fecha": "2026-12-24T13:15:10.858Z",
+  "publicada": [
+   "capturas/dron/ver-el-video-movil.jpg"
+  ]
+ },
+ "2026-12-24-1414-dron-biblioteca-y-video-de-la-mani/dron-video-final.jpg": {
+  "sha": "4c0bdf307747771a19160e26ecffa4069142cf87",
+  "fecha": "2026-12-24T13:15:10.856Z",
+  "publicada": [
+   "capturas/dron/video-final.jpg"
+  ]
+ },
+ "2026-12-24-1414-dron-biblioteca-y-video-de-la-mani/dron-video-movil.jpg": {
+  "sha": "04f4fe1fed9a3ce220e3a2a60befbbfcfc4b14f7",
+  "fecha": "2026-12-24T13:15:10.854Z",
+  "publicada": [
+   "capturas/dron/video-movil.jpg"
+  ]
+ },
+ "2026-12-24-1414-dron-biblioteca-y-video-de-la-mani/dron-video.jpg": {
+  "sha": "0b4eafaeb843cdf717dd57fa5f022456e97f1d96",
+  "fecha": "2026-12-24T13:15:10.852Z",
+  "publicada": [
+   "capturas/dron/video.jpg"
+  ]
+ },
+ "2026-12-24-1414-dron-biblioteca-y-video-de-la-mani/dron-volar-movil.jpg": {
+  "sha": "c95450d0372e196786d303a7f09becd887ff42c6",
+  "fecha": "2026-12-24T13:15:10.843Z",
+  "publicada": [
+   "capturas/dron/volar-movil.jpg"
+  ]
+ },
+ "2026-12-24-1414-dron-biblioteca-y-video-de-la-mani/dron-volar.jpg": {
+  "sha": "6f5752be7f54ef8010564befc9ceb3651cf2a488",
+  "fecha": "2026-12-24T13:15:10.841Z",
+  "publicada": [
+   "capturas/dron/volar.jpg"
+  ]
+ },
+ "2026-12-24-2334-miniaturas-e-iconos-para-compartir/icono-180.png": {
+  "sha": "9eeade21459a7d3b171df6796f7b51c599013c13",
+  "fecha": "2026-12-24T22:35:16.013Z"
+ },
+ "2026-12-24-2334-miniaturas-e-iconos-para-compartir/icono-192.png": {
+  "sha": "2e9a6734a7e75b11aba7964a0df78b58816e7a9d",
+  "fecha": "2026-12-24T22:35:16.013Z"
+ },
+ "2026-12-24-2334-miniaturas-e-iconos-para-compartir/icono-48.png": {
+  "sha": "5f9481420cf4113a6da089dc5cc61c166e4192fd",
+  "fecha": "2026-12-24T22:35:16.013Z"
+ },
+ "2026-12-24-2334-miniaturas-e-iconos-para-compartir/icono-512.png": {
+  "sha": "119081db541d4eb9089eb93f11b1907c4bfb3d03",
+  "fecha": "2026-12-24T22:35:16.013Z"
+ },
+ "2026-12-24-2334-miniaturas-e-iconos-para-compartir/icono-recortable.png": {
+  "sha": "c8793c29eff306ab2ba90df7413a3fd436bc8795",
+  "fecha": "2026-12-24T22:35:16.013Z"
+ },
+ "2026-12-24-2334-miniaturas-e-iconos-para-compartir/miniatura-1-en.jpg": {
+  "sha": "4d80de26b6578e2cc1fab77991a042f1e10fba67",
+  "fecha": "2026-12-24T22:35:16.011Z"
+ },
+ "2026-12-24-2334-miniaturas-e-iconos-para-compartir/miniatura-1-es.jpg": {
+  "sha": "ce6ca7c7b277902c64a2ad8394d9e5979637db87",
+  "fecha": "2026-12-24T22:35:16.010Z"
+ },
+ "2026-12-24-2334-miniaturas-e-iconos-para-compartir/miniatura-en.jpg": {
+  "sha": "6166738a9ba3348e56f482723b08b3d3a3143f1c",
+  "fecha": "2026-12-24T22:35:16.013Z"
+ },
+ "2026-12-24-2334-miniaturas-e-iconos-para-compartir/miniatura-es.jpg": {
+  "sha": "89c15213c42c7e48598cefa8643b59cb30d5146b",
+  "fecha": "2026-12-24T22:35:16.014Z"
  }
 }
