@@ -34,7 +34,7 @@ Si las pruebas fallan, no se fusiona, aunque el fallo parezca de otra sesión: s
 
 ### Entregar lo que se ha hecho directamente en ella
 
-Es lo que hacen las sesiones que no tienen issue. Se entregan solo las rutas propias, y así no se mezclan con las de otra sesión:
+Es lo que hacen las sesiones que no tienen issue. También apuntan su cambio con la skill `changelog`. Se entregan solo las rutas propias, y así no se mezclan con las de otra sesión:
 
 ```
 git status --short
@@ -61,7 +61,7 @@ Desde `D:\Projects\Manifiest 2`, con la issue 12 de ejemplo:
 
 3. Trabaja solo dentro de `.claude/worktrees/12-cordon-en-movil`, también con las órdenes de compilar y documentar. No tiene `.env` ni `datos`, porque no se suben.
 4. Haz commits pequeños, con un mensaje en español que diga qué cambia: `Ampliar los botones del cordón en móvil (#12)`.
-5. Antes de abrir el pull request, ejecuta desde `manifest3`, por este orden, `npm test`, `node build.mjs prueba.html` y `npm run qa -- prueba.html`, y documenta con la skill `documentacion`.
+5. Antes de abrir el pull request, ejecuta desde `manifest3`, por este orden, `npm test`, `node build.mjs prueba.html` y `npm run qa -- prueba.html`, documenta con la skill `documentacion` y apunta el cambio con la skill `changelog`.
 6. Trae lo último de `develop`: `git fetch origin develop` y `git merge origin/develop`. Si ha entrado algo, repite las pruebas.
 7. Sube la rama y abre el pull request hacia `develop`:
 
