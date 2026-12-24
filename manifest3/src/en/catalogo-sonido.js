@@ -1,4 +1,5 @@
 export const EN={
+  '¡{x}!':'{x}!',
   'Volumen general':'Main volume',
   'Música':'Music',
   'Gente y cánticos':'People and chants',

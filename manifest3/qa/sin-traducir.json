@@ -1,10 +1,5 @@
 {
- "pendientes": [
-  "editor.js",
-  "formato.js",
-  "sala.js",
-  "sitios.js"
- ],
+ "pendientes": [],
  "normales": {
   "ui.js": [
    "<label class=\"slider\">Idioma / Language<select data-idioma>"
@@ -125,6 +120,30 @@
    "Clara Font",
    "Bruno Salas",
    "Amaya Ortiz"
+  ],
+  "editor.js": [
+   "SELECT",
+   "NFD"
+  ],
+  "sala.js": [
+   "rojo grande"
+  ],
+  "formato.js": [
+   "El Puerto",
+   "La Cantera",
+   "Las Eras",
+   "Vallehondo",
+   "El Carmen",
+   "Tejares",
+   "La Estación",
+   "Los Olmos",
+   "Barrionuevo",
+   "La Marina",
+   "El Molino",
+   "Santa Rita",
+   "Las Cocheras",
+   "El Ensanche",
+   "La Alameda"
   ]
  }
 }

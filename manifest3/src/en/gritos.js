@@ -1,4 +1,5 @@
 export const EN={
+  '¡{x}!':'{x}!',
   '¡Vamos!':'Let\'s go!',
   '¡VAMOS!':'LET\'S GO!',
   'La cabeza echa a andar. Un bloque parado te sigue.':'The head sets off. A stopped bloc will follow you.',

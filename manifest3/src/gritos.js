@@ -10,9 +10,9 @@ export const GRITOS=tr([
   {id:'ruido',name:'¡Ruido!',say:'¡QUE SE OIGA!',hint:'Cacerolas, silbatos y palmas.'},
   {id:'consigna',name:'Consigna',say:'',hint:'Lanza la consigna de tu bloque. Repite para cambiarla.'}
 ]);
-export const consignaDe=q=>'¡'+q.text+'!';
+export const consignaDe=q=>tr('¡{x}!',{x:q.text});
 const creados=s=>LEVELS[s.level]?.canticos?.map(consignaDe)||[];
-export const chantsOf=(s,b)=>[...new Set([...creados(s),...(b.kind==='cabeza'?['¡'+lemaOf(s).text+'!',...KINDS.cabeza.chants]:[...KINDS[b.kind].chants,COMMON[0]])])];
+export const chantsOf=(s,b)=>[...new Set([...creados(s),...(b.kind==='cabeza'?[consignaDe(lemaOf(s)),...KINDS.cabeza.chants]:[...KINDS[b.kind].chants,COMMON[0]])])];
 export function canto(s,b,n=-1){
   const l=chantsOf(s,b);if(!enMeta(s))return l[n>=0?n%l.length:(l.indexOf(b.chant)+1)%l.length];
   const quedan=l.filter(c=>!s.cantados.includes(c));return n<0?quedan[0]||'':quedan.includes(l[n])?l[n]:'';

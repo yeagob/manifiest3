@@ -1,4 +1,5 @@
 export const EN={
+  '{n} %':'{n}%',
   'Los furgones doblan la esquina. Vienen a cerrar la imprenta.':'The vans turn the corner. They\'ve come to close the print shop.',
   'Los furgones dan la vuelta. La imprenta sigue abierta.':'The vans turn back. The print shop stays open.',
   '{name} está fuera de peligro.':'{name} is out of danger.',

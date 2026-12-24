@@ -24,6 +24,7 @@ Ningún texto se da por terminado hasta que está en castellano y en todos los d
    ```
 
    Si el archivo es nuevo, créalo con `export const EN={…};` y añádelo a `src/en.js`.
+   Los textos de `servidor/ordenes.mjs` y `servidor/atender.mjs` van igual, con su traducción en `src/en/servidor-ordenes.js` y `src/en/servidor-atender.js`.
 3. Desde `manifest3`, ejecuta `node qa/textos.mjs <archivo>.js`. Dice qué falta, qué sobra y qué ha quedado sin `tr`.
 
 Al cambiar un texto castellano cambia también su clave, y se revisa la traducción.
@@ -55,7 +56,7 @@ Al cambiar un texto castellano cambia también su clave, y se revisa la traducci
 - [ ] `node --test tests/idiomas.test.js` pasa.
 - [ ] Has mirado la pantalla en inglés y todo cabe, también en móvil vertical.
 
-Si el buscador señala algo que no es un texto, como el nombre de un tipo de letra, se apunta en `normales` de `manifest3/qa/sin-traducir.json`. Esa lista no es para dejar textos sin traducir. En `pendientes` están los archivos que aún no se han pasado al sistema: solo se quitan, nunca se añaden.
+Si el buscador señala algo que no es un texto, como el nombre de un tipo de letra, se apunta en `normales` de `manifest3/qa/sin-traducir.json`. Esa lista no es para dejar textos sin traducir. La lista `pendientes` está vacía y así se queda: no se añade ningún archivo.
 
 ## Añadir un idioma
 

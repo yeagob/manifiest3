@@ -3,7 +3,7 @@ import {join} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {esTexto} from '../src/idioma.js';
 export const RAIZ=fileURLToPath(new URL('../src/',import.meta.url));
-export const FUERA=['idioma.js','en.js','biblia.js','laminas.js','laminas-ciudad.js','musicas.js','recortes.js','nombres.js','nombres-gente.js','ciudad-valencia.js','ciudad-madrid.js','ciudad-barcelona.js'];
+export const FUERA=['idioma.js','en.js','biblia.js','laminas.js','laminas-ciudad.js','musicas.js','recortes.js','nombres.js','nombres-gente.js','ciudad-valencia.js','ciudad-madrid.js','ciudad-barcelona.js','sitios.js'];
 const PALABRA=/[\w$]/,ANTES_DE_REGEX=/(?:^|[(,=:[!&|?{};+\-*%<>~^]|\b(?:return|typeof|case|in|of|new|delete|void|throw|else))$/;
 const ESCAPES={n:'\n',t:'\t',r:'\r'};
 export function literales(codigo){
@@ -31,15 +31,16 @@ export function literales(codigo){
 const PROPIOS=new Set(['MANIFIEST!','Manifiest','San Telmo','Telegram','Facebook','Bluesky']);
 const LETRAS='A-Za-zÁÉÍÓÚÑÜáéíóúñü',TECNICO=/^\s*(?:(?:Enter|Escape|Tab|Space|Shift(?:Left|Right))$|[#.[]|<svg|M\d|(?:bold|italic|small-caps|normal|[89]00|\d+px|rgba?\(|url|translate|scale|rotate|polygon|matrix|precision|attribute|uniform|varying|#version)\b)/;
 const limpia=q=>q.replace(/<[^<>]*(aria-label|title|placeholder|alt)="([^"]+)"[^<>]*>/g,' $2 ').replace(/^[^<>]*"[^<>]*>|<[^<>]*>?/g,'\u0001').split(/\u0001| · /);
-export const visible=q=>!TECNICO.test(q)&&!/\bserif\b/.test(q)&&!PROPIOS.has(q.trim())&&limpia(q).some(t=>{const u=t.trim();return new RegExp('['+LETRAS+']{2}').test(u)&&(/[ÁÉÍÓÚÑÜáéíóúñü¿¡«…]/.test(u)||/^[A-ZÁÉÍÓÚÑ](?:[a-záéíóúñ]+(?:[\s,.:]|$)|[A-Z ]+$)/.test(u)||/(?:^|\s)[a-záéíóúñ]{2,}\s+[a-záéíóúñ]{1,}/.test(u));});
-export const archivos=()=>readdirSync(RAIZ).filter(f=>f.endsWith('.js')&&!FUERA.includes(f)).sort();
+export const visible=q=>!TECNICO.test(q)&&!/\bserif\b/.test(q)&&!PROPIOS.has(q.trim())&&limpia(q).some(t=>{const u=t.trim();return new RegExp('['+LETRAS+']{2}').test(u)&&(/[ÁÉÍÓÚÑÜáéíóúñü¿¡«…]/.test(u)||/^\(?[A-ZÁÉÍÓÚÑ](?:[a-záéíóúñ]+(?:[\s,.:]|$)|[A-Z ]+$)/.test(u)||/(?:^|\s)[a-záéíóúñ]{2,}\s+[a-záéíóúñ]{1,}/.test(u));});
+export const SERVIDOR=['ordenes.mjs','atender.mjs'];
+export const archivos=()=>[...readdirSync(RAIZ).filter(f=>f.endsWith('.js')&&!FUERA.includes(f)).sort(),...SERVIDOR];
 export const pagina=()=>{const h=readFileSync(join(RAIZ,'index.html'),'utf8');return [...h.matchAll(/(?:aria-label|title)="([^"]+)"/g),...h.matchAll(/data-tr>([^<]+)</g)].map(m=>m[1]);};
 export function repasar(f,{normal=[]}={}){
-  const l=literales(readFileSync(join(RAIZ,f),'utf8'));
-  return {usa:[...new Set(l.filter(q=>q.clave||q.dentro&&esTexto(q.q)).map(q=>q.q))],suelto:l.filter(q=>!q.dentro&&visible(q.q)&&!normal.includes(q.q.trim()))};
+  const s=SERVIDOR.includes(f),l=literales(readFileSync(join(RAIZ,s?'../servidor':'',f),'utf8'));
+  return {usa:[...new Set(l.filter(q=>q.clave||q.dentro&&esTexto(q.q)).map(q=>q.q))],suelto:l.filter(q=>!q.dentro&&visible(q.q)&&(!s||/^[^a-z].*\.$/.test(q.q))&&!normal.includes(q.q.trim()))};
 }
 export const huecos=q=>[...q.matchAll(/\{(\w+)\}/g)].map(m=>m[1]).sort().join();
-export async function catalogo(k,f){try{return (await import('../src/'+k+'/'+f))[k.toUpperCase()];}catch(e){if(e.code==='ERR_MODULE_NOT_FOUND')return null;throw e;}}
+export async function catalogo(k,f){try{return (await import('../src/'+k+'/'+(SERVIDOR.includes(f)?'servidor-'+f.replace('.mjs','.js'):f)))[k.toUpperCase()];}catch(e){if(e.code==='ERR_MODULE_NOT_FOUND')return null;throw e;}}
 if(process.argv[1]===fileURLToPath(import.meta.url)){
   const {default:lista}=await import('./sin-traducir.json',{with:{type:'json'}}),pide=process.argv.slice(2);let n=0;
   for(const f of pide.length?pide:[...archivos(),'index.html']){
