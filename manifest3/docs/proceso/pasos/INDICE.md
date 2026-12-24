@@ -86,6 +86,7 @@ Las decisiones de Santiago, que van en [Decisiones](../../vision/decisiones.md).
 | [Paridad en «Cuatro gatos»](2026-12-24-0944-paridad-en-cuatro-gatos.md) | Lola y Pepa entran entre las diez de siempre, con sus frases en la asamblea. | hecho |
 | [La ruta se elige en el mapa](2026-12-24-1341-la-ruta-se-elige-en-el-mapa.md) | En los cruces, los botones grandes dejan paso al mapa: se pulsa la propia ruta. | hecho |
 | [Móvil con una sola red y noticias](2026-12-24-1343-movil-con-una-sola-red-y-noticias.md) | El móvil pasa de tres redes a una, con una pestaña de noticias que solo se leen y el botón Cerrar. | hecho |
+| [Compartir el juego, las fotos y las portadas](2026-12-24-1346-compartir-el-juego-las-fotos-y-las-portadas.md) | Iconos de la portada, botón de compartir en las fotos y el periódico, y las imágenes que se envían. | hecho |
 | [La persona elegida sale abajo](2026-12-24-1354-la-persona-elegida-sale-abajo.md) | Las cuatro barras a media anchura, el cambio de persona desde «Viene con» y el panel de abajo con «Ver» e «Interactuar». | hecho |
 
 <!-- arbol:fin -->
