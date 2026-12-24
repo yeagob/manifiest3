@@ -1,7 +1,7 @@
 import {CREAM,RED,GOLD,canvas,seeded} from './paper.js';
 import {LEVELS} from './levels.js';
 import {get,lemaOf,clamp,meta} from './nucleo.js';
-import {poseOf,minValor} from './sim.js';
+import {poseOf} from './sim.js';
 import {who} from './gente.js';
 import {crearGL,num,SUELTA} from './gl.js';
 import {crearCalle} from './calle.js';
@@ -12,6 +12,7 @@ import {rasgos} from './infiltrado.js';
 import {atlasPasos,atlas} from './atlas.js';
 import {crearGiro} from './giro.js';
 import {aspecto,figura,vehiculo} from './figura.js';
+import {minValor} from './sim.js';
 const CALIDAD={alta:{dpr:2,atlas:160,calle:1,hoja:112,rot:2048,lejos:62},media:{dpr:1.75,atlas:96,calle:.7,hoja:84,rot:1024,lejos:92},baja:{dpr:1.25,atlas:96,calle:.5,hoja:72,rot:1024,lejos:140}};
 const BLANCO=0xffffff,NEGRO=0x261b20,ORO=num(GOLD),ROJO=num(RED),CREMA=num(CREAM),AZUL=0x2d5b80,LETRA='#25201f';
 const ENCIMA=2.5,PRISA=15,SALTO=45,CUBOS=192,TOPE=4096;

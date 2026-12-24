@@ -30,7 +30,7 @@ Estás en: [Documentación de Manifiest](../../INDICE.md) › [Arte](../INDICE.m
 
 Cada cabeza se monta con piezas recortadas: cara, ojos, nariz, boca y pelo, y a veces barba, gafas, sombrero, antifaz o auriculares. El identificador de la persona decide la combinación, así que siempre tiene la misma cabeza, también en otro ordenador.
 
-![Ochenta y cuatro cabezas generadas](../../capturas/personajes/cabezas-6.jpg)
+![Ochenta y cuatro cabezas generadas](../../capturas/personajes/cabezas-7.jpg)
 
 ## Por qué no pesa
 
@@ -42,7 +42,7 @@ Quien no tiene nombre propio nunca lleva el pelo rubio o canoso en puntas o cres
 
 Los ojos son lo que más marca la personalidad, y por eso son la familia con más piezas: 166. Las 26 primeras cambian de tamaño, iris y cejas. Las otras 140 salen de veinte miradas dibujadas siete veces, con otro papel, otro color de iris y, a veces, otra sombra de ojos. Las 40 últimas llevan siempre pestañas.
 
-![Los 166 pares de ojos](../../capturas/personajes/ojos-6.jpg)
+![Los 166 pares de ojos](../../capturas/personajes/ojos-7.jpg)
 
 Hay miradas redondas, de sorpresa, rasgadas, entornadas, caídas, con ojeras, con sueño, risueñas, que guiñan al parpadear, hacia arriba, hacia abajo, de reojo a cada lado, con pestañas, con cejas pobladas, con una ceja levantada, con el ceño fruncido, con lágrimas y con sombra de ojos. Algunas personas tienen un ojo de cada color. Se definen en `MIRADAS`, en `src/cabezas.js`.
 
@@ -54,7 +54,7 @@ A tamaño de multitud la mirada se lee sobre todo por la ceja y el párpado. Por
 
 Todo el mundo tiene los ojos abiertos y los cierra un instante cada pocos segundos. No hay nadie con los ojos cerrados siempre. El párpado no baja: los ojos cerrados sustituyen a los abiertos de golpe, como manda la regla de [movimiento](../movimiento.md).
 
-![Cuarenta y dos cabezas con los ojos abiertos y, debajo, cerrados](../../capturas/personajes/parpadeo-6.jpg)
+![Cuarenta y dos cabezas con los ojos abiertos y, debajo, cerrados](../../capturas/personajes/parpadeo-7.jpg)
 
 [Vídeo de cinco segundos](../../capturas/movimiento/parpadeo.mp4), de cerca y en la calle.
 
@@ -77,7 +77,7 @@ Cada persona tiene cuatro caras, y todas son suyas: conservan el papel, el iris,
 | Asustada | Muy abiertos, con el iris pequeño y las cejas hacia arriba | Torcida hacia abajo, con o sin los dientes apretados |
 | Cantando | Los de siempre, y a ratos cerrados | Muy abierta y casi cerrada, por turnos |
 
-![Catorce personas con sus expresiones](../../capturas/personajes/expresiones-6.jpg)
+![Catorce personas con sus expresiones](../../capturas/personajes/expresiones-7.jpg)
 
 [Vídeo de veinte segundos](../../capturas/movimiento/expresiones.mp4) de una asamblea.
 
@@ -93,7 +93,7 @@ Las expresiones de los ojos están en `GESTOS` y `gesticula`, y las bocas, en `g
 
 Hay 48 bocas: seis formas y 24 colores de labios, en `LABIOS`. Cada color tiene también sus cuatro bocas de expresión, para que nadie cambie de labios al gritar o al reír. El papel de debajo se elige para que el color destaque.
 
-![Las 48 bocas y las 96 de las expresiones](../../capturas/personajes/bocas-6.jpg)
+![Las 48 bocas y las 96 de las expresiones](../../capturas/personajes/bocas-7.jpg)
 
 ## Qué influye
 
@@ -124,7 +124,7 @@ El bloque tapado y los agentes con casco llevan una cabeza única a propósito.
 
 La foto 360 necesita la misma persona vista por delante y por detrás. Se conservan ojos, boca, piel, colores, peinado y sombrero, y se cambian la cara, la nariz, el pelo y el gorro por los de `src/vistas.js`.
 
-![Las mismas cabezas de frente y de espaldas](../../capturas/personajes/cabezas-vistas-6.jpg)
+![Las mismas cabezas de frente y de espaldas](../../capturas/personajes/cabezas-vistas-7.jpg)
 
 ## Relacionado
 

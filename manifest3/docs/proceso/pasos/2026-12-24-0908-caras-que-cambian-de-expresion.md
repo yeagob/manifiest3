@@ -28,7 +28,7 @@ Que las caras no se vean fijas, sobre todo en la asamblea. Santiago pidió cuatr
 
 ## Cómo se hizo
 
-Los ojos de cada expresión se dibujan a partir de la mirada de cada persona, en `gesticula`, y las bocas, por color de labio, en `src/cabezas.js`. La lámina salió de `node qa/arte.mjs expresiones docs/capturas/personajes -6`. Las imágenes de la asamblea y el vídeo son del juego, recorriendo la que va detrás de «Cuatro gatos».
+Los ojos de cada expresión se dibujan a partir de la mirada de cada persona, en `gesticula`, y las bocas, por color de labio, en `src/cabezas.js`. La lámina salió de `node qa/arte.mjs expresiones docs/capturas/personajes -7`. Las imágenes de la asamblea y el vídeo son del juego, recorriendo la que va detrás de «Cuatro gatos».
 
 ## Qué cambió y por qué
 
@@ -45,7 +45,7 @@ Los ojos de cada expresión se dibujan a partir de la mirada de cada persona, en
 
 | | | |
 |---|---|---|
-| [![personajes-expresiones-6](../imagenes/2026-12-24-0908-caras-que-cambian-de-expresion/personajes-expresiones-6.jpg)](../imagenes/2026-12-24-0908-caras-que-cambian-de-expresion/personajes-expresiones-6.jpg)<br>personajes-expresiones-6, 09:07 | [![historia-asamblea-pizarra-2](../imagenes/2026-12-24-0908-caras-que-cambian-de-expresion/historia-asamblea-pizarra-2.jpg)](../imagenes/2026-12-24-0908-caras-que-cambian-de-expresion/historia-asamblea-pizarra-2.jpg)<br>historia-asamblea-pizarra-2, 09:08 | [![historia-asamblea-responder-2](../imagenes/2026-12-24-0908-caras-que-cambian-de-expresion/historia-asamblea-responder-2.jpg)](../imagenes/2026-12-24-0908-caras-que-cambian-de-expresion/historia-asamblea-responder-2.jpg)<br>historia-asamblea-responder-2, 09:08 |
+| [![personajes-expresiones-7](../imagenes/2026-12-24-0908-caras-que-cambian-de-expresion/personajes-expresiones-7.jpg)](../imagenes/2026-12-24-0908-caras-que-cambian-de-expresion/personajes-expresiones-7.jpg)<br>personajes-expresiones-7, 09:07 | [![historia-asamblea-pizarra-2](../imagenes/2026-12-24-0908-caras-que-cambian-de-expresion/historia-asamblea-pizarra-2.jpg)](../imagenes/2026-12-24-0908-caras-que-cambian-de-expresion/historia-asamblea-pizarra-2.jpg)<br>historia-asamblea-pizarra-2, 09:08 | [![historia-asamblea-responder-2](../imagenes/2026-12-24-0908-caras-que-cambian-de-expresion/historia-asamblea-responder-2.jpg)](../imagenes/2026-12-24-0908-caras-que-cambian-de-expresion/historia-asamblea-responder-2.jpg)<br>historia-asamblea-responder-2, 09:08 |
 | [![historia-asamblea-acierto-2](../imagenes/2026-12-24-0908-caras-que-cambian-de-expresion/historia-asamblea-acierto-2.jpg)](../imagenes/2026-12-24-0908-caras-que-cambian-de-expresion/historia-asamblea-acierto-2.jpg)<br>historia-asamblea-acierto-2, 09:08 | [![historia-transicion-solar-2](../imagenes/2026-12-24-0908-caras-que-cambian-de-expresion/historia-transicion-solar-2.jpg)](../imagenes/2026-12-24-0908-caras-que-cambian-de-expresion/historia-transicion-solar-2.jpg)<br>historia-transicion-solar-2, 09:08 |  |
 
 <!-- imagenes:fin -->

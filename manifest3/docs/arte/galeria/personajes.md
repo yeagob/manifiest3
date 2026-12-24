@@ -49,57 +49,57 @@ Estás en: [Documentación de Manifiest](../../INDICE.md) › [Arte](../INDICE.m
 
 <!-- navegacion:fin -->
 
-Láminas hechas con el dibujo real de los personajes, fuera de la partida, salvo las dos últimas, que son del juego. Las que terminan en `-6` son la sexta iteración, con más caras femeninas y andróginas y con expresiones; las anteriores están en el [archivo del proceso](../../proceso/INDICE.md).
+Láminas hechas con el dibujo real de los personajes, fuera de la partida, salvo las dos últimas, que son del juego. Las que terminan en `-7` son la séptima iteración, con más caras femeninas y andróginas y con expresiones; las anteriores están en el [archivo del proceso](../../proceso/INDICE.md).
 
 ## Cabecera
 
-![Lámina del tipo Cabecera](../../capturas/personajes/cabeza-6.jpg)
+![Lámina del tipo Cabecera](../../capturas/personajes/cabeza-7.jpg)
 
 Hombros anchos y abrigos largos.
 
 ## Batucada
 
-![Lámina del tipo Batucada](../../capturas/personajes/batucada-6.jpg)
+![Lámina del tipo Batucada](../../capturas/personajes/batucada-7.jpg)
 
 Banda cruzada y caderas anchas.
 
 ## Familias
 
-![Lámina del tipo Familias](../../capturas/personajes/familias-6.jpg)
+![Lámina del tipo Familias](../../capturas/personajes/familias-7.jpg)
 
 Bordes casi sin rasgar; las criaturas miden menos y tienen la cabeza mayor.
 
-![Juguetes y criaturas a hombros, de perfil, de frente y de espaldas](../../capturas/personajes/criaturas-6.jpg)
+![Juguetes y criaturas a hombros, de perfil, de frente y de espaldas](../../capturas/personajes/criaturas-7.jpg)
 
 Molinillo, globo, osito y criaturas a hombros. También están [en la calle](../../capturas/personajes/familias-en-la-calle-5.jpg) y [de cerca](../../capturas/personajes/familias-de-cerca-5.jpg), con nueve personas del juego colocadas aparte.
 
 ## Vecindario
 
-![Lámina del tipo Vecindario](../../capturas/personajes/vecindario-6.jpg)
+![Lámina del tipo Vecindario](../../capturas/personajes/vecindario-7.jpg)
 
 Ropa de diario, delantales y batas.
 
 ## Gigantes y teatro
 
-![Lámina del tipo Gigantes y teatro](../../capturas/personajes/artistas-6.jpg)
+![Lámina del tipo Gigantes y teatro](../../capturas/personajes/artistas-7.jpg)
 
 Capas en triángulo, chisteras, cucuruchos y antifaz.
 
 ## Sindicato
 
-![Lámina del tipo Sindicato](../../capturas/personajes/sindicato-6.jpg)
+![Lámina del tipo Sindicato](../../capturas/personajes/sindicato-7.jpg)
 
 Rectángulos, monos y bandas reflectantes.
 
 ## Estudiantes
 
-![Lámina del tipo Estudiantes](../../capturas/personajes/instituto-6.jpg)
+![Lámina del tipo Estudiantes](../../capturas/personajes/instituto-7.jpg)
 
 Sudaderas, mochilas y mangas que sobran.
 
 ## Maestras y maestros
 
-![Lámina del tipo Maestras y maestros](../../capturas/personajes/maestros-6.jpg)
+![Lámina del tipo Maestras y maestros](../../capturas/personajes/maestros-7.jpg)
 
 Camiseta verde encima de la ropa, bolsa de exámenes y pancartas de pizarra.
 
@@ -111,25 +111,25 @@ Un triángulo oscuro con una rendija para los ojos.
 
 ## Gente del directo
 
-![Lámina del tipo Gente del directo](../../capturas/personajes/seguidores-6.jpg)
+![Lámina del tipo Gente del directo](../../capturas/personajes/seguidores-7.jpg)
 
 Ropa ligera y el móvil en alto.
 
 ## Cola y cuidados
 
-![Lámina del tipo Cola y cuidados](../../capturas/personajes/cola-6.jpg)
+![Lámina del tipo Cola y cuidados](../../capturas/personajes/cola-7.jpg)
 
 Petos claros.
 
 ## Prensa
 
-![Lámina del tipo Prensa](../../capturas/personajes/prensa-6.jpg)
+![Lámina del tipo Prensa](../../capturas/personajes/prensa-7.jpg)
 
 Bolsillos y correa cruzada.
 
 ## Gente de la acera
 
-![Lámina del tipo Gente de la acera](../../capturas/personajes/calle-6.jpg)
+![Lámina del tipo Gente de la acera](../../capturas/personajes/calle-7.jpg)
 
 Siluetas estrechas.
 
@@ -141,55 +141,55 @@ Rectángulos sin rasgar, todos iguales.
 
 ## Todos juntos
 
-![Los tipos de la mani por zonas, de la cola a la cabeza](../../capturas/personajes/mani-6.jpg)
+![Los tipos de la mani por zonas, de la cola a la cabeza](../../capturas/personajes/mani-7.jpg)
 
 Los tipos de la mani por zonas, de la cola a la cabeza.
 
 ## Cabezas
 
-![Ochenta y cuatro cabezas generadas](../../capturas/personajes/cabezas-6.jpg)
+![Ochenta y cuatro cabezas generadas](../../capturas/personajes/cabezas-7.jpg)
 
 Ochenta y cuatro cabezas generadas.
 
 ## Ojos
 
-![Los 126 pares de ojos](../../capturas/personajes/ojos-6.jpg)
+![Los 126 pares de ojos](../../capturas/personajes/ojos-7.jpg)
 
 Los 126 pares de ojos del generador.
 
 ## Bocas
 
-![Las 48 bocas y los 24 gritos](../../capturas/personajes/bocas-6.jpg)
+![Las 48 bocas y los 24 gritos](../../capturas/personajes/bocas-7.jpg)
 
 Las 48 bocas y, en las dos últimas filas, los 24 gritos.
 
 ## Parpadeo
 
-![Cuarenta y dos cabezas con los ojos abiertos y, debajo, cerrados](../../capturas/personajes/parpadeo-6.jpg)
+![Cuarenta y dos cabezas con los ojos abiertos y, debajo, cerrados](../../capturas/personajes/parpadeo-7.jpg)
 
-Cada cabeza con los ojos abiertos y, justo debajo, cerrados. Hay un [vídeo del parpadeo en la calle](../../capturas/movimiento/parpadeo.mp4) y una [lámina de las expresiones](../../capturas/personajes/expresiones-6.jpg).
+Cada cabeza con los ojos abiertos y, justo debajo, cerrados. Hay un [vídeo del parpadeo en la calle](../../capturas/movimiento/parpadeo.mp4) y una [lámina de las expresiones](../../capturas/personajes/expresiones-7.jpg).
 
 ## De frente
 
-![Doce tipos vistos de frente](../../capturas/personajes/frente-6.jpg)
+![Doce tipos vistos de frente](../../capturas/personajes/frente-7.jpg)
 
 Doce tipos vistos de frente, para la foto 360.
 
 ## De espaldas
 
-![Los mismos doce tipos de espaldas](../../capturas/personajes/espalda-6.jpg)
+![Los mismos doce tipos de espaldas](../../capturas/personajes/espalda-7.jpg)
 
 Los mismos doce tipos de espaldas.
 
 ## Cabezas de frente y de espaldas
 
-![Cuarenta y dos cabezas de frente y de espaldas](../../capturas/personajes/cabezas-vistas-6.jpg)
+![Cuarenta y dos cabezas de frente y de espaldas](../../capturas/personajes/cabezas-vistas-7.jpg)
 
 Cuarenta y dos cabezas, cada una por delante y por detrás.
 
 ## Selfie
 
-![Mano con móvil en primer plano](../../capturas/personajes/selfie-6.jpg)
+![Mano con móvil en primer plano](../../capturas/personajes/selfie-7.jpg)
 
 La mano con el móvil en primer plano.
 
@@ -207,7 +207,7 @@ Coche patrulla, furgón y camioncito del altavoz.
 
 ## Retratos
 
-![Retratos del reparto, de los bloques y de la acera](../../capturas/personajes/retratos-6.jpg)
+![Retratos del reparto, de los bloques y de la acera](../../capturas/personajes/retratos-7.jpg)
 
 Los retratos que usan la ficha y el DNI. También está [Eli de frente, vista por Mónica en primera persona](../../capturas/personajes/eli.jpg).
 
