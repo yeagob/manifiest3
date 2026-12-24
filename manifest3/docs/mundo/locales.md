@@ -2,7 +2,7 @@
 titulo: Locales
 resumen: Los bancos, multinacionales, inmobiliarias y comercios de la calle, cómo se atacan y qué cuesta cada uno.
 estado: hecho
-actualizado: 2026-12-23
+actualizado: 2026-12-24
 codigo: [src/locales.js]
 skills: [ampliar-locales]
 ---
@@ -39,6 +39,7 @@ Todas las marcas son inventadas. Se reparten solas por la ruta, sin tapar muros,
 | Acción | Qué hace falta |
 |---|---|
 | Pintar la fachada | Un espray |
+| Romper el cristal de lejos | [Lanzar](../interfaz/cosas-de-la-calle.md#lanzar-apuntando) una piedra o una botella que caiga en él. Puede cualquier persona adulta |
 | Romper el escaparate | Mucho activismo y una piedra, o el palo de una pancarta o una bandera. En un disturbio basta un activismo medio, sin nada en las manos |
 | Quemarlo | El escaparate ya roto, mechero y líquido inflamable, y el mismo activismo que para romper |
 

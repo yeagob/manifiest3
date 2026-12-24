@@ -2,7 +2,7 @@
 titulo: El desalojo
 resumen: Misión de disturbios ante la imprenta: cuatro cargas, tres maneras de responder y una portada que cuenta qué se salvó.
 estado: hecho
-actualizado: 2026-12-23
+actualizado: 2026-12-24
 codigo: [src/desalojo.js, tests/desalojo.test.js]
 skills: [ampliar-misiones, ampliar-policia]
 ---
@@ -50,7 +50,7 @@ Los bots de prueba dan una idea del equilibrio. Quien defiende la puerta y atien
 
 ## Qué hay en la calle
 
-Cerca de la puerta hay contenedores, palés, papeleras, vallas de obra y escombros de los que coger piedras. Todo se usa [pinchando encima](../../interfaz/cosas-de-la-calle.md), sin tener que avanzar.
+Cerca de la puerta hay contenedores, palés, papeleras, vallas de obra y escombros de los que coger piedras. A los dos lados hay un muro libre donde pintar o pegar carteles. Todo se usa [pinchando encima](../../interfaz/cosas-de-la-calle.md), sin tener que avanzar.
 
 El grupo de Eli lleva entre todos el mechero, el líquido inflamable y el espray. Si quien se maneja no lleva lo que hace falta, el botón dice quién sí, como «Quemar con Leo».
 

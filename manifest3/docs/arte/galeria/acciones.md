@@ -34,6 +34,8 @@ Estás en: [Documentación de Manifiest](../../INDICE.md) › [Arte](../INDICE.m
 - [Elegir dónde pegar](#elegir-dónde-pegar)
 - [Elegir qué quemar en el móvil](#elegir-qué-quemar-en-el-móvil)
 - [Un contenedor en primera persona](#un-contenedor-en-primera-persona)
+- [Lanzar apuntando](#lanzar-apuntando)
+- [Un muro libre](#un-muro-libre)
 - [Relacionado](#relacionado)
 
 <!-- navegacion:fin -->
@@ -157,6 +159,24 @@ Los sitios son también botones grandes, para no depender de acertar en la calle
 ![Leo mira un contenedor con contorno dorado y los botones Quemar, Rebuscar, Empujar y Pintar con Manuel](../../capturas/acciones/cosa-primera-persona.jpg)
 
 Las cosas llevan contorno, nombre e icono en la fila, junto a las personas.
+
+## Lanzar apuntando
+
+![La trayectoria de la piedra sale de Leo y acaba en una diana sobre el cristal del Banco Ladrillo](../../capturas/acciones/lanzar-cristal.jpg)
+
+![La misma puntería en un móvil vertical, con los botones Lanzar y Cancelar](../../capturas/acciones/lanzar-cristal-movil.jpg)
+
+![La diana en el suelo de la calle](../../capturas/acciones/lanzar-calle.jpg)
+
+La diana es tan grande como lo que se puede desviar el tiro. Hacia una pared se ve de frente y en la calle, tumbada.
+
+## Un muro libre
+
+![Eli ante un muro libre, con botes de espray al pie y los botones Pintar un mural, Pegar un cartel y Pintar](../../capturas/acciones/muro-libre.jpg)
+
+![El mismo muro con el mural «La tinta no se borra»](../../capturas/acciones/muro-pintado.jpg)
+
+Al pie hay material, así que se usa aunque no se lleve nada.
 
 ## Relacionado
 
