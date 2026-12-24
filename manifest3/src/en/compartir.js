@@ -18,7 +18,7 @@ export const EN={
   'Imagen copiada. Ya puedes pegarla.':'Image copied. You can paste it now.',
   'El navegador no deja copiar la imagen. Prueba con «Guardar imagen».':'The browser won\'t let us copy the image. Try “Save image”.',
   'Enlace copiado.':'Link copied.',
-  'Cópialo de aquí: {DIRECCION}':'Copy it from here: {DIRECCION}',
+  'Cópialo de aquí: {enlace}':'Copy it from here: {enlace}',
   'Imagen guardada en las descargas.':'Image saved to your downloads.',
   'No se ha podido abrir. Prueba con otra opción.':'Couldn\'t open it. Try another option.'
 };

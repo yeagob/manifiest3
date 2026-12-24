@@ -37,7 +37,7 @@ import {redes} from './redes.js';
 import {who} from './gente.js';
 import {optOf} from './rutas.js';
 import {crearTurno,parteHtml} from './turno.js';
-import {tr,idioma,region,ponerIdioma,trasladar,traducirPagina} from './idioma.js';
+import {tr,idioma,region,ponerIdioma,conIdioma,trasladar,traducirPagina} from './idioma.js';
 import * as U from './ui.js';
 const $=q=>document.querySelector(q),KEY='manifest3:';
 const store={get(k,d){try{return JSON.parse(localStorage.getItem(KEY+k))??d;}catch{return d;}},set(k,v){try{localStorage.setItem(KEY+k,JSON.stringify(v));return true;}catch{return false;}}};
@@ -175,9 +175,9 @@ function fotograma(ahora){
   }
   sonido.oir(s,{calle:vivo&&(juego||mando),menu:!juego&&!mando||!!s.ended});
 }
-function cambiarIdioma(k){if(k===idioma())return;persistir();if(ponerIdioma(k)){sessionStorage.setItem(KEY+'vuelve',modo);location.reload();}}
+function cambiarIdioma(k){if(k===idioma())return;persistir();if(ponerIdioma(k)){sessionStorage.setItem(KEY+'vuelve',modo);location.replace(conIdioma(location.href,k));}}
 document.addEventListener('change',e=>{if(e.target.dataset?.idioma!==undefined)cambiarIdioma(e.target.value);});
 escena.ajustar();aplicar();inicio();requestAnimationFrame(fotograma);
 {const m=sessionStorage.getItem(KEY+'vuelve');sessionStorage.removeItem(KEY+'vuelve');if(m){if(m==='juego'||m==='turno')retomar(store.get('auto'));menu('options');}}
-const invitacion=location.hash.match(/^#mani=([a-z]{5,7})$/i)?.[1];if(invitacion){history.replaceState(null,'',location.pathname);if(acompanada)compania(invitacion);}
+const invitacion=location.hash.match(/^#mani=([a-z]{5,7})$/i)?.[1];if(invitacion){history.replaceState(null,'',location.pathname+location.search);if(acompanada)compania(invitacion);}
 if(location.hash==='#qa')window.qa={dron,video,cinta,vitrina,pasa:()=>step(s,{x:0,y:0,run:false}),get parar(){return LEVELS[s?.level]?.parar;},v,P,sonido,escena,camara,ojos,turno,hoja,hacer,ordenar,lead,mia:p=>mine(s,p),mision,jugar,menu,get s(){return s;},get modal(){return P.modal;},get modo(){return modo;}};

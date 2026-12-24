@@ -63,4 +63,5 @@ Si el buscador señala algo que no es un texto, como el nombre de un tipo de let
 1. Añádelo a `IDIOMAS` en `src/idioma.js`, con su nombre en ese idioma y su región, y su catálogo a `CATALOGOS`.
 2. Crea la carpeta `src/<código>` con un archivo por cada uno de `src/en`, que exporta el código en mayúsculas, y `src/<código>.js` a semejanza de `src/en.js`.
 3. Las pruebas exigen que esté completo. El selector de las opciones lo enseña solo.
-4. Actualiza `manifest3/docs/tecnica/localizacion.md`.
+4. Añade sus textos a `PRESENTACION`, en `servidor/cabecera.mjs`, y su redirección a `vercel.json`. Rehaz las miniaturas con `node qa/miniatura.mjs <compilación>`.
+5. Actualiza `manifest3/docs/tecnica/localizacion.md`.

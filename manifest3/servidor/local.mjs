@@ -46,7 +46,7 @@ export async function arrancar({puerto=8124,red=false,datos=join(RAIZ,'datos'),j
         return enviar(r.status,Object.fromEntries(r.headers),cuerpo);
       }
       if(ruta==='/api/sitio')return enviar(...await sitio(req,descriptor));
-      if(ruta==='/'&&(req.method==='GET'||req.method==='HEAD'))return enviar(200,{'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-cache'},await readFile(juego));
+      if(/^\/([a-z]{2}\/?)?$/.test(ruta)&&(req.method==='GET'||req.method==='HEAD'))return enviar(200,{'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-cache'},await readFile(juego));
       enviar(404,{'Content-Type':'text/plain; charset=utf-8'},'No hay nada aquí.');
     }catch(e){
       if(res.destroyed)return;
