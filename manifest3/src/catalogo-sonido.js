@@ -88,7 +88,7 @@ export const ESTILOS={
   bote:{alto:1.14,largo:.5,golpes:{}}
 };
 const lista=Object.keys(ESTILOS),reparto=new Map();
-for(const l of LEMAS)reparto.set('¡'+l.text+'!','bote');
+for(const l of LEMAS)reparto.set(tr('¡{x}!',{x:l.text}),'bote');
 for(const l of [KINDS.cabeza.chants,...Object.entries(KINDS).filter(([k])=>k!=='cabeza').map(([,b])=>b.chants),COMMON]){const usados=l===KINDS.cabeza.chants?['bote']:[];for(const t of l){const e=t.includes(',')&&!usados.includes('respuesta')?'respuesta':['marcha','bote','respuesta'].find(k=>!usados.includes(k));usados.push(e);if(!reparto.has(t))reparto.set(t,e);}}
 export const estiloDe=t=>reparto.get(t)||(t.includes(',')?'respuesta':lista[[...t].reduce((a,c)=>(a*31+c.charCodeAt(0))>>>0,7)%lista.length]);
 export const ACTO={una:.36,unas:.45,pocas:.55,grupo:.85,multitud:1,ovacion:1,aplauso:.55,palmas:.4};

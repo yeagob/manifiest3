@@ -1,10 +1,11 @@
 import {claveDe} from './perfil.js';
-import {tr} from './idioma.js';
+import {idioma,tr} from './idioma.js';
 const RUTA='/api/manifiest',COLA='manifest3:entregas',ESPERA=15000,PAUSAS=[400,1500];
 const REPETIBLES=new Set(['perfil','yo','ver','sentarse','levantarse','jugar','entregar','salir','abrir']);
 const SIN_RED=tr('No hay conexión con el servidor. Vuelve a intentarlo en un momento.');
 const SIN_RESPUESTA=tr('El servidor no responde bien. Vuelve a intentarlo.');
 const GUARDADO=tr('No se ha podido entregar todavía. El resultado queda guardado y se enviará al volver la conexión.');
+const enSuIdioma=d=>{const t=d?.texto&&tr(d.texto);return d?.error==='mani-mala'&&t===d.texto&&idioma()!=='es'?tr('Esa mani tiene cosas por arreglar. Ábrela en el editor para verlas.'):t;};
 const local=()=>{try{return globalThis.localStorage??null;}catch{return null;}};
 const dormir=ms=>new Promise(f=>setTimeout(f,ms));
 const pasajero=e=>!e.http||e.http>=500||e.http===429;
@@ -31,9 +32,9 @@ export function crearCompania({url=globalThis.location?.href,clave,pedir=(...a)=
       r=await pedir(api,{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+clave},body:JSON.stringify({...datos,o}),signal:AbortSignal.timeout(ESPERA)});
       d=await r.json();
     }catch{throw r?fallo(SIN_RESPUESTA,'servidor',r.ok?502:r.status):fallo(SIN_RED,'sin-conexion');}
-    if(!r.ok||d?.ok!==true)throw fallo(d?.texto||SIN_RESPUESTA,d?.error||'servidor',r.ok?502:r.status);
+    if(!r.ok||d?.ok!==true)throw fallo(enSuIdioma(d)||SIN_RESPUESTA,d?.error||'servidor',r.ok?502:r.status);
     const {ok,...resto}=d;
-    return resto;
+    return tr(resto);
   }
   async function mandar(o,datos={}){
     for(let i=0;;i++){

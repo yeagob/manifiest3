@@ -75,7 +75,7 @@ export const ACC_DESALOJO=tr([
 ]);
 export function frentes(s){
   const d=s.desalojo,l=banco(s),miedo=conMiedo(s).length;
-  return [[tr('Puerta'),Math.ceil(d.puerta)+' %',d.puerta<35?'mal':''],[tr('Banco'),l.fuego>0?tr('arde'):l.quemado?tr('quemado'):l.roto?tr('roto'):tr('intacto'),d.banco>0?'bien':''],[tr('Miedo'),miedo,miedo>2?'mal':''],[tr('A salvo'),d.salvadas.length,d.salvadas.length?'bien':'']];
+  return [[tr('Puerta'),tr('{n} %',{n:Math.ceil(d.puerta)}),d.puerta<35?'mal':''],[tr('Banco'),l.fuego>0?tr('arde'):l.quemado?tr('quemado'):l.roto?tr('roto'):tr('intacto'),d.banco>0?'bien':''],[tr('Miedo'),miedo,miedo>2?'mal':''],[tr('A salvo'),d.salvadas.length,d.salvadas.length?'bien':'']];
 }
 export function recuento(s){
   const m=s.people.filter(p=>p.role==='mani'),sin=m.filter(p=>p.hurt).length,de=s.stats.peak,detenidas=s.stats.arrested.length+m.filter(p=>p.held&&!p.hurt).length;

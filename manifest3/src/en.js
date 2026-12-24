@@ -36,6 +36,7 @@ import {EN as dialogo} from './en/dialogo.js';
 import {EN as documento} from './en/documento.js';
 import {EN as dron} from './en/dron.js';
 import {EN as edificios} from './en/edificios.js';
+import {EN as editor} from './en/editor.js';
 import {EN as enseres} from './en/enseres.js';
 import {EN as escena} from './en/escena.js';
 import {EN as estados} from './en/estados.js';
@@ -45,6 +46,7 @@ import {EN as fichaDialogo} from './en/ficha-dialogo.js';
 import {EN as ficha} from './en/ficha.js';
 import {EN as fijadas} from './en/fijadas.js';
 import {EN as filtros} from './en/filtros.js';
+import {EN as formato} from './en/formato.js';
 import {EN as gente} from './en/gente.js';
 import {EN as gentio} from './en/gentio.js';
 import {EN as grabaciones} from './en/grabaciones.js';
@@ -85,7 +87,10 @@ import {EN as puppet} from './en/puppet.js';
 import {EN as redes} from './en/redes.js';
 import {EN as relato} from './en/relato.js';
 import {EN as rutas} from './en/rutas.js';
+import {EN as sala} from './en/sala.js';
 import {EN as scene} from './en/scene.js';
+import {EN as servidorAtender} from './en/servidor-atender.js';
+import {EN as servidorOrdenes} from './en/servidor-ordenes.js';
 import {EN as sim} from './en/sim.js';
 import {EN as singulares} from './en/singulares.js';
 import {EN as sitio} from './en/sitio.js';
@@ -141,6 +146,7 @@ export const EN=Object.assign({},
   documento,
   dron,
   edificios,
+  editor,
   enseres,
   escena,
   estados,
@@ -150,6 +156,7 @@ export const EN=Object.assign({},
   ficha,
   fijadas,
   filtros,
+  formato,
   gente,
   gentio,
   grabaciones,
@@ -190,7 +197,10 @@ export const EN=Object.assign({},
   redes,
   relato,
   rutas,
+  sala,
   scene,
+  servidorAtender,
+  servidorOrdenes,
   sim,
   singulares,
   sitio,

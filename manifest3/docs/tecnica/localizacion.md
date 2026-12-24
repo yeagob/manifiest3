@@ -1,7 +1,7 @@
 ---
 titulo: Localización
 resumen: Cómo salen todos los textos del juego en castellano e inglés, dónde está cada traducción y qué impide que falte una.
-estado: en-curso
+estado: hecho
 actualizado: 2026-12-24
 codigo: [src/idioma.js, src/en.js, src/en, qa/textos.mjs, qa/sin-traducir.json, tests/idiomas.test.js]
 skills: [localizacion]
@@ -16,11 +16,12 @@ Estás en: [Documentación de Manifiest](../INDICE.md) › [Técnica](INDICE.md)
 
 - [Qué se ve](#qué-se-ve)
 - [Cómo funciona](#cómo-funciona)
+  - [Lo que llega del servidor](#lo-que-llega-del-servidor)
   - [Por qué la clave es el texto castellano](#por-qué-la-clave-es-el-texto-castellano)
   - [Por qué se vuelve a cargar](#por-qué-se-vuelve-a-cargar)
   - [Partidas guardadas](#partidas-guardadas)
 - [Palabras del juego en inglés](#palabras-del-juego-en-inglés)
-- [Qué falta](#qué-falta)
+- [Lo que no se traduce](#lo-que-no-se-traduce)
 - [Relacionado](#relacionado)
 
 <!-- navegacion:fin -->
@@ -41,10 +42,14 @@ El texto castellano se escribe donde se usa, dentro de `tr`, y es la clave de su
 | `src/en/` | Las traducciones al inglés: un archivo por cada uno de `src`, con su mismo nombre. `index.js` es el de la página |
 | `src/en.js` | Une los anteriores |
 | `qa/textos.mjs` | Lee el código y dice qué texto no pasa por `tr`, cuál no tiene traducción y cuál sobra |
-| `qa/sin-traducir.json` | Los archivos que todavía no se han pasado al sistema y los textos que no son de nadie, como un tipo de letra |
+| `qa/sin-traducir.json` | Los literales que parecen un texto y no lo son, como un tipo de letra. La lista `pendientes` está vacía: no queda ningún archivo por pasar |
 | `tests/idiomas.test.js` | Hace fallar `npm test` si falta algo de lo anterior |
 
 `tr` admite tres cosas: una frase, una frase con huecos entre llaves y una tabla entera de datos. En una tabla cambia solo los valores que parecen texto y están en el catálogo, y no toca claves ni identificadores.
+
+### Lo que llega del servidor
+
+El servidor de «Jugar en compañía» contesta siempre en castellano, porque atiende a la vez a gente con idiomas distintos. `src/compania.js` pasa por `tr` cada respuesta: los avisos, el titular de la jornada y los nombres de las manis del juego. Los objetivos llegan como datos y la frase la escribe `src/sala.js`. Los textos de `servidor/ordenes.mjs` y `servidor/atender.mjs` se traducen en `src/en/servidor-ordenes.js` y `src/en/servidor-atender.js`, y la prueba también los vigila.
 
 ### Por qué la clave es el texto castellano
 
@@ -76,12 +81,29 @@ Cada partida apunta el idioma en el que se guardó. Al abrirla en otro, `traslad
 | Acera | Pavement |
 | Contenedor | Skip |
 | La imprenta no se cierra | The press stays open |
+| La sala | The back room |
+| Taller de la memoria | Memory workshop |
+| Peto | Steward's bib |
+| Batucada | Drum band |
+| Camión | Lorry |
+| Solar | Empty lot |
+| Pleno | Council meeting |
+| Cordón | Cordon |
+| Convocar una mani | Call a march |
+| Convocatoria | Shared march |
+| Jornada | Day |
+| Desvío | Detour |
+| La Voz del Barrio | The Neighbourhood Voice |
+| Banco Ladrillo, Solaria Pisos | Brick Bank, Solaria Homes |
+| Cuatro gatos | Hardly a soul |
 
-Los nombres de personas y de barrios no cambian.
+Los nombres de personas, de barrios y de calles no cambian. Tampoco Corrillo, La Mecha ni la librería Punto y Seguido.
 
-## Qué falta
+## Lo que no se traduce
 
-Los archivos de la lista `pendientes` de `qa/sin-traducir.json` siguen solo en castellano.
+- Lo que escribe quien juega: nombres de manis, cánticos, apodos y lemas.
+- Las descripciones de `src/sitios.js`, que el juego usa para pintar las calles y no enseña.
+- La biblia de arte y las láminas, que son material de trabajo.
 
 ## Relacionado
 

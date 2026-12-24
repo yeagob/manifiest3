@@ -3,9 +3,9 @@ import {lead,get} from './nucleo.js';
 import {RED,AQUI,esNoticia,redes,cuenta,publica,quedan,llevaMovil,siguen,frases,sinLeer} from './redes.js';
 import {firma} from './prensa.js';
 import {conCompartir} from './compartir.js';
-import {tr} from './idioma.js';
+import {region,tr} from './idioma.js';
 const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
-const num=n=>Math.round(n).toLocaleString('es-ES');
+const num=n=>Math.round(n).toLocaleString(region());
 const hace=(s,t)=>{const d=Math.max(0,Math.round(s.time-t));return d<8?'ahora':d<60?d+' s':tr('{d} min',{d:Math.floor(d/60)});};
 const boton=(a,t,small='',css='',no=false)=>'<button data-a="'+a+'" class="'+css+'"'+(no?' disabled':'')+'><b>'+t+'</b>'+(small?'<small>'+small+'</small>':'')+'</button>';
 function post(s,q,img,cara){
