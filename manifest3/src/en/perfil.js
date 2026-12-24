@@ -1,0 +1,20 @@
+export const EN={
+  'Rojo':'Red',
+  'Azul':'Blue',
+  'Oliva':'Olive',
+  'Mostaza':'Mustard',
+  'Violeta':'Violet',
+  'Verde agua':'Sea green',
+  'Naranja':'Orange',
+  'Rosa':'Pink',
+  '¡Ya he jugado!':'I\'ve played!',
+  'Te toca':'Your turn',
+  'Queda un grupo libre':'There\'s one group free',
+  'Dejad libre la avenida':'Leave the avenue clear',
+  'He dejado la calle tranquila':'I\'ve left the street calm',
+  'La policía está nerviosa':'The police are on edge',
+  'Juego antes de que acabe el plazo':'I\'ll play before the deadline',
+  'Gracias por venir':'Thanks for coming',
+  'El apodo necesita al menos 2 caracteres.':'A nickname needs at least 2 characters.',
+  'El apodo puede tener 18 caracteres como máximo.':'A nickname can have 18 characters at most.'
+};

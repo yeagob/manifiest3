@@ -1,6 +1,7 @@
 import {C} from './dialogo.js';
-const A=(id,para,nodos)=>C('',nodos,{id,para,adios:'Aquí estamos, por si te animas.'});
-export const ACERA=[
+import {tr} from './idioma.js';
+const A=(id,para,nodos)=>C('',nodos,{id,para,adios:tr('Aquí estamos, por si te animas.')});
+export const ACERA=tr([
 A('acera-turno','trabajo',{
   hola:['No es por eso. Mira, entro en una hora y si llego tarde me lo descuentan.',[['¿Y quién te descuenta a ti la vida?','vida'],['¿En tu trabajo estáis bien?','bien'],['Solo son cien metros.','metros']]],
   vuelve:['Sigo teniendo que entrar a trabajar. Pero sigo aquí, ya ves.'],
@@ -61,4 +62,4 @@ A('acera-rebano','gente',{
   cuenta:['No. Eso era otro rebaño, uno en el que cada oveja va sola en su casa. Me has fastidiado la tarde. Gracias, creo.',[],{apoyo:28}],
   pasa:['¿Y cómo se sale? No me digas que gritando. Pero si es andando un rato, puedo probar.',[],{apoyo:24}]
 })
-];
+]);

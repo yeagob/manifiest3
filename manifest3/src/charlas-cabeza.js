@@ -1,5 +1,6 @@
 import {C} from './dialogo.js';
-export const CABEZA=[
+import {tr} from './idioma.js';
+export const CABEZA=tr([
 C('eli',{
   hola:['La imprenta no se cierra sin que nos oigan. Llevo la letra E de plomo en el bolsillo. Pesa más de lo que parece.',[['¿Qué tiene de especial componer a mano?','oficio'],['¿No te da miedo que no venga nadie?','nadie'],['¿Y si ganáis? ¿Qué cambia?','ganar']],{acota:'Aprieta algo dentro del bolsillo.'}],
   vuelve:['Aquí sigo. Mientras alguien pregunte, esto no se ha cerrado.'],
@@ -108,4 +109,4 @@ C('juan',{
   senora:['Sí. Su hijo va en esta mani, con su delantal. Todavía no se lo he dicho. ¿Cómo se le dice a alguien «tu madre me salvó» entre dos consignas?',[],{calma:15,con:{mauricio:'Sí. Me dio una mandarina y no me soltó la mano hasta que apareció mi padre. Llevaba un delantal como el tuyo. Igual que el tuyo, de hecho. Luego te cuento una cosa.'}}],
   perder:['Hecho. Es curioso: perderse entre gente que va a lo suyo da pánico. Perderse entre gente que va contigo casi es otra palabra.',[],{calma:25}]
 })
-];
+]);

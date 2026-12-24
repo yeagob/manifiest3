@@ -1,63 +1,9 @@
 {
  "pendientes": [
-  "asamblea.js",
-  "asambleas.js",
-  "atlas.js",
-  "autonomia.js",
-  "cabezas.js",
-  "calle.js",
-  "cast.js",
-  "charlas-acera.js",
-  "charlas-barrio.js",
-  "charlas-cabeza.js",
-  "charlas-calle.js",
-  "charlas-comunes.js",
-  "charlas-miedos.js",
-  "charlas-trabajo.js",
-  "comercios.js",
-  "conversaciones.js",
-  "coro.js",
-  "desalojo.js",
-  "dialogo.js",
-  "edificios.js",
   "editor.js",
-  "enseres.js",
-  "fachadas.js",
   "formato.js",
-  "gente.js",
-  "gentio.js",
-  "grabaciones.js",
-  "guia.js",
-  "huellas.js",
-  "levels.js",
-  "locales.js",
-  "lugares.js",
-  "manis.js",
-  "microfono.js",
-  "misiones.js",
-  "movil.js",
-  "objetivos.js",
-  "papeles.js",
-  "paper.js",
-  "perfil.js",
-  "plano.js",
-  "portada.js",
-  "prendas.js",
-  "prensa.js",
-  "puppet.js",
-  "redes.js",
-  "relato.js",
-  "rutas.js",
   "sala.js",
-  "singulares.js",
-  "sitio.js",
-  "sitios.js",
-  "sonido.js",
-  "tablero.js",
-  "trazado.js",
-  "vehiculos.js",
-  "vestuario.js",
-  "voces.js"
+  "sitios.js"
  ],
  "normales": {
   "ui.js": [
@@ -80,6 +26,68 @@
   "marcas.js": [
    "La hoja de la calle no cabe",
    "Verdana, \"DejaVu Sans\","
+  ],
+  "atlas.js": [
+   "El atlas no cabe en la página",
+   "Falta la pieza"
+  ],
+  "cabezas.js": [
+   "moño",
+   "pañuelo"
+  ],
+  "puppet.js": [
+   "moño",
+   "pañuelo"
+  ],
+  "calle.js": [
+   "CINE SAN TELMO",
+   "INSTITUTO SAN TELMO",
+   "SOLARIA · INVERSIONES"
+  ],
+  "edificios.js": [
+   "CINE SAN TELMO",
+   "INSTITUTO SAN TELMO",
+   "SOLARIA · INVERSIONES"
+  ],
+  "coro.js": [
+   "aeiouáéíóúü",
+   "aeoáéóíú"
+  ],
+  "grabaciones.js": [
+   "sin sitio"
+  ],
+  "microfono.js": [
+   "sin micrófono"
+  ],
+  "papeles.js": [
+   "AÑBCQRSG&TMOPE¡!?278"
+  ],
+  "perfil.js": [
+   "NFC"
+  ],
+  "prendas.js": [
+   "Arial",
+   "Georgia"
+  ],
+  "vestuario.js": [
+   "NOPASARLIB",
+   "Arial",
+   "Georgia"
+  ],
+  "sitio.js": [
+   "POST"
+  ],
+  "sonido.js": [
+   "sin sonido"
+  ],
+  "trazado.js": [
+   "NFD"
+  ],
+  "redes.js": [
+   "NFD"
+  ],
+  "portada.js": [
+   "</div><div class=\"pr-fecha\"><span>San Telmo</span><span>"
   ],
   "agentes.js": [
    "Ruiz",

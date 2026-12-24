@@ -1,4 +1,5 @@
-export const VOZ={
+import {tr} from './idioma.js';
+export const VOZ=tr({
   arropar:['Estoy aquí. No te suelto.','Respira. Voy contigo.','No tienes que decidir ahora.'],
   auxiliar:['¡Aquí! ¡Alguien en el suelo!','Tranquilo todo el mundo. Dejad aire.','No te levantes aún.'],
   rodear:['¡Suéltale!','¡Aquí, venid! ¡Se lo llevan!','¡No le dejéis a solas!'],
@@ -10,4 +11,4 @@ export const VOZ={
   soledad:['Esperadme, que voy con vosotros.'],
   agobio:['Me aparto un momento. Ya vuelvo.'],
   descanso:['Dos minutos y sigo.','Me siento un momento.']
-};
+});

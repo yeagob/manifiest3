@@ -3,6 +3,7 @@ import {who,STREET} from './gente.js';
 import {DEEDS,clamp,block,enFachada} from './nucleo.js';
 import {layout,sync,carryFrom} from './sim.js';
 import {empezar} from './formato.js';
+import {tr} from './idioma.js';
 const DANOS=['pintado','roto','quemado'];
 export const MEDIDORES=['ambient','local','media','tension'];
 const BASE={ambient:42,local:18,media:6},PARTE=.5,TOPE={ambient:85,local:85,media:85,tension:55};
@@ -55,7 +56,7 @@ export function limpiarCarry(raw){
   const c=obj(raw);if(!Object.keys(c).length)return null;
   return {...Object.fromEntries(['ambient','local','media'].map(k=>[k,ent(c[k],0,100,BASE[k])])),mem:Object.fromEntries(Object.entries(obj(c.mem)).filter(([k])=>NOMBRES.has(k)))};
 }
-const TITULARES={oye:'Se nos oye',aguanta:'El barrio aguanta',negro:'Una plaza a oscuras'};
+const TITULARES=tr({oye:'Se nos oye',aguanta:'El barrio aguanta',negro:'Una plaza a oscuras'});
 export function cerrarJornada(doc,jugadas,carry=null){
   const l=jugadas.map(j=>j.resultado),m=suma(l),n=l.length,base={...BASE,...(carry||{}),tension:doc.nivel.tension},med=Object.fromEntries(MEDIDORES.map(k=>[k,Math.round(clamp(base[k]+m[k],0,100))]));
   const hechos={};for(const r of l)for(const k in r.hechos)hechos[k]=(hechos[k]||0)+r.hechos[k];

@@ -1,5 +1,6 @@
 import {cut,canvas,shade,hash,INK,CREAM,GOLD,rect,sans} from './paper.js';
 import {SIGNS} from './levels.js';
+import {tr} from './idioma.js';
 const RES=170;
 const cache=new Map();
 function piece(w,h,ox,oy,draw,outline){
@@ -98,7 +99,7 @@ export function prop(kind,arg=''){
   else if(kind==='megafono')p=piece(.5,.4,.12,.2,g=>{put(g,[[-.06,-.05],[.12,-.07],[.34,-.17],[.34,.15],[.12,.06],[-.06,.05]],CREAM,{text:.12});put(g,[[.31,-.18],[.36,-.18],[.36,.17],[.31,.16]],'#b7392f',{shadow:0});});
   else if(kind==='poema')p=piece(.4,.3,.2,.16,g=>{put(g,[[-.15,-.08],[0,-.05],[.0,.09],[-.15,.06]],CREAM,{text:.45,textScale:.3});put(g,[[0,-.05],[.15,-.08],[.15,.06],[0,.09]],'#e2d0a0',{text:.45,textScale:.3});});
   else if(kind==='ovni')p=piece(1.1,.6,.55,.42,g=>{put(g,[[-.2,-.12],[-.12,-.29],[.1,-.31],[.2,-.12]],'#9fc0b4',{dots:.3});put(g,[[-.48,-.03],[-.2,-.15],[.2,-.15],[.49,-.04],[.2,.08],[-.2,.08]],'#b9a77f',{text:.2});for(const x of [-.25,0,.25])put(g,[[x-.04,-.06],[x+.04,-.06],[x+.04,.01],[x-.04,.01]],GOLD,{shadow:0});});
-  else if(kind==='escudo')p=piece(.55,.95,.27,.3,g=>{put(g,[[-.2,-.25],[.22,-.23],[.21,.42],[.02,.56],[-.21,.43]],'#5b8da3',{text:.2,textScale:.6});put(g,[[-.12,-.1],[.13,-.09],[.13,.03],[-.12,.02]],'#dfe3cf',{shadow:0});g.fillStyle='#1d3d5b';g.font=sans(.075*RES);g.textAlign='center';g.fillText('POLICÍA',0,-.015*RES);});
+  else if(kind==='escudo')p=piece(.55,.95,.27,.3,g=>{put(g,[[-.2,-.25],[.22,-.23],[.21,.42],[.02,.56],[-.21,.43]],'#5b8da3',{text:.2,textScale:.6});put(g,[[-.12,-.1],[.13,-.09],[.13,.03],[-.12,.02]],'#dfe3cf',{shadow:0});g.fillStyle='#1d3d5b';g.font=sans(.075*RES);g.textAlign='center';g.fillText(tr('POLICÍA'),0,-.015*RES);});
   else if(kind==='baston')p=piece(.2,.75,.1,.05,g=>put(g,[[-.015,0],[.02,0],[.02,.65],[-.015,.65]],'#5a3a28'));
   else if(kind==='grabadora')p=piece(.3,.3,.15,.2,g=>{put(g,[[-.03,-.14],[.03,-.14],[.03,.06],[-.03,.06]],INK);put(g,[[-.05,-.19],[.05,-.19],[.05,-.1],[-.05,-.1]],'#b7392f',{dots:.4,dotScale:.4});});
   propCache.set(key,p);return p;
