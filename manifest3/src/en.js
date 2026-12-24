@@ -1,12 +1,15 @@
 import {EN as acciones} from './en/acciones.js';
 import {EN as alrededor} from './en/alrededor.js';
 import {EN as arrastrar} from './en/arrastrar.js';
+import {EN as asamblea} from './en/asamblea.js';
+import {EN as asambleas} from './en/asambleas.js';
 import {EN as atlas} from './en/atlas.js';
 import {EN as autonomia} from './en/autonomia.js';
 import {EN as barricadas} from './en/barricadas.js';
 import {EN as cabezas} from './en/cabezas.js';
 import {EN as calle} from './en/calle.js';
 import {EN as camara} from './en/camara.js';
+import {EN as cast} from './en/cast.js';
 import {EN as catalogoSonido} from './en/catalogo-sonido.js';
 import {EN as charlasImprenta} from './en/charlas-imprenta.js';
 import {EN as comercios} from './en/comercios.js';
@@ -14,9 +17,11 @@ import {EN as companeros} from './en/companeros.js';
 import {EN as compania} from './en/compania.js';
 import {EN as compartir} from './en/compartir.js';
 import {EN as control} from './en/control.js';
+import {EN as conversaciones} from './en/conversaciones.js';
 import {EN as coro} from './en/coro.js';
 import {EN as cosas} from './en/cosas.js';
 import {EN as cruce} from './en/cruce.js';
+import {EN as desalojo} from './en/desalojo.js';
 import {EN as dialogo} from './en/dialogo.js';
 import {EN as documento} from './en/documento.js';
 import {EN as edificios} from './en/edificios.js';
@@ -28,6 +33,7 @@ import {EN as fachadas} from './en/fachadas.js';
 import {EN as fichaDialogo} from './en/ficha-dialogo.js';
 import {EN as ficha} from './en/ficha.js';
 import {EN as fijadas} from './en/fijadas.js';
+import {EN as gente} from './en/gente.js';
 import {EN as gentio} from './en/gentio.js';
 import {EN as grabaciones} from './en/grabaciones.js';
 import {EN as gritos} from './en/gritos.js';
@@ -37,7 +43,9 @@ import {EN as index} from './en/index.js';
 import {EN as infiltrado} from './en/infiltrado.js';
 import {EN as inventario} from './en/inventario.js';
 import {EN as lanzamiento} from './en/lanzamiento.js';
+import {EN as levels} from './en/levels.js';
 import {EN as locales} from './en/locales.js';
+import {EN as lugares} from './en/lugares.js';
 import {EN as main} from './en/main.js';
 import {EN as manis} from './en/manis.js';
 import {EN as mapa} from './en/mapa.js';
@@ -57,13 +65,16 @@ import {EN as paper} from './en/paper.js';
 import {EN as perfil} from './en/perfil.js';
 import {EN as plano} from './en/plano.js';
 import {EN as policia} from './en/policia.js';
+import {EN as portada} from './en/portada.js';
 import {EN as prendas} from './en/prendas.js';
 import {EN as prensa} from './en/prensa.js';
 import {EN as puppet} from './en/puppet.js';
+import {EN as redes} from './en/redes.js';
 import {EN as relato} from './en/relato.js';
 import {EN as rutas} from './en/rutas.js';
 import {EN as scene} from './en/scene.js';
 import {EN as sim} from './en/sim.js';
+import {EN as singulares} from './en/singulares.js';
 import {EN as sitio} from './en/sitio.js';
 import {EN as sonido} from './en/sonido.js';
 import {EN as tablero} from './en/tablero.js';
@@ -79,12 +90,15 @@ export const EN=Object.assign({},
   acciones,
   alrededor,
   arrastrar,
+  asamblea,
+  asambleas,
   atlas,
   autonomia,
   barricadas,
   cabezas,
   calle,
   camara,
+  cast,
   catalogoSonido,
   charlasImprenta,
   comercios,
@@ -92,9 +106,11 @@ export const EN=Object.assign({},
   compania,
   compartir,
   control,
+  conversaciones,
   coro,
   cosas,
   cruce,
+  desalojo,
   dialogo,
   documento,
   edificios,
@@ -106,6 +122,7 @@ export const EN=Object.assign({},
   fichaDialogo,
   ficha,
   fijadas,
+  gente,
   gentio,
   grabaciones,
   gritos,
@@ -115,7 +132,9 @@ export const EN=Object.assign({},
   infiltrado,
   inventario,
   lanzamiento,
+  levels,
   locales,
+  lugares,
   main,
   manis,
   mapa,
@@ -135,13 +154,16 @@ export const EN=Object.assign({},
   perfil,
   plano,
   policia,
+  portada,
   prendas,
   prensa,
   puppet,
+  redes,
   relato,
   rutas,
   scene,
   sim,
+  singulares,
   sitio,
   sonido,
   tablero,

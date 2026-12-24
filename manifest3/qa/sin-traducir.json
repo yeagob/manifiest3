@@ -1,8 +1,5 @@
 {
  "pendientes": [
-  "asamblea.js",
-  "asambleas.js",
-  "cast.js",
   "charlas-acera.js",
   "charlas-barrio.js",
   "charlas-cabeza.js",
@@ -10,17 +7,9 @@
   "charlas-comunes.js",
   "charlas-miedos.js",
   "charlas-trabajo.js",
-  "conversaciones.js",
-  "desalojo.js",
   "editor.js",
   "formato.js",
-  "gente.js",
-  "levels.js",
-  "lugares.js",
-  "portada.js",
-  "redes.js",
   "sala.js",
-  "singulares.js",
   "sitios.js"
  ],
  "normales": {
@@ -100,6 +89,12 @@
   ],
   "trazado.js": [
    "NFD"
+  ],
+  "redes.js": [
+   "NFD"
+  ],
+  "portada.js": [
+   "</div><div class=\"pr-fecha\"><span>San Telmo</span><span>"
   ]
  }
 }

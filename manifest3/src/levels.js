@@ -1,3 +1,4 @@
+import {tr} from './idioma.js';
 export const THEMES = {
   solar: {sky:'#3c3a4e',sky2:'#514b66',far:'#453f55',ground:'#565e4a',ground2:'#666a52',walls:['#6a5a66','#574f68','#7a6a62','#4f5a66'],roof:'#2e2a33',tint:'#ded0b0'},
   noche: {sky:'#3c3a4e',sky2:'#55506a',far:'#4a4458',ground:'#5a5468',ground2:'#6b6170',walls:['#6a5a66','#574f68','#7a6a62','#4f5a66'],roof:'#2e2a33',tint:'#ded0b0'},
@@ -9,19 +10,19 @@ export const THEMES = {
   plaza: {sky:'#8b332e',sky2:'#a24a3f',far:'#6d2c2c',ground:'#7d6c62',ground2:'#6a5663',walls:['#8c7a68','#5a4a56','#4c475c','#9a8a6d'],roof:'#3a2f30',tint:'#f0dcae'}
 };
 const B=(id,kind,n,o={})=>({id,kind,n,...o});
-const BARRIOS=['San Telmo','El Puerto','La Cantera','Las Eras','Vallehondo','El Carmen','Tejares','La Estación','Los Olmos','Barrionuevo','La Marina','El Molino','Santa Rita','Las Cocheras','El Ensanche','La Alameda'];
-const gran=[B('cabeza','cabeza',64,{named:['eli','monica','francisco','angel','felipe','miguel','carmen','lidia']}),B('batucada','batucada',52,{named:['bruno','yara'],name:'Batucada La Rotativa'}),
-  B('familias','familias',90,{named:['ines','luis','rosa','adela']}),B('vecindario','vecindario',108,{named:['vicente','marcos','lola','pepa','mauricio','maria','samir','carlos','vera'],name:'Vecindario de San Telmo'}),
-  B('artistas','artistas',56,{named:['olga']}),B('sindicato','sindicato',108,{named:['ana','lia','leo','paco','jordi'],name:'Sindicato de Artes Gráficas'}),B('instituto','instituto',108,{named:['juan','nadia','alexis'],name:'Instituto San Telmo'}),B('maestros','maestros',108,{named:['consuelo','nil'],name:'Escuela pública de San Telmo'})];
+const BARRIOS=['San Telmo',tr('El Puerto'),tr('La Cantera'),tr('Las Eras'),tr('Vallehondo'),tr('El Carmen'),tr('Tejares'),tr('La Estación'),tr('Los Olmos'),tr('Barrionuevo'),tr('La Marina'),tr('El Molino'),tr('Santa Rita'),tr('Las Cocheras'),tr('El Ensanche'),tr('La Alameda')];
+const gran=[B('cabeza','cabeza',64,{named:['eli','monica','francisco','angel','felipe','miguel','carmen','lidia']}),B('batucada','batucada',52,{named:['bruno','yara'],name:tr('Batucada La Rotativa')}),
+  B('familias','familias',90,{named:['ines','luis','rosa','adela']}),B('vecindario','vecindario',108,{named:['vicente','marcos','lola','pepa','mauricio','maria','samir','carlos','vera'],name:tr('Vecindario de San Telmo')}),
+  B('artistas','artistas',56,{named:['olga']}),B('sindicato','sindicato',108,{named:['ana','lia','leo','paco','jordi'],name:tr('Sindicato de Artes Gráficas')}),B('instituto','instituto',108,{named:['juan','nadia','alexis'],name:tr('Instituto San Telmo')}),B('maestros','maestros',108,{named:['consuelo','nil'],name:tr('Escuela pública de San Telmo')})];
 {const K=['vecindario','maestros','instituto','vecindario','familias','sindicato','vecindario','batucada','vecindario','artistas','vecindario','sindicato'];let i=0,t=gran.reduce((a,b)=>a+b.n,0);
-  while(t<9780){const k=K[i%K.length],z=BARRIOS[(i*5+1)%BARRIOS.length],n=k==='batucada'?48:k==='artistas'?54:108;gran.push(B('g'+i,k,n,{name:({vecindario:'Vecindario de ',instituto:'Estudiantes de ',maestros:'Escuelas de ',familias:'Familias de ',sindicato:'Trabajadores de ',batucada:'Batucada de ',artistas:'Gigantes de '})[k]+z}));t+=n;i++;}}
-gran.push(B('portales','vecindario',96,{name:'Vecinas de los portales',off:true}),B('tapados','tapados',84,{named:['sira','dani','manuel'],off:true}),B('seguidores','seguidores',90,{off:true}),B('cola','cola',90,{named:['noa','teo','ioana']}));
+  while(t<9780){const k=K[i%K.length],z=BARRIOS[(i*5+1)%BARRIOS.length],n=k==='batucada'?48:k==='artistas'?54:108;gran.push(B('g'+i,k,n,{name:({vecindario:tr('Vecindario de {barrio}',{barrio:z}),instituto:tr('Estudiantes de {barrio}',{barrio:z}),maestros:tr('Escuelas de {barrio}',{barrio:z}),familias:tr('Familias de {barrio}',{barrio:z}),sindicato:tr('Trabajadores de {barrio}',{barrio:z}),batucada:tr('Batucada de {barrio}',{barrio:z}),artistas:tr('Gigantes de {barrio}',{barrio:z})})[k]}));t+=n;i++;}}
+gran.push(B('portales','vecindario',96,{name:tr('Vecinas de los portales'),off:true}),B('tapados','tapados',84,{named:['sira','dani','manuel'],off:true}),B('seguidores','seguidores',90,{off:true}),B('cola','cola',90,{named:['noa','teo','ioana']}));
 const TODO=['eli','monica','francisco','angel','felipe','miguel','carmen'];
 const CAB=(n,o={})=>B('cabeza','cabeza',n,{named:TODO,...o}),COLA=(n,o={})=>B('cola','cola',n,{named:['noa','teo','ioana'],...o});
 const calle=(xs,k='contenedor')=>xs.map((x,i)=>({k:i%4===3?'escombros':k,x,y:.6}));
 const obra=(...xs)=>xs.map(x=>({k:'obra',x,y:.6})),cubos=(...xs)=>xs.map(x=>({k:'contenedor',x,y:.6})),pales=(...xs)=>xs.map(x=>({k:'pales',x,y:.6})),papeleras=(...xs)=>xs.map(x=>({k:'papelera',x,y:.6}));
-const M=(id,name,foco,o)=>({id,name,kicker:'El primer día',foco,auto:true,length:230,start:58,cordon:0,objects:[...calle([64,84,104,124]),...cubos(134,158,176,190),...obra(142,143.7,145.4),...pales(76,114),...papeleras(67.5,90,130)],walls:[{x:70,w:6},{x:96,w:6},{x:122,w:6}],police:{flank:16,tail:10,reserve:12,rx:222,vans:[-5,-12],park:[216]},plaza:{x:196,to:226},peds:[20,200,34],calls:[],...o});
-export const LEVELS = {
+const M=(id,name,foco,o)=>({id,name,kicker:tr('El primer día'),foco,auto:true,length:230,start:58,cordon:0,objects:[...calle([64,84,104,124]),...cubos(134,158,176,190),...obra(142,143.7,145.4),...pales(76,114),...papeleras(67.5,90,130)],walls:[{x:70,w:6},{x:96,w:6},{x:122,w:6}],police:{flank:16,tail:10,reserve:12,rx:222,vans:[-5,-12],park:[216]},plaza:{x:196,to:226},peds:[20,200,34],calls:[],...o});
+export const LEVELS = tr({
   gatos:{id:'gatos',calma:true,tension:0,name:'Cuatro gatos',kicker:'La última vez',group:'Los de siempre',text:'Una mani a la que no vino nadie.',foco:['cabeza'],length:92,start:16,lead:'eli',at:[7,3],cierre:'mision',parar:{x:64,to:82},canto:14,oyentes:2,centro:'monica',paseo:true,lleva:{eli:['cacerola']},
     blocks:[B('cabeza','cabeza',10,{name:'los de siempre',named:[...TODO,'marcos','lola','pepa'],juntos:['eli','monica']})],
     objects:[{k:'contenedor',x:34,y:.7},...cubos(44,56)],walls:[{x:28,w:5}],cordon:0,police:{flank:1,lado:1,tail:0,reserve:0,rx:84,vans:[],park:[88]},plaza:{x:62,to:80},peds:[18,80,9],calls:[]},
@@ -55,7 +56,7 @@ export const LEVELS = {
       {id:'asesoria',seg:0,from:'Asesoría legal',title:'Pedir asistencia legal',text:'Si detienen a alguien, pasará menos horas dentro.'},
       {id:'radio',seg:1,from:'Radio San Telmo',title:'Conectar con la radio',text:'Todo lo que se cante en la calle se oirá en las casas.'}
     ]}
-};
+});
 const reforzados=new Map();
 export const bloquesDe=(id,n=0)=>{
   const l=LEVELS[id].blocks;if(!n)return l;const k=id+n;if(reforzados.get(k)?.de!==l){const i=l.findIndex(b=>b.refuerza),j=i<0?l.findLastIndex(b=>!b.off&&!b.wait):i;reforzados.set(k,{de:l,blocks:l.map((b,q)=>q===j?{...b,n:b.n+n}:b)});}
@@ -65,10 +66,10 @@ export const personasDe=id=>LEVELS[id].blocks.reduce((n,b)=>n+(b.off||b.wait?0:b
 export const ORDEN=['gatos','vispera','papel','compas','cordon'];
 export const APARTE=['leccion','corro','cuidar','directo','tapadas','desalojo','grande'];
 export const GRAFFITI = [
-  {id:'tinta',lines:['LA TINTA','NO SE BORRA'],color:'#1f4f52'},
-  {id:'oye',lines:['SE NOS','OYE'],color:'#b7392f'},
-  {id:'barrio',lines:['BARRIO','EN PIE'],color:'#2d5b80'},
-  {id:'vuelta',lines:['VOLVEREMOS','A IMPRIMIR'],color:'#59405f'},
-  {id:'casa',lines:['ESTA ES','MI CASA'],color:'#5d7045'}
+  {id:'tinta',lines:[tr('LA TINTA'),tr('NO SE BORRA')],color:'#1f4f52'},
+  {id:'oye',lines:[tr('SE NOS'),tr('OYE')],color:'#b7392f'},
+  {id:'barrio',lines:[tr('BARRIO'),tr('EN PIE')],color:'#2d5b80'},
+  {id:'vuelta',lines:[tr('VOLVEREMOS'),tr('A IMPRIMIR')],color:'#59405f'},
+  {id:'casa',lines:[tr('ESTA ES'),tr('MI CASA')],color:'#5d7045'}
 ];
-export const SIGNS = ['SE NOS OYE','EN LA CALLE','BARRIO','NO SE CIERRA','LA TINTA MANDA','AQUÍ VIVO','NI UN PISO MÁS','¿Y MI CASA?'];
+export const SIGNS = [tr('SE NOS OYE'),tr('EN LA CALLE'),tr('BARRIO'),tr('NO SE CIERRA'),tr('LA TINTA MANDA'),tr('AQUÍ VIVO'),tr('NI UN PISO MÁS'),tr('¿Y MI CASA?')];
