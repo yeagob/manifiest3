@@ -2,7 +2,7 @@
 titulo: Pilares
 resumen: Qué es Manifiest, qué quiere hacer sentir y los principios que ordenan su diseño.
 estado: hecho
-actualizado: 2026-12-22
+actualizado: 2026-12-24
 codigo: []
 skills: []
 ---
@@ -15,6 +15,7 @@ Estás en: [Documentación de Manifiest](../INDICE.md) › [Visión](INDICE.md)
 **Contenido**
 
 - [Qué quiere hacer sentir](#qué-quiere-hacer-sentir)
+- [Paridad](#paridad)
 - [Cómo se maneja](#cómo-se-maneja)
 - [Cómo crece](#cómo-crece)
 - [Jugar con más gente](#jugar-con-más-gente)
@@ -32,6 +33,14 @@ Manifiest recrea el primer videojuego que hizo Santiago, hace unos quince años.
 - **Que se va con gente.** Lo raro es marchar en soledad. Una persona mueve a su grupo, y a veces, gritando, a toda la mani.
 - **Que cada zona es distinta.** La cabeza, el cuerpo y la cola suenan, se mueven y se manejan de otra manera.
 - **Que bailar también es luchar.** Quien se atreve a bailar sube su energía.
+
+## Paridad
+
+Es un principio esencial: al menos la mitad de la gente que se ve, que habla y que decide son mujeres. Se cumple en tres sitios:
+
+- **En quién está.** En «Cuatro gatos» son cinco de diez, y en «La víspera», seis de once personas. Lo comprueba `tests/paridad.test.js`.
+- **En quién habla.** En las asambleas, las mujeres dicen al menos la mitad de los turnos y proponen, no solo acompañan. Cada una habla desde su oficio y su vida.
+- **En cómo se ven.** Se reconocen a primera vista, y hay también gente de aspecto andrógino. Las reglas están en [Cabezas](../arte/personajes/cabezas.md#caras-femeninas-y-andróginas).
 
 ## Cómo se maneja
 
