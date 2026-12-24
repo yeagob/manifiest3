@@ -2,7 +2,7 @@
 titulo: Decisiones
 resumen: Lo que Santiago ha pedido, elegido o descartado, con su fecha. Se lee antes de cambiar diseño.
 estado: hecho
-actualizado: 2026-12-23
+actualizado: 2026-12-24
 codigo: []
 skills: []
 ---
@@ -48,6 +48,7 @@ Lo más reciente va arriba, agrupado por día. Cada fila dice qué se decidió y
 
 | Decisión | Afecta a |
 |---|---|
+| La imprenta se queda como primera campaña. Las siguientes tratan de causas mayores: los desahucios, el precio de la vida y la especulación inmobiliaria. El 24 de diciembre elige preparar primero «El bloque de doña Pura», sobre los desahucios | [El bloque de doña Pura](../historia/misiones/el-bloque-de-dona-pura.md), [Capítulos](../historia/capitulos.md) |
 | Quien entra tiene que saber jugar sin explicaciones: el juego enseña jugando, también en el tutorial, y en «El desalojo» queda claro si se avanza o no | [Aprender a jugar](../interfaz/aprender-a-jugar.md) |
 | Los objetos de la calle se pinchan en la vista lateral y en primera persona se ven todos. Pinchar en uno del inventario lo usa, en vez de abrir la ficha. Se puede pintar, pegar carteles y quemar en más sitios | [Cosas de la calle](../interfaz/cosas-de-la-calle.md) |
 | La policía mantiene una línea y carga toda junta, a porrazos, para dispersar. Antes de que se autorice la carga solo detiene a quien ha visto cometer un delito, sobre todo si se queda rezagado; después, a cualquiera. Cada detención se avisa con el nombre, y toda la mani grita y abuchea. Delante de los fotógrafos se suaviza, salvo en una carga | [Táctica policial](../policia/tactica.md) |
@@ -175,12 +176,11 @@ Santiago jugó la primera mani y probó el editor. En la mani encontró problema
 
 | Decisión | Afecta a |
 |---|---|
-| Entre los comercios hay bancos y multinacionales, como la de la pera mordida. Son objetivos, y quien juega decide contra cuáles ejercer violencia | [Locales](../mundo/locales.md) |
+| Entre los comercios hay bancos y multinacionales, como la de la pera mordida. Son objetivos, y quien juega decide contra cuáles ejercer violencia | [Locales](../mundo/locales.md), [Acciones](../acciones/INDICE.md) |
 | Repartir panfletos, pegar carteles, hacer pintadas, hablar a la gente para que se una, parar el tráfico y pedir que piten, cacerolada, teatro, capoeira y quemar cosas | [Acciones](../acciones/INDICE.md) |
 | Quien baila o se atreve a bailar sube su energía. Los bailarines son clave | [Acciones](../acciones/INDICE.md), [Personas](../personas/INDICE.md) |
 | El periodista se puede manejar y hace fotos | [Personas](../personas/INDICE.md) |
 | Hay personas que comunican en redes. Los influencers son clave, y el móvil es importante | [Personas](../personas/INDICE.md) |
-| Entre los comercios hay bancos y multinacionales, como una con una pera mordida en el logotipo. Se puede ejercer violencia contra los locales; quien juega decide contra cuáles, y son objetivos | [Acciones](../acciones/INDICE.md), [Mundo](../mundo/INDICE.md) |
 
 ### Pancarta, prensa y mapa
 
