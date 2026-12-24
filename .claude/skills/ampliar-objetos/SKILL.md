@@ -13,7 +13,7 @@ Lee antes `manifest3/docs/acciones/inventario/objetos.md` y, si cambias quién l
 2. Añade su línea a `OBJETOS`, en `src/objetos.js`: id sin tildes, nombre, `personal` o `reparto`, una frase y los usos, si se gasta.
 3. Si es peligroso, añádelo a `PELIGROSOS` y al `nunca` de los tipos que lo rechazarían.
 4. Dale una acción en `ACC_OBJETOS`, en `src/inventario.js`: `id`, `name`, `hint`, `who`, `can`, `pose`, `dur` y `done`. Si se gasta, `done` llama a `gastar`. `pose` tiene que existir en el dibujo.
-5. Di qué hace al pincharlo: su línea en `USOS`, en `src/usos.js`, con las acciones, `ids`, y, si se usa sobre algo, dónde, `en`, y la frase para elegir, `que`. Sin ella, pincharlo abre la ficha.
+5. Di qué hace al pincharlo: su línea en `USOS`, en `src/usos.js`, con las acciones, `ids`, y, si se usa sobre algo, dónde, `en`, y la frase para elegir, `que`. Si se lanza, `lanza: true`, y se apunta con `src/lanzamiento.js`. Sin ella, pincharlo abre la ficha.
 6. Ponlo en `posibles` o `siempre` de quien lo lleve.
 7. Pide su dibujo, `obj.<id>`, a quien lleve `src/atlas.js`.
 
