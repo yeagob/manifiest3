@@ -35,6 +35,7 @@ Se selecciona y se maneja a una sola persona. Todo lo que hace el ratón se pued
 | Interactuar con alguien | Tocarle y elegir «Interactuar» | Clic y «Interactuar» |
 | Hacer algo con una [cosa de la calle](cosas-de-la-calle.md) | Tocarla, o tocar su marca, y elegir | Igual, con clic |
 | [Usar](cosas-de-la-calle.md#usar-lo-que-se-lleva) lo que se lleva | Tocar el objeto en la tarjeta y, si hace falta, elegir dónde | Igual, con clic |
+| [Lanzar](cosas-de-la-calle.md#lanzar-apuntando) una piedra o una botella | Tocarla en la tarjeta, arrastrar para apuntar y «Lanzar» | Clic en ella, mover para apuntar y clic |
 | Mirar en [primera persona](primera-persona.md) | El botón «Primera persona», o tocar a quien se maneja | Igual |
 | [Fijar](pantalla.md#órdenes-a-mano) un botón de abajo | Dejarlo apretado | Su chincheta |
 | Mirar otra parte de la calle | Arrastrar | Arrastrar |

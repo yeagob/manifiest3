@@ -25,8 +25,7 @@ Estás en: [Documentación de Manifiest](../INDICE.md) › [Visión](INDICE.md)
   - [Pancarta, prensa y mapa](#pancarta-prensa-y-mapa)
   - [Personas, inventario y DNI](#personas-inventario-y-dni)
   - [Progresión](#progresión)
-  - [Arte](#arte)
-  - [Multijugador, editor, técnica y forma de trabajar](#multijugador-editor-técnica-y-forma-de-trabajar)
+  - [Arte, multijugador, editor, técnica y forma de trabajar](#arte-multijugador-editor-técnica-y-forma-de-trabajar)
 - [Relacionado](#relacionado)
 
 <!-- navegacion:fin -->
@@ -53,7 +52,7 @@ Lo más reciente va arriba, agrupado por día. Cada fila dice qué se decidió y
 | Decisión | Afecta a |
 |---|---|
 | Quien entra tiene que saber jugar sin explicaciones: el juego enseña jugando, también en el tutorial, y en «El desalojo» queda claro si se avanza o no | [Aprender a jugar](../interfaz/aprender-a-jugar.md) |
-| Los objetos de la calle se pinchan en la vista lateral y en primera persona se ven todos. Pinchar en uno del inventario lo usa, en vez de abrir la ficha. Se puede pintar, pegar carteles y quemar en más sitios | [Cosas de la calle](../interfaz/cosas-de-la-calle.md) |
+| Los objetos de la calle se pinchan en la vista lateral y en primera persona se ven todos. Pinchar en uno del inventario lo usa, en vez de abrir la ficha. Se puede pintar, pegar carteles y quemar en más sitios. Desde el 24 de diciembre, un muro libre se puede usar siempre, de los montones se cogen piedras y lanzar es apuntar: se ve la trayectoria y dónde caerá, también contra locales y cristales | [Cosas de la calle](../interfaz/cosas-de-la-calle.md) |
 | La policía mantiene una línea y carga toda junta, a porrazos, para dispersar. Antes de que se autorice la carga solo detiene a quien ha visto cometer un delito, sobre todo si se queda rezagado; después, a cualquiera. Cada detención se avisa con el nombre, y toda la mani grita y abuchea. Delante de los fotógrafos se suaviza, salvo en una carga | [Táctica policial](../policia/tactica.md) |
 | Las cámaras registran quién empieza. Si carga primero la policía, la prensa se pone del lado de los manifestantes; si antes registra incidentes, del lado de la policía | [Quién empezó](../historia/quien-empezo.md) |
 | Eli se tiene que reconocer como una chica. No puede parecer que lleva barba | [Cabezas](../arte/personajes/cabezas.md#eli) |
@@ -236,13 +235,9 @@ Santiago jugó la primera mani y probó el editor. En la mani encontró problema
 | La manifestación del 11N en Santa Maria de Palautordera será una de las primeras misiones. Santiago dará la ruta y los detalles | [11N en Santa Maria de Palautordera](../historia/misiones/once-n-palautordera.md) |
 | Hay que replantear toda la progresión. Ahora toca reducir y hacer una progresión pequeña que permita entender cómo funciona el juego y mejorar los sistemas | [Misiones](../historia/misiones/INDICE.md) |
 
-### Arte
+### Arte, multijugador, editor, técnica y forma de trabajar
 
-Están en [Decisiones de arte](decisiones-de-arte.md).
-
-### Multijugador, editor, técnica y forma de trabajar
-
-Están en [Decisiones técnicas](decisiones-tecnicas.md).
+Están en [Decisiones de arte](decisiones-de-arte.md) y en [Decisiones técnicas](decisiones-tecnicas.md).
 
 ## Relacionado
 
