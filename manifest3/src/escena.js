@@ -51,6 +51,7 @@ export function crearEscena(cv,{calidad=elegirCalidad()}={}){
     q.sc=y=>.5+.5*y/6;q.sy=y=>hor+g*y/6;q.sx=(x,y)=>w/2+(x-cx)*ppm*(.5+.5*y/6);
     q.ancho=w/ppm/.78;q.a=cx-w/2/(ppm*.475);q.b=cx+w/2/(ppm*.475);return q;
   }
+  const deDron=g=>g.dron?{id:'dron',x:g.x,y:g.y}:null;
   let eX=0,eY=0,eK=1,eA=1,plano=-1;
   const emit=(p,a,b,c,d,e,f,t)=>G.pieza(p,(a*eC-b*eS)*eK,(a*eS+b*eC)*eK,(c*eC-d*eS)*eK,(c*eS+d*eC)*eK,eX+(e*eC-f*eS)*eK,eY+(e*eS+f*eC)*eK,plano<0?t:plano,eA,plano>=0);
   const pon=(p,x,y,kx,ky=kx,t=BLANCO,al=1,r=0)=>{if(!r){G.pieza(p,kx,0,0,ky,x,y,t,al,false);return;}const c=Math.cos(r),s=Math.sin(r);G.pieza(p,c*kx,s*kx,-s*ky,c*ky,x,y,t,al,false);};
@@ -223,7 +224,7 @@ export function crearEscena(cv,{calidad=elegirCalidad()}={}){
     calle.actualizar(s);const p=get(s,v.yo||s.ctrl),L=LEVELS[s.level];
     let cola=0;for(const b of s.blocks)if(b.on)cola=Math.min(cola,b.x-b.len);limites.min=cola-4;limites.max=L.length+1;
     const zq=clamp(v.zoom||1,zMin(W,H),1.35);const as=v.asoma||0;cam.z+=(zq-cam.z)*Math.min(1,(dt||0)*7);if(primera)cam.z=zq;if(as>0)cam.z=zq+(ENCIMA-zq)*as;
-    const g=v.giro,quien=g?(get(s,g.id)||p):null,ancho=W/(baseDe(W,H)*cam.z)/.78,meta=quien?quien.x:v.mira!==null&&v.mira!==undefined?v.mira:p?p.x+(v.sesgo??(p.dir*.7+.9)*Math.min(1,ancho/12))*(1-as):cam.x,obj=quien?meta:clamp(meta,limites.min+ancho*.2,limites.max-ancho*.32),clave=quien&&!g.ojos?quien.id+(g.selfie?'!':''):'';if(clave!==girando){girando=clave;if(!primera&&nivel===s.level){abrir(obj);salto.fase='carga';salto.f=1;}}
+    const g=v.giro,quien=g?deDron(g)||get(s,g.id)||p:null,ancho=W/(baseDe(W,H)*cam.z)/.78,meta=quien?quien.x:v.mira!==null&&v.mira!==undefined?v.mira:p?p.x+(v.sesgo??(p.dir*.7+.9)*Math.min(1,ancho/12))*(1-as):cam.x,obj=quien?meta:clamp(meta,limites.min+ancho*.2,limites.max-ancho*.32),clave=quien&&!g.ojos?quien.id+(g.selfie?'!':'')+(g.toma||''):'';if(clave!==girando){girando=clave;if(!primera&&nivel===s.level){abrir(obj);salto.fase='carga';salto.f=1;}}
     if(nivel!==s.level||primera){nivel=s.level;cam.x=obj;abrir(obj);salto.fase='carga';salto.f=1;primera=false;}
     const dx=(salto?0:obj-cam.x);if(Math.abs(dx)>Math.max(SALTO,ancho*1.2))abrir(obj);
     if(!salto){const m=PRISA/Math.sqrt(Math.max(.35,cam.z))*(dt||0);const q=clamp(dx*Math.min(1,(dt||0)*4.5),-m,m);cam.x+=q;if(Math.abs(q)>.002)dir=Math.sign(q);}
@@ -242,7 +243,7 @@ export function crearEscena(cv,{calidad=elegirCalidad()}={}){
   }
   function fotograma({ancho=1200,alto=800,x=cam.x,zoom=1,limpio=true,giro:g=null}={}){
     const c=canvas(ancho,alto);if(!listo||perdido||!ult)return c;const {s,v,t}=ult,w=Math.min(ancho,2048,G.max),h=Math.min(alto,2048,G.max),d=w/(cv.clientWidth||w),V=vista(w,h,Math.max(.5,d),x,Math.max(zoom,zMin(w,h)),0);
-    const u=g&&(get(s,g.id)||get(s,s.ctrl)),[a,b]=u?giro.rango(u):[V.a,V.b];for(let i=0;i<14&&calle.preparar(s,a,b,0,60);i++);foto=true;const im=G.aparte(w,h,()=>u?giro.pinta(s,g,t,w,h,Math.max(1,w/1200)):pintar(s,v,t,V,limpio));foto=false;G.gl.viewport(0,0,W,H);
+    const u=g&&(deDron(g)||get(s,g.id)||get(s,s.ctrl)),[a,b]=u?giro.rango(u):[V.a,V.b];for(let i=0;i<14&&calle.preparar(s,a,b,0,60);i++);foto=true;const im=G.aparte(w,h,()=>u?giro.pinta(s,g,t,w,h,Math.max(1,w/1200)):pintar(s,v,t,V,limpio));foto=false;G.gl.viewport(0,0,W,H);
     if(w===ancho&&h===alto)c.getContext('2d').putImageData(im,0,0);else {const q=canvas(w,h);q.getContext('2d').putImageData(im,0,0);c.getContext('2d').drawImage(q,0,0,ancho,alto);}return c;
   }
   const mundo=(X,Y)=>{const y=clamp((Y*D-P.hor)/P.G*6,.7,5.5);return {x:P.cx+(X*D-W/2)/(P.ppm*P.sc(y)),y,suelo:Y*D>P.hor-8*D};};

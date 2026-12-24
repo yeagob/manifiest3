@@ -18,7 +18,7 @@ export async function bundle(entry='main.js'){
   return out.join('\n');
 }
 if(process.argv[1]===fileURLToPath(import.meta.url)){
-  const [shell,css,js]=await Promise.all([read('index.html'),Promise.all(['style.css','prensa.css','ojos.css','documento.css','editor.css','sala.css','dialogo.css','asamblea.css'].map(f=>read(f).catch(()=>''))).then(l=>l.join('\n')),bundle()]);
+  const [shell,css,js]=await Promise.all([read('index.html'),Promise.all(['style.css','prensa.css','ojos.css','documento.css','editor.css','sala.css','dialogo.css','asamblea.css','dron.css'].map(f=>read(f).catch(()=>''))).then(l=>l.join('\n')),bundle()]);
   const html=shell.replace('/*STYLE*/',()=>css).replace('/*BUNDLE*/',()=>'"use strict";(()=>{'+js.replace(/<\/script/gi,'<\\/script')+'})();');
   await fs.writeFile(join(base,process.argv[2]||'Jugar.html'),html);
   console.log((process.argv[2]||'Jugar.html')+' · '+Buffer.byteLength(html)+' bytes');
