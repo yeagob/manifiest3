@@ -30,7 +30,7 @@ test('un cartel y una pintada caben en un contenedor y van con él',()=>{
 test('con el espray también se pinta el suelo',()=>{
   const {s,p}=nueva('papel','manuel');p.items=['spray'];p.cant={};const q={k:'calzada',o:{x:p.x+3,y:4}};va(s,p,q,'pintada');const m=s.marks.at(-1);assert.equal(m.k,'suelo');assert(Math.abs(m.x-q.o.x)<.1);assert.equal(evaluar(s,p,q,'pintada').si,false);
 });
-test('sin poder hacer nada con ella, una pared es solo una pared',()=>{const {s,p}=nueva('papel','manuel');p.items=[];assert(!sirve(s,{k:'fachada',o:{x:p.x,y:0}}));p.items=['cartel'];assert(sirve(s,{k:'fachada',o:{x:p.x,y:0}}));});
+test('sin poder hacer nada con ella, una pared es solo una pared',()=>{const {s,p}=nueva('papel','manuel');p.items=[];for(const q of s.people)if(q!==p)q.items=[];assert(!sirve(s,{k:'fachada',o:{x:p.x,y:0}}));p.items=['cartel'];assert(sirve(s,{k:'fachada',o:{x:p.x,y:0}}));});
 test('de una clave se vuelve siempre a la misma cosa',()=>{
   const {s}=nueva('desalojo','eli');s.suelo.push({k:'palo',n:1,x:50,y:3});for(const [k,l] of [['objeto',s.objects],['suelto',s.suelo],['local',s.locales],['agente',s.cops]])for(const o of l)assert.equal(cosaDe(s,clave(s,{k,o})).o,o,k);
 });
@@ -46,6 +46,22 @@ test('las pintadas del suelo y los carteles de un contenedor los encuentra quien
 test('en las primeras manis se abre todo lo que se lleva y los contenedores responden',()=>{
   for(const l of ['gatos','vispera']){
     const s=newGame(l,null,5);s.ev=null;s.stage=0;for(const id of [s.ctrl,'monica'])for(const k of get(s,id).items)assert(['dni','movil'].includes(k)||puedeUsar(s,k,get(s,id)),l+' '+id+' '+k);
-    const q=cosa(s,'contenedor');assert(sirve(s,q));assert.match(opciones(s,q).sub,/tranquila/);assert.equal(cosasCerca(s).length,0);
+    const q=cosa(s,'contenedor');assert(sirve(s,q));assert.match(opciones(s,q).sub,/tranquila/);assert(cosasCerca(s).every(w=>w.q.k==='muro'));
+  }
+});
+test('un muro libre se pinta y se empapela sin llevar nada encima',()=>{
+  for(const [l,id] of [['vispera','mural'],['compas','pintada'],['cordon','cartel'],['desalojo','mural']]){
+    const {s,p}=nueva(l),q={k:'muro',o:s.walls[0]};for(const r of s.people)r.items=r.items.filter(k=>!['spray','cartel'].includes(k));
+    const o=opciones(s,q);assert(o.ops.some(w=>w.id==='mural'&&!w.con),l);assert(o.ops.some(w=>w.id==='cartel'&&!w.con),l);assert(sirve(s,q));va(s,p,q,id);
+    if(id==='mural'){assert(q.o.art>=0);assert(!evaluar(s,p,q,'cartel').si);}else assert.equal(s.marks.at(-1).k,id);
+  }
+});
+test('el material del muro es para quien manejas',()=>{
+  const {s,p}=nueva('vispera'),q={k:'muro',o:s.walls[0]};p.items=[];assert(evaluar(s,p,q,'mural').si);assert(!evaluar(s,{...p,id:'otra'},q,'mural').si);assert(!evaluar(s,{...p,id:'otra'},q,'cartel').si);
+});
+test('cualquier adulto que manejes coge piedras de un montón',()=>{
+  for(const l of ['desalojo','compas','cordon']){
+    const {s,p}=nueva(l),q=cosa(s,'escombros');if(!q.o)continue;for(const r of s.people)if(r!==p)r.x=-99;p.items=[];p.cant={};p.activism=20;p.kid=false;const d=destino(s,q,p);p.x=d.x;p.y=d.y;
+    assert(opciones(s,q).ops.some(o=>o.id==='coger'),l);for(let i=0;i<4;i++)assert(ordenar(s,'coger'));assert(!ordenar(s,'coger'));assert.match(opciones(s,q).sub,/más piedras/);
   }
 });
