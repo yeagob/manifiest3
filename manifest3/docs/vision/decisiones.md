@@ -41,6 +41,7 @@ Lo más reciente va arriba, agrupado por día. Cada fila dice qué se decidió y
 
 | Decisión | Afecta a |
 |---|---|
+| El tráiler se queda como está, porque es emotivo, y solo cambian Eli y los edificios. Quizás más adelante lleve algún momento en primera persona, como empujar un contenedor, y otro con el periódico | [Tráiler](../produccion/trailer.md) |
 | Tiene que haber más paridad: más caras y pelos que parezcan femeninos o andróginos | [Cabezas](../arte/personajes/cabezas.md#caras-femeninas-y-andróginas) |
 | Cada persona tiene al menos cuatro caras, normal, cantando, contenta y asustada, y sus ojos tienen alguna variante además del parpadeo. Las caras no pueden verse fijas, sobre todo en la asamblea | [Cabezas](../arte/personajes/cabezas.md#las-expresiones), [Asambleas](../historia/asambleas.md) |
 
@@ -54,10 +55,7 @@ Lo más reciente va arriba, agrupado por día. Cada fila dice qué se decidió y
 | Los objetos de la calle se pinchan en la vista lateral y en primera persona se ven todos. Pinchar en uno del inventario lo usa, en vez de abrir la ficha. Se puede pintar, pegar carteles y quemar en más sitios | [Cosas de la calle](../interfaz/cosas-de-la-calle.md) |
 | La policía mantiene una línea y carga toda junta, a porrazos, para dispersar. Antes de que se autorice la carga solo detiene a quien ha visto cometer un delito, sobre todo si se queda rezagado; después, a cualquiera. Cada detención se avisa con el nombre, y toda la mani grita y abuchea. Delante de los fotógrafos se suaviza, salvo en una carga | [Táctica policial](../policia/tactica.md) |
 | Las cámaras registran quién empieza. Si carga primero la policía, la prensa se pone del lado de los manifestantes; si antes registra incidentes, del lado de la policía | [Quién empezó](../historia/quien-empezo.md) |
-| Eli se tiene que reconocer como una chica. No puede parecer que lleva barba | [Cabezas](../arte/personajes/cabezas.md#eli) |
-| Ninguna facción lleva coronas. No se entendía quiénes eran | [Personajes](../arte/personajes/INDICE.md) |
 | A los niños se les tiene que ver: van siempre en primera fila, la de más abajo, y se distinguen por un globo o, a veces, por un molinillo en alto | [Tipos de personaje](../arte/personajes/tipos.md#familias-juguetes-y-niños-a-hombros) |
-| Las familias llevan juguetes o algo infantil, como un molinillo de papel o un osito de peluche, y hay padres y madres con una criatura a hombros | [Tipos de personaje](../arte/personajes/tipos.md#familias-juguetes-y-niños-a-hombros) |
 | Hay una misión para probar cómo se viven los disturbios, «El desalojo»: la policía viene a cerrar la imprenta y el disturbio llega seguro. Se puede aguantar el cordón, ir contra el banco que se queda con el local o sacar a quien tiene miedo, y el final cuenta si la imprenta resiste, cuánta gente vuelve a casa y qué dice la portada | [El desalojo](../historia/misiones/el-desalojo.md) |
 | Hay contenedores durante el recorrido. En un momento dado se sacan de ellos palos y objetos arrojadizos, y se pueden quemar y empujar para hacer barricadas. En algunas zonas hay vallas de obra que también sirven para hacer barricadas | [Contenedores y vallas de obra](../mundo/mobiliario.md) |
 | Las macetas y la decoración de la calle ante los grandes edificios se moverán entre varias personas para lo mismo. Queda para una iteración posterior | [Contenedores y vallas de obra](../mundo/mobiliario.md) |

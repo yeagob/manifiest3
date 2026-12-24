@@ -36,6 +36,9 @@ Lo que Santiago ha decidido después sobre el arte está en [Decisiones](decisio
 | Las cabezas se generan de forma procedural, muy variadas y lo más optimizadas posible, salvo las tapadas | [Personajes](../arte/personajes/INDICE.md) |
 | Las maestras y los maestros tienen facción propia, como reconocimiento a quienes más se han manifestado en el último año | [Maestras y maestros](../manifestacion/maestros.md) |
 | Los personajes se mueven como recortes al estilo de South Park: a saltitos, torpes y bruscos, sin interpolaciones ni grandes animaciones. Cada persona camina con su cadencia y al correr va más rápido | [Arte](../arte/INDICE.md), [Técnica](../tecnica/INDICE.md) |
+| Eli se tiene que reconocer como una chica. No puede parecer que lleva barba. 23 de diciembre de 2026 | [Cabezas](../arte/personajes/cabezas.md#eli) |
+| Ninguna facción lleva coronas. No se entendía quiénes eran. 23 de diciembre de 2026 | [Personajes](../arte/personajes/INDICE.md) |
+| Las familias llevan juguetes o algo infantil, como un molinillo de papel o un osito de peluche, y hay padres y madres con una criatura a hombros. 23 de diciembre de 2026 | [Tipos de personaje](../arte/personajes/tipos.md#familias-juguetes-y-niños-a-hombros) |
 
 ## Relacionado
 

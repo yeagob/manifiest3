@@ -20,6 +20,7 @@ export async function construir(){
   t=cambia(t,'const ALCANCE=30;','const ALCANCE=window.TOMA?.lejos||30;');
   t=cambia(t,'if(limpio)return;if(LEVELS[s.level].salida)','if(limpio){if(window.TOMA?.cantos)consignas(s,V,t,v);return;}if(LEVELS[s.level].salida)');
   t=cambia(t,'escena.dibujar(s,v,reloj,dt);hacer(','if(!window.TOMA?.ciego)escena.dibujar(s,v,reloj,dt);hacer(');
+  t=cambia(t,"est.gesto=saltitos.gesto(j,b?'habla':a,t,b&&a!=='habla'?a:'');","est.gesto=window.TOMA?.cara?.[p.id]??saltitos.gesto(j,b?'habla':a,t,b&&a!=='habla'?a:'');");
   t=cambia(t,'function abrirAsamblea({','window.__as=(...a)=>abrirAsamblea(...a);\nfunction abrirAsamblea({');
   await fs.writeFile(f,t);return 'prueba-trailer.html';
 }

@@ -2,7 +2,7 @@
 titulo: Tráiler
 resumen: El tráiler de Manifiest, qué cuenta segundo a segundo, cómo se graba del juego, se monta y se mezcla, y cómo rehacerlo.
 estado: en-curso
-actualizado: 2026-12-23
+actualizado: 2026-12-24
 codigo: [trailer/guion.mjs, trailer/tomas.mjs, trailer/montaje.js, trailer/mezcla.py, trailer/gemini.mjs]
 skills: []
 ---
@@ -22,7 +22,7 @@ Estás en: [Documentación de Manifiest](../INDICE.md) › [Producción](INDICE.
 
 <!-- navegacion:fin -->
 
-Dura 1 minuto y 52 segundos, en horizontal, a 1080p y 60 cuadros por segundo. Todas las imágenes salen del juego. Lo narra Mónica, en español. Falta el visto bueno de Santiago y no está publicado en ningún sitio.
+Dura 1 minuto y 52 segundos, en horizontal, a 1080p y 60 cuadros por segundo. Todas las imágenes salen del juego. Lo narra Mónica, en español. La primera versión le gustó a Santiago. La segunda, del 24 de diciembre, es igual pero con la Eli y los edificios nuevos. No está publicado en ningún sitio.
 
 ## Qué cuenta
 
@@ -43,7 +43,7 @@ El primer plano de los diez y el de los diez mil empiezan igual a propósito: la
 
 `construir.mjs` compila el juego aparte, en `prueba-trailer.html`, con más resolución y con la cámara libre. No toca `Jugar.html` ni `src`. `camara.mjs` lo abre con un reloj propio que avanza cuadro a cuadro, así que la imagen no pierde fluidez aunque cada cuadro tarde. `tomas.mjs` describe cada plano: la misión, cómo se prepara la calle y por dónde va la cámara.
 
-Para algunos planos se aparta gente, policía o contenedores que tapaban la cámara, y el incendio del banco se provoca. No se dibuja nada que el juego no tenga. Los retoques de color, los rótulos y los papeles rasgados son del montaje.
+Para algunos planos se aparta gente, policía o contenedores que tapaban la cámara, y el incendio del banco se provoca. En «Aguantar», la carga no se da por terminada mientras dura el plano. `TOMA.cara` fija la expresión de una persona: Eli sale asustada cuando está sola, porque su cara de siempre sonríe, y Mónica también al poner a salvo a la gente. No se dibuja nada que el juego no tenga. Los retoques de color, los rótulos y los papeles rasgados son del montaje.
 
 ## Música, voz y sonido
 
@@ -62,9 +62,11 @@ Desde `manifest3`, con una carpeta de trabajo fuera del repositorio:
     python trailer/mezcla.py <trabajo>/son <trabajo>/mezcla.wav
     node trailer/montar.mjs video <trabajo>/cuadros <trabajo>/parte.mp4 0 112.2 60
 
-Los cuadros ocupan unos 5 GB. `rodar.mjs pose` guarda tres imágenes por plano para revisar el encuadre y `montar.mjs fotos` saca los segundos que se le pidan ya montados. Las dos órdenes largas se pueden repartir en varios procesos, dando a cada uno unos planos o un tramo.
+Los cuadros ocupan unos 7,5 GB y se graban en unos 10 minutos con cuatro procesos. `rodar.mjs pose` guarda tres imágenes por plano para revisar el encuadre y `montar.mjs fotos` saca los segundos que se le pidan ya montados. Las dos órdenes largas se pueden repartir en varios procesos, dando a cada uno unos planos o un tramo.
 
-La variable `ORIGEN` permite grabar desde otra copia del juego. Esta versión se grabó desde la rama de la issue 58, donde las familias llevan juguetes en vez de coronas.
+La variable `ORIGEN` permite grabar desde otra copia del juego. La segunda versión se grabó desde `develop` del 24 de diciembre.
+
+Si cambia el ritmo de una misión, hay que revisar los segundos de `dir.corre` de sus planos: al cambiar la policía, los de «El desalojo» se quedaron sin agentes delante.
 
 ## Relacionado
 
