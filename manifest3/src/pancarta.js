@@ -1,4 +1,5 @@
 import {block,get,lead,lemaOf} from './nucleo.js';
+import {tr} from './idioma.js';
 const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
 export const enCabeza=s=>{const a=lead(s),b=block(s,'cabeza');return !!a&&!!b&&a.b==='cabeza'&&Math.abs(a.x-(b.x-2))<14;};
 export const ALCANCE_PALO=.53;

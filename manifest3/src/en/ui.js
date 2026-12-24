@@ -65,7 +65,7 @@ export const EN={
   'Tocar una cara en tu tarjeta':'Tap a face on your card',
   'Pasar a manejar a esa persona':'Play as that person',
   'Clic en alguien':'Click someone',
-  'Clic en una cara de «Viene con»':'Click a face under “Here with”',
+  'Clic en una cara de «Viene con»':'Click a face under “Came with”',
   'Dos toques en alguien':'Double tap someone',
   'Manejar a esa persona, si es de tu grupo':'Play as that person, if they are in your group',
   'Tocar algo de la calle':'Tap something in the street',

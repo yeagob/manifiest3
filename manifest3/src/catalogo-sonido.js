@@ -1,15 +1,16 @@
 import {KINDS,LEMAS,COMMON} from './gente.js';
+import {tr} from './idioma.js';
 const E=(receta,vol=.5,o={})=>({receta,vol,canal:'efectos',tono:.05,espera:.06,alcance:26,...o});
 const VOZ=(modo,vol,o={})=>E(null,vol,{voz:modo,canal:'gente',tono:0,...o});
-export const CANALES={
+export const CANALES=tr({
   general:{opcion:'general',nombre:'Volumen general',nivel:.8},
   musica:{opcion:'music',nombre:'Música',nivel:.7},
   gente:{opcion:'gente',nombre:'Gente y cánticos',nivel:.8},
   efectos:{opcion:'fx',nombre:'Efectos',nivel:.8}
-};
+});
 export const EVENTOS={
   paper:E('papel',.3),
-  talk:VOZ('habla',.3,{frase:'ahora te cuento',espera:.3}),
+  talk:VOZ('habla',.3,{frase:tr('ahora te cuento'),espera:.3}),
   join:E('suma',.42,{espera:.5}),
   done:E('logro',.5,{espera:1,tono:0}),
   goal:E('aviso',.36,{espera:.5,tono:0}),
@@ -21,11 +22,11 @@ export const EVENTOS={
   foto:E('camara',.45),
   directo:E('boton',.35),
   micro:E('acople',.3),
-  clase:VOZ('habla',.4,{frase:'una maestra entre veintinueve'}),
-  teatro:VOZ('grito',.5,{frase:'¡Pasen y vean!'}),
+  clase:VOZ('habla',.4,{frase:tr('una maestra entre veintinueve')}),
+  teatro:VOZ('grito',.5,{frase:tr('¡Pasen y vean!')}),
   roda:E('berimbau',.5),
   gigantes:E('tela',.6),
-  sacar:VOZ('habla',.45,{frase:'ven conmigo, te saco de aquí'}),
+  sacar:VOZ('habla',.45,{frase:tr('ven conmigo, te saco de aquí')}),
   filas:E('silbato',.4),
   arrastrar:E('contenedor',.45,{alcance:34}),
   rebuscar:E('contenedor',.3),
@@ -43,20 +44,20 @@ export const EVENTOS={
   botiquin:E('tela',.35),
   cacerola:E('cacerola',.5),
   tambor:E('surdoAgudo',.6),
-  discurso:VOZ('megafono',.6,{frase:'compañeras, compañeros, hoy la calle es nuestra',alcance:40}),
-  poema:VOZ('habla',.5,{frase:'lo que se imprime de noche amanece en la calle'}),
+  discurso:VOZ('megafono',.6,{frase:tr('compañeras, compañeros, hoy la calle es nuestra'),alcance:40}),
+  poema:VOZ('habla',.5,{frase:tr('lo que se imprime de noche amanece en la calle')}),
   ovni:E('ovni',.3),
   musica:E('boton',.5),
   flor:E('flor',.35),
   empujar:E('golpeSeco',.6),
   alzar:E('tela',.4),
   bailar:E('palmas',.45),
-  cantar:VOZ('grito',.6,{frase:'¡A cantar!'}),
+  cantar:VOZ('grito',.6,{frase:tr('¡A cantar!')}),
   cristal:E('cristal',.7,{alcance:45}),
   impacto:E('escudo',.6,{alcance:40}),
   llamas:E('llamarada',.75,{alcance:45}),
   caida:E('caida',.65),
-  abucheo:VOZ('grito',.8,{frase:'¡Buuuu!',espera:1,alcance:45}),
+  abucheo:VOZ('grito',.8,{frase:tr('¡Buuuu!'),espera:1,alcance:45}),
   claxon:E('claxon',.3,{alcance:40})
 };
 export const CAPAS={

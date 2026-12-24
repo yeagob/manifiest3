@@ -8,7 +8,7 @@ let actual=valido(guardado())?guardado():'es';
 export const idioma=()=>actual;
 export const region=()=>IDIOMAS[actual].region;
 export function ponerIdioma(k){if(!valido(k))return false;actual=k;try{localStorage.setItem(CLAVE,JSON.stringify(k));return true;}catch{return false;}}
-export const esTexto=q=>/[A-Za-zÁÉÍÓÚÑÜáéíóúñü]{2}/.test(q)&&(/[ÁÉÍÓÚÑÜáéíóúñü¿¡«…]/.test(q)||/^[^a-z]*[A-Z]/.test(q)||/\s/.test(q));
+export const esTexto=q=>!/^<(?:path|circle|ellipse)/.test(q)&&/[A-Za-zÁÉÍÓÚÑÜáéíóúñü]{2}/.test(q)&&(/[ÁÉÍÓÚÑÜáéíóúñü¿¡«…]/.test(q)||/^[^a-z]*[A-Z]/.test(q)||/\s/.test(q));
 const poner=(q,datos)=>datos?q.replace(/\{(\w+)\}/g,(m,k)=>datos[k]??m):q;
 function recorrer(o,cambia,vistos=new Set()){
   if(!o||typeof o!=='object'||vistos.has(o))return o;vistos.add(o);
