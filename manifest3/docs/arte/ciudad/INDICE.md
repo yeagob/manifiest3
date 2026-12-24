@@ -24,7 +24,7 @@ Lo que cuesta atacar un local y las rutas, que van en [Mundo](../../mundo/INDICE
 
 | Documento | Qué encontrarás | Estado |
 |---|---|---|
-| [Edificios](edificios.md) | Los tipos de fachada, los edificios con nombre y los locales, cómo se combinan y cómo se reparten por la calle. | hecho |
+| [Edificios](edificios.md) | Los tipos de fachada, las paredes laterales, los edificios con nombre y los locales, cómo se combinan y cómo se reparten por la calle. | hecho |
 | [Papeles de la ciudad](papeles.md) | Los papeles dibujados que forman paredes, suelos y cielos, en qué se usa cada uno y por qué. | hecho |
 
 <!-- arbol:fin -->

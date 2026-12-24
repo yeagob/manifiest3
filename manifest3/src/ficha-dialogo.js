@@ -1,9 +1,9 @@
-import {foto,esc} from './ficha.js';
+import {foto,cara,esc} from './ficha.js';
 import {who} from './gente.js';
 import {NPC} from './cast.js';
-export function bocadillo({quien,dice='',acota='',yo='',nombre='',oficio=null}){
+export function bocadillo({quien,dice='',acota='',yo='',nombre='',oficio=null,gesto=''}){
   const c=NPC[quien]||who(quien)||{};
-  return '<div class="habla">'+foto(quien)+'<div class="texto"><p class="nombre"><b>'+esc(nombre||c.name||'')+'</b> '+esc(oficio??c.job??'')+'</p>'+(yo?'<p class="tuyo"><b>Tú</b> '+esc(yo)+'</p>':'')+(acota?'<p class="acota">'+esc(acota)+'</p>':'')+(dice?'<p class="dice">'+esc(dice)+'</p>':'')+'</div></div>';
+  return '<div class="habla"><img src="'+cara(quien,gesto)+'" alt=""><div class="texto"><p class="nombre"><b>'+esc(nombre||c.name||'')+'</b> '+esc(oficio??c.job??'')+'</p>'+(yo?'<p class="tuyo"><b>Tú</b> '+esc(yo)+'</p>':'')+(acota?'<p class="acota">'+esc(acota)+'</p>':'')+(dice?'<p class="dice">'+esc(dice)+'</p>':'')+'</div></div>';
 }
 export function charlaHtml(v,yo){
   return '<button class="dejar" data-a="dejar" aria-label="Dejar la conversación">×</button>'+bocadillo(v)+(v.nota?'<p class="nota">'+v.nota+'</p>':'')+

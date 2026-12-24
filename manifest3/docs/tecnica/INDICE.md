@@ -30,7 +30,7 @@ Las reglas de juego vistas por quien juega, que van en su categoría.
 | [Captura de fotos](captura-de-fotos.md) | Cómo una foto de la partida pasa a ser una imagen, dónde se guarda y qué debe entregar la escena. | hecho |
 | [Dibujo en WebGL](dibujo-webgl.md) | Cómo se pinta la calle con miles de personas, qué ofrece escena.js a los demás y cómo se carga cada zona. | en-curso |
 | [Requisitos de móvil](movil.md) | Qué tiene que cumplir todo lo que se ve para funcionar en móvil, y cómo se comprueba. | hecho |
-| [Publicar en internet](publicar-en-internet.md) | Qué cuentas hacen falta y qué pasos siguen para poner el juego en Vercel con Turso. | propuesta |
+| [Publicar en internet](publicar-en-internet.md) | Qué cuentas hacen falta y qué pasos siguen para poner el juego en Vercel con Turso. | en-curso |
 | [Reparto de módulos](reparto-de-modulos.md) | Qué archivo es de quién, qué expone la simulación, cómo se engancha cada parte y qué exige el multijugador. | en-curso |
 | [Simulación](simulacion.md) | Cómo avanza la partida con hasta diez mil personas: bloques, carga por zonas, miedo, policía, objetivos y final. | en-curso |
 

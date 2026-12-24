@@ -34,7 +34,7 @@ Las fases 1, 2 y 3 están hechas. En `Jugar.html`, con `node servidor/local.mjs`
 | 3. Unión | Entrada desde el menú, publicar desde el editor y jugar de verdad con huellas | Se juega en `Jugar.html` y lo que deja una persona lo ve la siguiente |
 | 4. Internet | Cuenta de Vercel y de la base de datos, y publicación | Dos personas en casas distintas comparten una mani |
 
-La fase 4 está preparada, con la cuenta de Vercel de Santiago, y espera a que él pida desplegar. Los pasos están en [Publicar en internet](../tecnica/publicar-en-internet.md).
+La fase 4 está hecha desde el 23 de diciembre de 2026, con el juego en Vercel y la base de datos en Turso. Los pasos están en [Publicar en internet](../tecnica/publicar-en-internet.md).
 
 ## Después
 

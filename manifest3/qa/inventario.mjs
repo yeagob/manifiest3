@@ -8,7 +8,7 @@ async function empieza(p,m){await p.open(process.env.PAGINA||'Jugar.html');await
 const PRUEBAS={
   async inventario(p,n){
     await empieza(p,'papel');await p.ev("qa.P.accion('ficha:'+qa.s.ctrl)");await sleep(500);
-    const k=await en(p,"return L().items.find(k=>!['dni','movil','camara','poema'].includes(k))");await p.press('obj:'+await p.ev('qa.s.ctrl')+'|'+k);await sleep(400);await p.shot(out+'/inventario-'+n+'.jpg');
+    const k=await en(p,"return L().items.find(k=>!['dni','movil','camara','poema'].includes(k))");await p.ev("qa.P.accion('obj:"+await p.ev('qa.s.ctrl')+'|'+k+"')");await sleep(400);await p.shot(out+'/inventario-'+n+'.jpg');
     assert.equal(await p.ev("document.querySelectorAll('#modal [data-a^=\"dar:\"]').length"),0,'sigue la lista de dar');return k;
   },
   async arrastrar(p,n){

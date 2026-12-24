@@ -21,7 +21,7 @@ Estás en: [Documentación de Manifiest](../INDICE.md) › [Producción](INDICE.
 
 <!-- navegacion:fin -->
 
-El proyecto está en [yeagob/manifiest3](https://github.com/yeagob/manifiest3), un repositorio privado de GitHub que sigue Git Flow. Las órdenes, paso a paso, están en la [skill de Git Flow](../../../.claude/skills/git-flow/SKILL.md).
+El proyecto está en [yeagob/manifiest3](https://github.com/yeagob/manifiest3), un repositorio público de GitHub que sigue Git Flow. Lo que se sube lo puede ver cualquiera. Las órdenes, paso a paso, están en la [skill de Git Flow](../../../.claude/skills/git-flow/SKILL.md).
 
 ## Ramas
 
@@ -41,7 +41,9 @@ La carpeta `D:\Projects\Manifiest 2` se queda siempre en `develop`, porque cambi
 
 ## Qué no se sube
 
-`.gitignore` deja fuera las claves de `manifest3/.env`, las partidas de este ordenador en `manifest3/datos`, lo que se genera al publicar y las compilaciones de prueba. Todo lo demás está en el repositorio, también las versiones anteriores, los vídeos de `Media Refs` y el archivo de imágenes. Ningún archivo supera los 100 MB que admite GitHub.
+Las issues y los pull requests anteriores a la 0.4.2 están en `yeagob/manifiest3-archivo`, que es privado. Por eso los números que citan los commits de entonces no coinciden con los de ahora.
+
+`.gitignore` deja fuera las claves de `manifest3/.env`, las partidas de este ordenador en `manifest3/datos`, lo que se genera al publicar, las compilaciones de prueba y `Media Refs`, con los vídeos del juego original. Esos vídeos están en YouTube: [primero](https://youtu.be/7WNl2SlQjFE) y [segundo](https://youtu.be/tfZtwnblw9Q). Todo lo demás está en el repositorio, también las versiones anteriores y el archivo de imágenes. Ningún archivo supera los 100 MB que admite GitHub.
 
 ## Relacionado
 

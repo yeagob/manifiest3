@@ -341,9 +341,10 @@ test('la base se elige por el entorno y en Vercel nunca es un archivo',async()=>
   assert.equal(s.status,200);assert.equal((await s.json()).perfil.apodo,'Ana');
 });
 test('lo que se publica es solo el juego',async()=>{
-  const d=await carpeta(),juego=join(d,'juego.html'),destino=join(d,'publico');await writeFile(juego,'<p>hola');
-  await preparar(juego,destino);await writeFile(join(destino,'viejo'),'x');await preparar(juego,destino);
-  assert.deepEqual(await readdir(destino),['index.html']);assert.equal(await readFile(join(destino,'index.html'),'utf8'),'<p>hola');
+  const d=await carpeta(),juego=join(d,'juego.html'),destino=join(d,'publico'),PAGINA='<!DOCTYPE html>\n<html lang="es"><p>hola',base={TURSO_DATABASE_URL:'x',TURSO_AUTH_TOKEN:'x'};await writeFile(juego,PAGINA);
+  await preparar(juego,destino,base);await writeFile(join(destino,'viejo'),'x');await preparar(juego,destino,base);
+  assert.deepEqual(await readdir(destino),['index.html']);assert.equal(await readFile(join(destino,'index.html'),'utf8'),PAGINA);
+  await preparar(juego,destino,{});assert.match(await readFile(join(destino,'index.html'),'utf8'),/<html lang="es" data-compania="no">/);assert.match(await readFile(join(RAIZ,'Jugar.html'),'utf8'),/<html lang="es">/);
   const v=JSON.parse(await readFile(join(RAIZ,'vercel.json'),'utf8'));assert.equal(v.outputDirectory,'publico');assert.equal(v.buildCommand,'node servidor/publicar.mjs');
 });
 test('compania.js cabe en el juego compilado',async()=>{assert.match(await bundle('compania.js'),/return \{crearCompania,publicar\};/);});

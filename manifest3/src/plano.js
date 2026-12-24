@@ -53,9 +53,9 @@ export const bandera=(x,y,k,{rotulo='',izquierda=false}={})=>{
   return '<g class="llegada"><circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="'+(6*k).toFixed(1)+'" fill="#e3b75c" stroke="#25201f" stroke-width="'+(2.4*k).toFixed(1)+'"/><rect x="'+(x-(l<0?26:2)*k).toFixed(1)+'" y="'+(y-36*k).toFixed(1)+'" width="'+(28*k).toFixed(1)+'" height="'+(22*k).toFixed(1)+'" fill="#25201f"/><path d="M'+x.toFixed(1)+' '+(y-35*k).toFixed(1)+'V'+y.toFixed(1)+'" stroke="#25201f" stroke-width="'+(3.4*k).toFixed(1)+'" stroke-linecap="round"/>'+q+
     (rotulo?'<rect x="'+rx.toFixed(1)+'" y="'+(y-36*k).toFixed(1)+'" width="'+w.toFixed(1)+'" height="'+(22*k).toFixed(1)+'" fill="#e3b75c" stroke="#25201f" stroke-width="'+(1.6*k).toFixed(1)+'"/><text x="'+(rx+w/2).toFixed(1)+'" y="'+(y-20.4*k).toFixed(1)+'" font-size="'+(13*k).toFixed(1)+'" style="text-anchor:middle;font-weight:800" fill="#25201f">'+rotulo+'</text>':'')+'</g>';
 };
-export function planoSvg(ruta,{ciudad,eleccion=[],x=0,premios={},W=320,H=180,letras=true,fin=null}={}){
+export function planoSvg(ruta,{ciudad,eleccion=[],x=0,premios={},W=320,H=180,letras=true,fin=null,fija=null}={}){
   if(!CIUDADES[ciudad]||!ruta?.every(g=>g.opts.some(o=>o.via)))return '';const inventada=ruta.some(g=>g.opts.some(o=>o.via?.inventada)),lineas=ruta.flatMap(g=>g.opts.flatMap(o=>o.via?.linea||[]));
-  const en=v=>{const g=ruta.find(g=>v<=g.to)||ruta[ruta.length-1],i=ruta.indexOf(g),o=g.opts.find(q=>q.id===eleccion[i]&&q.via)||g.opts.find(q=>q.ok&&q.via)||g.opts.find(q=>q.via);return puntoEn(o.via.linea,lim((v-g.x)/(g.to-g.x),0,1)*o.via.real);},pie=fin&&en((fin.x+fin.to)/2);
+  const en=v=>{const g=ruta.find(g=>v<=g.to)||ruta[ruta.length-1],i=ruta.indexOf(g),o=g.opts.find(q=>q.id===eleccion[i]&&q.via)||g.opts.find(q=>q.ok&&q.via)||g.opts.find(q=>q.via);return puntoEn(o.via.linea,lim((v-g.x)/(g.to-g.x),0,1)*o.via.real);},pie=fin&&!fija&&en((fin.x+fin.to)/2);
   if(pie)lineas.push([pie[0],pie[1]-marco(lineas,W,H,45).k*(letras?48:34)]);
   const {x:x0,y:y0,k}=marco(lineas,W,H,45),u=n=>+(n*k).toFixed(1);
   let base='',roja='',marcas='',cabeza=null;const metas=[];
@@ -67,7 +67,8 @@ export function planoSvg(ruta,{ciudad,eleccion=[],x=0,premios={},W=320,H=180,let
     roja+=via(l,'seguida','#b7392f',u(letras?6:4.4));if(x>=g.x||!i)cabeza=fin;
   });
   let final='';
-  if(fin){
+  if(fija){const a=en(x),b=en(fija.salida),l=[];for(let i=0;i<=8;i++)l.push(en(x+(fija.salida-x)*i/8));base='';roja=via(l,'huida','#e3b75c',u(letras?6:4.4),u(9)+' '+u(8));marcas='<circle cx="'+b[0].toFixed(1)+'" cy="'+b[1].toFixed(1)+'" r="'+u(letras?8:5)+'" fill="#e3b75c" stroke="#25201f" stroke-width="'+u(2)+'"/>';cabeza=null;final=bandera(a[0],a[1],k*(letras?1.15:.8),{rotulo:letras?'VUESTRA PUERTA':'',izquierda:a[0]>x0+W*k*.5});metas.push([a[0],a[1]-u(22),u(24)]);}
+  else if(fin){
     const tramo=[];for(let i=0;i<=8;i++)tramo.push(en(fin.x+(fin.to-fin.x)*i/8));marcas+=via(tramo,'parada','#25201f',u(letras?13:9))+via(tramo,'parada','#e3b75c',u(letras?8:5.4));
     const p=pie,ancho=(fin.rotulo.length*9.6+40)*k;metas.push([p[0],p[1]-u(22),u(24)]);final=bandera(p[0],p[1],k*(letras?1.15:.8),{rotulo:letras?fin.rotulo:'',izquierda:p[0]+(letras?ancho*1.15:u(24))>x0+W*k});
   }

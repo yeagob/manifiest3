@@ -74,5 +74,14 @@ Las decisiones de Santiago, que van en [Decisiones](../../vision/decisiones.md).
 | [El desalojo](2026-12-23-1535-el-desalojo.md) | La primera misión de disturbios: cargas ante la imprenta, banco, salida y portada, en ordenador y en móvil. | hecho |
 | [Contenedores y vallas de obra](2026-12-23-1620-contenedores-y-vallas-de-obra.md) | Capturas de rebuscar en un contenedor, empujarlo, hacer una barricada con vallas y quemarla. | hecho |
 | [Barra de cinco botones](2026-12-23-1710-barra-de-cinco-botones.md) | La barra de abajo con «Pedir», lo fijado y lo último que se ha hecho, e «Interactuar» al pinchar en alguien o en algo. | hecho |
+| [Familias sin corona](2026-12-23-1942-familias-sin-corona.md) | Se quita la corona de papel que llevaban algunas personas de las familias. | hecho |
+| [Juguetes y niños a hombros](2026-12-23-2207-juguetes-y-ninos-a-hombros.md) | Las familias llevan molinillos, ositos y globos, y algunos adultos van con una criatura a hombros. | hecho |
+| [Niños en primera fila](2026-12-23-2327-ninos-en-primera-fila.md) | Los niños de las familias van en las filas de delante, casi todos con globo, y detrás quienes llevan a una criatura a hombros. | hecho |
+| [Eli se reconoce como una chica](2026-12-23-2352-eli-se-reconoce-como-una-chica.md) | Eli deja de parecer que lleva barba: pelo largo, cara más fina y sin trama, ojos con pestañas y labios rojos. | hecho |
+| [La policía forma línea y la prensa toma partido](2026-12-24-0002-la-policia-forma-linea-y-la-prensa-toma-partido.md) | Línea de escudos, carga conjunta, aviso de detención y entradilla de la portada. | hecho |
+| [Paredes laterales de papel roto](2026-12-24-0002-paredes-laterales-de-papel-roto.md) | Las casas doblan la esquina con una pared que acaba en papel roto, y se cierran las rendijas entre fachadas. | hecho |
+| [Pinchar en las cosas de la calle](2026-12-24-0022-pinchar-en-las-cosas-de-la-calle.md) | Marcas sobre lo que se puede usar, objetos que se usan al pincharlos y cosas en primera persona. | hecho |
+| [Caras que cambian de expresión](2026-12-24-0908-caras-que-cambian-de-expresion.md) | Cada persona tiene cara normal, contenta, asustada y cantando, y otra mirada además del parpadeo. | hecho |
+| [Más caras femeninas y andróginas](2026-12-24-0908-mas-caras-femeninas-y-androginas.md) | El reparto y la multitud ganan caras finas, ojos con pestañas y peinados largos, y desaparece la trama que parecía barba. | hecho |
 
 <!-- arbol:fin -->

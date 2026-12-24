@@ -16,7 +16,7 @@ const src=new URL('../src/',import.meta.url),nivel=d=>{let m=0,e=0;for(const v o
 test('todo evento lleva a un sonido que existe',()=>{
   for(const [id,e] of Object.entries(EVENTOS)){assert.ok(e.voz||RECETAS[e.receta],id);assert.ok(CANALES[e.canal],id);assert.ok(e.vol>0&&e.vol<=1,id);}
   for(const c of Object.values(CAPAS)){assert.ok(c.receta==='murmullo'||RECETAS[c.receta]?.bucle);assert.ok(CANALES[c.canal]);}
-  for(const t of Object.values(TEMAS))assert.ok(MUSICAS[t.musica]);
+  for(const t of Object.values(TEMAS))for(const id of t.cintas||[t.musica])assert.ok(MUSICAS[id],id);
   for(const q of [...RITMOS.batucada,...Object.entries(RITMOS).filter(([k])=>k!=='batucada').map(([,v])=>v)])for(const [g,l] of Object.entries(q)){assert.equal(l.length,16);assert.ok(RECETAS[g]&&GOLPES[g],g);}
 });
 test('toda acción suena y nadie pide un sonido que no está',()=>{
@@ -75,7 +75,7 @@ test('hablar con alguien aleja la calle y al acabar vuelve',()=>{
 });
 test('las músicas pesan poco y dicen cuánto duran',()=>{
   let n=0;for(const [k,q] of Object.entries(MUSICAS)){n+=q.datos.length*.75;assert.ok(q.dur>10,k);}
-  assert.ok(n<600*1024,'Pesan '+Math.round(n/1024)+' KB');
+  assert.ok(n<1400*1024,'Pesan '+Math.round(n/1024)+' KB');
 });
 test('se oye según la gente, la distancia y lo que pasa',()=>{
   assert.equal(cerca(0,0),1);assert.equal(cerca(0,80),0);assert.ok(lado(0,-10)<0&&lado(0,10)>0);

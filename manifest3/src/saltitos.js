@@ -3,6 +3,8 @@ export const CORRE=3.7;
 export const RITMO={'':1.1,sit:.9,silla:.9,talk:3,doubt:2.4,held:4,record:1.2,music:3,push:2.6,poem:2,speech:3.4,paint:5,strike:4,throw:9,chant:3.6,grito:4,palmas:4.4,dance:4.2,capoeira:3.4,capoeira2:3.4,cacerola:6,tambor:6.5,ufo:3};
 export const BOTAN=new Set(['chant','grito','palmas','dance','cacerola','tambor','music','ufo']);
 export const CIERRA=.15;
+export const ANIMO={chant:'canta',grito:'canta',speech:'canta',poem:'habla',talk:'habla',ko:'asustada',held:'asustada',doubt:'asustada',dance:'contenta',music:'contenta',palmas:'contenta',tambor:'contenta',cacerola:'contenta',capoeira:'contenta',capoeira2:'contenta',ufo:'contenta'};
+const CARAS={'':['','mira','','','mira','','','contenta','','mira','',''],contenta:['contenta','contenta','mira','contenta','','contenta','contenta','contenta','','contenta','contenta','mira'],asustada:['asustada','asustada','asustada','mira','asustada','asustada','asustada','','asustada','asustada','asustada','mira']};
 export const golpe=(t,veces)=>Math.floor(t*veces)/veces;
 export function crearSaltitos(){
   const m=new WeakMap();
@@ -23,5 +25,10 @@ export function crearSaltitos(){
     const u=t/q.cada+q.fase,n=Math.floor(u),k=n*31+q.guino,s=(u-n)*q.cada-k%97/97*(q.cada-.6);
     return s>=0&&s<CIERRA||k%4===0&&s>=CIERRA*2&&s<CIERRA*3;
   }
-  return {de,paso,rueda,parpadea,compas,reloj:(q,pose,t)=>compas(q,pose,t)/((RITMO[pose]??2)*q.ritmo)};
+  function gesto(q,animo,t,tono=''){
+    const k=Math.floor(t/(q.cada*.42)+q.fase)+q.guino;if(animo==='canta')return compas(q,'chant',t)%3?'canta':'coro';
+    return animo==='habla'&&compas(q,'talk',t)%2?'coro':(CARAS[tono||animo]||CARAS[''])[k%12];
+  }
+  const entorna=(q,animo,t)=>animo==='canta'&&(Math.floor(t/(q.cada*.42)+q.fase)+q.guino)%4===0;
+  return {de,paso,rueda,parpadea,gesto,entorna,compas,reloj:(q,pose,t)=>compas(q,pose,t)/((RITMO[pose]??2)*q.ritmo)};
 }

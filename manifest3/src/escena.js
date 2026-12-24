@@ -1,17 +1,19 @@
-import {CREAM,RED,GOLD,canvas,seeded} from './paper.js';
+import {CREAM,RED,GOLD,BLUE,canvas,seeded} from './paper.js';
 import {LEVELS} from './levels.js';
-import {get,lemaOf,clamp,meta} from './nucleo.js';
+import {get,lemaOf,clamp,meta,enFachada} from './nucleo.js';
 import {poseOf} from './sim.js';
+import {LLEVAR} from './policia.js';
 import {who} from './gente.js';
 import {crearGL,num,SUELTA} from './gl.js';
 import {crearCalle} from './calle.js';
 import {hoja,rotulos,bocadillo,cinta,lona} from './marcas.js';
-import {crearSaltitos,golpe,BOTAN} from './saltitos.js';
+import {crearSaltitos,golpe,BOTAN,ANIMO} from './saltitos.js';
 import {portadores,telaEn} from './pancarta.js';
 import {rasgos} from './infiltrado.js';
 import {atlasPasos,atlas} from './atlas.js';
 import {crearGiro} from './giro.js';
 import {aspecto,figura,vehiculo} from './figura.js';
+import {minValor} from './sim.js';
 const CALIDAD={alta:{dpr:2,atlas:160,calle:1,hoja:112,rot:2048,lejos:62},media:{dpr:1.75,atlas:96,calle:.7,hoja:84,rot:1024,lejos:92},baja:{dpr:1.25,atlas:96,calle:.5,hoja:72,rot:1024,lejos:140}};
 const BLANCO=0xffffff,NEGRO=0x261b20,ORO=num(GOLD),ROJO=num(RED),CREMA=num(CREAM),AZUL=0x2d5b80,LETRA='#25201f';
 const ENCIMA=2.5,PRISA=15,SALTO=45,CUBOS=192,TOPE=4096;
@@ -30,7 +32,7 @@ export function crearEscena(cv,{calidad=elegirCalidad()}={}){
   function iniciar(){
     G=crearGL(cv,{suave:(devicePixelRatio||1)<1.5&&calidad==='alta'});if(!G)throw Error('Este navegador no tiene WebGL');
     pasos=atlasPasos(Q.atlas);listo=false;carga=0;aspectos.clear();calle=crearCalle(G,Q.calle,n=>Z['arbol'+n%4]);R=rotulos(G,3,Q.rot);G.poner(3,R.tex);
-    const h=hoja(Q.hoja,2),t=G.textura(h.lado,h.lado);G.subir(t,h.canvas);G.poner(2,t);Z=h.piezas;giro=crearGiro({G,Z,R,calle,figurar,vehicular,tirado});
+    const h=hoja(Q.hoja,2),t=G.textura(h.lado,h.lado);G.subir(t,h.canvas);G.poner(2,t);Z=h.piezas;giro=crearGiro({G,Z,R,calle,figurar,vehicular,tirado,pegadas});
   }
   function preparar(tope){
     const fin=performance.now()+tope;let q;do{q=pasos.next();if(!q.done)carga=Math.min(.95,q.value/650);}while(!q.done&&performance.now()<fin);
@@ -86,16 +88,20 @@ export function crearEscena(cv,{calidad=elegirCalidad()}={}){
     for(const k of EN_MANO)if(p.items.includes(k))return k;return null;
   };
   function poner(s,p,t,pose,item){
-    est.pose=pose;est.walk=p.walk||0;est.v=p.v||0;est.t=t+(p.h||0)*.013;est.item=item;est.raised=!!p.raised||pose==='chant';est.id=p.id;est.jump=p.jump?[.3,.62,.62,.3][Math.min(3,Math.floor(p.jump/.62*4))]:0;est.k=p.act&&p.act.dur?p.act.t/p.act.dur:0;est.flip=p.dir<0;est.vista='';est.cierra=false;
+    est.pose=pose;est.walk=p.walk||0;est.v=p.v||0;est.t=t+(p.h||0)*.013;est.item=item;est.raised=!!p.raised||pose==='chant';est.id=p.id;est.jump=p.jump?[.3,.62,.62,.3][Math.min(3,Math.floor(p.jump/.62*4))]:0;est.k=p.act&&p.act.dur?p.act.t/p.act.dur:0;est.flip=p.dir<0;est.vista='';est.cierra=est.cierra2=false;est.aire=ult.v.calma?0:Math.floor(ult.t*5);
+  }
+  const siente=(s,p,pose)=>{const a=ANIMO[pose]||'';if(a==='canta'||a==='asustada')return a;if(p.hurt||p.doubt>0||p.fear>minValor(p)*.55||s.charge&&Math.abs(s.charge.x-p.x)<9)return 'asustada';return a||(p.brio>20?'contenta':'');};
+  function expresa(s,p,j,pose,t){
+    const a=siente(s,p,pose),b=ANIMO[pose]==='habla';est.gesto=saltitos.gesto(j,b?'habla':a,t,b&&a!=='habla'?a:'');est.cierra=!foto&&(saltitos.parpadea(j,t)||saltitos.entorna(j,a,t));est.cierra2=!foto&&saltitos.parpadea(j,t+1.7);
   }
   const alLado=p=>{const {lejos:a,cerca:z}=lleva,u=(p.y-a.y)/((z.y-a.y)||1),d=u>0&&u<1?telaEn(lleva,u).x-p.x:9;return d>.2&&d<.75;};
   function gesto(s,p,c,b,v){
-    if(c===1){const q=p.mode==='carga'||p.mode==='persigue'?'push':p.mode==='linea'||p.mode==='corte'?'shield':'';return ['policia',q,q?'escudo':null];}
+    if(c===1){if(p.golpe>0)return ['policia','strike','porra'];const q=p.mode==='persigue'?'push':['linea','corte','fila','carga'].includes(p.mode)||s.desalojo?.llegan&&p.base==='reserva'?'shield':'';return ['policia',q,q?'escudo':null];}
     if(c===2)return [p.id==='ferrer'?'policia':'','',p.id==='dario'&&!p.given?'panfleto':null];
     const q=poseOf(s,p,b);if(lleva&&(p===lleva.lejos||p===lleva.cerca)&&q!=='ko'&&q!=='held'&&q!=='doubt')return ['',q==='sit'?q:'porta','mastil'];if(b&&b.kind==='cabeza'&&(q===''||q==='chant')&&lleva&&alLado(p))return ['','push',null];return [p.role==='calle'?'calle':'',q,objeto(p,q)];
   }
   function figurar(s,p,c,X,Y,k,t,m){
-    const [tipo,pose,item]=gesto(s,p,c==='policia'?1:c==='npc'?2:0,s.blocks.find(b=>b.id===p.b));poner(s,p,t,pose,item);est.cierra=!foto&&saltitos.parpadea(saltitos.de(p),ult.t);est.vista=m.vista;est.flip=m.flip;eA=1;eK=k;const a=asp(p.id,tipo,c==='persona'&&calzado(s,p)),n=k<Q.lejos?1:0;if(m.cerco){plano=m.cerco;for(let i=0;i<8;i++){eX=X+Math.cos(i*.7854)*m.grosor;eY=Y+Math.sin(i*.7854)*m.grosor;figura(emit,a,est,n);}}eX=X;eY=Y;plano=-1;figura(emit,a,est,n);est.vista='';
+    const [tipo,pose,item]=gesto(s,p,c==='policia'?1:c==='npc'?2:0,s.blocks.find(b=>b.id===p.b));poner(s,p,t,pose,item);expresa(s,p,saltitos.de(p),pose,ult.t);est.vista=m.vista;est.flip=m.flip;eA=1;eK=k;const a=asp(p.id,tipo,c==='persona'&&calzado(s,p)),n=k<Q.lejos?1:0;if(m.cerco){plano=m.cerco;for(let i=0;i<8;i++){eX=X+Math.cos(i*.7854)*m.grosor;eY=Y+Math.sin(i*.7854)*m.grosor;figura(emit,a,est,n);}}eX=X;eY=Y;plano=-1;figura(emit,a,est,n);est.vista='';
   }
   let alza=0;
   function brinca(j,p,pose,calma){
@@ -111,7 +117,7 @@ export function crearEscena(cv,{calidad=elegirCalidad()}={}){
   function vehicular(tipo,X,Y,k,flip){eA=1;eK=k;eX=X;eY=Y;est.flip=flip;est.v=0;est.t=0;vehiculo(emit,tipo,est);}
   function colocar(s,V,p,c,t,v,bloques,j){
     const X=V.sx(j.x,j.y),k=V.ppm*V.sc(j.y);let Y=V.sy(j.y);const [tipo,pose,item]=gesto(s,p,c,bloques.get(p.b));
-    poner(s,p,saltitos.reloj(j,pose,reloj),pose,item);est.cierra=!foto&&saltitos.parpadea(j,reloj);brinca(j,p,pose,v.calma);if(item==='mastil')est.flip=false;Y-=alza*k;eA=p.role==='gone'?.7:1;eK=k;eX=X;eY=Y;plano=-1;return asp(p.id,tipo,!c&&calzado(s,p));
+    poner(s,p,saltitos.reloj(j,pose,reloj),pose,item);expresa(s,p,j,pose,reloj);brinca(j,p,pose,v.calma);if(item==='mastil')est.flip=false;Y-=alza*k;eA=p.role==='gone'?.7:1;eK=k;eX=X;eY=Y;plano=-1;return asp(p.id,tipo,!c&&calzado(s,p));
   }
   function gente(s,V,p,c,t,v,bloques,j){
     const a=colocar(s,V,p,c,t,v,bloques,j),X=eX,Y=eY,n=eK<Q.lejos?1:0;
@@ -123,6 +129,7 @@ export function crearEscena(cv,{calidad=elegirCalidad()}={}){
     const j=saltitos.paso(p,reloj),a=colocar(s,V,p,0,t,v,bloques,j),k=eK,X=eX,Y=eY,x=X-1.5*k,y=Y-3.5*k,n=k<Q.lejos?1:0;eA=1;
     if(X>-2*k&&X<V.W+2*k)G.silueta(x,y,3*k,3.8*k,.85,Math.max(2.6*V.D,k*.022),CREMA,NEGRO,.8,e=>{eK=k*e;eX=(X-x)*e;eY=(Y-y)*e;figura(emit,a,est,n);});eC=1;eS=0;
   }
+  function pegadas(s,n,f){let i=0;for(const m of s.marks)if(m.o===n){const c=m.k==='cartel';f(Z[c?'cartel'+m.n%4:'pintada'+m.n%6],i++?.42:-.42,.62,c?.62:.42);}}
   const cima=(s,p)=>{const q=poseOf(s,p);return (q==='ko'?.75:q==='sit'?1.3:q==='suelo'?1.35:who(p.id)?.giant!==undefined&&who(p.id).tags.includes('gigante')?3.1:1.98)*(p.kid?.72:1);};
   let yo='';
   function fuego(o,V,t,k){
@@ -150,11 +157,12 @@ export function crearEscena(cv,{calidad=elegirCalidad()}={}){
     v0=v;reloj=t;ahora=v.calma?0:golpe(t,5);t=golpe(t,8);yo=v.yo||s.ctrl;const bloques=new Map(),{sx,sy,sc,ppm,D:d}=V;for(const b of s.blocks)bloques.set(b.id,b);
     G.empezar(V.W,V.H);calle.unir();calle.cielo(V);calle.casas(V,s);
     for(const a of calle.arboles())if(a.x>V.a-3&&a.x<V.b+3)pon(Z['arbol'+a.i%4],sx(a.x,-.1),sy(-.1),ppm*sc(0));
-    for(const m of s.marks)if(m.k!=='tiza'&&m.x>V.a-2&&m.x<V.b+2){const p=Z[(m.k==='cartel'?'cartel':'pintada')+m.n%(m.k==='cartel'?4:6)];if(p)pon(p,sx(m.x,-.28),sy(-.28)-1.25*ppm*sc(0),ppm*sc(0));}
+    for(const m of s.marks)if(enFachada(m)&&m.x>V.a-2&&m.x<V.b+2){const p=Z[(m.k==='cartel'?'cartel':'pintada')+m.n%(m.k==='cartel'?4:6)];if(p)pon(p,sx(m.x,-.28),sy(-.28)-1.25*ppm*sc(0),ppm*sc(0));}
     calle.suelo(V);
     if(!limpio&&LEVELS[s.level].parar)parada(s,V);
     for(const l of s.locales||[])if(l.fuego>0&&V.sx(l.x+l.w,0)>-40&&V.sx(l.x,0)<V.W+40)for(const f of [.2,.48])fuego({x:l.x+l.w*f,y:-.2,id:l.id*2+(f>.5?1:0)},V,t,V.ppm*V.sc(0)*1.15);
     for(const m of s.marks)if(m.k==='tiza'&&m.x>V.a-2&&m.x<V.b+2)pon(Z['tiza'+m.n%4],sx(m.x,m.y),sy(m.y),ppm*sc(m.y)*1.1,V.G/6*.8,BLANCO,.8);
+    for(const m of s.marks)if(m.k==='suelo'&&m.x>V.a-2&&m.x<V.b+2)pon(Z['pintada'+m.n%6],sx(m.x,m.y),sy(m.y),ppm*sc(m.y)*.9,V.G/6*1.1,BLANCO,.85);
     for(const l of s.leaflets)if(l.x>V.a&&l.x<V.b)pon(Z.papel,sx(l.x,l.y),sy(l.y),ppm*sc(l.y),ppm*sc(l.y),BLANCO,1,(l.x*3)%1-.5);
     for(const q of s.shows)if(q.x>V.a-4&&q.x<V.b+4)pon(Z.marca,sx(q.x,q.y),sy(q.y),ppm*sc(q.y)*q.r/.44,V.G/6*q.r/1.25/.13,CREMA,.6);
     if(!limpio)for(const w of s.waves)if(w.r<26){const al=clamp(1-w.r/Math.min(26,w.max),0,1)*.75;pon(Z.marca,sx(w.x,w.y),sy(w.y),ppm*sc(w.y)*w.r/.44,V.G/6*Math.min(4,w.r)/.13,ORO,al);}
@@ -165,7 +173,7 @@ export function crearEscena(cv,{calidad=elegirCalidad()}={}){
       const o=ent[i],c=cla[i];if(c<3){gente(s,V,o,c,t,v,bloques,sitios[i]);continue;}
       if(c===9){trozoLona(o,V,s);continue;}
       const j=c>2&&c<6?saltitos.rueda(o,reloj):o,y=c===7?4.62:c===3?j.y:o.y,k=ppm*sc(y),X=sx(j.x,y),Y=sy(y)-(j.aire&&!v.calma?.03*k:0);
-      if(c===3){const m=Z[o.k+(o.dead||o.life<45?'!':'')];if(m)pon(m,X+(o.hit&&!v.calma?Math.sin(t*60)*.05*k:0),Y,k);if(o.fire>0)fuego({x:j.x,y,id:o.id},V,t,k);}
+      if(c===3){const n=s.objects.indexOf(o),m=Z[o.k+(o.dead||o.life<45?'!':'')];if(m&&v.cosas?.has(o)&&!limpio)for(let i=0;i<8;i++){const g=(v.cosas.get(o)?3.4:2)*d;G.pieza(m,k,0,0,k,X+Math.cos(i*.7854)*g,Y+Math.sin(i*.7854)*g,v.cosas.get(o)?ORO:CREMA,1,true);}if(m)pon(m,X+(o.hit&&!v.calma?Math.sin(t*60)*.05*k:0),Y,k);if(!o.dead)pegadas(s,n,(p,x,y,e)=>pon(p,X+x*k,Y-y*k,k*e));if(o.fire>0)fuego({x:j.x,y,id:o.id},V,t,k);}
       else if(c===4){pon(Z.coche,X,Y,k);if(o.honk>0&&!limpio){const b=cinta(R,d,'¡PIII!',15);pon(b,X,Y-k*2.1+Math.sin(t*20)*2*d,d);}}
       else if(c===5||c===7){eX=c===7?sx(Math.round((o.x-3.6*o.len/o.full)*3)/3,y):X;eY=Y;eK=k;eA=1;est.flip=false;est.v=0;est.t=t;if(j.aire&&!v.calma)eS=j.lado*.012;vehiculo(emit,c===7?'camion':/[02468]$/.test(o.id)?'furgon':'patrulla',est);eS=0;}
       else if(c===6){const h=Math.sin(o.t*Math.PI)*2.2+1.2;if(o.k==='trasto')pon(atlas().piezas['obj.trasto'],X,Y-h*k,k,k,BLANCO,1,Math.floor(t*10)*.8);else pon(Z.piedra,X,Y-h*k,k);}
@@ -176,7 +184,8 @@ export function crearEscena(cv,{calidad=elegirCalidad()}={}){
     for(const p of s.people){
       const j=saltitos.paso(p,reloj),X=sx(j.x,j.y);if(X<-60||X>V.W+60)continue;const Y=sy(j.y),k=ppm*sc(j.y);
       if(p.doubt>0){const y=Y-k*2.28+Math.sin(t*5)*3*d,g=Math.max(80*d,k);pon(Z.duda,X,y,g);barra(X-19*d,y+12*d,38*d,6*d,NEGRO,.75);barra(X-18*d,y+13*d,36*d*clamp(p.doubt/45,0,1),4*d,ORO);}
-      if(p.held){barra(X-24*d,Y-k*2.2,48*d,8*d,NEGRO);barra(X-22*d,Y-k*2.2+2*d,44*d*clamp(p.held.t/7,0,1),4*d,AZUL);}
+      if(p.held){barra(X-24*d,Y-k*2.2,48*d,8*d,NEGRO);barra(X-22*d,Y-k*2.2+2*d,44*d*clamp(p.held.t/LLEVAR,0,1),4*d,AZUL);pon(cinta(R,d,'DETIENEN A '+p.name.toUpperCase(),14,BLUE,CREAM),X,Y-k*2.34,d);}
+      else if(p.visto>0&&p.role==='mani'&&!p.hurt)pon(cinta(R,d,'LE HAN VISTO',12,BLUE,CREAM),X,Y-k*(p.id===yo?1.05:2.12),d);
     }
     const libre=mio&&mio.role!=='arrested'?hueco(s,V,mio):null;
     for(const b of s.speech){const p=get(s,b.id)||s.npcs.find(p=>p.id===b.id);if(!p)continue;const j=saltitos.paso(p,reloj),X=sx(j.x,j.y);if(X<-40*d||X>V.W+40*d)continue;const q=bocadillo(R,d,b.text,Math.min(230,V.W/d-60)),w=q.w*d/2,x=V.W>w*2?clamp(X,w,V.W-w):X;let y=sy(p.y)-ppm*sc(p.y)*2.1-(p.doubt?30*d:0);
@@ -239,14 +248,17 @@ export function crearEscena(cv,{calidad=elegirCalidad()}={}){
   const mundo=(X,Y)=>{const y=clamp((Y*D-P.hor)/P.G*6,.7,5.5);return {x:P.cx+(X*D-W/2)/(P.ppm*P.sc(y)),y,suelo:Y*D>P.hor-8*D};};
   const pantalla=(x,y)=>[P.sx(x,y)/D,P.sy(y)/D];
   const caja=p=>{const k=P.ppm*P.sc(p.y)/D,[X,Y]=pantalla(p.x,p.y),e=p.kid?.65:1;return {x0:X-k*.4,x1:X+k*.4,y0:Y-k*(p.hurt?.8:1.95*e),y1:Y+5,y:Y};};
-  function tocar(s,X,Y){
+  function tocar(s,X,Y,cosas=false){
     if(!P.sx)return null;let b=null,m=1e9;
-    for(const p of [...s.people,...s.npcs]){if(p.role==='gone'||p.role==='arrested')continue;const q=caja(p),g=v0.tactil?8:0;if(X<q.x0-g||X>q.x1+g||Y<q.y0-g||Y>q.y1+g)continue;const n=Math.abs(X-(q.x0+q.x1)/2)/(q.x1-q.x0)*1.6-p.y*(p.id===yo?.6:.5);if(n<m){m=n;b=p;}}
-    if(lleva)for(let i=0;i<=LONAS;i+=2){const {x,y,k}=puntoLona(P,i);if(Math.abs(X*D-x)<k*.14+3&&Y*D>y-SUBE*k&&Y*D<y+BAJA*k&&(!b||b.y<telaEn(lleva,i/LONAS).y))return {k:'pancarta'};}
+    if(cosas)for(const o of s.cops){const q=caja(o);if(X>q.x0-6&&X<q.x1+6&&Y>q.y0&&Y<q.y1)return {k:'agente',o};}
+    else for(const p of [...s.people,...s.npcs]){if(p.role==='gone'||p.role==='arrested')continue;const q=caja(p),g=v0.tactil?8:0;if(X<q.x0-g||X>q.x1+g||Y<q.y0-g||Y>q.y1+g)continue;const n=Math.abs(X-(q.x0+q.x1)/2)/(q.x1-q.x0)*1.6-p.y*(p.id===yo?.6:.5);if(n<m){m=n;b=p;}}
+    if(lleva&&!cosas)for(let i=0;i<=LONAS;i+=2){const {x,y,k}=puntoLona(P,i);if(Math.abs(X*D-x)<k*.14+3&&Y*D>y-SUBE*k&&Y*D<y+BAJA*k&&(!b||b.y<telaEn(lleva,i/LONAS).y))return {k:'pancarta'};}
     if(b)return s.npcs.includes(b)?{k:'npc',o:b}:{k:'persona',p:b};
     for(const o of s.suelo||[]){const [x,y]=pantalla(o.x,o.y),r=Math.max(v0.tactil?24:16,P.ppm*P.sc(o.y)/D*.3);if(Math.abs(X-x)<r&&Math.abs(Y-y+r*.4)<r)return {k:'suelto',o};}
     for(const [l,k] of [[s.objects,'objeto'],[s.cars,'coche']])for(const o of l){const q=Z[k==='coche'?'coche':o.k];if(!q)continue;const e=P.ppm*P.sc(o.y)/D,[x,y]=pantalla(o.x,o.y);if(Math.abs(X-x)<q.w*e*.5&&Y<y+5&&Y>y-q.h*e)return {k,o};}
-    const w=mundo(X,Y);return {k:'suelo',x:w.x,y:w.y};
+    const w=mundo(X,Y),e=P.ppm*P.sc(-.28)/D,alto=(pantalla(0,-.28)[1]-Y)/e;if(alto<.15||alto>4.2)return {k:'suelo',x:w.x,y:w.y};
+    const x=P.cx+(X*D-W/2)/(P.ppm*P.sc(-.28)),l=s.locales.find(l=>x>l.x&&x<l.x+l.w),u=s.walls.find(u=>Math.abs(x-u.x)<u.w/2&&u.art<0);
+    return l?{k:'local',o:l,x:clamp(x,l.x+.6,l.x+l.w-.6)}:u?{k:'muro',o:u,x:clamp(x,u.x-u.w/2+.6,u.x+u.w/2-.6)}:{k:'fachada',o:{x,y:0}};
   }
   function ir(x){if(Math.abs(x-cam.x)<Math.max(14,cam.ancho*.8)&&!salto)return Promise.resolve(true);if(!salto||salto.fase==='abre')abrir(x);else salto.x=x;return new Promise(f=>espera.push(f));}
   iniciar();ajustar();

@@ -25,7 +25,7 @@ Estás en: [Documentación de Manifiest](../INDICE.md) › [Técnica](INDICE.md)
 
 La base de datos es **Turso**, elegida por Santiago el 22 de diciembre de 2026. Es SQLite alojado. Vercel no puede guardar la base de datos en su propio disco, y Turso es lo más parecido: en el ordenador de Santiago es un archivo local y en internet es la misma base de datos con las mismas consultas. Si Turso cambiara, la alternativa es **Neon**.
 
-Los datos se consultaron en las páginas oficiales el 22 de diciembre de 2026. Todavía no se ha creado ninguna cuenta.
+Los datos se consultaron en las páginas oficiales el 22 de diciembre de 2026. La base en uso está descrita en [Publicar en internet](publicar-en-internet.md).
 
 ## Por qué no puede estar en Vercel
 

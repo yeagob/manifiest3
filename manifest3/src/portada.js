@@ -3,6 +3,7 @@ import {LEVELS} from './levels.js';
 import {asunto,fotoDePortada,firma} from './prensa.js';
 import {cronica} from './desalojo.js';
 import {pieDeFoto} from './movil.js';
+import {entradilla} from './relato.js';
 const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
 const boton=(a,t,css='')=>'<button data-a="'+a+'" class="'+css+'"><b>'+t+'</b></button>';
 const lista=(l,max=4)=>{const n=l.slice(0,max).map(i=>who(i).name),x=l.length-n.length;if(x>0)n.push(x+(x>1?' personas más':' persona más'));return n.join(', ').replace(/, ([^,]*)$/,' y $1');};
@@ -39,6 +40,6 @@ export function redaccion(s,img){
 export function portada(s,img,botones=''){
   const e=s.ended,t=s.stats,f=fotoDePortada(s),src=f?img(s,f.n):'',nombres=f?f.nombres.filter(i=>i!==f.by):[];
   const pie=f?pieDeFoto(f)+(nombres.length?' En la imagen, '+lista(nombres)+'.':''):'';
-  return '<div class="pr-diario"><div class="pr-cabecera">La Voz del Barrio</div><div class="pr-fecha"><span>San Telmo</span><span>'+esc(LEVELS[s.level].name)+'</span><span>Edición de mañana</span></div><h2>'+esc(titular(s))+'</h2>'+(src?'<figure><img src="'+src+'" alt="'+esc(f.cap)+'"><figcaption>'+esc(pie)+'</figcaption></figure>':'')+
+  return '<div class="pr-diario"><div class="pr-cabecera">La Voz del Barrio</div><div class="pr-fecha"><span>San Telmo</span><span>'+esc(LEVELS[s.level].name)+'</span><span>Edición de mañana</span></div><h2>'+esc(titular(s))+'</h2>'+(entradilla(s)?'<p class="pr-entradilla">'+esc(entradilla(s))+'</p>':'')+(src?'<figure><img src="'+src+'" alt="'+esc(f.cap)+'"><figcaption>'+esc(pie)+'</figcaption></figure>':'')+
     '<div class="pr-columnas">'+cuerpo(s).map(q=>'<p>'+esc(q)+'</p>').join('')+'</div><div class="pr-cifras">'+[...(s.desalojo&&e.kind!=='disuelta'?cronica(s).cifras:[[e.standing,'en pie al final']]),[t.joined,'se sumaron'],[t.faced.length,'miedos afrontados'],[t.left.length,'se fueron'],[t.hurt.length,'heridas'],[t.arrested.length,'detenciones'],[e.score,'puntos']].map(([n,q])=>'<span><b>'+n+'</b>'+q+'</span>').join('')+'</div></div><div class="choices row">'+(botones||boton('next','Seguir')+boton('menu','Volver a la portada del juego','alt'))+'</div>';
 }

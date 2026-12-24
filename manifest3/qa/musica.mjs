@@ -22,11 +22,15 @@ export function cortar(x,c){
   const s=new Float32Array(n+2*g);s.set(b.subarray(n-g));s.set(b,g);s.set(b.subarray(0,g),g+n);return {pcm:s,info:{dur:+(n/SR).toFixed(3),desde:MARGEN}};
 }
 function igualar(b){let e=0,n=0;const t=m(.4);for(let i=0;i+t<b.length;i+=t){let v=0;for(let k=0;k<t;k++)v+=b[i+k]**2;v/=t;if(v>1e-4){e+=v;n++;}}const g=NIVEL/Math.sqrt(e/n);for(let i=0;i<b.length;i++){const y=b[i]*g,q=Math.abs(y);b[i]=q>.6?Math.sign(y)*(.6+.32*Math.tanh((q-.6)/.32)):y;}return b;}
+export function entera(x){
+  const k=m(.05),suena=i=>{let e=0;for(let j=i;j<i+k;j++)e+=(x[j]||0)**2;return Math.sqrt(e/k)>.003;};let a=0,z=x.length-k;while(a<z&&!suena(a))a+=k;while(z>a&&!suena(z))z-=k;
+  const s=x.slice(Math.max(0,a-k),Math.min(x.length,z+2*k));for(let i=0;i<k;i++)s[s.length-1-i]*=i/k;return {pcm:s,info:{dur:+(s.length/SR).toFixed(3),entera:true}};
+}
 export async function empaquetar(){
   const l=[];
-  for(const [id,{corte}] of Object.entries(pedidos)){
-    const o=ffmpeg(['-i',en('musica',id+'.mp3'),...crudo,'-']),x=new Float32Array(o.buffer.slice(o.byteOffset,o.byteOffset+o.length)),{pcm,info}=cortar(x,corte);igualar(pcm);
-    const mp3=ffmpeg([...crudo,'-i','-','-c:a','libmp3lame','-b:a',KBPS+'k','-map_metadata','-1','-f','mp3','-'],Buffer.from(pcm.buffer));
+  for(const [id,{corte,cinta}] of Object.entries(pedidos)){
+    const o=ffmpeg(['-i',en('musica',id+'.mp3'),...crudo,'-']),x=new Float32Array(o.buffer.slice(o.byteOffset,o.byteOffset+o.length)),{pcm,info}=cinta?entera(x):cortar(x,corte);igualar(pcm);
+    const mp3=ffmpeg([...crudo,'-i','-','-c:a','libmp3lame',...(cinta?['-ar','16000','-b:a','24k']:['-b:a',KBPS+'k']),'-map_metadata','-1','-f','mp3','-'],Buffer.from(pcm.buffer));
     l.push('  '+id+':{'+Object.entries(info).map(([k,v])=>k+':'+v).join(',')+",datos:'"+mp3.toString('base64')+"'}");console.log(id+' · '+info.dur+' s · '+Math.round(mp3.length/1024)+' KB');
   }
   await fs.writeFile(en('src','musicas.js'),'export const MUSICAS={\n'+l.join(',\n')+'\n};\n');

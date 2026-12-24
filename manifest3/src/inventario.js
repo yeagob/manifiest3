@@ -7,7 +7,7 @@ export const carga=p=>p.items.filter(compartible).length;
 const nombre=k=>OBJETOS[k].name.toLowerCase();
 function noCabe(s,k,p){
   if(p.kid&&PELIGROSOS.includes(k))return 'Es peligroso para una criatura';
-  const b=block(s,p.b);if(b&&dotacionDe(b.kind,b.id).nunca.includes(k))return 'En su bloque nadie quiere llevar eso';
+  const b=block(s,p.b);if(b&&!s.desalojo&&dotacionDe(b.kind,b.id).nunca.includes(k))return 'En su bloque nadie quiere llevar eso';
   if(holds(p,k))return OBJETOS[k].uses?(k==='piedra'&&queda(p,k)>=PIEDRAS?'No puede cargar con más piedras':''):'Ya lleva uno igual';
   return carga(p)>=LIMITE?'No le cabe nada más':'';
 }

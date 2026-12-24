@@ -45,7 +45,7 @@ export const tienePlano=s=>RUTAS[s.level].every(g=>g.opts.some(o=>o.via));
 let planoDe='',plano='';
 export function rutaDibujada(s,W,H,letras,altoLinea){
   if(!tienePlano(s))return rutaSvg(s,W,altoLinea,letras);const x=Math.round(block(s,'cabeza').x),k=[s.level,s.seed,s.route,Object.keys(s.prize),x,W,H,letras].join('|');
-  if(k!==planoDe){planoDe=k;plano=planoSvg(RUTAS[s.level],{ciudad:ciudadDe(s),eleccion:s.route,x,premios:s.prize,W,H,letras,fin:{...meta(s),rotulo:LEVELS[s.level].parar?'PARAD AQUÍ':'FINAL'}});}return plano;
+  if(k!==planoDe){planoDe=k;plano=planoSvg(RUTAS[s.level],{ciudad:ciudadDe(s),eleccion:s.route,x,premios:s.prize,W,H,letras,...(s.desalojo?{fija:{salida:LEVELS[s.level].salida}}:{}),fin:{...meta(s),rotulo:LEVELS[s.level].parar?'PARAD AQUÍ':'FINAL'}});}return plano;
 }
 export function queda(s){
   if(s.desalojo)return {k:'',t:'En la imprenta'};
@@ -61,7 +61,7 @@ export function mapaGrande(s,W,elegido){
   const salto=(id,t)=>'<button data-a="saltar:'+id+'">'+t+'</button>',yo=lead(s),cuerpo=l[Math.floor(l.length/2)],cola=l[l.length-1];
   return {
     ruta:rutaDibujada(s,W,Math.round(Math.min(W*(W<460?.8:.5),globalThis.innerHeight*.42)),true,varios?W<460?128:150:58),
-    claves:'<strong class="queda-ruta '+queda(s).k+'">'+queda(s).t+'</strong><span class="k seguida">La que seguís</span><span class="k acordada">Acordada</span><span class="k final">'+(LEVELS[s.level].parar?'Donde hay que parar':'Final de la ruta')+'</span>'+(varios?'<span class="k alterna">Alternativas</span><span class="k meta">Objetivo</span>':'')+(deviated(s)?'<b>Fuera de lo acordado</b>':''),
+    claves:'<strong class="queda-ruta '+queda(s).k+'">'+queda(s).t+'</strong>'+(s.desalojo?'<span class="k final">La puerta que guardáis</span><span class="k huida">Hacia la salida</span>':'<span class="k seguida">La que seguís</span><span class="k acordada">Acordada</span><span class="k final">'+(LEVELS[s.level].parar?'Donde hay que parar':'Final de la ruta')+'</span>')+(varios?'<span class="k alterna">Alternativas</span><span class="k meta">Objetivo</span>':'')+(deviated(s)?'<b>Fuera de lo acordado</b>':''),
     metas:(now.goal?'<p><b>'+now.name+'.</b> '+now.goal.text+' <i>'+(s.prize[now.id]?'Conseguido':g[0]+' de '+g[1])+'</i></p>':'')+(n>0?R[n].opts.map(o=>'<p class="luego"><b>'+o.name+(o.ok?'':' (alternativa)')+'.</b> '+(o.goal?o.goal.text:o.text)+'</p>').join(''):''),
     bloque:b&&b.on?'<div><b>'+nameOf(b)+'</b><small>'+kindOf(b).sector+' · '+b.n+' personas'+(b.chant?' · '+b.chant:b.st==='para'?' · en parada':b.st==='sienta'?' · en sentada':'')+'</small></div>'+salto(b.id,'Ir aquí'):'<div><b>'+total(s).toLocaleString('es-ES')+' personas</b><small>Elige una zona de la mani para saltar</small></div>',
     saltos:salto(l[0].id,'Cabeza')+salto(cuerpo.id,'Cuerpo')+salto(cola.id,'Cola')+'<button data-a="conmigo">'+yo.name+'</button>',

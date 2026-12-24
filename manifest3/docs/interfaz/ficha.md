@@ -2,7 +2,7 @@
 titulo: DNI de una persona
 resumen: El único panel que cuenta quién es alguien. Quién lo enseña, qué se lee y qué pasa con quien no lleva el documento.
 estado: hecho
-actualizado: 2026-12-22
+actualizado: 2026-12-24
 codigo: [src/ficha.js, src/documento.js]
 skills: [mobile-friendly]
 ---
@@ -37,7 +37,7 @@ Quién es de tu grupo lo dice `mine(s, p)`, en `src/nucleo.js`. `tuya`, en `src/
 
 Al tocar a alguien sale una etiqueta sobre su cabeza con el nombre, los iconos y el texto de [lo que hace](estados.md), y sus botones. «Interactuar» lleva a quien se maneja hasta allí y empieza la conversación. Cambia a «Ayudar», «Escuchar» o «Rodear» según lo que le pase.
 
-También la tienen la capitana, Darío, quien conduce un coche parado, lo que hay en el suelo y, cuando sirven para algo, los contenedores, las vallas de obra, los puestos y los escombros. De lejos ofrecen «Interactuar», que acerca; al lado, lo que se puede hacer. Si no sirven, pinchar en ellos hace caminar.
+También la tienen la capitana, Darío, quien conduce un coche parado y las [cosas de la calle](cosas-de-la-calle.md), que ofrecen directamente lo que se puede hacer. Si no sirven para nada, pinchar en ellas hace caminar, salvo en una mani tranquila, donde lo dicen.
 
 «Manejar a…» cambia de persona. Lo confirman un aviso con su cara, «Ahora manejas a…», y la tarjeta de abajo, que siempre dice «Manejas a» encima del nombre. El aviso sale también si el cambio lo provoca una tecla o la propia partida.
 
@@ -49,9 +49,9 @@ De arriba abajo: el documento, que se gira para ver el dorso; bloque y estado; e
 
 Quien no lleva el [documento](../acciones/inventario/dni.md) tiene el mismo panel, con su retrato, su edad y su oficio, y la frase «No lleva el DNI encima».
 
-Al tocar un objeto se ve para qué sirve. Para darlo se arrastra desde la tarjeta de abajo hasta la persona. Solo quien se maneja puede dar o dejar algo en el suelo. Las reglas están en [Inventario](../acciones/inventario/INDICE.md).
+Al tocar un objeto en la ficha se ve para qué sirve, con el botón «Usar» si se puede. Para darlo se arrastra desde la tarjeta de abajo hasta la persona. Solo quien se maneja puede dar o dejar algo en el suelo. Las reglas están en [Inventario](../acciones/inventario/INDICE.md).
 
-En la tarjeta de abajo, tocar un objeto abre el panel por ese objeto. El móvil abre el [teléfono](telefono.md).
+En la tarjeta de abajo, tocar un objeto lo [usa](cosas-de-la-calle.md#usar-lo-que-se-lleva). Si esa persona no puede usarlo, abre el panel por ese objeto. El móvil abre el [teléfono](telefono.md).
 
 ## Relacionado
 
