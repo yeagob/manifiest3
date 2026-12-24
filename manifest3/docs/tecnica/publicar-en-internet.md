@@ -37,17 +37,17 @@ La clave está en `manifest3/.env`, con el nombre `VERCEL_TOKEN`. No se escribe 
 
 `git.deploymentEnabled`, en `vercel.json`, apaga los despliegues de todas las ramas menos `main`. Vercel aplica [las reglas de la propia rama](https://vercel.com/docs/project-configuration/git-configuration), y despliega si alguna de las que coinciden lo permite.
 
-Pendiente: el proyecto aún no se despliega solo, porque hasta ahora se ha publicado a mano. Santiago tiene que unirlo al repositorio en Vercel, en los ajustes del proyecto `manifiest3`:
-
-1. En «Git», conectar `yeagob/manifiest3`.
-2. En «Build and Deployment», poner `manifest3` como «Root Directory».
-3. En «Environments», comprobar que la rama de «Production» es `main`.
+Santiago unió el proyecto `manifiest3` a `yeagob/manifiest3` el 24 de diciembre de 2026. En sus ajustes, «Root Directory» es `manifest3` y la rama de «Production» es `main`. Sin ese directorio, Vercel no encuentra `vercel.json` ni compila el juego.
 
 ## Publicar una versión
 
-Con el repositorio unido, se publica sola al fusionar en `main`. Mientras no lo esté, se hace a mano, siempre desde una versión etiquetada en `main`:
+Se publica sola al fusionar en `main`. GitHub enseña el resultado junto al commit, con el nombre «Vercel».
 
-1. Copia la versión a una carpeta temporal, para no subir cambios a medias: `git archive v0.0.1-alfa manifest3`.
+Si falla, la dirección pública sigue con la versión anterior. El motivo está en el registro de compilación, en Vercel. Una vez resuelto, se relanza con «Redeploy», en el menú de ese despliegue, o al fusionar el arreglo en `main`. Un despliegue fallido no cuenta como versión: se repite con el mismo número, y la etiqueta se pone cuando sale bien.
+
+También se puede publicar a mano, desde una versión de `main`:
+
+1. Copia la versión a una carpeta temporal, para no subir cambios a medias: `git archive origin/main manifest3`.
 2. En esa copia, con `VERCEL_TOKEN` cargada en el entorno, únela al proyecto: `npx vercel link --yes --project manifiest3 --scope yeagobs-projects`.
 3. Mira qué se subiría: `npx vercel deploy --dry --json`.
 4. Publica: `npx vercel deploy --prod --yes`.
@@ -77,7 +77,6 @@ Las partidas de prueba no pasan a internet: allí se empieza con la base vacía.
 ## Sin comprobar
 
 - El juego publicado en un móvil de verdad.
-- El despliegue automático de `main`, hasta que el proyecto esté unido al repositorio.
 
 La dirección principal se abre sin iniciar sesión. Las direcciones propias de cada despliegue sí piden la cuenta de Santiago.
 
