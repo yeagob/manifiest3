@@ -1,4 +1,5 @@
 import {EN as acciones} from './en/acciones.js';
+import {EN as agentes} from './en/agentes.js';
 import {EN as alrededor} from './en/alrededor.js';
 import {EN as arrastrar} from './en/arrastrar.js';
 import {EN as asamblea} from './en/asamblea.js';
@@ -47,6 +48,7 @@ import {EN as levels} from './en/levels.js';
 import {EN as locales} from './en/locales.js';
 import {EN as lugares} from './en/lugares.js';
 import {EN as main} from './en/main.js';
+import {EN as mando} from './en/mando.js';
 import {EN as manis} from './en/manis.js';
 import {EN as mapa} from './en/mapa.js';
 import {EN as marcas} from './en/marcas.js';
@@ -80,6 +82,7 @@ import {EN as sonido} from './en/sonido.js';
 import {EN as tablero} from './en/tablero.js';
 import {EN as trato} from './en/trato.js';
 import {EN as trazado} from './en/trazado.js';
+import {EN as turno} from './en/turno.js';
 import {EN as ui} from './en/ui.js';
 import {EN as usos} from './en/usos.js';
 import {EN as vehiculos} from './en/vehiculos.js';
@@ -88,6 +91,7 @@ import {EN as vistas} from './en/vistas.js';
 import {EN as voces} from './en/voces.js';
 export const EN=Object.assign({},
   acciones,
+  agentes,
   alrededor,
   arrastrar,
   asamblea,
@@ -136,6 +140,7 @@ export const EN=Object.assign({},
   locales,
   lugares,
   main,
+  mando,
   manis,
   mapa,
   marcas,
@@ -169,6 +174,7 @@ export const EN=Object.assign({},
   tablero,
   trato,
   trazado,
+  turno,
   ui,
   usos,
   vehiculos,

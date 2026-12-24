@@ -26,7 +26,7 @@ export const EN={
   'La primera ventana encendida.':'The first lit window.',
   'Calle de las Escuelas':'Calle de las Escuelas',
   'Las traseras':'The back streets',
-  'La calle de la Vila':'Calle de la Vila',
+  'La calle de la Vila':'Town Hall Street',
   'La calle de la imprenta':'The print shop\'s street',
   'Los portales se vacían: baja un bloque entero de vecinas.':'The buildings empty out: a whole bloc of neighbours comes down.',
   'La pitada se oye en media ciudad.':'The honking is heard across half the city.',

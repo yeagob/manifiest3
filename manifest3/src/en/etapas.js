@@ -32,5 +32,6 @@ export const EN={
   'Salió de allí del brazo de alguien.':'Walked out of there on someone\'s arm.',
   'Se quedó hasta el final, con su miedo al lado.':'Stayed to the end, with their fear alongside.',
   'Ya pregunta por la próxima.':'Already asking about the next one.',
-  'Estuvo hasta el final.':'Stayed to the end.'
+  'Estuvo hasta el final.':'Stayed to the end.',
+  'Estás al mando del cordón':'You are in command of the cordon'
 };

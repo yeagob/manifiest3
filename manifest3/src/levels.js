@@ -57,6 +57,8 @@ export const LEVELS = tr({
       {id:'radio',seg:1,from:'Radio San Telmo',title:'Conectar con la radio',text:'Todo lo que se cante en la calle se oirá en las casas.'}
     ]}
 });
+LEVELS.turno={...LEVELS.cordon,id:'turno',name:tr('El turno de Ferrer'),group:tr('La policía de San Telmo'),foco:null,mando:true,lead:'eli',start:20,cierre:'paso',text:tr('La misma tarde de «La fila azul», desde detrás de los escudos.'),
+  blocks:LEVELS.cordon.blocks.map(b=>({...b}))};
 const reforzados=new Map();
 export const bloquesDe=(id,n=0)=>{
   const l=LEVELS[id].blocks;if(!n)return l;const k=id+n;if(reforzados.get(k)?.de!==l){const i=l.findIndex(b=>b.refuerza),j=i<0?l.findLastIndex(b=>!b.off&&!b.wait):i;reforzados.set(k,{de:l,blocks:l.map((b,q)=>q===j?{...b,n:b.n+n}:b)});}
@@ -64,6 +66,7 @@ export const bloquesDe=(id,n=0)=>{
 };
 export const personasDe=id=>LEVELS[id].blocks.reduce((n,b)=>n+(b.off||b.wait?0:b.n),0);
 export const ORDEN=['gatos','vispera','papel','compas','cordon'];
+export const OTRO_LADO=['turno'];
 export const APARTE=['leccion','corro','cuidar','directo','tapadas','desalojo','grande'];
 export const GRAFFITI = [
   {id:'tinta',lines:[tr('LA TINTA'),tr('NO SE BORRA')],color:'#1f4f52'},

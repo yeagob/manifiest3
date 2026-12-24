@@ -6,6 +6,7 @@ import {CARTELES,PIZARRAS} from './enseres.js';
 import {MASAS,ABIERTAS,flecoDe,CARASF} from './vistas.js';
 import {atlas,pieza} from './atlas.js';
 import {NPC} from './cast.js';
+import {AGENTES} from './agentes.js';
 import {who,defOf,aHombros} from './gente.js';
 const num=h=>parseInt(h.slice(1),16);
 const osc=(n,k)=>(Math.round((n>>16)*k)<<16)|(Math.round((n>>8&255)*k)<<8)|Math.round((n&255)*k);
@@ -15,9 +16,9 @@ export const GRUPOS=['#b7392f','#e3b75c','#4f949c','#8a4a92','#7fa04a','#e08a45'
 export const tipoPersona=id=>tipoDe(id,defOf(id.split('.')[0])?.kind||(/^(calle|coche)\d/.test(id)?'calle':/^[a-z]\d+$/.test(id)&&!who(id)?'policia':''));
 export function aspecto(id,tipo='',o={}){
   tipo=tipo||tipoPersona(id);if(!TIPOS[tipo])tipo='vecindario';
-  const c=o.peque?{kid:true,fem:!!(hash(id)&1),age:5}:(tipo==='policia'?NPC[id]:who(id)||NPC[id])||{},T=TIPOS[tipo],P=atlas().piezas,L=c.look,h=hash('v'+id),n=(k,m)=>Math.floor(((h^(h>>>k))*2654435761>>>0)/4294967296*m),tags=c.tags||[],poli=tipo==='policia',tapado=!!T.covered||tags.includes('tapado');
+  const c=o.peque?{kid:true,fem:!!(hash(id)&1),age:5}:(tipo==='policia'?AGENTES[id]||NPC[id]:who(id)||NPC[id])||{},T=TIPOS[tipo],P=atlas().piezas,L=c.look,h=hash('v'+id),n=(k,m)=>Math.floor(((h^(h>>>k))*2654435761>>>0)/4294967296*m),tags=c.tags||[],poli=tipo==='policia',tapado=!!T.covered||tags.includes('tapado');
   let top=L&&!poli?L.top:tags.includes('orden')?'petoorden':T.tops[n(3,T.tops.length)];if(!L&&c.fem===false&&top==='vestido')top=T.tops[0];if(!P['torso.'+tipo+'.'+top])top=T.tops[0];
-  const col=num(poli?T.pal[0]:L?L.topC:T.pal[n(5,T.pal.length)]),corta=CORTAS.includes(top),cab=cabeza(id,tipo,c),piel=num(cab.piel||(tapado?'#c08a63':'#c08a63')),capo=tags.includes('capoeira');
+  const col=num(poli?T.pal[0]:L?L.topC:T.pal[n(5,T.pal.length)]),corta=CORTAS.includes(top),cab=cabeza(id,o.descubierta?'calle':tipo,c),piel=num(cab.piel||(tapado?'#c08a63':'#c08a63')),capo=tags.includes('capoeira');
   const tela=T.mangas&&top==='marea'?num(T.mangas[n(15,T.mangas.length)]):col;
   const pierna=capo?0xf2e8cc:num(T.leg[n(7,T.leg.length)]),grupo=c.pan&&c.mate&&!tapado&&!poli&&tipo!=='calle'?num(GRUPOS[hash(c.pan)%GRUPOS.length]):-1,pie=o.botas?'bota':CALZADO[tipo];
   const a={id,tipo,fase:h%628/100,esc:c.kid?.62:poli?1.03:c.age>70?.93:.95+n(9,11)/100,cabeza:c.kid?1.34:1,ancho:L&&!poli?L.build:poli?1.06:.92+n(11,20)/100,
@@ -210,7 +211,7 @@ function tenida(p,t){
 }
 export const lienzo=c=>(p,a,b,d,e,x,y,t)=>{c.save();c.transform(a,b,d,e,x,y);c.drawImage(tenida(p,t),-p.ox,-p.oy,p.w,p.h);c.restore();};
 export function retrato(id,w=150,h=170,bloque='',o={}){
-  const c=canvas(w,h),g=c.getContext('2d'),a=aspecto(id,bloque),k=w*(a.cabeza>1?.9:1.12)/a.esc;
+  const c=canvas(w,h),g=c.getContext('2d'),a=aspecto(id,bloque,o),k=w*(a.cabeza>1?.9:1.12)/a.esc;
   cut(g,rect(4,4,w-12,h-12,2),o.fondo||'#c9b98d',{text:.2,textScale:.7,dots:.14,seed:hash(id)});g.save();g.beginPath();g.rect(5,2,w-14,h-10);g.clip();g.translate(w*.46,h*1.12+.86*k*a.esc);g.scale(k,k);const gig=a.gigante;a.gigante=null;figura(lienzo(g),a,{pose:'',t:0,retrato:true,gesto:o.gesto});a.gigante=gig;g.restore();return c;
 }
 export function icono(id,lado=64){

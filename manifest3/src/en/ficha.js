@@ -41,5 +41,17 @@ export const EN={
   'Primera persona':'First person',
   'DNI':'ID card',
   'Es quien manejas':'This is who you\'re playing',
-  'va por su cuenta':'does as they please'
+  '{varios} y {ultimo}':'{varios} and {ultimo}',
+  'Va en':'Marching in',
+  '{bloque}, en tu grupo':'{bloque}, in your group',
+  '{bloque}, por su cuenta':'{bloque}, does as they please',
+  'Viene':'Came',
+  'sin compañía':'alone',
+  'Ahora':'Right now',
+  'Lucha por':'Fights for',
+  'Teme':'Fears',
+  'Motivos':'Reasons',
+  'Habla para descubrirlos':'Talk to find out',
+  'Cerrar':'Close',
+  'Ver':'View'
 };
