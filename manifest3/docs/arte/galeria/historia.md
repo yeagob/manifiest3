@@ -23,10 +23,9 @@ Estás en: [Documentación de Manifiest](../../INDICE.md) › [Arte](../INDICE.m
 - [La gente que llega](#la-gente-que-llega)
 - [La sala de la imprenta](#la-sala-de-la-imprenta)
 - [La imprenta, en venta](#la-imprenta-en-venta)
-- [La última noche en la sala](#la-última-noche-en-la-sala)
-- [La oferta del banco](#la-oferta-del-banco)
-- [Una semana después](#una-semana-después)
-- [El nombre](#el-nombre)
+- [La noche antes del pleno](#la-noche-antes-del-pleno)
+- [Qué contestar al banco](#qué-contestar-al-banco)
+- [Al día siguiente](#al-día-siguiente)
 - [La sala en el móvil](#la-sala-en-el-móvil)
 - [El desalojo: una carga](#el-desalojo-una-carga)
 - [El desalojo: arde el banco](#el-desalojo-arde-el-banco)
@@ -84,43 +83,37 @@ La última escena antes de salir a la calle.
 
 ## La sala de la imprenta
 
-![Adela, sentada en la sala de la imprenta, con Eli de pie a su lado y el horario de actividades en la pared](../../capturas/historia/imprenta-taller-memoria.jpg)
+![Rosa y Felipe bailan mientras Eli enseña a hacer carteles y Marcos pone música, con el horario en la pared](../../capturas/historia/imprenta-talleres.jpg)
 
 En la pared, lo que hay cada día. La ventana es de día.
 
 ## La imprenta, en venta
 
-![Adela y Eli ante la imprenta, con los carteles Centro cultural y En venta](../../capturas/historia/imprenta-en-venta.jpg)
+![Miguel y Eli ante la imprenta, con los carteles Centro cultural y En venta](../../capturas/historia/imprenta-en-venta-2.jpg)
 
-El cartel del banco aparece después de «Cuatro gatos».
+El cartel aparece después de «Cuatro gatos».
 
-## La última noche en la sala
+## La noche antes del pleno
 
-![Rosa y Francisco bailan mientras Marcos pone música y Adela mira sentada](../../capturas/historia/imprenta-ultima-noche.jpg)
+![Rosa y Francisco bailan mientras Marcos pone música y Yara mira sentada](../../capturas/historia/imprenta-noche-antes.jpg)
 
 Después de «La víspera». La ventana es de noche.
 
-## La oferta del banco
+## Qué contestar al banco
 
-![Adela pregunta si está en la imprenta, ante la pizarra con lo que ofrece el banco](../../capturas/historia/imprenta-la-oferta.jpg)
+![Samir habla ante la pizarra con lo que dice el banco](../../capturas/historia/imprenta-que-contestar.jpg)
 
 La silla roja es la de Lola, que llega más tarde.
 
-## Una semana después
+## Al día siguiente
 
-![La sala llena de gente contenta: bailan, cantan y charlan](../../capturas/historia/imprenta-la-sala-abre.jpg)
+![La sala llena de gente que baila y canta](../../capturas/historia/imprenta-sigue-abierta.jpg)
 
-Se ve al ganar «La fila azul».
-
-## El nombre
-
-![Eli junto a Adela, que sonríe sentada y dice Eli](../../capturas/historia/imprenta-eli.jpg)
-
-Es la última escena de la campaña.
+Es la última escena de la campaña. Se ve al ganar «La fila azul».
 
 ## La sala en el móvil
 
-![La sala en un móvil en vertical, con el texto debajo](../../capturas/historia/imprenta-movil.jpg)
+![La sala en un móvil en vertical, con el texto debajo](../../capturas/historia/imprenta-movil-2.jpg)
 
 El mismo reparto que el resto de las asambleas.
 

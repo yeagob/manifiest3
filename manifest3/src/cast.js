@@ -15,7 +15,7 @@ export const FEARS = tr({
 export const MOTIVES = tr({
   trabajo: {name:'El trabajo', say:'Por el trabajo: hoy cierran la imprenta, mañana será otra puerta.'},
   barrio: {name:'El barrio', say:'Por el barrio: si venden la imprenta, ¿dónde nos vamos a ver?'},
-  gente: {name:'La gente', say:'Por la gente: hay quien solo habla con alguien cuando va a la sala.'}
+  gente: {name:'La gente', say:'Por la gente: la imprenta es donde nos encontramos.'}
 });
 const c = (id,name,age,job,salary,belief,motive,mate,fear,valor,activism,items,why,hint,fearText,story,look) =>
   ({id,name,age,job,salary,belief,motive,mate,fear,valor,activism,items,why,hint,fearText,story,look});
@@ -115,7 +115,7 @@ export const CAST = tr([
      'Se perdió en unas fiestas con siete años. Lo encontró una señora con un puesto de fruta.',
      'La señora era la madre de Mauricio. Aún no se lo ha dicho.'],L('rizos',RD,S4,'sudadera','#8a9f4a',1,'')),
   c('miguel','Miguel',20,'Aprendiz de imprenta',620,'En aprender','trabajo','juan','police',46,40,['pancarta'],
-    'Es su primer trabajo. Le han dicho que será también el último de la imprenta.','Tres semanas de aprendiz y ya me enseñan a cerrar.',
+    'Aprende a imprimir en los talleres de la imprenta y no quiere dejarlo a medias.','Tres semanas de aprendiz y ya me enseñan a cerrar.',
     'Nunca los había visto tan cerca. ¿Siempre son tantos?',
     ['Tiene las uñas azules. Presume de ello en el metro.',
      'Su primera hoja salió torcida. Eli la colgó en la pared.',
@@ -169,12 +169,6 @@ export const CAST = tr([
      'El día del cierre solo vino Lola. Pagó la entrada.',
      'Se sabe de memoria un diálogo que nunca ha usado. Hoy lo lleva en la pancarta.'],L('rizos',GR,S4,'abrigo','#b0653f',1.04,'')),
 
-  c('adela','Adela',72,'Cajista jubilada',870,'En las letras','gente','carmen','alone',54,40,[],
-    'Los jueves va al taller de la memoria de la imprenta. Ya no recuerda el nombre de su hija.','Perdona, ¿tú trabajas en la imprenta? Yo entro a las siete.',
-    '¿Dónde estoy? Había una chica conmigo. La de la tinta.',
-    ['Compuso páginas durante treinta y un años. Leía mejor al revés que al derecho.',
-     'Mete la mano en la caja de letras y saca siempre la E.',
-     'La E es de Eli, su hija. Eli la deja en la caja cada jueves, antes de que ella llegue.'],L('coleta',GR,S1,'jersey','#b7392f',.94,'gafas')),
   c('lia','Lía',39,'Encuadernadora',1080,'En el sindicato','trabajo','leo','time',68,76,['pancarta'],
     'Lleva quince años cosiendo libros que no puede comprar.','El turno de tarde está al completo.',
     'Tengo a la niña en el colegio hasta las cinco.',
@@ -279,7 +273,7 @@ export const NPC = tr({
   ferrer:{id:'ferrer',name:'Capitana Ferrer',job:'Al mando del cordón',look:L('casco','#2d5b80',S2,'uniforme','#254c70',1.05,'')},
   ruiz:{id:'ruiz',name:'Agente Ruiz',job:'Prima de Luis',look:L('casco','#2d5b80',S4,'uniforme','#254c70',1,'')}
 });
-for(const i of ['adela','eli','monica','ines','ioana','alexis','maria','carmen','rosa','nadia','lola','pepa','lia','ana','sira','consuelo','noa','olga','lidia','vera','yara'])byId[i].aire='fem';
+for(const i of ['eli','monica','ines','ioana','alexis','maria','carmen','rosa','nadia','lola','pepa','lia','ana','sira','consuelo','noa','olga','lidia','vera','yara'])byId[i].aire='fem';
 for(const i of ['angel','juan','miguel'])byId[i].aire='andro';
 for(const i of ['lidia','ferrer','ruiz'])NPC[i].aire='fem';
 export const REPLIES = tr({

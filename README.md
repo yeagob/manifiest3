@@ -4,7 +4,7 @@
 
 ![La marcha corea «¡La imprenta no se cierra!» ante la Casa de la Vila](manifest3/docs/capturas/lugares/casa-de-la-vila.jpg)
 
-La imprenta de San Telmo va a cerrar y el barrio sale a la calle. En Manifiest caminas con una persona de carne y hueso: tiene oficio, un motivo para estar ahí, un miedo concreto y alguien a quien no quiere perder de vista. Convences a quien mira desde la acera, escuchas a quien duda y decides cómo pasar cuando la policía cierra la calle.
+Los vecinos de San Telmo convirtieron la vieja imprenta en su centro cultural. Ahora un banco la quiere comprar y el barrio sale a la calle. En Manifiest caminas con una persona de carne y hueso: tiene oficio, un motivo para estar ahí, un miedo concreto y alguien a quien no quiere perder de vista. Convences a quien mira desde la acera, escuchas a quien duda y decides cómo pasar cuando la policía cierra la calle.
 
 Todo está dibujado como un collage de recortes de prensa. Al día siguiente, el periódico cuenta lo que hiciste.
 

@@ -22,23 +22,23 @@ Estás en: [Documentación de Manifiest](../INDICE.md) › [Producción](INDICE.
 
 <!-- navegacion:fin -->
 
-Dura 1 minuto y 52 segundos, en horizontal, a 1080p y 60 cuadros por segundo. Está en inglés: la voz de Mónica, los rótulos y el juego. No está publicado en ningún sitio.
+Dura 1 minuto y 52 segundos, en horizontal, a 1080p y 60 cuadros por segundo. Hay una versión en castellano y otra en inglés, cada una con la voz de Mónica, los rótulos y el juego en su idioma. No está publicado en ningún sitio.
 
-Hay tres versiones, y los vídeos de las tres se conservan. La primera, del 23 de diciembre, en castellano, le encantó a Santiago. La segunda contaba la historia de Adela y no le gustó; su [guion](guion-del-trailer.md) está retirado. La tercera, la que montan estos archivos, es el primero en inglés, con los personajes de ahora y una explicación breve de la imprenta al principio.
+Hay tres versiones, y los vídeos de las tres se conservan. La primera, del 23 de diciembre, en castellano, le encantó a Santiago. La segunda contaba la historia de Adela y no le gustó; su [guion](guion-del-trailer.md) está retirado. La tercera, la que montan estos archivos, es el primero en los dos idiomas, con los personajes de ahora y una explicación breve de la imprenta al principio.
 
 ## Qué cuenta
 
-| Segundos | Qué se ve | Qué dice Mónica |
-|---|---|---|
-| 0–12 | La imprenta cerrada, en gris y rojo, que coge color. Taller, baile, función y la sala llena | When the old print shop closed, the neighbours took it back. A place to learn. To dance. To put on a show. A place to be together |
-| 12–14,6 | El cartel de «FOR SALE» y el precio | Now a bank wants to buy it |
-| 14,6–20 | Eli sola con su pancarta, en blanco y negro de periódico | On day one, Eli went out to fight for it. Nobody came |
-| 20–32 | Mónica, Francisco y Manuel con su miedo y su motivo; diez personas en una calle enorme; la víspera | Then came a bookseller. A retired miner. A signwriter with no work. And suddenly, we were ten. Fear weighs less when you share it |
-| 32–56 | Lo que se puede hacer, de 36 a 100 personas, y la portada del periódico | |
-| 56–72 | «El desalojo» y sus tres salidas, y un contenedor empujado en primera persona | They're going to come for the door. You can hold the line. You can burn it all down. Or you can get the frightened ones to safety. You decide |
-| 72–80 | Una sola voz canta en el corro; Eli sola otra vez; el corro | On day one, nobody came. Look at us now |
-| 80–104 | La pancarta y la grúa que sube hasta ver diez mil personas; tiras de gente que llenan la pantalla | |
-| 104–112 | El título y «PLAY NOW IN YOUR BROWSER, FREE» | Are you coming? Play now in your browser. Free |
+| Segundos | Qué se ve | En castellano | En inglés |
+|---|---|---|---|
+| 0–12 | La imprenta cerrada, en gris y rojo, que coge color. Taller, baile, función y la sala llena | Cuando cerró la vieja imprenta, los vecinos la recuperaron. Un sitio para aprender. Para bailar. Para ver una función. Un sitio donde hacer barrio | When the old print shop closed, the neighbours took it back. A place to learn. To dance. To put on a show. A place to be together |
+| 12–14,6 | El cartel de «EN VENTA» y el precio | Ahora la quiere comprar un banco | Now a bank wants to buy it |
+| 14,6–20 | Eli sola con su pancarta, en blanco y negro de periódico | El día uno, Eli salió a luchar por ella. No vino nadie | On day one, Eli went out to fight for it. Nobody came |
+| 20–32 | Mónica, Francisco y Manuel con su miedo y su motivo; diez personas en una calle enorme; la víspera | Luego vino una librera. Un minero jubilado. Un rotulista en paro. Y de pronto, éramos diez. El miedo pesa menos si se reparte | Then came a bookseller. A retired miner. A signwriter with no work. And suddenly, we were ten. Fear weighs less when you share it |
+| 32–56 | Lo que se puede hacer, de 36 a 100 personas, y la portada del periódico |  |  |
+| 56–72 | «El desalojo» y sus tres salidas, y un contenedor empujado en primera persona | Van a venir a por la puerta. Puedes aguantar. Puedes quemarlo todo. O puedes sacar de aquí a quien tiene miedo. Tú decides | They're going to come for the door. You can hold the line. You can burn it all down. Or you can get the frightened ones to safety. You decide |
+| 72–80 | Una sola voz canta en el corro; Eli sola otra vez; el corro | El día uno, no vino nadie. Míranos ahora | On day one, nobody came. Look at us now |
+| 80–104 | La pancarta y la grúa que sube hasta ver diez mil personas; tiras de gente que llenan la pantalla |  |  |
+| 104–112 | El título y «JUEGA AHORA EN TU NAVEGADOR, GRATIS» | ¿Vienes? Juega ahora en tu navegador, gratis | Are you coming? Play now in your browser. Free |
 
 ## Cómo se graba
 
@@ -46,13 +46,13 @@ Hay tres versiones, y los vídeos de las tres se conservan. La primera, del 23 d
 
 Para algunos planos se aparta gente, policía o contenedores que tapaban la cámara, y el incendio del banco se provoca. En «Aguantar», la carga no se da por terminada mientras dura el plano. `TOMA.cara` fija la expresión de una persona: sirve para que nadie sonría en un momento triste.
 
-`camara.mjs` abre el juego en inglés. Las escenas del taller, el baile y la función usan el dibujo de las asambleas, con las personas colocadas para el tráiler y sin el panel de la charla. Los retoques de color, los rótulos y los papeles rasgados son del montaje.
+La variable `IDIOMA`, `es` o `en`, elige el idioma del juego, los rótulos, la voz y los cánticos. Hay que dar la misma a todas las órdenes. Las escenas del taller, el baile y la función usan el dibujo de las asambleas, con las personas colocadas para el tráiler y sin el panel de la charla. Los retoques de color, los rótulos y los papeles rasgados son del montaje.
 
 ## Música, voz y sonido
 
 - La música es de Lyria 4 y solo se usa aquí. No suena dentro del juego y no está en `musica/pedidos.json`.
 - La voz es `Sulafat`, de Gemini. Los textos exactos están en `trailer/pedidos.json`.
-- Los cánticos, sintetizados sobre las consignas en inglés, la batucada, el murmullo y los efectos son los sintetizados del juego. `sonidos.mjs` los saca a archivos.
+- Los cánticos, sintetizados sobre las consignas de cada idioma, la batucada, el murmullo y los efectos son los sintetizados del juego. `sonidos.mjs` los saca a archivos.
 - La mezcla baja la música y los cánticos cuando habla Mónica.
 
 ## Rehacerlo

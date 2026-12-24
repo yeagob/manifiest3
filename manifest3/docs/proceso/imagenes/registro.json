@@ -9235,5 +9235,47 @@
  "2026-12-24-2334-miniaturas-e-iconos-para-compartir/miniatura-es.jpg": {
   "sha": "89c15213c42c7e48598cefa8643b59cb30d5146b",
   "fecha": "2026-12-24T22:35:16.014Z"
+ },
+ "2026-12-25-0023-la-imprenta-con-una-historia-sencilla/historia-imprenta-en-venta-2.jpg": {
+  "sha": "12c61820b6fa77d22374d57206f47a888d3ce884",
+  "fecha": "2026-12-24T23:23:32.263Z",
+  "publicada": [
+   "capturas/historia/imprenta-en-venta-2.jpg"
+  ]
+ },
+ "2026-12-25-0023-la-imprenta-con-una-historia-sencilla/historia-imprenta-movil-2.jpg": {
+  "sha": "4f1838634edfedd1f68fed9a4785a1eac9c56d97",
+  "fecha": "2026-12-24T23:23:32.269Z",
+  "publicada": [
+   "capturas/historia/imprenta-movil-2.jpg"
+  ]
+ },
+ "2026-12-25-0023-la-imprenta-con-una-historia-sencilla/historia-imprenta-noche-antes.jpg": {
+  "sha": "3345b014ef7343d4b69dcaad71e58922baa23f6c",
+  "fecha": "2026-12-24T23:23:32.264Z",
+  "publicada": [
+   "capturas/historia/imprenta-noche-antes.jpg"
+  ]
+ },
+ "2026-12-25-0023-la-imprenta-con-una-historia-sencilla/historia-imprenta-que-contestar.jpg": {
+  "sha": "0222aa091551dfcd58ca76c76e4466b0ce20a7ab",
+  "fecha": "2026-12-24T23:23:32.266Z",
+  "publicada": [
+   "capturas/historia/imprenta-que-contestar.jpg"
+  ]
+ },
+ "2026-12-25-0023-la-imprenta-con-una-historia-sencilla/historia-imprenta-sigue-abierta.jpg": {
+  "sha": "d088b16b56b9373c626aff77a8182a7cd8274e59",
+  "fecha": "2026-12-24T23:23:32.267Z",
+  "publicada": [
+   "capturas/historia/imprenta-sigue-abierta.jpg"
+  ]
+ },
+ "2026-12-25-0023-la-imprenta-con-una-historia-sencilla/historia-imprenta-talleres.jpg": {
+  "sha": "5656a1325f799cfd1095bbffafb51cc53b485842",
+  "fecha": "2026-12-24T23:23:32.261Z",
+  "publicada": [
+   "capturas/historia/imprenta-talleres.jpg"
+  ]
  }
 }

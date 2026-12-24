@@ -94,5 +94,6 @@ Las decisiones de Santiago, que van en [Decisiones](../../vision/decisiones.md).
 | [La policía detrás y con salidas](2026-12-24-1406-la-policia-detras-y-con-salidas.md) | La línea y la primera carga vienen desde atrás; por los lados solo se entra para disolver, con las salidas marcadas. | hecho |
 | [Dron, biblioteca y vídeo de la mani](2026-12-24-1414-dron-biblioteca-y-video-de-la-mani.md) | El dron con filtros, la biblioteca de portadas y fotos, y el vídeo aéreo que resume cada mani. | hecho |
 | [Miniaturas e iconos para compartir](2026-12-24-2334-miniaturas-e-iconos-para-compartir.md) | La miniatura de las redes, con la pancarta de cabeza en cada idioma, y el icono del juego. | hecho |
+| [La imprenta con una historia sencilla](2026-12-25-0023-la-imprenta-con-una-historia-sencilla.md) | La sala pasa a ser un sitio de talleres, teatro, conciertos y baile, y desaparece la madre de Eli. | hecho |
 
 <!-- arbol:fin -->

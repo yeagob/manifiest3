@@ -29,8 +29,6 @@ export const EN={
   'Arde el banco y cierran la imprenta':'Bank burns, print shop closed',
   'Cierran la imprenta a golpes':'Print shop closed by force',
   'Cierran la imprenta, no el barrio':'They close the print shop, not the neighbourhood',
-  'La policía cargó cuatro veces contra la puerta de la imprenta y se marchó sin precintarla. Dentro, alguien puso las máquinas en marcha. A las cinco hubo café, como cada tarde.':'The police charged the print shop door four times and left without sealing it. Inside, someone started up the machines. At five there was coffee, as there is every afternoon.',
-  'La policía entró en la imprenta en la {vez} carga y puso el precinto. El Banco Ladrillo ya tiene las llaves. En la acera quedaron doce sillas y una caja de letras.':'The police entered the print shop on the {vez} charge and sealed it. Brick Bank now has the keys. Twelve chairs and a case of type were left out on the pavement.',
   'primera':'first',
   'segunda':'second',
   'tercera':'third',
@@ -46,5 +44,7 @@ export const EN={
   'Otras {n} pasaron la noche en comisaría.':'Another {n} spent the night at the police station.',
   'Una pasó la noche en comisaría.':'One spent the night at the police station.',
   'vuelven a casa':'back home',
-  'salieron acompañadas':'walked out by someone'
+  'salieron acompañadas':'walked out by someone',
+  'La policía cargó cuatro veces contra la puerta de la imprenta y se marchó sin precintarla. Dentro, alguien puso las máquinas en marcha. Por la tarde hubo taller, como siempre.':'The police charged the print shop door four times and left without sealing it. Inside, someone started up the machines. In the afternoon there was a workshop, as always.',
+  'La policía entró en la imprenta en la {vez} carga y puso el precinto. El Banco Ladrillo ya tiene las llaves. En la acera quedaron las sillas del último concierto.':'The police got into the print shop on the {vez} charge and sealed it. Banco Ladrillo already has the keys. The chairs from the last concert were left on the pavement.'
 };
