@@ -28,9 +28,9 @@ Estás en: [Documentación de Manifiest](../../INDICE.md) › [Arte](../INDICE.m
 
 Al empezar solo hay un objetivo, la tarjeta de Eli y una flecha.
 
-![La etiqueta de Mónica con el botón Manejar a Mónica resaltado](../../capturas/progresion/llevar.jpg)
+![La cara de Mónica resaltada en la tarjeta de Eli](../../capturas/progresion/llevar.jpg)
 
-Mónica es de tu grupo y se la puede llevar. El botón que toca se resalta en amarillo.
+Mónica es de tu grupo y se la puede llevar. Se pulsa su cara en la tarjeta, que se resalta en amarillo.
 
 ![El panel de pedir con un único botón](../../capturas/progresion/pedir.jpg)
 

@@ -5,7 +5,7 @@ import {spawn} from 'node:child_process';
 import {existsSync} from 'node:fs';
 import {mkdtemp,readdir,readFile,rm,writeFile} from 'node:fs/promises';
 import {tmpdir} from 'node:os';
-import {join} from 'node:path';
+import {join,matchesGlob} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {abrirBase,abrirLocal,abrirTurso} from '../servidor/base.mjs';
 import {arrancar} from '../servidor/local.mjs';
@@ -346,6 +346,8 @@ test('lo que se publica es solo el juego',async()=>{
   assert.deepEqual(await readdir(destino),['index.html']);assert.equal(await readFile(join(destino,'index.html'),'utf8'),PAGINA);
   await preparar(juego,destino,{});assert.match(await readFile(join(destino,'index.html'),'utf8'),/<html lang="es" data-compania="no">/);assert.match(await readFile(join(RAIZ,'Jugar.html'),'utf8'),/<html lang="es">/);
   const v=JSON.parse(await readFile(join(RAIZ,'vercel.json'),'utf8'));assert.equal(v.outputDirectory,'publico');assert.equal(v.buildCommand,'node servidor/publicar.mjs');
+  const reglas=Object.entries(v.git.deploymentEnabled),despliega=r=>{const l=reglas.filter(([p])=>matchesGlob(r,p));return !l.length||l.some(([,q])=>q);};
+  assert.ok(despliega('main'));for(const r of ['develop','feature/12-cordon-en-movil','release/0.0.1','hotfix/0.0.2','claude/hilo'])assert.ok(!despliega(r),r);
 });
 test('compania.js cabe en el juego compilado',async()=>{assert.match(await bundle('compania.js'),/return \{crearCompania,publicar\};/);});
 test('el arranque local sirve el juego y la API y ningún otro archivo',async()=>{

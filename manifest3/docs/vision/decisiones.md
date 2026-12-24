@@ -2,7 +2,7 @@
 titulo: Decisiones
 resumen: Lo que Santiago ha pedido, elegido o descartado, con su fecha. Se lee antes de cambiar diseño.
 estado: hecho
-actualizado: 2026-12-23
+actualizado: 2026-12-24
 codigo: []
 skills: []
 ---
@@ -25,8 +25,7 @@ Estás en: [Documentación de Manifiest](../INDICE.md) › [Visión](INDICE.md)
   - [Pancarta, prensa y mapa](#pancarta-prensa-y-mapa)
   - [Personas, inventario y DNI](#personas-inventario-y-dni)
   - [Progresión](#progresión)
-  - [Arte](#arte)
-  - [Multijugador, editor, técnica y forma de trabajar](#multijugador-editor-técnica-y-forma-de-trabajar)
+  - [Arte, multijugador, editor, técnica y forma de trabajar](#arte-multijugador-editor-técnica-y-forma-de-trabajar)
 - [Relacionado](#relacionado)
 
 <!-- navegacion:fin -->
@@ -41,8 +40,17 @@ Lo más reciente va arriba, agrupado por día. Cada fila dice qué se decidió y
 
 | Decisión | Afecta a |
 |---|---|
-| El tráiler se queda como está, porque es emotivo, y solo cambian Eli y los edificios. Quizás más adelante lleve algún momento en primera persona, como empujar un contenedor, y otro con el periódico | [Tráiler](../produccion/trailer.md) |
-| Tiene que haber más paridad: más caras y pelos que parezcan femeninos o andróginos | [Cabezas](../arte/personajes/cabezas.md#caras-femeninas-y-andróginas) |
+| La policía va detrás de la mani y a veces delante, nunca a los lados. Las cargas suelen empezar desde atrás. Solo entra por los lados para disolver, con un plan para que la gente pueda huir. Nunca encierra a una mani | [Análisis policial](../policia/analisis.md) |
+| Los paneles no tapan la manifestación. Al pinchar en alguien, su cara, su estado, «Ver» e «Interactuar» salen en el panel de abajo. Las cuatro barras, energía, miedo, activismo y valor, se ven a la vez, a la mitad de ancho, y pinchar en alguien de «Viene con» pasa directamente a manejarle | [Persona elegida](../interfaz/ficha.md#la-persona-elegida), [Pantalla](../interfaz/pantalla.md#al-cambiar-de-persona) |
+| La imprenta es el centro cultural y el alma del barrio, con actividades de los mayores. La reclama un banco, que es el dueño, para venderla. La primera campaña lo cuenta con todos sus matices | [La imprenta](../historia/la-imprenta.md) |
+| Habrá un tráiler nuevo sobre ese lugar, que haga llorar, con el mismo tono, crescendo, narración y música que el primero. Acaba con «Juega ahora en tu navegador, gratis» | [Guion del segundo tráiler](../produccion/guion-del-trailer.md) |
+| La pantalla principal lleva un icono de compartir, con tres bolitas unidas por dos líneas, uno de GitHub que abre el repositorio y un bichito que abre un formulario de Google. Las fotos del móvil y las portadas del periódico se comparten con un enlace al juego, por los canales normales del móvil y del ordenador | [Compartir](../interfaz/compartir.md#los-iconos-de-la-portada) |
+| Hay un modo foto en el que se toma el control de un dron, con filtros. Sus fotos son solo para la biblioteca de quien juega | [Dron](../interfaz/dron.md) |
+| Hay una biblioteca con las portadas conseguidas, las fotos compartidas y las del dron | [Biblioteca](../interfaz/biblioteca.md) |
+| Al final de cada mani se puede ver su vídeo: un dron la sigue desde el aire en diagonal, no cenital, a baja altura, para que se vea bien a la gente. Puede subir un poco si queda mejor | [Vídeo de la mani](../historia/video-de-la-mani.md) |
+| En los cruces, el selector es la propia ruta y no unos botones abajo. Al pasar el ratón o tocarla se explica qué tiene de especial, y se confirma con «Ir por aquí» | [Elegir la ruta](../interfaz/elegir-ruta.md) |
+| **La paridad es un principio esencial del juego.** En «Cuatro gatos» la mitad son mujeres, y también tienen sus frases en el tutorial y en la asamblea. Hay más caras y pelos que parezcan femeninos o andróginos | [Pilares](pilares.md#paridad), [Asambleas](../historia/asambleas.md), [Cabezas](../arte/personajes/cabezas.md#caras-femeninas-y-andróginas) |
+| Se puede jugar como la policía: se decide dónde van los agentes, cuántos y cómo se reparten, y se ve si les atacan, su ánimo y su miedo. Quien juega decide si obedece las órdenes, y no hay un único final bueno. Al mando, la policía va detrás o delante, nunca a los lados salvo para disolver, siempre deja salidas y nunca rodea | [Al mando de la policía](../policia/al-mando.md) |
 | Cada persona tiene al menos cuatro caras, normal, cantando, contenta y asustada, y sus ojos tienen alguna variante además del parpadeo. Las caras no pueden verse fijas, sobre todo en la asamblea | [Cabezas](../arte/personajes/cabezas.md#las-expresiones), [Asambleas](../historia/asambleas.md) |
 
 ## 23 de diciembre de 2026
@@ -52,7 +60,7 @@ Lo más reciente va arriba, agrupado por día. Cada fila dice qué se decidió y
 | Hay un tráiler hecho con imágenes reales del juego, con guion, narración y una música propia generadas con Gemini, y acabado profesional | [Tráiler](../produccion/trailer.md) |
 | La banda sonora del juego es la música que se pone dentro de la mani. La del tráiler es otra, solo para él | [Tráiler](../produccion/trailer.md), [Músicas](../arte/musicas.md) |
 | Quien entra tiene que saber jugar sin explicaciones: el juego enseña jugando, también en el tutorial, y en «El desalojo» queda claro si se avanza o no | [Aprender a jugar](../interfaz/aprender-a-jugar.md) |
-| Los objetos de la calle se pinchan en la vista lateral y en primera persona se ven todos. Pinchar en uno del inventario lo usa, en vez de abrir la ficha. Se puede pintar, pegar carteles y quemar en más sitios | [Cosas de la calle](../interfaz/cosas-de-la-calle.md) |
+| Los objetos de la calle se pinchan en la vista lateral y en primera persona se ven todos. Pinchar en uno del inventario lo usa, en vez de abrir la ficha. Se puede pintar, pegar carteles y quemar en más sitios. Desde el 24 de diciembre, un muro libre se puede usar siempre, de los montones se cogen piedras y lanzar es apuntar: se ve la trayectoria y dónde caerá, también contra locales y cristales | [Cosas de la calle](../interfaz/cosas-de-la-calle.md) |
 | La policía mantiene una línea y carga toda junta, a porrazos, para dispersar. Antes de que se autorice la carga solo detiene a quien ha visto cometer un delito, sobre todo si se queda rezagado; después, a cualquiera. Cada detención se avisa con el nombre, y toda la mani grita y abuchea. Delante de los fotógrafos se suaviza, salvo en una carga | [Táctica policial](../policia/tactica.md) |
 | Las cámaras registran quién empieza. Si carga primero la policía, la prensa se pone del lado de los manifestantes; si antes registra incidentes, del lado de la policía | [Quién empezó](../historia/quien-empezo.md) |
 | A los niños se les tiene que ver: van siempre en primera fila, la de más abajo, y se distinguen por un globo o, a veces, por un molinillo en alto | [Tipos de personaje](../arte/personajes/tipos.md#familias-juguetes-y-niños-a-hombros) |
@@ -65,14 +73,13 @@ Lo más reciente va arriba, agrupado por día. Cada fila dice qué se decidió y
 | En el editor se puede grabar un cántico propio. Un proceso determinista lo distorsiona y lo multiplica hasta que parece el de una multitud, con tres niveles: cantan unos pocos, muchos o todos | [Cánticos grabados](../editor/canticos.md) |
 | Durante una conversación, los cánticos y el ambiente se amortiguan y bajan un poco | [Sonido](../arte/sonido.md) |
 | El final de los cánticos se apaga suave y con eco, con poca y con mucha gente | [Sonido](../arte/sonido.md) |
-| Las voces de un cántico van desfasadas y son distintas entre sí. No tienen que sonar armonizadas | [Sonido](../arte/sonido.md) |
-| Los cánticos no llevan golpes graves ni pisotones debajo | [Sonido](../arte/sonido.md) |
+| Las voces de un cántico van desfasadas y son distintas entre sí. No tienen que sonar armonizadas. Los cánticos no llevan golpes graves ni pisotones debajo | [Sonido](../arte/sonido.md) |
 | En la asamblea hay tres decisiones con cuatro opciones, de 100, 75, 50 y 25 % de acierto. Todas suman algo, se enseña al elegir y de ellas depende cuánta gente viene a la mani siguiente | [Asambleas](../historia/asambleas.md) |
 | Hay otros dos momentos en los que se contesta sin que cambie nada, para pensar qué se le diría a alguien. Uno es «¿y si solo vienen diez?» | [Asambleas](../historia/asambleas.md) |
 | El mapa indica con mucha claridad el final de la ruta, donde hay que parar, y cuánto falta | [Mapa](../interfaz/mapa.md) |
 | Se pueden fijar en cualquier momento órdenes como «¡Vamos!» y «¡Parad!» para tenerlas a mano. Es una prueba: se queda si se entiende bien | [Pantalla](../interfaz/pantalla.md) |
 | La barra de abajo tiene cinco botones como mucho. «Pedir» está siempre; los demás son lo fijado y lo último que se ha hecho. Se fija con un botoncito o dejando el dedo apretado | [Pantalla](../interfaz/pantalla.md#pocos-botones) |
-| «Interactuar» sustituye a «Hablar» y sale solo al pinchar en alguien o en algo, como un contenedor, o en primera persona | [Etiqueta](../interfaz/ficha.md#la-etiqueta) |
+| «Interactuar» sustituye a «Hablar» y sale solo al pinchar en alguien o en algo, como un contenedor, o en primera persona | [Persona elegida](../interfaz/ficha.md#la-persona-elegida) |
 | Los controles de tiempo se pueden ocultar y tienen pausa y seguir en un botón, ×2 y ×3. En pausa se congela todo, pero se recorre la mani, se pincha en la gente y se ven inventarios | [Pantalla](../interfaz/pantalla.md) |
 
 ## 22 de diciembre de 2026
@@ -180,7 +187,6 @@ Santiago jugó la primera mani y probó el editor. En la mani encontró problema
 | Quien baila o se atreve a bailar sube su energía. Los bailarines son clave | [Acciones](../acciones/INDICE.md), [Personas](../personas/INDICE.md) |
 | El periodista se puede manejar y hace fotos | [Personas](../personas/INDICE.md) |
 | Hay personas que comunican en redes. Los influencers son clave, y el móvil es importante | [Personas](../personas/INDICE.md) |
-| Entre los comercios hay bancos y multinacionales, como una con una pera mordida en el logotipo. Se puede ejercer violencia contra los locales; quien juega decide contra cuáles, y son objetivos | [Acciones](../acciones/INDICE.md), [Mundo](../mundo/INDICE.md) |
 
 ### Pancarta, prensa y mapa
 
@@ -191,7 +197,7 @@ Santiago jugó la primera mani y probó el editor. En la mani encontró problema
 | La foto del periódico es una captura de un momento real de la partida | [Historia](../historia/INDICE.md) |
 | Al sacar una cámara se para el tiempo y se mira alrededor en 360 grados, con la gente mirando a quien hace la foto | [Fotografiar](../acciones/fotografiar.md) |
 | Cualquier persona adulta hace fotos con su móvil, desde su punto de vista | [Fotografiar](../acciones/fotografiar.md) |
-| Hay redes sociales inventadas para compartir fotos y textos, y avisan de lo que comparten los compañeros | [Comunicar en redes](../acciones/comunicar-en-redes.md) |
+| Hay una sola red social inventada para compartir fotos y textos, que avisa de lo que comparten los compañeros, y una pestaña de noticias que solo se leen. Cambiado el 24 de diciembre de 2026: antes eran tres redes. El móvil se cierra con «Cerrar», no con «Guardar», que parece guardar la partida | [Comunicar en redes](../acciones/comunicar-en-redes.md) |
 | El mapa muestra la ruta acordada, la que se sigue y las alternativas con objetivos propios | [Interfaz](../interfaz/INDICE.md), [Mundo](../mundo/INDICE.md) |
 | El mapa no es lineal: las rutas se definen sobre ciudades reales, tienen sentido y generan el nivel | [Niveles desde mapas reales](../mundo/niveles-desde-mapas.md) |
 | Al atravesar una calle o una avenida se ve cómo se abre hacia el fondo | [Niveles desde mapas reales](../mundo/niveles-desde-mapas.md) |
@@ -209,9 +215,8 @@ Santiago jugó la primera mani y probó el editor. En la mani encontró problema
 | Las piedras se cogen del escenario | [Inventario](../acciones/inventario/INDICE.md) |
 | Se da por hecho que todo el mundo lleva mochila o bolso. De momento no se dibuja ni es un objeto | [Inventario](../acciones/inventario/INDICE.md) |
 | Cada tipo de persona y cada grupo tiene su propio inventario | [Inventario](../acciones/inventario/INDICE.md) |
-| Todo el mundo lleva DNI, salvo quien no quiera llevarlo, como quizá los activistas. Al pinchar en él se ve | [Inventario](../acciones/inventario/INDICE.md) |
+| Todo el mundo lleva DNI, salvo quien no quiera llevarlo, como quizá los activistas. Al pinchar en él se ve, y es la forma de entrar en la ficha de cada persona | [Interfaz](../interfaz/INDICE.md), [Inventario](../acciones/inventario/INDICE.md) |
 | Todas las personas adultas llevan móvil | [Inventario](../acciones/inventario/INDICE.md) |
-| El carnet de identidad es la forma de entrar en la ficha de cada persona | [Interfaz](../interfaz/INDICE.md), [Inventario](../acciones/inventario/INDICE.md) |
 | Hay policía infiltrada | [Policía](../policia/INDICE.md) |
 | No todo el mundo está disponible: hay personas con las que no se puede interactuar. Cambiado el 23 de diciembre de 2026: se puede hablar con cualquiera | [Trato](../personas/trato.md) |
 | Puede haber grupos que se manejan solos | [Manifestación](../manifestacion/INDICE.md) |
@@ -231,16 +236,10 @@ Santiago jugó la primera mani y probó el editor. En la mani encontró problema
 | Cada misión se centra en un grupo concreto y distinto. El foco está en lo pequeño, no en toda la mani | [Misiones](../historia/misiones/INDICE.md) |
 | Lo demás se desbloquea poco a poco. Solo al final se maneja una mani gigante, tipo 15M | [Misiones](../historia/misiones/INDICE.md) |
 | La manifestación del 11N en Santa Maria de Palautordera será una de las primeras misiones. Santiago dará la ruta y los detalles | [11N en Santa Maria de Palautordera](../historia/misiones/once-n-palautordera.md) |
-| Hay que replantear toda la progresión. Ahora toca reducir y hacer una progresión pequeña que permita entender cómo funciona el juego y mejorar los sistemas | [Misiones](../historia/misiones/INDICE.md) |
-| Los niveles concretos quedan para más adelante | [Misiones](../historia/misiones/INDICE.md) |
 
-### Arte
+### Arte, multijugador, editor, técnica y forma de trabajar
 
-Están en [Decisiones de arte](decisiones-de-arte.md).
-
-### Multijugador, editor, técnica y forma de trabajar
-
-Están en [Decisiones técnicas](decisiones-tecnicas.md).
+Están en [Decisiones de arte](decisiones-de-arte.md) y en [Decisiones técnicas](decisiones-tecnicas.md).
 
 ## Relacionado
 

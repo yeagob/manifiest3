@@ -4,7 +4,7 @@ import * as G from '../src/sim.js';
 import {lead,get} from '../src/nucleo.js';
 import {CAST} from '../src/cast.js';
 import {foto,fotoDe,prensaStep,elegirPortada,CARRETE,encuadre,ojo,mejorAngulo,puedeFoto} from '../src/prensa.js';
-import {REDES,AQUI,compartir,compartirComo,frases,redesStep,redes,siguen,sinLeer,leer} from '../src/redes.js';
+import {RED,AQUI,ECOS,NOTICIAS,CUENTAS,esNoticia,compartir,compartirComo,frases,redesStep,redes,siguen,sinLeer,leer} from '../src/redes.js';
 import {redaccion,portada} from '../src/portada.js';
 import {movil} from '../src/movil.js';
 const img=()=>'x';
@@ -28,16 +28,16 @@ test('toda persona adulta lleva móvil y puede hacer una foto; las criaturas no'
   const s=juego('grande'),l=s.people.filter(p=>p.role==='mani');assert.ok(l.length>50);for(const p of l)assert.equal(puedeFoto(p),!p.kid,p.id);
   const v=juego('vispera');assert.ok(foto(v,0,1.1,1));assert.ok(v.photos[0].selfie);assert.equal(v.photos[0].by,v.ctrl);
 });
-test('cada foto se comparte una vez en cada red, con espera, y sube lo que le toca',()=>{
-  const s=juego();foto(s,0);const n=s.photos[0].n;s.ctrl='vera';const m=s.media;assert.ok(compartir(s,'postal',n));assert.ok(s.media>m);assert.equal(redes(s).posts[0].red,'postal');assert.equal(redes(s).posts[0].foto,n);
-  assert.ok(!compartir(s,'revuelo',n));redes(s).pubT=0;assert.ok(!compartir(s,'postal',n));assert.ok(compartir(s,'revuelo',n));redes(s).pubT=0;assert.ok(!compartir(s,'nada',n));assert.ok(!compartir(s,'corrillo',999));
+test('cada foto se comparte una sola vez, con espera, y sube lo que le toca',()=>{
+  const s=juego();foto(s,0);const n=s.photos[0].n;s.ctrl='vera';const m=s.media;assert.ok(compartir(s,n));assert.ok(s.media>m);assert.equal(redes(s).posts[0].foto,n);
+  assert.ok(!compartir(s,0));redes(s).pubT=0;assert.ok(!compartir(s,n));assert.ok(!compartir(s,999));assert.ok(compartir(s,0));
 });
 test('decir dónde estáis tiene su propia espera',()=>{
-  const s=juego(),p=lead(s),i=()=>frases(s,p).indexOf(AQUI);assert.ok(compartir(s,'corrillo',0,i()));redes(s).pubT=0;assert.ok(!compartir(s,'corrillo',0,i()));assert.ok(compartir(s,'corrillo',0,0));
+  const s=juego(),p=lead(s),i=()=>frases(s,p).indexOf(AQUI);assert.ok(compartir(s,0,i()));redes(s).pubT=0;assert.ok(!compartir(s,0,i()));assert.ok(compartir(s,0,0));
 });
 test('un compañero hace una foto, la comparte y llega como aviso sin leer',()=>{
-  const s=juego(),p=get(s,'vera');corro(s,p,'roda',4);const f=fotoDe(s,p);assert.equal(f.k,'roda');assert.equal(f.by,'vera');assert.ok(compartirComo(s,p,'postal',f.n));
-  assert.equal(sinLeer(s),1);assert.equal(sinLeer(s,'postal'),1);assert.equal(sinLeer(s,'revuelo'),0);leer(s);assert.equal(sinLeer(s),0);assert.ok(siguen(s,'vera')>11000);
+  const s=juego(),p=get(s,'vera');corro(s,p,'roda',4);const f=fotoDe(s,p);assert.equal(f.k,'roda');assert.equal(f.by,'vera');assert.ok(compartirComo(s,p,f.n));
+  assert.equal(sinLeer(s),1);assert.equal(sinLeer(s,'red'),1);assert.equal(sinLeer(s,'noticias'),0);leer(s,'noticias');assert.equal(sinLeer(s),1);leer(s,'red');assert.equal(sinLeer(s),0);assert.ok(siguen(s,'vera')>11000);
 });
 test('el directo trae a los seguidores',()=>{
   const s=juego();s.ctrl='vera';s.live='vera';let vino='';for(let i=0;i<30*80&&!vino;i++){s.tick++;redesStep(s,1/30,(q,id)=>{vino=id;});}
@@ -51,12 +51,18 @@ test('la portada usa la foto elegida y solo se elige una vez',()=>{
 test('sin cámara también queda una foto de un momento fuerte',()=>{
   const s=juego();s.tick=15;s.charge={t:0,dur:9,sat:0};prensaStep(s,1/30);assert.equal(s.photos.length,1);assert.ok(s.photos[0].auto);
 });
-test('el teléfono enseña las tres redes, el envío y las llamadas tras guardar y cargar',()=>{
+test('lo que pasa sale una vez en las noticias, que solo se leen, y no en la red',()=>{
+  for(const k in ECOS)assert.ok(NOTICIAS[k],k);for(const k in NOTICIAS)assert.ok(CUENTAS[NOTICIAS[k][0]].medio,k);for(const l of Object.values(ECOS))for(const [by] of l)assert.ok(!CUENTAS[by].medio,by);
+  const s=juego();s.deeds.mural=1;for(let i=0;i<30*20;i++){s.tick++;redesStep(s,1/30,()=>{});}
+  const l=redes(s).posts,[q]=l.filter(esNoticia);assert.equal(l.filter(esNoticia).length,1);assert.equal(l.length,2);assert.equal(sinLeer(s,'noticias'),1);
+  const n=movil(s,'noticias',img),r=movil(s,'red',img);assert.ok(n.includes(q.text));assert.ok(!r.includes(q.text));assert.doesNotMatch(n,/movil:subir|accion:|compartir:/);assert.match(r,/movil:subir/);
+});
+test('el teléfono enseña la red, las noticias, el envío y las llamadas tras guardar y cargar',()=>{
   const s=juego();corre(s,20);const q=JSON.parse(JSON.stringify(s));redesStep(q,1/30,()=>{});prensaStep(q,1/30);foto(q,0);const n=q.photos.at(-1)?.n||0;
-  for(const w of REDES)assert.match(movil(q,w.id,img,()=>'y'),new RegExp(w.name));q.ctrl='vera';assert.match(movil(q,'revuelo',img,()=>'y'),/@vera/);assert.match(movil(q,'subir:'+n+':0',img),/compartir:postal/);assert.match(movil(q,'llamadas',img),/Vera/);
+  for(const t of ['red','noticias','llamadas'])assert.match(movil(q,t,img,()=>'y'),new RegExp(RED.name+'.*Noticias.*Llamar.*'));assert.match(movil(q,'',img),/>Cerrar</);q.ctrl='vera';assert.match(movil(q,'red',img,()=>'y'),/@vera/);assert.match(movil(q,'subir:'+n+':0',img),/compartir:\d+:0/);assert.match(movil(q,'llamadas',img),/Vera/);
 });
 test('la misma semilla da las mismas fotos y publicaciones',()=>{
-  const una=()=>{const s=juego();corre(s,5);foto(s,.4);compartir(s,'revuelo',s.photos.at(-1).n);corre(s,15);return JSON.stringify([s.photos,s.red,s.media]);};assert.equal(una(),una());
+  const una=()=>{const s=juego();corre(s,5);foto(s,.4);compartir(s,s.photos.at(-1).n);corre(s,15);return JSON.stringify([s.photos,s.red,s.media]);};assert.equal(una(),una());
 });
 
 test('una tienda del barrio y una gran marca se cuentan de forma distinta',()=>{

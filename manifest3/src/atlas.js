@@ -56,7 +56,7 @@ export const atlasPasos=function*(res=128){
   for(const pag of [0,1]){
     const g=paginas[pag].getContext('2d');let x=HUECO,y=HUECO,f=0;
     for(const p of l.filter(p=>p.pag===pag).sort((a,b)=>b.H-a.H)){
-      if(x+p.W+HUECO>LADO){x=HUECO;y+=f+HUECO;f=0;}if(y+p.H+HUECO>LADO)throw Error('El atlas no cabe en la página '+pag+': '+p.n);
+      if(x+p.W+HUECO>LADO){x=HUECO;y+=f+HUECO;f=0;}if(y+p.H+HUECO>LADO)throw Error(`El atlas no cabe en la página ${pag}: ${p.n}`);
       g.drawImage(p.img,x,y);const q=piezas[p.n]={i:lista.length,nombre:p.n,pag,u0:x/LADO,v0:y/LADO,u1:(x+p.W)/LADO,v1:(y+p.H)/LADO,ox:p.ox,oy:p.oy,w:p.w,h:p.h};lista.push(q);x+=p.W+HUECO;f=Math.max(f,p.H);
     }
     paginas[pag].usado=y+f;yield n;
@@ -66,4 +66,4 @@ export const atlasPasos=function*(res=128){
 export function atlas(res=128){
   if(hecho)return hecho;const p=atlasPasos(res);let q;do q=p.next();while(!q.done);return q.value;
 }
-export const pieza=n=>{const p=atlas().piezas[n];if(!p)throw Error('Falta la pieza '+n);return p;};
+export const pieza=n=>{const p=atlas().piezas[n];if(!p)throw Error(`Falta la pieza ${n}`);return p;};

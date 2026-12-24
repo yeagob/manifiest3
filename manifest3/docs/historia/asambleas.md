@@ -2,8 +2,8 @@
 titulo: Asambleas
 resumen: Lo que se cuenta entre una mani y la siguiente: días que pasan, asamblea, qué falló y qué se decide.
 estado: en-curso
-actualizado: 2026-12-23
-codigo: [src/asambleas.js, src/asamblea.js, src/asamblea.css, src/escenario.js, src/lugares.js, tests/asambleas.test.js, qa/asambleas.mjs]
+actualizado: 2026-12-24
+codigo: [src/asambleas.js, src/asamblea.js, src/asamblea.css, src/escenario.js, src/lugares.js, tests/asambleas.test.js, tests/paridad.test.js, qa/asambleas.mjs]
 skills: [ampliar-asambleas]
 ---
 # Asambleas
@@ -16,7 +16,9 @@ Estás en: [Documentación de Manifiest](../INDICE.md) › [Historia](INDICE.md)
 
 - [Qué es](#qué-es)
 - [De «Cuatro gatos» a «La víspera»](#de-cuatro-gatos-a-la-víspera)
-- [Las decisiones](#las-decisiones)
+- [De «La víspera» a «Papel y cola»](#de-la-víspera-a-papel-y-cola)
+- [Una semana después](#una-semana-después)
+- [Las decisiones de «Cuatro gatos»](#las-decisiones-de-cuatro-gatos)
 - [Cómo se ve y se maneja](#cómo-se-ve-y-se-maneja)
 - [Cómo funciona](#cómo-funciona)
 - [Cómo se añade otra](#cómo-se-añade-otra)
@@ -24,7 +26,7 @@ Estás en: [Documentación de Manifiest](../INDICE.md) › [Historia](INDICE.md)
 
 <!-- navegacion:fin -->
 
-Entre una mani y la siguiente se cuenta lo que ha pasado en esos días y se asiste a la asamblea que la prepara. De momento existe la que va de «Cuatro gatos» a «La víspera». Las tres últimas de la progresión ocurren el mismo día, el del cierre, y pasan de una a otra sin contar nada.
+Entre una mani y la siguiente se cuenta lo que ha pasado en esos días y se asiste a la asamblea que la prepara. Hay dos: de «Cuatro gatos» a «La víspera» y de «La víspera» a «Papel y cola». Las tres últimas manis ocurren el mismo día y pasan de una a otra sin contar nada. Tras ganar la última se ve [qué pasó una semana después](#una-semana-después).
 
 ## Qué es
 
@@ -41,21 +43,46 @@ Es una parte de historia en la que se toman decisiones. Sirve para cuatro cosas:
 |---|---|---|
 | Domingo 3 | Portal de Eli | Vuelve sola con la pancarta |
 | Lunes 4 | Librería y casa de Eli | Mónica llama y pregunta cuándo es la siguiente |
-| Jueves 7 | Imprenta San Telmo | Aparece el aviso de cierre para el jueves 21 |
+| Jueves 7 | La sala de la imprenta | Taller de la memoria: Adela saca la E |
+| Jueves 7, a la salida | Imprenta San Telmo | El Banco Ladrillo vende el edificio y quiere las llaves el jueves 21 |
 | Del viernes 8 al martes 12 | La calle | Puerta a puerta para llamar a la asamblea |
 | Miércoles 13 | Taller de la imprenta | La asamblea |
 | Miércoles 20 | El solar | Llega la gente que han traído las decisiones |
 
-La silla vacía es la de quien falta por llegar, y la ocupa Yara. Son las once personas que salen seguro en «La víspera».
+La silla vacía es la de quien falta por llegar, y la ocupa Yara. Son las once personas que salen seguro en «La víspera», seis de ellas mujeres.
 
-## Las decisiones
+Lola limpia en el Ayuntamiento y sabe qué despachos se quedan vacíos y a qué hora. Pepa vendía entradas en el cine y sabe hacer que la gente se pare ante un cartel. Santiago pidió [paridad](../vision/pilares.md#paridad). Suposición: que sean ellas dos, en lugar de Vicente y Manuel, que salen en manis posteriores.
+
+## De «La víspera» a «Papel y cola»
+
+| Día | Dónde | Qué pasa |
+|---|---|---|
+| Miércoles 20, después de la mani | La sala | Nadie quiere irse: mantas, caldo y baile |
+| Miércoles 20, cerca de las doce | La sala | Llega la oferta del banco y hay que contestar |
+| Jueves 21, a las ocho | Imprenta San Telmo | Nadie ha entregado las llaves y Eli sube la persiana |
+
+La pizarra apunta qué ofrece el banco y qué hará el barrio. Samir cree que la oferta quizá es lo mejor que se va a sacar, y Felipe recuerda que la obra daría trabajo: las dos cosas son razonables y nadie las ridiculiza. Adela pregunta si está en la imprenta, porque los jueves tiene taller. El fondo de todo esto está en [La imprenta](la-imprenta.md).
+
+| Decisión | 100 % | 75 % | 50 % | 25 % |
+|---|---|---|---|---|
+| Qué contestar al banco | Que no, con nombres | Invitarles a un café | Que es legal, pero no justo | Pedir más dinero |
+| Por dónde empezar el jueves | El mercado | Las casas de la gente mayor | El instituto | La puerta del banco |
+| Qué hacer con las llaves esa noche | Puerta abierta y café | Dormir por turnos | Avisar a la prensa | Cerrar con llave |
+
+A «Papel y cola» van entre 33 y 42 personas. Suposición: los días, lo que ofrece el banco y las decisiones los ha propuesto quien lo ha escrito.
+
+## Una semana después
+
+Al completar «La fila azul», la noche en la imprenta ofrece «Una semana después»: tres escenas sin decisiones, en `FINALES`. El jueves 28 la sala abre a su hora, Adela saca la E y dice el nombre de su hija. Al terminar se vuelve a la portada.
+
+## Las decisiones de «Cuatro gatos»
 
 Hay cinco momentos en los que contesta Eli, con cuatro respuestas cada uno. Tres cambian la mani siguiente:
 
 | Decisión | 100 % | 75 % | 50 % | 25 % |
 |---|---|---|---|---|
 | Cómo llamar a la gente | Puerta a puerta | En el trabajo | Carteles | Mensaje al grupo |
-| Qué contar | A quién le pasará después | Quién se va a la calle | «No al cierre» | Las siglas del sindicato |
+| Qué contar | Lo que pasa allí cada tarde | Quién se va a la calle | «No al cierre» | Las siglas del sindicato |
 | Qué hacer con el miedo | Ir a buscarles y volver en grupo | Turnos de cuidados | Quedar antes | Decir que no pasa nada |
 
 - Cada una suma cuatro, tres, dos o una persona. Ninguna deja de sumar. El refuerzo va de 3 a 12, así que a «La víspera» van entre 14 y 23 personas.
@@ -88,6 +115,8 @@ Empieza al pulsar «Lo que pasó después» tras «Cuatro gatos», y al terminar
 
 - `ASAMBLEAS`, en `asambleas.js`, guarda las escenas de cada una con el nombre de la misión a la que sigue.
 - La charla se convierte en una conversación del [sistema de conversaciones](../personas/conversaciones.md), con varias voces.
+- `FINALES`, también en `asambleas.js`, guarda las escenas que cierran la historia. Van detrás de una misión, no tienen charla y la última lleva su propio `boton`.
+- `noche`, en una escena, oscurece la ventana de la sala.
 - `lugares.js` dibuja los fondos y la pizarra. `escenario.js` coloca a la gente encima y `asamblea.js` lleva la pantalla.
 - El refuerzo viaja en `carry.refuerzo`, con la misión a la que va. `newGame` lo suma al bloque marcado con `refuerza` o, si no hay, al último activo. El valor por defecto es el campo `refuerzo` del nivel.
 - `tono` es la cara de un turno. La lleva quien habla y también el resto, salvo que `animo` diga otra. Si no hay ninguno, decide el acierto. En las escenas sin charla, `animo` se pone en cada persona.

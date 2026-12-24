@@ -1,3 +1,4 @@
+import {tr} from './idioma.js';
 export const INK='#25201f';
 export const CREAM='#efe2bd';
 export const RED='#b7392f';
@@ -15,7 +16,7 @@ export function mix(a,b,t){
   const p=h=>{const n=parseInt(h.slice(1),16);return [n>>16,n>>8&255,n&255];},x=p(a),y=p(b);
   return '#'+x.map((v,i)=>Math.round(v+(y[i]-v)*t).toString(16).padStart(2,'0')).join('');
 }
-const LINES=['Las vecinas se encuentran en el portal','EL BARRIO / CUADERNO VECINAL','La avenida cambia de nombre otra vez','Edición de la tarde','Un día en las calles de San Telmo','Los puestos abren antes del alba','RECORTES / Pequeños anuncios','Las puertas del mercado, cerradas','Se busca local con luz natural','La imprenta tira su último número','Cartas al director','Hoy, asamblea en el patio','Nadie firma los planos','Se arreglan paraguas y relojes'];
+const LINES=tr(['Las vecinas se encuentran en el portal','EL BARRIO / CUADERNO VECINAL','La avenida cambia de nombre otra vez','Edición de la tarde','Un día en las calles de San Telmo','Los puestos abren antes del alba','RECORTES / Pequeños anuncios','Las puertas del mercado, cerradas','Se busca local con luz natural','La imprenta tira su último número','Cartas al director','Hoy, asamblea en el patio','Nadie firma los planos','Se arreglan paraguas y relojes']);
 let tiles=null;
 export function textures(){
   if(tiles)return tiles;

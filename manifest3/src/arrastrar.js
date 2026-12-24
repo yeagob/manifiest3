@@ -2,11 +2,12 @@ import {lead,get,able} from './nucleo.js';
 import {OBJETOS,compartible} from './objetos.js';
 import {noPasa} from './inventario.js';
 import {foto,boton,esc} from './ficha.js';
+import {tr} from './idioma.js';
 export const UMBRAL={dedo:12,raton:7};
 export const objetoDe=a=>/^usar:/.test(a||'')?a.split('|')[1]:'';
-export const aviso=(s,k,id)=>{const p=get(s,id),no=noPasa(s,k,p);return {vale:!no,texto:!p?'':no?p.name+': '+no.charAt(0).toLowerCase()+no.slice(1):'Dárselo a '+p.name};};
-export const confirmar=(s,k,id,dibujo)=>'<div class="entrega"><img src="'+dibujo+'" alt=""><i aria-hidden="true"></i>'+foto(id)+'</div><h2>¿Se lo das a '+esc(get(s,id).name)+'?</h2><p>'+esc(OBJETOS[k].name)+'</p><div class="choices row">'+boton('dar:'+k+'|'+id,'Dárselo')+boton('close','No','','alt')+'</div>';
-export function makeArrastre({raiz,lienzo,scene,estado,activo,abrir,cara='.gente [data-a^="tocar:"]',apunta=null,destaca=()=>{}}){
+export const aviso=(s,k,id)=>{const p=get(s,id),no=noPasa(s,k,p);return {vale:!no,texto:!p?'':no?p.name+': '+no.charAt(0).toLowerCase()+no.slice(1):tr('Dárselo a {name}',{name:p.name})};};
+export const confirmar=(s,k,id,dibujo)=>'<div class="entrega"><img src="'+dibujo+'" alt=""><i aria-hidden="true"></i>'+foto(id)+'</div><h2>'+tr('¿Se lo das a {name}?',{name:esc(get(s,id).name)})+'</h2><p>'+esc(OBJETOS[k].name)+'</p><div class="choices row">'+boton('dar:'+k+'|'+id,tr('Dárselo'))+boton('close',tr('No'),'','alt')+'</div>';
+export function makeArrastre({raiz,lienzo,scene,estado,activo,abrir,cara='.gente [data-a^="llevar:"]',apunta=null,destaca=()=>{}}){
   let caja=document.getElementById('arrastre');if(!caja){caja=document.createElement('div');caja.id='arrastre';caja.hidden=true;document.body.append(caja);}
   let g=null,fuera=0,callar=false;
   const caras=()=>[...raiz.querySelectorAll(cara)],idDe=b=>b.dataset.a.split(':').at(-1);

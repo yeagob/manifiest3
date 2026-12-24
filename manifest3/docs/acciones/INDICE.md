@@ -29,7 +29,7 @@ El botón o el gesto con el que se lanzan, que va en [Interfaz](../interfaz/INDI
 | Documento | Qué encontrarás | Estado |
 |---|---|---|
 | [Acciones de calle](acciones-de-calle.md) | Lo que puede hacer cada persona en la calle, qué necesita para hacerlo y qué cambia en la mani y en el barrio. | en-curso |
-| [Comunicar en redes](comunicar-en-redes.md) | Las tres redes inventadas, cómo se comparte una foto o un texto, qué provoca, qué comparten los compañeros y cómo responde el barrio. | hecho |
+| [Comunicar en redes](comunicar-en-redes.md) | La red inventada y las noticias, cómo se comparte una foto o un texto, qué provoca, qué comparten los compañeros y cómo responde el barrio. | hecho |
 | [Fotografiar](fotografiar.md) | Cómo se hace una foto con el tiempo parado y girando 360 grados, qué reconoce, cómo se puntúa y qué fotos se guardan. | hecho |
 
 <!-- arbol:fin -->

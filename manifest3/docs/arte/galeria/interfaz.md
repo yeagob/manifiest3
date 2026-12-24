@@ -2,7 +2,7 @@
 titulo: Capturas de interfaz
 resumen: Capturas de la pantalla de juego: fichas, preguntas y paneles.
 estado: en-curso
-actualizado: 2026-12-23
+actualizado: 2026-12-24
 codigo: []
 skills: []
 ---
@@ -19,6 +19,7 @@ Estás en: [Documentación de Manifiest](../../INDICE.md) › [Arte](../INDICE.m
 - [Al frente de la mani](#al-frente-de-la-mani)
 - [En la calle](#en-la-calle)
 - [Elegir a alguien](#elegir-a-alguien)
+- [La persona elegida, abajo](#la-persona-elegida-abajo)
 - [Lo que está haciendo](#lo-que-está-haciendo)
 - [Todos los iconos de estado](#todos-los-iconos-de-estado)
 - [El DNI](#el-dni)
@@ -41,6 +42,7 @@ Estás en: [Documentación de Manifiest](../../INDICE.md) › [Arte](../INDICE.m
 - [Hablar en primera persona](#hablar-en-primera-persona)
 - [Dar algo en primera persona](#dar-algo-en-primera-persona)
 - [Paneo al cambiar de persona](#paneo-al-cambiar-de-persona)
+- [Elegir la ruta](#elegir-la-ruta)
 - [Relacionado](#relacionado)
 
 <!-- navegacion:fin -->
@@ -76,6 +78,16 @@ Lejos de la cabeza no hay pancarta y la calle queda libre.
 ![Etiqueta con el nombre y los botones de una persona](../../capturas/interfaz/etiqueta.jpg)
 
 Al tocar a alguien salen su nombre y lo que se puede hacer con esa persona.
+
+## La persona elegida, abajo
+
+![Carmen, elegida entre la cabecera, con sus cuatro barras y los botones Ver e Interactuar junto a la tarjeta de Eli](../../capturas/interfaz/persona-elegida.jpg)
+
+Sustituye a la etiqueta con botones. La calle queda libre.
+
+![El mismo panel con Ver abierto: en qué bloque va, con quién viene y qué hace](../../capturas/interfaz/persona-elegida-ver.jpg)
+
+«Ver» despliega lo que se sabe de Carmen sin salir de la calle.
 
 ## Lo que está haciendo
 
@@ -165,7 +177,7 @@ La mani final sobre el plano de Valencia: en negro la ruta acordada, en azul las
 
 ![Título Manifiest! sobre la mani, con los botones del menú principal](../../capturas/interfaz/portada.jpg)
 
-El menú principal, con la mani detrás.
+El menú principal, con la mani detrás. Arriba a la derecha, compartir y el código en GitHub.
 
 ## Elegir misión
 
@@ -208,6 +220,18 @@ Lo que se lleva está en la tarjeta de la izquierda.
 ![Seis momentos del paneo: la cámara sube, gira sobre la mani y baja a los ojos de Celia](../../capturas/interfaz/primera-persona-paneo.jpg)
 
 De Bruno a Celia. Al acabar, Celia mira a Bruno.
+
+## Elegir la ruta
+
+![Plano con tres rutas; la de la sede de Solaria, marcada en amarillo, y el botón «Ir por aquí»](../../capturas/interfaz/elegir-ruta.jpg)
+
+Se pulsa la propia ruta. Debajo se lee qué tiene de especial.
+
+![El mismo plano en un móvil vertical, con la explicación y el botón debajo](../../capturas/interfaz/elegir-ruta-vertical.jpg)
+
+![El mismo plano en un móvil horizontal, con la explicación a la derecha](../../capturas/interfaz/elegir-ruta-horizontal.jpg)
+
+En el móvil se toca la línea o su letrero.
 
 ## Relacionado
 

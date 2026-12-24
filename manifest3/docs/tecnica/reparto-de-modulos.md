@@ -44,6 +44,7 @@ Cada archivo de `src` tiene un solo responsable, y las partes se hablan solo por
 | Pantalla y móvil | `ui`, `index.html`, `style.css`, `pantalla`, `ficha`, `mapa`, `pancarta`, `control` | La interfaz y la entrada |
 | Primera persona | `alrededor`, `ojos`, `ojos.css` | Quién está cerca, qué se puede hacer con cada cual y la vista para elegirle |
 | Prensa y redes | `prensa`, `redes`, `camara`, `portada`, `movil`, `prensa.css` | Fotos, directo, portada y móvil |
+| Dron, vídeo y biblioteca | `dron`, `filtros`, `vuelo`, `cinta`, `video`, `album`, `vitrina`, `dron.css` | Fotos desde el aire, repetición de la partida y lo que se guarda en el navegador |
 | Multijugador y perfiles | Sus archivos nuevos | Transporte de órdenes y perfil |
 | IA de compañeros | `companeros`, `caracter`, `voces` | `companerosStep` e `intencion(s, id)` |
 | Diálogos | `dialogo`, `conversaciones`, `charlas-*`, `ficha-dialogo`, `dialogo.css` | `empezar`, `vista` y `responder`, que no dependen de la partida |
@@ -82,7 +83,7 @@ Cada archivo de `src` tiene un solo responsable, y las partes se hablan solo por
 | `pasar` | objeto, id de la persona | Entrega un objeto |
 | `foto` | ángulo, campo de visión, si es de frente | Dispara la cámara o el móvil |
 | `portada` | número de foto | Elige la portada |
-| `compartir` | red, número de foto, texto | Publica desde el móvil |
+| `compartir` | número de foto, texto | Publica desde el móvil |
 | `soltar` | objeto | Deja un objeto en el suelo |
 | `mirar` | posición en metros | Mueve la mirada `s.eye` y carga lo cercano |
 

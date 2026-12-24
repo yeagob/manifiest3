@@ -30,12 +30,14 @@ Se selecciona y se maneja a una sola persona. Todo lo que hace el ratón se pued
 |---|---|---|
 | Caminar | Tocar el suelo | Clic en el suelo |
 | Correr | Tocar dos veces el suelo | Doble clic |
-| Ver quién es alguien | Tocarle | Pasar por encima, o clic para tener sus botones |
-| Manejar a alguien de tu grupo | Tocarle dos veces, o «Manejar a…» | Doble clic, o «Manejar a…» |
+| Ver quién es alguien | Tocarle: sale abajo | Pasar por encima, o clic para que salga abajo |
+| Manejar a alguien de tu grupo | Tocar su cara en la tarjeta, o a esa persona dos veces | Igual, con clic |
 | Interactuar con alguien | Tocarle y elegir «Interactuar» | Clic y «Interactuar» |
 | Hacer algo con una [cosa de la calle](cosas-de-la-calle.md) | Tocarla, o tocar su marca, y elegir | Igual, con clic |
 | [Usar](cosas-de-la-calle.md#usar-lo-que-se-lleva) lo que se lleva | Tocar el objeto en la tarjeta y, si hace falta, elegir dónde | Igual, con clic |
+| [Lanzar](cosas-de-la-calle.md#lanzar-apuntando) una piedra o una botella | Tocarla en la tarjeta, arrastrar para apuntar y «Lanzar» | Clic en ella, mover para apuntar y clic |
 | Mirar en [primera persona](primera-persona.md) | El botón «Primera persona», o tocar a quien se maneja | Igual |
+| Volar el [dron](dron.md) | «Menú» › «Dron» | Igual, o V |
 | [Fijar](pantalla.md#órdenes-a-mano) un botón de abajo | Dejarlo apretado | Su chincheta |
 | Mirar otra parte de la calle | Arrastrar | Arrastrar |
 | Acercar o alejar | Pellizcar | Rueda |
@@ -71,6 +73,7 @@ Si se aleja de su bloque, aparece «Volver con tu grupo».
 | M | Mapa |
 | Espacio | Saltar |
 | P | [Parar el tiempo](pantalla.md#controles-de-tiempo) para mirar, y seguir |
+| V | Volar el [dron](dron.md) y hacer fotos |
 | Escape | Cancelar lo que se está eligiendo, cerrar lo que haya abierto y, si no hay nada, el menú |
 | H | Ayuda |
 

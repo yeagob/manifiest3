@@ -1,12 +1,13 @@
 import {get,lead,block,able,holds,has,log,bump,deed,clamp} from './nucleo.js';
 import {who} from './gente.js';
+import {tr} from './idioma.js';
 const A=(id,puntos,pie,titular,efecto,ver)=>({id,puntos,pie,titular,efecto,ver});
 const Y={y:.2};
 const media=l=>l.length?{x:l.reduce((n,q)=>n+q.x,0)/l.length,y:l.reduce((n,q)=>n+(q.y??Y.y),0)/l.length}:null;
 const varios=(l,n)=>l.length>=n?media(l):null;
 const local=(barrio,f)=>q=>varios(q.locales.filter(l=>(l.tipo==='comercio')===barrio&&f(l)),1);
 const corro=k=>q=>varios(q.corros.filter(c=>c.k===k),1);
-export const ASUNTOS=[
+export const ASUNTOS=tr([
   A('carga',40,'La carga, vista desde dentro','Así fue la carga',{media:14,ambient:-4},q=>q.s.charge&&q.cops.length>3?media(q.cops):null),
   A('detencion',38,'Un momento que nadie podrá negar','Lo vio todo el barrio',{media:12,local:3},q=>varios(q.gente.filter(p=>p.held),1)),
   A('flor',37,'Un agente se queda con la flor','La flor que cruzó el cordón',{media:9,local:7},q=>varios(q.cops.filter(c=>c.calm),1)),
@@ -29,7 +30,7 @@ export const ASUNTOS=[
   A('pared',18,'El barrio escribe en sus paredes','Escrito en la pared',{local:5,media:2},q=>varios(q.marcas,1)),
   A('multitud',16,'La calle, llena','No cabía nadie más',{media:7,local:3},q=>q.n>=18?q.centro:null),
   A('calle',8,'Gente de San Telmo en la calle','San Telmo sale a la calle',{local:4,media:2},q=>q.centro)
-];
+]);
 export const asunto=id=>ASUNTOS.find(a=>a.id===id)||ASUNTOS[ASUNTOS.length-1];
 export const CARRETE=8;
 export const ALCANCE=16;
@@ -62,7 +63,7 @@ function revelar(s,p,ang,campo,o={}){
 export function disparar(s,p,ang=mejorAngulo(s,p),campo=1.1,selfie=false){
   const antes=s.photos.find(f=>f.tick===s.tick&&f.by===p.id&&!f.ia);if(antes)s.photos=s.photos.filter(f=>f!==antes);
   const f=revelar(s,p,ang,campo,{selfie});s.photoT=3;if(antes)return f;
-  bump(s,'media',(conCamara(p)?1:.3)+f.score*(conCamara(p)?.06:.02));deed(s,'foto');log(s,'Foto de '+p.name+': «'+f.cap+'».','join');return f;
+  bump(s,'media',(conCamara(p)?1:.3)+f.score*(conCamara(p)?.06:.02));deed(s,'foto');log(s,tr('Foto de {name}: «{cap}».',{name:p.name,cap:f.cap}),'join');return f;
 }
 export function foto(s,ang,campo=1.1,selfie=0){
   const p=lead(s);if(!p||!able(p)||!puedeFoto(p)||s.ended||s.ev||p.act||!Number.isFinite(ang)||!Number.isFinite(campo))return false;
@@ -72,7 +73,7 @@ export function foto(s,ang,campo=1.1,selfie=0){
 export function fotoDe(s,p,selfie=false){
   if(!able(p)||!puedeFoto(p)||s.ended)return null;const f=revelar(s,p,mejorAngulo(s,p),1.1,{ia:true,selfie});bump(s,'media',.2+f.score*.01);return f;
 }
-const MOMENTOS=[['carga',s=>!!s.charge],['corro',s=>s.shows.length>0],['voz',s=>s.uni.share>=.75],['abierto',s=>s.open&&!!s.flags.opened],['suelo',s=>s.sitT>3],['plaza',s=>block(s,'cabeza').v>.2&&s.stage>0]];
+const MOMENTOS=[['carga',s=>!!s.charge],['corro',s=>s.shows.length>0],['voz',s=>s.uni.share>=.75],['abierto',s=>s.open&&!!s.flags.opened],['suelo',s=>s.sitT>3],['cordon',s=>s.mando?.espera>6],['dispersa',s=>s.mando?.disuelve?.t>10],['plaza',s=>block(s,'cabeza').v>.2&&s.stage>0]];
 export function prensaStep(s,dt){
   s.autoFoto=Math.max(0,(s.autoFoto||0)-dt);if(s.autoFoto>0||s.tick%15)return;
   const p=lead(s);if(!p)return;const hechos=s.momentos||(s.momentos=[]);
@@ -84,12 +85,12 @@ export function elegirPortada(s,n){
   for(const [k,v] of Object.entries(asunto(f.k).efecto))bump(s,k,v);return true;
 }
 export const fotoDePortada=s=>s.photos.find(q=>q.n===s.portada)||null;
-export const firma=f=>f.by?who(f.by).name:'Una vecina, con el móvil';
-export const ACC_PRENSA=[
-  {id:'foto',name:'Hacer una foto',hint:'El tiempo se para. Gira y elige qué se recuerda.',who:(s,p)=>puedeFoto(p),can:s=>s.photoT>0?'Pasando el carrete':'',pose:'record',dur:.5,done(s,p){disparar(s,p);}},
+export const firma=f=>f.by?who(f.by).name:tr('Una vecina, con el móvil');
+export const ACC_PRENSA=tr([
+  {id:'foto',name:'Hacer una foto',hint:'El tiempo se para. Gira y elige qué se recuerda.',who:(s,p)=>puedeFoto(p),can:s=>s.photoT>0?tr('Pasando el carrete'):'',pose:'record',dur:.5,done(s,p){disparar(s,p);}},
   {id:'directo',name:'Emitir en directo',on:'Cortar el directo',hint:'Quien lo ve en casa puede acabar viniendo.',who:(s,p)=>has(p,'directo'),live:s=>!!s.live,pose:'record',dur:.6,
-    done(s,p){s.live=s.live?null:p.id;if(s.live){deed(s,'directo');log(s,p.name+' está en directo. Llévala adonde pasen cosas.','join');}}}
-];
+    done(s,p){s.live=s.live?null:p.id;if(s.live){deed(s,'directo');log(s,tr('{name} está en directo. Llévala adonde pasen cosas.',{name:p.name}),'join');}}}
+]);
 export const calor=s=>{const p=s.live&&get(s,s.live);if(!p)return '';const a=p.x-9,b=p.x+9,en=q=>q.x>a&&q.x<b;return s.charge?'carga':s.shows.some(en)?'corro':s.people.some(q=>q.held&&en(q))?'detencion':s.people.filter(q=>q.pose==='dance'&&en(q)).length>3?'baile':'';};
 export function directoStep(s,dt){
   const p=s.live&&get(s,s.live);if(s.live&&(!p||!able(p)))s.live=null;

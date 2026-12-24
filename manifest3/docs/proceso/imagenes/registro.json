@@ -8782,5 +8782,422 @@
  "2026-12-24-0908-mas-caras-femeninas-y-androginas/reparto-antes.jpg": {
   "sha": "606e56c03245419bbe271d0970c2ed69e4cba837",
   "fecha": "2026-12-24T08:09:13.840Z"
+ },
+ "2026-12-24-0944-paridad-en-cuatro-gatos/historia-asamblea-acierto-3.jpg": {
+  "sha": "5ac0c0f78cfded0dd2328a22f2959979d9255eec",
+  "fecha": "2026-12-24T08:44:38.728Z",
+  "publicada": [
+   "capturas/historia/asamblea-acierto-3.jpg"
+  ]
+ },
+ "2026-12-24-0944-paridad-en-cuatro-gatos/historia-asamblea-pizarra-3.jpg": {
+  "sha": "c1d5fa332cca423ce7d673e7f3032c56eb011b61",
+  "fecha": "2026-12-24T08:44:38.706Z",
+  "publicada": [
+   "capturas/historia/asamblea-pizarra-3.jpg"
+  ]
+ },
+ "2026-12-24-0944-paridad-en-cuatro-gatos/historia-asamblea-responder-3.jpg": {
+  "sha": "247d480256d255e35859fbd22859f0506a34b175",
+  "fecha": "2026-12-24T08:44:38.719Z",
+  "publicada": [
+   "capturas/historia/asamblea-responder-3.jpg"
+  ]
+ },
+ "2026-12-24-0944-paridad-en-cuatro-gatos/historia-cuatro-gatos.jpg": {
+  "sha": "03cce8a6c31f97cf1cc6dc0e72cd49f11ce2ae7f",
+  "fecha": "2026-12-24T08:44:13.651Z",
+  "publicada": [
+   "capturas/historia/cuatro-gatos.jpg"
+  ]
+ },
+ "2026-12-24-0944-paridad-en-cuatro-gatos/historia-transicion-puerta-a-puerta-2.jpg": {
+  "sha": "8aede54a23062419e32dadc840a7aea448e361ee",
+  "fecha": "2026-12-24T08:44:13.628Z",
+  "publicada": [
+   "capturas/historia/transicion-puerta-a-puerta-2.jpg"
+  ]
+ },
+ "2026-12-24-0944-paridad-en-cuatro-gatos/historia-transicion-solar-3.jpg": {
+  "sha": "27e2dc340223159ad773f8786a1d8079ba738815",
+  "fecha": "2026-12-24T08:44:13.644Z",
+  "publicada": [
+   "capturas/historia/transicion-solar-3.jpg"
+  ]
+ },
+ "2026-12-24-1341-la-ruta-se-elige-en-el-mapa/hor-cruce2-elegida.jpg": {
+  "sha": "4ae50e5c0e7170bf0677ce9d4c74ca4b17f84a42",
+  "fecha": "2026-12-24T08:48:30.106Z"
+ },
+ "2026-12-24-1341-la-ruta-se-elige-en-el-mapa/mini-cruce2-elegida.jpg": {
+  "sha": "140df349f63fb24506a72b296f66fb2abedfdb61",
+  "fecha": "2026-12-24T08:48:57.886Z"
+ },
+ "2026-12-24-1341-la-ruta-se-elige-en-el-mapa/pc-cruce1.jpg": {
+  "sha": "d559a7cbddd7e661a63d7f10cd7bea9c374ff93e",
+  "fecha": "2026-12-24T08:47:55.306Z"
+ },
+ "2026-12-24-1341-la-ruta-se-elige-en-el-mapa/pc-cruce2-elegida.jpg": {
+  "sha": "cbe1d78ffa58c60210ccb7b37a95868822250a3c",
+  "fecha": "2026-12-24T08:48:07.378Z"
+ },
+ "2026-12-24-1341-la-ruta-se-elige-en-el-mapa/vert-cruce2-elegida.jpg": {
+  "sha": "f82c162af33d954b2ff266ff273ef0cf3aab7ca6",
+  "fecha": "2026-12-24T08:48:03.406Z"
+ },
+ "2026-12-24-1343-movil-con-una-sola-red-y-noticias/movil-noticias-escritorio.jpg": {
+  "sha": "68c4f8cdac82c7bb4adce81f5d88754c14d098d8",
+  "fecha": "2026-12-24T12:43:27.274Z"
+ },
+ "2026-12-24-1343-movil-con-una-sola-red-y-noticias/movil-noticias-horizontal.jpg": {
+  "sha": "3e513df60de405496617a434ba6a98ea3d653d42",
+  "fecha": "2026-12-24T12:43:27.272Z"
+ },
+ "2026-12-24-1343-movil-con-una-sola-red-y-noticias/prensa-compartir.jpg": {
+  "sha": "735cabd676c2228b55e8cadb2eed0dffeac4e3ea",
+  "fecha": "2026-12-24T12:43:27.238Z",
+  "publicada": [
+   "capturas/prensa/compartir.jpg"
+  ]
+ },
+ "2026-12-24-1343-movil-con-una-sola-red-y-noticias/prensa-corrillo.jpg": {
+  "sha": "d71063af312918a83e86e9c7ff59ba2b8f908c77",
+  "fecha": "2026-12-24T12:43:27.241Z",
+  "publicada": [
+   "capturas/prensa/corrillo.jpg"
+  ]
+ },
+ "2026-12-24-1343-movil-con-una-sola-red-y-noticias/prensa-noticias.jpg": {
+  "sha": "5a93e2ce91665c5eb383dad222a22530d61792ea",
+  "fecha": "2026-12-24T12:43:27.243Z",
+  "publicada": [
+   "capturas/prensa/noticias.jpg"
+  ]
+ },
+ "2026-12-24-1346-compartir-el-juego-las-fotos-y-las-portadas/compartir-fuera-movil.jpg": {
+  "sha": "200a17df8df4f9be8143fcf3b9137a26933884c9",
+  "fecha": "2026-12-24T12:51:16.845Z"
+ },
+ "2026-12-24-1346-compartir-el-juego-las-fotos-y-las-portadas/compartir-fuera.jpg": {
+  "sha": "a347d5789056e0c7a8f5178b2232f872f332aa52",
+  "fecha": "2026-12-24T12:51:16.843Z"
+ },
+ "2026-12-24-1346-compartir-el-juego-las-fotos-y-las-portadas/foto-hecha.jpg": {
+  "sha": "554119f798a32f578a164d6c3ea551c39515c35b",
+  "fecha": "2026-12-24T12:51:16.848Z"
+ },
+ "2026-12-24-1346-compartir-el-juego-las-fotos-y-las-portadas/periodico-con-compartir.jpg": {
+  "sha": "b4717e73492ae2bd5ea395eb9fd84fd058f40a56",
+  "fecha": "2026-12-24T12:51:16.850Z"
+ },
+ "2026-12-24-1346-compartir-el-juego-las-fotos-y-las-portadas/portada-con-iconos-movil.jpg": {
+  "sha": "bec82d4c1db2e2f6d1217846aab0bdf0a4c46b45",
+  "fecha": "2026-12-24T12:51:16.842Z"
+ },
+ "2026-12-24-1346-compartir-el-juego-las-fotos-y-las-portadas/portada-con-iconos.jpg": {
+  "sha": "e4d4288c0dcdc72b41d907356e8961710d2f440f",
+  "fecha": "2026-12-24T12:51:16.840Z"
+ },
+ "2026-12-24-1346-compartir-el-juego-las-fotos-y-las-portadas/portada-para-enviar.jpg": {
+  "sha": "59199a4ae7a45d0e208c89e5eb53d3ea22cfa189",
+  "fecha": "2026-12-24T12:51:16.852Z"
+ },
+ "2026-12-24-1346-compartir-el-juego-las-fotos-y-las-portadas/telefono-con-compartir.jpg": {
+  "sha": "9f1afa77638b4958af1139f3baffe709d0e94336",
+  "fecha": "2026-12-24T12:51:16.847Z"
+ },
+ "2026-12-24-1414-dron-biblioteca-y-video-de-la-mani/dron-biblioteca-foto-movil.jpg": {
+  "sha": "4e7ee010212b0d61215864dfdfb038ecd3df225d",
+  "fecha": "2026-12-24T13:15:10.850Z",
+  "publicada": [
+   "capturas/dron/biblioteca-foto-movil.jpg"
+  ]
+ },
+ "2026-12-24-1414-dron-biblioteca-y-video-de-la-mani/dron-biblioteca.jpg": {
+  "sha": "80ccf651371975ca563335d9a6dc1e969e047407",
+  "fecha": "2026-12-24T13:15:10.848Z",
+  "publicada": [
+   "capturas/dron/biblioteca.jpg"
+  ]
+ },
+ "2026-12-24-1414-dron-biblioteca-y-video-de-la-mani/dron-filtro-diario-movil.jpg": {
+  "sha": "1c0c242adea32e9f877587467980234a74365cf3",
+  "fecha": "2026-12-24T13:15:10.846Z",
+  "publicada": [
+   "capturas/dron/filtro-diario-movil.jpg"
+  ]
+ },
+ "2026-12-24-1414-dron-biblioteca-y-video-de-la-mani/dron-filtro-tinta-roja.jpg": {
+  "sha": "4b7ea02501036cd96ef13baa0c3f54eac8a14143",
+  "fecha": "2026-12-24T13:15:10.845Z",
+  "publicada": [
+   "capturas/dron/filtro-tinta-roja.jpg"
+  ]
+ },
+ "2026-12-24-1414-dron-biblioteca-y-video-de-la-mani/dron-ver-el-video-movil.jpg": {
+  "sha": "8fb89cbdb6f71675a67d8a5a697174c3212c0af1",
+  "fecha": "2026-12-24T13:15:10.858Z",
+  "publicada": [
+   "capturas/dron/ver-el-video-movil.jpg"
+  ]
+ },
+ "2026-12-24-1414-dron-biblioteca-y-video-de-la-mani/dron-video-final.jpg": {
+  "sha": "4c0bdf307747771a19160e26ecffa4069142cf87",
+  "fecha": "2026-12-24T13:15:10.856Z",
+  "publicada": [
+   "capturas/dron/video-final.jpg"
+  ]
+ },
+ "2026-12-24-1414-dron-biblioteca-y-video-de-la-mani/dron-video-movil.jpg": {
+  "sha": "04f4fe1fed9a3ce220e3a2a60befbbfcfc4b14f7",
+  "fecha": "2026-12-24T13:15:10.854Z",
+  "publicada": [
+   "capturas/dron/video-movil.jpg"
+  ]
+ },
+ "2026-12-24-1414-dron-biblioteca-y-video-de-la-mani/dron-video.jpg": {
+  "sha": "0b4eafaeb843cdf717dd57fa5f022456e97f1d96",
+  "fecha": "2026-12-24T13:15:10.852Z",
+  "publicada": [
+   "capturas/dron/video.jpg"
+  ]
+ },
+ "2026-12-24-1414-dron-biblioteca-y-video-de-la-mani/dron-volar-movil.jpg": {
+  "sha": "c95450d0372e196786d303a7f09becd887ff42c6",
+  "fecha": "2026-12-24T13:15:10.843Z",
+  "publicada": [
+   "capturas/dron/volar-movil.jpg"
+  ]
+ },
+ "2026-12-24-1414-dron-biblioteca-y-video-de-la-mani/dron-volar.jpg": {
+  "sha": "6f5752be7f54ef8010564befc9ceb3651cf2a488",
+  "fecha": "2026-12-24T13:15:10.841Z",
+  "publicada": [
+   "capturas/dron/volar.jpg"
+  ]
+ },
+ "2026-12-24-1354-la-persona-elegida-sale-abajo/interfaz-persona-elegida-ver.jpg": {
+  "sha": "93886a97960b47cbfb013a3eba7537431cc581c7",
+  "fecha": "2026-12-24T12:54:44.396Z",
+  "publicada": [
+   "capturas/interfaz/persona-elegida-ver.jpg"
+  ]
+ },
+ "2026-12-24-1354-la-persona-elegida-sale-abajo/interfaz-persona-elegida.jpg": {
+  "sha": "ced533a1909475865994b7666cc38f13bfe54714",
+  "fecha": "2026-12-24T12:54:44.393Z",
+  "publicada": [
+   "capturas/interfaz/persona-elegida.jpg"
+  ]
+ },
+ "2026-12-24-1354-la-persona-elegida-sale-abajo/movil-persona-elegida-horizontal.jpg": {
+  "sha": "8c722d4881e2f9cce555b6183781c010dad14fe2",
+  "fecha": "2026-12-24T12:54:44.401Z",
+  "publicada": [
+   "capturas/movil/persona-elegida-horizontal.jpg"
+  ]
+ },
+ "2026-12-24-1354-la-persona-elegida-sale-abajo/movil-persona-elegida.jpg": {
+  "sha": "aca802803316734d34b51d7085a8b90641114b63",
+  "fecha": "2026-12-24T12:54:44.398Z",
+  "publicada": [
+   "capturas/movil/persona-elegida.jpg"
+  ]
+ },
+ "2026-12-24-1354-la-persona-elegida-sale-abajo/progresion-llevar.jpg": {
+  "sha": "677a052f2a19c6b9bfb495d8e11979f60edead1c",
+  "fecha": "2026-12-24T13:03:22.861Z",
+  "publicada": [
+   "capturas/progresion/llevar.jpg"
+  ]
+ },
+ "2026-12-24-1358-muros-libres-y-lanzar-apuntando/acciones-lanzar-calle.jpg": {
+  "sha": "bf7b526c7ffaaf1db308b955658666a0e8f4dfd2",
+  "fecha": "2026-12-24T12:58:30.454Z",
+  "publicada": [
+   "capturas/acciones/lanzar-calle.jpg"
+  ]
+ },
+ "2026-12-24-1358-muros-libres-y-lanzar-apuntando/acciones-lanzar-cristal-movil.jpg": {
+  "sha": "83b84233bf332a59c205920018d940fdb1ea6e7b",
+  "fecha": "2026-12-24T12:58:30.452Z",
+  "publicada": [
+   "capturas/acciones/lanzar-cristal-movil.jpg"
+  ]
+ },
+ "2026-12-24-1358-muros-libres-y-lanzar-apuntando/acciones-lanzar-cristal.jpg": {
+  "sha": "513f7ccba6152f3522dc3c89701fa75a9c7383b2",
+  "fecha": "2026-12-24T12:58:30.450Z",
+  "publicada": [
+   "capturas/acciones/lanzar-cristal.jpg"
+  ]
+ },
+ "2026-12-24-1358-muros-libres-y-lanzar-apuntando/acciones-muro-libre.jpg": {
+  "sha": "f5cff663f9000084edd975f135dd15da501b9780",
+  "fecha": "2026-12-24T12:58:30.455Z",
+  "publicada": [
+   "capturas/acciones/muro-libre.jpg"
+  ]
+ },
+ "2026-12-24-1358-muros-libres-y-lanzar-apuntando/acciones-muro-pintado.jpg": {
+  "sha": "dc9a094cdea7e879d10385ca2a25d286cd0d30a8",
+  "fecha": "2026-12-24T12:58:30.458Z",
+  "publicada": [
+   "capturas/acciones/muro-pintado.jpg"
+  ]
+ },
+ "2026-12-24-1400-la-sala-de-la-imprenta-y-adela/historia-imprenta-eli.jpg": {
+  "sha": "9f6e4870e4439333e6b1d7cf965065911b195eca",
+  "fecha": "2026-12-24T13:00:45.334Z",
+  "publicada": [
+   "capturas/historia/imprenta-eli.jpg"
+  ]
+ },
+ "2026-12-24-1400-la-sala-de-la-imprenta-y-adela/historia-imprenta-en-venta.jpg": {
+  "sha": "0ca74eccff5b36834d4f8ea74d9f9928c19c9d59",
+  "fecha": "2026-12-24T13:00:45.336Z",
+  "publicada": [
+   "capturas/historia/imprenta-en-venta.jpg"
+  ]
+ },
+ "2026-12-24-1400-la-sala-de-la-imprenta-y-adela/historia-imprenta-la-oferta.jpg": {
+  "sha": "470b92ec52db3efb3c7e68e46270a0a0f20aea49",
+  "fecha": "2026-12-24T13:00:45.339Z",
+  "publicada": [
+   "capturas/historia/imprenta-la-oferta.jpg"
+  ]
+ },
+ "2026-12-24-1400-la-sala-de-la-imprenta-y-adela/historia-imprenta-la-sala-abre.jpg": {
+  "sha": "c893b6c8a84847172d6e72e4ec937fca6d019c95",
+  "fecha": "2026-12-24T13:00:45.341Z",
+  "publicada": [
+   "capturas/historia/imprenta-la-sala-abre.jpg"
+  ]
+ },
+ "2026-12-24-1400-la-sala-de-la-imprenta-y-adela/historia-imprenta-movil.jpg": {
+  "sha": "e7662b58595ed9635d590a5811972f697dce6fa2",
+  "fecha": "2026-12-24T13:00:45.343Z",
+  "publicada": [
+   "capturas/historia/imprenta-movil.jpg"
+  ]
+ },
+ "2026-12-24-1400-la-sala-de-la-imprenta-y-adela/historia-imprenta-taller-memoria.jpg": {
+  "sha": "2d1fc60a57764c41f3dc55f24e2a92b4e7ff5ef4",
+  "fecha": "2026-12-24T13:00:45.345Z",
+  "publicada": [
+   "capturas/historia/imprenta-taller-memoria.jpg"
+  ]
+ },
+ "2026-12-24-1400-la-sala-de-la-imprenta-y-adela/historia-imprenta-ultima-noche.jpg": {
+  "sha": "1f818a8924c20d982fbe12624e3b5e4b2aacb63a",
+  "fecha": "2026-12-24T13:00:45.347Z",
+  "publicada": [
+   "capturas/historia/imprenta-ultima-noche.jpg"
+  ]
+ },
+ "2026-12-24-1403-el-turno-de-ferrer/policia-turno-agentes.jpg": {
+  "sha": "07454d18be3e2216cc33eca3aaa6178b3fd2db14",
+  "fecha": "2026-12-24T13:04:27.882Z",
+  "publicada": [
+   "capturas/policia/turno-agentes.jpg"
+  ]
+ },
+ "2026-12-24-1403-el-turno-de-ferrer/policia-turno-despliegue.jpg": {
+  "sha": "fb2c7ce4dd13cf251d3c3d99be2ff4312151a56c",
+  "fecha": "2026-12-24T13:04:27.875Z",
+  "publicada": [
+   "capturas/policia/turno-despliegue.jpg"
+  ]
+ },
+ "2026-12-24-1403-el-turno-de-ferrer/policia-turno-dispersion.jpg": {
+  "sha": "cbe23fb54908d96603123d6b30ec776f37e05ce9",
+  "fecha": "2026-12-24T13:04:27.885Z",
+  "publicada": [
+   "capturas/policia/turno-dispersion.jpg"
+  ]
+ },
+ "2026-12-24-1403-el-turno-de-ferrer/policia-turno-horizontal.jpg": {
+  "sha": "ab4ac58fba4392147aafffabd276b01e4a3d3990",
+  "fecha": "2026-12-24T13:04:27.893Z",
+  "publicada": [
+   "capturas/policia/turno-horizontal.jpg"
+  ]
+ },
+ "2026-12-24-1403-el-turno-de-ferrer/policia-turno-orden-de-disolver.jpg": {
+  "sha": "db6c2c2bc2e135ebed34aceec862b551267c8a71",
+  "fecha": "2026-12-24T13:04:27.877Z",
+  "publicada": [
+   "capturas/policia/turno-orden-de-disolver.jpg"
+  ]
+ },
+ "2026-12-24-1403-el-turno-de-ferrer/policia-turno-portada.jpg": {
+  "sha": "2236422d8267a5f4b8ae3d7780ec85e341bbc46f",
+  "fecha": "2026-12-24T13:04:27.887Z",
+  "publicada": [
+   "capturas/policia/turno-portada.jpg"
+  ]
+ },
+ "2026-12-24-1403-el-turno-de-ferrer/policia-turno-salidas.jpg": {
+  "sha": "f616df4744e2c2d896d3512c9f1dbc45bf8a2abf",
+  "fecha": "2026-12-24T13:04:27.880Z",
+  "publicada": [
+   "capturas/policia/turno-salidas.jpg"
+  ]
+ },
+ "2026-12-24-1403-el-turno-de-ferrer/policia-turno-vertical.jpg": {
+  "sha": "9fb2a0b58fc6c5d6dae1c5e5f160e9af53fe8cb1",
+  "fecha": "2026-12-24T13:04:27.891Z",
+  "publicada": [
+   "capturas/policia/turno-vertical.jpg"
+  ]
+ },
+ "2026-12-24-1403-el-turno-de-ferrer/policia-turno-vuelta.jpg": {
+  "sha": "0975e3159efef8917ca30c8d20f3a7c97ab4abdb",
+  "fecha": "2026-12-24T13:04:27.889Z",
+  "publicada": [
+   "capturas/policia/turno-vuelta.jpg"
+  ]
+ },
+ "2026-12-24-1406-la-policia-detras-y-con-salidas/editor-policia.jpg": {
+  "sha": "4da54bf43674646576d7bdba03c97ba6bef54bcd",
+  "fecha": "2026-12-24T13:05:14.023Z",
+  "publicada": [
+   "capturas/editor/policia.jpg"
+  ]
+ },
+ "2026-12-24-1406-la-policia-detras-y-con-salidas/policia-carga-desde-atras.jpg": {
+  "sha": "f47ae12d731281f9d70af28abc2254546ed53ab5",
+  "fecha": "2026-12-24T13:12:11.405Z",
+  "publicada": [
+   "capturas/policia/carga-desde-atras.jpg"
+  ]
+ },
+ "2026-12-24-1406-la-policia-detras-y-con-salidas/policia-disolver-entra.jpg": {
+  "sha": "af4e6b82c5c1d6045756fd3ee253b8fe33b260c4",
+  "fecha": "2026-12-24T13:12:11.407Z",
+  "publicada": [
+   "capturas/policia/disolver-entra.jpg"
+  ]
+ },
+ "2026-12-24-1406-la-policia-detras-y-con-salidas/policia-disolver.jpg": {
+  "sha": "5f8885504ee35571ddccef1c7f7cb76b1962e730",
+  "fecha": "2026-12-24T13:12:11.408Z",
+  "publicada": [
+   "capturas/policia/disolver.jpg"
+  ]
+ },
+ "2026-12-24-1406-la-policia-detras-y-con-salidas/policia-linea-detras.jpg": {
+  "sha": "c63ac6e41e84ed70d5c353213394b491bb6dca56",
+  "fecha": "2026-12-24T13:12:11.404Z",
+  "publicada": [
+   "capturas/policia/linea-detras.jpg"
+  ]
+ },
+ "2026-12-24-1406-la-policia-detras-y-con-salidas/policia-salida.jpg": {
+  "sha": "2426adc80621636f810dd814f3e3d1970c16b191",
+  "fecha": "2026-12-24T13:12:11.410Z",
+  "publicada": [
+   "capturas/policia/salida.jpg"
+  ]
  }
 }

@@ -3,9 +3,10 @@ import {clamp,get,lead,block,able,mine,log,say,pick,rnd,bump,deed,gap} from './n
 import {startCharge,chase} from './policia.js';
 import {duda} from './misiones.js';
 import {end} from './etapas.js';
+import {tr} from './idioma.js';
 export const AVISO=26;
 export const CARGAS=4;
-const DURA=16,RESPIRO=15,FRENTE=77,AGENTES=10,GOLPE=4.1,TREGUA={roto:24,fuego:34},ALA=12,PEGADA=5,MAX_MIEDO=5;
+const DURA=16,RESPIRO=15,FRENTE=77,AGENTES=10,GOLPE=4.7,TREGUA={roto:24,fuego:34},ALA=12,PEGADA=5,MAX_MIEDO=5;
 export const nuevoDesalojo=()=>({fase:'aviso',t:AVISO,puerta:100,oleada:0,hechas:0,banco:0,roto:false,fuego:false,llegan:false,salvadas:[]});
 export const puertaX=s=>LEVELS[s.level].start-6.5;
 export const banco=s=>s.locales.find(l=>l.tipo==='banco');
@@ -21,7 +22,7 @@ function asustar(s,n){
 }
 function llegar(s,d){
   d.llegan=true;const l=s.cops.filter(c=>c.base==='reserva'),x=Math.min(...l.map(c=>c.hx));for(const c of l)c.hx+=FRENTE-x;
-  log(s,'Los furgones doblan la esquina. Vienen a cerrar la imprenta.','bad');
+  log(s,tr('Los furgones doblan la esquina. Vienen a cerrar la imprenta.'),'bad');
 }
 function distraer(s,d,t,texto){
   const l=banco(s);if(d.banco<=0)s.cops.filter(c=>c.base==='reserva'&&c.mode!=='persigue').sort((a,b)=>Math.abs(a.x-l.x)-Math.abs(b.x-l.x)).slice(0,6).forEach((c,i)=>{c.casa=[c.hx,c.hy];c.hx=l.x+i*l.w/5;c.hy=1.1+i%2*.7;if(c.mode==='carga')c.mode=c.base;});
@@ -29,7 +30,7 @@ function distraer(s,d,t,texto){
 }
 function recoger(s){for(const c of s.cops)if(c.casa){[c.hx,c.hy]=c.casa;c.casa=null;}}
 function cargar(s,d){
-  d.fase='carga';d.oleada++;startCharge(s,DURA,false,{x:block(s,'cabeza').x,n:d.banco>0?AGENTES/2:AGENTES,hasta:puertaX(s)+2});asustar(s,2);
+  d.fase='carga';d.oleada++;startCharge(s,DURA,false,{lado:'delante',n:d.banco>0?AGENTES/2:AGENTES,hasta:puertaX(s)+2});asustar(s,2);
 }
 function llevarse(s,l,n,texto){
   let k=0;for(const c of s.cops)if(c.base==='reserva')c.cool=0;
@@ -38,11 +39,11 @@ function llevarse(s,l,n,texto){
 function acabarCarga(s,d){
   d.hechas=d.oleada;
   if(d.hechas<CARGAS){d.fase='respiro';d.t=RESPIRO;return;}
-  d.fase='retirada';d.t=5;recoger(s);for(const c of s.cops)if(c.base==='reserva')c.hx+=46;log(s,'Los furgones dan la vuelta. La imprenta sigue abierta.','goal');
+  d.fase='retirada';d.t=5;recoger(s);for(const c of s.cops)if(c.base==='reserva')c.hx+=46;log(s,tr('Los furgones dan la vuelta. La imprenta sigue abierta.'),'goal');
 }
 function salvar(s,d,p){
   p.fuera=false;p.role='gone';p.ord='fila';p.pose='';p.tx=p.x-22;s.out[p.id]='salvo';d.salvadas.push(p.id);const b=block(s,p.b);if(b)b.n--;
-  bump(s,'ambient',4);bump(s,'local',3);deed(s,'sacar');log(s,p.name+' está fuera de peligro.','join');
+  bump(s,'ambient',4);bump(s,'local',3);deed(s,'sacar');log(s,tr('{name} está fuera de peligro.',{name:p.name}),'join');
 }
 export function desalojoStep(s,dt){
   const d=s.desalojo;if(!d||s.ended)return;d.t-=dt;
@@ -53,9 +54,9 @@ export function desalojoStep(s,dt){
     if(p.hurt||p.held)p.fuera=false;else if(p.x<LEVELS[s.level].salida+1.5)salvar(s,d,p);else p.ord='sigue';
   }
   const l=banco(s);
-  if(l.roto&&!d.roto){d.roto=true;distraer(s,d,TREGUA.roto,'Media fila se va a proteger el banco. La puerta respira.');}
-  if(l.fuego>0&&!d.fuego){d.fuego=true;distraer(s,d,TREGUA.fuego,'Con el banco ardiendo, la policía deja la puerta casi sola.');}
-  if(d.banco>0&&(d.banco-=dt)<=0){d.banco=0;recoger(s);if(d.fase!=='retirada')log(s,'La policía deja el banco y vuelve a por la imprenta.','bad');}
+  if(l.roto&&!d.roto){d.roto=true;distraer(s,d,TREGUA.roto,tr('Media fila se va a proteger el banco. La puerta respira.'));}
+  if(l.fuego>0&&!d.fuego){d.fuego=true;distraer(s,d,TREGUA.fuego,tr('Con el banco ardiendo, la policía deja la puerta casi sola.'));}
+  if(d.banco>0&&(d.banco-=dt)<=0){d.banco=0;recoger(s);if(d.fase!=='retirada')log(s,tr('La policía deja el banco y vuelve a por la imprenta.'),'bad');}
   if(d.fase==='aviso'){
     s.tension=Math.max(s.tension,32+(1-d.t/AVISO)*28);if(d.t<AVISO-12&&!d.primera){d.primera=true;asustar(s,1);}
     if(d.t<=0)cargar(s,d);return;
@@ -64,17 +65,17 @@ export function desalojoStep(s,dt){
   if(d.fase==='retirada'||d.fase==='cae'){if(d.fase==='cae'&&d.t<=0)end(s,'cerrada');return;}
   if(d.fase==='respiro'){if(d.t<=0)cargar(s,d);return;}
   d.puerta=Math.max(0,d.puerta-dt*GOLPE*(s.charge?.fase==='avanza'?s.cops.filter(c=>c.mode==='carga').length:0)/(1+fuerza(s)));
-  if(d.puerta<=0){d.fase='cae';d.t=9;if(s.charge)s.charge.t=99;s.cops.filter(c=>c.base==='reserva').slice(0,8).forEach((c,i)=>{c.mode=c.base;c.casa=null;c.hx=puertaX(s)-2+i*.6;c.hy=.5+i%2*.6;});llevarse(s,s.people.filter(p=>p.role==='mani'&&able(p)&&!p.kid).sort((a,b)=>Math.abs(a.x-puertaX(s))-Math.abs(b.x-puertaX(s))),3,'La puerta cede. La policía entra en la imprenta.');return;}
+  if(d.puerta<=0){d.fase='cae';d.t=9;if(s.charge)s.charge.t=99;s.cops.filter(c=>c.base==='reserva').slice(0,8).forEach((c,i)=>{c.mode=c.base;c.casa=null;c.hx=puertaX(s)-2+i*.6;c.hy=.5+i%2*.6;});llevarse(s,s.people.filter(p=>p.role==='mani'&&able(p)&&!p.kid).sort((a,b)=>Math.abs(a.x-puertaX(s))-Math.abs(b.x-puertaX(s))),3,tr('La puerta cede. La policía entra en la imprenta.'));return;}
   if(!s.charge)acabarCarga(s,d);
 }
 const asustada=(s,p)=>s.people.filter(q=>q!==p&&q.role==='mani'&&q.doubt>0&&gap(q,p)<3).sort((a,b)=>gap(a,p)-gap(b,p))[0];
-export const ACC_DESALOJO=[
-  {id:'sacar',name:'Sacar de aquí',nombre:(s,p)=>'Sacar de aquí a '+asustada(s,p).name,hint:'Te seguirá hasta la salida, al final de la calle.',who:(s,p)=>!!s.desalojo&&!p.kid&&!!asustada(s,p),can:s=>s.people.filter(q=>q.fuera).length>3?'Ya llevas a cuatro personas':'',pose:'talk',dur:.6,
-    done(s,p){const q=asustada(s,p);if(!q)return;q.doubt=0;q.fear=0;q.fuera=true;q.stay=false;q.ord='sigue';say(s,q,pick(s,['No me sueltes.','Voy contigo.','Sácame de aquí, por favor.']),3);log(s,q.name+' te sigue. Llévale a la salida, a la izquierda de la calle.','goal');}}
-];
+export const ACC_DESALOJO=tr([
+  {id:'sacar',name:'Sacar de aquí',nombre:(s,p)=>tr('Sacar de aquí a {name}',{name:asustada(s,p).name}),hint:'Te seguirá hasta la salida, al final de la calle.',who:(s,p)=>!!s.desalojo&&!p.kid&&!!asustada(s,p),can:s=>s.people.filter(q=>q.fuera).length>3?tr('Ya llevas a cuatro personas'):'',pose:'talk',dur:.6,
+    done(s,p){const q=asustada(s,p);if(!q)return;q.doubt=0;q.fear=0;q.fuera=true;q.stay=false;q.ord='sigue';say(s,q,pick(s,[tr('No me sueltes.'),tr('Voy contigo.'),tr('Sácame de aquí, por favor.')]),3);log(s,tr('{name} te sigue. Llévale a la salida, a la izquierda de la calle.',{name:q.name}),'goal');}}
+]);
 export function frentes(s){
   const d=s.desalojo,l=banco(s),miedo=conMiedo(s).length;
-  return [['Puerta',Math.ceil(d.puerta)+' %',d.puerta<35?'mal':''],['Banco',l.fuego>0?'arde':l.quemado?'quemado':l.roto?'roto':'intacto',d.banco>0?'bien':''],['Miedo',miedo,miedo>2?'mal':''],['A salvo',d.salvadas.length,d.salvadas.length?'bien':'']];
+  return [[tr('Puerta'),tr('{n} %',{n:Math.ceil(d.puerta)}),d.puerta<35?'mal':''],[tr('Banco'),l.fuego>0?tr('arde'):l.quemado?tr('quemado'):l.roto?tr('roto'):tr('intacto'),d.banco>0?'bien':''],[tr('Miedo'),miedo,miedo>2?'mal':''],[tr('A salvo'),d.salvadas.length,d.salvadas.length?'bien':'']];
 }
 export function recuento(s){
   const m=s.people.filter(p=>p.role==='mani'),sin=m.filter(p=>p.hurt).length,de=s.stats.peak,detenidas=s.stats.arrested.length+m.filter(p=>p.held&&!p.hurt).length;
@@ -82,10 +83,10 @@ export function recuento(s){
 }
 export function cronica(s){
   const d=s.desalojo,r=recuento(s),si=s.ended.kind==='resiste',faltan=r.sin+r.detenidas,arde=d.fuego;
-  const titular=si?(arde?'Resiste la imprenta, arde el banco':faltan>6?'La imprenta resiste. ¿A qué precio?':'La imprenta resiste'):arde?'Arde el banco y cierran la imprenta':faltan>6?'Cierran la imprenta a golpes':'Cierran la imprenta, no el barrio';
+  const titular=si?(arde?tr('Resiste la imprenta, arde el banco'):faltan>6?tr('La imprenta resiste. ¿A qué precio?'):tr('La imprenta resiste')):arde?tr('Arde el banco y cierran la imprenta'):faltan>6?tr('Cierran la imprenta a golpes'):tr('Cierran la imprenta, no el barrio');
   return {titular,texto:[
-    si?'La policía cargó cuatro veces contra la puerta de la imprenta y se marchó sin precintarla. Dentro, alguien puso las máquinas en marcha.':'La policía entró en la imprenta en la '+['primera','segunda','tercera','cuarta'][d.oleada-1]+' carga y puso el precinto. El Banco Ladrillo ya tiene las llaves.',
-    arde?'El Banco Ladrillo, que se queda con el local, ardió durante el desalojo. Esa foto ha dado la vuelta al país.':d.roto?'El Banco Ladrillo, que se queda con el local, amaneció sin escaparate.':'Nadie tocó el Banco Ladrillo, que es quien se queda con el local.',
-    'De '+r.de+' personas, '+r.vuelven+' durmieron en casa.'+(r.salvadas?' '+(r.salvadas>1?'De ellas, '+r.salvadas+' salieron':'Una de ellas salió')+' antes, del brazo de alguien.':'')+(r.sin?' '+(r.sin>1?'Otras '+r.sin+' quedaron':'Una quedó')+' en el suelo sin que nadie llegara a tiempo.':'')+(r.detenidas?' '+(r.detenidas>1?'Otras '+r.detenidas+' pasaron':'Una pasó')+' la noche en comisaría.':'')
-  ],cifras:[[r.vuelven,'vuelven a casa'],[r.salvadas,'salieron acompañadas']]};
+    si?tr('La policía cargó cuatro veces contra la puerta de la imprenta y se marchó sin precintarla. Dentro, alguien puso las máquinas en marcha. A las cinco hubo café, como cada tarde.'):tr('La policía entró en la imprenta en la {vez} carga y puso el precinto. El Banco Ladrillo ya tiene las llaves. En la acera quedaron doce sillas y una caja de letras.',{vez:[tr('primera'),tr('segunda'),tr('tercera'),tr('cuarta')][d.oleada-1]}),
+    arde?tr('El Banco Ladrillo, que se queda con el local, ardió durante el desalojo. Esa foto ha dado la vuelta al país.'):d.roto?tr('El Banco Ladrillo, que se queda con el local, amaneció sin escaparate.'):tr('Nadie tocó el Banco Ladrillo, que es quien se queda con el local.'),
+    [tr('De {de} personas, {n} durmieron en casa.',{de:r.de,n:r.vuelven}),r.salvadas>1?tr('De ellas, {n} salieron antes, del brazo de alguien.',{n:r.salvadas}):r.salvadas?tr('Una de ellas salió antes, del brazo de alguien.'):'',r.sin>1?tr('Otras {n} quedaron en el suelo sin que nadie llegara a tiempo.',{n:r.sin}):r.sin?tr('Una quedó en el suelo sin que nadie llegara a tiempo.'):'',r.detenidas>1?tr('Otras {n} pasaron la noche en comisaría.',{n:r.detenidas}):r.detenidas?tr('Una pasó la noche en comisaría.'):''].filter(Boolean).join(' ')
+  ],cifras:[[r.vuelven,tr('vuelven a casa')],[r.salvadas,tr('salieron acompañadas')]]};
 }

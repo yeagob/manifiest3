@@ -1,7 +1,8 @@
 import {INK,CREAM,RED,GOLD,BLUE,canvas,seeded,cut,rect,label,sans,path} from './paper.js';
 import {MUEBLES,mueble,arbol} from './edificios.js';
-const PINTADAS=[['SE NOS OYE',RED],['BARRIO SÍ',BLUE],['NO NOS VAMOS','#1f4f52'],['TINTA VIVA',INK],['AQUÍ VIVO','#59405f'],['VECINA, BAJA','#a8452f']];
-const CARTELES=[['HOY','A LA CALLE',RED],['NO SE','CIERRA',GOLD],['BARRIO','EN PIE',CREAM],['ASAMBLEA','A LAS 7',GOLD]];
+import {tr} from './idioma.js';
+const PINTADAS=[[tr('SE NOS OYE'),RED],[tr('BARRIO SÍ'),BLUE],[tr('NO NOS VAMOS'),'#1f4f52'],[tr('TINTA VIVA'),INK],[tr('AQUÍ VIVO'),'#59405f'],[tr('VECINA, BAJA'),'#a8452f']];
+const CARTELES=[[tr('HOY'),tr('A LA CALLE'),RED],[tr('NO SE'),tr('CIERRA'),GOLD],[tr('BARRIO'),tr('EN PIE'),CREAM],[tr('ASAMBLEA'),tr('A LAS 7'),GOLD]];
 const poly=(n,f)=>{const p=[];for(let i=0;i<n;i++)p.push(f(i,i/n*Math.PI*2));return p;};
 function lista(){
   const l=[],add=(nombre,box,draw,k=1)=>l.push({nombre,box,draw,k}),esc=(g,R,p)=>p.map(([x,y])=>[x*R,y*R]);

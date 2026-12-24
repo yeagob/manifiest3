@@ -26,6 +26,10 @@ Lo que inventes y Santiago no haya confirmado se marca como suposición en el do
 3. **La asamblea.** Una escena sola lleva `listas` y `charla` en lugar de `texto`. `listas` son los dos títulos de la pizarra.
 4. **Botón.** El cierre de esa misión tiene que llevar a `next`. Si dice el nombre de la mani siguiente, cámbialo por «Lo que pasó después», en `src/ui.js` o en `prensa`, en `src/main.js`.
 
+### El final de una campaña
+
+Va en `FINALES`, con el nombre de la última misión, y solo lleva escenas con `texto`. La última pone su `boton`. `asamblea`, en `src/ui.js`, ofrece «Una semana después» si la mani acaba en `conseguido`.
+
 ### La gente
 
 `{id,x,fila,item,pose,izquierda,silla,llega,animo}`
@@ -41,13 +45,18 @@ Lo que inventes y Santiago no haya confirmado se marca como suposición en el do
 | `animo` | Su cara en una escena sin charla: `contenta`, `asustada` o `canta` |
 | `item`, `pose` | Un objeto y una postura de los que ya existen |
 
+`noche:true`, junto a `lugar`, pone de noche la ventana de `sala`.
+
 Deja 110 puntos entre personas de la misma fila. La pizarra ocupa de 690 a 1250: no pongas ahí a nadie de pie en la fila `0`.
+
+Al menos la mitad son mujeres.
 
 ### La charla
 
 - `T(quien,dice,{…})` es un turno. Admite `acota`, lo que se ve; `falla` y `haremos`, notas para cada mitad de la pizarra, de 25 letras como mucho y no más de cinco por mitad, contando las tres decisiones; `llega`, quien entra en ese momento; `todos`, una postura para el resto; `tono`, la cara de ese turno, `contenta` o `asustada`; y `animo`, la cara del resto si es otra. Tras una decisión, la cara del resto sale del acierto.
 - `ELIGE([respuesta,T(…)],…)` va justo detrás de un turno. Son las preguntas para pensar: dos por asamblea, con cuatro respuestas que solo cambian la réplica.
 - `DECIDE([respuesta,acierto,nota,T(…)],…)` son las decisiones: tres por asamblea, con aciertos de 100, 75, 50 y 25 en un orden distinto cada vez. La nota va a la pizarra. Quien contesta no dice el porcentaje, porque lo enseña el sello.
+- Al menos la mitad de los turnos los dicen mujeres, contando las réplicas, y también son suyas algunas propuestas.
 - Frases cortas, dichas por alguien que tiene un motivo para decirlas. Las ideas políticas salen de lo que le pasa a esa persona, no de una cita.
 - Las respuestas, de 42 letras como mucho, para que quepan en dos columnas en el móvil.
 - De quince a veinticinco turnos. Lee también la skill `ampliar-conversaciones`.

@@ -48,7 +48,7 @@ Cada objetivo enseña un gesto que después sirve para todo.
 | La fila azul | Arrastrar un objeto hasta alguien se lo da |
 | [El desalojo](../historia/misiones/el-desalojo.md) | La primera frase dice que no se avanza y que lo marcado se puede usar |
 
-Si quien se maneja no lleva lo que hace falta, la flecha señala a alguien de su grupo que sí lo lleva y la frase dice que se pase a manejarle.
+Si quien se maneja no lleva lo que hace falta, se resalta en la tarjeta la cara de alguien de su grupo que sí lo lleva y la frase dice que se pulse para manejarle.
 
 ## Cómo acaba la primera mani
 
@@ -70,20 +70,21 @@ La plaza es el campo `parar` del nivel, y quién va en el centro, `centro`. `met
 
 ## Cómo echa a andar
 
-Tras «¡Vamos!», el grupo deja lo que estaba haciendo y se junta durante dos segundos antes de arrancar. Vale para las manis con `calma`. En esta mani hay un solo agente, por la acera del fondo, para que no tape al grupo.
+Tras «¡Vamos!», el grupo deja lo que estaba haciendo y se junta durante dos segundos antes de arrancar. Vale para las manis con `calma`. En esta mani hay un solo agente, detrás del grupo.
 
 ## Qué se abre y cuándo
 
 | Misión | Al llegar al objetivo | Aparece |
 |---|---|---|
 | Cuatro gatos | Acércate a Mónica | Lo que lleva cada persona y la cacerola |
+| | Ponte en el lugar de Mónica | Las caras de «Viene con», para cambiar de persona |
 | | Pide a tu gente que eche a andar | «Pedir», solo con «¡Vamos!» y la música |
 | | El mismo | El mapa, con el recorrido |
 | | Haced el recorrido hasta la plaza de la Vila | «¡Parad!», las consignas, el reloj de los controles de tiempo y «Volver con tu grupo», si te alejas |
-| La víspera | Pon la mani en marcha | Energía y miedo |
+| La víspera | Pon la mani en marcha | Energía, miedo, activismo y valor |
 | | Reparte panfletos en la acera | El botón de repartir panfletos |
 | Papel y cola | Pega dos carteles | Las demás acciones de cada persona en la barra y los avisos de redes |
-| | Pide a tu gente que venga contigo | Con quién viene cada persona y lo que se le pide a su grupo |
+| | Pide a tu gente que venga contigo | Lo que se le pide a su grupo |
 | El compás | Cambia el ritmo de la batucada | «¡Ruido!» |
 | La fila azul | Sube al micro del camión | Los demás gritos: corred y sentaos |
 
