@@ -2,7 +2,7 @@
 titulo: Láminas de la ciudad
 resumen: La ciudad sola, sus papeles y edificios, y cada tipo de personaje con la ciudad detrás.
 estado: hecho
-actualizado: 2026-12-22
+actualizado: 2026-12-24
 codigo: []
 skills: []
 ---
@@ -59,11 +59,15 @@ La ciudad de papel, sin gente y con ella. Los lugares están pintados con el mot
 
 ## La ciudad sola
 
-**Una calle se abre junto al Mercat Central.** Carrer de la Barcelonina, en la ruta real de València.
+**Las paredes laterales.** Donde una casa sobresale de su vecina, el papel dobla la esquina y acaba roto.
 
-![Una calle se abre junto al Mercat Central](../../capturas/ciudad/cruce.jpg)
+![Las paredes laterales](../../capturas/ciudad/paredes-laterales.jpg)
 
-**El tramo del mercado.** Puestos, comercios y el Mercat Central al fondo.
+**Una calle se abre junto al mercado.** Travesía del Tambor, entre el mercado y el cine.
+
+![Una calle se abre junto al mercado](../../capturas/ciudad/cruce.jpg)
+
+**El tramo del mercado.** Puestos, comercios y el Mercado de San Telmo.
 
 ![El tramo del mercado](../../capturas/ciudad/mercado.jpg)
 

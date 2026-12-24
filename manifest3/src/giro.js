@@ -4,6 +4,7 @@ import {num,tono,mezcla} from './gl.js';
 import {lona} from './marcas.js';
 import {portadores,telaEn} from './pancarta.js';
 import {casasDe} from './fondos.js';
+import {SALE} from './costados.js';
 export const OJOS=1.9;
 export const CERCA=1.25;
 export const LEJOS=46;
@@ -45,25 +46,33 @@ export function crearGiro({G,Z,R,calle,figurar,vehicular,tirado,pegadas=()=>{}})
     }
     calle.franjas(C.x-LEJOS,C.x+LEJOS,suelo4);suelo4(C.x-LEJOS*1.5,C.x+LEJOS*1.5,7.35,7.45,PAPEL,.3);suelo4(C.x-LEJOS*1.5,C.x+LEJOS*1.5,7.45,ENFRENTE,0x2b2222,.16);
   }
-  function pared(tex,p,x0,x1,y0,y1,h0,h1,al=1,flat=-1){
+  function pared(tex,p,x0,x1,y0,y1,h0,h1,al=1,flat=-1,tinte=-1,sombra=0){
     let za=hondo(x0,y0),zb=hondo(x1,y1),ra=lado(x0,y0),rb=lado(x1,y1),ta=0,tb=1;if(za<CORTE&&zb<CORTE)return;
     if(za<CORTE){ta=(CORTE-za)/(zb-za);ra+=(rb-ra)*ta;za=CORTE;}else if(zb<CORTE){tb=(CORTE-za)/(zb-za);rb=ra+(rb-ra)*tb;zb=CORTE;}
     const A=X(ra,za),B=X(rb,zb),{W}=C;if(Math.max(A,B)<0||Math.min(A,B)>W)return;
     if(flat>=0){G.cuad([A,Y(h1,za),B,Y(h1,zb),B,Y(h0,zb),A,Y(h0,za)],flat,al);return;}
-    const du=p.u1-p.u0,u0=p.u0+du*ta,u1=p.u0+du*tb;G.lienzo(tex,[A,Y(h1,za),za,u0,p.v0,A,Y(h0,za),za,u0,p.v1,B,Y(h1,zb),zb,u1,p.v0,B,Y(h0,zb),zb,u1,p.v1]);
+    const du=p.u1-p.u0,u0=p.u0+du*ta,u1=p.u0+du*tb,l=[A,Y(h1,za),za,u0,p.v0,A,Y(h0,za),za,u0,p.v1,B,Y(h1,zb),zb,u1,p.v0,B,Y(h0,zb),zb,u1,p.v1];tinte<0?G.lienzo(tex,l):G.tintado(tex,l,tinte,NEGRO,sombra);
+  }
+  const lejos=(a,b)=>Math.hypot((a[0]+b[0])/2-C.x,(a[1]+b[1])/2-C.y);
+  function dobla(l,q,f,d,y,n){
+    const o=q.l,g=f?1:-1,m=(q.p?.mete||.07)*o.e;for(const s of [0,1]){
+      const c=s?o.gira:o.viene,x=(s?q.x1-m:q.x+m)+d;if(!c&&!o.asoma[s]||(s?C.x<=x:C.x>=x))continue;const t=c?Math.tan(c.ang*Math.PI/180):0,a=[x,y],z=[x+t*SALE,y+g*SALE];let k=n+.01;
+      if(c)for(const w of casasDe(c,1-s))if(w.p0<SALE)k=Math.max(k,lejos([x+t*w.p0,y+g*w.p0],[x+t*w.p1,y+g*w.p1])+.02);l.push({lado:o,s:f?1-s:s,a,z,n:k,sombra:s?.26:.1});
+    }
   }
   function casas(s){
-    const l=[];for(const q of calle.fachadas(C.x-LEJOS*1.5-DESFASE,C.x+LEJOS*1.5,s)){for(const f of [0,1]){if(f&&q.k==='muro')continue;const d=f?DESFASE:0,x=(q.x+q.x1)/2+d,y=f?ENFRENTE:FONDO;if(Math.abs(x-C.x)>LEJOS*1.5)continue;l.push({q,f,d,y,n:Math.hypot(x-C.x,y-C.y)-(q.k==='muro'?.5:0)});}}
+    const l=[];for(const q of calle.fachadas(C.x-LEJOS*1.5-DESFASE,C.x+LEJOS*1.5,s)){for(const f of [0,1]){if(f&&q.k==='muro')continue;const d=f?DESFASE:0,x=(q.x+q.x1)/2+d,y=f?ENFRENTE:FONDO;if(Math.abs(x-C.x)>LEJOS*1.5)continue;l.push({q,f,d,y,n:Math.hypot(x-C.x,y-C.y)-(q.k==='muro'?.5:0)});if(q.l)dobla(l,q,f,d,y,Math.hypot(x-C.x,y-C.y));}}
     for(const c of calle.cruces?.()||[]){
       const m=Math.tan(c.ang*Math.PI/180);for(const f of [0,1]){const d=f?DESFASE:0,g=f?1:-1,b=f?ENFRENTE:FONDO,en=(x,p)=>[x+d+m*p,b+g*p],x0=c.x0,x1=c.x1;if(Math.abs(c.x+d-C.x)>LEJOS)continue;const t=calle.tema(c.x);
         for(let i=7;i>=0;i--){const p0=c.prof*(i/8)**1.6,p1=c.prof*((i+1)/8)**1.6;plano([en(x0,p0),en(x1,p0),en(x1,p1),en(x0,p1)],tono(i%2?t.ground:t.ground2,-.06));for(const [a,z] of [[x0,x0+.75],[x1-.75,x1]])plano([en(a,p0),en(z,p0),en(z,p1),en(a,p1)],tono(t.ground,-.24));}
-        for(const [k,x] of [[0,x0],[1,x1]])for(const w of casasDe(c,k)){const a=en(x,w.p0),z=en(x,w.p1);l.push({w,a,z,v:(k===0)!==!!f,n:Math.hypot((a[0]+z[0])/2-C.x,(a[1]+z[1])/2-C.y)});}
+        for(const [k,x] of [[0,x0],[1,x1]])for(const w of casasDe(c,k)){const a=en(x,w.p0),z=en(x,w.p1),n=lejos(a,z),o=k?c.b:c.a;l.push({w,a,z,v:(k===0)!==!!f,n});if(w.asoma)l.push({lado:w.l,s:k,a,z:en(x+(k?SALE:-SALE),w.p0),n:Math.max(n,o?Math.hypot((o.x+o.x1)/2+d-C.x,b-C.y):0)+.02,sombra:.32});}
         const v=c.vecinas||[];let k=c.i,x=c.x-c.w/2-4;while(v.length&&x<c.x+c.w/2+4){const q=v[k++%v.length],w=q.x1-q.x,a=en(x,c.prof),z=en(x+w,c.prof);l.push({w:{l:q},a,z,v:!f,n:Math.hypot((a[0]+z[0])/2-C.x,a[1]-C.y)});x+=w;}
       }
     }
     l.sort((a,b)=>b.n-a.n);
-    for(const {q,f,d,y,w,a:A,z:B,v} of l){
-      if(w){const p=calle.textura(w.l),e=w.l.e||1,[i,j]=v?[A,B]:[B,A];if(p)pared(p.tex,p,i[0],j[0],i[1],j[1],(p.oy-p.h)*e,p.oy*e);else pared(null,null,i[0],j[0],i[1],j[1],0,(w.l.h||9)*e,1,tono(calle.tema(w.l.x).far,-.1));continue;}
+    for(const {q,f,d,y,w,a:A,z:B,v,lado:o,s:cual,sombra} of l){
+      if(o){const p=calle.lateral(o,cual);if(p.tex)pared(p.tex,{u0:0,u1:1,v0:0,v1:p.v},A[0],B[0],A[1],B[1],0,p.h,1,-1,p.color,sombra);else pared(null,null,A[0],B[0],A[1],B[1],0,p.h,1,p.color);continue;}
+      if(w){const p=calle.textura(w.l),e=w.l.e||1,[i,j]=v?[A,B]:[B,A];if(p)pared(p.tex,p.recto,i[0],j[0],i[1],j[1],(p.oy-p.h)*e,p.oy*e);else pared(null,null,i[0],j[0],i[1],j[1],0,(w.l.h||9)*e,1,tono(calle.tema(w.l.x).far,-.1));continue;}
       const p=q.p,e=q.e||1;if(!p){pared(null,null,q.x+d,q.x1+d,y,y,0,(q.h||9)*e,1,tono(calle.tema(q.x).far,-.1));continue;}
       const a=q.x-p.ox*e,b=a+p.w*e;if(f)pared(p.tex,p,q.x+q.x1+d-a,q.x+q.x1+d-b,y,y,(p.oy-p.h)*e,p.oy*e);else pared(p.tex,p,a,b,y+(q.k==='muro'?.25:0),y+(q.k==='muro'?.25:0),(p.oy-p.h)*e,p.oy*e);
     }

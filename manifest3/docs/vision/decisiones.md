@@ -233,6 +233,7 @@ Santiago jugó la primera mani y probó el editor. En la mani encontró problema
 | Los edificios parecen hechos con manualidades: cada textura es un tipo de papel, de recorte o de revista, o trozos de muros, vallas y carteles reales, mezclando realidad y ficción | [Papeles de la ciudad](../arte/ciudad/papeles.md) |
 | Se descargan imágenes reales para los recortes y los muros, con la calidad reducida al máximo para que pesen lo mínimo | [Papeles de la ciudad](../arte/ciudad/papeles.md), [Personajes](../arte/personajes/INDICE.md) |
 | Las casas varían mucho de altura y de material. A veces cubren el cielo y salen por arriba, y hay huecos de calles para que respire | [Edificios](../arte/ciudad/edificios.md) |
+| Los edificios tienen pared a los lados, para que no se vean cortados en los planos aéreos ni se noten las juntas, y no quedan huecos pequeños entre ellos. 23 de diciembre de 2026 | [Edificios](../arte/ciudad/edificios.md) |
 | Cada lámina de personajes tiene también su versión con la ciudad detrás, y la ciudad tiene láminas sola | [Láminas de la ciudad](../arte/galeria/ciudad.md) |
 | Las texturas de los personajes llevan recortes de revista y de periódico según su tipo y su grupo | [Personajes](../arte/personajes/INDICE.md) |
 | Cada tipo de personaje tiene identidad visual propia | [Personajes](../arte/personajes/INDICE.md) |
