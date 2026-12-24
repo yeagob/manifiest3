@@ -1,3 +1,4 @@
+import {EN as charlasImprenta} from './en/charlas-imprenta.js';
 import {EN as acciones} from './en/acciones.js';
 import {EN as agentes} from './en/agentes.js';
 import {EN as alrededor} from './en/alrededor.js';
@@ -42,6 +43,7 @@ import {EN as ui} from './en/ui.js';
 import {EN as usos} from './en/usos.js';
 import {EN as vistas} from './en/vistas.js';
 export const EN=Object.assign({},
+  charlasImprenta,
   acciones,
   agentes,
   alrededor,

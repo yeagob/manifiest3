@@ -13,8 +13,8 @@ export const FEARS = {
 };
 export const MOTIVES = {
   trabajo: {name:'El trabajo', say:'Por el trabajo: hoy cierran la imprenta, mañana será otra puerta.'},
-  barrio: {name:'El barrio', say:'Por el barrio: si no salimos, San Telmo se vende por parcelas.'},
-  gente: {name:'La gente', say:'Por la gente: nadie debería pasar por esto a solas.'}
+  barrio: {name:'El barrio', say:'Por el barrio: si venden la imprenta, ¿dónde nos vamos a ver?'},
+  gente: {name:'La gente', say:'Por la gente: hay quien solo habla con alguien cuando va a la sala.'}
 };
 const c = (id,name,age,job,salary,belief,motive,mate,fear,valor,activism,items,why,hint,fearText,story,look) =>
   ({id,name,age,job,salary,belief,motive,mate,fear,valor,activism,items,why,hint,fearText,story,look});
@@ -168,6 +168,12 @@ export const CAST = [
      'El día del cierre solo vino Lola. Pagó la entrada.',
      'Se sabe de memoria un diálogo que nunca ha usado. Hoy lo lleva en la pancarta.'],L('rizos',GR,S4,'abrigo','#b0653f',1.04,'')),
 
+  c('adela','Adela',72,'Cajista jubilada',870,'En las letras','gente','carmen','alone',54,40,[],
+    'Los jueves va al taller de la memoria de la imprenta. Ya no recuerda el nombre de su hija.','Perdona, ¿tú trabajas en la imprenta? Yo entro a las siete.',
+    '¿Dónde estoy? Había una chica conmigo. La de la tinta.',
+    ['Compuso páginas durante treinta y un años. Leía mejor al revés que al derecho.',
+     'Mete la mano en la caja de letras y saca siempre la E.',
+     'La E es de Eli, su hija. Eli la deja en la caja cada jueves, antes de que ella llegue.'],L('coleta',GR,S1,'jersey','#b7392f',.94,'gafas')),
   c('lia','Lía',39,'Encuadernadora',1080,'En el sindicato','trabajo','leo','time',68,76,['pancarta'],
     'Lleva quince años cosiendo libros que no puede comprar.','El turno de tarde está al completo.',
     'Tengo a la niña en el colegio hasta las cinco.',
@@ -272,7 +278,7 @@ export const NPC = {
   ferrer:{id:'ferrer',name:'Capitana Ferrer',job:'Al mando del cordón',look:L('casco','#2d5b80',S2,'uniforme','#254c70',1.05,'')},
   ruiz:{id:'ruiz',name:'Agente Ruiz',job:'Prima de Luis',look:L('casco','#2d5b80',S4,'uniforme','#254c70',1,'')}
 };
-for(const i of ['eli','monica','ines','ioana','alexis','maria','carmen','rosa','nadia','lola','pepa','lia','ana','sira','consuelo','noa','olga','lidia','vera','yara'])byId[i].aire='fem';
+for(const i of ['adela','eli','monica','ines','ioana','alexis','maria','carmen','rosa','nadia','lola','pepa','lia','ana','sira','consuelo','noa','olga','lidia','vera','yara'])byId[i].aire='fem';
 for(const i of ['angel','juan','miguel'])byId[i].aire='andro';
 for(const i of ['lidia','ferrer','ruiz'])NPC[i].aire='fem';
 export const REPLIES = {

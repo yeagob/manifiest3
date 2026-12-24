@@ -145,12 +145,12 @@ export const EN={
   'Mañana, a las diez':'Tomorrow, at ten',
   'Erais {total} personas y se os oyó desde la otra acera. En el Ministerio se encendió una luz.':'There were {total} of you, and you were heard on the opposite pavement. A light came on in the Ministry.',
   'Eli guarda el megáfono. En el bolsillo, la letra de plomo pesa un poco menos.':'Eli puts the megaphone away. In her pocket, the lead letter weighs a little less.',
-  '«Mañana cierran la imprenta. Mañana salimos otra vez.»':'“Tomorrow they close the print shop. Tomorrow we march again.”',
-  'El día del cierre':'Closing day',
-  '1962. Siete mineros asturianos son despedidos por protestar. En pocas semanas, toda la cuenca para con ellos.':'1962. Seven Asturian miners are sacked for protesting. Within weeks, the whole coalfield stops work alongside them.',
-  'Francisco nació ese año. Su padre le enseñó una sola cosa: el miedo pesa menos si se reparte.':'Francisco was born that year. His father taught him just one thing: fear weighs less when it is shared.',
-  'Hoy, en San Telmo, cierra la última imprenta del barrio. Una tipógrafa llamada Eli ha convocado una marcha.':'Today, in San Telmo, the last print shop in the neighbourhood is closing. A typographer named Eli has called a march.',
-  'La última vez no vino nadie.':'Last time, nobody came.',
+  'Una semana después':'A week later',
+  '«Mañana el banco quiere las llaves. Mañana es jueves, y hay taller.»':'“Tomorrow the bank wants the keys. Tomorrow is Thursday, and there\'s a workshop.”',
+  'En San Telmo hay una imprenta que es mucho más que una imprenta. En la sala de atrás se aprende a leer, se canta, los viernes se baila y a las cinco hay café.':'In San Telmo there\'s a print shop that is much more than a print shop. In the back room people learn to read, they sing, they dance on Fridays, and at five there\'s coffee.',
+  'La abrió Remedios, la dueña, con una llave y sin firmar un papel. Ella ya no está, y el edificio es de un banco. Dicen que lo quiere vender.':'Remedios, the owner, opened it with a key and without signing a thing. She\'s gone now, and the building belongs to a bank. They say it wants to sell.',
+  'Eli es tipógrafa allí. Los jueves va también su madre, que ya no recuerda cómo se llama su hija. Pero a la imprenta sabe volver.':'Eli is a typographer there. On Thursdays her mother comes too. She no longer remembers her daughter\'s name, but she can still find her way to the print shop.',
+  'Eli ha convocado una marcha. La última vez no vino nadie.':'Eli has called a march. Last time, nobody came.',
   'Desde el otro lado':'From the other side',
   'La misma calle, al mando de la policía. Tú decides qué órdenes cumples.':'The same street, in command of the police. You decide which orders you follow.'
 };
