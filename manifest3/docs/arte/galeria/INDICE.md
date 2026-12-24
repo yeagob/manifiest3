@@ -37,7 +37,7 @@ La explicación de cómo funciona lo que se ve, que va en su categoría. Las im�
 | [Galería del multijugador](multijugador.md) | Capturas de convocar, elegir grupo y ver la portada común, en escritorio y en móvil. | en-curso |
 | [Láminas de personajes](personajes.md) | Láminas de cada tipo de personaje, sus cabezas, retratos, objetos, gigantes y vehículos. | en-curso |
 | [Capturas de policía](policia.md) | Capturas de la policía y de las personas infiltradas. | en-curso |
-| [Capturas de prensa y redes](prensa.md) | La cámara de 360 grados, el selfi, las redes, los avisos y la portada con la foto de la partida. | hecho |
+| [Capturas de prensa y redes](prensa.md) | La cámara de 360 grados, el selfi, la red, las noticias, los avisos y la portada con la foto de la partida. | hecho |
 | [Capturas de la progresión](progresion.md) | La primera mani de diez personas paso a paso y el comienzo de las siguientes en móvil. | hecho |
 | [Capturas de zonas](zonas.md) | La cabeza, el mapa y la vista general de la mani de diez mil personas. | en-curso |
 

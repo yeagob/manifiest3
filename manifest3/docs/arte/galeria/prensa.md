@@ -1,8 +1,8 @@
 ---
 titulo: Capturas de prensa y redes
-resumen: La cámara de 360 grados, el selfi, las redes, los avisos y la portada con la foto de la partida.
+resumen: La cámara de 360 grados, el selfi, la red, las noticias, los avisos y la portada con la foto de la partida.
 estado: hecho
-actualizado: 2026-12-22
+actualizado: 2026-12-24
 codigo: []
 skills: []
 ---
@@ -21,7 +21,8 @@ Estás en: [Documentación de Manifiest](../../INDICE.md) › [Arte](../INDICE.m
 - [El móvil de cualquiera](#el-móvil-de-cualquiera)
 - [El visor en un móvil](#el-visor-en-un-móvil)
 - [Compartir](#compartir)
-- [Postal](#postal)
+- [Corrillo](#corrillo)
+- [Noticias](#noticias)
 - [Un aviso](#un-aviso)
 - [El aviso de un compañero](#el-aviso-de-un-compañero)
 - [El cristal de una tienda del barrio](#el-cristal-de-una-tienda-del-barrio)
@@ -73,21 +74,27 @@ Los mandos quedan al alcance del pulgar.
 
 ## Compartir
 
-![La foto, cuatro frases posibles y tres redes](../../capturas/prensa/compartir.jpg)
+![La foto, las frases posibles y el botón Publicar en Corrillo](../../capturas/prensa/compartir.jpg)
 
-Se elige qué escribir y en qué red.
+Se elige qué escribir.
 
-## Postal
+## Corrillo
 
-![La red Postal con la foto de Lidia publicada](../../capturas/prensa/postal.jpg)
+![Corrillo con la foto de Lidia publicada](../../capturas/prensa/corrillo.jpg)
 
 La foto ya compartida.
+
+## Noticias
+
+![Noticias de La Voz del Barrio y Radio San Telmo](../../capturas/prensa/noticias.jpg)
+
+Aquí solo se lee. El mural, la pitada y los carteles se dieron por hechos desde el guion de la prueba.
 
 ## Un aviso
 
 ![Aviso: Vera ha subido una foto](../../capturas/prensa/aviso.jpg)
 
-Tocarlo abre la red donde se publicó.
+Tocarlo abre Corrillo.
 
 ## El aviso de un compañero
 

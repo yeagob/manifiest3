@@ -8782,5 +8782,34 @@
  "2026-12-24-0908-mas-caras-femeninas-y-androginas/reparto-antes.jpg": {
   "sha": "606e56c03245419bbe271d0970c2ed69e4cba837",
   "fecha": "2026-12-24T08:09:13.840Z"
+ },
+ "2026-12-24-1343-movil-con-una-sola-red-y-noticias/movil-noticias-escritorio.jpg": {
+  "sha": "68c4f8cdac82c7bb4adce81f5d88754c14d098d8",
+  "fecha": "2026-12-24T12:43:27.274Z"
+ },
+ "2026-12-24-1343-movil-con-una-sola-red-y-noticias/movil-noticias-horizontal.jpg": {
+  "sha": "3e513df60de405496617a434ba6a98ea3d653d42",
+  "fecha": "2026-12-24T12:43:27.272Z"
+ },
+ "2026-12-24-1343-movil-con-una-sola-red-y-noticias/prensa-compartir.jpg": {
+  "sha": "735cabd676c2228b55e8cadb2eed0dffeac4e3ea",
+  "fecha": "2026-12-24T12:43:27.238Z",
+  "publicada": [
+   "capturas/prensa/compartir.jpg"
+  ]
+ },
+ "2026-12-24-1343-movil-con-una-sola-red-y-noticias/prensa-corrillo.jpg": {
+  "sha": "d71063af312918a83e86e9c7ff59ba2b8f908c77",
+  "fecha": "2026-12-24T12:43:27.241Z",
+  "publicada": [
+   "capturas/prensa/corrillo.jpg"
+  ]
+ },
+ "2026-12-24-1343-movil-con-una-sola-red-y-noticias/prensa-noticias.jpg": {
+  "sha": "5a93e2ce91665c5eb383dad222a22530d61792ea",
+  "fecha": "2026-12-24T12:43:27.243Z",
+  "publicada": [
+   "capturas/prensa/noticias.jpg"
+  ]
  }
 }
