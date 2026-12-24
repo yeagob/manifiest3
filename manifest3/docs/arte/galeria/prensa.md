@@ -49,7 +49,7 @@ El mismo instante, girando hacia el otro lado.
 
 ## La foto hecha
 
-![La foto revelada, con los botones Repetir, Compartir y Seguir la marcha](../../capturas/prensa/foto-hecha.jpg)
+![La foto revelada, con los botones Repetir, Publicar, Compartir y Seguir la marcha](../../capturas/prensa/foto-hecha.jpg)
 
 Se puede repetir sin que haya pasado el tiempo.
 
@@ -124,6 +124,18 @@ Cada foto dice qué provocaría.
 ![La Voz del Barrio con la foto de los gigantes](../../capturas/prensa/portada.jpg)
 
 El periódico del día siguiente.
+
+## Compartir fuera del juego
+
+![Panel de compartir con la foto, los botones de copiar y guardar y seis canales](../../capturas/prensa/compartir-fuera.jpg)
+
+Lo que sale en el ordenador. En el móvil se abre la hoja de compartir del teléfono.
+
+## La portada que se envía
+
+![La Voz del Barrio como imagen, con la dirección del juego al pie](../../capturas/prensa/portada-para-enviar.jpg)
+
+La página que recibe la otra persona.
 
 ## Relacionado
 

@@ -41,6 +41,8 @@ Lo más reciente va arriba, agrupado por día. Cada fila dice qué se decidió y
 
 | Decisión | Afecta a |
 |---|---|
+| La pantalla principal lleva un icono de compartir, con tres bolitas unidas por dos líneas, uno de GitHub que abre el repositorio y un bichito que abre un formulario de Google | [Compartir](../interfaz/compartir.md#los-iconos-de-la-portada) |
+| Las fotos del móvil y las portadas del periódico se comparten con un enlace al juego, por los canales normales del móvil y del ordenador | [Compartir](../interfaz/compartir.md) |
 | Tiene que haber más paridad: más caras y pelos que parezcan femeninos o andróginos | [Cabezas](../arte/personajes/cabezas.md#caras-femeninas-y-andróginas) |
 | Cada persona tiene al menos cuatro caras, normal, cantando, contenta y asustada, y sus ojos tienen alguna variante además del parpadeo. Las caras no pueden verse fijas, sobre todo en la asamblea | [Cabezas](../arte/personajes/cabezas.md#las-expresiones), [Asambleas](../historia/asambleas.md) |
 

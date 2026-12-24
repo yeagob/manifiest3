@@ -41,6 +41,10 @@ Un número en el botón de una red dice cuánto hay sin leer. El teléfono se ab
 
 La foto, las frases posibles y las tres redes, cada una con su color. Si hay que esperar, dice cuánto.
 
+## Enviar fuera
+
+Cada foto lleva en una esquina el icono de [compartir fuera del juego](compartir.md).
+
 ## Llamar
 
 Los contactos de la misión, con lo que hace cada uno. Si no se puede llamar todavía, el botón dice por qué.

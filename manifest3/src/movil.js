@@ -2,13 +2,14 @@ import {LEVELS} from './levels.js';
 import {lead,get} from './nucleo.js';
 import {REDES,AQUI,red,redes,cuenta,publica,quedan,llevaMovil,siguen,frases,sinLeer} from './redes.js';
 import {firma} from './prensa.js';
+import {conCompartir} from './compartir.js';
 const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
 const num=n=>Math.round(n).toLocaleString('es-ES');
 const hace=(s,t)=>{const d=Math.max(0,Math.round(s.time-t));return d<8?'ahora':d<60?d+' s':Math.floor(d/60)+' min';};
 const boton=(a,t,small='',css='',no=false)=>'<button data-a="'+a+'" class="'+css+'"'+(no?' disabled':'')+'><b>'+t+'</b>'+(small?'<small>'+small+'</small>':'')+'</button>';
 function post(s,q,img,cara){
   const c=cuenta(q.by),f=q.foto&&img(s,q.foto);
-  return '<article class="pr-post"><i class="pr-avatar" style="background-color:'+c.color+(c.id&&cara?';background-image:url('+cara(c.id)+')':'')+'">'+(c.id&&cara?'':esc(c.name[0]))+'</i><div><header><b>'+esc(c.name)+'</b> <span>'+esc(c.user)+' · '+hace(s,q.t)+'</span></header><p>'+esc(q.text)+'</p>'+(f?'<img src="'+f+'" alt="'+esc(q.text)+'">':'')+'<footer>'+num(q.likes)+' me gusta</footer></div></article>';
+  return '<article class="pr-post"><i class="pr-avatar" style="background-color:'+c.color+(c.id&&cara?';background-image:url('+cara(c.id)+')':'')+'">'+(c.id&&cara?'':esc(c.name[0]))+'</i><div><header><b>'+esc(c.name)+'</b> <span>'+esc(c.user)+' · '+hace(s,q.t)+'</span></header><p>'+esc(q.text)+'</p>'+(f?conCompartir('<img src="'+f+'" alt="'+esc(q.text)+'">',q.foto):'')+'<footer>'+num(q.likes)+' me gusta</footer></div></article>';
 }
 function muro(s,k,img,cara){
   const r=redes(s),p=lead(s),w=red(k),v=quedan(s),vive=s.live&&get(s,s.live),fotos=s.photos.filter(f=>!r.publicadas.includes(f.n+':'+k)&&img(s,f.n)).sort((a,b)=>b.score-a.score).slice(0,4),suyos=r.posts.filter(q=>q.red===k);
@@ -24,7 +25,7 @@ function muro(s,k,img,cara){
 }
 function subir(s,n,i,img){
   const r=redes(s),p=lead(s),f=n&&s.photos.find(q=>q.n===n),l=frases(s,p,f||null),t=l[i]?i:0,espera=r.pubT>0?r.pubT:l[t]===AQUI?r.convT:0;
-  return (f?'<img class="pr-grande" src="'+img(s,n)+'" alt="'+esc(f.cap)+'">':'')+'<h3>¿Qué escribes?</h3><div class="pr-frases">'+l.map((q,j)=>'<button data-a="movil:subir:'+n+':'+j+'" class="'+(j===t?'on':'')+'" aria-pressed="'+(j===t)+'">'+esc(q)+(q===AQUI?'<small>Anima a quien está cerca. También lo lee la policía.</small>':'')+'</button>').join('')+'</div><h3>¿Dónde lo compartes?</h3>'+
+  return (f?conCompartir('<img class="pr-grande" src="'+img(s,n)+'" alt="'+esc(f.cap)+'">',n):'')+'<h3>¿Qué escribes?</h3><div class="pr-frases">'+l.map((q,j)=>'<button data-a="movil:subir:'+n+':'+j+'" class="'+(j===t?'on':'')+'" aria-pressed="'+(j===t)+'">'+esc(q)+(q===AQUI?'<small>Anima a quien está cerca. También lo lee la policía.</small>':'')+'</button>').join('')+'</div><h3>¿Dónde lo compartes?</h3>'+
     (espera>0?'<p class="pr-nota">Podrás compartirlo dentro de '+Math.ceil(espera)+' s.</p>':'')+'<div class="pr-donde">'+REDES.map(w=>{const ya=n&&r.publicadas.includes(n+':'+w.id);return '<button data-a="compartir:'+w.id+':'+n+':'+t+'" style="--red-c:'+w.color+'"'+(ya||espera>0?' disabled':'')+'><b>'+w.name+'</b><small>'+(ya?'Ya está subida':w.lema)+'</small></button>';}).join('')+'</div>';
 }
 function llamadas(s){

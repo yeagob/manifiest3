@@ -83,5 +83,6 @@ Las decisiones de Santiago, que van en [Decisiones](../../vision/decisiones.md).
 | [Pinchar en las cosas de la calle](2026-12-24-0022-pinchar-en-las-cosas-de-la-calle.md) | Marcas sobre lo que se puede usar, objetos que se usan al pincharlos y cosas en primera persona. | hecho |
 | [Caras que cambian de expresión](2026-12-24-0908-caras-que-cambian-de-expresion.md) | Cada persona tiene cara normal, contenta, asustada y cantando, y otra mirada además del parpadeo. | hecho |
 | [Más caras femeninas y andróginas](2026-12-24-0908-mas-caras-femeninas-y-androginas.md) | El reparto y la multitud ganan caras finas, ojos con pestañas y peinados largos, y desaparece la trama que parecía barba. | hecho |
+| [Compartir el juego, las fotos y las portadas](2026-12-24-1346-compartir-el-juego-las-fotos-y-las-portadas.md) | Iconos de la portada, botón de compartir en las fotos y el periódico, y las imágenes que se envían. | hecho |
 
 <!-- arbol:fin -->

@@ -11,6 +11,7 @@ import {bocadillo,charlaHtml} from './ficha-dialogo.js';
 import {vista} from './dialogo.js';
 import {datosDe} from './conversaciones.js';
 import {pistasDe,sospecha} from './infiltrado.js';
+import {enlacesPortada} from './compartir.js';
 const ans=(i,t,small='',css='',dis=false)=>boton('ans:'+i,t,small,css,dis);
 const SUCESOS={
   lema:()=>'<h2>¿Qué dice la pancarta?</h2><p>Irá en cabeza todo el camino. Es lo primero que se verá de la mani.</p><div class="choices">'+LEMAS.map((l,i)=>ans(i,l.text,l.note)).join('')+'</div>',
@@ -28,7 +29,7 @@ const CHARLAS={
 };
 export function charla(s){const c=s.charla,v=c&&CHARLAS[c.k]?.(s,c);return v?{texto:v.dice||'',html:charlaHtml(v,s.ctrl)}:null;}
 export const suceso=s=>SUCESOS[s.ev.k]?.(s,s.ev)||'';
-export const portada=(sigue,acompanada=true)=>'<h2>MANIFIEST!</h2><div class="signs">'+(sigue?boton('continue','Continuar'):'')+boton('new','Nueva partida')+boton('misiones','Misiones')+boton('slots','Cargar partida')+boton('options','Opciones')+boton('archive','Hemeroteca')+boton('editor','Crear')+(acompanada?boton('compania','Jugar en compañía'):'')+boton('credits','Créditos')+'</div>';
+export const portada=(sigue,acompanada=true)=>'<h2>MANIFIEST!</h2><div class="signs">'+(sigue?boton('continue','Continuar'):'')+boton('new','Nueva partida')+boton('misiones','Misiones')+boton('slots','Cargar partida')+boton('options','Opciones')+boton('archive','Hemeroteca')+boton('editor','Crear')+(acompanada?boton('compania','Jugar en compañía'):'')+boton('credits','Créditos')+'</div>'+enlacesPortada();
 const fila=(id,hechas,libre)=>{const L=LEVELS[id];return boton('mision:'+id,L.name,libre?L.group+(L.text?'. '+L.text:'')+(hechas.includes(id)?' · Completada':''):'Se abre al completar la anterior.','',!libre);};
 export const misiones=(hechas=[])=>'<h2>Misiones</h2><div class="choices misiones">'+ORDEN.map((id,i)=>fila(id,hechas,i===0||hechas.includes(ORDEN[i-1]))).join('')+'</div><h3>Para probar</h3><p>Manis ya construidas que todavía no tienen sitio en la progresión.</p><div class="choices misiones">'+APARTE.map(id=>fila(id,hechas,true)).join('')+boton('menu','Volver','','alt')+'</div>';
 export const conseguida=(s,sigue)=>'<h2>'+LEVELS[s.level].name+'</h2><p class="quote">Hoy lo ha conseguido '+LEVELS[s.level].group+'.</p><div class="tally">'+[[s.ended.standing,'en pie al final'],[s.stats.joined,'se sumaron'],[s.stats.faced.length,'miedos afrontados'],[s.ended.score,'puntos']].map(([n,t])=>'<span><b>'+n+'</b>'+t+'</span>').join('')+'</div><div class="choices row">'+(sigue?boton('next','Siguiente: '+LEVELS[sigue].name):'')+boton('restart','Repetir','','alt')+boton('menu','Portada','','alt')+'</div>';

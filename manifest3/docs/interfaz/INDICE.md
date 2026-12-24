@@ -26,6 +26,7 @@ El efecto de una acción, que va en [Acciones](../acciones/INDICE.md), y los req
 |---|---|---|
 | [A quién llevas](a-quien-llevas.md) | Cómo se distingue siempre a quien se maneja: silueta que se ve a través de la gente e indicador de papel sobre la cabeza. | hecho |
 | [Aprender a jugar](aprender-a-jugar.md) | Cómo se enseña cada control en su momento: la guía de cada objetivo, la flecha, el botón resaltado y las piezas que se van abriendo. | hecho |
+| [Compartir fuera del juego](compartir.md) | Cómo se envían el juego, las fotos y las portadas del periódico por los canales del móvil o del ordenador, y qué iconos hay en la portada. | propuesta |
 | [Controles](controles.md) | Cómo se maneja el juego con el dedo, el ratón y el teclado, y qué equivale a qué. | hecho |
 | [Cosas de la calle](cosas-de-la-calle.md) | Cómo se ve qué se puede usar, qué sale al pinchar en una cosa y qué pasa al pinchar en un objeto del inventario. | hecho |
 | [Iconos de estado](estados.md) | Los iconos pequeños que dicen qué está haciendo una persona en ese momento y cómo se añade uno. | hecho |

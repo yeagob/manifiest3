@@ -62,7 +62,7 @@ Cuando ocurre algo por primera vez, alguien lo cuenta: Carmen, la radio, el inst
 
 ## Cómo se maneja
 
-Desde el [teléfono](../interfaz/telefono.md), con ratón o con el dedo, o con «Compartir» justo después de hacer una foto.
+Desde el [teléfono](../interfaz/telefono.md), con ratón o con el dedo, o con «Publicar» justo después de hacer una foto. «Compartir» la envía [fuera del juego](../interfaz/compartir.md).
 
 ## Relacionado
 

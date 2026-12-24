@@ -4,6 +4,7 @@ import {asunto,fotoDePortada,firma} from './prensa.js';
 import {cronica} from './desalojo.js';
 import {pieDeFoto} from './movil.js';
 import {entradilla} from './relato.js';
+import {botonCompartir} from './compartir.js';
 const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
 const boton=(a,t,css='')=>'<button data-a="'+a+'" class="'+css+'"><b>'+t+'</b></button>';
 const lista=(l,max=4)=>{const n=l.slice(0,max).map(i=>who(i).name),x=l.length-n.length;if(x>0)n.push(x+(x>1?' personas más':' persona más'));return n.join(', ').replace(/, ([^,]*)$/,' y $1');};
@@ -37,9 +38,10 @@ export function redaccion(s,img){
   const l=candidatas(s,img);
   return '<h2>¿Qué foto va en portada?</h2><p>'+(l.some(f=>!f.auto)?'La redacción cierra en diez minutos. Lo que elijas es lo que el barrio recordará.':'Nadie llevaba la cámara. Han llegado estas, hechas con el móvil.')+'</p><div class="pr-hoja">'+l.map((f,i)=>'<button data-a="portada:'+f.n+'"><img src="'+img(s,f.n)+'" alt="'+esc(f.cap)+'"><b>'+esc(asunto(f.k).titular)+'</b><small>'+esc(f.cap)+'. '+esc(firma(f))+'</small><span>'+efectos(f).map(t=>'<i>'+t+'</i>').join('')+'</span>'+(i?'':'<em>La mejor</em>')+'</button>').join('')+'</div>';
 }
+function pieDePortada(f){const l=f.nombres.filter(i=>i!==f.by);return pieDeFoto(f)+(l.length?' En la imagen, '+lista(l)+'.':'');}
+export function datosDePortada(s,img){const f=fotoDePortada(s);return {mision:LEVELS[s.level].name,titular:titular(s),entradilla:entradilla(s),foto:f?img(s,f.n):'',pie:f?pieDePortada(f):'',cuerpo:cuerpo(s)};}
 export function portada(s,img,botones=''){
-  const e=s.ended,t=s.stats,f=fotoDePortada(s),src=f?img(s,f.n):'',nombres=f?f.nombres.filter(i=>i!==f.by):[];
-  const pie=f?pieDeFoto(f)+(nombres.length?' En la imagen, '+lista(nombres)+'.':''):'';
+  const e=s.ended,t=s.stats,f=fotoDePortada(s),src=f?img(s,f.n):'',pie=f?pieDePortada(f):'';
   return '<div class="pr-diario"><div class="pr-cabecera">La Voz del Barrio</div><div class="pr-fecha"><span>San Telmo</span><span>'+esc(LEVELS[s.level].name)+'</span><span>Edición de mañana</span></div><h2>'+esc(titular(s))+'</h2>'+(entradilla(s)?'<p class="pr-entradilla">'+esc(entradilla(s))+'</p>':'')+(src?'<figure><img src="'+src+'" alt="'+esc(f.cap)+'"><figcaption>'+esc(pie)+'</figcaption></figure>':'')+
-    '<div class="pr-columnas">'+cuerpo(s).map(q=>'<p>'+esc(q)+'</p>').join('')+'</div><div class="pr-cifras">'+[...(s.desalojo&&e.kind!=='disuelta'?cronica(s).cifras:[[e.standing,'en pie al final']]),[t.joined,'se sumaron'],[t.faced.length,'miedos afrontados'],[t.left.length,'se fueron'],[t.hurt.length,'heridas'],[t.arrested.length,'detenciones'],[e.score,'puntos']].map(([n,q])=>'<span><b>'+n+'</b>'+q+'</span>').join('')+'</div></div><div class="choices row">'+(botones||boton('next','Seguir')+boton('menu','Volver a la portada del juego','alt'))+'</div>';
+    '<div class="pr-columnas">'+cuerpo(s).map(q=>'<p>'+esc(q)+'</p>').join('')+'</div><div class="pr-cifras">'+[...(s.desalojo&&e.kind!=='disuelta'?cronica(s).cifras:[[e.standing,'en pie al final']]),[t.joined,'se sumaron'],[t.faced.length,'miedos afrontados'],[t.left.length,'se fueron'],[t.hurt.length,'heridas'],[t.arrested.length,'detenciones'],[e.score,'puntos']].map(([n,q])=>'<span><b>'+n+'</b>'+q+'</span>').join('')+'</div></div><div class="choices row">'+(botones||boton('next','Seguir')+boton('menu','Volver a la portada del juego','alt'))+botonCompartir('enviar:portada','Compartir','alt')+'</div>';
 }
