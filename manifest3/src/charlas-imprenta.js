@@ -1,6 +1,7 @@
 import {C} from './dialogo.js';
+import {tr} from './idioma.js';
 const S=(de,nodos)=>C(de,nodos,{id:'sala-'+de});
-export const IMPRENTA=[
+export const IMPRENTA=tr([
 C('adela',{
   hola:['Perdona, ¿tú trabajas en la imprenta? Yo entro a las siete.',[['¿Qué hacías allí?','hacias'],['¿Con quién has venido?','venido'],['¿Sabes por qué estamos aquí?','porque']],{acota:'Frota los dedos como si tuviera una letra entre ellos.'}],
   vuelve:['Tu cara me suena. No me digas el nombre, que lo saco.'],
@@ -110,4 +111,4 @@ S('consuelo',{
   tarde:['Porque de jóvenes no pudieron. Una alumna de ochenta y uno escribió su primera carta. Era para su hermana. Su hermana ya no vivía. La echó al buzón igual, y dijo que tenía que salir de casa.',[],{calma:12,activa:7}],
   ademas:['A no pedir perdón. Llegan diciendo «yo es que soy muy torpe». Al tercer mes ya no lo dicen. Eso no lo pongo en la programación, pero es lo que enseño.',[],{valor:9}]
 })
-];
+]);
