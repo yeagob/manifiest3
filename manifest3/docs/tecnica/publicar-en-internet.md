@@ -70,7 +70,7 @@ Si al publicar falta alguna de las dos, `servidor/publicar.mjs` marca la página
 
 ## Qué se sube
 
-`.vercelignore` deja pasar solo `api`, `servidor`, `src`, `Jugar.html`, `package.json` y `vercel.json`. No se suben `.env`, la documentación, las pruebas ni `datos`, que tiene las partidas de este ordenador. En la dirección pública solo se puede abrir el juego y la API.
+`.vercelignore` nombra lo que no se sube: `.env`, la documentación, las pruebas, los mapas, los recortes, la música y `datos`, que tiene las partidas de este ordenador. Se nombra lo que se quita, y no lo que se deja, para que valga igual si las reglas se leen desde `manifest3` o desde la raíz del repositorio. En la dirección pública solo se puede abrir el juego y la API.
 
 Las partidas de prueba no pasan a internet: allí se empieza con la base vacía.
 
