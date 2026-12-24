@@ -1,12 +1,12 @@
 ---
-titulo: Mando policial
+titulo: Análisis policial
 resumen: Cómo analiza la policía la calle, qué órdenes puede dar, cuándo da cada una y por qué ninguna encierra a la mani.
 estado: hecho
 actualizado: 2026-12-24
-codigo: [src/mando.js]
+codigo: [src/analisis.js]
 skills: [ampliar-policia]
 ---
-# Mando policial
+# Análisis policial
 
 <!-- navegacion:inicio -->
 
@@ -25,7 +25,7 @@ Estás en: [Documentación de Manifiest](../INDICE.md) › [Policía](INDICE.md)
 
 <!-- navegacion:fin -->
 
-El mando es la parte de la policía que mira y decide, separada de los agentes que obedecen. Lee la calle, propone órdenes, descarta las que encerrarían a la gente y elige una. Quien las cumple es `policia.js`, como cuenta [Táctica policial](tactica.md).
+El análisis es la parte de la policía que mira y decide, separada de los agentes que obedecen. Lee la calle, propone órdenes, descarta las que encerrarían a la gente y elige una. Quien las cumple es `policia.js`, como cuenta [Táctica policial](tactica.md).
 
 ## Qué lee
 

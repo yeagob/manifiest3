@@ -27,7 +27,7 @@ Estás en: [Documentación de Manifiest](../INDICE.md) › [Policía](INDICE.md)
 
 <!-- navegacion:fin -->
 
-La policía acompaña la mani por detrás y, a veces, por delante. Nunca va a los lados ni la encierra. Qué hace en cada momento lo decide el [mando](mando.md). No detiene a nadie sin motivo: antes de una carga solo va a por quien ha visto cometer un delito. Autorizada la carga, puede detener a cualquiera.
+La policía acompaña la mani por detrás y, a veces, por delante. Nunca va a los lados ni la encierra. Qué hace en cada momento lo decide su [análisis](analisis.md). No detiene a nadie sin motivo: antes de una carga solo va a por quien ha visto cometer un delito. Autorizada la carga, puede detener a cualquiera.
 
 ## Dónde está
 

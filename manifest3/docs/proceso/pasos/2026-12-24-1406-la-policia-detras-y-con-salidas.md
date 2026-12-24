@@ -28,7 +28,7 @@ Santiago explicó que la policía va detrás de la mani o delante, nunca a los l
 
 ## Cómo se hizo
 
-Son capturas del juego hechas con `node qa/policia.mjs pc <carpeta>`, en «La lección de hoy», con la tensión subida a mano para que ocurra todo seguido. La del editor es de `node qa/editor.mjs prueba.html`. Las reglas están en [Mando policial](../../policia/mando.md).
+Son capturas del juego hechas con `node qa/policia.mjs pc <carpeta>`, en «La lección de hoy», con la tensión subida a mano para que ocurra todo seguido. La del editor es de `node qa/editor.mjs prueba.html`. Las reglas están en [Análisis policial](../../policia/analisis.md).
 
 ## Qué cambió y por qué
 

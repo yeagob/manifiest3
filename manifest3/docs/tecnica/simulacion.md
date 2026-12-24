@@ -3,7 +3,7 @@ titulo: Simulación
 resumen: Cómo avanza la partida con hasta diez mil personas: bloques, carga por zonas, miedo, policía, objetivos y final.
 estado: en-curso
 actualizado: 2026-12-24
-codigo: [src/sim.js, src/nucleo.js, src/gente.js, src/acciones.js, src/gritos.js, src/policia.js, src/mando.js, src/rutas.js, src/etapas.js]
+codigo: [src/sim.js, src/nucleo.js, src/gente.js, src/acciones.js, src/gritos.js, src/policia.js, src/analisis.js, src/rutas.js, src/etapas.js]
 skills: []
 ---
 # Simulación
@@ -35,7 +35,7 @@ Estás en: [Documentación de Manifiest](../INDICE.md) › [Técnica](INDICE.md)
 | `gente.js` | Tipos de bloque, `KINDS`, y la identidad de la gente generada |
 | `acciones.js` | Registro de acciones: quién puede, cuándo y qué efecto tienen |
 | `gritos.js` | Los seis gritos y cómo obedece cada bloque |
-| `mando.js` | Qué lee la policía, qué puede ordenar y qué decide |
+| `analisis.js` | Qué lee la policía, qué puede ordenar y qué decide |
 | `policia.js` | Despliegue, línea, persecución, detención, corte de la mani y carga |
 | `relato.js` | Quién graba, qué se graba primero y de qué lado se pone la prensa |
 | `rutas.js` | Tramos, desvíos y premios de cada misión |

@@ -41,7 +41,7 @@ Lo más reciente va arriba, agrupado por día. Cada fila dice qué se decidió y
 
 | Decisión | Afecta a |
 |---|---|
-| La policía va detrás de la mani y a veces delante, nunca a los lados. Las cargas suelen empezar desde atrás. Solo entra por los lados para disolver, con un plan para que la gente pueda huir. Nunca encierra a una mani | [Mando policial](../policia/mando.md) |
+| La policía va detrás de la mani y a veces delante, nunca a los lados. Las cargas suelen empezar desde atrás. Solo entra por los lados para disolver, con un plan para que la gente pueda huir. Nunca encierra a una mani | [Análisis policial](../policia/analisis.md) |
 | La pantalla principal lleva un icono de compartir, con tres bolitas unidas por dos líneas, uno de GitHub que abre el repositorio y un bichito que abre un formulario de Google. Las fotos del móvil y las portadas del periódico se comparten con un enlace al juego, por los canales normales del móvil y del ordenador | [Compartir](../interfaz/compartir.md#los-iconos-de-la-portada) |
 | En los cruces, el selector es la propia ruta y no unos botones abajo. Al pasar el ratón o tocarla se explica qué tiene de especial, y se confirma con «Ir por aquí» | [Elegir la ruta](../interfaz/elegir-ruta.md) |
 | **La paridad es un principio esencial del juego.** En «Cuatro gatos» la mitad son mujeres, y también tienen sus frases en el tutorial y en la asamblea. Hay más caras y pelos que parezcan femeninos o andróginos | [Pilares](pilares.md#paridad), [Asambleas](../historia/asambleas.md), [Cabezas](../arte/personajes/cabezas.md#caras-femeninas-y-andróginas) |

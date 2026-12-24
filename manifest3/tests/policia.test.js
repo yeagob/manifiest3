@@ -4,7 +4,7 @@ import * as G from '../src/sim.js';
 import {block,lead,get,able,dar,ABUCHEO} from '../src/nucleo.js';
 import {LEVELS} from '../src/levels.js';
 import {witness,startCharge,arropada,mandar,FORMA,VISTO} from '../src/policia.js';
-import {analizar,decidir,encierra,entradas,opciones} from '../src/mando.js';
+import {analizar,decidir,encierra,entradas,opciones} from '../src/analisis.js';
 import {registrar,entradilla} from '../src/relato.js';
 import {poseOf} from '../src/sim.js';
 

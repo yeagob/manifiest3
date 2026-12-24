@@ -5,7 +5,7 @@ import {soltar} from './inventario.js';
 import {tope} from './barricadas.js';
 import {camaraEn,registrar} from './relato.js';
 import {VOZ} from './voces.js';
-import {analizar,cercana,decidir,encierra,escape,opciones} from './mando.js';
+import {analizar,cercana,decidir,encierra,escape,opciones} from './analisis.js';
 const ENTEREZA=.94;
 export const VISTO=40;
 export const ARROPA=4;
