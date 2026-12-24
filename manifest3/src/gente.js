@@ -98,6 +98,14 @@ export const STREET=[];
 export const DRIVERS=[];
 {const r=seeded(555);for(let i=0;i<16;i++){const c=make('coche'+i,'calle',r);c.job=['Conduce un taxi','Vuelve del turno de noche','Reparte congelados','Lleva a su madre al médico','Llega tarde a trabajar'][i%5];c.story[2]='Se quedó en el atasco y bajó la ventanilla.';byId[c.id]=c;pandilla([c.id],'coche-'+i);DRIVERS.push(c.id);}}
 const LX=.86,LN=9,LY=.58;
+export const aHombros = id => {const c=byId[id];return !!c?.extra&&!c.kid&&c.age<66&&Math.floor((Math.imul(code('hombros'+id),2654435761)>>>0)/42949673)<22;};
+function adelantar(ids,out){
+  const plano=i=>byId[i].kid?0:aHombros(i)?1:2;
+  for(let a=0;a<ids.length;a+=LN*3){
+    const l=ids.slice(a,a+LN*3),libres=l.map((_,i)=>out[a+i]).sort((p,q)=>q[1]-p[1]);let n=0;
+    for(const g of [0,1,2]){const quien=l.map((_,i)=>i).filter(i=>plano(l[i])===g),sitio=libres.slice(n,n+=quien.length).sort((p,q)=>p[0]-q[0]);quien.forEach((i,k)=>{out[a+i]=sitio[k];});}
+  }
+}
 export function slots(d,extra=0){
   const ids=crew(d),n=ids.length+extra,out=[],b=d.kind,busy=[];let i=0,car=0,len=1;
   if(b==='sindicato')busy.push([.8,6.4,2.1,4.7]);
@@ -112,6 +120,7 @@ export function slots(d,extra=0){
     do{const col=Math.floor(i/LN),q=i%LN,h=((i*7919+13)%97)/97,j=((i*5113+31)%89)/89;x=start+col*LX*tight+(h-.5)*.34;y=.9+(col%2?LN-1-q:q)*LY+(j-.5)*.2;ok=!busy.some(z=>x>z[0]&&x<z[1]&&y>z[2]&&y<z[3]);i++;}while(!ok);
     out[k]=[x,y];
   }
+  if(b==='familias')adelantar(ids,out);
   for(const q of out)len=Math.max(len,q[0]+.6);
   return {at:out,len};
 }

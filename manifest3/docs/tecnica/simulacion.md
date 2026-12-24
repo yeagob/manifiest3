@@ -35,7 +35,8 @@ Estás en: [Documentación de Manifiest](../INDICE.md) › [Técnica](INDICE.md)
 | `gente.js` | Tipos de bloque, `KINDS`, y la identidad de la gente generada |
 | `acciones.js` | Registro de acciones: quién puede, cuándo y qué efecto tienen |
 | `gritos.js` | Los seis gritos y cómo obedece cada bloque |
-| `policia.js` | Despliegue, persecución, detención, corte de la mani y carga |
+| `policia.js` | Despliegue, línea, persecución, detención, corte de la mani y carga |
+| `relato.js` | Quién graba, qué se graba primero y de qué lado se pone la prensa |
 | `rutas.js` | Tramos, desvíos y premios de cada misión |
 | `etapas.js` | Objetivos en orden, final y destino de cada persona |
 

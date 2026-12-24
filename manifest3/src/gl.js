@@ -25,6 +25,12 @@ precision highp float;
 precision mediump float;
 #endif
 varying vec2 u;uniform sampler2D a;uniform vec4 c;void main(){vec4 x=texture2D(a,u);gl_FragColor=vec4(mix(x.rgb,c.rgb*x.a,c.a),x.a);}`;
+const FT=`#ifdef GL_FRAGMENT_PRECISION_HIGH
+precision highp float;
+#else
+precision mediump float;
+#endif
+varying vec2 u;uniform sampler2D a;uniform vec4 c;uniform vec3 t;void main(){vec4 x=texture2D(a,u);vec3 q=x.rgb/max(x.a,.004);float k=smoothstep(.9,.98,min(q.r,min(q.g,q.b)));gl_FragColor=vec4(mix(mix(x.rgb*t,x.rgb*vec3(.93,.88,.78),k),c.rgb*x.a,c.a),x.a);}`;
 const FR=`#ifdef GL_FRAGMENT_PRECISION_HIGH
 precision highp float;
 #else
@@ -42,10 +48,10 @@ export function crearGL(cv,{suave=false}={}){
   const af=gl.getExtension('EXT_texture_filter_anisotropic')||gl.getExtension('WEBKIT_EXT_texture_filter_anisotropic'),ext=two?null:gl.getExtension('ANGLE_instanced_arrays');if(!two&&!ext)return null;
   const div=(i,n)=>two?gl.vertexAttribDivisor(i,n):ext.vertexAttribDivisorANGLE(i,n),inst=n=>two?gl.drawArraysInstanced(gl.TRIANGLE_STRIP,0,4,n):ext.drawArraysInstancedANGLE(gl.TRIANGLE_STRIP,0,4,n);
   const prog=(v,f,at)=>{const p=gl.createProgram();for(const [k,t] of [[gl.VERTEX_SHADER,v],[gl.FRAGMENT_SHADER,f]]){const s=gl.createShader(k);gl.shaderSource(s,t);gl.compileShader(s);gl.attachShader(p,s);}at.forEach((a,i)=>gl.bindAttribLocation(p,i,a));gl.linkProgram(p);if(!gl.getProgramParameter(p,gl.LINK_STATUS)&&!gl.isContextLost())throw Error(gl.getProgramInfoLog(p)||'WebGL');return p;};
-  const S=prog(VS,FS,['q','m','p','r','t','k']),M=prog(VM,FM,['p','v','t','k']),L=prog(VP,FP,['p','v']),K=prog(VP,FR,['p','v']),sK=gl.getUniformLocation(K,'s'),cK=gl.getUniformLocation(K,'c'),bK=gl.getUniformLocation(K,'b'),rK=gl.getUniformLocation(K,'r'),bufL=gl.createBuffer(),lb=new Float32Array(20),sL=gl.getUniformLocation(L,'s'),cL=gl.getUniformLocation(L,'c'),sS=gl.getUniformLocation(S,'s'),sM=gl.getUniformLocation(M,'s');
+  const S=prog(VS,FS,['q','m','p','r','t','k']),M=prog(VM,FM,['p','v','t','k']),L=prog(VP,FP,['p','v']),K=prog(VP,FR,['p','v']),T=prog(VP,FT,['p','v']),sT=gl.getUniformLocation(T,'s'),cT=gl.getUniformLocation(T,'c'),tT=gl.getUniformLocation(T,'t'),sK=gl.getUniformLocation(K,'s'),cK=gl.getUniformLocation(K,'c'),bK=gl.getUniformLocation(K,'b'),rK=gl.getUniformLocation(K,'r'),bufL=gl.createBuffer(),lb=new Float32Array(20),sL=gl.getUniformLocation(L,'s'),cL=gl.getUniformLocation(L,'c'),sS=gl.getUniformLocation(S,'s'),sM=gl.getUniformLocation(M,'s');
   gl.useProgram(S);for(let i=0;i<5;i++)gl.uniform1i(gl.getUniformLocation(S,'a'+i),i);
   gl.useProgram(M);gl.uniform1i(gl.getUniformLocation(M,'a0'),5);gl.uniform1i(gl.getUniformLocation(M,'a1'),6);
-  for(const p of [L,K]){gl.useProgram(p);gl.uniform1i(gl.getUniformLocation(p,'a'),7);}
+  for(const p of [L,K,T]){gl.useProgram(p);gl.uniform1i(gl.getUniformLocation(p,'a'),7);}
   const quad=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,quad);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([0,0,1,0,0,1,1,1]),gl.STATIC_DRAW);
   const sb=new ArrayBuffer(MAXS*40),F=new Float32Array(sb),U=new Uint32Array(sb),H=new Uint16Array(sb),B=new Uint8Array(sb),bufS=gl.createBuffer();
   const mb=new ArrayBuffer(MAXV*24),MF=new Float32Array(mb),MU=new Uint32Array(mb),bufM=gl.createBuffer();
@@ -79,6 +85,9 @@ export function crearGL(cv,{suave=false}={}){
   function lienzo(q,pts,col=0,m=0){
     volcar();gl.useProgram(L);gl.uniform4f(cL,(col>>16)/255,(col>>8&255)/255,(col&255)/255,m);cuatro(q,pts);
   }
+  function tintado(q,pts,tinte,col=0,m=0){
+    volcar();gl.useProgram(T);gl.uniform4f(cT,(col>>16)/255,(col>>8&255)/255,(col&255)/255,m);gl.uniform3f(tT,(tinte>>16)/255,(tinte>>8&255)/255,(tinte&255)/255);cuatro(q,pts);
+  }
   function cuatro(q,pts){
     mode=0;for(let i=0;i<20;i++)lb[i]=pts[i];gl.activeTexture(gl.TEXTURE7);gl.bindTexture(gl.TEXTURE_2D,q.t);gl.bindBuffer(gl.ARRAY_BUFFER,bufL);gl.bufferData(gl.ARRAY_BUFFER,lb,gl.STREAM_DRAW);
     for(let i=0;i<6;i++)i<2?gl.enableVertexAttribArray(i):gl.disableVertexAttribArray(i);div(0,0);div(1,0);gl.vertexAttribPointer(0,3,gl.FLOAT,false,20,0);gl.vertexAttribPointer(1,2,gl.FLOAT,false,20,12);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);info.lotes++;
@@ -101,13 +110,13 @@ export function crearGL(cv,{suave=false}={}){
   function subir(q,img,x=0,y=0){gl.activeTexture(gl.TEXTURE7);gl.bindTexture(gl.TEXTURE_2D,q.t);gl.texSubImage2D(gl.TEXTURE_2D,0,x,y,gl.RGBA,gl.UNSIGNED_BYTE,img);if(q.mip)gl.generateMipmap(gl.TEXTURE_2D);}
   function borrar(q){gl.deleteTexture(q.t);info.mb-=q.mb;}
   function poner(i,q){volcar();gl.activeTexture(gl.TEXTURE0+i);gl.bindTexture(gl.TEXTURE_2D,q.t);}
-  function empezar(w,h){W=w;HH=h;info.piezas=info.lotes=0;gl.viewport(0,0,w,h);for(const [p,s] of [[S,sS],[M,sM],[L,sL]]){gl.useProgram(p);gl.uniform2f(s,2/w,flip*2/h);}mode=0;gl.clearColor(.2,.17,.17,1);gl.clear(gl.COLOR_BUFFER_BIT);}
+  function empezar(w,h){W=w;HH=h;info.piezas=info.lotes=0;gl.viewport(0,0,w,h);for(const [p,s] of [[S,sS],[M,sM],[L,sL],[T,sT]]){gl.useProgram(p);gl.uniform2f(s,2/w,flip*2/h);}mode=0;gl.clearColor(.2,.17,.17,1);gl.clear(gl.COLOR_BUFFER_BIT);}
   function aparte(w,h,f){
     const t=textura(w,h,{mip:false}),b=gl.createFramebuffer();gl.bindFramebuffer(gl.FRAMEBUFFER,b);gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,t.t,0);flip=-1;destino=b;
     const d=new Uint8ClampedArray(w*h*4);try{f();volcar();gl.readPixels(0,0,w,h,gl.RGBA,gl.UNSIGNED_BYTE,new Uint8Array(d.buffer));}finally{flip=1;destino=null;gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.deleteFramebuffer(b);borrar(t);}
     for(let i=3;i<d.length;i+=4)d[i]=255;return new ImageData(d,w,h);
   }
-  return {gl,info,lienzo,silueta,pieza,tri,cuad,volcar,textura,subir,borrar,poner,empezar,aparte,dos:!!two,max:gl.getParameter(gl.MAX_TEXTURE_SIZE)};
+  return {gl,info,lienzo,tintado,silueta,pieza,tri,cuad,volcar,textura,subir,borrar,poner,empezar,aparte,dos:!!two,max:gl.getParameter(gl.MAX_TEXTURE_SIZE)};
 }
 export const num=h=>parseInt(h.slice(1),16);
 export const tono=(n,k)=>{const f=v=>Math.max(0,Math.min(255,Math.round(k<0?v*(1+k):v+(255-v)*k)));return f(n>>16)<<16|f(n>>8&255)<<8|f(n&255);};

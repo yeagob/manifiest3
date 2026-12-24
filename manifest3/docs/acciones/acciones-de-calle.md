@@ -2,7 +2,7 @@
 titulo: Acciones de calle
 resumen: Lo que puede hacer cada persona en la calle, qué necesita para hacerlo y qué cambia en la mani y en el barrio.
 estado: en-curso
-actualizado: 2026-12-22
+actualizado: 2026-12-23
 codigo: [src/acciones.js, src/ordenes.js, src/nucleo.js]
 skills: [ampliar-acciones]
 ---
@@ -31,7 +31,9 @@ Cantar es la acción principal: va siempre la primera. Detrás salen como mucho 
 | Teatro, roda, gigantes | Artistas y capoeira | Abren corro: el bloque se detiene y se recupera |
 | Clase en la calle | [La escuela pública](../manifestacion/maestros.md) | Abre corro, baja la tensión y acerca al barrio |
 | Cambiar el ritmo | Quien lleva tambor | Da energía a los bloques cercanos |
-| Cartel, pintada, mural | Quien lleva cola o espray, junto a la fachada | Gana apoyo del barrio; pintar puede traer un agente |
+| Cartel | Quien lleva cola, en una pared, un contenedor o una valla | Gana apoyo del barrio |
+| Pintada | Quien lleva espray, en una pared, un contenedor, una valla o el suelo | Gana apoyo del barrio, pero puede traer un agente |
+| Mural | Quien lleva espray, en un muro libre | Gana apoyo del barrio; pintar puede traer un agente |
 | Tiza | Quien lleva tizas | Mejora el ambiente |
 | Panfletos | Quien los lleva, junto a la acera | Convence a quien mira |
 | Discurso | Quien lleva megáfono | Quita miedo y sube el activismo alrededor |
@@ -41,7 +43,7 @@ Cantar es la acción principal: va siempre la primera. Detrás salen como mucho 
 | Flor, poema | Quien los lleva | Bajan mucho la tensión |
 | Rebuscar, empujar | Una persona adulta junto a un [contenedor o una valla de obra](../mundo/mobiliario.md), con la calle revuelta o mucho activismo | Da palos, botellas o un mechero. Con dos piezas en la calzada se hace una barricada |
 | Barricada | Bloque tapado, tres personas y un contenedor | Frena a la policía e impide que los furgones corten la cola |
-| Fuego, piedra, botella | Quien tiene mechero y mucho activismo, o algo que lanzar | Se ve lejos, sube la tensión y cuesta apoyo del barrio |
+| Fuego, piedra, botella | Quien tiene mechero y mucho activismo, junto a [algo que arda](../mundo/mobiliario.md#quemar), o algo que lanzar | Se ve lejos, sube la tensión y cuesta apoyo del barrio |
 | Romper o quemar un local | Sobre todo en los disturbios, junto a [un local](../mundo/locales.md) | Depende de [qué local sea](../mundo/locales.md) |
 | Sacar de aquí | Cualquier persona adulta junto a alguien con miedo, en [El desalojo](../historia/misiones/el-desalojo.md) | Esa persona te sigue hasta la salida y vuelve a casa |
 | Empujar el cordón | Seis activistas juntos | Lo rompe por la fuerza |
@@ -50,10 +52,11 @@ En las misiones donde no se maneja la cabecera, si nadie detiene el tráfico al 
 
 ## Cómo se ejecutan
 
-Todo lo que hace quien juega pasa por `ordenar`, en `ordenes.js`. Cada orden tiene un nombre y unos datos, así que se puede guardar y repetir. Lo que se consigue por primera vez queda apuntado en `DEEDS`, en `nucleo.js`.
+Todo lo que hace quien juega pasa por `ordenar`, en `ordenes.js`. Cada orden tiene un nombre y unos datos, así que se puede guardar y repetir. La orden `accion` puede llevar sobre qué se hace, con la clave que da `src/cosas.js`; sin ella se usa lo que haya más cerca. Lo que se consigue por primera vez queda apuntado en `DEEDS`, en `nucleo.js`.
 
 ## Relacionado
 
+- [Cosas de la calle](../interfaz/cosas-de-la-calle.md): cómo se elige sobre qué se actúa.
 - [Objetos](inventario/objetos.md)
 - [Consignas y gritos](../manifestacion/consignas-y-gritos.md)
 - [Fotografiar](fotografiar.md)

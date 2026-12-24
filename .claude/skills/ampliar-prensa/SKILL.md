@@ -33,6 +33,10 @@ Las frases que no dependen de lo que se ve van en `MOTIVO`, en `src/redes.js`, s
 2. Lo que dicen va en `ECOS`, con el id del hecho de `DEEDS`. Cada hecho se comenta una vez. `escaparate` e `incendio` tienen además su versión `-barrio`, para las tiendas del barrio; las separa `hechos`.
 3. Conviene que no todas las voces estén a favor.
 
+## Cambiar quién empezó
+
+Qué incidentes cuentan, quién graba y qué efecto tiene están en `src/relato.js`. Se explica en `docs/historia/quien-empezo.md`.
+
 ## Al crear una misión
 
 Añade su frase a `MISION`, en `src/portada.js`. Es lo primero que se lee bajo el titular.

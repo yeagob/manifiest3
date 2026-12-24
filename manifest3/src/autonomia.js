@@ -5,7 +5,7 @@ import {chantsOf} from './gritos.js';
 import {walkTo} from './policia.js';
 import {COMMON,who} from './gente.js';
 import {caracter} from './caracter.js';
-import {rnd,clamp,gap,get,lead,block,column,mid,able,holds,grupo,dar,queda,gastar,bump,say,pick,haySon} from './nucleo.js';
+import {rnd,clamp,gap,get,lead,block,column,mid,able,holds,grupo,dar,queda,gastar,bump,say,pick,haySon,enFachada} from './nucleo.js';
 const FACHADA=1.1,ALCANCE=24;
 export const A_LA_VEZ=4;
 const puestos=s=>s.asientos||[{ctrl:s.ctrl,eye:s.eye,talk:s.talk||s.charla}];
@@ -13,7 +13,7 @@ export function autonomo(s,id,llevados=s.asientos?.flatMap(a=>a.foco||[])){
   const l=llevados||LEVELS[s.level].foco;return l?!l.includes(id):id!==lead(s)?.b;
 }
 const marca=(s,m)=>{s.marks.push(m);if(s.marks.length>160)s.marks.shift();};
-const libre=(s,x,r)=>!s.marks.some(m=>m.k!=='tiza'&&Math.abs(m.x-x)<r);
+const libre=(s,x,r)=>!s.marks.some(m=>enFachada(m)&&Math.abs(m.x-x)<r);
 const quieta=s=>!!LEVELS[s.level].auto||!s.pace;
 const corro=(s,b,k,r,dur)=>{b.st='corro';b.act={k,t:0,dur};s.shows.push({k,b:b.id,by:'',x:mid(b),y:3.4,r,t:0,dur});};
 const acera=(s,p)=>s.people.filter(q=>q.role==='calle'&&gap(q,p)<4.4);
