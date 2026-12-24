@@ -89,5 +89,6 @@ Las decisiones de Santiago, que van en [Decisiones](../../vision/decisiones.md).
 | [Compartir el juego, las fotos y las portadas](2026-12-24-1346-compartir-el-juego-las-fotos-y-las-portadas.md) | Iconos de la portada, botón de compartir en las fotos y el periódico, y las imágenes que se envían. | hecho |
 | [La persona elegida sale abajo](2026-12-24-1354-la-persona-elegida-sale-abajo.md) | Las cuatro barras a media anchura, el cambio de persona desde «Viene con» y el panel de abajo con «Ver» e «Interactuar». | hecho |
 | [Muros libres y lanzar apuntando](2026-12-24-1358-muros-libres-y-lanzar-apuntando.md) | Un muro libre se usa sin llevar nada y las piedras se lanzan viendo la trayectoria | hecho |
+| [La sala de la imprenta y Adela](2026-12-24-1400-la-sala-de-la-imprenta-y-adela.md) | La imprenta pasa a ser el centro cultural del barrio: se dibujan la sala, el cartel de venta y a la madre de Eli. | hecho |
 
 <!-- arbol:fin -->

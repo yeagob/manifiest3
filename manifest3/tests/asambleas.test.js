@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {ASAMBLEAS,decisiones,suma} from '../src/asambleas.js';
+import {ASAMBLEAS,FINALES,decisiones,suma} from '../src/asambleas.js';
 import {conversacion,empezar,vista,responder} from '../src/dialogo.js';
 import {lugares} from '../src/lugares.js';
 import {ORDEN,personasDe} from '../src/levels.js';
@@ -15,6 +15,12 @@ test('las escenas usan lugares y personas que existen',()=>cada((id,a)=>{
     assert.equal(new Set(e.gente.map(p=>p.id)).size,e.gente.length);for(const p of e.gente){assert(CAST.some(c=>c.id===p.id),p.id);assert(p.x>=80&&p.x<=1520,p.id);}
   }
 }));
+test('el final de la historia va detrás de una misión y solo se mira',()=>{
+  for(const [id,a] of Object.entries(FINALES)){
+    assert(ORDEN.includes(id)&&!ASAMBLEAS[id],id);assert(a.escenas.at(-1).boton);
+    for(const e of a.escenas){assert(lugares.includes(e.lugar)&&e.texto&&!e.charla);assert.equal(new Set(e.gente.map(p=>p.id)).size,e.gente.length);for(const p of e.gente)assert(CAST.some(c=>c.id===p.id)&&p.x>=80&&p.x<=1520,p.id);}
+  }
+});
 test('hay una sola charla, repasa lo que falló y decide lo siguiente',()=>cada((id,a,e)=>{
   assert.equal(a.escenas.filter(q=>q.charla).length,1);assert.equal(e.listas.length,2);
   for(const k of ['falla','haremos']){const l=e.charla.filter(t=>t[k]),n=l.length+(k==='haremos'?decisiones(id):0);assert(n>=2&&n<=5,k);for(const t of l)assert(t[k].length<=25,t[k]);}

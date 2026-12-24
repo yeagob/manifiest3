@@ -93,7 +93,7 @@ export function crearCalle(G,q,arbol){
     const p=lista(l),e=l.e||1;if(!p)return {h:alto(l)*.99,color:tono(TEMAS[l.theme].far,-.2)};
     const h=p.borde?p.borde[s]:l.h,q=paredes.get(p.papel);if(q===undefined){paredes.set(p.papel,null);faltanParedes.push(p.papel);}return {tex:q,h:(h-.08)*e,v:Math.min(1,h/ALTO),color:p.color};
   }
-  const obra=l=>{const t=THEMES[l.theme];return l.k==='hito'?HITOS[l.o.hito].haz(t,{name:l.o.name}):l.k==='imprenta'?imprenta(t):l.k==='ministerio'?ministerio():l.k==='villa'?villa():l.k==='muro'?muro(l.w,l.art):l.k==='local'?local(l.seed,l.w,l.h,t,{...l.local,name:nombreLocal(l.local),estado:estadoLocal(l.local)}):casa(l.seed,l.w,l.h,t,l.o);};
+  const obra=l=>{const t=THEMES[l.theme];return l.k==='hito'?HITOS[l.o.hito].haz(t,{name:l.o.name}):l.k==='imprenta'?imprenta(t,nivel!=='gatos'):l.k==='ministerio'?ministerio():l.k==='villa'?villa():l.k==='muro'?muro(l.w,l.art):l.k==='local'?local(l.seed,l.w,l.h,t,{...l.local,name:nombreLocal(l.local),estado:estadoLocal(l.local)}):casa(l.seed,l.w,l.h,t,l.o);};
   function soltar(clave){const p=listas.get(clave);listas.delete(clave);const k=p.tex.w+'x'+p.tex.h;libres.has(k)?libres.get(k).push(p.tex):libres.set(k,[p.tex]);}
   function empezar(l,b=obra(l)){
     const e=Math.min(l.k==='muro'?q*.8:l.pared?q<1?.5:1:q,2048/b.pw,(l.h>12?2048:1024)/b.ph),w=Math.ceil(b.pw*e),h=Math.ceil(b.ph*e),W=pot(w),H=pot(h),k=W+'x'+H;

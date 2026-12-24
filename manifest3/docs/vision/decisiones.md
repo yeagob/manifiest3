@@ -25,8 +25,7 @@ Estás en: [Documentación de Manifiest](../INDICE.md) › [Visión](INDICE.md)
   - [Pancarta, prensa y mapa](#pancarta-prensa-y-mapa)
   - [Personas, inventario y DNI](#personas-inventario-y-dni)
   - [Progresión](#progresión)
-  - [Arte](#arte)
-  - [Multijugador, editor, técnica y forma de trabajar](#multijugador-editor-técnica-y-forma-de-trabajar)
+  - [Arte, multijugador, editor, técnica y forma de trabajar](#arte-multijugador-editor-técnica-y-forma-de-trabajar)
 - [Relacionado](#relacionado)
 
 <!-- navegacion:fin -->
@@ -42,6 +41,8 @@ Lo más reciente va arriba, agrupado por día. Cada fila dice qué se decidió y
 | Decisión | Afecta a |
 |---|---|
 | Los paneles no tapan la manifestación. Al pinchar en alguien, su cara, su estado, «Ver» e «Interactuar» salen en el panel de abajo. Las cuatro barras, energía, miedo, activismo y valor, se ven a la vez, a la mitad de ancho, y pinchar en alguien de «Viene con» pasa directamente a manejarle | [Persona elegida](../interfaz/ficha.md#la-persona-elegida), [Pantalla](../interfaz/pantalla.md#al-cambiar-de-persona) |
+| La imprenta es el centro cultural y el alma del barrio, con actividades de los mayores. La reclama un banco, que es el dueño, para venderla. La primera campaña lo cuenta con todos sus matices | [La imprenta](../historia/la-imprenta.md) |
+| Habrá un tráiler nuevo sobre ese lugar, que haga llorar, con el mismo tono, crescendo, narración y música que el primero. Acaba con «Juega ahora en tu navegador, gratis» | [Guion del segundo tráiler](../produccion/guion-del-trailer.md) |
 | La pantalla principal lleva un icono de compartir, con tres bolitas unidas por dos líneas, uno de GitHub que abre el repositorio y un bichito que abre un formulario de Google. Las fotos del móvil y las portadas del periódico se comparten con un enlace al juego, por los canales normales del móvil y del ordenador | [Compartir](../interfaz/compartir.md#los-iconos-de-la-portada) |
 | En los cruces, el selector es la propia ruta y no unos botones abajo. Al pasar el ratón o tocarla se explica qué tiene de especial, y se confirma con «Ir por aquí» | [Elegir la ruta](../interfaz/elegir-ruta.md) |
 | **La paridad es un principio esencial del juego.** En «Cuatro gatos» la mitad son mujeres, y también tienen sus frases en el tutorial y en la asamblea. Hay más caras y pelos que parezcan femeninos o andróginos | [Pilares](pilares.md#paridad), [Asambleas](../historia/asambleas.md), [Cabezas](../arte/personajes/cabezas.md#caras-femeninas-y-andróginas) |
@@ -234,13 +235,9 @@ Santiago jugó la primera mani y probó el editor. En la mani encontró problema
 | La manifestación del 11N en Santa Maria de Palautordera será una de las primeras misiones. Santiago dará la ruta y los detalles | [11N en Santa Maria de Palautordera](../historia/misiones/once-n-palautordera.md) |
 | Hay que replantear toda la progresión. Ahora toca reducir y hacer una progresión pequeña que permita entender cómo funciona el juego y mejorar los sistemas | [Misiones](../historia/misiones/INDICE.md) |
 
-### Arte
+### Arte, multijugador, editor, técnica y forma de trabajar
 
-Están en [Decisiones de arte](decisiones-de-arte.md).
-
-### Multijugador, editor, técnica y forma de trabajar
-
-Están en [Decisiones técnicas](decisiones-tecnicas.md).
+Están en [Decisiones de arte](decisiones-de-arte.md) y en [Decisiones técnicas](decisiones-tecnicas.md).
 
 ## Relacionado
 

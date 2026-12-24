@@ -4,7 +4,7 @@ import {PX} from './fachadas.js';
 const pieza=(W,H,arriba,lado,pasos,o={})=>({ancho:W/PX,...o,pw:W+lado*2,ph:H+arriba+10,w:(W+lado*2)/PX,h:(H+arriba+10)/PX,ox:lado/PX,oy:(arriba+H)/PX,pasos:function*(g){g.translate(lado,arriba);yield* pasos(g);}});
 const hueco=(g,x,y,w,h,col,tint,seed,n=2)=>{cut(g,rect(x-5,y-5,w+10,h+10,1),shade(col,-.5),{seed,shadow:3});for(let i=0;i<n;i++)cut(g,rect(x+i*w/n+2,y+2,w/n-4,h-4,1),tint,{seed:seed+i,shadow:1,dots:.28});};
 const letras=(g,t,x,y,w,z,colores,seed)=>{const r=seeded(seed),n=t.length,p=w/n;[...t].forEach((l,i)=>{if(l===' ')return;const q=z*(.92+r()*.16);g.save();g.translate(x+(i+.5)*p,y+(r()-.5)*7);g.rotate((r()-.5)*.13);const c=colores[i%colores.length];cut(g,rect(-p*.46,-q*.62,p*.92,q*1.24,2),c,{seed:seed+i,shadow:3,amp:1});g.fillStyle=c===CREAM||c===GOLD?INK:CREAM;g.textAlign='center';g.textBaseline='middle';g.font=i%3===1?'bold '+q+'px Georgia, serif':sans(q*.86,'900');const m=g.measureText(l).width;g.scale(Math.min(1,p*.8/m),1);g.fillText(l,0,2);g.restore();});};
-export function imprenta(th){
+export function imprenta(th,venta=true){
   const W=13*PX,H=9.5*PX,col='#a9563f',tint=th.tint;return pieza(W,H,150,16,function*(g){
     cut(g,rect(W*.79,-138,52,150,2),shade(col,-.2),{seed:3,shadow:5,print:papel('ladrillo'),printScale:.4});cut(g,rect(W*.79-7,-146,66,16,1),INK,{shadow:2});for(let i=0;i<3;i++)cut(g,rect(W*.79+66+i*42,-140+i*7,36,26,3),CREAM,{seed:i,shadow:2,text:.5,textScale:.35});
     const d=[[4,0]];for(let i=0;i<4;i++)d.push([W*i/4+6,-66],[W*(i+.86)/4,-6]);d.push([W-4,0],[W,H+8],[0,H+8]);yield;
@@ -14,7 +14,7 @@ export function imprenta(th){
     letras(g,'IMPRENTA SAN TELMO',24,H-3.35*PX,W-48,44,[CREAM,GOLD,CREAM,RED,INK],19);yield;
     cut(g,rect(W*.05,H-2.85*PX,W*.42,2.85*PX+6,2),shade(col,-.55),{seed:8,print:papel('tabla'),printScale:.6});cut(g,rect(W*.08,H-2.6*PX,W*.36,1.7*PX,1),mix(tint,'#7f9796',.35),{seed:9,dots:.2,shadow:1});
     for(let i=0;i<4;i++)cut(g,rect(W*.1+i*68,H-1.5*PX-(i%2)*10,54,40+(i%2)*10,2),CREAM,{seed:i+20,shadow:2,text:.55,textScale:.4});
-    cut(g,rect(W*.56,H-2.85*PX,W*.36,2.85*PX+6,1),'#6d5a50',{seed:10,print:papel('chapa'),printScale:.5});yield;label(g,'CIERRE DEFINITIVO',W*.74,H-1.8*PX,184,38,{color:RED,ink:CREAM,rot:-.07});label(g,'ÚLTIMA TIRADA',W*.27,H-2.15*PX,154,32,{color:GOLD,rot:.05});capas(g,W*.58,H-88,W*.32,82,5);
+    cut(g,rect(W*.56,H-2.85*PX,W*.36,2.85*PX+6,1),'#6d5a50',{seed:10,print:papel('chapa'),printScale:.5});yield;if(venta){label(g,'EN VENTA',W*.74,H-1.9*PX,184,44,{color:RED,ink:CREAM,rot:-.07});label(g,'BANCO LADRILLO',W*.74,H-1.3*PX,150,26,{color:CREAM,rot:-.04});}label(g,'CENTRO CULTURAL',W*.27,H-2.3*PX,196,34,{color:GOLD,rot:.03});label(g,'CAFÉ A LAS CINCO',W*.27,H-1.72*PX,160,28,{color:CREAM,rot:-.04});capas(g,W*.58,H-88,W*.32,82,5);
   },{color:col,papel:'tipos'});
 }
 export function ministerio(){

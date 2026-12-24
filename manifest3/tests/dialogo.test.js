@@ -49,7 +49,7 @@ test('una conversación puede tener varias voces y vivir fuera de la partida',()
   const d=empezar('prueba-coro','ana');assert.equal(vista(d).quien,'ana');responder(d,0);assert.equal(vista(d).quien,'paco');assert.equal(vista(d).opciones.length,1);assert.equal(responder(d,0).sigue,false);
 });
 test('conversar abre el diálogo con la persona elegida sin parar el tiempo y recuerda lo dicho',()=>{
-  const s=juego(),p=get(s,'carmen');assert(ordenar(s,'conversar','carmen'));assert.equal(s.charla.k,'dialogo');assert.equal(s.charla.id,'carmen');assert(s.deeds.hablar);
+  const s=juego(),p=get(s,'carmen');p.dicho=Object.keys(conversacion('sala-carmen').nodos).map(n=>'sala-carmen/'+n);assert(ordenar(s,'conversar','carmen'));assert.equal(s.charla.k,'dialogo');assert.equal(s.charla.id,'carmen');assert(s.deeds.hablar);
   const t=s.time;step(s);assert(s.time>t);ordenar(s,'responder',0);assert.equal(s.charla.nodo,'bandera');assert.equal(p.known,3);
   const g=load(save(s));ordenar(g,'responder',1);assert.equal(g.charla.nodo,'parche');
   assert(ordenar(s,'dejar'));assert.equal(s.charla,null);assert(ordenar(s,'conversar','carmen'));assert.equal(s.charla.nodo,'vuelve');
