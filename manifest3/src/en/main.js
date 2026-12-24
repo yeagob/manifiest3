@@ -1,4 +1,5 @@
 export const EN={
+  '{nombre}, en Corrillo: «{texto}»':'{nombre}, on Corrillo: “{texto}”',
   'Seguir':'Continue',
   'Saltar':'Skip',
   'Creada por ti.':'Created by you.',

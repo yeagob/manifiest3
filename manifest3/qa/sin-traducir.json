@@ -1,12 +1,5 @@
 {
  "pendientes": [
-  "charlas-acera.js",
-  "charlas-barrio.js",
-  "charlas-cabeza.js",
-  "charlas-calle.js",
-  "charlas-comunes.js",
-  "charlas-miedos.js",
-  "charlas-trabajo.js",
   "editor.js",
   "formato.js",
   "sala.js",

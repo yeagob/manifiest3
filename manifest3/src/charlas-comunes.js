@@ -1,11 +1,12 @@
 import {C} from './dialogo.js';
-const M=['¿Hay algo que te dé miedo hoy?','miedo'];
-const miedo={miedo:['{miedo}',[['A mí también me pasa.','igual'],['¿Y qué te ayuda?','ayuda']],{cuenta:2}],
-  igual:['Pues ya somos dos. Es raro, dicho así pesa la mitad.',[],{calma:24}],
-  ayuda:['Mirar a {con} y ver que sigue ahí. Con eso me basta para dar otros cien pasos.',[],{calma:24}]};
+import {tr} from './idioma.js';
+const M=[tr('¿Hay algo que te dé miedo hoy?'),'miedo'];
+const miedo={miedo:['{miedo}',[[tr('A mí también me pasa.'),'igual'],[tr('¿Y qué te ayuda?'),'ayuda']],{cuenta:2}],
+  igual:[tr('Pues ya somos dos. Es raro, dicho así pesa la mitad.'),[],{calma:24}],
+  ayuda:[tr('Mirar a {con} y ver que sigue ahí. Con eso me basta para dar otros cien pasos.'),[],{calma:24}]};
 const P=(id,para,nodos)=>C('',{...nodos,...miedo},{id,para});
-const K=(id,nodos)=>C('',nodos,{id,para:'peques',adios:'¡Luego me sigues contando!'});
-export const COMUNES=[
+const K=(id,nodos)=>C('',nodos,{id,para:'peques',adios:tr('¡Luego me sigues contando!')});
+export const COMUNES=tr([
 P('comun-domingo','trabajo',{
   hola:['{pista}',[['¿Y qué harías si te sobrara tiempo?','tiempo'],['¿Te gusta lo que haces?','gusta'],M]],
   vuelve:['Mira, sigo dándole vueltas a lo de antes.'],
@@ -84,4 +85,4 @@ K('peques-mudanza',{
   conoce:['Pues que venga y le conozca. Corre muy deprisa y sabe hacer el pino. Si le conociera, no podría.',[],{activa:4}],
   preguntar:['Entonces grito más fuerte, para que me oiga desde la ventana. ¿Tú crees que tiene ventana?',[],{activa:4}]
 })
-];
+]);

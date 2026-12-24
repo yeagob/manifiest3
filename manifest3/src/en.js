@@ -1,5 +1,6 @@
 import {EN as acciones} from './en/acciones.js';
 import {EN as agentes} from './en/agentes.js';
+import {EN as album} from './en/album.js';
 import {EN as alrededor} from './en/alrededor.js';
 import {EN as arrastrar} from './en/arrastrar.js';
 import {EN as asamblea} from './en/asamblea.js';
@@ -12,7 +13,14 @@ import {EN as calle} from './en/calle.js';
 import {EN as camara} from './en/camara.js';
 import {EN as cast} from './en/cast.js';
 import {EN as catalogoSonido} from './en/catalogo-sonido.js';
+import {EN as charlasAcera} from './en/charlas-acera.js';
+import {EN as charlasBarrio} from './en/charlas-barrio.js';
+import {EN as charlasCabeza} from './en/charlas-cabeza.js';
+import {EN as charlasCalle} from './en/charlas-calle.js';
+import {EN as charlasComunes} from './en/charlas-comunes.js';
 import {EN as charlasImprenta} from './en/charlas-imprenta.js';
+import {EN as charlasMiedos} from './en/charlas-miedos.js';
+import {EN as charlasTrabajo} from './en/charlas-trabajo.js';
 import {EN as comercios} from './en/comercios.js';
 import {EN as companeros} from './en/companeros.js';
 import {EN as compania} from './en/compania.js';
@@ -25,6 +33,7 @@ import {EN as cruce} from './en/cruce.js';
 import {EN as desalojo} from './en/desalojo.js';
 import {EN as dialogo} from './en/dialogo.js';
 import {EN as documento} from './en/documento.js';
+import {EN as dron} from './en/dron.js';
 import {EN as edificios} from './en/edificios.js';
 import {EN as enseres} from './en/enseres.js';
 import {EN as escena} from './en/escena.js';
@@ -34,6 +43,7 @@ import {EN as fachadas} from './en/fachadas.js';
 import {EN as fichaDialogo} from './en/ficha-dialogo.js';
 import {EN as ficha} from './en/ficha.js';
 import {EN as fijadas} from './en/fijadas.js';
+import {EN as filtros} from './en/filtros.js';
 import {EN as gente} from './en/gente.js';
 import {EN as gentio} from './en/gentio.js';
 import {EN as grabaciones} from './en/grabaciones.js';
@@ -87,11 +97,14 @@ import {EN as ui} from './en/ui.js';
 import {EN as usos} from './en/usos.js';
 import {EN as vehiculos} from './en/vehiculos.js';
 import {EN as vestuario} from './en/vestuario.js';
+import {EN as video} from './en/video.js';
 import {EN as vistas} from './en/vistas.js';
+import {EN as vitrina} from './en/vitrina.js';
 import {EN as voces} from './en/voces.js';
 export const EN=Object.assign({},
   acciones,
   agentes,
+  album,
   alrededor,
   arrastrar,
   asamblea,
@@ -104,7 +117,14 @@ export const EN=Object.assign({},
   camara,
   cast,
   catalogoSonido,
+  charlasAcera,
+  charlasBarrio,
+  charlasCabeza,
+  charlasCalle,
+  charlasComunes,
   charlasImprenta,
+  charlasMiedos,
+  charlasTrabajo,
   comercios,
   companeros,
   compania,
@@ -117,6 +137,7 @@ export const EN=Object.assign({},
   desalojo,
   dialogo,
   documento,
+  dron,
   edificios,
   enseres,
   escena,
@@ -126,6 +147,7 @@ export const EN=Object.assign({},
   fichaDialogo,
   ficha,
   fijadas,
+  filtros,
   gente,
   gentio,
   grabaciones,
@@ -179,6 +201,8 @@ export const EN=Object.assign({},
   usos,
   vehiculos,
   vestuario,
+  video,
   vistas,
+  vitrina,
   voces
 );
