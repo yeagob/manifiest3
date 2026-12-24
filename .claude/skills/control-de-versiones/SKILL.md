@@ -38,7 +38,8 @@ Solo con el visto bueno de Santiago, porque fusionar en `main` la publica. Con l
 
 2. Desde `manifest3`, quita «dev» y pon la etapa: `npm version 0.0.1-alfa --no-git-tag-version`. Ejecuta `npm test` y `npm run entregar`, y haz el commit con `Jugar.html` incluido. Solo se admiten arreglos, no novedades.
 3. Súbela y abre el pull request con `--base main`. Cuando Santiago dé el visto bueno, `gh pr merge <número> --merge`.
-4. Etiqueta lo fusionado:
+4. Comprueba el despliegue con los pasos de `manifest3/docs/tecnica/publicar-en-internet.md`. Si falla, se arregla y se repite con el mismo número.
+5. Cuando esté en línea, etiqueta lo fusionado:
 
    ```
    git fetch origin main
@@ -46,7 +47,6 @@ Solo con el visto bueno de Santiago, porque fusionar en `main` la publica. Con l
    git push origin v0.0.1-alfa
    ```
 
-5. Comprueba el despliegue con los pasos de `manifest3/docs/tecnica/publicar-en-internet.md`.
 6. En la misma rama, abre la versión siguiente con `npm version 0.0.2-dev --no-git-tag-version` y `npm run entregar`, haz el commit y llévala a `develop` con otro pull request, `--base develop`.
 7. Borra la copia y la rama como en una issue. Si el `pull` de la carpeta compartida choca solo con `Jugar.html`, comprueba que nadie lo esté entregando y usa `git restore manifest3/Jugar.html`.
 
