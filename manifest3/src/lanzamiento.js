@@ -1,4 +1,5 @@
 import {clamp,rnd,LEN} from './nucleo.js';
+import {tr} from './idioma.js';
 import {LEVELS} from './levels.js';
 import {romperLocal,nombreLocal} from './locales.js';
 export const TIRO=16;
@@ -14,8 +15,8 @@ export function apuntar(s,p,x,y){
 export const cristal=(s,w)=>enPared(w)?(s.locales||[]).find(l=>w.x>l.x&&w.x<l.x+l.w):null;
 export const golpeado=(s,w,r=GOLPE)=>enPared(w)?null:s.cops.filter(c=>Math.hypot(c.x-w.x,(c.y-w.y)*.8)<r).sort((a,b)=>Math.abs(a.x-w.x)-Math.abs(b.x-w.x))[0]||null;
 export function caida(s,w){
-  const l=cristal(s,w);if(l)return l.roto?'Caerá en '+nombreLocal(l)+', que ya está roto':'Caerá en el cristal de '+nombreLocal(l);
-  return enPared(w)?'Caerá contra la pared':golpeado(s,w,GOLPE+w.r)?'Caerá donde está la policía':'Caerá en la calle';
+  const l=cristal(s,w),local=l&&nombreLocal(l);if(l)return l.roto?tr('Caerá en {local}, que ya está roto',{local}):tr('Caerá en el cristal de {local}',{local});
+  return enPared(w)?tr('Caerá contra la pared'):golpeado(s,w,GOLPE+w.r)?tr('Caerá donde está la policía'):tr('Caerá en la calle');
 }
 export const enOrden=(k,w)=>'t'+k+'|'+w.x.toFixed(2)+'|'+w.y.toFixed(2);
 export function lanzada(s,p){

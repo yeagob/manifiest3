@@ -26,6 +26,6 @@ El diseño de lo que está por hacer, que va en su categoría con estado «propu
 |---|---|---|
 | [Compilar y probar](compilar-y-probar.md) | Órdenes para generar Jugar.html, pasar las pruebas, sacar capturas y rehacer la biblia de arte. | hecho |
 | [Licencia](licencia.md) | Con qué licencia se comparte Manifiest, a qué obliga a quien lo reutiliza y qué material tiene la suya propia. | hecho |
-| [Ramas y versiones](ramas-y-versiones.md) | Dónde está el repositorio, qué contiene cada rama de Git Flow y qué no se sube. | hecho |
+| [Ramas y versiones](ramas-y-versiones.md) | Qué contiene cada rama de Git Flow, cómo se numeran las versiones, qué se despliega y qué no se sube. | hecho |
 
 <!-- arbol:fin -->

@@ -82,7 +82,7 @@ Cada archivo de `src` tiene un solo responsable, y las partes se hablan solo por
 | `pasar` | objeto, id de la persona | Entrega un objeto |
 | `foto` | ángulo, campo de visión, si es de frente | Dispara la cámara o el móvil |
 | `portada` | número de foto | Elige la portada |
-| `compartir` | red, número de foto, texto | Publica desde el móvil |
+| `compartir` | número de foto, texto | Publica desde el móvil |
 | `soltar` | objeto | Deja un objeto en el suelo |
 | `mirar` | posición en metros | Mueve la mirada `s.eye` y carga lo cercano |
 
