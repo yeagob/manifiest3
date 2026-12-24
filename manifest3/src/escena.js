@@ -144,9 +144,9 @@ export function crearEscena(cv,{calidad=elegirCalidad()}={}){
     franja(m.x,m.to,.7,6,ORO,m.dentro?.42:.26);
     for(const [a,c,d] of [[m.x,CREMA,NEGRO],[m.to-.9,CREMA,ROJO]])for(let j=0;j<8;j++)for(let i=0;i<2;i++){const y=.7+j*.6625;franja(a+i*.45,a+(i+1)*.45,y,y+.6625,(i+j)%2?c:d,.92);}
   }
-  function salida(V,x,vivo,y1=6){
+  function salida(V,x,vivo){
     const {sx,sy,sc,ppm,D:d}=V;if(sx(x+1.5,0)<-40||sx(x-2,0)>V.W+40)return;
-    G.cuad([sx(x-2,.7),sy(.7),sx(x+1.5,.7),sy(.7),sx(x+1.5,y1),sy(y1),sx(x-2,y1),sy(y1)],ORO,vivo?.5:.28);
+    if(vivo!==undefined)G.cuad([sx(x-2,.7),sy(.7),sx(x+1.5,.7),sy(.7),sx(x+1.5,6),sy(6),sx(x-2,6),sy(6)],ORO,vivo?.5:.28);
     pon(cinta(R,d,'SALIDA',17,GOLD,LETRA),sx(x,0),sy(0)-ppm*sc(0)*1.7,d);
   }
   function cartelParada(s,V){
@@ -180,7 +180,7 @@ export function crearEscena(cv,{calidad=elegirCalidad()}={}){
       else if(c===8)pon(Z['valla'+o.j%2],X,Y,k);
       else if(c===10)tirado(o,X,Y,k);
     }
-    if(limpio)return;if(LEVELS[s.level].salida)salida(V,LEVELS[s.level].salida,s.people.some(p=>p.fuera));else for(const x of s.charge?.salidas||[])salida(V,x,true,2.2);if(LEVELS[s.level].parar)cartelParada(s,V);const mio=get(s,yo);if(mio&&mio.role!=='arrested')resaltar(s,V,mio,t,v,bloques);consignas(s,V,t,v);
+    if(limpio)return;if(LEVELS[s.level].salida)salida(V,LEVELS[s.level].salida,s.people.some(p=>p.fuera));else for(const x of s.charge?.salidas||[])salida(V,x);if(LEVELS[s.level].parar)cartelParada(s,V);const mio=get(s,yo);if(mio&&mio.role!=='arrested')resaltar(s,V,mio,t,v,bloques);consignas(s,V,t,v);
     for(const p of s.people){
       const j=saltitos.paso(p,reloj),X=sx(j.x,j.y);if(X<-60||X>V.W+60)continue;const Y=sy(j.y),k=ppm*sc(j.y);
       if(p.doubt>0){const y=Y-k*2.28+Math.sin(t*5)*3*d,g=Math.max(80*d,k);pon(Z.duda,X,y,g);barra(X-19*d,y+12*d,38*d,6*d,NEGRO,.75);barra(X-18*d,y+13*d,36*d*clamp(p.doubt/45,0,1),4*d,ORO);}
