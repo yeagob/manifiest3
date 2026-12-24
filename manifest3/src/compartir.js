@@ -1,6 +1,7 @@
 import {canvas,INK,CREAM,RED} from './paper.js';
-import {tr} from './idioma.js';
+import {idioma,tr} from './idioma.js';
 export const DIRECCION='https://manifiest3.vercel.app',REPOSITORIO='https://github.com/yeagob/manifiest3',FALLOS='';
+export const enlaceJuego=()=>DIRECCION+'/'+idioma();
 const CORTA=DIRECCION.replace('https://',''),JUEGO=tr('Manifiest: una mani de papel en la que cada persona tiene su historia.');
 const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
 const ICONOS={
@@ -12,9 +13,9 @@ const enlace=(url,icono,nombre)=>'<a href="'+esc(url)+'" target="_blank" rel="no
 export const botonCompartir=(accion,texto='',css='')=>'<button data-a="'+accion+'" class="compartir '+css+'"'+(texto?'':' aria-label="'+tr('Compartir')+'" title="'+tr('Compartir')+'"')+'>'+ICONOS.compartir+(texto?'<b>'+texto+'</b>':'')+'</button>';
 export const enlacesPortada=(fallos=FALLOS)=>'<nav class="enlaces" aria-label="'+tr('Compartir y colaborar')+'">'+botonCompartir('enviar:juego')+enlace(REPOSITORIO,'github',tr('Código en GitHub'))+(fallos?enlace(fallos,'bicho',tr('Avisar de un fallo')):'')+'</nav>';
 export const conCompartir=(imagen,n)=>'<span class="con-compartir">'+imagen+botonCompartir('enviar:foto:'+n)+'</span>';
-export const mensaje=texto=>texto+' '+DIRECCION;
+export const mensaje=texto=>texto+' '+enlaceJuego();
 export function canales(titulo,texto){
-  const m=encodeURIComponent(mensaje(texto)),t=encodeURIComponent(texto),u=encodeURIComponent(DIRECCION);
+  const m=encodeURIComponent(mensaje(texto)),t=encodeURIComponent(texto),u=encodeURIComponent(enlaceJuego());
   return [['WhatsApp','https://wa.me/?text='+m],['Telegram','https://t.me/share/url?url='+u+'&text='+t],['X','https://x.com/intent/post?text='+t+'&url='+u],['Facebook','https://www.facebook.com/sharer/sharer.php?u='+u],['Bluesky','https://bsky.app/intent/compose?text='+m],[tr('Correo'),'mailto:?subject='+encodeURIComponent(titulo)+'&body='+m]];
 }
 export function partir(texto,ancho,mide){
@@ -54,7 +55,7 @@ export function crearCompartir({sonar=()=>{}}={}){
   const e=document.createElement('div');e.id='compartir';e.hidden=true;e.innerHTML='<section class="papel" role="dialog" aria-modal="true" aria-label="'+tr('Compartir')+'"></section>';document.body.append(e);
   const caja=e.firstChild;let turno=0,datos=null,foco=null,vista='';
   const dedo=matchMedia('(pointer:coarse)').matches,puede=d=>{try{return !!navigator.share&&(!navigator.canShare||navigator.canShare(d));}catch{return false;}};
-  const paquete=d=>{const f=d.jpg&&{files:[new File([d.jpg],d.nombre+'.jpg',{type:'image/jpeg'})],title:d.titulo,text:mensaje(d.texto)};return f?puede(f)?f:null:puede({title:d.titulo,text:d.texto,url:DIRECCION})?{title:d.titulo,text:d.texto,url:DIRECCION}:null;};
+  const paquete=d=>{const f=d.jpg&&{files:[new File([d.jpg],d.nombre+'.jpg',{type:'image/jpeg'})],title:d.titulo,text:mensaje(d.texto)};return f?puede(f)?f:null:puede({title:d.titulo,text:d.texto,url:enlaceJuego()})?{title:d.titulo,text:d.texto,url:enlaceJuego()}:null;};
   function cierra(){if(e.hidden)return;turno++;e.hidden=true;caja.innerHTML='';datos=null;if(vista)URL.revokeObjectURL(vista);vista='';foco?.focus?.({preventScroll:true});foco=null;}
   const dice=t=>{const p=caja.querySelector('[role=status]');if(p)p.textContent=t;};
   function panel(d){
@@ -73,7 +74,7 @@ export function crearCompartir({sonar=()=>{}}={}){
   }
   async function copiar(){try{await navigator.clipboard.write([new ClipboardItem({'image/png':pasar(datos.lienzo,'image/png')})]);dice(tr('Imagen copiada. Ya puedes pegarla.'));}catch{dice(tr('El navegador no deja copiar la imagen. Prueba con «Guardar imagen».'));}}
   async function copiarEnlace(){
-    try{await navigator.clipboard.writeText(DIRECCION);dice(tr('Enlace copiado.'));}catch{const t=document.createElement('textarea');t.value=DIRECCION;caja.append(t);t.select();let si=false;try{si=document.execCommand('copy');}catch{}t.remove();dice(si?tr('Enlace copiado.'):tr('Cópialo de aquí: {DIRECCION}',{DIRECCION}));}
+    try{await navigator.clipboard.writeText(enlaceJuego());dice(tr('Enlace copiado.'));}catch{const t=document.createElement('textarea');t.value=enlaceJuego();caja.append(t);t.select();let si=false;try{si=document.execCommand('copy');}catch{}t.remove();dice(si?tr('Enlace copiado.'):tr('Cópialo de aquí: {enlace}',{enlace:enlaceJuego()}));}
   }
   function guardar(){const a=document.createElement('a');a.href=vista;a.download=datos.nombre+'.jpg';document.body.append(a);a.click();a.remove();dice(tr('Imagen guardada en las descargas.'));}
   const manda={cerrar:cierra,copiar,guardar,enlace:copiarEnlace,async sistema(){const d=datos;if(await sistema(d)){if(d===datos)cierra();}else dice(tr('No se ha podido abrir. Prueba con otra opción.'));}};
