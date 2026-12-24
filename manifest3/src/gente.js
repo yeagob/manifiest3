@@ -32,13 +32,13 @@ const JOBS={
 };
 const WHY={
   trabajo:['Le deben dos nóminas.','Su taller cerró en otoño y nadie dio explicaciones.','Encadena contratos de quince días.','Le ofrecieron el despido o la mitad del sueldo.','Trabajó en la imprenta y aún sueña con el ruido.','Le han cambiado el turno once veces este año.'],
-  barrio:['Su portal es ahora un hostal con caja de llaves.','Le suben el alquiler en enero y no puede pagarlo.','Han cerrado el ambulatorio de su calle.','Creció en San Telmo y quiere envejecer allí.','Queda una sola familia en su escalera.','La plaza donde jugaba será un aparcamiento.'],
-  gente:['Vino por una amiga a la que van a desahuciar.','No quiere que sus hijos aprendan a callarse.','Ayudó en el comedor social y ya no sabe mirar a otro lado.','Le echaron una mano una vez. Hoy la devuelve.','Cree que sola no se puede, y aquí hay mucha gente.','Prometió venir a alguien que ya no puede.']
+  barrio:['Su portal es ahora un hostal con caja de llaves.','Le suben el alquiler en enero y no puede pagarlo.','Han cerrado el ambulatorio de su calle.','Creció en San Telmo y quiere envejecer allí.','Su padre solo sale de casa para ir a la sala de la imprenta.','La plaza donde jugaba será un aparcamiento.'],
+  gente:['Vino por una amiga a la que van a desahuciar.','No quiere que sus hijos aprendan a callarse.','Su madre aprendió a leer en la sala de la imprenta.','Le echaron una mano una vez. Hoy la devuelve.','Cree que sola no se puede, y aquí hay mucha gente.','Prometió venir a alguien que ya no puede.']
 };
 const HINT={
   trabajo:['Me deben dos meses y encima doy las gracias.','A mí ya me han puesto fecha en el calendario.','Hoy trabajo. Mañana, quién sabe.'],
-  barrio:['Ya no conozco a nadie en mi escalera.','En mi calle hay más maletas que carritos de la compra.','¿Has visto lo que piden por el bajo de la esquina?'],
-  gente:['La del cuarto lleva tres noches sin dormir.','Mi vecina no puede bajar. Alguien tendrá que hacerlo.','No es por mí. Es que no hay derecho.']
+  barrio:['Ya no conozco a nadie en mi escalera.','En mi calle hay más maletas que carritos de la compra.','Si cierran la sala, ¿a dónde va a ir mi padre por las tardes?'],
+  gente:['La del cuarto lleva tres noches sin dormir.','Mi vecina solo habla con alguien cuando baja a la imprenta.','No es por mí. Es que no hay derecho.']
 };
 const FTEXT={
   police:['Son muchísimos. No esperaba tantos cascos.','Con el uniforme delante se me olvida andar.'],crowd:['Me falta el aire aquí dentro.','Me empujan sin querer y me agobio.'],
@@ -47,7 +47,7 @@ const FTEXT={
   noise:['Me va a estallar la cabeza.','No oigo ni lo que pienso.'],papers:['Si me identifican, tengo un problema.','Hoy no llevo la documentación.'],
   time:['Tendría que haberme ido hace media hora.','Me esperan en casa.'],charge:['Van a correr. Lo noto.','La última vez acabé contra una persiana.'],tired:['Ya no puedo con los pies.','Me duele todo. Me siento aquí mismo.']
 };
-const PAST=['Guarda las entradas de todos los conciertos a los que fue con su hermano.','Aprendió a nadar a los cuarenta y lo cuenta siempre.','Tiene una planta que ha sobrevivido a cuatro mudanzas.','Cocina para seis aunque viva en soledad.','Perdió el acento a propósito y ahora lo echa de menos.','Sabe silbar con dos dedos y hoy le va a servir.','Escribe cartas al periódico. Le han publicado dos.','De pequeña participó en un anuncio de galletas. Nadie le cree.','Colecciona llaves de casas donde ha vivido.','Habla con los perros del parque por su nombre.','Dejó los estudios por cuidar a su abuela.','Tocaba el clarinete en la banda del barrio.','Se casó en la Casa de la Vila, bajo ese mismo reloj.','Ha votado siempre y nunca ha ganado.','Lleva un año diciendo que se va a apuntar a clases de baile.'];
+const PAST=['Guarda las entradas de todos los conciertos a los que fue con su hermano.','Aprendió a nadar a los cuarenta y lo cuenta siempre.','Tiene una planta que ha sobrevivido a cuatro mudanzas.','Cocina para seis aunque viva en soledad.','Perdió el acento a propósito y ahora lo echa de menos.','Sabe silbar con dos dedos y hoy le va a servir.','Escribe cartas al periódico. Le han publicado dos.','De pequeña participó en un anuncio de galletas. Nadie le cree.','Colecciona llaves de casas donde ha vivido.','Habla con los perros del parque por su nombre.','Dejó los estudios por cuidar a su abuela.','Tocaba el clarinete en la banda del barrio.','Se casó en la Casa de la Vila, bajo ese mismo reloj.','Ha votado siempre y nunca ha ganado.','Se enamoró un viernes, en el baile de la imprenta.'];
 const SECRET=['Es la primera mani de su vida. No se lo ha dicho a nadie.','La última vez salió corriendo y dejó atrás a alguien.','Ha llamado al trabajo fingiendo fiebre.','Lleva en la mochila la foto de quien no pudo venir.','En casa creen que está en el dentista.','Quiso darse la vuelta tres veces antes de llegar.','Se ha pintado una consigna en la camiseta y lleva la chaqueta cerrada.','Prometió no volver a gritar en público. Va a romper la promesa.','Tiene una entrevista mañana en la empresa que compra los edificios.','Ha traído bocadillos de más, por si alguien no lleva.'];
 const FK=Object.keys(FTEXT);
 export const PANDA={};
