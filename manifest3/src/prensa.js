@@ -72,7 +72,7 @@ export function foto(s,ang,campo=1.1,selfie=0){
 export function fotoDe(s,p,selfie=false){
   if(!able(p)||!puedeFoto(p)||s.ended)return null;const f=revelar(s,p,mejorAngulo(s,p),1.1,{ia:true,selfie});bump(s,'media',.2+f.score*.01);return f;
 }
-const MOMENTOS=[['carga',s=>!!s.charge],['corro',s=>s.shows.length>0],['voz',s=>s.uni.share>=.75],['abierto',s=>s.open&&!!s.flags.opened],['suelo',s=>s.sitT>3],['plaza',s=>block(s,'cabeza').v>.2&&s.stage>0]];
+const MOMENTOS=[['carga',s=>!!s.charge],['corro',s=>s.shows.length>0],['voz',s=>s.uni.share>=.75],['abierto',s=>s.open&&!!s.flags.opened],['suelo',s=>s.sitT>3],['cordon',s=>s.mando?.espera>6],['dispersa',s=>s.mando?.disuelve?.t>10],['plaza',s=>block(s,'cabeza').v>.2&&s.stage>0]];
 export function prensaStep(s,dt){
   s.autoFoto=Math.max(0,(s.autoFoto||0)-dt);if(s.autoFoto>0||s.tick%15)return;
   const p=lead(s);if(!p)return;const hechos=s.momentos||(s.momentos=[]);

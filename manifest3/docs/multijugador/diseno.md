@@ -70,7 +70,7 @@ Su grupo cuenta como un grupo que fue por su cuenta: ni suma ni resta. Antes de 
 
 ## Límites
 
-- No hay enfrentamiento entre jugadores ni un jugador policía. Santiago no lo ha pedido.
+- No hay enfrentamiento entre jugadores. A la policía solo se la maneja a solas, en [El turno de Ferrer](../policia/al-mando.md).
 - No se ve moverse a los demás mientras juegan.
 - Hace falta conexión al empezar y al entregar. Si falla al entregar, el resultado espera en el dispositivo y se reintenta.
 
