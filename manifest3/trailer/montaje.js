@@ -59,8 +59,8 @@ function tipo(t,x,y,w,h,col,tinta,s){
   c.save();c.translate(x,y);c.rotate((seeded(s)()-.5)*.09);cut(c,rect(-w/2,-h/2,w,h,4),col,{seed:s,shadow:w*.07,blur:w*.1,amp:1.4,step:14,text:.08,textScale:.8});
   c.fillStyle=tinta;c.textAlign='center';c.textBaseline='middle';c.font='900 '+w*.66+'px Georgia, serif';c.fillText(t,0,h*.03);c.restore();
 }
-function caja(t,o){
-  const v=t-10,z=mez(1.02,1.2,lim(v/3.4)),r=seeded(41),L='ANRSTILMOUCDPBGVFHJQZXYKNRSAOT',ya=t>=o.letra;
+function caja(t,o,a){
+  const v=t-a,z=mez(1.02,1.2,lim(v/3.4)),r=seeded(41),L='ANRSTILMOUCDPBGVFHJQZXYKNRSAOT',ya=t>=o.letra;
   c.save();c.translate(W/2,H/2);c.scale(z,z);c.translate(-W/2,-H/2);
   cut(c,rect(-200,-200,W+400,H+400,2),'#3b2a22',{seed:3,shadow:0,text:.1,textScale:1.4});
   for(let f=0;f<5;f++)for(let k=0;k<9;k++){
@@ -68,7 +68,7 @@ function caja(t,o){
     if(medio)continue;const n=1+Math.floor(r()*3);for(let q=0;q<n;q++)tipo(L[Math.floor(r()*L.length)],x+(r()-.5)*84,y+(r()-.5)*70,88,112,PLOMO[Math.floor(r()*4)],'#23201f',f*90+k*10+q+7);
   }
   const g=c.createRadialGradient(W/2,H/2,120,W/2,H/2,900);g.addColorStop(0,'rgba(13,9,8,0)');g.addColorStop(1,'rgba(13,9,8,.82)');c.fillStyle=g;c.fillRect(-200,-200,W+400,H+400);
-  const u=t-o.letra,e=!ya?1+.05*lim(v/2.4):u<.05?1.9:u<.1?1.55:1.7+.06*u,sube=ya?0:0;c.translate(W/2,H/2-sube);c.scale(e,e);tipo('E',0,0,150,190,ya?RED:'#a9acae',ya?CREAM:'#1d1a19',900);c.restore();
+  const u=t-o.letra,e=o.coge?1.35+Math.floor(sale(v/1.3)*8)/8*1.5:!ya?1+.05*lim(v/2.4):u<.05?1.9:u<.1?1.55:1.7+.06*u,sube=o.coge?Math.floor(sale(v/1.3)*8)*5:0;c.translate(W/2,H/2-sube);c.scale(e,e);tipo('E',0,0,150,190,ya?RED:'#a9acae',ya?CREAM:'#1d1a19',900);c.restore();
 }
 async function diario(t,a){
   const v=t-a;if(v<0)return;const p=Math.min(5,Math.floor(v*24)),im=await cuadro('portada',1),e=[.25,.5,.8,1.12,.97,1][p],g=[-2.2,-1.4,-.7,.1,-.09,-.05][p];
@@ -103,7 +103,7 @@ window.dibuja=async t=>{
   const i=PLANOS.findLastIndex(q=>q[0]<=t+1e-6),[t0,id,o]=PLANOS[i],v=t-t0,hasta=PLANOS[i+1]?.[0]??DURA,u=lim(v/(hasta-t0));
   c.setTransform(1,0,0,1,0,0);c.globalAlpha=1;c.filter='none';c.fillStyle=INK;c.fillRect(0,0,W,H);
   if(id==='fin')await fin(t);
-  else if(id==='caja'){caja(t,o);c.drawImage(vineta,0,0);}
+  else if(id==='caja'){caja(t,o,t-v);c.drawImage(vineta,0,0);}
   else{
     const largo=TOMAS[id].dur,k=o.k??Math.min(1,(largo-(o.de||0))/(hasta-t0));
     c.save();

@@ -36,7 +36,7 @@ for n,a,b,t,*g in guion:
 voz=sala(voz,.5,.09)
 cama(efectos,'golpe-ciudad',0,12,-31,1.5,.3)
 plomo=sala(pasa(s('golpe-tecla'),2600,'low'),1.1,.6,12,3000)
-for t,g in [(10.05,-17),(10.9,-21),(12.4,-3),(77.05,-1)]:pon(efectos,plomo,t,g)
+for t,g in [(10.05,-17),(10.9,-21),(12.4,-3),(74.25,-4)]:pon(efectos,plomo,t,g)
 cama(efectos,'murmullo',16,26,-24,.8,.6);cama(efectos,'golpe-palmas',24,26,-22,.2,.3);cama(efectos,'golpe-ciudad',26,32,-25,.1,.2)
 cama(efectos,'murmullo',32,56,-27);cama(efectos,'golpe-pasos',32,56,-24);cama(efectos,'golpe-pasos',80,104,-13);cama(efectos,'murmullo',80,104,-18)
 for t,g in [(13.4,-14),(16,-11),(20,-15),(22,-15),(24,-15),(34,-19),(36,-19),(48,-17),(46.8,-7),(28.4,-12),(56,-9),(32,-9),(80,-8)]:pon(efectos,s('golpe-papel'),t,g)
@@ -70,7 +70,7 @@ for t,g in [(32,-12),(80,-8),(104,-9)]:
 cama(efectos,'golpe-ciudad',103.9,112.1,-29,.3,1)
 cantos=sala(pasa(cantos,260,'high'),1.3,.3,8,4200);tambor=sala(tambor,.7,.13,9)
 env=uniform_filter1d(np.minimum(1,uniform_filter1d(np.abs(voz[:,0]),int(.22*SR))/.018),int(.16*SR))[:,None]
-t=np.arange(N)/SR;sube=np.interp(t,[0,12,16,31.5,32,56,72,75.4,77,77.4,79.9,80,104,112],[4,4,1,1,0,0,0,-4,-9,-14,-14,0,0,5])
+t=np.arange(N)/SR;sube=np.interp(t,[0,12,16,31.5,32,56,72,75.4,76.4,76.8,79.9,80,104,112],[4,4,1,1,0,0,0,-4,-9,-14,-14,0,0,5])
 mezcla=musica*(10**(sube/20))[:,None]*(1-.64*env)*db(-3)+voz*db(2)+(cantos*db(-1)+tambor)*(1-.62*env)+efectos*(1-.5*env)
 mezcla=pasa(mezcla,34,'high')
 golpe=np.zeros((N,2));i0=int(103*SR);i1=int(104.35*SR);golpe[i0:i1]=mezcla[i0:i1]*np.minimum(1,np.linspace(8,0,i1-i0))[:,None]

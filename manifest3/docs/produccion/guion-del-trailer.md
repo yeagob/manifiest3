@@ -61,7 +61,7 @@ La lee Mónica, la voz `Sulafat`, grave, cercana y contenida, sin dramatizar. Cu
 
 Entre el 32 y el 56 no habla nadie. Entre el 80 y el 104, tampoco.
 
-Al grabar la voz, las entradas se movieron hasta un segundo y medio para que ninguna frase pise a otra. Los segundos exactos están en `VOCES`, en `trailer/guion.mjs`. «Eli» entra en el 78,3, a la vez que el color.
+Al grabar la voz, las entradas se movieron hasta un segundo y medio para que ninguna frase pise a otra. Los segundos exactos están en `VOCES`, en `trailer/guion.mjs`. «Eli» entra en el 77,7, justo antes que el color, y deja casi dos segundos de silencio. En «cogió la letra» vuelve a verse la E roja.
 
 ## Planos
 
