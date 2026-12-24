@@ -5,7 +5,7 @@ import {duda} from './misiones.js';
 import {end} from './etapas.js';
 export const AVISO=26;
 export const CARGAS=4;
-const DURA=16,RESPIRO=15,FRENTE=77,AGENTES=10,GOLPE=4.1,TREGUA={roto:24,fuego:34},ALA=12,PEGADA=5,MAX_MIEDO=5;
+const DURA=16,RESPIRO=15,FRENTE=77,AGENTES=10,GOLPE=4.7,TREGUA={roto:24,fuego:34},ALA=12,PEGADA=5,MAX_MIEDO=5;
 export const nuevoDesalojo=()=>({fase:'aviso',t:AVISO,puerta:100,oleada:0,hechas:0,banco:0,roto:false,fuego:false,llegan:false,salvadas:[]});
 export const puertaX=s=>LEVELS[s.level].start-6.5;
 export const banco=s=>s.locales.find(l=>l.tipo==='banco');
@@ -29,7 +29,7 @@ function distraer(s,d,t,texto){
 }
 function recoger(s){for(const c of s.cops)if(c.casa){[c.hx,c.hy]=c.casa;c.casa=null;}}
 function cargar(s,d){
-  d.fase='carga';d.oleada++;startCharge(s,DURA,false,{x:block(s,'cabeza').x,n:d.banco>0?AGENTES/2:AGENTES,hasta:puertaX(s)+2});asustar(s,2);
+  d.fase='carga';d.oleada++;startCharge(s,DURA,false,{lado:'delante',n:d.banco>0?AGENTES/2:AGENTES,hasta:puertaX(s)+2});asustar(s,2);
 }
 function llevarse(s,l,n,texto){
   let k=0;for(const c of s.cops)if(c.base==='reserva')c.cool=0;

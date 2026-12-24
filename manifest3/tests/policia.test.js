@@ -3,7 +3,8 @@ import assert from 'node:assert/strict';
 import * as G from '../src/sim.js';
 import {block,lead,get,able,dar,ABUCHEO} from '../src/nucleo.js';
 import {LEVELS} from '../src/levels.js';
-import {witness,startCharge,arropada,chase,FORMA,VISTO} from '../src/policia.js';
+import {witness,startCharge,arropada,mandar,FORMA,VISTO} from '../src/policia.js';
+import {analizar,decidir,encierra,entradas,opciones} from '../src/mando.js';
 import {registrar,entradilla} from '../src/relato.js';
 import {poseOf} from '../src/sim.js';
 
@@ -34,14 +35,14 @@ test('al detener a alguien la mani entera abuchea y después retoma su cántico'
   p.held=null;c.mode=c.base;G.step(s);assert.equal(b.chant,'¡PRUEBA!');
 });
 test('la carga forma primero y avanza toda en la misma línea',()=>{
-  const s=nueva('cordon');s.open=true;s.eye=block(s,'cabeza').x;startCharge(s,12);const q=s.charge,van=s.cops.filter(c=>c.mode==='carga');assert(van.length>4);
-  const x=q.frente;corre(s,FORMA-.2);assert.equal(q.frente,x);assert.equal(s.stats.hurt.length,0);
-  for(const c of s.cops.filter(c=>c.mode==='carga'))assert(Math.abs(c.x-(q.frente+c.fondo*.95))<.6,c.id);
-  corre(s,4);assert(q.frente<x-2);for(const c of s.cops.filter(c=>c.mode==='carga'))assert(Math.abs(c.x-(q.frente+c.fondo*.95))<.8,c.id);
+  const s=nueva('cordon');s.open=true;s.eye=block(s,'cabeza').x;startCharge(s,12,false,{lado:'delante'});const q=s.charge,a=q.alas[0],van=s.cops.filter(c=>c.mode==='carga');assert(van.length>4);
+  const x=a.x;corre(s,FORMA-.2);assert.equal(a.x,x);assert.equal(s.stats.hurt.length,0);
+  for(const c of s.cops.filter(c=>c.mode==='carga'))assert(Math.abs(c.x-(a.x+c.fondo*.95))<.6,c.id);
+  corre(s,4);assert(a.x<x-2);for(const c of s.cops.filter(c=>c.mode==='carga'))assert(Math.abs(c.x-(a.x+c.fondo*.95))<.8,c.id);
 });
-test('con la tensión alta la policía forma una línea y la mantiene delante de la cabeza',()=>{
+test('con la tensión alta la policía forma una línea y la mantiene detrás de la cola',()=>{
   const s=nueva();corre(s,8,s=>{s.tension=70;s.eye=block(s,'cabeza').x;});assert(s.fila);const l=s.cops.filter(c=>c.mode==='fila');assert(l.length>4);
-  for(const c of l)assert(Math.abs(c.x-s.fila.x)<1.5);assert(s.fila.x>block(s,'cabeza').x+5);s.tension=20;G.step(s);assert.equal(s.fila,null);assert(!s.cops.some(c=>c.mode==='fila'));
+  for(const c of l)assert(Math.abs(c.x-s.fila.x)<1.5);assert(s.fila.x<analizar(s).cola);s.tension=20;corre(s,1,s=>{s.tension=20;});assert.equal(s.fila,null);assert(!s.cops.some(c=>c.mode==='fila'));
 });
 test('la prensa se pone de parte de quien no empezó',()=>{
   const s=nueva(),p=alguien(s);assert.equal(registrar(s,'mani',p.x,'fuego'),false);assert.equal(s.relato,null);
@@ -53,5 +54,27 @@ test('las criaturas no se detienen ni en plena carga',()=>{
   for(const p of s.people)if(p.kid)assert(!p.held&&!p.hurt);
 });
 test('las partidas guardadas antes siguen funcionando',()=>{
-  const s=nueva('papel');corre(s,2);const v=JSON.parse(G.save(s));delete v.fila;delete v.relato;delete v.excusa;const t=G.load(JSON.stringify(v));assert(t);corre(t,3);assert(Number.isFinite(t.tension));
+  const s=nueva('papel');corre(s,2);const v=JSON.parse(G.save(s));delete v.fila;delete v.relato;delete v.excusa;delete v.ultima;delete v.hueco;v.cops.push({...v.cops[0],id:'f0',mode:'poste',base:'poste',n:0});v.charge={t:4,dur:9,fase:'avanza',frente:50};const t=G.load(JSON.stringify(v));assert(t);corre(t,3);assert(Number.isFinite(t.tension));assert(!t.cops.some(c=>c.mode==='poste'));
+});
+const RATO=['tapadas','leccion','directo','papel'];
+test('la policía acompaña por detrás y por delante, nunca a los lados',()=>{
+  for(const l of RATO){const s=nueva(l);s.pace=1;corre(s,20,s=>{s.tension=20;});const {cola,cabeza}=analizar(s);assert(s.cops.length);for(const c of s.cops)assert(c.x<cola||c.x>cabeza,l+' '+c.id);assert(s.cops.filter(c=>c.x<cola).length>s.cops.filter(c=>c.base==='delante').length);}
+});
+test('la primera carga empieza desde atrás y empuja hacia la salida de delante',()=>{
+  const s=nueva('leccion');s.pace=1;corre(s,3);s.tension=95;corre(s,.5);assert.equal(s.charge.lado,'detras');const a=s.charge.alas[0],x=a.x;assert(x<analizar(s).cola);assert.equal(a.dir,1);
+  corre(s,FORMA+4);assert(a.x>x+2);for(const c of s.cops.filter(c=>c.mode==='carga'))assert(c.x<=a.x+.6,c.id);
+});
+test('si vuelve a dispararse la tensión disuelve por los lados y deja salidas',()=>{
+  const s=nueva('leccion');s.pace=1;corre(s,3);s.tension=95;corre(s,20);assert.equal(s.charge,null);const n=analizar(s).gente;s.tension=95;corre(s,.5);
+  const q=s.charge;assert.equal(q.k,'disolver');assert(entradas(analizar(s)).some(e=>e.x===q.x));assert.deepEqual(q.alas.map(a=>a.dir),[1,-1]);corre(s,16);
+  assert(q.van>0&&q.van<=q.tope);assert(analizar(s).gente<n);corre(s,30);assert(!s.people.some(p=>p.role==='gone'&&p.sale));assert(!s.cops.some(c=>c.mode==='retira'));
+});
+test('nunca se da una orden que encierre a la mani',()=>{
+  const s=nueva('cordon');s.blocks[0].x=LEVELS.cordon.cordon-6;const l=analizar(s);assert(l.cerrado);assert(encierra(l,{k:'cargar',lado:'detras'}));assert(encierra(l,{k:'linea',lado:'detras'}));assert.equal(encierra(l,{k:'cargar',lado:'delante'}),'');
+  assert.equal(mandar(s,{k:'cargar',lado:'detras'}),false);assert.equal(s.charge,null);assert(encierra(l,{k:'cargar',lado:'lados',x:0}));
+  for(const tension of [20,62,95])for(const ultima of [-999,0]){s.tension=tension;s.ultima=ultima;assert.equal(encierra(analizar(s),decidir(s)),'');}
+  for(const o of opciones(s))assert.equal(typeof o.pega,'string');
+});
+test('con la calle cortada delante, la policía de atrás se aparta',()=>{
+  const s=nueva('cordon');s.blocks[0].x=LEVELS.cordon.cordon-6;corre(s,8,s=>{s.tension=20;});const {cola}=analizar(s);for(const c of s.cops.filter(c=>c.base==='cola')){assert(c.x<cola-10,c.id);assert(c.y<1||c.y>5.4,c.id);}
 });

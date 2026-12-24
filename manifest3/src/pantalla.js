@@ -1,4 +1,4 @@
-import {lead,get,block,able,mine,total,mid,atHead,separada,meta,llegada,enMeta,gap} from './nucleo.js';
+import {lead,get,block,able,mine,total,mid,nameOf,atHead,separada,meta,llegada,enMeta,gap} from './nucleo.js';
 import {LLEVAR} from './policia.js';
 import {who} from './gente.js';
 import {near,leads,following,chants,conMusica} from './sim.js';
@@ -23,7 +23,7 @@ const $=q=>document.querySelector(q);
 const PIEZAS=['mapa','ritmo','objetos','medidas','gente','volver'],CIERRA={mapa:'mapa',saltar:'mapa',pedir:'pedir',gente:'gente',volver:'volver'};
 const PARADAS=new Set(['ans','dejar','dar','soltar','ir','cosa','relevo','usar','atender','llamar','accion','compartir','hablar','coger','hacer','pedir','grito','gente','volver']);
 const ICONO={reloj:'<svg class="trazo" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 6.5V12l4 2.5"/></svg>',pausa:'<svg viewBox="0 0 24 24"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>',sigue:'<svg viewBox="0 0 24 24"><path d="M6 3l14 9-14 9z"/></svg>'};
-const APRETAR=450;
+const APRETAR=450,LEJOS=24;
 export function makePantalla({scene,estado,hacer,v,menu=()=>{},sonar=()=>{},camara=null,ojos=null,recordar={get:()=>null,set:()=>{}}}){
   const lienzo=$('#stage'),ultimo={};let modal='',vista='',juego=false,evVisto=null,elegida='',leyendo=0,sobreP=false,pedir=false,mapaAbierto=false,bloque='',velocidad=1,cosa=null,usando='',puntos=[],recado=null,recientes=[],apretado=false,fijo=false,leidoHasta=-1,objetivo='',destaca=0,manejo='',cambio=0,fuera=false,dicho='',quieta=false,tiempos=!!recordar.get('tiempo'),freno=0,fijadas=sanear(recordar.get('fijadas'));
   Object.assign(v,{zoom:v.zoom??1,mira:v.mira??null,sobre:'',marca:null,tactil:matchMedia('(pointer:coarse)').matches});
@@ -192,8 +192,8 @@ export function makePantalla({scene,estado,hacer,v,menu=()=>{},sonar=()=>{},cama
     const clave=s.level+':'+s.stage;if(clave!==objetivo){objetivo=clave;destaca=s.stage===0?12:3;}$('#objetivo').classList.toggle('destaca',destaca>0);
     if(p.id!==manejo){if(manejo)cambio=3.5;manejo=p.id;}poner('#relevo',cambio>0?'<p><img src="'+cara(p.id)+'" alt=""><span>Ahora manejas a <b>'+esc(who(p.id).name)+'</b></span></p>':'');
     if(usando&&!p.items.includes(usando))usando='';marcar(s);
-    const presas=s.people.filter(q=>q.held&&q.role==='mani').sort((a,b)=>gap(a,p)-gap(b,p)),presa=presas[0],faltan=presa?Math.max(1,Math.ceil(LLEVAR-presa.held.t)):0;
-    poner('#detencion',presa?'<button data-a="ir:'+presa.id+'"><img src="'+cara(presa.id)+'" alt=""><span>Están deteniendo a <b>'+esc(who(presa.id).name)+'</b><small>'+(presa.id===s.ctrl?'Aguanta: tu gente puede rodearte':(v.tactil?'Toca':'Pulsa')+' e id a rodearle entre tres')+' · '+faltan+' s'+(presas.length>1?' · '+(presas.length-1)+' más':'')+'</small></span></button>':'');
+    const presas=s.people.filter(q=>q.held&&q.role==='mani').sort((a,b)=>gap(a,p)-gap(b,p)),presa=presas[0],carga=!presa&&!s.ended&&s.charge?.alas?.every(q=>Math.abs(q.x-p.x)>LEJOS)&&s.blocks.filter(b=>b.on).sort((a,b)=>Math.abs(mid(a)-s.charge.x)-Math.abs(mid(b)-s.charge.x))[0],faltan=presa?Math.max(1,Math.ceil(LLEVAR-presa.held.t)):0;
+    poner('#detencion',presa?'<button data-a="ir:'+presa.id+'"><img src="'+cara(presa.id)+'" alt=""><span>Están deteniendo a <b>'+esc(who(presa.id).name)+'</b><small>'+(presa.id===s.ctrl?'Aguanta: tu gente puede rodearte':(v.tactil?'Toca':'Pulsa')+' e id a rodearle entre tres')+' · '+faltan+' s'+(presas.length>1?' · '+(presas.length-1)+' más':'')+'</small></span></button>':carga?'<button data-a="saltar:'+carga.id+'" class="carga"><span>La policía carga <b>'+(s.charge.lado==='detras'?'por detrás':s.charge.lado==='delante'?'por delante':'por los lados')+'</b><small>'+(v.tactil?'Toca':'Pulsa')+' y ve con '+esc(nameOf(carga))+'</small></span></button>':'');
     const l=s.log[0],corto=l&&s.time-l.t<7&&!l.text.startsWith('[Obj')&&!recado&&!(presa&&l.text.startsWith('¡Están deteniendo'))?l:recado&&{kind:'',text:recado.text};
     poner('#aviso',corto?'<p class="'+corto.kind+'">'+esc(corto.text.replace(/^\[(.+?)\] /,'$1: '))+'</p>':'');
     const post=redes(s).posts[0],suyo=post&&abierto(s,'avisos')&&s.time-post.t<8&&post.t>leidoHasta&&post.by!==p.id&&llevaMovil(s)&&cuenta(post.by).id;

@@ -61,8 +61,9 @@ export function crearTablero(caja,{alMapa=()=>{},alTocar=()=>{},alMover=()=>{},a
     const cosa=(o,i,t)=>{const [x,y]=fuera(o.x,t==='muro'?17:-15),m=t==='muro',on=sel===(m?'muro:':'objeto:')+i,w=m?17:12,a=m?7:11;l.push('<g data-t="'+(m?'muro:':'objeto:')+i+'" data-x="'+(m?'muro:':'objeto:')+i+'">'+'<circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="'+u(16)+'" fill="transparent"/><rect x="'+(x-u(w/2)).toFixed(1)+'" y="'+(y-u(a/2)).toFixed(1)+'" width="'+u(w)+'" height="'+u(a)+'" fill="'+COLOR_OBJETO[m?'muro':o.k]+'" stroke="'+(on?ROJO:TINTA)+'" stroke-width="'+u(on?3:1.5)+'"/></g>');};
     v.walls.forEach((o,i)=>cosa(o,i,'muro'));v.objects.forEach((o,i)=>cosa(o,i,o.k));
     const cola=Math.max(0,col.length?col.at(-1).x0:0),frente=v.start,ag=(lx,d)=>{const q=fuera(lx,d);return punto(q[0],q[1],2.6,AZUL,PAPEL,.8);};let polis='';
-    const tope=n=>Math.min(24,n),nf=tope(p.flank);for(let i=0;i<nf;i++)polis+=ag(cola+(frente-cola)*(i+.5)/nf,i%2?14:-14);
+    const tope=n=>Math.min(24,n);
     const paso=u(6)/Math.max(.01,Math.hypot(lugarEn(h,1).x-h[0].x,lugarEn(h,1).y-h[0].y));for(let i=0;i<tope(p.tail);i++)polis+=ag(Math.max(0,cola-paso*(1+Math.floor(i/3))),(i%3-1)*6);
+    for(let i=0;i<p.front;i++)polis+=ag(Math.min(fin,frente+paso*(2+Math.floor(i/3))),(i%3-1)*6);
     p.vans.forEach((q,i)=>{const [x,y]=fuera(Math.max(0,cola-paso*(3+i*2)),24+i%2*9);polis+='<rect x="'+(x-u(6)).toFixed(1)+'" y="'+(y-u(4)).toFixed(1)+'" width="'+u(12)+'" height="'+u(8)+'" rx="'+u(1.5)+'" fill="'+AZUL+'" stroke="'+PAPEL+'" stroke-width="'+u(1)+'"/>';});
     for(let i=0;i<tope(p.reserve);i++)polis+=ag(fin-1-paso*Math.floor(i/6),(i%6-2.5)*6);if(polis)l.push('<g data-t="policia">'+polis+'</g>');
     const [sx,sy]=[h[0].x,h[0].y],f=h.at(-1);if(ocultos)l.push(placa(sx,sy+u(28),'+'+ocultos+' detrás',TINTA,PAPEL,'data-t="fila"'));
