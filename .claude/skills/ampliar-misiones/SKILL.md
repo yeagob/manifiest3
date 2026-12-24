@@ -9,6 +9,8 @@ Todas las órdenes se ejecutan desde `D:\Projects\Manifiest 2\manifest3`. El có
 
 Cada misión es de un solo grupo, pequeña y con una idea. Solo la última junta a toda la mani.
 
+**Paridad.** Es un principio esencial del juego: al menos la mitad de las personas con nombre son mujeres, y también lo es quien manda, propone y habla. Se explica en `docs/vision/pilares.md`.
+
 ## Pasos
 
 1. **Nivel.** Añádelo a `LEVELS` con `M(...)`, en `src/levels.js`: grupo, `foco` con los bloques de la misión, `juntos` con quien viene con la persona inicial (solo se maneja a ese grupo), persona inicial, ambiente y bloques. Si va en la progresión, colócalo en `ORDEN`, con más personas que la anterior; si no, en `APARTE`.

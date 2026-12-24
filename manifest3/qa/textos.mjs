@@ -27,7 +27,7 @@ export function literales(codigo){
   }
   cuerpo(false);return l;
 }
-const LETRAS='A-Za-zÁÉÍÓÚÑÜáéíóúñü',TECNICO=/^\s*(?:[#.[]|<svg|M\d|(?:bold|italic|small-caps|normal|[89]00|\d+px|rgba?\(|url|translate|scale|rotate|polygon|matrix|precision|attribute|uniform|varying|#version)\b)/;
+const LETRAS='A-Za-zÁÉÍÓÚÑÜáéíóúñü',TECNICO=/^\s*(?:(?:Enter|Escape|Tab|Space|Shift(?:Left|Right))$|[#.[]|<svg|M\d|(?:bold|italic|small-caps|normal|[89]00|\d+px|rgba?\(|url|translate|scale|rotate|polygon|matrix|precision|attribute|uniform|varying|#version)\b)/;
 const limpia=q=>q.replace(/<[^<>]*(aria-label|title|placeholder|alt)="([^"]+)"[^<>]*>/g,' $2 ').replace(/^[^<>]*"[^<>]*>|<[^<>]*>?/g,'\u0001').split(/\u0001| · /);
 export const visible=q=>!TECNICO.test(q)&&limpia(q).some(t=>{const u=t.trim();return new RegExp('['+LETRAS+']{2}').test(u)&&(/[ÁÉÍÓÚÑÜáéíóúñü¿¡«…]/.test(u)||/^[A-ZÁÉÍÓÚÑ](?:[a-záéíóúñ]+(?:[\s,.:]|$)|[A-Z ]+$)/.test(u)||/(?:^|\s)[a-záéíóúñ]{2,}\s+[a-záéíóúñ]{1,}/.test(u));});
 export const archivos=()=>readdirSync(RAIZ).filter(f=>f.endsWith('.js')&&!FUERA.includes(f)).sort();

@@ -1,6 +1,6 @@
 import {LEVELS} from './levels.js';
 import {lead,get} from './nucleo.js';
-import {REDES,AQUI,red,redes,cuenta,publica,quedan,llevaMovil,siguen,frases,sinLeer} from './redes.js';
+import {RED,AQUI,esNoticia,redes,cuenta,publica,quedan,llevaMovil,siguen,frases,sinLeer} from './redes.js';
 import {firma} from './prensa.js';
 const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
 const num=n=>Math.round(n).toLocaleString('es-ES');
@@ -8,33 +8,34 @@ const hace=(s,t)=>{const d=Math.max(0,Math.round(s.time-t));return d<8?'ahora':d
 const boton=(a,t,small='',css='',no=false)=>'<button data-a="'+a+'" class="'+css+'"'+(no?' disabled':'')+'><b>'+t+'</b>'+(small?'<small>'+small+'</small>':'')+'</button>';
 function post(s,q,img,cara){
   const c=cuenta(q.by),f=q.foto&&img(s,q.foto);
-  return '<article class="pr-post"><i class="pr-avatar" style="background-color:'+c.color+(c.id&&cara?';background-image:url('+cara(c.id)+')':'')+'">'+(c.id&&cara?'':esc(c.name[0]))+'</i><div><header><b>'+esc(c.name)+'</b> <span>'+esc(c.user)+' · '+hace(s,q.t)+'</span></header><p>'+esc(q.text)+'</p>'+(f?'<img src="'+f+'" alt="'+esc(q.text)+'">':'')+'<footer>'+num(q.likes)+' me gusta</footer></div></article>';
+  return '<article class="pr-post"><i class="pr-avatar" style="background-color:'+c.color+(c.id&&cara?';background-image:url('+cara(c.id)+')':'')+'">'+(c.id&&cara?'':esc(c.name[0]))+'</i><div><header><b>'+esc(c.name)+'</b> <span>'+esc(c.user)+' · '+hace(s,q.t)+'</span></header><p>'+esc(q.text)+'</p>'+(f?'<img src="'+f+'" alt="'+esc(q.text)+'">':'')+(esNoticia(q)?'':'<footer>'+num(q.likes)+' me gusta</footer>')+'</div></article>';
 }
-function muro(s,k,img,cara){
-  const r=redes(s),p=lead(s),w=red(k),v=quedan(s),vive=s.live&&get(s,s.live),fotos=s.photos.filter(f=>!r.publicadas.includes(f.n+':'+k)&&img(s,f.n)).sort((a,b)=>b.score-a.score).slice(0,4),suyos=r.posts.filter(q=>q.red===k);
+const lista=(s,l,img,cara,nada)=>l.length?l.slice(0,12).map(q=>post(s,q,img,cara)).join(''):'<p class="pr-nota">'+nada+'</p>';
+function muro(s,img,cara){
+  const r=redes(s),p=lead(s),v=quedan(s),vive=s.live&&get(s,s.live),fotos=s.photos.filter(f=>!r.publicadas.includes(f.n)&&img(s,f.n)).sort((a,b)=>b.score-a.score).slice(0,4);
   let h='<div class="pr-perfil"><b>'+esc(cuenta(p.id).user)+'</b><span>Te siguen '+num(siguen(s,p.id))+'</span></div>';
-  if(k==='revuelo'){
-    if(vive)h+='<div class="pr-vivo"><header><b>'+esc(vive.name)+', en directo</b><span>'+num(s.viewers)+' lo ven</span></header>'+r.coment.map(t=>'<p>'+esc(t)+'</p>').join('')+'</div>';
-    if(v!==null&&s.viewers>0)h+='<div class="pr-vienen"><span>Gente a punto de bajar a la calle</span><i class="meter"><i style="width:'+Math.round(v*100)+'%"></i></i></div>';
-    if(publica(p))h+='<div class="choices">'+boton('accion:directo',s.live?'Cortar el directo':'Emitir en directo',s.live?'':'Donde pasan cosas, mira mucha más gente.')+'</div>';
-  }
+  if(vive)h+='<div class="pr-vivo"><header><b>'+esc(vive.name)+', en directo</b><span>'+num(s.viewers)+' lo ven</span></header>'+r.coment.map(t=>'<p>'+esc(t)+'</p>').join('')+'</div>';
+  if(v!==null&&s.viewers>0)h+='<div class="pr-vienen"><span>Gente a punto de bajar a la calle</span><i class="meter"><i style="width:'+Math.round(v*100)+'%"></i></i></div>';
+  if(publica(p))h+='<div class="choices">'+boton('accion:directo',s.live?'Cortar el directo':'Emitir en directo',s.live?'':'Donde pasan cosas, mira mucha más gente.')+'</div>';
   h+='<div class="pr-hacer">'+boton('movil:subir:0:0','Escribir')+(p.kid?'':boton('accion:foto','Hacer una foto','','',s.photoT>0))+'</div>';
   if(fotos.length)h+='<h3>Subir una foto</h3><div class="pr-tira">'+fotos.map(f=>'<button data-a="movil:subir:'+f.n+':0"><img src="'+img(s,f.n)+'" alt="'+esc(f.cap)+'"><small>'+esc(f.cap)+'</small></button>').join('')+'</div>';
-  return h+'<h3>'+esc(w.lema)+'</h3>'+(suyos.length?suyos.slice(0,12).map(q=>post(s,q,img,cara)).join(''):'<p class="pr-nota">Aquí nadie ha dicho nada todavía.</p>');
+  return h+'<h3>'+esc(RED.lema)+'</h3>'+lista(s,r.posts.filter(q=>!esNoticia(q)),img,cara,'Aquí nadie ha dicho nada todavía.');
 }
+const noticias=(s,img,cara)=>lista(s,redes(s).posts.filter(esNoticia),img,cara,'Todavía no hay noticias de la marcha.');
 function subir(s,n,i,img){
-  const r=redes(s),p=lead(s),f=n&&s.photos.find(q=>q.n===n),l=frases(s,p,f||null),t=l[i]?i:0,espera=r.pubT>0?r.pubT:l[t]===AQUI?r.convT:0;
-  return (f?'<img class="pr-grande" src="'+img(s,n)+'" alt="'+esc(f.cap)+'">':'')+'<h3>¿Qué escribes?</h3><div class="pr-frases">'+l.map((q,j)=>'<button data-a="movil:subir:'+n+':'+j+'" class="'+(j===t?'on':'')+'" aria-pressed="'+(j===t)+'">'+esc(q)+(q===AQUI?'<small>Anima a quien está cerca. También lo lee la policía.</small>':'')+'</button>').join('')+'</div><h3>¿Dónde lo compartes?</h3>'+
-    (espera>0?'<p class="pr-nota">Podrás compartirlo dentro de '+Math.ceil(espera)+' s.</p>':'')+'<div class="pr-donde">'+REDES.map(w=>{const ya=n&&r.publicadas.includes(n+':'+w.id);return '<button data-a="compartir:'+w.id+':'+n+':'+t+'" style="--red-c:'+w.color+'"'+(ya||espera>0?' disabled':'')+'><b>'+w.name+'</b><small>'+(ya?'Ya está subida':w.lema)+'</small></button>';}).join('')+'</div>';
+  const r=redes(s),p=lead(s),f=n&&s.photos.find(q=>q.n===n),l=frases(s,p,f||null),t=l[i]?i:0,ya=n&&r.publicadas.includes(n),espera=r.pubT>0?r.pubT:l[t]===AQUI?r.convT:0;
+  return (f?'<img class="pr-grande" src="'+img(s,n)+'" alt="'+esc(f.cap)+'">':'')+'<h3>¿Qué escribes?</h3><div class="pr-frases">'+l.map((q,j)=>'<button data-a="movil:subir:'+n+':'+j+'" class="'+(j===t?'on':'')+'" aria-pressed="'+(j===t)+'">'+esc(q)+(q===AQUI?'<small>Anima a quien está cerca. También lo lee la policía.</small>':'')+'</button>').join('')+'</div>'+
+    (espera>0?'<p class="pr-nota">Podrás compartirlo dentro de '+Math.ceil(espera)+' s.</p>':'')+'<div class="pr-publicar"><button data-a="compartir:'+n+':'+t+'"'+(ya||espera>0?' disabled':'')+'><b>Publicar en '+RED.name+'</b>'+(ya?'<small>Ya está subida</small>':'')+'</button></div>';
 }
 function llamadas(s){
   const l=LEVELS[s.level].calls,p=lead(s);
   return (s.phone>0?'<p class="pr-nota">La red va cargada. Podrás llamar en '+Math.ceil(s.phone)+' s.</p>':'')+(l.length?'<div class="choices">'+l.map(c=>{const hecho=s.called.includes(c.id),lejos=c.seg>s.seg;return boton('llamar:'+c.id,esc(c.title),hecho?'Hecho':lejos?'Más adelante en la ruta':esc(c.from+'. '+c.text),'',hecho||lejos||s.phone>0);}).join('')+'</div>':'<p class="pr-nota">Hoy no hace falta que '+esc(p.name)+' llame a nadie.</p>');
 }
+export const pestanaDe=(s,tab)=>{const [a]=String(tab||'').split(':');return ['red','noticias','llamadas','subir'].includes(a)?a:!sinLeer(s,'red')&&sinLeer(s,'noticias')?'noticias':'red';};
 export function movil(s,tab,img,cara){
   if(!llevaMovil(s))return '<p class="pr-nota">'+esc(lead(s).name)+' no lleva móvil.</p><div class="choices">'+boton('close','Volver')+'</div>';
-  const p=lead(s),[a,n,i]=String(tab||'').split(':'),nuevas=REDES.find(w=>sinLeer(s,w.id)),t=a==='llamadas'||a==='subir'||REDES.some(w=>w.id===a)?a:(nuevas||REDES[0]).id;
+  const p=lead(s),[a,n,i]=String(tab||'').split(':'),t=pestanaDe(s,a);
   const pes=(k,name,color)=>'<button data-a="movil:'+k+'" class="'+(k===t?'on':'')+'" style="--red-c:'+color+'">'+name+(k!==t&&k!=='llamadas'&&sinLeer(s,k)?'<i>'+sinLeer(s,k)+'</i>':'')+'</button>';
-  return '<div class="pr-barra"><b>Móvil de '+esc(p.name)+'</b><button data-a="close" aria-label="Guardar el móvil">Guardar</button></div><nav class="pr-tabs">'+REDES.map(w=>pes(w.id,w.name,w.color)).join('')+pes('llamadas','Llamar','#4a403c')+'</nav><div class="pr-pantalla">'+(t==='llamadas'?llamadas(s):t==='subir'?subir(s,+n||0,+i||0,img):muro(s,t,img,cara))+'</div>';
+  return '<div class="pr-barra"><b>Móvil de '+esc(p.name)+'</b><button data-a="close" aria-label="Cerrar el móvil">Cerrar</button></div><nav class="pr-tabs">'+pes('red',RED.name,'#2f6f6a')+pes('noticias','Noticias','#b7392f')+pes('llamadas','Llamar','#4a403c')+'</nav><div class="pr-pantalla">'+(t==='llamadas'?llamadas(s):t==='subir'?subir(s,+n||0,+i||0,img):t==='noticias'?noticias(s,img,cara):muro(s,img,cara))+'</div>';
 }
 export const pieDeFoto=f=>f.cap+'. Foto: '+firma(f)+'.';

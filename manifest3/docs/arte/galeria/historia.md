@@ -2,7 +2,7 @@
 titulo: Capturas de historia
 resumen: Capturas de escenas, finales y portadas del periódico.
 estado: en-curso
-actualizado: 2026-12-22
+actualizado: 2026-12-24
 codigo: []
 skills: []
 ---
@@ -15,6 +15,7 @@ Estás en: [Documentación de Manifiest](../../INDICE.md) › [Arte](../INDICE.m
 **Contenido**
 
 - [La portada](#la-portada)
+- [La primera mani](#la-primera-mani)
 - [Puerta a puerta](#puerta-a-puerta)
 - [La pizarra de la asamblea](#la-pizarra-de-la-asamblea)
 - [Contestar en la asamblea](#contestar-en-la-asamblea)
@@ -38,33 +39,39 @@ Son de la versión actual del juego.
 
 La foto es la que se hizo en esa partida, y de ella sale el titular.
 
+## La primera mani
+
+![Eli mira a la cabeza de la mani, con Lola, Pepa y su pancarta entre las diez personas](../../capturas/historia/cuatro-gatos.jpg)
+
+En «Cuatro gatos» son diez, cinco de ellas mujeres.
+
 ## Puerta a puerta
 
-![Manuel pinta, Vicente y Carmen se dan la mano y Marcos lleva la música en una calle de San Telmo](../../capturas/historia/transicion-puerta-a-puerta.jpg)
+![Pepa cuelga un cartel, Lola y Carmen hablan y Marcos lleva la música en una calle de San Telmo](../../capturas/historia/transicion-puerta-a-puerta-2.jpg)
 
 Uno de los días entre «Cuatro gatos» y «La víspera», con su hoja de calendario.
 
 ## La pizarra de la asamblea
 
-![La asamblea, con la pizarra de lo que falló y lo que harán](../../capturas/historia/asamblea-pizarra-2.jpg)
+![La asamblea, con la pizarra de lo que falló y lo que harán](../../capturas/historia/asamblea-pizarra-3.jpg)
 
 La pizarra se va llenando con lo que dice la gente. La silla roja está vacía a propósito.
 
 ## Contestar en la asamblea
 
-![Ángel duda, la gente se asusta y debajo hay cuatro respuestas](../../capturas/historia/asamblea-responder-2.jpg)
+![Ángel duda, la gente se asusta y debajo hay cuatro respuestas](../../capturas/historia/asamblea-responder-3.jpg)
 
 Quien juega elige qué dice Eli. La duda de Ángel se nota en las caras de todo el mundo.
 
 ## El acierto de una decisión
 
-![Carmen contesta, la gente sonríe y un sello verde dice 100 % de acierto, cuatro personas más](../../capturas/historia/asamblea-acierto-2.jpg)
+![Carmen contesta, la gente sonríe y un sello verde dice 100 % de acierto, cuatro personas más](../../capturas/historia/asamblea-acierto-3.jpg)
 
 El sello sale justo después de elegir, y la decisión se apunta en la pizarra. Si acierta, la gente se alegra. También hay un [vídeo de la asamblea](../../capturas/movimiento/expresiones.mp4).
 
 ## La gente que llega
 
-![La gente llega de noche al solar, con dos banderas y un megáfono](../../capturas/historia/transicion-solar-2.jpg)
+![La gente llega de noche al solar, con una pancarta, una bandera y un megáfono](../../capturas/historia/transicion-solar-3.jpg)
 
 La última escena antes de salir a la calle.
 

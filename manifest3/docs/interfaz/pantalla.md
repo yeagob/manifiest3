@@ -15,6 +15,7 @@ Estás en: [Documentación de Manifiest](../INDICE.md) › [Interfaz](INDICE.md)
 **Contenido**
 
 - [Qué hay](#qué-hay)
+- [Portada](#portada)
 - [Cerrar un panel](#cerrar-un-panel)
 - [Pocos botones](#pocos-botones)
 - [Órdenes a mano](#órdenes-a-mano)
@@ -42,6 +43,10 @@ La pantalla deja la calle libre y enseña solo lo que sirve para la persona que 
 | Sobre lo que se pincha | Su [etiqueta](ficha.md#la-etiqueta), con «Interactuar» si es una persona o con lo que se puede hacer si es una cosa |
 
 Todo lo demás se abre encima y para la partida: preguntas, [DNI](ficha.md), [teléfono](telefono.md), pausa y ayuda.
+
+## Portada
+
+Bajo los botones del menú principal hay una línea con la versión y «Proyecto de código abierto». El número sale de `package.json` al compilar: [Ramas y versiones](../produccion/ramas-y-versiones.md#versiones).
 
 ## Cerrar un panel
 
