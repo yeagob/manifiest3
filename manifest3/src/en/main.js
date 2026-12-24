@@ -1,0 +1,22 @@
+export const EN={
+  'Seguir':'Continue',
+  'Saltar':'Skip',
+  'Creada por ti.':'Created by you.',
+  'Una foto de Manifiest':'A photo from Manifiest',
+  '{pie}. Mi foto de la mani en Manifiest.':'{pie}. My photo of the march in Manifiest.',
+  'La Voz del Barrio: {titular}':'The Neighbourhood Voice: {titular}',
+  '«{titular}». La portada de mi mani en Manifiest.':'“{titular}”. The front page of my march in Manifiest.',
+  'No se puede abrir':'Can\'t open this',
+  'Esta partida es de una versión anterior del juego.':'This save is from an earlier version of the game.',
+  'Volver':'Back',
+  'Partida guardada':'Game saved',
+  'No se ha podido guardar':'Couldn\'t save',
+  'Queda en este navegador.':'It is kept in this browser.',
+  'El navegador no deja guardar más datos.':'The browser won\'t let us store any more data.',
+  'Seguir la marcha':'Keep marching',
+  'Volver con los demás':'Back to the others',
+  'Siguiente: {mision}':'Next: {mision}',
+  'Repetir':'Play again',
+  'Portada':'Title screen',
+  'La vuelta al cuartel':'Back at the station'
+};

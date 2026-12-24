@@ -26,6 +26,7 @@ El efecto de una acción, que va en [Acciones](../acciones/INDICE.md), y los req
 |---|---|---|
 | [A quién llevas](a-quien-llevas.md) | Cómo se distingue siempre a quien se maneja: silueta que se ve a través de la gente e indicador de papel sobre la cabeza. | hecho |
 | [Aprender a jugar](aprender-a-jugar.md) | Cómo se enseña cada control en su momento: la guía de cada objetivo, la flecha, el botón resaltado y las piezas que se van abriendo. | hecho |
+| [Compartir fuera del juego](compartir.md) | Cómo se envían el juego, las fotos y las portadas del periódico por los canales del móvil o del ordenador, y qué iconos hay en la portada. | hecho |
 | [Controles](controles.md) | Cómo se maneja el juego con el dedo, el ratón y el teclado, y qué equivale a qué. | hecho |
 | [Cosas de la calle](cosas-de-la-calle.md) | Cómo se ve qué se puede usar, qué sale al pinchar en una cosa y qué pasa al pinchar en un objeto del inventario. | hecho |
 | [Elegir la ruta](elegir-ruta.md) | Cómo se elige por dónde sigue la mani en un cruce: se pulsa la propia ruta en el mapa, se lee qué tiene de especial y se confirma. | hecho |
@@ -35,6 +36,6 @@ El efecto de una acción, que va en [Acciones](../acciones/INDICE.md), y los req
 | [Pancarta de cabecera](pancarta.md) | Cuándo se ve arriba la pancarta de cabeza, qué dice, quién la sujeta en la calle y por qué no se atraviesa. | hecho |
 | [Pantalla de juego](pantalla.md) | Qué se ve por encima de la calle, dónde va cada cosa y qué hace que un botón aparezca o no. | hecho |
 | [Primera persona](primera-persona.md) | La vista en la que se elige con quién hablar y se habla: quién sale, cuándo corre el tiempo, cómo se entra y se sale, y por qué no se juega siempre así. | hecho |
-| [Teléfono](telefono.md) | Qué muestra el móvil de quien se maneja: las tres redes, compartir y llamar, y cómo se adapta a cada pantalla. | hecho |
+| [Teléfono](telefono.md) | Qué muestra el móvil de quien se maneja: la red, las noticias, publicar y llamar, y cómo se adapta a cada pantalla. | hecho |
 
 <!-- arbol:fin -->

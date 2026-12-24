@@ -68,7 +68,7 @@ El miedo y la ayuda interrumpen lo demás.
 | Arropar | Alguien del grupo duda |
 | Auxiliar | Alguien ha caído |
 | Rodear | Están deteniendo a alguien. Ayuda a reunir a las tres personas que hacen falta |
-| Fotografiar y compartir | Ve algo que merece una foto. Le atrae más lo que toca su motivo. Elige la red, y puede guardarse la foto si compromete a alguien |
+| Fotografiar y compartir | Ve algo que merece una foto. Le atrae más lo que toca su motivo. Puede guardarse la foto si compromete a alguien |
 | Escribir | Tiene algo que decir y nadie lo ha dicho ya |
 | Charlar | Tiene cerca a su persona de confianza |
 | Descansar | No puede más y el bloque está parado |
