@@ -6,7 +6,7 @@
 .papel,#modal{background:var(--cream) var(--news)}
 kbd{font:700 .78em Arial,sans-serif;background:var(--ink);color:var(--cream);padding:1px 6px}
 .meter{display:block;height:8px;background:#25201f2e;overflow:hidden}.meter>i{display:block;height:100%;width:0;background:var(--red);transition:width .25s linear}.a>i{background:var(--green)}.b>i{background:var(--blue)}.c>i{background:#bd8a2c}.d>i{background:var(--red)}
-.stats{display:grid;grid-template-columns:auto 1fr;gap:4px 8px;align-items:center;font-size:.76em;font-weight:700}
+.stats{display:grid;grid-template-columns:auto 1fr;gap:4px 8px;align-items:center;font-size:.76em;font-weight:700}.cuatro{grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 12px}.cuatro .meter{margin-top:1px}
 
 #pancarta{position:fixed;left:0;right:0;top:0;height:calc(var(--st) + 104px);z-index:2;pointer-events:none;transform:translateY(-112%);transition:transform .45s cubic-bezier(.2,.8,.3,1);filter:drop-shadow(0 7px 5px #0007)}
 #pancarta.alzada{transform:none}
@@ -34,14 +34,14 @@ kbd{font:700 .78em Arial,sans-serif;background:var(--ink);color:var(--cream);pad
 .con-plano{--plano:80px}.plano-real{background:#d2c199}.con-plano .k.alterna:before{background:repeating-linear-gradient(90deg,#2d5b80 0 6px,#0000 6px 9px)}.con-plano .k.meta:before{background:var(--gold)}.con-plano #rutas{height:auto}.plano-real{border:2px solid var(--ink)}.plano-real text{font-family:Arial,sans-serif}.plano-real .nombre{paint-order:stroke;stroke:#f3ead0;stroke-width:2px}.plano-real .credito{font-weight:700;paint-order:stroke;stroke:#efe2bd;stroke-width:6px;stroke-linejoin:round}.plano-real .pasada{opacity:.35}
 #claves{font-size:.78em}.k{margin-right:14px;white-space:nowrap}.k:before{content:"";display:inline-block;width:20px;height:5px;margin-right:6px;vertical-align:middle;background:var(--ink)}.k.seguida:before{background:var(--red)}.k.alterna:before{background:repeating-linear-gradient(90deg,#7a5a48 0 3px,#0000 3px 8px);height:3px}.k.huida:before{background:repeating-linear-gradient(90deg,#c08f2c 0 8px,#0000 8px 12px)}.k.final:before{height:9px;background:var(--gold);border:2px solid var(--ink)}.k.meta:before{width:10px;height:10px;border-radius:9px;background:var(--cream);border:2px solid var(--ink)}#claves b{color:#8f2219}
 #mapa.abierto #bloque{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:50px;margin:6px 0}#bloque b,#bloque small{display:block}#bloque small{font-size:.82em}
-#bloque button,#saltos button,#pedir button,#etiqueta button{min-height:var(--toque);padding:6px 14px;background:var(--ink);color:var(--cream);font-weight:800;font-size:.88em}
+#bloque button,#saltos button,#pedir button,#etiqueta button,#otra .mando button{min-height:var(--toque);padding:6px 14px;background:var(--ink);color:var(--cream);font-weight:800;font-size:.88em}
 #mapa.abierto #saltos{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}#saltos button{background:var(--kraft);color:var(--ink);padding:6px}
 #metas{font-size:.86em;margin-top:10px}#metas p{margin:0 0 5px}#metas .luego{opacity:.82}#metas i{font-style:normal;font-weight:700;color:#8f2219}
 #mapa.abierto #calle{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;font-size:.76em;font-weight:700;margin-top:10px}
 
 #sistema{right:calc(var(--sr) + var(--m));top:calc(var(--st) + var(--m) + var(--tela) + 148px + var(--plano,0px));display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px;width:250px}
 #sistema button,#acciones button,#regresar{background:var(--cream);font-weight:800;font-size:.86em;min-height:var(--toque);min-width:var(--toque);padding:8px 14px;clip-path:polygon(1% 3%,99% 0,100% 95%,2% 100%)}
-#ritmo,#tiempo button{display:grid;place-items:center}#mirar{display:flex;align-items:center;justify-content:center;gap:8px;order:-1;width:100%}#sistema #mirar{background:var(--ink);color:var(--cream)}#sistema svg{width:18px;fill:currentColor}#sistema .trazo{width:22px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round}.quieta #etiqueta [data-a^="ir:"],.quieta #etiqueta [data-a^="hablar"],.quieta #etiqueta [data-a^="hacer:"],.quieta #etiqueta [data-a^="cosa:"],.quieta #etiqueta [data-a^="relevo:"]{display:none}#tiempo{display:flex;gap:6px;width:100%;justify-content:flex-end}#sistema #tiempo .on,.quieta #ritmo{background:var(--red);color:var(--cream)}#acciones .parado{margin:0;align-self:center;background:var(--ink);color:var(--cream);font-weight:700;font-size:.86em;padding:9px 14px}
+#ritmo,#tiempo button{display:grid;place-items:center}#mirar{display:flex;align-items:center;justify-content:center;gap:8px;order:-1;width:100%}#sistema #mirar{background:var(--ink);color:var(--cream)}#sistema svg{width:18px;fill:currentColor}#sistema .trazo{width:22px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round}.quieta #otra [data-a^="ir:"],.quieta #etiqueta [data-a^="ir:"],.quieta #otra [data-a^="hablar"],.quieta #etiqueta [data-a^="hablar"],.quieta #etiqueta [data-a^="hacer:"],.quieta #etiqueta [data-a^="cosa:"],.quieta #etiqueta [data-a^="relevo:"]{display:none}#tiempo{display:flex;gap:6px;width:100%;justify-content:flex-end}#sistema #tiempo .on,.quieta #ritmo{background:var(--red);color:var(--cream)}#acciones .parado{margin:0;align-self:center;background:var(--ink);color:var(--cream);font-weight:700;font-size:.86em;padding:9px 14px}
 #tension{width:100%;background:var(--ink);color:var(--cream);font-size:.76em;font-weight:700;padding:5px 9px 7px}#tension .meter{background:#efe2bd44}
 
 #yo{left:calc(var(--sl) + var(--m));bottom:calc(var(--sb) + var(--m));width:270px;padding:10px 12px 11px;clip-path:polygon(0 1%,100% 0,99% 97%,52% 100%,.6% 98.4%)}
@@ -51,6 +51,9 @@ kbd{font:700 .78em Arial,sans-serif;background:var(--ink);color:var(--cream);pad
 .gente{display:flex;align-items:center;gap:3px;margin-top:4px}.gente small{font-size:.74em;font-weight:700;margin-right:4px}.gente button{padding:3px;width:36px;height:40px}.gente img{width:100%;height:100%;object-fit:cover}.gente .duda{background:var(--red)}
 .volver{display:block;width:100%;margin-top:6px;min-height:36px;background:var(--kraft);font-weight:800;font-size:.8em;padding:6px 8px}
 
+#otra{left:calc(var(--sl) + var(--m) + 282px);bottom:calc(var(--sb) + var(--m));width:300px;padding:10px 12px 11px;max-height:min(420px,calc(100dvh - var(--tela) - 2*var(--m)));overflow:auto;overscroll-behavior:contain;z-index:2}#otra .yo{padding-right:36px}#otra .stats{margin-top:7px}#otra q{display:block;margin-top:7px;font:italic .92em Georgia,serif;quotes:'«' '»'}
+#otra>.mando{position:sticky;bottom:-11px;background:var(--cream);margin-bottom:-11px;padding-bottom:11px}.mando{display:flex;gap:6px;margin-top:9px}#otra .mando button{flex:1 1 0}#otra .mando .main{background:var(--gold);color:var(--ink)}#otra .mando .on{background:var(--kraft);color:var(--ink)}#otra kbd{margin-left:8px}#otra .cierra{position:absolute;right:0;top:0;width:var(--toque);height:var(--toque);font-size:1.3em;font-weight:800;z-index:1}
+.detalles{margin-top:9px;font-size:.84em;line-height:1.3}.detalles dl{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;margin:0}.detalles dt{font-weight:700}.detalles dd{margin:0}.con-otra #acciones{left:calc(var(--sl) + var(--m) + 598px)}
 .lleva button[data-a^="usar:"]{touch-action:none}#arrastre{position:fixed;left:0;top:0;z-index:6;pointer-events:none;display:grid;justify-items:center;gap:4px;filter:drop-shadow(3px 5px 3px #0007)}#arrastre img{width:64px;height:64px;object-fit:contain}#arrastre span{background:var(--ink);color:var(--cream);font-weight:800;font-size:.86em;line-height:1.25;padding:5px 10px;max-width:210px;text-align:center}#arrastre.si span{background:var(--gold);color:var(--ink)}#arrastre.no span{background:#8f2219}
 .dando .gente button{outline:2px solid var(--gold);outline-offset:-2px}.dando .gente .nopuede{outline:0;opacity:.4}.dando .gente .destino{background:var(--gold);transform:scale(1.18)}
 #modal.corto{width:min(400px,100%);text-align:center}.entrega{display:flex;justify-content:center;align-items:center;gap:16px;margin-bottom:14px}.entrega img{width:84px;height:96px;object-fit:contain}.entrega i{border:10px solid #0000;border-left:16px solid var(--red);margin-right:-10px}
@@ -71,7 +74,7 @@ kbd{font:700 .78em Arial,sans-serif;background:var(--ink);color:var(--cream);pad
 #modal .ahora{margin-top:14px}#modal .ahora .stats{max-width:340px;margin-top:8px}#modal .pie{position:sticky;bottom:calc(-1*var(--py,28px));z-index:2;margin:18px calc(-1*var(--px,32px)) calc(-1*var(--py,28px));padding:10px var(--px,32px) 14px;background:var(--cream)}
 #modal.responde{animation:responde .36s steps(1)}@keyframes responde{0%,60%,100%{translate:0 0}20%{translate:-9px 0}40%{translate:9px 0}80%{translate:-5px 0}}
 #avisos{text-align:center}#relevo p{text-align:left;display:inline-flex;align-items:center;gap:10px;margin:0 0 6px;padding:4px 14px 4px 4px;background:var(--gold);line-height:1.2}#relevo img{width:38px;height:42px;object-fit:cover}#relevo b{display:block;font-size:1.12em}.quien>i{display:block;font:700 .72em Arial,sans-serif;color:#8f2219}
-#objetivo.destaca{background:var(--gold);transform-origin:0 0;animation:destaca .8s steps(1) infinite}@keyframes destaca{0%,100%{background:var(--gold);scale:1.06}50%{background:var(--cream);scale:1}}#etiqueta .ser{background:var(--gold);color:var(--ink)}
+#objetivo.destaca{background:var(--gold);transform-origin:0 0;animation:destaca .8s steps(1) infinite}@keyframes destaca{0%,100%{background:var(--gold);scale:1.06}50%{background:var(--cream);scale:1}}#otra .ser{background:var(--gold);color:var(--ink)}
 .elige{display:block;width:100%;height:auto;touch-action:manipulation;user-select:none;-webkit-user-select:none}.elige.encima{cursor:pointer}.elige.esquematico{background:var(--kraft);border:2px solid var(--ink)}.elige .opcion{outline:none}.elige .opcion .halo{opacity:.85}.elige .opcion:focus-visible .halo{stroke:var(--red);opacity:1}.elige .opcion.elegida .halo{stroke:var(--gold);stroke-width:20px;vector-effect:non-scaling-stroke;opacity:1}.elige .opcion.elegida .trazo{stroke-dasharray:none}.elige .letrero rect{fill:var(--ink);stroke:var(--cream)}.elige .letrero.alterna rect{fill:#2d5b80}.elige .letrero text{fill:var(--cream);font-family:Arial,sans-serif;font-weight:800;text-anchor:middle}.elige .letrero.elegida rect{fill:var(--gold);stroke:var(--ink)}.elige .letrero.elegida text{fill:var(--ink)}
 .cuales{display:grid;margin-top:14px}.cual{grid-area:1/1;visibility:hidden}.cual.puesta{visibility:visible}#modal .cual h3{margin:0 0 4px;font-size:1.2em}.cual h3 small{margin-left:10px;font-size:.72em;font-weight:700;opacity:.75}#modal .cual p{margin:0}.cual .choices{margin-top:10px}.cual .choices button{background:var(--red);text-align:center}
 @media(max-height:520px){.cruce{display:grid;grid-template-columns:3fr 2fr;gap:14px;align-items:start}.cuales{margin-top:0}}
@@ -85,7 +88,7 @@ kbd{font:700 .78em Arial,sans-serif;background:var(--ink);color:var(--cream);pad
 @media(hover:hover){#sistema button:hover,#acciones button:not(:disabled):hover,#saltos button:hover,.signs button:hover{background:var(--gold);color:var(--ink)}.choices button:not(:disabled):hover{background:var(--red);color:var(--cream)}}
 @media(hover:none){#acciones .op{position:relative}#acciones .op .chincheta{display:none}#acciones .fija .chincheta{display:grid;position:absolute;right:0;top:0;min-width:0;width:20px;min-height:0;height:20px;padding:2px;background:none!important;clip-path:none;pointer-events:none}#acciones .fija .chincheta svg{width:14px}.gente button{width:var(--toque);height:var(--toque)}kbd{display:none}.keys kbd{display:inline}}
 *{scrollbar-color:#8f7f5c #0000;scrollbar-width:thin}
-@media(max-width:1100px){#acciones{justify-content:flex-end}#hud>#avisos{max-width:26vw}}
+@media(max-width:1100px){.con-otra #acciones{visibility:hidden}#acciones{justify-content:flex-end}#hud>#avisos{max-width:26vw}}
 
 @media(max-width:760px) and (orientation:portrait){
 :root{--m:10px}.con-plano{--plano:56px}#pancarta{height:calc(var(--st) + 66px)}.tela{padding:calc(var(--st) + 2px) 22px 8px;font-size:calc((100vw - 48px)/var(--n)*1.34)}.tela:before,.tela:after{width:7px}.tela:before{left:12px}.tela:after{right:12px}.con-pancarta{--tela:60px}
@@ -93,8 +96,8 @@ kbd{font:700 .78em Arial,sans-serif;background:var(--ink);color:var(--cream);pad
 #mapa{width:150px;padding:7px 9px 8px}#rutas{height:26px}#mani{height:32px}#cuantas{font-size:.74em;padding-right:26px}#ampliar{padding:0 7px 6px 0}#sistema{width:150px;top:calc(var(--st) + var(--m) + var(--tela) + 122px + var(--plano,0px))}
 #hud>#avisos{left:var(--m);right:var(--m);transform:none;max-width:none;top:auto;bottom:calc(var(--pie) + 8px);text-align:center}#aviso p{display:inline-block}
 #mapa.abierto{left:var(--m);right:var(--m);width:auto;padding:14px}#mapa.abierto #mani{height:78px}#mapa.abierto #calle{grid-template-columns:1fr 1fr;gap:6px 14px}#mapa.abierto #saltos{grid-template-columns:repeat(2,1fr)}
-#yo{width:auto;right:var(--m);padding:8px 10px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 8px;align-items:center}.yo img{width:46px}.quien small,.quien em{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#yo .stats{margin:0;width:112px;grid-column:2;grid-row:1}.lleva{margin:0 -5px;grid-column:1}#yo .gente{margin:0;grid-column:2;justify-content:flex-end}#yo .gente small{display:none}#yo .gente.sola{display:none}#yo .gente button:nth-of-type(n+4){display:none}.gente button{width:var(--toque);height:var(--toque)}.volver{grid-column:1/-1;margin:0;min-height:var(--toque)}
-.dando #acciones{visibility:hidden}.dando #yo .gente{grid-column:1/-1;justify-content:center;gap:8px}.dando #yo .gente button:nth-of-type(n+4){display:block}
+#yo{width:auto;right:var(--m);padding:8px 10px;display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center}#yo .yo{flex:1 1 120px;width:auto;min-width:0}#hud .viendo .stats{display:none}#otra{left:var(--m);right:var(--m);width:auto;bottom:calc(var(--tarjeta,130px) + 6px);max-height:46dvh;padding:8px 10px 10px}.yo img{width:46px}.quien small,.quien em{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#yo .stats{margin:0;width:140px}.lleva{margin:0 -5px}#yo .gente{margin:0 0 0 auto}#yo .gente small{display:none}#yo .gente.sola{display:none}.gente button{width:var(--toque);height:var(--toque)}.volver{margin:0;min-height:var(--toque)}
+.dando #acciones{visibility:hidden}.dando #yo .gente{flex:1 1 100%;justify-content:center;gap:8px}
 #acciones{left:var(--m);right:var(--m);bottom:calc(var(--tarjeta,130px) + 6px);gap:6px;align-items:stretch}#acciones button{padding:6px 10px;flex:1 1 30%}#acciones .op{flex:1 1 30%}#acciones .main{flex:1 1 60%}
 #acciones .parado{order:-3;flex:1 1 100%;text-align:center}#pedir{left:var(--m);right:var(--m);width:auto;bottom:calc(var(--sb) + var(--m));max-height:70dvh}#regresar{bottom:calc(var(--pie) + 56px);white-space:nowrap}
 #modal{padding:20px 18px;--px:18px;--py:20px}#modal .pie button{flex-basis:120px;padding:8px 10px}#modal .pie small{display:none}.who{gap:13px}.who>img{width:84px}#modal h2{font-size:1.45em}.quote{font-size:1.08em}.slider{grid-template-columns:1fr}.detalle{gap:10px;padding:10px}.detalle .grande{width:46px}}
@@ -103,8 +106,7 @@ kbd{font:700 .78em Arial,sans-serif;background:var(--ink);color:var(--cream);pad
 :root{--m:8px}#pancarta{height:calc(var(--st) + 54px)}.tela{font-size:min(38px,calc((100vw - 76px)/var(--n)*1.34));padding-bottom:6px}.con-pancarta{--tela:50px}
 #objetivo{width:min(260px,32vw);padding:7px 11px 8px}#objetivo h1{font-size:.9em}#objetivo p{display:none}#mapa{width:190px;padding:6px 10px}#rutas{height:24px}#mani{height:28px}#cuantas{font-size:.74em;margin:0}#ampliar{padding:0 8px 5px 0}
 #sistema{top:calc(var(--st) + var(--m) + var(--tela));right:calc(var(--sr) + var(--m) + 196px);width:auto;flex-direction:column}#mirar{width:auto;order:0}#mirar span{display:none}#sistema #tension{width:auto;order:3}#tiempo{flex-direction:column;width:auto}#hud>#avisos{max-width:26vw;font-size:.9em}
-#yo{width:210px;padding:7px 9px}.yo img{width:42px}.quien small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#yo .stats{margin-top:4px;gap:2px 7px;font-size:.68em}#yo .meter{height:6px}.lleva{margin:1px -4px 0}#yo .gente{display:none}
-.dando #yo .gente{display:flex}.dando #yo .gente small{display:none}
+#yo{width:210px;padding:7px 9px}.yo img{width:42px}.quien small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#yo .stats{margin-top:4px;gap:2px 7px;font-size:.68em}#yo .meter{height:6px}.lleva{margin:1px -4px 0}#yo .gente{margin:1px -4px 0}#yo .gente small{display:none}#hud .viendo .stats{display:none}#otra{left:calc(var(--sl) + var(--m) + 218px);width:300px;padding:7px 10px 8px}#otra .mando{margin-top:6px}
 #acciones{left:calc(var(--sl) + var(--m) + 218px)}#acciones button{padding:5px 12px;min-height:44px}#pedir{bottom:calc(var(--sb) + var(--m) + 50px);max-height:calc(100dvh - 76px - var(--tela));width:min(560px,68vw)}#regresar{bottom:calc(var(--sb) + var(--m) + 102px)}
 #mapa.abierto{width:min(640px,calc(100vw - var(--sl) - var(--sr) - 16px));padding:10px 14px}#mapa.abierto #mani{height:58px}#modal{padding:16px 20px;--px:20px;--py:16px}#modal .pie{padding-top:6px;padding-bottom:8px}#modal .pie small{display:none}.who>img{width:92px}#modal h2{font-size:1.35em}.choices{margin-top:10px;gap:6px}.choices button{padding:8px 14px;min-height:44px}#veil{padding-top:calc(var(--st) + 8px);padding-bottom:calc(var(--sb) + 8px)}#modal{max-height:calc(100dvh - 16px)}#veil.portada h2{font-size:3.4em;margin-bottom:10px}}
 @media(max-width:760px) and (max-height:640px) and (orientation:portrait){#objetivo p{display:none}#mani{height:24px}#cuantas{height:19px;overflow:hidden;padding-right:0}#mapa:not(.abierto) #ampliar svg{display:none}#sistema{top:calc(var(--st) + var(--m) + var(--tela) + 86px + var(--plano,0px));z-index:2}#mirar{width:auto}#mirar span{display:none}#acciones{gap:4px}#acciones button{min-height:44px;padding:4px 8px}}
@@ -113,7 +115,7 @@ kbd{font:700 .78em Arial,sans-serif;background:var(--ink);color:var(--cream);pad
 #hud>#marcadas{position:absolute;inset:0;pointer-events:none;z-index:1}#marcadas button{position:absolute;left:0;top:0;width:max(50px,var(--toque));height:max(54px,var(--toque));padding:3px;background:none;pointer-events:auto;will-change:transform}#marcadas span{display:block;width:100%;height:100%;padding:2px 3px;background:var(--cream);clip-path:polygon(4% 3%,97% 0,100% 78%,62% 81%,50% 100%,38% 81%,0 79%)}#marcadas button{filter:drop-shadow(0 0 1px var(--ink)) drop-shadow(0 0 1px var(--ink)) drop-shadow(1px 3px 1px #0007)}#marcadas img{width:100%;height:80%;object-fit:contain;display:block}#marcadas button:hover span,#marcadas .elige span{background:var(--gold)}#marcadas .elige{animation:saltito .7s steps(1) infinite}.quieta #marcadas,.con-mapa #marcadas,.dando #marcadas{display:none}.lleva button.usando{background:var(--gold);outline:3px solid var(--ink);outline-offset:-3px}#etiqueta{max-width:min(360px,calc(100vw - 16px))}#etiqueta div{flex-wrap:wrap}#acciones .cancela{background:var(--ink);color:var(--cream)}
 #hud>#senal{left:0;top:0;width:40px;height:46px;pointer-events:none;z-index:1;filter:drop-shadow(2px 4px 2px #0007)}#senal svg{width:100%;height:100%;animation:saltito .7s steps(1) infinite}#senal path{fill:var(--gold);stroke:var(--ink);stroke-width:3;stroke-linejoin:round}@keyframes saltito{0%,100%{translate:0 0}50%{translate:0 -9px}}
 #hud .senalado{outline:4px solid var(--gold);outline-offset:-4px;animation:senalado .7s steps(1) infinite}#hud #acciones .senalado,#hud #pedir .senalado{background:var(--gold);color:var(--ink)}@keyframes senalado{0%,100%{rotate:0deg}50%{rotate:-1.6deg}}
-.sin-mapa #mapa,.sin-ritmo #ritmo,.sin-objetos .lleva,.sin-medidas #yo .stats,.sin-gente #yo .gente,.sin-volver .volver{display:none}.sin-mapa #sistema{top:calc(var(--st) + var(--m) + var(--tela))}
+.sin-mapa #mapa,.sin-ritmo #ritmo,.sin-objetos .lleva,.sin-medidas #hud .stats,.sin-companeria #yo .gente,.sin-volver .volver{display:none}.sin-mapa #sistema{top:calc(var(--st) + var(--m) + var(--tela))}
 @media(prefers-reduced-motion:reduce){#senal svg,#hud .senalado,#acciones .ya,#objetivo.destaca,#modal.responde{animation:none}}
 .frentes{list-style:none;margin:8px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,auto);gap:2px 10px;font-size:.7em;line-height:1.2}.frentes b{display:block;font-size:1.3em;white-space:nowrap}.frentes .mal b{color:var(--red)}.frentes .bien b{color:#2f6a4c}@media(max-width:340px){.frentes{grid-template-columns:auto auto}}
 body.lanza :is(#objetivo,#mapa,#sistema){visibility:hidden}
@@ -410,7 +412,7 @@ body.lanza :is(#objetivo,#mapa,#sistema){visibility:hidden}
     <button id="ampliar" data-a="mapa" aria-label="Ampliar o reducir el mapa"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 8V3h5M17 12v5h-5M3 3l5 5M17 17l-5-5"/></svg></button>
   </section>
   <div id="sistema"><button id="mirar" data-a="hablar" aria-label="Primera persona" title="Primera persona (E)"><svg class="trazo" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12c3-5 6.5-7 10-7s7 2 10 7c-3 5-6.5 7-10 7s-7-2-10-7z"/><circle cx="12" cy="12" r="3"/></svg><span data-tr>Primera persona</span></button><button data-a="pausa" aria-label="Pausa y menú" data-tr>Menú</button><button id="ritmo" data-a="ritmo" aria-label="Controles de tiempo" aria-controls="tiempo"></button><div id="tiempo" hidden></div><label id="tension" hidden><span data-tr>Tensión</span><i class="meter d"><i></i></i></label></div>
-  <section id="yo" class="papel"></section><section id="pedir" class="papel" hidden></section><nav id="acciones" aria-label="Acciones"></nav>
+  <section id="yo" class="papel"></section><section id="otra" class="papel" aria-label="Persona elegida" hidden></section><section id="pedir" class="papel" hidden></section><nav id="acciones" aria-label="Acciones"></nav>
   <button id="regresar" data-a="conmigo" hidden></button><div id="etiqueta" class="papel" hidden></div><div id="marcadas"></div><div id="senal" hidden aria-hidden="true"><svg viewBox="0 0 40 46"><path d="M12 3l17 1-1 20 9-1-18 20L3 22l10 1z"/></svg></div>
 </div>
 <section id="charla" class="papel" aria-label="Conversación" aria-live="polite" hidden></section>
@@ -1506,7 +1508,19 @@ const EN={
   'Primera persona':'First person',
   'DNI':'ID card',
   'Es quien manejas':'This is who you\'re playing',
-  'va por su cuenta':'does as they please'
+  '{varios} y {ultimo}':'{varios} and {ultimo}',
+  'Va en':'Marching in',
+  '{bloque}, en tu grupo':'{bloque}, in your group',
+  '{bloque}, por su cuenta':'{bloque}, does as they please',
+  'Viene':'Came',
+  'sin compañía':'alone',
+  'Ahora':'Right now',
+  'Lucha por':'Fights for',
+  'Teme':'Fears',
+  'Motivos':'Reasons',
+  'Habla para descubrirlos':'Talk to find out',
+  'Cerrar':'Close',
+  'Ver':'View'
 };
 
 return {EN};})();
@@ -1567,6 +1581,7 @@ const EN={
   'Primera persona (E)':'First person (E)',
   'Pausa y menú':'Pause and menu',
   'Controles de tiempo':'Time controls',
+  'Persona elegida':'Selected person',
   'Acciones':'Actions',
   'Conversación':'Conversation',
   'Menú':'Menu',
@@ -2422,7 +2437,11 @@ const EN={
   'Tocar el suelo':'Tap the ground',
   'Caminar. Con dos toques, correr':'Walk. Double tap to run',
   'Tocar a alguien':'Tap someone',
-  'Elegir a esa persona: interactuar y, si es de tu grupo, manejarla o ver su DNI':'Pick that person: interact and, if they are in your group, play as them or see their ID',
+  'Elegir a esa persona. Abajo salen su estado, «Ver» e «Interactuar»':'Pick that person. Their status, “View” and “Interact” appear at the bottom',
+  'Tocar una cara en tu tarjeta':'Tap a face on your card',
+  'Pasar a manejar a esa persona':'Play as that person',
+  'Clic en alguien':'Click someone',
+  'Clic en una cara de «Viene con»':'Click a face under “Came with”',
   'Dos toques en alguien':'Double tap someone',
   'Manejar a esa persona, si es de tu grupo':'Play as that person, if they are in your group',
   'Tocar algo de la calle':'Tap something in the street',
@@ -9587,6 +9606,7 @@ function cara(id,gesto=''){
 const icono=k=>{if(!dibujos.has(k))dibujos.set(k,'<img class="icono" alt="" src="'+pintarIcono(k,96).toDataURL('image/png')+'">');return dibujos.get(k);};
 const foto=(id,n='')=>'<img src="'+cara(id)+'" alt="'+esc(n)+'">';
 const barra=(n,v,css)=>'<span>'+n+'</span><i class="meter '+css+'"><i style="width:'+Math.round(v)+'%"></i></i>';
+const medidas=p=>'<div class="stats cuatro">'+[[tr('Energía'),p.energy,'a'],[tr('Miedo'),p.fear,'d'],[tr('Activismo'),animo(p),'b'],[tr('Valor'),p.valor,'c']].map(q=>'<div>'+barra(...q)+'</div>').join('')+'</div>';
 function estado(s,p){
   if(p.role==='gone')return tr('Se ha ido a casa');if(p.role==='arrested')return tr('En comisaría');if(p.role==='calle')return tr('Mira desde la acera');
   return estadosDe(s,p,1)[0]?.name||tr('En pie');
@@ -9597,7 +9617,10 @@ const abre=(p,k)=>k==='movil'?'movil:redes':k==='dni'?'ficha:'+p.id:'usar:'+p.id
 const llevaHtml=(s,p,usando='')=>p.items.map(k=>'<button data-a="'+abre(p,k)+'"'+(k===usando?' class="usando"':'')+' title="'+OBJETOS[k].name+'" aria-label="'+OBJETOS[k].name+'">'+icono(k)+(OBJETOS[k].uses>1?'<i class="queda">'+queda(p,k)+'</i>':'')+(k==='movil'&&sinLeer(s)>0?'<i class="queda nuevo">'+Math.min(99,sinLeer(s))+'</i>':'')+'</button>').join('');
 function mini(s,usando=''){
   const p=lead(s),c=who(p.id),b=block(s,p.b),g=grupo(p).filter(i=>i!==p.id).map(i=>get(s,i)).filter(q=>q&&q.role==='mani');
-  return '<button class="yo" data-a="ficha:'+p.id+'" aria-label="'+tr('Ver el DNI de {name}',{name:c.name})+'">'+foto(p.id)+'<span class="quien"><i>'+tr('Manejas a')+'</i><b>'+c.name+'</b><small>'+(b?nameOf(b):'')+'</small><em>'+iconosDe(s,p)+'<span>'+estado(s,p)+'</span></em></span></button><div class="stats">'+barra(tr('Energía'),p.energy,'a')+barra(tr('Miedo'),p.fear,'d')+'</div><div class="lleva" aria-label="'+tr('Lo que lleva')+'">'+llevaHtml(s,p,usando)+'</div>'+(g.length?'<div class="gente"><small>'+tr('Viene con')+'</small>'+g.slice(0,5).map(q=>'<button data-a="tocar:'+q.id+'" title="'+q.name+'" aria-label="'+q.name+'" class="'+(q.doubt>0?'duda':'')+'">'+foto(q.id)+'</button>').join('')+'</div>':'<div class="gente sola"><small>'+tr('Ha venido por su cuenta')+'</small></div>');
+  return '<button class="yo" data-a="ficha:'+p.id+'" aria-label="'+tr('Ver el DNI de {name}',{name:c.name})+'">'+foto(p.id)+'<span class="quien"><i>'+tr('Manejas a')+'</i><b>'+c.name+'</b><small>'+(b?nameOf(b):'')+'</small><em>'+iconosDe(s,p)+'<span>'+estado(s,p)+'</span></em></span></button>'+
+    medidas(p)+
+    '<div class="lleva" aria-label="'+tr('Lo que lleva')+'">'+llevaHtml(s,p,usando)+'</div>'+
+    (g.length?'<div class="gente"><small>'+tr('Viene con')+'</small>'+g.slice(0,5).map(q=>'<button data-a="llevar:'+q.id+'" title="'+tr('Manejar a {name}',{name:q.name})+'" aria-label="'+tr('Manejar a {name}',{name:q.name})+'" class="'+(q.doubt>0?'duda':'')+'">'+foto(q.id)+'</button>').join('')+'</div>':'<div class="gente sola"><small>'+tr('Ha venido por su cuenta')+'</small></div>');
 }
 function detalle(s,p,k){
   const O=OBJETOS[k],yo=p.id===lead(s)?.id,o=inventario(s,p).find(q=>q.id===k);let t='<div class="detalle"><div class="grande">'+icono(k)+'</div><div><b>'+O.name+'</b><p>'+O.text+'</p>';
@@ -9612,13 +9635,22 @@ function ficha(s,id,k=''){
   const cabeza=puedeAbrir(s,p)?documentoHtml(id,{foto:cara(id),nombre:nombreDni(s,p)}):'<div class="who">'+foto(id,c.name)+'<div><h2>'+c.name+', '+c.age+'</h2><p class="linea">'+c.job+'</p><p class="linea">'+tr('No lleva el DNI encima.')+'</p></div></div>';
   return cabeza+'<div class="ahora"><p class="linea">'+(b?'<b>'+nameOf(b)+'</b> · ':'')+estado(s,p)+(c.salary?' · '+tr('{salary} € al mes',{salary:c.salary}):'')+(isActivist(p)?' · '+tr('activista'):'')+(p.fichado?' · '+tr('tiene ficha policial'):'')+'</p>'+(dentro?'<div class="stats">'+barra(tr('Energía'),p.energy,'a')+barra(tr('Valor'),p.valor,'c')+barra(tr('Activismo'),animo(p),'b')+barra(tr('Miedo'),p.fear,'d')+'</div>':'')+'</div>'+(dentro?'<h3>'+tr('Lleva encima')+'</h3>'+(p.items.length?'<div class="inventario">'+p.items.map(q=>objeto(p,q,q===item)).join('')+'</div>':'<p>'+tr('Nada que se vea.')+'</p>')+(item?detalle(s,p,item):''):'')+(pistasDe(s,p).length?'<h3>'+tr('En lo que te has fijado')+'</h3>'+pistasDe(s,p).map(q=>'<p class="frag">'+q.texto+'</p>').join(''):'')+'<h3>'+tr('Viene con')+'</h3>'+(g.length?'<div class="dar">'+g.map(i=>{const q=get(s,i);return '<button data-a="ficha:'+i+'"'+(tuya(s,q)?'':' disabled')+'>'+foto(i,who(i).name)+'<span>'+who(i).name+'</span></button>';}).join('')+'</div>':'<p>'+tr('Ha venido por su cuenta.')+'</p>')+'<h3>'+tr('Por qué lucha')+'</h3><p>'+(!sabe?'<span class="locked">'+tr('Habla para descubrirlo.')+'</span>':c.why)+'</p><h3>'+tr('Qué teme')+'</h3><p>'+(sabe?'<b>'+FEARS[c.fear].name+'.</b> «'+c.fearText+'»'+(p.faced?' '+tr('Hoy lo ha mirado de frente.'):''):'<span class="locked">'+tr('Aún no te lo ha contado.')+'</span>')+'</p><h3>'+tr('Su historia')+'</h3>'+c.story.map((t,i)=>i<p.known?'<p class="frag">'+t+'</p>':'<p class="frag locked">'+tr('Un recorte que aún no has leído.')+'</p>').join('')+'<div class="choices row pie">'+(id!==lead(s)?.id&&dentro&&able(p)&&mine(s,p)?boton('llevar:'+id,tr('Manejar a {name}',{name:c.name}),tr('Pasas a ser esta persona')):'')+boton('close',tr('Volver a la calle'),'','alt')+'</div>';
 }
-function etiqueta(s,p){
-  const c=who(p.id),yo=p.id===lead(s)?.id,mia=tuya(s,p),t=yo?null:trato(s,lead(s),p),calla=t&&!t.ok;
-  const l=(yo||calla?'':'<button data-a="ir:'+p.id+'">'+(p.hurt?tr('Ayudar'):p.doubt>0?tr('Escuchar'):p.held?tr('Rodear'):tr('Interactuar'))+'</button>')+(yo&&able(p)?'<button data-a="hablar">'+tr('Primera persona')+'</button>':'')+(!yo&&mia&&able(p)?'<button class="ser" data-a="llevar:'+p.id+'">'+tr('Manejar a {name}',{name:c.name})+'</button>':'')+(mia?'<button data-a="ficha:'+p.id+'">'+tr('DNI')+'</button>':'');
-  return '<b>'+c.name+'</b>'+iconosDe(s,p)+'<small>'+(yo?tr('Es quien manejas')+' · ':'')+estado(s,p)+(p.role==='mani'&&!mia?' · '+tr('va por su cuenta'):'')+(calla?'<br><q>'+esc(t.frase)+'</q>':'')+'</small>'+(l?'<div>'+l+'</div>':'');
+const verbo=p=>p.hurt?tr('Ayudar'):p.doubt>0?tr('Escuchar'):p.held?tr('Rodear'):tr('Interactuar');
+const lista=l=>l.length>1?tr('{varios} y {ultimo}',{varios:l.slice(0,-1).join(', '),ultimo:l.at(-1)}):l[0];
+function detalles(s,p,mia){
+  const c=who(p.id),b=block(s,p.b),g=grupo(p).filter(i=>i!==p.id&&get(s,i)).map(i=>esc(who(i).name)),hace=estadosDe(s,p).map(e=>e.name),dentro=p.role==='mani',sabe=p.known>0||p.faced||p.doubt>0;
+  const l=[dentro&&b?[tr('Va en'),mia?tr('{bloque}, en tu grupo',{bloque:esc(nameOf(b))}):tr('{bloque}, por su cuenta',{bloque:esc(nameOf(b))})]:null,g.length?[tr('Viene con'),lista(g)]:[tr('Viene'),tr('sin compañía')],hace.length?[tr('Ahora'),hace.join(' · ')]:null,...(sabe?[[tr('Lucha por'),c.why],[tr('Teme'),FEARS[c.fear].name]]:[[tr('Motivos'),tr('Habla para descubrirlos')]])];
+  return '<div class="detalles"><dl>'+l.filter(Boolean).map(([k,v])=>'<dt>'+k+'</dt><dd>'+v+'</dd>').join('')+'</dl>'+
+    (mia?'<div class="mando">'+(able(p)?'<button class="ser" data-a="llevar:'+p.id+'">'+tr('Manejar a {name}',{name:esc(c.name)})+'</button>':'')+'<button data-a="ficha:'+p.id+'">'+tr('DNI')+'</button></div>':'')+'</div>';
+}
+function persona(s,p,viendo=false){
+  const c=who(p.id),yo=p.id===lead(s)?.id,mia=tuya(s,p),t=yo?null:trato(s,lead(s),p),calla=t&&!t.ok,b=block(s,p.b);
+  return '<button class="cierra" data-a="tocar:'+p.id+'" aria-label="'+tr('Cerrar')+'">×</button><div class="yo">'+foto(p.id)+'<span class="quien"><b>'+esc(c.name)+'</b><small>'+(yo?tr('Es quien manejas'):p.role==='mani'&&b?esc(nameOf(b)):'')+'</small><em>'+iconosDe(s,p)+'<span>'+estado(s,p)+'</span></em></span></div>'+
+    (p.role==='mani'?medidas(p):'')+(calla?'<q>'+esc(t.frase)+'</q>':'')+(viendo&&!yo?detalles(s,p,mia):'')+
+    '<div class="mando">'+(yo?'<button data-a="ficha:'+p.id+'">'+tr('DNI')+'</button>'+(able(p)?'<button data-a="hablar">'+tr('Primera persona')+'</button>':''):'<button data-a="detalles" class="'+(viendo?'on':'')+'" aria-expanded="'+viendo+'">'+tr('Ver')+'</button>'+(calla?'':'<button class="main" data-a="ir:'+p.id+'">'+verbo(p)+'<kbd>E</kbd></button>'))+'</div>';
 }
 
-return {esc,boton,cara,icono,foto,estado,tuya,llevaHtml,mini,ficha,etiqueta};})();
+return {esc,boton,cara,icono,foto,estado,tuya,llevaHtml,mini,ficha,persona};})();
 const M_plano_js=(()=>{
 const {abrir,recorrer,lineaDe,cruceCerca,puntoEn}=M_callejero_js;
 const {CIUDADES,listaCiudades,CREDITO,CREDITO_URL}=M_ciudades_js;
@@ -9910,7 +9942,7 @@ function makeControl({lienzo,scene,estado,hacer,v,activo,al}){
     if(al.apuntando?.()){al.apunta(scene.tocar(estado(),X,Y,true)||{k:'suelo'},scene.mundo(X,Y));return;}
     const s=estado(),q=que(X,Y),ahora=performance.now(),doble=ultimo&&ahora-ultimo.t<330&&Math.hypot(X-ultimo.X,Y-ultimo.Y)<30;ultimo={t:ahora,X,Y};
     if(q.k==='persona'){if(doble)al.llevar(q.p.id);else al.elegir(q.p.id);return;}
-    if(q.k==='pancarta'){al.leer(tipo!=='mouse');return;}
+    if(q.k==='pancarta'){al.soltar?.();al.leer(tipo!=='mouse');return;}
     if(cosa(q)&&al.cosa?.(q))return;
     if(al.soltar?.())return;const w=scene.mundo(X,Y);andar(w,doble);
     if(!lead(s))meta=null;
@@ -9982,7 +10014,7 @@ const UMBRAL={dedo:12,raton:7};
 const objetoDe=a=>/^usar:/.test(a||'')?a.split('|')[1]:'';
 const aviso=(s,k,id)=>{const p=get(s,id),no=noPasa(s,k,p);return {vale:!no,texto:!p?'':no?p.name+': '+no.charAt(0).toLowerCase()+no.slice(1):tr('Dárselo a {name}',{name:p.name})};};
 const confirmar=(s,k,id,dibujo)=>'<div class="entrega"><img src="'+dibujo+'" alt=""><i aria-hidden="true"></i>'+foto(id)+'</div><h2>'+tr('¿Se lo das a {name}?',{name:esc(get(s,id).name)})+'</h2><p>'+esc(OBJETOS[k].name)+'</p><div class="choices row">'+boton('dar:'+k+'|'+id,tr('Dárselo'))+boton('close',tr('No'),'','alt')+'</div>';
-function makeArrastre({raiz,lienzo,scene,estado,activo,abrir,cara='.gente [data-a^="tocar:"]',apunta=null,destaca=()=>{}}){
+function makeArrastre({raiz,lienzo,scene,estado,activo,abrir,cara='.gente [data-a^="llevar:"]',apunta=null,destaca=()=>{}}){
   let caja=document.getElementById('arrastre');if(!caja){caja=document.createElement('div');caja.id='arrastre';caja.hidden=true;document.body.append(caja);}
   let g=null,fuera=0,callar=false;
   const caras=()=>[...raiz.querySelectorAll(cara)],idDe=b=>b.dataset.a.split(':').at(-1);
@@ -10287,8 +10319,8 @@ const fila=(id,hechas,libre)=>{const L=LEVELS[id];return boton('mision:'+id,L.na
 const misiones=(hechas=[])=>'<h2>'+tr('Misiones')+'</h2><div class="choices misiones">'+ORDEN.map((id,i)=>fila(id,hechas,i===0||hechas.includes(ORDEN[i-1]))).join('')+'</div><h3>'+tr('Desde el otro lado')+'</h3><p>'+tr('La misma calle, al mando de la policía. Tú decides qué órdenes cumples.')+'</p><div class="choices misiones">'+OTRO_LADO.map(id=>fila(id,hechas,true)).join('')+'</div><h3>'+tr('Para probar')+'</h3><p>'+tr('Manis ya construidas que todavía no tienen sitio en la progresión.')+'</p><div class="choices misiones">'+APARTE.map(id=>fila(id,hechas,true)).join('')+boton('menu',tr('Volver'),'','alt')+'</div>';
 const conseguida=(s,sigue)=>'<h2>'+LEVELS[s.level].name+'</h2><p class="quote">'+tr('Hoy lo ha conseguido {group}.',{group:LEVELS[s.level].group})+'</p><div class="tally">'+[[s.ended.standing,tr('en pie al final')],[s.stats.joined,tr('se sumaron')],[s.stats.faced.length,tr('miedos afrontados')],[s.ended.score,tr('puntos')]].map(([n,t])=>'<span><b>'+n+'</b>'+t+'</span>').join('')+'</div><div class="choices row">'+(sigue?boton('next',tr('Siguiente: {name}',{name:LEVELS[sigue].name})):'')+boton('restart',tr('Repetir'),'','alt')+boton('menu',tr('Portada'),'','alt')+'</div>';
 const pausa=()=>'<h2>'+tr('Pausa')+'</h2><div class="choices">'+boton('close',tr('Seguir'))+boton('save',tr('Guardar partida'))+boton('slots',tr('Cargar partida'),'','alt')+boton('restart',tr('Volver a empezar'),'','alt')+boton('options',tr('Opciones'),'','alt')+boton('ayuda',tr('Controles'),'','alt')+boton('menu',tr('Volver a la portada'),'','alt')+'</div>';
-const TACTIL=[[tr('Tocar el suelo'),tr('Caminar. Con dos toques, correr')],[tr('Tocar a alguien'),tr('Elegir a esa persona: interactuar y, si es de tu grupo, manejarla o ver su DNI')],[tr('Dos toques en alguien'),tr('Manejar a esa persona, si es de tu grupo')],[tr('Tocar algo de la calle'),tr('Ver qué se puede hacer con ello: contenedores, vallas, piedras, locales y paredes. Lo que está cerca lleva una marca')],[tr('Tocar un objeto tuyo'),tr('Usarlo. Si hace falta, eliges dónde')],[tr('Tocarte y elegir «Primera persona»'),tr('Mirar a quien tienes alrededor y elegir con quién interactuar')],[tr('Reloj, junto al menú'),tr('Parar el tiempo para mirar, o ir más deprisa')],[tr('Dejar el dedo apretado en un botón de abajo'),tr('Fijarlo, o soltarlo si ya lo estaba')],[tr('Chincheta, en «Pedir»'),tr('Dejar algo siempre abajo')],[tr('Arrastrar'),tr('Mirar a lo largo de la mani')],[tr('Arrastrar un objeto tuyo hasta alguien'),tr('Dárselo')],[tr('Pellizcar'),tr('Acercar y alejar')],[tr('Tocar la pancarta'),tr('Leerla')],[tr('Tocar el mapa'),tr('Ampliarlo. Toca una zona y pulsa Ir aquí')],[tr('Tocar fuera de un panel'),tr('Cerrarlo')]];
-const TECLAS=[['A D W S',tr('Caminar. También pulsando el suelo; con doble clic, correr')],[tr('Mayús')+' · '+tr('Espacio'),tr('Correr y saltar')],['E',tr('Interactuar con lo que hayas elegido. Si no hay nada elegido, primera persona')],['X',tr('Coger lo que tengas cerca')],['1 2 3 4',tr('Los botones de abajo: lo fijado y lo último que has hecho')],[tr('Chincheta'),tr('Dejar un botón siempre abajo')],['G',tr('Pedir algo a tu gente o a gritos')],['F',tr('Que tu gente te siga o vuelva')],['Q',tr('Manejar a otra persona de tu grupo')],['R',tr('Volver a tu bloque')],['C',tr('DNI de quien manejas')],['M',tr('Mapa')],['P',tr('Parar el tiempo para mirar. Otra vez, seguir')],[tr('Arrastrar')+' · '+tr('rueda'),tr('Mirar a lo largo de la mani y acercar')],[tr('Clic en algo de la calle'),tr('Ver qué se puede hacer con ello. Lo que está cerca lleva una marca')],[tr('Clic en un objeto tuyo'),tr('Usarlo. Si hace falta, eliges dónde')],[tr('Arrastrar un objeto'),tr('Dárselo a alguien')],[tr('Esc o clic fuera'),tr('Cerrar lo que esté abierto. Esc, si no hay nada, pausa')]];
+const TACTIL=[[tr('Tocar el suelo'),tr('Caminar. Con dos toques, correr')],[tr('Tocar a alguien'),tr('Elegir a esa persona. Abajo salen su estado, «Ver» e «Interactuar»')],[tr('Tocar una cara en tu tarjeta'),tr('Pasar a manejar a esa persona')],[tr('Dos toques en alguien'),tr('Manejar a esa persona, si es de tu grupo')],[tr('Tocar algo de la calle'),tr('Ver qué se puede hacer con ello: contenedores, vallas, piedras, locales y paredes. Lo que está cerca lleva una marca')],[tr('Tocar un objeto tuyo'),tr('Usarlo. Si hace falta, eliges dónde')],[tr('Tocarte y elegir «Primera persona»'),tr('Mirar a quien tienes alrededor y elegir con quién interactuar')],[tr('Reloj, junto al menú'),tr('Parar el tiempo para mirar, o ir más deprisa')],[tr('Dejar el dedo apretado en un botón de abajo'),tr('Fijarlo, o soltarlo si ya lo estaba')],[tr('Chincheta, en «Pedir»'),tr('Dejar algo siempre abajo')],[tr('Arrastrar'),tr('Mirar a lo largo de la mani')],[tr('Arrastrar un objeto tuyo hasta alguien'),tr('Dárselo')],[tr('Pellizcar'),tr('Acercar y alejar')],[tr('Tocar la pancarta'),tr('Leerla')],[tr('Tocar el mapa'),tr('Ampliarlo. Toca una zona y pulsa Ir aquí')],[tr('Tocar fuera de un panel'),tr('Cerrarlo')]];
+const TECLAS=[['A D W S',tr('Caminar. También pulsando el suelo; con doble clic, correr')],[tr('Mayús')+' · '+tr('Espacio'),tr('Correr y saltar')],['E',tr('Interactuar con lo que hayas elegido. Si no hay nada elegido, primera persona')],['X',tr('Coger lo que tengas cerca')],['1 2 3 4',tr('Los botones de abajo: lo fijado y lo último que has hecho')],[tr('Chincheta'),tr('Dejar un botón siempre abajo')],[tr('Clic en alguien'),tr('Elegir a esa persona. Abajo salen su estado, «Ver» e «Interactuar»')],[tr('Clic en una cara de «Viene con»'),tr('Pasar a manejar a esa persona')],['G',tr('Pedir algo a tu gente o a gritos')],['F',tr('Que tu gente te siga o vuelva')],['Q',tr('Manejar a otra persona de tu grupo')],['R',tr('Volver a tu bloque')],['C',tr('DNI de quien manejas')],['M',tr('Mapa')],['P',tr('Parar el tiempo para mirar. Otra vez, seguir')],[tr('Arrastrar')+' · '+tr('rueda'),tr('Mirar a lo largo de la mani y acercar')],[tr('Clic en algo de la calle'),tr('Ver qué se puede hacer con ello. Lo que está cerca lleva una marca')],[tr('Clic en un objeto tuyo'),tr('Usarlo. Si hace falta, eliges dónde')],[tr('Arrastrar un objeto'),tr('Dárselo a alguien')],[tr('Esc o clic fuera'),tr('Cerrar lo que esté abierto. Esc, si no hay nada, pausa')]];
 const ayuda=t=>'<h2>'+tr('Cómo manifestarse')+'</h2><div class="keys">'+(t?TACTIL:TECLAS).map(([k,q])=>'<kbd>'+k+'</kbd><span>'+q+'</span>').join('')+'</div><div class="choices">'+boton('close',tr('Entendido'))+'</div>';
 const rango=(t,k,v,a=0,b=100)=>'<label class="slider">'+t+'<input type="range" min="'+a+'" max="'+b+'" data-o="'+k+'" value="'+v+'"></label>',marca=(t,k,v)=>'<label class="slider">'+t+'<input type="checkbox" data-o="'+k+'" '+(v?'checked':'')+'></label>';
 const selector=()=>'<label class="slider">Idioma / Language<select data-idioma>'+Object.entries(IDIOMAS).map(([k,q])=>'<option value="'+k+'" lang="'+k+'"'+(k===idioma()?' selected':'')+'>'+q.nombre+'</option>').join('')+'</select></label>';
@@ -10358,7 +10390,8 @@ const cerca=(s,f)=>{const a=lead(s);return s.people.filter(p=>p.id!==s.ctrl&&f(p
 const lleva=k=>s=>holds(lead(s),k)?'':cerca(s,p=>mine(s,p)&&able(p)&&holds(p,k));
 const sabe=t=>s=>has(lead(s),t)?'':cerca(s,p=>mine(s,p)&&able(p)&&has(p,t));
 const G=(raton,dedo,senala=[],quien=null)=>({raton,dedo,senala,quien});
-const usa=(k,con,sin,mas=[])=>s=>holds(lead(s),k)?G('Pulsa '+con,'Toca '+con,[...mas,'|'+k]):G('Pulsa a quien está señalado y elige «Manejar». '+sin,'Toca a quien está señalado y elige «Manejar». '+sin,['llevar:'],lleva(k));
+const usa=(k,con,sin,mas=[])=>s=>holds(lead(s),k)?G('Pulsa '+con,'Toca '+con,[...mas,'|'+k]):G('Pulsa en tu tarjeta la cara señalada para manejar a esa persona. '+sin,'Toca en tu tarjeta la cara señalada para manejar a esa persona. '+sin,['llevar:'+lleva(k)(s)]);
+const cambia=(g,busca)=>s=>{const id=busca(s);return id?{...g,senala:['llevar:'+id]}:g;};
 const VAMOS=G('Pulsa «Pedir» y elige «¡Vamos!».','Toca «Pedir» y elige «¡Vamos!».',['pedir','grito:vamos']);
 const PARAD=G('Elige «¡Parad!», en «Pedir», antes de pasaros de la plaza.','Elige «¡Parad!», en «Pedir», antes de pasaros de la plaza.',['pedir','grito:parad']);
 const CONSIGNA=G('Pulsa «Pedir» y elige una consigna. Repite la misma hasta que la cante toda la mani.','Toca «Pedir» y elige una consigna. Repite la misma hasta que la cante toda la mani.',['pedir','grito:consigna']);
@@ -10373,7 +10406,7 @@ const GUIAS={
   gatos:{
     andar:G('Pulsa en el suelo, junto a Mónica. También se camina con A, D, W y S.','Toca el suelo, junto a Mónica.',[],()=>'monica'),
 
-    llevar:G('Mónica ha venido contigo: pulsa sobre ella y elige «Manejar a Mónica», o usa la tecla Q. Si quieres, dale antes la cacerola: arrástrala desde tu tarjeta.','Mónica ha venido contigo: tócala y elige «Manejar a Mónica». Si quieres, dale antes la cacerola: arrástrala desde tu tarjeta.',['llevar:'],s=>s.ctrl==='monica'?'eli':'monica'),
+    llevar:G('Mónica ha venido contigo: pulsa su cara en tu tarjeta, junto a «Viene con», o usa la tecla Q. Si quieres, dale antes la cacerola: arrástrala hasta ella.','Mónica ha venido contigo: toca su cara en tu tarjeta, abajo. Si quieres, dale antes la cacerola: arrástrala hasta ella.',['llevar:']),
     hablar:G('Pulsa sobre Mónica y elige «Interactuar».','Toca a Mónica y elige «Interactuar».',['ir:monica'],()=>'monica'),
     vamos:VAMOS,
     llegar:s=>s.pace?G('Camináis sin pulsar nada. Si quieres, pide un cántico: quien lo oiga desde la acera puede unirse.','Camináis sin tocar nada. Si quieres, pide un cántico: quien lo oiga desde la acera puede unirse.'):VAMOS,
@@ -10383,7 +10416,7 @@ const GUIAS={
   vispera:{
     vamos:VAMOS,
     panfletos:usa('panfleto','los panfletos en tu tarjeta. Tu personaje irá a repartirlos a la acera.','Lleva los panfletos.',['hacer:panfletos']),
-    megafono:G('Maneja a quien tenga el megáfono, pulsa «Pedir» y elige un cántico: se te oye el doble de lejos.','Maneja a quien tenga el megáfono, toca «Pedir» y elige un cántico: se te oye el doble de lejos.',['pedir','grito:consigna'],lleva('megafono')),
+    megafono:cambia(G('Maneja a quien tenga el megáfono, pulsa «Pedir» y elige un cántico: se te oye el doble de lejos.','Maneja a quien tenga el megáfono, toca «Pedir» y elige un cántico: se te oye el doble de lejos.',['pedir','grito:consigna']),lleva('megafono')),
     sumar:G('Pulsa sobre alguien de la acera y elige «Interactuar». Lo que diga da la pista del motivo que le mueve.','Toca a alguien de la acera y elige «Interactuar». Lo que diga da la pista del motivo que le mueve.',['ir:'],s=>cerca(s,p=>p.role==='calle'&&!p.no&&s.time-p.talkAt>6)),
     duda:G('Pulsa sobre quien duda, elige «Escuchar» y busca la frase que calma su miedo.','Toca a quien duda, elige «Escuchar» y busca la frase que calma su miedo.',['ir:','atender'],s=>cerca(s,p=>p.role==='mani'&&p.doubt>0)),
     unisono:CONSIGNA
@@ -10397,7 +10430,7 @@ const GUIAS={
   compas:{
     pasear:G('Abre el mapa y pulsa otra zona de la mani.','Toca el mapa, elige otra zona de la mani y pulsa «Ir aquí».',['mapa','saltar:']),
     tambor:usa('tambor','el tambor en tu tarjeta para cambiar el ritmo.','Lleva un tambor.',['hacer:tambor']),
-    roda:G('Yara y su gente saben abrir una roda. El bloque se detiene mientras dura.','Yara y su gente saben abrir una roda. El bloque se detiene mientras dura.',['hacer:roda'],sabe('capoeira')),
+    roda:cambia(G('Yara y su gente saben abrir una roda. El bloque se detiene mientras dura.','Yara y su gente saben abrir una roda. El bloque se detiene mientras dura.',['hacer:roda']),sabe('capoeira')),
     mitad:CONSIGNA
   },
   desalojo:{
@@ -10405,14 +10438,14 @@ const GUIAS={
     ...Object.fromEntries([1,2,3,4].map(n=>['puerta'+n,s=>s.people.some(p=>p.fuera)?ELIGE.escolta:ELIGE[s.desalojo.fase]||ELIGE.carga]))
   },
   cordon:{
-    micro:G('Maneja a alguien del sindicato, acércate al camión y pulsa «Subir al micro».','Maneja a alguien del sindicato, acércate al camión y toca «Subir al micro».',['hacer:micro'],sabe('camion')),
+    micro:cambia(G('Maneja a alguien del sindicato, acércate al camión y pulsa «Subir al micro».','Maneja a alguien del sindicato, acércate al camión y toca «Subir al micro».',['hacer:micro']),sabe('camion')),
     consigna:CONSIGNA,
     cordon:G('La capitana escucha si hay poca tensión. Una sentada también abre el paso: «Pedir» y «¡Sentaos!».','La capitana escucha si hay poca tensión. Una sentada también abre el paso: «Pedir» y «¡Sentaos!».',['ir:'],()=>'ferrer'),
     entrar:VAMOS
   }
 };
 const ABRE={
-  gatos:{andar:['objetos','hacer:cacerola'],vamos:['pedir','grito:vamos','mapa'],llegar:['ritmo','volver','consigna','grito:parad']},
+  gatos:{andar:['objetos','hacer:cacerola'],llevar:['companeria'],vamos:['pedir','grito:vamos','mapa'],llegar:['ritmo','volver','consigna','grito:parad']},
   vispera:{vamos:['medidas'],panfletos:['hacer:panfletos']},
   papel:{cartel:['acciones','avisos'],gente:['gente']},
   compas:{tambor:['grito:ruido']},
@@ -10490,7 +10523,7 @@ const {apuntar,caida,enOrden}=M_lanzamiento_js;
 const {arrojadizo}=M_mobiliario_js;
 const {stage}=M_etapas_js;
 const {frentes}=M_desalojo_js;
-const {mini,ficha,tuya,etiqueta,esc}=M_ficha_js;
+const {mini,ficha,tuya,persona,esc}=M_ficha_js;
 const {LEVELS}=M_levels_js;
 const {escuchaCruce}=M_cruce_js;
 const {pintarMani,mapaGrande,queda,AVISO,rutaDibujada,tienePlano,bloqueEn,xEn}=M_mapa_js;
@@ -10506,14 +10539,14 @@ const {cara,icono}=M_ficha_js;
 const {leer:leerRedes,redes,cuenta,llevaMovil}=M_redes_js;
 const {tr,region}=M_idioma_js;
 const $=q=>document.querySelector(q);
-const PIEZAS=['mapa','ritmo','objetos','medidas','gente','volver'],CIERRA={mapa:'mapa',saltar:'mapa',pedir:'pedir',gente:'gente',volver:'volver'};
+const PIEZAS=['mapa','ritmo','objetos','medidas','companeria','volver'],CIERRA={mapa:'mapa',saltar:'mapa',pedir:'pedir',gente:'gente',volver:'volver'};
 const PARADAS=new Set(['lanza','ans','dejar','dar','soltar','ir','cosa','relevo','usar','atender','llamar','accion','compartir','hablar','coger','hacer','pedir','grito','gente','volver']);
 const ICONO={reloj:'<svg class="trazo" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 6.5V12l4 2.5"/></svg>',pausa:'<svg viewBox="0 0 24 24"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>',sigue:'<svg viewBox="0 0 24 24"><path d="M6 3l14 9-14 9z"/></svg>'};
 const APRETAR=450;
 function makePantalla({scene,estado,hacer,v,menu=()=>{},sonar=()=>{},camara=null,ojos=null,recordar={get:()=>null,set:()=>{}}}){
-  const lienzo=$('#stage'),ultimo={};let modal='',vista='',juego=false,evVisto=null,elegida='',leyendo=0,sobreP=false,pedir=false,mapaAbierto=false,bloque='',velocidad=1,cosa=null,usando='',puntos=[],recado=null,recientes=[],apretado=false,fijo=false,leidoHasta=-1,objetivo='',destaca=0,manejo='',cambio=0,fuera=false,dicho='',quieta=false,mano=null,tras=0,tiempos=!!recordar.get('tiempo'),freno=0,fijadas=sanear(recordar.get('fijadas'));
+  const lienzo=$('#stage'),ultimo={};let modal='',vista='',juego=false,evVisto=null,elegida='',viendo=false,leyendo=0,sobreP=false,pedir=false,mapaAbierto=false,bloque='',velocidad=1,cosa=null,usando='',puntos=[],recado=null,recientes=[],apretado=false,fijo=false,leidoHasta=-1,objetivo='',destaca=0,manejo='',cambio=0,fuera=false,dicho='',quieta=false,mano=null,tras=0,tiempos=!!recordar.get('tiempo'),freno=0,fijadas=sanear(recordar.get('fijadas'));
   Object.assign(v,{zoom:v.zoom??1,mira:v.mira??null,sobre:'',marca:null,tactil:matchMedia('(pointer:coarse)').matches});
-  const MOVEDIZAS=['#acciones','#marcadas','#etiqueta','#yo','#pedir'];let pulsando=false;
+  const MOVEDIZAS=['#acciones','#marcadas','#etiqueta','#yo','#otra','#pedir'];let pulsando=false;
   addEventListener('pointerdown',e=>{pulsando=!!e.target.closest?.(MOVEDIZAS.join());},true);for(const k of ['pointerup','pointercancel'])addEventListener(k,()=>setTimeout(()=>{pulsando=false;},40),true);
   const poner=(q,h)=>{if(pulsando&&MOVEDIZAS.includes(q))return;if(ultimo[q]!==h){ultimo[q]=h;$(q).innerHTML=h;}};
   const activo=()=>juego&&!modal&&!camara?.abierta&&!ojos?.para&&!estado().ev&&!estado().ended;
@@ -10561,9 +10594,9 @@ function makePantalla({scene,estado,hacer,v,menu=()=>{},sonar=()=>{},camara=null
     if(u.acera){const q=enLaAcera(s);if(!q){avisa(tr('No queda nadie mirando en la acera.'));return;}v.mira=null;const va=()=>{const s=estado(),a=lead(s),q=enLaAcera(s);return q&&a?{x:q.x+(a.x<q.x?-1:1),y:Math.max(.8,q.y+.5),d:Math.hypot(q.x-a.x,q.y-a.y)}:null;};control.irCosa(va(),()=>(va()?.d??99)<2.6,()=>{accion('hacer:'+u.ids[0]);},va);return;}
     if(hacer('accion',u.ids[0])!==false)usada('hacer:'+u.ids[0]);else if(p.act)avisa(tr('Termina antes lo que estás haciendo.'));
   }
-  function elegir(id){usando='';cosa=null;elegida=elegida===id?'':id;pintar();}
+  function elegir(id){usando='';cosa=null;elegida=elegida===id?'':id;viendo=false;pintar();}
   function leer(si,raton){if(raton)sobreP=!!si;else if(si)leyendo=6;pancarta();}
-  function llevar(id){usando='';if(ojos?.volando)return;if(ojos?.abierta&&ojos.para){ojos.salta(id);v.mira=null;elegida='';control.quieto();return;}ojos?.cierra();const s=estado(),p=get(s,id);if(!p||id===lead(s)?.id){elegir(id);return;}if(mine(s,p)&&able(p)){hacer('controlar',id);v.mira=null;elegida='';control.quieto();sonar('talk');}else elegida=id;pintar();}
+  function llevar(id){usando='';if(ojos?.volando)return;if(ojos?.abierta&&ojos.para){ojos.salta(id);v.mira=null;elegida='';control.quieto();return;}ojos?.cierra();const s=estado(),p=get(s,id);if(!p||id===lead(s)?.id){elegir(id);return;}if(mine(s,p)&&able(p)){hacer('controlar',id);v.mira=null;elegida='';control.quieto();sonar('talk');}else {elegida=id;viendo=false;}pintar();}
   function mapa(si){mapaAbierto=si;if(!si){bloque='';fijo=false;}$('#mapa').classList.toggle('abierto',si);document.body.classList.toggle('con-mapa',si);$('#mapa').setAttribute('aria-expanded',si);pintar();}
   function saltar(id){
     const s=estado(),b=block(s,id);if(!b)return;const antes=lead(s)?.id;control.quieto();elegida='';
@@ -10587,6 +10620,7 @@ function makePantalla({scene,estado,hacer,v,menu=()=>{},sonar=()=>{},camara=null
       case 'soltar':if(hacer('soltar',q)){sonar('paper');abrir(ficha(s,lead(s).id),'ficha');}break;
       case 'llevar':cerrar();llevar(q);break;
       case 'tocar':elegir(q);break;
+      case 'detalles':viendo=!viendo;break;
       case 'ir':elegida='';cosa=null;control.irA(q);break;
       case 'ver':{const c=cosaDe(s,q);elegida='';if(c)cosa=c;break;}
       case 'cosa':{const c=cosaDe(s,u);ojos?.cierra();if(c)hazlo(c,w);break;}
@@ -10646,7 +10680,7 @@ function makePantalla({scene,estado,hacer,v,menu=()=>{},sonar=()=>{},camara=null
     if(lanzando()&&(c==='Escape'||n)){if(c==='Escape')usando='';else if(n[1]==='1')lanza();pintar();return;}
     if(usando&&(c==='Escape'||n)){const b=c==='Escape'?null:document.querySelectorAll('#acciones [data-a^="cosa:"]')[n[1]-1];if(c==='Escape')usando='';else if(b)accion(b.dataset.a);pintar();return;}
     if(n){const o=barra(s,fijadas,recientes)[n[1]-1];if(o&&!o.dis)accion(o.a);return;}
-    if(c==='KeyE'&&(cosa||elegida&&elegida!==s.ctrl)){const b=$('#etiqueta [data-a]');if(b)accion(b.dataset.a);return;}
+    if(c==='KeyE'&&(cosa||elegida&&elegida!==s.ctrl)){const b=$(elegida?'#otra [data-a^="ir:"]':'#etiqueta [data-a]');if(b)accion(b.dataset.a);return;}
     const m={KeyE:'hablar',KeyX:'coger',KeyG:'pedir',KeyC:'ficha',KeyM:'mapa',KeyR:'volver',KeyH:'ayuda',KeyP:'quieta',Escape:'pausa'}[c];
     if(c==='Escape'&&(pedir||mapaAbierto||elegida||cosa)){pedir=false;elegida='';cosa=null;mapa(false);return;}
     if(c==='Escape'&&s.charla){accion('dejar');return;}
@@ -10703,7 +10737,7 @@ function makePantalla({scene,estado,hacer,v,menu=()=>{},sonar=()=>{},camara=null
     $('#regresar').hidden=v.mira===null||!!v.tiro||tras>0||mapaAbierto;poner('#regresar',tr('Volver con {name}',{name:esc(who(p.id).name)}));
     poner('#ritmo',!quieta&&velocidad>1?'×'+velocidad:ICONO.reloj);$('#ritmo').setAttribute('aria-expanded',tiempos);
     $('#tiempo').hidden=!tiempos||!abierto(s,'ritmo');poner('#tiempo','<button data-a="quieta" aria-label="'+(quieta?tr('Seguir'):tr('Pausa'))+'" title="'+(quieta?tr('Seguir'):tr('Pausa'))+' (P)">'+(quieta?ICONO.sigue:ICONO.pausa)+'</button>'+[2,3].map(n=>'<button data-a="veloz:'+n+'" class="'+(velocidad===n&&!quieta?'on':'')+'" aria-pressed="'+(velocidad===n&&!quieta)+'" aria-label="'+tr('Velocidad por {n}',{n})+'">×'+n+'</button>').join(''));$('#tension').hidden=s.tension<40;$('#tension i i').style.width=Math.round(s.tension)+'%';
-    if(elegida&&!get(s,elegida))elegida='';
+    const otra=elegida&&get(s,elegida);if(!otra)elegida='';$('#otra').hidden=!otra||pedir||mapaAbierto;document.body.classList.toggle('con-otra',!$('#otra').hidden);$('#otra').classList.toggle('viendo',viendo);if(otra)poner('#otra',persona(s,otra,viendo));
     pancarta();pintarMapa(s);senalar(g);
     hablar(s);
     const h=s.ev&&s.ev!==evVisto&&!modal?suceso(s):'';if(h){evVisto=s.ev;pedir=false;if(mapaAbierto)mapa(false);abrir(h,'ev',h.includes('class="habla"')?'dialogo':'');cruce.enfoca();}
@@ -10719,7 +10753,7 @@ function makePantalla({scene,estado,hacer,v,menu=()=>{},sonar=()=>{},camara=null
     pintarMani($('#mani'),s,v,bloque);
   }
   const cosaHtml=o=>'<b>'+esc(o.name)+'</b>'+(o.sub?'<small>'+esc(o.sub)+'</small>':'')+(o.ops.length?'<div>'+o.ops.map(q=>'<button data-a="'+q.a+'">'+esc(q.name)+'</button>').join('')+'</div>':'');
-  let tapan=[];const TAPAS='#objetivo,#mapa,#sistema>*,#yo,#acciones>*';
+  let tapan=[];const TAPAS='#objetivo,#mapa,#sistema>*,#yo,#otra,#acciones>*';
   function marcar(s){
     tapan=[...document.querySelectorAll(TAPAS)].filter(e=>e.offsetParent!==null).map(e=>e.getBoundingClientRect()).filter(r=>r.width);
     puntos=quieta||pedir||mapaAbierto||ojos?.abierta||lanzando()?[]:usando?dianas(s,usando).slice(0,8):cosasCerca(s);
@@ -10739,9 +10773,10 @@ function makePantalla({scene,estado,hacer,v,menu=()=>{},sonar=()=>{},camara=null
   function flotante(){
     const s=estado(),e=$('#etiqueta');if(cosa&&!sirve(s,cosa))cosa=null;const id=elegida||(!cosa&&!v.tactil&&v.sobre),otra=cosa&&!['npc','coche'].includes(cosa.k),p=otra?lugar(s,cosa):cosa?cosa.o:id&&get(s,id);
     if(!p||!activo()){e.hidden=true;return;}
-    poner('#etiqueta',cosa?cosaHtml(opciones(s,cosa)):elegida?etiqueta(s,p):'<b>'+who(id).name+'</b>'+iconosDe(s,p));e.hidden=false;e.classList.toggle('activa',!!elegida||!!cosa);
+    poner('#etiqueta',cosa?cosaHtml(opciones(s,cosa)):'<b>'+who(id).name+'</b>'+iconosDe(s,p));e.hidden=false;e.classList.toggle('activa',!!cosa);
     const [X,Y]=scene.pantalla(p.x,p.y),pie=scene.pantalla(p.x,p.y+1),alto=(scene.alto?.(p)??Math.max(70,Math.abs(pie[1]-Y)*3.2))*(otra?p.alto/1.95:cosa&&cosa.k!=='npc'?.62:1),w=e.offsetWidth/2;
-    e.style.transform='translate('+Math.round(Math.min(innerWidth-w-8,Math.max(w+8,X))-w)+'px,'+Math.round(Math.max(techo+8,Y-alto-e.offsetHeight-8))+'px)';
+    const x=Math.round(Math.min(innerWidth-w-8,Math.max(w+8,X))-w),y=Math.round(Math.max(techo+8,Y-alto-e.offsetHeight-8));e.style.transform='translate('+x+'px,'+y+'px)';
+    e.style.visibility=!cosa&&tapan.some(r=>x+2*w>r.left&&x<r.right&&y+e.offsetHeight>r.top&&y<r.bottom)?'hidden':'';
   }
   function flecha(){
     const s=estado(),e=$('#senal'),g=activo()&&!quieta&&!mapaAbierto?guia(s):null,p=g?.quien&&(get(s,g.quien)||s.npcs.find(n=>n.id===g.quien));if(!p||p.id===s.ctrl||elegida===p.id){e.hidden=true;return;}
@@ -10751,7 +10786,7 @@ function makePantalla({scene,estado,hacer,v,menu=()=>{},sonar=()=>{},camara=null
   let pulso=0,hueco=0,techo=0;
   function pie(){
     techo=document.body.classList.contains('con-pancarta')?parseFloat(getComputedStyle(document.body).getPropertyValue('--tela'))||0:0;
-    const h=innerHeight,alto=e=>e.offsetParent===null?0:h-e.getBoundingClientRect().top,vertical=innerWidth<=760&&h>innerWidth,l=[...document.querySelectorAll('#acciones button')],y=alto($('#yo'));document.documentElement.style.setProperty('--tarjeta',Math.round(y)+'px');const a=Math.max(0,...l.map(alto));
+    const h=innerHeight,alto=e=>e.offsetParent===null?0:h-e.getBoundingClientRect().top,vertical=innerWidth<=760&&h>innerWidth,l=[...document.querySelectorAll('#acciones button')],y=alto($('#yo'));document.documentElement.style.setProperty('--tarjeta',Math.round(y)+'px');const o=$('#otra'),a=Math.max(0,...l.map(alto),!o.hidden&&(vertical||h<=520)?Math.min(alto(o),h*.5):0);
     document.documentElement.style.setProperty('--pie',Math.round(Math.max(a,vertical?y:0))+'px');hueco=vertical?Math.max(a,y)-6:h<=520?Math.min(a,60):0;
   }
   function fotograma(dt){
