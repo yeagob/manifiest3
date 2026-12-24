@@ -72,7 +72,7 @@ npm test
 
 El resto de órdenes está en [Compilar y probar](manifest3/docs/produccion/compilar-y-probar.md).
 
-El repositorio sigue Git Flow, con una rama por issue, y las versiones empiezan en la 0.0.1 alfa: [Ramas y versiones](manifest3/docs/produccion/ramas-y-versiones.md).
+El repositorio sigue Git Flow, con una rama por issue, y las versiones empiezan en la 0.0.1 alfa: [Ramas y versiones](manifest3/docs/produccion/ramas-y-versiones.md). Lo que trae cada versión está en el [changelog](CHANGELOG.md).
 
 Todo lo que se define o se construye queda documentado. Empieza siempre por el [índice de la documentación](manifest3/docs/INDICE.md); estos son buenos primeros pasos:
 
