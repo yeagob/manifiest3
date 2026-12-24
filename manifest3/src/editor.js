@@ -109,7 +109,7 @@ export function abrirEditor({sonido=null,jugar,cerrar,publicar=null,describir=nu
   const visibles=()=>doc.nivel.blocks.filter(q=>!q.relleno&&q.id!=='portales');
   const PANEL={
     inicio(){
-      const v=doc.nivel,R=doc.ruta,vis=visibles(),p=v.police,l=avisos(),polis=p.flank+p.tail+p.reserve+(v.cordon?40:0),O=Object.entries(TIPOS_OBJETO).map(([k])=>[k,v.objects.filter(o=>o.k===k).length]).filter(q=>q[1]),des=R.reduce((a,g)=>a+g.opts.length-1,0);
+      const v=doc.nivel,R=doc.ruta,vis=visibles(),p=v.police,l=avisos(),polis=p.front+p.tail+p.reserve+(v.cordon?40:0),O=Object.entries(TIPOS_OBJETO).map(([k])=>[k,v.objects.filter(o=>o.k===k).length]).filter(q=>q[1]),des=R.reduce((a,g)=>a+g.opts.length-1,0);
       return '<p class="guia">Toca lo que quieras cambiar, aquí, en el mapa o en la calle.</p>'+lista(l)+
         entrada('ruta','Ruta',doc.mapa?'De '+esc(R[0].opts[0].name)+' a '+esc(R.at(-1).opts[0].name)+'. '+metros(largoReal())+(des?' y '+muchos(des,'desvío','desvíos'):''):'Márcala en el mapa de una ciudad','<span class="signo" style="--c:#6a625c">'+dibujo('ruta')+'</span>')+
         entrada('gente','Gente',muchos(personas(doc),'persona','personas')+' en '+muchos(v.blocks.filter(q=>q.id!=='portales').length,'bloque','bloques'),vis.slice(0,3).map(q=>cara(q.named?.[0]||'x-'+q.kind,q.kind)).join(''))+
@@ -175,7 +175,7 @@ export function abrirEditor({sonido=null,jugar,cerrar,publicar=null,describir=nu
     objeto:i=>cosa('objects',i),muro:i=>cosa('walls',i),
     policia(){
       const v=doc.nivel,p=v.police;
-      return titulo('Policía')+campo('A los lados',rango('nivel.police.flank',p.flank,0,LIMITES.policia,1,' agentes','A los lados'))+campo('Detrás de la cola',rango('nivel.police.tail',p.tail,0,21,1,' agentes','Detrás'))+campo('Furgones que siguen a la mani',rango('@furgones',p.vans.length,0,LIMITES.furgones,1,'','Furgones'))+campo('En reserva, al final de la calle',rango('nivel.police.reserve',p.reserve,0,LIMITES.policia,1,' agentes','Reserva'))+
+      return titulo('Policía')+campo('Detrás de la cola',rango('nivel.police.tail',p.tail,0,LIMITES.policia,1,' agentes','Detrás'))+campo('Delante de la cabeza',rango('nivel.police.front',p.front,0,LIMITES.avanzadilla,1,' agentes','Delante'))+campo('Furgones que siguen a la mani',rango('@furgones',p.vans.length,0,LIMITES.furgones,1,'','Furgones'))+campo('En reserva, al final de la calle',rango('nivel.police.reserve',p.reserve,0,LIMITES.policia,1,' agentes','Reserva'))+
         si('@cordon',!!v.cordon,'Cordón antes de la plaza','Cuarenta agentes cierran el paso. Se abre hablando, con una sentada o a empujones.')+si('@infiltrado',!!v.infiltrado,'Hay una persona infiltrada','Va en el bloque de quien empieza y avisa a la policía hasta que se la descubre.')+campo('Tensión al empezar',rango('nivel.tension',v.tension,0,80,1,'','Tensión'));
     },
     grupos(){
@@ -329,7 +329,7 @@ export function abrirEditor({sonido=null,jugar,cerrar,publicar=null,describir=nu
     dueno([i],v){const q=doc.nivel.blocks[i];for(const e of doc.equipos){const l=e.foco.includes(q.id);if(l&&e.id!==v)e.foco=e.foco.filter(n=>n!==q.id);if(!l&&e.id===v)e.foco.push(q.id);const g=e.foco.flatMap(f=>bloqueDe(doc,f).named||[]);if(!g.includes(e.lead))e.lead=g[0]||'';}},
     tipo([i,k],v){doc.equipos[i].objetivos[k]=nuevoObjetivo(v);}
   };
-  const mirarPara=(k,v)=>{if(vista!=='mani')return;const c=columna(doc.nivel),x=/police\.(tail)|furgones/.test(k)?c.at(-1).x0-2:/flank/.test(k)?doc.nivel.start-8:/reserve/.test(k)?doc.nivel.length-6:/cordon/.test(k)&&v?doc.ruta.at(-1).x-3:/(objects|walls)\.\d+\.x$|\.wait$/.test(k)?v:null;if(x!==null)previa.mirar(x);};
+  const mirarPara=(k,v)=>{if(vista!=='mani')return;const c=columna(doc.nivel),x=/police\.(tail)|furgones/.test(k)?c.at(-1).x0-2:/front/.test(k)?doc.nivel.start+10:/reserve/.test(k)?doc.nivel.length-6:/cordon/.test(k)&&v?doc.ruta.at(-1).x-3:/(objects|walls)\.\d+\.x$|\.wait$/.test(k)?v:null;if(x!==null)previa.mirar(x);};
   function escribir(q,vivo=false){
     const k=q.dataset.c,t=q.type,v=t==='checkbox'?q.checked:t==='range'?+q.value:q.value.trim();
     const f=()=>{if(k[0]==='@'){const [n,...l]=k.slice(1).split('.');ESPECIAL[n](l,v);}else{const vacio=/\.(guide|text|name)$/.test(k)&&!v&&/objetivos|blocks/.test(k);poner(vista==='campana'?camp:doc,k,vacio?undefined:v);}};

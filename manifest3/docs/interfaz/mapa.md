@@ -2,7 +2,7 @@
 titulo: Mapa de la mani
 resumen: Qué enseñan la ruta y la tira de la mani, cómo se marca dónde hay que parar y cuánto falta, y cómo se salta de una zona a otra.
 estado: hecho
-actualizado: 2026-12-23
+actualizado: 2026-12-24
 codigo: [src/mapa.js, src/plano.js, src/nucleo.js, src/escena.js, qa/llegada.mjs]
 skills: [mobile-friendly]
 ---
@@ -36,6 +36,7 @@ Si la mani pasa por una ciudad real, se dibuja su recorrido sobre las calles de 
 | De puntos | Las alternativas |
 | Círculo | Un tramo con objetivo. Se rellena de verde al conseguirlo |
 | Barra azul | El cordón policial, mientras esté cerrado. Solo en la línea esquemática |
+| Barra azul sobre los bloques | La línea de policía o la carga, en el dibujo de la mani |
 | Rombo | La cabeza |
 | De rayas, dorado | En [El desalojo](../historia/misiones/el-desalojo.md), el camino hasta la salida |
 | Dorado, con una bandera a cuadros | El final de la ruta. Ampliado, el cartel dice «PARAD AQUÍ» si hay que parar a mano, «VUESTRA PUERTA» en El desalojo y «FINAL» en las demás |

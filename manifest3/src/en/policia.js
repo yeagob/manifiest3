@@ -9,9 +9,7 @@ export const EN={
   'El cordón se rompe a empujones.':'The cordon breaks under the pushing.',
   'Nadie se mueve. El cordón se abre.':'Nobody moves. The cordon opens.',
   'La fila se abre en silencio.':'The line opens in silence.',
-  'La policía forma una línea y la mantiene. Si la tensión sigue subiendo, cargará.':'The police form a line and hold it. If the tension keeps rising, they\'ll charge.',
   'La línea de policía se deshace.':'The police line breaks up.',
-  'La policía cierra la línea. ¡Se ha autorizado la carga!':'The police close the line. The charge has been authorised!',
   '¡Carga policial! Avanzan todos a la vez. Apartaos o sentaos.':'Police charge! They\'re all advancing at once. Get out of the way or sit down.',
   '{name} ha caído.':'{name} has fallen.',
   'El agente pierde de vista a {name}.':'The officer loses sight of {name}.',
@@ -22,5 +20,11 @@ export const EN={
   'Han detenido a {name}.':'{name} has been arrested.',
   'La mani vuelve a ser una sola.':'The march is one again.',
   'La policía abre el paso. Habéis perdido tiempo.':'The police open the way. You\'ve lost time.',
-  'La policía aprovecha el hueco y corta la mani en dos. Grita «¡Vamos!» desde el bloque de atrás.':'The police use the gap to cut the march in two. Shout “Let\'s go!” from the bloc behind.'
+  'La policía aprovecha el hueco y corta la mani en dos. Grita «¡Vamos!» desde el bloque de atrás.':'The police use the gap to cut the march in two. Shout “Let\'s go!” from the bloc behind.',
+  'La policía forma una línea detrás de la cola. Si la tensión sigue subiendo, cargará.':'The police form a line behind the tail. If tension keeps rising, they will charge.',
+  'La policía entra por los lados para disolver la mani. Deja libres la calle por delante, por detrás y las laterales.':'The police come in from the sides to disperse the march. The street is clear ahead, behind and down the side streets.',
+  'La policía cierra la línea detrás de la cola. ¡Se ha autorizado la carga!':'The police close ranks behind the tail. The charge has been authorised!',
+  'La policía cierra la línea delante. Por detrás la calle queda libre. ¡Se ha autorizado la carga!':'The police close ranks ahead. The street behind is clear. The charge has been authorised!',
+  '¡Carga policial por los lados! Salid por donde queda libre o sentaos.':'Police charge from the sides! Leave where it’s clear, or sit down.',
+  '¡Carga policial desde atrás! Avanzan todos a la vez. Apartaos o sentaos.':'Police charge from behind! They’re all advancing together. Move aside or sit down.'
 };

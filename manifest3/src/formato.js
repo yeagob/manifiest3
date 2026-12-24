@@ -8,7 +8,7 @@ import {TIPOS,HACER,objetivos,nuevoObjetivo} from './objetivos.js';
 import {newGame} from './sim.js';
 import {sanearMapa,tramosDe,sinVias,vestir,apartar,sugerirDesvios} from './trazado.js';
 export const FORMATO=1;
-export const LIMITES={gente:12000,bloque:[8,120],bloques:130,tramos:6,alternativas:3,equipos:8,objetivos:12,pasos:20,largo:[40,160],objetos:40,muros:16,policia:60,furgones:6,acera:44,canticos:6};
+export const LIMITES={gente:12000,bloque:[8,120],bloques:130,tramos:6,alternativas:3,equipos:8,objetivos:12,pasos:20,largo:[40,160],objetos:40,muros:16,policia:60,avanzadilla:12,furgones:6,acera:44,canticos:6};
 export const LUGARES={manana:'El mercado',escuelas:'Calle de las Escuelas',avenida:'La avenida',callejon:'Los callejones',cristal:'La sede de Solaria',solar:'El solar',noche:'La calle de noche'};
 export const TIPOS_OBJETO={contenedor:'Contenedor',escombros:'Escombros',puesto:'Puesto de mercado',obra:'Valla de obra',pales:'Palés',papelera:'Papelera'};
 export const REPARTO=CAST.map(c=>c.id);
@@ -61,7 +61,7 @@ export function sanear(raw){
   const doc={formato:FORMATO,id:/^c-[a-z0-9]{4,20}$/.test(r.id)?r.id:nuevoId('c'),nivel:{name:txt(v.name,40,'Mani sin nombre'),kicker:txt(v.kicker,40,'Mani creada'),text:txt(v.text,140),auto:true,blocks,
     lema:LEMAS.some(l=>l.id===v.lema)?v.lema:'imprenta',tension:num(v.tension,0,80,14),cordon:v.cordon?1:0,infiltrado:v.infiltrado?true:undefined,
     objects:lista(v.objects,LIMITES.objetos).filter(o=>tiene(TIPOS_OBJETO,o.k)).map(o=>({k:o.k,x:num(o.x,0,960,60),y:.6})),walls:lista(v.walls,LIMITES.muros).map(w=>({x:num(w.x,0,960,60),w:6})),
-    police:{flank:num(P.flank,0,LIMITES.policia,16),tail:num(P.tail,0,21,10),reserve:num(P.reserve,0,LIMITES.policia,12),vans:lista((Array.isArray(P.vans)?P.vans:[]).map(x=>({x})),LIMITES.furgones).map(q=>q.x),park:[]},
+    police:{front:num(P.front,0,LIMITES.avanzadilla,0),tail:num(num(P.tail,0,LIMITES.policia,26)+num(P.flank,0,LIMITES.policia,0),0,LIMITES.policia,26),reserve:num(P.reserve,0,LIMITES.policia,12),vans:lista((Array.isArray(P.vans)?P.vans:[]).map(x=>({x})),LIMITES.furgones).map(q=>q.x),park:[]},
     peds:[20,200,num(v.peds?.[2],0,LIMITES.acera,24)],calls:[]},ruta,
     equipos:lista(r.equipos,LIMITES.equipos).map((e,k)=>({id:clave(e.id)||'grupo-'+(k+1),name:txt(e.name,40,'Grupo '+(k+1)),foco:[...new Set(Array.isArray(e.foco)?e.foco:[])].filter(f=>ids.has(f)||f==='cabeza'),lead:REPARTO.includes(e.lead)?e.lead:'',objetivos:lista(e.objetivos,LIMITES.objetivos).map(objetivo).filter(Boolean)}))};
   const dichos=new Set(),canticos=lista(v.canticos,LIMITES.canticos).map(q=>({text:textoCantico(q.text),...(/^v-[a-z0-9]{4,20}$/.test(q.voz)?{voz:q.voz}:{})})).filter(q=>q.text&&!dichos.has(q.text)&&dichos.add(q.text));if(canticos.length)doc.nivel.canticos=canticos;
@@ -151,7 +151,7 @@ export function rutaDe(ciudad){const m=sanearMapa({ciudad,...SALIDAS[ciudad]});i
 export function nuevaMani(plantilla='barrio',ciudad=''){
   const b=(id,kind,n,o={})=>({id,kind,n,...o}),tramo=(id,name,theme,largo)=>({x:0,to:largo,opts:[{id,name,theme,ok:true}]}),fin={x:0,to:46,opts:[{id:'plaza',name:'Casa de la Vila',theme:'plaza',ok:true}]};
   const base={nivel:{name:'Mi mani',text:'',blocks:[b('cabeza','cabeza',44,{named:['eli','monica','francisco','felipe','miguel','carmen']}),b('vecindario','vecindario',80,{name:'Vecindario de San Telmo',named:['manuel','samir','lola','pepa']}),b('cola','cola',40,{named:['noa','teo','ioana']})],
-    objects:[{k:'contenedor',x:70},{k:'contenedor',x:100}],walls:[{x:80},{x:110}],police:{flank:12,tail:7,reserve:10,vans:[1]},peds:[0,0,24]},ruta:[tramo('mercado','El mercado','manana',130),fin],
+    objects:[{k:'contenedor',x:70},{k:'contenedor',x:100}],walls:[{x:80},{x:110}],police:{front:3,tail:16,reserve:10,vans:[1]},peds:[0,0,24]},ruta:[tramo('mercado','El mercado','manana',130),fin],
     equipos:[{id:'grupo-1',name:'El vecindario',foco:['vecindario'],lead:'manuel',objetivos:[{t:'hacer',k:'cartel',n:3},{t:'hacer',k:'sumar',n:1},{t:'llegar'}]}]};
   if(plantilla==='varios'){
     base.nivel.name='Tres grupos, una mani';base.nivel.blocks.splice(2,0,b('batucada','batucada',46,{name:'Batucada La Rotativa',named:['bruno','yara']}),b('sindicato','sindicato',90,{name:'Sindicato de Artes Gráficas',named:['ana','lia','leo','paco','jordi']}));

@@ -2,7 +2,7 @@
 titulo: Diseño del editor
 resumen: Cómo es la pantalla alrededor del mapa, qué se puede cambiar, cómo se ve el resultado y qué queda fuera.
 estado: hecho
-actualizado: 2026-12-23
+actualizado: 2026-12-24
 codigo: [src/editor.js, src/editor.css, src/tablero.js, src/previa.js]
 skills: []
 ---
@@ -68,7 +68,7 @@ El editor sabe pedir una descripción de las calles y guardarla en `mapa.sitio`.
 | Ruta y tramo | Lo anterior |
 | Gente y bloque | Qué bloques hay, en qué orden, con cuánta gente, quién va con nombre propio, qué objetos llevan, si se suman por el camino y la multitud de fondo |
 | Grupos | Los grupos que se pueden llevar, quién empieza en cada uno y sus objetivos en orden |
-| Policía | Agentes a los lados, detrás y en reserva, furgones, cordón, persona infiltrada y tensión inicial |
+| Policía | Agentes detrás, delante y en reserva, furgones, cordón, persona infiltrada y tensión inicial |
 | Calle | Contenedores, escombros, puestos, vallas de obra, palés, papeleras, muros para pintar y gente en la acera |
 | Cánticos | Los que se graban con la propia voz, como explica [Cánticos grabados](canticos.md) |
 | Nombre y pancarta | Nombre, presentación y lema |
