@@ -17,6 +17,7 @@ Estás en: [Documentación de Manifiest](../INDICE.md) › [Interfaz](INDICE.md)
 - [Corrillo](#corrillo)
 - [Noticias](#noticias)
 - [Publicar](#publicar)
+- [Enviar fuera](#enviar-fuera)
 - [Llamar](#llamar)
 - [Cómo se adapta](#cómo-se-adapta)
 - [Relacionado](#relacionado)
@@ -45,6 +46,10 @@ Un número en Corrillo o en Noticias dice cuánto hay sin leer, y se quita al ab
 ## Publicar
 
 La foto, si se ha elegido una, las frases posibles y el botón de publicar. Si hay que esperar, dice cuánto.
+
+## Enviar fuera
+
+Cada foto lleva en una esquina el icono de [compartir fuera del juego](compartir.md).
 
 ## Llamar
 

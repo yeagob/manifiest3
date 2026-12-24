@@ -1,6 +1,7 @@
 import {canvas} from './paper.js';
 import {encuadre,ojo,mejorAngulo,conCamara,CAMPO} from './prensa.js';
 import {clamp,lead,holds} from './nucleo.js';
+import {botonCompartir} from './compartir.js';
 const FW=960,FH=640,CLAVE='manifest3:fotos',ROLLOS=3;
 export function crearCamara({escena,hacer,v,alCerrar=()=>{},calma=()=>false}){
   const e=document.createElement('div');e.id='pr-visor';e.hidden=true;
@@ -29,7 +30,7 @@ export function crearCamara({escena,hacer,v,alCerrar=()=>{},calma=()=>false}){
     if(!calma()){flash.classList.remove('va');void flash.offsetWidth;flash.classList.add('va');}
     if(!f){$('.pr-pie').textContent='El carrete está lleno de fotos mejores.';return;}
     copia.querySelector('img').src=hechas.get(f.n)||'';copia.querySelector('figcaption').textContent=f.cap;
-    $('.pr-luego').innerHTML='<button data-pr="otra">Repetir</button>'+(holds(lead(s),'movil')?'<button data-pr="deja" data-a="movil:subir:'+f.n+':0">Compartir</button>':'')+'<button data-pr="salir">Seguir la marcha</button>';copia.hidden=false;
+    $('.pr-luego').innerHTML='<button data-pr="otra">Repetir</button>'+(holds(lead(s),'movil')?'<button data-pr="deja" data-a="movil:subir:'+f.n+':0">Publicar</button>':'')+botonCompartir('enviar:foto:'+f.n,'Compartir')+'<button data-pr="salir">Seguir la marcha</button>';copia.hidden=false;
   }
   function abre(q){
     const p=lead(q);if(!p||q.photoT>0)return;s=q;abierta=true;r.alto=0;r.selfie=false;const c=conCamara(p);r.campo=1.1;r.ang=mejorAngulo(q,p,r.campo);

@@ -2,7 +2,7 @@
 titulo: Portada del día siguiente
 resumen: Cómo se elige la foto real de la portada, de dónde salen el titular y el texto, y qué consecuencias tiene.
 estado: hecho
-actualizado: 2026-12-23
+actualizado: 2026-12-24
 codigo: [src/portada.js]
 skills: [ampliar-prensa]
 ---
@@ -16,6 +16,7 @@ Estás en: [Documentación de Manifiest](../INDICE.md) › [Historia](INDICE.md)
 
 - [Cómo se elige](#cómo-se-elige)
 - [De dónde sale cada parte](#de-dónde-sale-cada-parte)
+- [Compartirla](#compartirla)
 - [Qué provoca](#qué-provoca)
 - [Si no se hizo ninguna](#si-no-se-hizo-ninguna)
 - [Relacionado](#relacionado)
@@ -38,6 +39,10 @@ Se muestran todas las que se guardan, también las de compañeros, de mejor a pe
 | Pie | Qué se ve, quién la firma y qué personas con nombre salen |
 | Texto | Cómo terminó la misión y lo que pasó: quién se sumó, cómo se abrió el cordón, murales, incendios, detenciones |
 | Cifras | Las cuentas de la partida |
+
+## Compartirla
+
+«Compartir» la convierte en una imagen con el enlace al juego. Está en [Compartir fuera del juego](../interfaz/compartir.md).
 
 ## Qué provoca
 
