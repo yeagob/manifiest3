@@ -1,9 +1,10 @@
+import {tr} from './idioma.js';
 const TODAS=new Map();
 export const C=(de,nodos,mas={})=>({id:mas.id||de,de,...mas,nodos});
 export const registrar=l=>l.forEach(c=>TODAS.set(c.id,c));
 export const conversacion=id=>TODAS.get(id);
 export const conversaciones=()=>[...TODAS.values()];
-export const ADIOS='Seguimos andando.';
+export const ADIOS=tr('Seguimos andando.');
 const nodo=(c,n)=>{const [dice,ops=[],mas={}]=c.nodos[n];return {dice,ops,...mas};};
 const marca=(c,n)=>c.id+'/'+n;
 export const hilos=(c,dicho)=>nodo(c,'hola').ops.filter(([,a])=>!dicho.includes(marca(c,a)));

@@ -1,12 +1,13 @@
 import {azar,entre,filtro,nivela,aire} from './sintesis.js';
 import {PASO,COLA,AIRE} from './coro.js';
+import {tr} from './idioma.js';
 export const SRG=24000;
 export const TOPE=10;
-export const NIVELES={
+export const NIVELES=tr({
   pocos:{name:'Unos pocos',voces:4,tono:3.4,retraso:.11,baile:.036,lejos:.15,forzado:1.5,abre:.35,masa:0,nivel:-18},
   muchos:{name:'Muchos',voces:14,tono:5,retraso:.18,baile:.05,lejos:.45,forzado:2.2,abre:.7,masa:0,eco:.22,nivel:-17.5},
   todos:{name:'Todos',voces:22,tono:6,retraso:.25,baile:.062,lejos:.7,forzado:3,abre:1,masa:4,eco:.38,nivel:-13}
-};
+});
 const ECOS=[[.023,.8],[.041,-.65],[.067,.55],[.098,-.45],[.139,.36],[.187,-.28],[.241,.2]];
 const ajusta=(l,db,n=l[0].length)=>{let m=0,e=0;for(const s of l)for(const v of s){m=Math.max(m,Math.abs(v));e+=v*v;}if(!m)return;const g=Math.min(.95/m,Math.pow(10,db/20)/Math.sqrt(e/l.length/n));for(const s of l)for(let i=0;i<s.length;i++)s[i]*=g;};
 const GRANO=.03,CADA=.01;
