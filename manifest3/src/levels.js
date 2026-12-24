@@ -23,21 +23,12 @@ const obra=(...xs)=>xs.map(x=>({k:'obra',x,y:.6})),cubos=(...xs)=>xs.map(x=>({k:
 const M=(id,name,foco,o)=>({id,name,kicker:'El primer día',foco,auto:true,length:230,start:58,cordon:0,objects:[...calle([64,84,104,124]),...cubos(134,158,176,190),...obra(142,143.7,145.4),...pales(76,114),...papeleras(67.5,90,130)],walls:[{x:70,w:6},{x:96,w:6},{x:122,w:6}],police:{tail:26,reserve:12,rx:222,vans:[-5,-12],park:[216]},plaza:{x:196,to:226},peds:[20,200,34],calls:[],...o});
 export const LEVELS = {
   gatos:{id:'gatos',calma:true,tension:0,name:'Cuatro gatos',kicker:'La última vez',group:'Los de siempre',text:'Una mani a la que no vino nadie.',foco:['cabeza'],length:92,start:16,lead:'eli',at:[7,3],cierre:'mision',parar:{x:64,to:82},canto:14,oyentes:2,centro:'monica',paseo:true,lleva:{eli:['cacerola']},
-<<<<<<< HEAD
-    blocks:[B('cabeza','cabeza',10,{name:'los de siempre',named:[...TODO,'marcos','vicente','manuel'],juntos:['eli','monica']})],
+    blocks:[B('cabeza','cabeza',10,{name:'los de siempre',named:[...TODO,'marcos','lola','pepa'],juntos:['eli','monica']})],
     objects:[{k:'contenedor',x:34,y:.7},...cubos(44,56)],walls:[{x:28,w:5}],cordon:0,police:{tail:1,reserve:0,rx:84,vans:[],park:[88]},plaza:{x:62,to:80},peds:[18,80,9],calls:[]},
   vispera:{id:'vispera',calma:true,tension:6,name:'La víspera',kicker:'Prólogo',group:'Eli y su gente',text:'Esta vez ha venido alguien más.',refuerzo:6,foco:['cabeza','vecindario'],length:120,start:26,lead:'eli',at:[23.5,2.6],cierre:'vispera',lleva:{monica:['panfleto']},
-    blocks:[CAB(7,{juntos:['eli','monica','miguel']}),B('vecindario','vecindario',4,{named:['vicente','marcos','manuel','yara'],name:'Vecindario de San Telmo'})],
+    blocks:[CAB(7,{juntos:['eli','monica','miguel']}),B('vecindario','vecindario',4,{named:['lola','marcos','pepa','yara'],name:'Vecindario de San Telmo'})],
     objects:[{k:'contenedor',x:16,y:.7},...cubos(32,60.5,78),...obra(54.5,56.2)],walls:[{x:40,w:5}],cordon:0,police:{tail:2,reserve:2,rx:110,vans:[],park:[114]},plaza:{x:90,to:110},peds:[20,92,14],calls:[]},
   papel:M('papel','Papel y cola',['vecindario'],{group:'La cuadrilla de Manuel',lead:'manuel',text:'Que el mercado sepa por qué cierran la imprenta.',kicker:'El día del cierre, por la mañana',theme:'manana',calma:true,police:{tail:3,reserve:3,rx:222,vans:[-5],park:[216]},
-=======
-    blocks:[B('cabeza','cabeza',10,{name:'los de siempre',named:[...TODO,'marcos','lola','pepa'],juntos:['eli','monica']})],
-    objects:[{k:'contenedor',x:34,y:.7},...cubos(44,56)],walls:[{x:28,w:5}],cordon:0,police:{flank:1,lado:1,tail:0,reserve:0,rx:84,vans:[],park:[88]},plaza:{x:62,to:80},peds:[18,80,9],calls:[]},
-  vispera:{id:'vispera',calma:true,tension:6,name:'La víspera',kicker:'Prólogo',group:'Eli y su gente',text:'Esta vez ha venido alguien más.',refuerzo:6,foco:['cabeza','vecindario'],length:120,start:26,lead:'eli',at:[23.5,2.6],cierre:'vispera',lleva:{monica:['panfleto']},
-    blocks:[CAB(7,{juntos:['eli','monica','miguel']}),B('vecindario','vecindario',4,{named:['lola','marcos','pepa','yara'],name:'Vecindario de San Telmo'})],
-    objects:[{k:'contenedor',x:16,y:.7},...cubos(32,60.5,78),...obra(54.5,56.2)],walls:[{x:40,w:5}],cordon:0,police:{flank:2,tail:0,reserve:2,rx:110,vans:[],park:[114]},plaza:{x:90,to:110},peds:[20,92,14],calls:[]},
-  papel:M('papel','Papel y cola',['vecindario'],{group:'La cuadrilla de Manuel',lead:'manuel',text:'Que el mercado sepa por qué cierran la imprenta.',kicker:'El día del cierre, por la mañana',theme:'manana',calma:true,police:{flank:3,tail:0,reserve:3,rx:222,vans:[-5],park:[216]},
->>>>>>> origin/develop
     blocks:[CAB(10),B('vecindario','vecindario',18,{juntos:['manuel','samir','maria','mauricio'],named:['manuel','samir','maria','mauricio','lola','pepa'],name:'Vecindario de San Telmo'}),B('familias','familias',8,{named:['ines','luis','rosa']})],objects:[...calle([64,104]),{k:'puesto',x:84,y:.6},{k:'puesto',x:91,y:.6},...cubos(130,168,186),...obra(148,149.7,151.4),...papeleras(67.5,118)]}),
   compas:M('compas','El compás',['batucada'],{group:'Batucada La Rotativa',lead:'bruno',text:'Que toda la mani diga lo mismo de la imprenta.',kicker:'El día del cierre, a mediodía',theme:'escuelas',calma:true,police:{tail:5,reserve:4,rx:222,vans:[-5],park:[216]},
     blocks:[CAB(12),B('vecindario','vecindario',16,{named:['vicente','lola','pepa'],name:'Vecindario de San Telmo'}),B('batucada','batucada',14,{named:['bruno','yara'],juntos:['bruno','yara'],cuantos:5,name:'Batucada La Rotativa'}),B('instituto','instituto',10,{named:['juan','nadia','alexis'],name:'Instituto San Telmo'}),B('familias','familias',8,{named:['ines','luis','rosa']})]}),
