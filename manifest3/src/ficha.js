@@ -13,10 +13,10 @@ import {retrato,icono as pintarIcono} from './figura.js';
 export const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
 export const boton=(a,t,small='',css='',dis=false)=>'<button data-a="'+a+'" class="'+css+'"'+(dis?' disabled':'')+'><b>'+t+'</b>'+(small?'<small>'+small+'</small>':'')+'</button>';
 const FONDO=['#c9b98d','#c59a72','#a9b3a4','#c4a05a','#b3a0a0'],caras=new Map(),dibujos=new Map();
-export function cara(id){
-  if(caras.has(id)){const u=caras.get(id);caras.delete(id);caras.set(id,u);return u;}
-  const u=retrato(id,180,204,id==='ferrer'?'policia':'',{fondo:FONDO[id.length%5]}).toDataURL('image/png');
-  caras.set(id,u);if(caras.size>120)caras.delete(caras.keys().next().value);return u;
+export function cara(id,gesto=''){
+  const k=id+' '+gesto;if(caras.has(k)){const u=caras.get(k);caras.delete(k);caras.set(k,u);return u;}
+  const u=retrato(id,180,204,id==='ferrer'?'policia':'',{fondo:FONDO[id.length%5],gesto}).toDataURL('image/png');
+  caras.set(k,u);if(caras.size>120)caras.delete(caras.keys().next().value);return u;
 }
 export const icono=k=>{if(!dibujos.has(k))dibujos.set(k,'<img class="icono" alt="" src="'+pintarIcono(k,96).toDataURL('image/png')+'">');return dibujos.get(k);};
 export const foto=(id,n='')=>'<img src="'+cara(id)+'" alt="'+esc(n)+'">';

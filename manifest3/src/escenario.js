@@ -1,6 +1,6 @@
 import {canvas,cut,rect,GOLD,CREAM,INK} from './paper.js';
 import {aspecto,figura,lienzo} from './figura.js';
-import {crearSaltitos,golpe} from './saltitos.js';
+import {crearSaltitos,golpe,ANIMO} from './saltitos.js';
 import {ANCHO,ALTO,pintarLugar,pizarra,silla} from './lugares.js';
 const PIE=800,FILAS=[[668,150],[724,164],[780,178]],LUZ=[[-.12,0],[.12,0],[1,1],[-1,1]];
 export function crearEscenario(cv){
@@ -27,9 +27,9 @@ export function crearEscenario(cv){
     for(const p of gente){
       const [y,k]=FILAS[p.fila??1],esta=!p.llega||estado.llegaron?.includes(p.id),dice=p.id===estado.habla;
       if(p.silla)silla(c,p.x,y,k,!esta);if(!esta)continue;
-      const pose=dice?estado.pose||'talk':estado.todos||(p.silla?'silla':p.pose||''),j=saltitos.paso(yo(p.id),golpe(t,30)),q=calma?0:saltitos.reloj(j,pose,t);
+      const pose=dice?estado.pose||'talk':estado.todos||(p.silla?'silla':p.pose||''),j=saltitos.paso(yo(p.id),golpe(t,30)),q=calma?0:saltitos.reloj(j,pose,t),canta=estado.todos==='chant'||p.animo==='canta',animo=canta?'canta':dice?'habla':p.animo||estado.animo||ANIMO[pose]||'';
       c.fillStyle='rgba(38,27,32,.5)';c.beginPath();c.ellipse(p.x,y,k*.4,k*.07,0,0,7);c.fill();
-      c.save();c.translate(p.x+(p.silla&&dice?(p.izquierda?-.32:.32)*k:0),y);c.scale(k,k);figura(lienzo(c),asp(p.id),{pose,item:dice&&!p.item?null:p.item||null,raised:p.item==='bandera',flip:!!p.izquierda,t:q},0);c.restore();
+      c.save();c.translate(p.x+(p.silla&&dice?(p.izquierda?-.32:.32)*k:0),y);c.scale(k,k);figura(lienzo(c),asp(p.id),{pose,item:dice&&!p.item?null:p.item||null,raised:p.item==='bandera',flip:!!p.izquierda,t:q,gesto:saltitos.gesto(j,animo,t,dice?estado.tono:''),cierra:saltitos.parpadea(j,t)||saltitos.entorna(j,animo,t)},0);c.restore();
     }
   }
   return {poner(e,x={}){escena=e;estado=x;},pintar};
