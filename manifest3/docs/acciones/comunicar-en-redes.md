@@ -1,8 +1,8 @@
 ---
 titulo: Comunicar en redes
-resumen: Las tres redes inventadas, cómo se comparte una foto o un texto, qué provoca, qué comparten los compañeros y cómo responde el barrio.
+resumen: La red inventada y las noticias, cómo se comparte una foto o un texto, qué provoca, qué comparten los compañeros y cómo responde el barrio.
 estado: hecho
-actualizado: 2026-12-22
+actualizado: 2026-12-24
 codigo: [src/redes.js]
 skills: [ampliar-prensa]
 ---
@@ -14,7 +14,8 @@ Estás en: [Documentación de Manifiest](../INDICE.md) › [Acciones](INDICE.md)
 
 **Contenido**
 
-- [Las redes](#las-redes)
+- [La red](#la-red)
+- [Las noticias](#las-noticias)
 - [Compartir](#compartir)
 - [Los compañeros](#los-compañeros)
 - [Emitir en directo](#emitir-en-directo)
@@ -25,24 +26,22 @@ Estás en: [Documentación de Manifiest](../INDICE.md) › [Acciones](INDICE.md)
 <!-- navegacion:fin -->
 
 
-Comunicar en redes es llevar la mani a quien no está en ella, desde el móvil y en el momento. Cualquier persona adulta comparte fotos y textos en tres redes inventadas.
+Comunicar en redes es llevar la mani a quien no está en ella, desde el móvil y en el momento. Cualquier persona adulta comparte fotos y textos en Corrillo, una red inventada.
 
-## Las redes
+## La red
 
-| Red | Qué es | Qué mueve |
-|---|---|---|
-| Corrillo | La charla del barrio | El apoyo del vecindario |
-| Postal | Fotos y poco más | La repercusión |
-| Revuelo | Lo que está pasando ahora. Es la que más lejos llega | La repercusión, y también la tensión |
+Corrillo es la charla del barrio. Publicar en ella sube el apoyo del vecindario y la repercusión. Su nombre y lo que mueve están en `RED`, dentro de `src/redes.js`. No se conecta con ninguna red real.
 
-Son inventadas y están en `REDES`, dentro de `src/redes.js`. No se conecta con ninguna red real.
+## Las noticias
+
+La Voz del Barrio y Radio San Telmo cuentan lo que ocurre en la marcha, una vez por cada tipo de hecho. Solo se leen: no se puede publicar en ellas ni cambian los medidores. Están en `NOTICIAS`, y los medios son las cuentas de `CUENTAS` con `medio`.
 
 ## Compartir
 
-Se elige una foto, o ninguna, una frase y la red. Las frases salen de lo que se ve en la foto o alrededor, del motivo de esa persona para estar ahí, y hay una que dice dónde está la mani.
+Se elige una foto, o ninguna, y una frase. Las frases salen de lo que se ve en la foto o alrededor, del motivo de esa persona para estar ahí, y hay una que dice dónde está la mani.
 
 - Lo que provoca depende de lo buena que sea la foto y de cuánta gente sigue a quien publica. Una vecina tiene unos cientos de seguidores; Vera, miles.
-- Cada foto se sube una vez a cada red. En la segunda red mueve menos.
+- Cada foto se publica una sola vez.
 - Hay una espera corta entre publicaciones.
 - Decir dónde estáis anima a quien mira desde la acera cercana y sube la tensión, porque la policía también lo lee. Tiene su propia espera, más larga.
 
@@ -58,7 +57,7 @@ Cuando la audiencia pasa del umbral de `directoStep`, llega a la cola el bloque 
 
 ## Cómo responde el barrio
 
-Cuando ocurre algo por primera vez, alguien lo cuenta: Carmen, la radio, el instituto, el mercado o un vecino que lo ve todo mal. Las cuentas están en `CUENTAS`, cada una en su red, y lo que dicen, en `ECOS`. Romper o quemar un local se comenta de forma distinta si es una tienda del barrio o una gran marca: `hechos` separa los dos casos. Durante un directo llegan además comentarios que dependen de lo que se esté viendo.
+Cuando ocurre algo por primera vez, alguien lo comenta en Corrillo: Carmen, el instituto, el mercado o un vecino que lo ve todo mal. Las cuentas están en `CUENTAS` y lo que dicen, en `ECOS`. Romper o quemar un local se comenta de forma distinta si es una tienda del barrio o una gran marca: `hechos` separa los dos casos. Durante un directo llegan además comentarios que dependen de lo que se esté viendo.
 
 ## Cómo se maneja
 

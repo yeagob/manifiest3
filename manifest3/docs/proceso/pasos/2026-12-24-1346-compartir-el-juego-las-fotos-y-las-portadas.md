@@ -38,7 +38,13 @@ Los iconos van arriba a la derecha, donde no tapan ni el título ni los botones.
 
 <!-- imagenes:inicio -->
 
-Este paso no guarda imágenes.
+8 imágenes, por orden.
+
+| | | |
+|---|---|---|
+| [![portada-con-iconos](../imagenes/2026-12-24-1346-compartir-el-juego-las-fotos-y-las-portadas/portada-con-iconos.jpg)](../imagenes/2026-12-24-1346-compartir-el-juego-las-fotos-y-las-portadas/portada-con-iconos.jpg)<br>portada-con-iconos, 13:51 | [![portada-con-iconos-movil](../imagenes/2026-12-24-1346-compartir-el-juego-las-fotos-y-las-portadas/portada-con-iconos-movil.jpg)](../imagenes/2026-12-24-1346-compartir-el-juego-las-fotos-y-las-portadas/portada-con-iconos-movil.jpg)<br>portada-con-iconos-movil, 13:51 | [![compartir-fuera](../imagenes/2026-12-24-1346-compartir-el-juego-las-fotos-y-las-portadas/compartir-fuera.jpg)](../imagenes/2026-12-24-1346-compartir-el-juego-las-fotos-y-las-portadas/compartir-fuera.jpg)<br>compartir-fuera, 13:51 |
+| [![compartir-fuera-movil](../imagenes/2026-12-24-1346-compartir-el-juego-las-fotos-y-las-portadas/compartir-fuera-movil.jpg)](../imagenes/2026-12-24-1346-compartir-el-juego-las-fotos-y-las-portadas/compartir-fuera-movil.jpg)<br>compartir-fuera-movil, 13:51 | [![telefono-con-compartir](../imagenes/2026-12-24-1346-compartir-el-juego-las-fotos-y-las-portadas/telefono-con-compartir.jpg)](../imagenes/2026-12-24-1346-compartir-el-juego-las-fotos-y-las-portadas/telefono-con-compartir.jpg)<br>telefono-con-compartir, 13:51 | [![foto-hecha](../imagenes/2026-12-24-1346-compartir-el-juego-las-fotos-y-las-portadas/foto-hecha.jpg)](../imagenes/2026-12-24-1346-compartir-el-juego-las-fotos-y-las-portadas/foto-hecha.jpg)<br>foto-hecha, 13:51 |
+| [![periodico-con-compartir](../imagenes/2026-12-24-1346-compartir-el-juego-las-fotos-y-las-portadas/periodico-con-compartir.jpg)](../imagenes/2026-12-24-1346-compartir-el-juego-las-fotos-y-las-portadas/periodico-con-compartir.jpg)<br>periodico-con-compartir, 13:51 | [![portada-para-enviar](../imagenes/2026-12-24-1346-compartir-el-juego-las-fotos-y-las-portadas/portada-para-enviar.jpg)](../imagenes/2026-12-24-1346-compartir-el-juego-las-fotos-y-las-portadas/portada-para-enviar.jpg)<br>portada-para-enviar, 13:51 |  |
 
 <!-- imagenes:fin -->
 

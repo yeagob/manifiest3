@@ -2,7 +2,7 @@
 titulo: Portada del día siguiente
 resumen: Cómo se elige la foto real de la portada, de dónde salen el titular y el texto, y qué consecuencias tiene.
 estado: hecho
-actualizado: 2026-12-23
+actualizado: 2026-12-24
 codigo: [src/portada.js]
 skills: [ampliar-prensa]
 ---
@@ -16,6 +16,7 @@ Estás en: [Documentación de Manifiest](../INDICE.md) › [Historia](INDICE.md)
 
 - [Cómo se elige](#cómo-se-elige)
 - [De dónde sale cada parte](#de-dónde-sale-cada-parte)
+- [Compartirla](#compartirla)
 - [Qué provoca](#qué-provoca)
 - [Si no se hizo ninguna](#si-no-se-hizo-ninguna)
 - [Relacionado](#relacionado)

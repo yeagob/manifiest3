@@ -14,7 +14,13 @@ Estás en: [Documentación de Manifiest](../INDICE.md) › [Interfaz](INDICE.md)
 
 **Contenido**
 
-- [Qué es](#qué-es)
+- [Los iconos de la portada](#los-iconos-de-la-portada)
+- [Dónde está el botón](#dónde-está-el-botón)
+- [Qué se envía](#qué-se-envía)
+- [En el móvil y en el ordenador](#en-el-móvil-y-en-el-ordenador)
+- [Límites](#límites)
+- [Cómo funciona](#cómo-funciona)
+- [Cómo se comprueba](#cómo-se-comprueba)
 - [Relacionado](#relacionado)
 
 <!-- navegacion:fin -->

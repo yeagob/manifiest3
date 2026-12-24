@@ -2,7 +2,7 @@
 titulo: Capturas de interfaz
 resumen: Capturas de la pantalla de juego: fichas, preguntas y paneles.
 estado: en-curso
-actualizado: 2026-12-23
+actualizado: 2026-12-24
 codigo: []
 skills: []
 ---
@@ -166,7 +166,7 @@ La mani final sobre el plano de Valencia: en negro la ruta acordada, en azul las
 
 ![Título Manifiest! sobre la mani, con los botones del menú principal](../../capturas/interfaz/portada.jpg)
 
-El menú principal, con la mani detrás.
+El menú principal, con la mani detrás. Arriba a la derecha, compartir y el código en GitHub.
 
 ## Elegir misión
 

@@ -23,7 +23,7 @@ export const ORDENES={
   pasar:(s,objeto,id)=>pasar(s,objeto,id),
   foto:(s,ang,campo,selfie)=>foto(s,ang,campo,selfie),
   portada:(s,n)=>elegirPortada(s,n),
-  compartir:(s,red,n,texto)=>compartir(s,red,n,texto),
+  compartir:(s,n,texto)=>compartir(s,n,texto),
   soltar:(s,k)=>soltar(s,k),
   mirar:(s,x)=>{s.eye=clamp(x,Math.min(-30,...s.blocks.map(b=>b.on?b.x-b.len-6:0)),LEN(s)+6);sync(s);}
 };

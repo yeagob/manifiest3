@@ -69,7 +69,7 @@ Las imágenes van en `localStorage`, en la clave `manifest3:fotos`, agrupadas po
 Desde `manifest3`:
 
 - `node --test tests/prensa.test.js` prueba las reglas sin navegador.
-- `node qa/prensa.mjs <carpeta> [escritorio|vertical|horizontal]` recorre en `Jugar.html` el visor, el selfi, las redes, un aviso y la portada, y guarda capturas.
+- `node qa/prensa.mjs <carpeta> [escritorio|vertical|horizontal]` recorre en `Jugar.html` el visor, el selfi, la red, un aviso, las noticias, las llamadas y la portada, y guarda capturas.
 
 ## Relacionado
 
