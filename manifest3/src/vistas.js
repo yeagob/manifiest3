@@ -1,6 +1,7 @@
 import {INK,CREAM,RED,GOLD,sans} from './paper.js';
 import {print} from './vestuario.js';
 import {FINA,ojoTapado} from './cabezas.js';
+import {tr} from './idioma.js';
 const esp=l=>[...l,...l.slice().reverse().map(([x,y])=>[-x,y])];
 const MASA={melena:[.22,-.45,.05],larga:[.23,-.45,.2],suelta:[.23,-.45,.2],ondas:[.26,-.47,.1],fleca:[.23,-.45,.17],trenza:[.18,-.45,-.1],pixie:[.185,-.46,-.12],cortina:[.215,-.47,-.05],media:[.2,-.44,-.04],bob:[.22,-.44,-.01],flequillo:[.2,-.45,-.06],corto:[.185,-.45,-.13],lado:[.19,-.47,-.14],rapado:[.17,-.41,-.16],tupe:[.18,-.5,-.14],casquete:[.23,-.46,-.12],coleta:[.18,-.44,-.12],trenzas:[.18,-.45,-.1],coletas:[.19,-.45,-.08],moño:[.18,-.43,-.12],entradas:[.18,-.38,-.12]};
 const FLECO={melena:'centro',larga:'centro',suelta:'centro',ondas:'lado',fleca:'recto',trenza:'lado',pixie:'pico',cortina:'centro',media:'lado',bob:'recto',flequillo:'recto',corto:'lado',lado:'lado',rapado:'fino',tupe:'alto',cresta:'pico',punta:'pico',entradas:'fino',casquete:'recto',rizos:'rizo',afro:'rizo',moño:'centro',coleta:'lado',trenzas:'centro',coletas:'recto'};

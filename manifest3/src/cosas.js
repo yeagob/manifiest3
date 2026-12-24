@@ -5,15 +5,16 @@ import {OBJETOS} from './objetos.js';
 import {LEVELS} from './levels.js';
 import {accion} from './acciones.js';
 import {nombreLocal} from './locales.js';
+import {tr} from './idioma.js';
 export const A_LA_VISTA=14;
 export const MARCADAS=5;
 const EN_PARED=['cartel','pintada'],AYUDA=26,ALTURA=.8;
-const MUEBLES={
+const MUEBLES=tr({
   contenedor:{name:'Contenedor',ops:['fuego','rebuscar','arrastrar',...EN_PARED,'barricada']},obra:{name:'Valla de obra',ops:['fuego','arrastrar',...EN_PARED]},
   puesto:{name:'Puesto del mercado',ops:['fuego']},pales:{name:'Palés',ops:['fuego']},papelera:{name:'Papelera',ops:['fuego']}
-};
+});
 const SITIOS={local:['escaparate','incendio',...EN_PARED],muro:['mural',...EN_PARED],fachada:EN_PARED,calzada:['pintada'],agente:['piedra','flor']};
-const CORTO={fuego:'Quemar',incendio:'Quemar',escaparate:'Romper el cristal',rebuscar:'Rebuscar',arrastrar:'Empujar',cartel:'Pegar un cartel',pintada:'Pintar',mural:'Pintar un mural',barricada:'Barricada',coger:'Coger',piedra:'Tirar',flor:'Dar la flor'};
+const CORTO=tr({fuego:'Quemar',incendio:'Quemar',escaparate:'Romper el cristal',rebuscar:'Rebuscar',arrastrar:'Empujar',cartel:'Pegar un cartel',pintada:'Pintar',mural:'Pintar un mural',barricada:'Barricada',coger:'Coger',piedra:'Tirar',flor:'Dar la flor'});
 const ICONOS={fuego:'mechero',incendio:'mechero',coger:'piedra',cartel:'cartel',mural:'spray',pintada:'spray',escaparate:'palo',piedra:'piedra',flor:'flor',rebuscar:'trasto',arrastrar:'trasto',barricada:'trasto'};
 const ATAQUE=['fuego','incendio','escaparate','rebuscar','arrastrar'];
 const sano=o=>!!MUEBLES[o.k]&&!o.dead&&!(o.fire>0)&&!o.por;
@@ -39,11 +40,11 @@ export function destino(s,q,p=lead(s)){
 }
 const listaDe=q=>q.k==='objeto'?q.o.k==='escombros'?['coger']:MUEBLES[q.o.k]?.ops||[]:q.k==='suelto'?['coger']:SITIOS[q.k]||[];
 function motivo(s,p,q,id){
-  if(p.kid)return '';if(id==='coger')return q.k==='objeto'&&!has(p,'tapado')&&p.activism<70&&!LEVELS[s.level].calma?p.name+' no se atreve':'';
-  if(ATAQUE.includes(id)){if(LEVELS[s.level].calma)return '';if(!puedeAtacar(s,p))return p.name+' no se atreve';}
-  if(id==='escaparate')return q.o.roto?'':'Hace falta algo con qué romperlo';
-  if(id==='incendio')return q.o.quemado||q.o.fuego?'':!q.o.roto?'':'Hace falta un mechero';
-  return id==='fuego'?'Hace falta un mechero':'';
+  if(p.kid)return '';if(id==='coger')return q.k==='objeto'&&!has(p,'tapado')&&p.activism<70&&!LEVELS[s.level].calma?tr('{name} no se atreve',{name:p.name}):'';
+  if(ATAQUE.includes(id)){if(LEVELS[s.level].calma)return '';if(!puedeAtacar(s,p))return tr('{name} no se atreve',{name:p.name});}
+  if(id==='escaparate')return q.o.roto?'':tr('Hace falta algo con qué romperlo');
+  if(id==='incendio')return q.o.quemado||q.o.fuego?'':!q.o.roto?'':tr('Hace falta un mechero');
+  return id==='fuego'?tr('Hace falta un mechero'):'';
 }
 export function evaluar(s,p,q,id){
   if(!p||!able(p)||p.empuja||q.k==='objeto'&&q.o.k!=='escombros'&&!sano(q.o)||q.k==='suelto'&&!(s.suelo||[]).includes(q.o))return {si:false,no:''};
@@ -59,20 +60,20 @@ export const listo=(s,q,id)=>{
   const p=lead(s);if(!p||!able(p))return false;const d=q.k==='agente'&&id==='flor'?{x:q.o.x,y:q.o.y}:destino(s,q,p);
   return Math.hypot(d.x-p.x,d.y-p.y)<(q.k==='agente'?3.5:.9);
 };
-const verbo=(q,id)=>id==='coger'&&q.k==='objeto'?'Coger una piedra':CORTO[id];
+const verbo=(q,id)=>id==='coger'&&q.k==='objeto'?tr('Coger una piedra'):CORTO[id];
 export function opciones(s,q){
   const p=lead(s),o=q.o;
-  if(q.k==='npc')return {name:o.name,sub:o.id==='ferrer'?'Policía':'',ops:o.id==='ferrer'&&s.open?[]:[{a:'ir:'+o.id,name:'Interactuar'}]};
-  if(q.k==='coche')return {name:who(o.who)?.name||'Conductor',sub:'Al volante',ops:[{a:'ir:'+o.id,name:'Interactuar'}]};
+  if(q.k==='npc')return {name:o.name,sub:o.id==='ferrer'?tr('Policía'):'',ops:o.id==='ferrer'&&s.open?[]:[{a:'ir:'+o.id,name:tr('Interactuar')}]};
+  if(q.k==='coche')return {name:who(o.who)?.name||tr('Conductor'),sub:tr('Al volante'),ops:[{a:'ir:'+o.id,name:tr('Interactuar')}]};
   const c=clave(s,q),ops=[],otras=[],no=[],amigas=p?grupo(p).map(i=>get(s,i)).filter(r=>r&&r!==p&&r.role==='mani'&&gap(r,p)<AYUDA):[];
   for(const id of listaDe(q)){
     const e=evaluar(s,p,q,id);if(e.si){ops.push({id,a:'cosa:'+c+'|'+id,name:verbo(q,id)});continue;}
     if(id==='pintada'&&ops.some(w=>w.id==='mural'))continue;
-    const r=amigas.find(r=>evaluar(s,r,q,id).si);if(r)otras.push({id,con:r.id,a:'relevo:'+r.id+'|'+c+'|'+id,name:verbo(q,id)+' con '+r.name});else if(e.no&&!(id==='barricada'&&LEVELS[s.level].calma))no.push(e.no);
+    const r=amigas.find(r=>evaluar(s,r,q,id).si);if(r)otras.push({id,con:r.id,a:'relevo:'+r.id+'|'+c+'|'+id,name:tr('{verbo} con {name}',{verbo:verbo(q,id),name:r.name})});else if(e.no&&!(id==='barricada'&&LEVELS[s.level].calma))no.push(e.no);
   }
-  const name=q.k==='objeto'?o.k==='escombros'?'Escombros':MUEBLES[o.k]?.name||'':q.k==='suelto'?OBJETOS[o.k].name:q.k==='local'?nombreLocal(o):q.k==='muro'?'Muro libre':q.k==='agente'?'Policía':q.k==='calzada'?'El suelo':'Fachada';
+  const name=q.k==='objeto'?o.k==='escombros'?tr('Escombros'):MUEBLES[o.k]?.name||'':q.k==='suelto'?OBJETOS[o.k].name:q.k==='local'?nombreLocal(o):q.k==='muro'?tr('Muro libre'):q.k==='agente'?tr('Policía'):q.k==='calzada'?tr('El suelo'):tr('Fachada');
   const tranquila=q.k==='objeto'&&LEVELS[s.level].calma&&!ops.length&&!otras.length&&!no.length;
-  return {name,sub:tranquila?'Hoy la mani es tranquila: se queda donde está.':no[0]?no[0]+'.':'',ops:[...ops,...otras]};
+  return {name,sub:tranquila?tr('Hoy la mani es tranquila: se queda donde está.'):no[0]?no[0]+'.':'',ops:[...ops,...otras]};
 }
 export function sirve(s,q){
   const p=lead(s);if(!p||!able(p)||!q)return false;const o=q.o;

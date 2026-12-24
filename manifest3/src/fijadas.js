@@ -3,6 +3,7 @@ import {abierto,suelta,guia} from './guia.js';
 import {lead,llegada,able} from './nucleo.js';
 import {leads,following,near} from './sim.js';
 import {ACCIONES,actionsOf} from './acciones.js';
+import {tr} from './idioma.js';
 export const HUECOS=4;
 export const SUGERIDAS=2;
 export const DE_VOZ=GRITOS.filter(g=>g.id!=='consigna').map(g=>g.id);
@@ -17,7 +18,7 @@ export function anotar(l,k){
   const sale=i>=0?i:l.reduce((a,q,j)=>q.n<l[a].n?j:a,0);return l.map((q,j)=>j===sale?nueva:q);
 }
 export function orden(s,k){
-  if(DE_GRUPO.includes(k)){if(!leads(lead(s))||!abierto(s,'gente'))return null;const id=k==='bailad'?k:following(s)?'volved':'venid';return {k,a:'gente:'+id,name:{bailad:'Bailad',volved:'Volved al sitio',venid:'Venid conmigo'}[id]};}
+  if(DE_GRUPO.includes(k)){if(!leads(lead(s))||!abierto(s,'gente'))return null;const id=k==='bailad'?k:following(s)?'volved':'venid';return {k,a:'gente:'+id,name:{bailad:tr('Bailad'),volved:tr('Volved al sitio'),venid:tr('Venid conmigo')}[id]};}
   const g=GRITOS.find(q=>q.id===k);return !g||!abierto(s,'grito:'+k)||k==='vamos'&&(llegada(s)||s.desalojo)?null:{k,a:'grito:'+k,name:g.name,dis:s.voiceT>0};
 }
 export const permitida=(s,p,id)=>id==='foto'&&p.items.includes('movil')&&!p.items.includes('camara')?false:abierto(s,'acciones')||suelta(s,'hacer:'+id)||id==='cantar'&&abierto(s,'consigna');
