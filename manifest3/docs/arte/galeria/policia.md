@@ -22,6 +22,7 @@ Estás en: [Documentación de Manifiest](../../INDICE.md) › [Arte](../INDICE.m
 - [La carga](#la-carga)
 - [Disolver por los lados](#disolver-por-los-lados)
 - [Una detención](#una-detención)
+- [Al mando de la policía](#al-mando-de-la-policía)
 - [Relacionado](#relacionado)
 
 <!-- navegacion:fin -->
@@ -89,6 +90,28 @@ Las calles por las que se puede salir quedan señaladas.
 ![Están deteniendo a Leo y la mani grita que le suelten](../../capturas/policia/detencion.jpg)
 
 El aviso dice a quién detienen y cuánto queda para rodearle.
+
+## Al mando de la policía
+
+![El despliegue, con el plano y los cinco equipos](../../capturas/policia/turno-despliegue.jpg)
+
+![Dos equipos en línea ante la pancarta, con la orden de disolver](../../capturas/policia/turno-orden-de-disolver.jpg)
+
+![Las calles por las que se deja salir a la gente](../../capturas/policia/turno-salidas.jpg)
+
+![Los seis agentes de un equipo, con su vida y sus barras](../../capturas/policia/turno-agentes.jpg)
+
+![La reserva empuja hacia las salidas](../../capturas/policia/turno-dispersion.jpg)
+
+![La portada](../../capturas/policia/turno-portada.jpg)
+
+![La vuelta al cuartel](../../capturas/policia/turno-vuelta.jpg)
+
+![En vertical](../../capturas/policia/turno-vertical.jpg)
+
+![En horizontal](../../capturas/policia/turno-horizontal.jpg)
+
+Cómo se juega está en [Al mando de la policía](../../policia/al-mando.md).
 
 ## Relacionado
 

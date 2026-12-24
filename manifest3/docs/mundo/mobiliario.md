@@ -49,7 +49,7 @@ Pintar y pegar carteles no tiene estas condiciones: basta con llevar el espray o
 | Qué sale | Para qué sirve |
 |---|---|
 | Palo | Romper un escaparate. Aguanta pocos golpes |
-| Botellas y latas | Lanzarlas, como las piedras, con menos tensión |
+| Botellas y latas | [Lanzarlas apuntando](../interfaz/cosas-de-la-calle.md#lanzar-apuntando), como las piedras, con menos tensión |
 | Mechero | Quemar lo que arde |
 
 Si lo que toca no cabe, sale otra cosa. Si no cabe nada, el botón lo dice. El palo no se usa contra nadie, por el [límite que tiene el juego](../policia/tactica.md#límites).

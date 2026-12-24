@@ -30,7 +30,9 @@ Se puede jugar una progresión corta de cinco misiones y, aparte, las demás de 
 | La última vez. Cuatro gatos | En el juego |
 | Días entre las dos, con la [asamblea](asambleas.md) | En el juego |
 | Prólogo. La víspera | En el juego |
+| [La noche en la sala](asambleas.md#de-la-víspera-a-papel-y-cola) | En el juego |
 | 1. El primer día | En el juego, repartido en misiones de grupo |
+| [Una semana después](asambleas.md#una-semana-después) | En el juego |
 | 2. El mercado no se vende | Propuesta |
 | 3. Quién lo cuenta | Propuesta |
 | 4. La noche de los papeles | Propuesta |

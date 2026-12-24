@@ -17,5 +17,6 @@ export const EN={
   'Volver con los demás':'Back to the others',
   'Siguiente: {mision}':'Next: {mision}',
   'Repetir':'Play again',
-  'Portada':'Title screen'
+  'Portada':'Title screen',
+  'La vuelta al cuartel':'Back at the station'
 };

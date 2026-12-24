@@ -1,4 +1,4 @@
-import {ASAMBLEAS,decisiones,suma} from './asambleas.js';
+import {ASAMBLEAS,FINALES,decisiones,suma} from './asambleas.js';
 import {conversacion,empezar,vista,responder} from './dialogo.js';
 import {bocadillo} from './ficha-dialogo.js';
 import {crearEscenario} from './escenario.js';
@@ -6,14 +6,14 @@ import {boton,esc} from './ficha.js';
 const REACCION={100:'contenta',75:'contenta',50:'',25:'asustada'};
 const hoja=e=>'<div class="as-hoja" aria-hidden="true"><i></i><small>'+e.dia+'</small><b>'+e.numero+'</b><span>'+e.hora+'</span></div>';
 export function abrirAsamblea({id,indice=0,refuerzo=0,base=0,calma=()=>false,guardar=()=>{},sonar=()=>{},alSalir}){
-  const escenas=ASAMBLEAS[id].escenas,raiz=document.createElement('section');let i=-1,d=null,tomadas=0,sello='',estado={},viva=true,ultimo=-1;
+  const escenas=(ASAMBLEAS[id]||FINALES[id]).escenas,raiz=document.createElement('section');let i=-1,d=null,tomadas=0,sello='',estado={},viva=true,ultimo=-1;
   raiz.id='asamblea';raiz.setAttribute('role','dialog');raiz.setAttribute('aria-modal','true');raiz.setAttribute('aria-label','Entre una mani y la siguiente');
   raiz.innerHTML='<canvas aria-hidden="true"></canvas><div class="as-dia"></div><button class="as-saltar" data-b="saltar">Saltar</button><div class="as-panel papel" aria-live="polite" tabindex="-1"></div>';document.body.append(raiz);
   const $=q=>raiz.querySelector(q),lienzo=$('canvas'),panel=$('.as-panel'),escenario=crearEscenario(lienzo);
-  const charla=escenas.findIndex(e=>e.charla),faltan=()=>i>charla?0:decisiones(id)-tomadas;
+  const charla=escenas.findIndex(e=>e.charla),faltan=()=>i>charla||charla<0?0:decisiones(id)-tomadas;
   const ultima=()=>i===escenas.length-1;
   function pintar(){
-    const e=escenas[i],v=d&&vista(d),ops=v&&v.opciones.length>1?v.opciones:[ultima()?'Salir a la calle':'Seguir'];
+    const e=escenas[i],v=d&&vista(d),ops=v&&v.opciones.length>1?v.opciones:[e.boton||(ultima()?'Salir a la calle':'Seguir')];
     panel.innerHTML=(v?bocadillo({...v,gesto:estado.tono,oficio:'',yo:v.yo==='Seguir'?'':v.yo}):'<p class="as-solo"><span>'+e.dia+' '+e.numero+'. '+e.hora+'. </span>'+esc(e.texto.replace('{n}',base+refuerzo))+'</p>')+sello+'<div class="choices row">'+ops.map((q,j)=>boton('ans:'+j,esc(q))).join('').replaceAll('data-a=','data-b=')+'</div>';
     panel.scrollTop=0;panel.focus({preventScroll:true});ultimo=-1;
   }
@@ -32,7 +32,7 @@ export function abrirAsamblea({id,indice=0,refuerzo=0,base=0,calma=()=>false,gua
     dia.innerHTML=hoja(e);if(vieja)arranca(vieja);
     guardar(i,refuerzo);sonar('paper');pintar();
   }
-  function salir(){if(!viva)return;viva=false;document.removeEventListener('keydown',tecla,true);raiz.remove();alSalir(refuerzo+faltan()*suma(id,50));}
+  function salir(){if(!viva)return;viva=false;document.removeEventListener('keydown',tecla,true);raiz.remove();alSalir(ASAMBLEAS[id]?refuerzo+faltan()*suma(id,50):0);}
   function hacer(b){
     if(b==='saltar')return salir();
     if(d&&responder(d,+b.split(':')[1])?.sigue){const h=$('.as-hoja:not(.rota)');if(h)arranca(h);escuchar();pintar();}

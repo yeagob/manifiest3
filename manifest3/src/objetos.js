@@ -1,5 +1,6 @@
+import {tr} from './idioma.js';
 const O=(id,name,kind,text,uses=0)=>({id,name,kind,text,uses});
-export const OBJETOS=Object.fromEntries([
+export const OBJETOS=tr(Object.fromEntries([
   O('dni','DNI','personal','Quien lo lleva puede identificarse y marcharse. Quien no, pasa la noche en comisaría.'),
   O('movil','Móvil','personal','Para llamar, hacer fotos y emitir. Toda persona adulta lleva el suyo y nadie lo presta.'),
   O('camara','Cámara','personal','La de Lidia. Tiene una correa de bodas.'),
@@ -23,7 +24,7 @@ export const OBJETOS=Object.fromEntries([
   O('palo','Palo','reparto','Una pata de silla que alguien tiró anoche. Aguanta pocos golpes.',3),
   O('trasto','Botellas y latas','reparto','Salen de los contenedores. Hacen más ruido que daño.',2),
   O('botiquin','Botiquín','reparto','Vendas, suero y agua. Atiende sin tener que cargar con nadie.',4)
-].map(o=>[o.id,o]));
+].map(o=>[o.id,o])));
 export const compartible=k=>OBJETOS[k].kind==='reparto';
 export const PELIGROSOS=['mechero','liquido','piedra','spray','palo','trasto'];
 const FUEGO=['mechero','liquido','piedra'];
@@ -59,7 +60,7 @@ export function equipar(tipo,grupo,persona,r){
   if(k)l.push(k);if(!kid)l.push('movil');if(!kid&&dni<d.dni)l.unshift('dni');
   return [...new Set(l)].filter(q=>OBJETOS[q]&&!d.nunca.includes(q)&&!(kid&&PELIGROSOS.includes(q)));
 }
-const CALLES=['Calle de la Tinta','Plaza Vieja','Calle del Molino','Pasaje de las Llaves','Calle Mayor','Calle del Horno','Cuesta de la Sal'],LETRAS='TRWAGMYFPDXBNJZSQVHLCKE';
+const CALLES=tr(['Calle de la Tinta','Plaza Vieja','Calle del Molino','Pasaje de las Llaves','Calle Mayor','Calle del Horno','Cuesta de la Sal']),LETRAS='TRWAGMYFPDXBNJZSQVHLCKE';
 export function dni(id,c){
   let h=17;for(const q of id)h=(h*31+q.charCodeAt(0))>>>0;const n=10000000+h%89999999,y=2026-c.age;
   return {num:'ST-'+String(n).slice(0,8)+'-'+LETRAS[n%23],dir:CALLES[h%7]+', '+(1+h%60)+', '+(1+h%6)+'.º',nace:(1+h%28)+' · '+(1+(h>>>5)%12)+' · '+y,cad:(1+(h>>>3)%28)+' · '+(1+(h>>>8)%12)+' · '+(2027+h%8)};

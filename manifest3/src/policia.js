@@ -38,7 +38,7 @@ export function witness(s,p,r,grave=''){
   const c=s.cops.find(c=>!c.calm&&!c.cool&&c.base!=='linea'&&gap(c,p)<r);
   if(!c||rnd(s)<.25)return false;
   p.visto=VISTO;s.excusa=s.time;
-  log(s,'Un agente ha visto lo que ha hecho '+p.name+'. Que no se quede sin gente alrededor.','bad');return true;
+  log(s,tr('Un agente ha visto lo que ha hecho {name}. Que no se quede sin gente alrededor.',{name:p.name}),'bad');return true;
 }
 export const arropada=(s,p)=>{let n=0;for(const q of s.people)if(q!==p&&Math.abs(q.x-p.x)<JUNTO&&able(q)&&!q.kid&&gap(q,p)<JUNTO&&++n>=ARROPA)return true;return false;};
 function vigilar(s,dt){
@@ -46,12 +46,12 @@ function vigilar(s,dt){
   for(const p of s.people){
     if(!(p.visto>0))continue;p.visto=Math.max(0,p.visto-dt);
     if(!toca||n>=PERSIGUEN||p.role!=='mani'||p.held||p.hurt||s.cops.some(c=>c.target===p.id)||arropada(s,p)||camaraEn(s,p.x))continue;
-    if(chase(s,p)){n++;log(s,'Un agente va a por '+p.name+', que se ha quedado sin gente alrededor.','bad');}
+    if(chase(s,p)){n++;log(s,tr('Un agente va a por {name}, que se ha quedado sin gente alrededor.',{name:p.name}),'bad');}
   }
 }
 function detener(s,p,c){
   p.held={by:c.id,t:0};p.act=null;p.pose='';p.huye=0;c.mode='persigue';c.target=p.id;c.t=0;suena(s,'abucheo',p.x);
-  log(s,'¡Están deteniendo a '+p.name+'! Rodeadle entre tres.','bad');
+  log(s,tr('¡Están deteniendo a {name}! Rodeadle entre tres.',{name:p.name}),'bad');
   const l=s.people.filter(q=>q!==p&&able(q)&&gap(q,p)<9).sort((a,b)=>gap(a,p)-gap(b,p));for(const q of l.filter((q,i)=>i%2===0).slice(0,3))say(s,q,pick(s,VOZ.abucheo),2.8);
 }
 function abuchear(s){
@@ -61,21 +61,21 @@ function abuchear(s){
     if(si&&b.chant!==ABUCHEO){b.antes={chant:b.chant,ct:b.ct,heard:b.heard||0};b.chant=ABUCHEO;b.ct=99;b.heard=0;}
     else if(!si&&b.antes){if(b.chant===ABUCHEO){b.chant=b.antes.chant;b.ct=b.antes.ct;b.heard=b.antes.heard;}b.antes=null;}
   }
-  if(l.length&&s.tick%75===0)suena(s,'abucheo',l[0].x,l[0].held.t>4?'¡Fuera!':'');
+  if(l.length&&s.tick%75===0)suena(s,'abucheo',l[0].x,l[0].held.t>4?tr('¡Fuera!'):'');
 }
 export function rescue(s,p,by,force){
   const crew=s.people.filter(q=>q!==p&&able(q)&&gap(q,p)<4.5).length;
-  if(!force&&crew<3){log(s,'Hacen falta tres personas para rodear a '+p.name+'.','bad');return false;}
+  if(!force&&crew<3){log(s,tr('Hacen falta tres personas para rodear a {name}.',{name:p.name}),'bad');return false;}
   const h=s.cops.find(c=>c.id===p.held.by);p.held=null;p.visto=0;if(h){h.mode=h.base;h.target=null;h.cool=9;}
   s.stats.rescued++;bump(s,'tension',force?14:4);bump(s,'ambient',5);if(force)by.fichado=true;
-  log(s,force?'A empujones, soltáis a '+p.name+'.':'Rodeáis a '+p.name+'. El agente lo deja.','join');return true;
+  log(s,force?tr('A empujones, soltáis a {name}.',{name:p.name}):tr('Rodeáis a {name}. El agente lo deja.',{name:p.name}),'join');return true;
 }
 export function openLine(s,how){
   if(s.open)return;s.open=true;s.flags.opened=how;
   s.cops.filter(c=>c.base==='linea').forEach((c,i)=>{c.base=c.mode='reserva';c.hy=6-(i%3)*.45;c.hx=Math.min(LEN(s)+7,LEVELS[s.level].plaza.to+2+Math.floor(i/3)*.9);c.calm=how!=='fuerza';});
   for(const b of s.blocks)if(b.st==='sienta')b.st='anda';
   s.pace=1;const f=s.npcs.find(n=>n.id==='ferrer');if(f){f.tx=f.x+2;f.ty=.6;}
-  log(s,how==='fuerza'?'El cordón se rompe a empujones.':how==='sentada'?'Nadie se mueve. El cordón se abre.':'La fila se abre en silencio.','goal');
+  log(s,how==='fuerza'?tr('El cordón se rompe a empujones.'):how==='sentada'?tr('Nadie se mueve. El cordón se abre.'):tr('La fila se abre en silencio.'),'goal');
 }
 const adonde=(q,c)=>q.x-q.dir*c.fondo*.95;
 function formar(s,q,n,mode,ala=0){
@@ -142,14 +142,14 @@ function golpear(s,c,dt,near){
   if(q.presas<q.max&&b.id!==s.ctrl&&q.t>FORMA+3&&(sit?!!s.desalojo:b.visto>0||b.doubt>0&&rnd(s)<.5||rnd(s)<.06)){q.presas++;detener(s,b,c);return;}
   if(sit)return;
   c.golpe=.6;if(dispersar(s,b,a.dir))return;
-  if(b.id!==s.ctrl&&!(b.doubt>0)){b.huye=2.2;b.hacia=a.dir;b.act=null;b.pose='';}
+  if(b.id!==s.ctrl&&!(b.doubt>0)){b.huye=2.2;b.huyeA=a.dir;b.act=null;b.pose='';}
   if(c.cool)return;c.cool=s.desalojo?6:3.6;suena(s,'impacto',c.x);
   if(b.jump||rnd(s)<(s.desalojo?b.doubt>0?0:ENTEREZA:q.k==='disolver'?.75:.42))b.fear=clamp(b.fear+16,0,100);else wound(s,b);
 }
 export function wound(s,p){
   if(p.hurt||p.kid||p.role!=='mani')return;
   p.hurt=true;p.huye=0;p.pose='';p.act=null;p.raised=false;p.held=null;p.jump=0;p.ord='solo';p.tx=null;s.stats.hurt.push(p.id);suena(s,'caida',p.x);
-  bump(s,'media',3*(s.live?2:1));bump(s,'ambient',-3);log(s,p.name+' ha caído.','bad');
+  bump(s,'media',3*(s.live?2:1));bump(s,'ambient',-3);log(s,tr('{name} ha caído.',{name:p.name}),'bad');
 }
 export function copsStep(s,dt,near){
   mandoStep(s,dt);cargaStep(s,dt,near);vigilar(s,dt);
@@ -173,9 +173,9 @@ export function copsStep(s,dt,near){
       const p=get(s,c.target);c.t+=dt;const suelta=t=>{c.mode=c.base;c.target=null;c.cool=8;if(t)log(s,t,'');};
       if(!p||p.role!=='mani'||p.hurt)suelta('');
       else if(p.held){if(p.held.by!==c.id){c.mode=c.base;c.target=null;}else walkTo(c,p.x+.6,p.y,3,dt);}
-      else if(c.t>14||gap(c,p)>18)suelta('El agente pierde de vista a '+p.name+'.');
-      else if(!s.charge&&s.tick%5===0&&camaraEn(s,p.x))suelta('Hay una cámara delante. El agente se lo piensa y deja a '+p.name+'.');
-      else if(!s.charge&&s.tick%5===0&&arropada(s,p))suelta(p.name+' se mete entre la gente y el agente se da la vuelta.');
+      else if(c.t>14||gap(c,p)>18)suelta(tr('El agente pierde de vista a {name}.',{name:p.name}));
+      else if(!s.charge&&s.tick%5===0&&camaraEn(s,p.x))suelta(tr('Hay una cámara delante. El agente se lo piensa y deja a {name}.',{name:p.name}));
+      else if(!s.charge&&s.tick%5===0&&arropada(s,p))suelta(tr('{name} se mete entre la gente y el agente se da la vuelta.',{name:p.name}));
       else {walkTo(c,p.x,p.y,3.6,dt);if(gap(c,p)<.9)detener(s,p,c);}
     } else if(c.mode==='carga'){
       if(!s.charge){c.mode=c.base;continue;}
@@ -187,15 +187,15 @@ export function copsStep(s,dt,near){
   for(const p of s.people)if(p.held){
     const c=s.cops.find(c=>c.id===p.held.by);if(!c||c.target!==p.id){p.held=null;continue;}
     const camara=!s.charge&&camaraEn(s,p.x);p.held.t+=dt*(camara?.5:1);
-    if(p.held.t>5&&!s.charge&&holds(p,'dni')&&!p.fichado&&(camara||s.tension<45)){p.held=null;p.visto=0;p.fichado=true;c.mode=c.base;c.target=null;c.cool=14;log(s,(camara?'Con '+camara.name+' grabando, solo identifican a '+p.name+' y le dejan seguir.':'Identifican a '+p.name+' con su DNI y le dejan seguir.')+' La próxima vez no será igual.','bad');continue;}
-    if(p.held.t>LLEVAR){for(const k of [...p.items])soltar(s,k,p);p.role='arrested';p.held=null;s.out[p.id]='arrested';s.stats.arrested.push(p.id);c.mode=c.base;c.target=null;c.cool=14;bump(s,'media',5*(s.live?2:1));bump(s,'tension',-6);const b=block(s,p.b);if(b)b.n--;log(s,'Han detenido a '+p.name+'.','bad');}
+    if(p.held.t>5&&!s.charge&&holds(p,'dni')&&!p.fichado&&(camara||s.tension<45)){p.held=null;p.visto=0;p.fichado=true;c.mode=c.base;c.target=null;c.cool=14;log(s,camara?tr('Con {name} grabando, solo identifican a {name2} y le dejan seguir. La próxima vez no será igual.',{name:camara.name,name2:p.name}):tr('Identifican a {name} con su DNI y le dejan seguir. La próxima vez no será igual.',{name:p.name}),'bad');continue;}
+    if(p.held.t>LLEVAR){for(const k of [...p.items])soltar(s,k,p);p.role='arrested';p.held=null;s.out[p.id]='arrested';s.stats.arrested.push(p.id);c.mode=c.base;c.target=null;c.cool=14;bump(s,'media',5*(s.live?2:1));bump(s,'tension',-6);const b=block(s,p.b);if(b)b.n--;log(s,tr('Han detenido a {name}.',{name:p.name}),'bad');}
   }
   abuchear(s);
 }
 export function cutStep(s,dt){
   if(s.cut){
     const c=s.cut,b=block(s,c.b);c.t+=dt;if(b.st==='anda')b.st='para';
-    if(c.hold<=0||c.t>45){s.cut=null;s.cutCool=40;for(const q of s.blocks)if(q.st==='para'&&q.kind!=='cabeza')q.st='anda';log(s,c.hold<=0?'La mani vuelve a ser una sola.':'La policía abre el paso. Habéis perdido tiempo.','goal');}
+    if(c.hold<=0||c.t>45){s.cut=null;s.cutCool=40;for(const q of s.blocks)if(q.st==='para'&&q.kind!=='cabeza')q.st='anda';log(s,c.hold<=0?tr('La mani vuelve a ser una sola.'):tr('La policía abre el paso. Habéis perdido tiempo.'),'goal');}
     return;
   }
   s.cutCool=Math.max(0,s.cutCool-dt);if(s.cutCool||s.guard||s.tension<16||s.charge||!(s.time-s.excusa<EXCUSA))return;
@@ -205,7 +205,7 @@ export function cutStep(s,dt){
   if(hit&&s.gapT>6&&!camaraEn(s,hit[1])){
     s.gapT=0;s.cut={b:hit[0].id,x:hit[1],hold:14,t:0};bump(s,'tension',8);
     s.cops.filter(c=>c.base!=='linea'&&c.mode===c.base).sort((a,b)=>Math.abs(a.x-hit[1])-Math.abs(b.x-hit[1])).slice(0,14).forEach((c,k)=>{c.mode='corte';c.k=k;});
-    log(s,'La policía aprovecha el hueco y corta la mani en dos. Grita «¡Vamos!» desde el bloque de atrás.','bad');
+    log(s,tr('La policía aprovecha el hueco y corta la mani en dos. Grita «¡Vamos!» desde el bloque de atrás.'),'bad');
   }
 }
 

@@ -4,13 +4,14 @@ import {cosasCerca,lugar} from './cosas.js';
 import {iconosDe} from './estados.js';
 import {guia} from './guia.js';
 import {clamp,get,lead} from './nucleo.js';
+import {tr} from './idioma.js';
 const ENTRA=.26,SALE=.3,VUELO=1.25,GIRO=2.2,FRENTE=-Math.PI/2;
 const vuelta=a=>Math.atan2(Math.sin(a),Math.cos(a)),suave=n=>n*n*(3-2*n);
 const ALCANCE=9,COSAS=6;
 const entorno=s=>{const a=lead(s),l=alrededor(s);const n=l.findIndex(q=>!q.mio&&!q.urge),i=n<0?l.length:n;return !a||a.held||a.hurt||a.act?l:[...l.slice(0,i),...cosasCerca(s,ALCANCE,COSAS).map(w=>{const q=lugar(s,w.q);return {id:w.clave,cosa:w.q,en:q,nombre:w.name,sitio:'A '+Math.max(1,Math.round(w.d))+' m',icono:w.icono,ops:w.ops,sub:w.sub,d:w.d,ang:Math.atan2(q.y-a.y,q.x-a.x)};}),...l.slice(i)];};
 export function crearOjos({escena,hacer,v,ocupado=()=>false,sonar=()=>{}}){
   const e=document.createElement('div');e.id='ojos';e.hidden=true;
-  e.innerHTML='<div class="oj-nombres" aria-hidden="true"></div><button class="oj-salir" data-a="ojos:sal">Volver a la calle<kbd>Esc</kbd></button><div class="oj-bajo"><div class="oj-lleva papel"></div><section class="oj-pie papel" aria-label="Qué hay a tu alrededor"><div class="oj-carta" aria-live="polite"></div><div class="oj-caras"></div></section></div>';
+  e.innerHTML='<div class="oj-nombres" aria-hidden="true"></div><button class="oj-salir" data-a="ojos:sal">'+tr('Volver a la calle')+'<kbd>'+tr('Esc')+'</kbd></button><div class="oj-bajo"><div class="oj-lleva papel"></div><section class="oj-pie papel" aria-label="'+tr('Qué hay a tu alrededor')+'"><div class="oj-carta" aria-live="polite"></div><div class="oj-caras"></div></section></div>';
   document.body.append(e);
   const $=q=>e.querySelector(q),carta=$('.oj-carta'),caras=$('.oj-caras'),nombres=$('.oj-nombres'),mochila=$('.oj-lleva'),r={ang:FRENTE,alto:-.07,meta:null},teclas=new Set(),letreros=new Map();
   let s=null,fase='',t=0,lista=[],elige='',dedo=null,replica=null,sigo=true,yo='',vuelo=null,llevo='',apuntado='',repaso=0;
@@ -24,14 +25,14 @@ export function crearOjos({escena,hacer,v,ocupado=()=>false,sonar=()=>{}}){
     v.giro={id:s.ctrl,ang:r.ang,alto:r.alto,campo,selfie:false,ojos:true,miran:!habla,elige:apuntado||(habla?'':elige),mios:new Set(habla?[s.charla.id]:lista.filter(q=>q.mio).map(q=>q.id)),foco:new Set(habla?[s.charla.id,...apuntado?[apuntado]:[]]:lista.map(q=>q.id)),puntos:habla?[]:lista.filter(q=>['local','muro'].includes(q.cosa?.k)).map(q=>({id:q.id,x:q.en.x,y:q.en.y}))};
   }
   function pintaLleva(){
-    const p=get(s,yo),h=!p?'':'<span class="oj-soy">'+foto(p.id)+'<b><i>Manejas a</i>'+esc(p.name)+'</b></span><div class="lleva" aria-label="Lo que lleva">'+llevaHtml(s,p)+'</div>';
+    const p=get(s,yo),h=!p?'':'<span class="oj-soy">'+foto(p.id)+'<b><i>'+tr('Manejas a')+'</i>'+esc(p.name)+'</b></span><div class="lleva" aria-label="'+tr('Lo que lleva')+'">'+llevaHtml(s,p)+'</div>';
     if(h!==llevo){llevo=h;mochila.innerHTML=h;}
   }
   function pintaPie(){
     const q=de(elige),p=q?.p,g=guia(s)?.quien;
-    carta.innerHTML=!lista.length?'<div class="oj-quien"><b>No tienes nada ni a nadie cerca</b></div>':!q?'<div class="oj-quien"><b>¿Qué quieres hacer?</b><small>Elige a alguien o algo.</small></div>':q.cosa?'<div class="oj-quien"><b>'+esc(q.nombre)+'</b><small>'+esc(q.sitio)+'</small>'+(q.sub?'<q>'+esc(q.sub)+'</q>':'')+'</div><div class="oj-botones">'+q.ops.map((o,i)=>'<button class="'+(i?'':'main')+'" data-a="'+o.a+'">'+esc(o.name)+(i?'':'<kbd>E</kbd>')+'</button>').join('')+'</div>':
-      '<div class="oj-quien"><b>'+esc(q.nombre)+'</b><small>'+(q.mio?'<i>De tu grupo</i>':esc(q.sitio.charAt(0).toUpperCase()+q.sitio.slice(1)))+(p?' · '+esc(estado(s,p)):'')+'</small>'+(p?iconosDe(s,p):'')+(q.motivo||replica?.id===q.id?'<q>'+esc(q.motivo||replica.text)+'</q>':'')+'</div>'+
-      '<div class="oj-botones">'+(q.verbo?'<button class="main'+(g===q.id?' senalado':'')+'" data-a="ojos:habla:'+q.id+'">'+q.verbo+'<kbd>E</kbd></button>':'')+(q.llevar?'<button data-a="llevar:'+q.id+'">Manejar</button>':'')+(q.dni?'<button data-a="ficha:'+q.id+'">DNI</button>':'')+'</div>';
+    carta.innerHTML=!lista.length?'<div class="oj-quien"><b>'+tr('No tienes nada ni a nadie cerca')+'</b></div>':!q?'<div class="oj-quien"><b>'+tr('¿Qué quieres hacer?')+'</b><small>'+tr('Elige a alguien o algo.')+'</small></div>':q.cosa?'<div class="oj-quien"><b>'+esc(q.nombre)+'</b><small>'+esc(q.sitio)+'</small>'+(q.sub?'<q>'+esc(q.sub)+'</q>':'')+'</div><div class="oj-botones">'+q.ops.map((o,i)=>'<button class="'+(i?'':'main')+'" data-a="'+o.a+'">'+esc(o.name)+(i?'':'<kbd>E</kbd>')+'</button>').join('')+'</div>':
+      '<div class="oj-quien"><b>'+esc(q.nombre)+'</b><small>'+(q.mio?'<i>'+tr('De tu grupo')+'</i>':esc(q.sitio.charAt(0).toUpperCase()+q.sitio.slice(1)))+(p?' · '+esc(estado(s,p)):'')+'</small>'+(p?iconosDe(s,p):'')+(q.motivo||replica?.id===q.id?'<q>'+esc(q.motivo||replica.text)+'</q>':'')+'</div>'+
+      '<div class="oj-botones">'+(q.verbo?'<button class="main'+(g===q.id?' senalado':'')+'" data-a="ojos:habla:'+q.id+'">'+q.verbo+'<kbd>E</kbd></button>':'')+(q.llevar?'<button data-a="llevar:'+q.id+'">'+tr('Manejar')+'</button>':'')+(q.dni?'<button data-a="ficha:'+q.id+'">'+tr('DNI')+'</button>':'')+'</div>';
     caras.innerHTML=lista.map(w=>'<button data-a="ojos:mira:'+w.id+'" class="'+(w.cosa?'cosa ':'')+(w.mio?'mio ':'')+(w.id===elige?'on ':'')+(w.urge?'urge ':'')+(g===w.id&&w.id!==elige?'senalado':'')+'" aria-pressed="'+(w.id===elige)+'">'+(w.cosa?icono(w.icono):foto(w.cara))+'<span>'+esc(w.nombre)+'</span></button>').join('');
     caras.querySelector('.on')?.scrollIntoView({block:'nearest',inline:'center'});
   }
@@ -49,11 +50,11 @@ export function crearOjos({escena,hacer,v,ocupado=()=>false,sonar=()=>{}}){
   }
   function habla(id=elige){const q=de(id);if(fase==='mira'&&q?.cosa){carta.querySelector('.oj-botones button')?.click();return true;}if(fase!=='mira'||!q?.verbo)return false;sonar('talk');const vale=hacer(q.k==='dario'?'hablar':'conversar',id);
     if(s.charla){conversa();return true;}if(vale||s.ev||s.talk){cierra();return true;}
-    const dicho=s.speech.filter(b=>b.id===id).at(-1);replica={id,text:dicho?.text||'Ahora no puede hablar.'};pintaPie();return false;
+    const dicho=s.speech.filter(b=>b.id===id).at(-1);replica={id,text:dicho?.text||tr('Ahora no puede hablar.')};pintaPie();return false;
   }
   function salta(id){
     const a=get(s,yo),b=get(s,id);if(fase!=='mira'||!a||!b)return false;
-    if(!hacer('controlar',id)){const d=s.speech.filter(b=>b.id===id).at(-1);replica={id,text:d?.text||'Ahora no puede.'};pintaPie();return false;}
+    if(!hacer('controlar',id)){const d=s.speech.filter(b=>b.id===id).at(-1);replica={id,text:d?.text||tr('Ahora no puede.')};pintaPie();return false;}
     yo=id;replica=null;teclas.clear();dedo=null;r.meta=null;for(const q of letreros.values())q.remove();letreros.clear();const antes=lista;lista=entorno(s);sonar('paper');
     const vuelta180=Math.atan2(a.y-b.y,a.x-b.x);elige=de(a.id)?a.id:lista[0]?.id||'';llevo='';pintaLleva();pintaPie();
     if(v.calma){r.ang=vuelta180;r.alto=libre();pon();return true;}
