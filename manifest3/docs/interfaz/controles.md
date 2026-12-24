@@ -30,8 +30,8 @@ Se selecciona y se maneja a una sola persona. Todo lo que hace el ratón se pued
 |---|---|---|
 | Caminar | Tocar el suelo | Clic en el suelo |
 | Correr | Tocar dos veces el suelo | Doble clic |
-| Ver quién es alguien | Tocarle | Pasar por encima, o clic para tener sus botones |
-| Manejar a alguien de tu grupo | Tocarle dos veces, o «Manejar a…» | Doble clic, o «Manejar a…» |
+| Ver quién es alguien | Tocarle: sale abajo | Pasar por encima, o clic para que salga abajo |
+| Manejar a alguien de tu grupo | Tocar su cara en la tarjeta, o a esa persona dos veces | Igual, con clic |
 | Interactuar con alguien | Tocarle y elegir «Interactuar» | Clic y «Interactuar» |
 | Hacer algo con una [cosa de la calle](cosas-de-la-calle.md) | Tocarla, o tocar su marca, y elegir | Igual, con clic |
 | [Usar](cosas-de-la-calle.md#usar-lo-que-se-lleva) lo que se lleva | Tocar el objeto en la tarjeta y, si hace falta, elegir dónde | Igual, con clic |

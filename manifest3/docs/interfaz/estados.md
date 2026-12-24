@@ -20,7 +20,7 @@ Estás en: [Documentación de Manifiest](../INDICE.md) › [Interfaz](INDICE.md)
 
 <!-- navegacion:fin -->
 
-Al seleccionar a alguien, unos iconos pequeños dicen qué está haciendo: cantar, levantar la pancarta, bailar, pintar, dudar. Salen junto al nombre en su etiqueta y, para quien se maneja, en la tarjeta de abajo.
+Al seleccionar a alguien, unos iconos pequeños dicen qué está haciendo: cantar, levantar la pancarta, bailar, pintar, dudar. Salen junto al nombre, sobre su cabeza y en el panel de abajo, y, para quien se maneja, en la tarjeta de abajo.
 
 ## Cómo se eligen
 
