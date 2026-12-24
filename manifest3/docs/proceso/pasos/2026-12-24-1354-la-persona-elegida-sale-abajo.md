@@ -38,12 +38,12 @@ Los botones que salían sobre la cabeza pasan abajo, junto a la tarjeta. En móv
 
 <!-- imagenes:inicio -->
 
-4 imágenes, por orden.
+5 imágenes, por orden.
 
 | | | |
 |---|---|---|
 | [![interfaz-persona-elegida](../imagenes/2026-12-24-1354-la-persona-elegida-sale-abajo/interfaz-persona-elegida.jpg)](../imagenes/2026-12-24-1354-la-persona-elegida-sale-abajo/interfaz-persona-elegida.jpg)<br>interfaz-persona-elegida, 13:54 | [![interfaz-persona-elegida-ver](../imagenes/2026-12-24-1354-la-persona-elegida-sale-abajo/interfaz-persona-elegida-ver.jpg)](../imagenes/2026-12-24-1354-la-persona-elegida-sale-abajo/interfaz-persona-elegida-ver.jpg)<br>interfaz-persona-elegida-ver, 13:54 | [![movil-persona-elegida](../imagenes/2026-12-24-1354-la-persona-elegida-sale-abajo/movil-persona-elegida.jpg)](../imagenes/2026-12-24-1354-la-persona-elegida-sale-abajo/movil-persona-elegida.jpg)<br>movil-persona-elegida, 13:54 |
-| [![movil-persona-elegida-horizontal](../imagenes/2026-12-24-1354-la-persona-elegida-sale-abajo/movil-persona-elegida-horizontal.jpg)](../imagenes/2026-12-24-1354-la-persona-elegida-sale-abajo/movil-persona-elegida-horizontal.jpg)<br>movil-persona-elegida-horizontal, 13:54 |  |  |
+| [![movil-persona-elegida-horizontal](../imagenes/2026-12-24-1354-la-persona-elegida-sale-abajo/movil-persona-elegida-horizontal.jpg)](../imagenes/2026-12-24-1354-la-persona-elegida-sale-abajo/movil-persona-elegida-horizontal.jpg)<br>movil-persona-elegida-horizontal, 13:54 | [![progresion-llevar](../imagenes/2026-12-24-1354-la-persona-elegida-sale-abajo/progresion-llevar.jpg)](../imagenes/2026-12-24-1354-la-persona-elegida-sale-abajo/progresion-llevar.jpg)<br>progresion-llevar, 14:03 |  |
 
 <!-- imagenes:fin -->
 
