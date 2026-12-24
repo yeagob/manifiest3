@@ -191,8 +191,7 @@ Santiago jugó la primera mani y probó el editor. En la mani encontró problema
 | La foto del periódico es una captura de un momento real de la partida | [Historia](../historia/INDICE.md) |
 | Al sacar una cámara se para el tiempo y se mira alrededor en 360 grados, con la gente mirando a quien hace la foto | [Fotografiar](../acciones/fotografiar.md) |
 | Cualquier persona adulta hace fotos con su móvil, desde su punto de vista | [Fotografiar](../acciones/fotografiar.md) |
-| Hay una sola red social inventada para compartir fotos y textos, que avisa de lo que comparten los compañeros, y una pestaña de noticias que solo se leen. Cambiado el 24 de diciembre de 2026: antes eran tres redes | [Comunicar en redes](../acciones/comunicar-en-redes.md) |
-| El móvil se cierra con «Cerrar», no con «Guardar», que parece guardar la partida | [Teléfono](../interfaz/telefono.md) |
+| Hay una sola red social inventada para compartir fotos y textos, que avisa de lo que comparten los compañeros, y una pestaña de noticias que solo se leen. Cambiado el 24 de diciembre de 2026: antes eran tres redes. El móvil se cierra con «Cerrar», no con «Guardar», que parece guardar la partida | [Comunicar en redes](../acciones/comunicar-en-redes.md) |
 | El mapa muestra la ruta acordada, la que se sigue y las alternativas con objetivos propios | [Interfaz](../interfaz/INDICE.md), [Mundo](../mundo/INDICE.md) |
 | El mapa no es lineal: las rutas se definen sobre ciudades reales, tienen sentido y generan el nivel | [Niveles desde mapas reales](../mundo/niveles-desde-mapas.md) |
 | Al atravesar una calle o una avenida se ve cómo se abre hacia el fondo | [Niveles desde mapas reales](../mundo/niveles-desde-mapas.md) |
