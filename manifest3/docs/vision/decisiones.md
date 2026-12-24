@@ -2,7 +2,7 @@
 titulo: Decisiones
 resumen: Lo que Santiago ha pedido, elegido o descartado, con su fecha. Se lee antes de cambiar diseño.
 estado: hecho
-actualizado: 2026-12-23
+actualizado: 2026-12-24
 codigo: []
 skills: []
 ---
@@ -41,7 +41,8 @@ Lo más reciente va arriba, agrupado por día. Cada fila dice qué se decidió y
 
 | Decisión | Afecta a |
 |---|---|
-| Tiene que haber más paridad: más caras y pelos que parezcan femeninos o andróginos | [Cabezas](../arte/personajes/cabezas.md#caras-femeninas-y-andróginas) |
+| En los cruces, el selector es la propia ruta y no unos botones abajo. Al pasar el ratón o tocarla se explica qué tiene de especial, y se confirma con «Ir por aquí» | [Elegir la ruta](../interfaz/elegir-ruta.md) |
+| **La paridad es un principio esencial del juego.** En «Cuatro gatos» la mitad son mujeres, y también tienen sus frases en el tutorial y en la asamblea. Hay más caras y pelos que parezcan femeninos o andróginos | [Pilares](pilares.md#paridad), [Asambleas](../historia/asambleas.md), [Cabezas](../arte/personajes/cabezas.md#caras-femeninas-y-andróginas) |
 | Cada persona tiene al menos cuatro caras, normal, cantando, contenta y asustada, y sus ojos tienen alguna variante además del parpadeo. Las caras no pueden verse fijas, sobre todo en la asamblea | [Cabezas](../arte/personajes/cabezas.md#las-expresiones), [Asambleas](../historia/asambleas.md) |
 
 ## 23 de diciembre de 2026
@@ -65,8 +66,7 @@ Lo más reciente va arriba, agrupado por día. Cada fila dice qué se decidió y
 | En el editor se puede grabar un cántico propio. Un proceso determinista lo distorsiona y lo multiplica hasta que parece el de una multitud, con tres niveles: cantan unos pocos, muchos o todos | [Cánticos grabados](../editor/canticos.md) |
 | Durante una conversación, los cánticos y el ambiente se amortiguan y bajan un poco | [Sonido](../arte/sonido.md) |
 | El final de los cánticos se apaga suave y con eco, con poca y con mucha gente | [Sonido](../arte/sonido.md) |
-| Las voces de un cántico van desfasadas y son distintas entre sí. No tienen que sonar armonizadas | [Sonido](../arte/sonido.md) |
-| Los cánticos no llevan golpes graves ni pisotones debajo | [Sonido](../arte/sonido.md) |
+| Las voces de un cántico van desfasadas y son distintas entre sí. No tienen que sonar armonizadas. Los cánticos no llevan golpes graves ni pisotones debajo | [Sonido](../arte/sonido.md) |
 | En la asamblea hay tres decisiones con cuatro opciones, de 100, 75, 50 y 25 % de acierto. Todas suman algo, se enseña al elegir y de ellas depende cuánta gente viene a la mani siguiente | [Asambleas](../historia/asambleas.md) |
 | Hay otros dos momentos en los que se contesta sin que cambie nada, para pensar qué se le diría a alguien. Uno es «¿y si solo vienen diez?» | [Asambleas](../historia/asambleas.md) |
 | El mapa indica con mucha claridad el final de la ruta, donde hay que parar, y cuánto falta | [Mapa](../interfaz/mapa.md) |
@@ -191,7 +191,7 @@ Santiago jugó la primera mani y probó el editor. En la mani encontró problema
 | La foto del periódico es una captura de un momento real de la partida | [Historia](../historia/INDICE.md) |
 | Al sacar una cámara se para el tiempo y se mira alrededor en 360 grados, con la gente mirando a quien hace la foto | [Fotografiar](../acciones/fotografiar.md) |
 | Cualquier persona adulta hace fotos con su móvil, desde su punto de vista | [Fotografiar](../acciones/fotografiar.md) |
-| Hay redes sociales inventadas para compartir fotos y textos, y avisan de lo que comparten los compañeros | [Comunicar en redes](../acciones/comunicar-en-redes.md) |
+| Hay una sola red social inventada para compartir fotos y textos, que avisa de lo que comparten los compañeros, y una pestaña de noticias que solo se leen. Cambiado el 24 de diciembre de 2026: antes eran tres redes. El móvil se cierra con «Cerrar», no con «Guardar», que parece guardar la partida | [Comunicar en redes](../acciones/comunicar-en-redes.md) |
 | El mapa muestra la ruta acordada, la que se sigue y las alternativas con objetivos propios | [Interfaz](../interfaz/INDICE.md), [Mundo](../mundo/INDICE.md) |
 | El mapa no es lineal: las rutas se definen sobre ciudades reales, tienen sentido y generan el nivel | [Niveles desde mapas reales](../mundo/niveles-desde-mapas.md) |
 | Al atravesar una calle o una avenida se ve cómo se abre hacia el fondo | [Niveles desde mapas reales](../mundo/niveles-desde-mapas.md) |

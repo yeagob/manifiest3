@@ -8782,5 +8782,96 @@
  "2026-12-24-0908-mas-caras-femeninas-y-androginas/reparto-antes.jpg": {
   "sha": "606e56c03245419bbe271d0970c2ed69e4cba837",
   "fecha": "2026-12-24T08:09:13.840Z"
+ },
+ "2026-12-24-0944-paridad-en-cuatro-gatos/historia-asamblea-acierto-3.jpg": {
+  "sha": "5ac0c0f78cfded0dd2328a22f2959979d9255eec",
+  "fecha": "2026-12-24T08:44:38.728Z",
+  "publicada": [
+   "capturas/historia/asamblea-acierto-3.jpg"
+  ]
+ },
+ "2026-12-24-0944-paridad-en-cuatro-gatos/historia-asamblea-pizarra-3.jpg": {
+  "sha": "c1d5fa332cca423ce7d673e7f3032c56eb011b61",
+  "fecha": "2026-12-24T08:44:38.706Z",
+  "publicada": [
+   "capturas/historia/asamblea-pizarra-3.jpg"
+  ]
+ },
+ "2026-12-24-0944-paridad-en-cuatro-gatos/historia-asamblea-responder-3.jpg": {
+  "sha": "247d480256d255e35859fbd22859f0506a34b175",
+  "fecha": "2026-12-24T08:44:38.719Z",
+  "publicada": [
+   "capturas/historia/asamblea-responder-3.jpg"
+  ]
+ },
+ "2026-12-24-0944-paridad-en-cuatro-gatos/historia-cuatro-gatos.jpg": {
+  "sha": "03cce8a6c31f97cf1cc6dc0e72cd49f11ce2ae7f",
+  "fecha": "2026-12-24T08:44:13.651Z",
+  "publicada": [
+   "capturas/historia/cuatro-gatos.jpg"
+  ]
+ },
+ "2026-12-24-0944-paridad-en-cuatro-gatos/historia-transicion-puerta-a-puerta-2.jpg": {
+  "sha": "8aede54a23062419e32dadc840a7aea448e361ee",
+  "fecha": "2026-12-24T08:44:13.628Z",
+  "publicada": [
+   "capturas/historia/transicion-puerta-a-puerta-2.jpg"
+  ]
+ },
+ "2026-12-24-0944-paridad-en-cuatro-gatos/historia-transicion-solar-3.jpg": {
+  "sha": "27e2dc340223159ad773f8786a1d8079ba738815",
+  "fecha": "2026-12-24T08:44:13.644Z",
+  "publicada": [
+   "capturas/historia/transicion-solar-3.jpg"
+  ]
+ },
+ "2026-12-24-1341-la-ruta-se-elige-en-el-mapa/hor-cruce2-elegida.jpg": {
+  "sha": "4ae50e5c0e7170bf0677ce9d4c74ca4b17f84a42",
+  "fecha": "2026-12-24T08:48:30.106Z"
+ },
+ "2026-12-24-1341-la-ruta-se-elige-en-el-mapa/mini-cruce2-elegida.jpg": {
+  "sha": "140df349f63fb24506a72b296f66fb2abedfdb61",
+  "fecha": "2026-12-24T08:48:57.886Z"
+ },
+ "2026-12-24-1341-la-ruta-se-elige-en-el-mapa/pc-cruce1.jpg": {
+  "sha": "d559a7cbddd7e661a63d7f10cd7bea9c374ff93e",
+  "fecha": "2026-12-24T08:47:55.306Z"
+ },
+ "2026-12-24-1341-la-ruta-se-elige-en-el-mapa/pc-cruce2-elegida.jpg": {
+  "sha": "cbe1d78ffa58c60210ccb7b37a95868822250a3c",
+  "fecha": "2026-12-24T08:48:07.378Z"
+ },
+ "2026-12-24-1341-la-ruta-se-elige-en-el-mapa/vert-cruce2-elegida.jpg": {
+  "sha": "f82c162af33d954b2ff266ff273ef0cf3aab7ca6",
+  "fecha": "2026-12-24T08:48:03.406Z"
+ },
+ "2026-12-24-1343-movil-con-una-sola-red-y-noticias/movil-noticias-escritorio.jpg": {
+  "sha": "68c4f8cdac82c7bb4adce81f5d88754c14d098d8",
+  "fecha": "2026-12-24T12:43:27.274Z"
+ },
+ "2026-12-24-1343-movil-con-una-sola-red-y-noticias/movil-noticias-horizontal.jpg": {
+  "sha": "3e513df60de405496617a434ba6a98ea3d653d42",
+  "fecha": "2026-12-24T12:43:27.272Z"
+ },
+ "2026-12-24-1343-movil-con-una-sola-red-y-noticias/prensa-compartir.jpg": {
+  "sha": "735cabd676c2228b55e8cadb2eed0dffeac4e3ea",
+  "fecha": "2026-12-24T12:43:27.238Z",
+  "publicada": [
+   "capturas/prensa/compartir.jpg"
+  ]
+ },
+ "2026-12-24-1343-movil-con-una-sola-red-y-noticias/prensa-corrillo.jpg": {
+  "sha": "d71063af312918a83e86e9c7ff59ba2b8f908c77",
+  "fecha": "2026-12-24T12:43:27.241Z",
+  "publicada": [
+   "capturas/prensa/corrillo.jpg"
+  ]
+ },
+ "2026-12-24-1343-movil-con-una-sola-red-y-noticias/prensa-noticias.jpg": {
+  "sha": "5a93e2ce91665c5eb383dad222a22530d61792ea",
+  "fecha": "2026-12-24T12:43:27.243Z",
+  "publicada": [
+   "capturas/prensa/noticias.jpg"
+  ]
  }
 }

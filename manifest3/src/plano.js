@@ -18,7 +18,7 @@ export function callejeroSvg(id){
   fondos.set(id,t);return t;
 }
 const LETRA=10.5;
-const cada=(l,paso)=>{const s=[];for(let i=1;i<l.length;i++){const [a,b]=[l[i-1],l[i]],n=Math.max(1,Math.ceil(Math.hypot(b[0]-a[0],b[1]-a[1])/paso));for(let q=0;q<=n;q++)s.push([a[0]+(b[0]-a[0])*q/n,a[1]+(b[1]-a[1])*q/n]);}return s;};
+export const cada=(l,paso)=>{const s=[];for(let i=1;i<l.length;i++){const [a,b]=[l[i-1],l[i]],n=Math.max(1,Math.ceil(Math.hypot(b[0]-a[0],b[1]-a[1])/paso));for(let q=0;q<=n;q++)s.push([a[0]+(b[0]-a[0])*q/n,a[1]+(b[1]-a[1])*q/n]);}return s;};
 export function rotulosSvg(id,k,{rutas=[],marco=null,ocupado=[],tope=60,inventada=false}={}){
   const g=abrir(id),v=marco||[-g.c.w,-g.c.h,g.c.w,g.c.h],camino=rutas.flatMap(l=>cada(l,6*k)),lleno=[...camino.map(([x,y])=>[x,y,3*k]),...ocupado],calles=new Map(),lejos=(x,y,l,d)=>l.every(q=>Math.hypot(q[0]-x,q[1]-y)>=d+(q[2]||0));
   for(const e of g.calles){
@@ -41,8 +41,8 @@ export function rotulosSvg(id,k,{rutas=[],marco=null,ocupado=[],tope=60,inventad
   }
   return t;
 }
-const via=(l,clase,color,w,raya='')=>'<path class="'+clase+'" d="'+trazo(l)+'" fill="none" stroke="'+color+'" stroke-width="'+w+'" stroke-linecap="round" stroke-linejoin="round"'+(raya?' stroke-dasharray="'+raya+'"':'')+'/>';
-function marco(puntos,W,H,aire){
+export const via=(l,clase,color,w,raya='')=>'<path class="'+clase+'" d="'+trazo(l)+'" fill="none" stroke="'+color+'" stroke-width="'+w+'" stroke-linecap="round" stroke-linejoin="round"'+(raya?' stroke-dasharray="'+raya+'"':'')+'/>';
+export function marco(puntos,W,H,aire){
   let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;for(const [x,y] of puntos){x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y);}
   const k=Math.max((x1-x0+aire*2)/W,(y1-y0+aire*2)/H);return {x:(x0+x1)/2-W*k/2,y:(y0+y1)/2-H*k/2,k};
 }
