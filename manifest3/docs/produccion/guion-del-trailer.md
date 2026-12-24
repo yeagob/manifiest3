@@ -14,7 +14,11 @@ Estás en: [Documentación de Manifiest](../INDICE.md) › [Producción](INDICE.
 
 **Contenido**
 
-- [Qué es](#qué-es)
+- [La idea](#la-idea)
+- [Narración](#narración)
+- [Planos](#planos)
+- [Rótulos](#rótulos)
+- [Música](#música)
 - [Relacionado](#relacionado)
 
 <!-- navegacion:fin -->
@@ -61,12 +65,12 @@ Entre el 32 y el 56 no habla nadie. Entre el 80 y el 104, tampoco.
 
 | Segundos | Qué se ve | De dónde sale |
 |---|---|---|
-| 0–5,2 | Blanco y negro. Adela sola ante la caja de letras, con sillas vacías | Escena «Jueves 30» de la introducción de la campaña, lugar `sala` |
+| 0–5,2 | Blanco y negro. Adela sola ante la caja de letras, con sillas vacías | Escena «Jueves 7», tras «Cuatro gatos», lugar `sala` |
 | 5,2–12 | Más cerca de Adela. Eli, detrás, la mira | La misma, con zoom |
 | 12–16 | Entra el color por la chaqueta de Eli y el jersey de Adela, los dos rojos | La misma |
 | 16–20 | La sala llena: costura, café, baile | Escena final, «Jueves 28» |
 | 20–26 | Tres fichas: Felipe, Carmen y Rosa | Como las del primero |
-| 26–28 | La persiana con el cartel «EN VENTA» y Adela delante, sin poder entrar | Escena «Jueves 7», lugar `imprenta` |
+| 26–28 | La persiana con el cartel «EN VENTA», y Adela y Eli delante | Escena «Jueves 7», a la salida, lugar `imprenta` |
 | 28–32 | La fachada entera, con Eli muy pequeña | «Cuatro gatos» |
 | 32–56 | Lo que se puede hacer, de 10 a 100 personas, con los mismos verbos | Como en el primero |
 | 56–60 | La fila de escudos | «La fila azul» |

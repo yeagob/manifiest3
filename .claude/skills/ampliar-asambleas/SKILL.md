@@ -26,6 +26,10 @@ Lo que inventes y Santiago no haya confirmado se marca como suposición en el do
 3. **La asamblea.** Una escena sola lleva `listas` y `charla` en lugar de `texto`. `listas` son los dos títulos de la pizarra.
 4. **Botón.** El cierre de esa misión tiene que llevar a `next`. Si dice el nombre de la mani siguiente, cámbialo por «Lo que pasó después», en `src/ui.js` o en `prensa`, en `src/main.js`.
 
+### El final de una campaña
+
+Va en `FINALES`, con el nombre de la última misión, y solo lleva escenas con `texto`. La última pone su `boton`. `asamblea`, en `src/ui.js`, ofrece «Una semana después» si la mani acaba en `conseguido`.
+
 ### La gente
 
 `{id,x,fila,item,pose,izquierda,silla,llega,animo}`
@@ -40,6 +44,8 @@ Lo que inventes y Santiago no haya confirmado se marca como suposición en el do
 | `llega` | No está hasta que lo dice la charla. Con `silla`, su sitio se ve vacío y en rojo |
 | `animo` | Su cara en una escena sin charla: `contenta`, `asustada` o `canta` |
 | `item`, `pose` | Un objeto y una postura de los que ya existen |
+
+`noche:true`, junto a `lugar`, pone de noche la ventana de `sala`.
 
 Deja 110 puntos entre personas de la misma fila. La pizarra ocupa de 690 a 1250: no pongas ahí a nadie de pie en la fila `0`.
 

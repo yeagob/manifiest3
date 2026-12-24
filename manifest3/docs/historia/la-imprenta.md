@@ -3,7 +3,7 @@ titulo: La imprenta
 resumen: Qué es la imprenta para San Telmo, quién va, por qué la vende un banco, qué razones hay en cada lado y cómo avanza la campaña.
 estado: en-curso
 actualizado: 2026-12-24
-codigo: []
+codigo: [src/charlas-imprenta.js, src/en/charlas-imprenta.js]
 skills: []
 ---
 # La imprenta
@@ -14,7 +14,12 @@ Estás en: [Documentación de Manifiest](../INDICE.md) › [Historia](INDICE.md)
 
 **Contenido**
 
-- [Qué es](#qué-es)
+- [Qué se pierde](#qué-se-pierde)
+- [Adela y la letra E](#adela-y-la-letra-e)
+- [De quién es](#de-quién-es)
+- [Los matices](#los-matices)
+- [Cómo avanza](#cómo-avanza)
+- [Dónde está escrito](#dónde-está-escrito)
 - [Relacionado](#relacionado)
 
 <!-- navegacion:fin -->
@@ -46,7 +51,7 @@ Adela es la madre de Eli. Fue cajista en la imprenta y ahora está perdiendo la 
 
 No es casualidad. Es la letra que Adela le dio a Eli su último día de trabajo. Eli la lleva en el bolsillo y cada jueves la deja en la caja, antes de que llegue su madre, para que la encuentre.
 
-El aviso del banco llega un jueves, y las llaves se entregan otro jueves. Cuando la campaña se gana, el jueves siguiente Adela coge la letra y dice: «Eli».
+El aviso del banco llega un jueves, al salir del taller, y las llaves se entregan otro jueves. Cuando la campaña se gana, el jueves siguiente Adela coge la letra y dice: «Eli».
 
 ## De quién es
 
@@ -74,14 +79,14 @@ Nadie es malo por separado. La pregunta de la campaña es qué vale un sitio que
 | Momento | Qué se sabe |
 |---|---|
 | «Cuatro gatos», domingo 3 | Se rumorea que se vende. Casi nadie lo cree y van diez |
-| Jueves 7 | El aviso está en la persiana. Adela llega a su taller y no puede entrar |
+| Jueves 7 | Por la mañana hay taller. A la salida, el aviso está en la persiana, y Adela pregunta si el jueves 21 habrá |
 | [Asamblea](asambleas.md), miércoles 13 | Se cuenta de quién es el edificio y qué se pierde |
 | «La víspera», miércoles 20 | Del solar al Ministerio, donde está el expediente del taller. Si se cierra el taller, el banco tiene el edificio vacío |
 | [La noche en la sala](asambleas.md#de-la-víspera-a-papel-y-cola) | Llega la oferta del banco y hay que contestar |
 | «Papel y cola», jueves 21 por la mañana | El mercado se entera de lo que se hace en la sala |
 | «El compás», a mediodía | Todo el barrio dice lo mismo |
 | «La fila azul», por la tarde | El pleno protege el edificio: la imprenta no se vende |
-| Jueves 28 | La sala abre a su hora |
+| [Jueves 28](asambleas.md#una-semana-después) | La sala abre a su hora |
 
 [«El desalojo»](misiones/el-desalojo.md) cuenta la otra posibilidad, la de que vengan a por la puerta, y sigue fuera de la progresión.
 
