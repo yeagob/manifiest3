@@ -6,7 +6,7 @@ import {CARTELES,PIZARRAS} from './enseres.js';
 import {MASAS,flecoDe,CARASF} from './vistas.js';
 import {atlas,pieza} from './atlas.js';
 import {NPC} from './cast.js';
-import {who,defOf} from './gente.js';
+import {who,defOf,aHombros} from './gente.js';
 const num=h=>parseInt(h.slice(1),16);
 const osc=(n,k)=>(Math.round((n>>16)*k)<<16)|(Math.round((n>>8&255)*k)<<8)|Math.round((n&255)*k);
 const PELUCHES=['#b98a4a','#8a5a34','#d9b48a','#c98a92'],JUEGA=new Set(['','chant','dance','sit','silla','talk']);
@@ -26,8 +26,8 @@ export function aspecto(id,tipo='',o={}){
     brazalete:grupo>=0&&hash(c.pan)%3?P.brazalete:null,panuelo:grupo>=0&&hash(c.pan)%3===0?P.panuelo:null,grupo,mochila:L&&(L.extra||'').includes('mochila')||!L&&T.bag&&n(10,100)<T.bag*100?P.mochila:null,tMochila:num(GRUPOS[n(12,8)]),baston:L&&(L.extra||'').includes('baston')||!L&&c.age>74&&n(14,2)?P['obj.baston']:null,
     gigante:c.giant===undefined||!tags.includes('gigante')?null:P['gigante'+c.giant%3],signo:tipo==='maestros'?'pizarra'+hash(id)%PIZARRAS.length:'pancarta'+hash(id)%CARTELES.length,bandera:grupo>=0?grupo:0xb7392f,p:[],t:[],m:[],c:[],boca:-1,gritoP:null,F:{p:[],t:[],x:[],c:[],boca:-1},E:{p:[],t:[],x:[],c:[]},cuello:pieza(T.covered||top==='sudadera'||top==='chubasquero'?'capuchaE':'cuelloE'),tCuello:tapado?0x2d2a2d:poli?0x1d3d5b:top==='sudadera'?num(T.pal[1]):num(T.trim),detras:['reflectante','petoorden','uniforme'].includes(top),banda:!!T.sash,gigE:c.giant===undefined?null:P['giganteE'+c.giant%3]};
   if(tipo==='familias'&&c.giant===undefined){
-    const j=Math.floor((Math.imul(hash('juguete'+id),2654435761)>>>0)/42949673);a.juguete=c.kid?j<36?'molinillo':j<62?'peluche':j<82?'globo':'':L||j<22?'':j<32?'molinillo':j<42?'globo':'';a.tJuguete=num(a.juguete==='peluche'?PELUCHES[j%PELUCHES.length]:GRUPOS[j%GRUPOS.length]);
-    if(!c.kid&&!L&&c.age<66&&j<22){a.hombros=aspecto(id+'~',tipo,{peque:true});a.mochila=null;if(a.hombros.juguete==='peluche')a.hombros.juguete='';}
+    const j=Math.floor((Math.imul(hash('juguete'+id),2654435761)>>>0)/42949673);a.juguete=c.kid?j<66?'globo':j<88?'molinillo':'peluche':'';a.tJuguete=num(a.juguete==='peluche'?PELUCHES[j%PELUCHES.length]:GRUPOS[j%GRUPOS.length]);
+    if(aHombros(id)){a.hombros=aspecto(id+'~',tipo,{peque:true});a.mochila=null;if(a.hombros.juguete==='peluche'){a.hombros.juguete='globo';a.hombros.tJuguete=num(GRUPOS[j%GRUPOS.length]);}}
   }
   const add=(k,t,m=1,c='',tc=t)=>{a.p.push(pieza(k));a.t.push(t);a.m.push(m);a.c.push(c?{p:pieza(c),t:tc}:null);};
   const va=(V,k,t,x=0,c='',tc=t)=>{V.p.push(pieza(k));V.t.push(t);V.x.push(x);V.c.push(c?{p:pieza(c),t:tc}:null);},pelo=num(cab.peloC||'#25201f');
@@ -93,7 +93,7 @@ function postura(a,o,pose,item,q){
     case 'ko':W.lean=0;W.tN=.25;W.tF=-.15;W.sN=.5;W.aN=-.6;W.aF=.4;W.fN=-.3;W.fF=-.2;W.bob=0;break;
   }
   if(o.raised&&item&&(item==='pancarta'||item==='bandera')){W.aN=-1.7;W.fN=-.75;}
-  if(item&&item===a.juguete&&pose!=='dance'){if(item==='molinillo'){W.aN=-1.3;W.fN=-.7;}else if(item==='globo'){W.aN=-.8;W.fN=-1.1;}else {W.aN*=.6;W.fN=-.25;}}
+  if(item&&item===a.juguete&&pose!=='dance'){if(item==='molinillo'){W.aN=-2.3;W.fN=-.4;}else if(item==='globo'){W.aN=-1.9;W.fN=-.7;}else {W.aN*=.6;W.fN=-.25;}}
   if(a.hombros&&!item&&(pose===''||pose==='chant')){W.aN=.1;W.fN=-2.3;}
 }
 function brazo(a,lejos,nivel,item,pose,q,o){

@@ -65,13 +65,13 @@ Banda cruzada y caderas anchas.
 
 ## Familias
 
-![Lámina del tipo Familias](../../capturas/personajes/familias-5.jpg)
+![Lámina del tipo Familias](../../capturas/personajes/familias-6.jpg)
 
 Bordes casi sin rasgar; las criaturas miden menos y tienen la cabeza mayor.
 
-![Juguetes y criaturas a hombros, de perfil, de frente y de espaldas](../../capturas/personajes/criaturas-5.jpg)
+![Juguetes y criaturas a hombros, de perfil, de frente y de espaldas](../../capturas/personajes/criaturas-6.jpg)
 
-Molinillo, globo, osito y criaturas a hombros. También están [en la calle](../../capturas/personajes/familias-en-la-calle-5.jpg) y [de cerca](../../capturas/personajes/familias-de-cerca-5.jpg), con nueve personas del juego colocadas aparte.
+Molinillo, globo, osito y criaturas a hombros. También se ven [en la calle](../../capturas/personajes/familias-en-la-calle-6.jpg).
 
 ## Vecindario
 
@@ -141,7 +141,7 @@ Rectángulos sin rasgar, todos iguales.
 
 ## Todos juntos
 
-![Los tipos de la mani por zonas, de la cola a la cabeza](../../capturas/personajes/mani-5.jpg)
+![Los tipos de la mani por zonas, de la cola a la cabeza](../../capturas/personajes/mani-6.jpg)
 
 Los tipos de la mani por zonas, de la cola a la cabeza.
 
@@ -171,7 +171,7 @@ Cada cabeza con los ojos abiertos y, justo debajo, cerrados. Hay un [vídeo del 
 
 ## De frente
 
-![Doce tipos vistos de frente](../../capturas/personajes/frente-5.jpg)
+![Doce tipos vistos de frente](../../capturas/personajes/frente-6.jpg)
 
 Doce tipos vistos de frente, para la foto 360.
 

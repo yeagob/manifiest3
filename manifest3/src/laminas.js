@@ -49,8 +49,8 @@ function parpadeo(){
   l.forEach((a,i)=>{for(const z of [0,1]){const r=lienzo(g);g.save();g.translate(60+(i%14)*113,140+(Math.floor(i/14)*2+z)*146);g.scale(215,215);a.p.forEach((p,n)=>z&&a.c[n]?r(a.c[n].p,1,0,0,1,0,0,a.c[n].t):r(p,1,0,0,1,0,0,a.t[n]));g.restore();}});return c;
 }
 function criaturas(){
-  const w=1600,h=900,c=canvas(w,h),g=c.getContext('2d');fondo(g,w,h,'#c9b98d',560);const l=gentes('familias').filter(i=>who(i).giant===undefined),a=l.map(i=>[i,aspecto(i,'familias')]),con=f=>a.filter(([,q])=>f(q)).map(q=>q[0]),sube=con(q=>q.hombros),kid=j=>con(q=>q.juguete===j&&q.cabeza>1),ad=j=>con(q=>q.juguete===j&&q.cabeza===1);
-  [ad('globo')[0],kid('globo')[0],sube[0],kid('molinillo')[2],sube[1],kid('peluche')[2],ad('molinillo')[0],kid('globo')[1],sube[5]].filter(Boolean).forEach((id,i)=>persona(g,id,'familias',110+i*172,520,150,{walk:i*1.3,v:1.4,t:i,aire:i}));
+  const w=1600,h=900,c=canvas(w,h),g=c.getContext('2d');fondo(g,w,h,'#c9b98d',560);const l=gentes('familias').filter(i=>who(i).giant===undefined),a=l.map(i=>[i,aspecto(i,'familias')]),con=f=>a.filter(([,q])=>f(q)).map(q=>q[0]),sube=con(q=>q.hombros),kid=j=>con(q=>q.juguete===j&&q.cabeza>1),suelto=con(q=>!q.hombros&&q.cabeza===1);
+  [suelto[4],kid('globo')[0],sube[0],kid('molinillo')[2],sube[1],kid('peluche')[2],suelto[5],kid('globo')[1],sube[5]].filter(Boolean).forEach((id,i)=>persona(g,id,'familias',110+i*172,520,150,{walk:i*1.3,v:1.4,t:i,aire:i}));
   [[sube[0],{walk:1,v:1.3}],[kid('molinillo')[0],{}],[sube[1],{pose:'chant',t:.4}],[kid('peluche')[0],{walk:2,v:1.3}],[sube[1],{vista:'frente'}],[kid('peluche')[1]||kid('molinillo')[1],{vista:'frente'}],[sube[0],{vista:'espalda'}]].forEach(([id,o],i)=>id&&persona(g,id,'familias',130+i*222,870,205,{...o,aire:i}));return c;
 }
 function vehs(){

@@ -54,7 +54,7 @@ Con `estado.cierra`, `figura` cambia las piezas que tienen pareja en `aspecto.c`
 
 ## Juguetes y criaturas a hombros
 
-`aspecto.juguete` es `molinillo`, `peluche` o `globo`, y `aspecto.hombros`, el aspecto completo de la criatura que va encima. Los reparte `aspecto` según el identificador, solo en `familias`. `estado.aire` es un número entero que avanza cinco veces por segundo: gira las aspas y mueve el globo y el osito. `estado.cierra2` cierra los ojos de la criatura de arriba y `estado.retrato` quita juguete y criatura.
+`aspecto.juguete` es `molinillo`, `peluche` o `globo`, y `aspecto.hombros`, el aspecto completo de la criatura que va encima. Dependen del identificador y solo salen en `familias`: el juguete lo reparte `aspecto` y quién lleva a una criatura lo dice `aHombros`, de `src/gente.js`. `estado.aire` es un número entero que avanza cinco veces por segundo: gira las aspas y mueve el globo y el osito. `estado.cierra2` cierra los ojos de la criatura de arriba y `estado.retrato` quita juguete y criatura.
 
 ## Límites medidos
 
