@@ -2,7 +2,7 @@
 titulo: Capturas de policía
 resumen: Capturas de la policía y de las personas infiltradas.
 estado: en-curso
-actualizado: 2026-12-24
+actualizado: 2026-12-25
 codigo: []
 skills: []
 ---
@@ -23,6 +23,8 @@ Estás en: [Documentación de Manifiest](../../INDICE.md) › [Arte](../INDICE.m
 - [Disolver por los lados](#disolver-por-los-lados)
 - [Una detención](#una-detención)
 - [Al mando de la policía](#al-mando-de-la-policía)
+- [Vehículos, luces y gas](#vehículos-luces-y-gas)
+- [Heridos](#heridos)
 - [Relacionado](#relacionado)
 
 <!-- navegacion:fin -->
@@ -111,7 +113,37 @@ El aviso dice a quién detienen y cuánto queda para rodearle.
 
 ![En horizontal](../../capturas/policia/turno-horizontal.jpg)
 
+![Una diana marca adónde irá la pelota de goma](../../capturas/policia/armas-apunta.jpg)
+
 Cómo se juega está en [Al mando de la policía](../../policia/al-mando.md).
+
+## Vehículos, luces y gas
+
+![Los ocho vehículos con su nombre](../../capturas/policia/flota.jpg)
+
+Moto, patrulla, furgones, ambulancia, taxi y reparto.
+
+![Furgones con las luces azules encendidas entre la mani](../../capturas/policia/luces.jpg)
+
+Las luces alumbran la calle y a la gente.
+
+![Muestra de partículas con una fila de agentes entre el gas](../../capturas/policia/particulas.jpg)
+
+Todos los efectos a la vez, colocados a mano.
+
+![Un furgón encendido y gas, vistos desde dentro de la mani](../../capturas/policia/luces-360.jpg)
+
+Lo mismo en la vista de 360 grados.
+
+## Heridos
+
+![El parte antes de firmarlo, con diez agentes heridos de más](../../capturas/policia/heridos-parte.jpg)
+
+![El informe que se abre desde la portada](../../capturas/policia/heridos-informe.jpg)
+
+![El parte en vertical](../../capturas/policia/heridos-vertical.jpg)
+
+Se explica en [Informe de heridos](../../policia/heridos.md).
 
 ## Relacionado
 

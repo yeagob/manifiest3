@@ -17,7 +17,8 @@ import {mobiliarioStep} from './mobiliario.js';
 import {barricadasStep,esquivar,estorbos,lastre} from './barricadas.js';
 import {actStep,poseAct} from './acciones.js';
 import {desalojoStep,nuevoDesalojo} from './desalojo.js';
-import {mandoStep,nuevoMando,preparar} from './mando.js';
+import {mandoStep,nuevoMando,preparar,adaptarMando} from './mando.js';
+import {efectosStep} from './particulas.js';
 import {stage,stages,end,STAGES,CANTICOS} from './etapas.js';
 import {portaStep,puesto,rodeo,contener} from './lona.js';
 import {empezar,responder} from './dialogo.js';
@@ -67,7 +68,7 @@ export function newGame(level=ORDEN[0],carry=null,seed=7){
   const s={version:VERSION,level,refuerzo,seed,time:0,ctrl:'',eye:L.start-6,stage:0,stageT:0,stamp:0,log:[],speech:[],ev:null,charla:null,ended:null,easy:false,
     lema:L.lema||'imprenta',route:RUTAS[level].map((g,i)=>g.opts.length===1?g.opts[0].id:null),seg:0,segDeeds:{},prize:{},deeds:{},flags:{},
     ambient:carry?.ambient??42,local:carry?.local??18,media:carry?.media??6,tension:L.tension??14,
-    pace:L.auto&&!L.desalojo?1:0,paceT:0,infil:null,desalojo:L.desalojo?nuevoDesalojo():null,mando:L.mando?nuevoMando():null,red:null,portada:null,momentos:null,autoFoto:0,rollo:'',horn:0,hornT:0,blocks:[],people:[],out:{},mem:{...(carry?.mem||{})},cops:[],vans:[],npcs:[],objects:[],walls:[],locales:localesDe(level),suelo:[],cars:[],stones:[],marks:[],leaflets:[],shows:[],waves:[],photos:[],porta:null,cancion:null,cantados:[],rueda:null,arranque:0,unidas:0,unidaT:0,
+    pace:L.auto&&!L.desalojo?1:0,paceT:0,infil:null,desalojo:L.desalojo?nuevoDesalojo():null,mando:L.mando?nuevoMando():null,red:null,portada:null,momentos:null,autoFoto:0,rollo:'',horn:0,hornT:0,blocks:[],people:[],out:{},mem:{...(carry?.mem||{})},cops:[],vans:[],impactos:[],disparos:[],gases:[],npcs:[],objects:[],walls:[],locales:localesDe(level),suelo:[],cars:[],stones:[],marks:[],leaflets:[],shows:[],waves:[],photos:[],porta:null,cancion:null,cantados:[],rueda:null,arranque:0,unidas:0,unidaT:0,
     shot:0,flash:0,photoT:0,orderT:0,speechT:0,voiceT:0,beat:0,beatT:0,doubtAt:0,phone:0,called:[],live:null,viewers:0,legal:false,radio:false,
     charge:null,fila:null,relato:null,excusa:-999,ultima:-999,hueco:0,cut:null,cutCool:12,gapT:0,guard:!!L.auto&&!L.infiltrado,final:null,hold:0,sitT:0,traffic:0,gate:0,uni:{ch:'',share:0,best:0},open:!L.cordon,tick:0,
     stats:{joined:0,left:[],hurt:[],helped:[],arrested:[],rescued:0,walls:0,burned:0,stones:0,talks:0,faced:[],peak:0,honks:0}};
@@ -440,7 +441,7 @@ export function step(s,input={x:0,y:0,run:false},dt=DT){
   if(s.talk){const t=talker(s,s.talk),q=lead(s);if(!t||gap(t,q)>4.2)s.talk=null;else {s.talk.t+=dt;if(s.talk.t>=s.talk.dur)finishTalk(s);}}
   const cells=new Map();if(s.charge)for(const p of s.people){const k=Math.floor(p.x/4);cells.has(k)?cells.get(k).push(p):cells.set(k,[p]);}
   if(s.mando)mandoStep(s,dt);else copsStep(s,dt,(x,r)=>{const l=[];for(let k=Math.floor((x-r)/4);k<=Math.floor((x+r)/4);k++)if(cells.has(k))l.push(...cells.get(k));return l;});
-  cutStep(s,dt);infilStep(s,dt);desalojoStep(s,dt);autonomiaStep(s,dt);companerosStep(s,dt);carsStep(s,dt);streetStep(s,dt);routeStep(s);
+  efectosStep(s);cutStep(s,dt);infilStep(s,dt);desalojoStep(s,dt);autonomiaStep(s,dt);companerosStep(s,dt);carsStep(s,dt);streetStep(s,dt);routeStep(s);
   const col=column(s),n=total(s),frac=f=>col.reduce((v,b)=>v+(f(b)?b.n:0),0)/n,sing=frac(b=>b.chant||b.noise>0),sit=frac(b=>b.st==='sienta'),cop=col.some(b=>b.kind==='tapados');s.stats.peak=Math.max(s.stats.peak,n);
   bump(s,'ambient',dt*(sing*.55+s.shows.length*.5-.32-(s.tension>60?.3:0)));bump(s,'local',dt*(sing*.045+(s.lema==='barrio'?.03:0)));bump(s,'media',dt*((s.radio?.09*sing:0)+(s.live?.05:0)+s.shows.length*.06));
   bump(s,'tension',dt*((s.tension>12?-.17:0)-sit*1.6+(cop?.12:0)+(deviated(s)?.07:0)+(s.guard?-.06:0)));
@@ -464,6 +465,6 @@ function routeStep(s){
 export const goalNow=s=>{const g=optOf(s,s.seg).goal;if(!g)return [0,1];if(g.join)return [block(s,g.join).on?1:0,1];return [Math.min(g.n,g.deeds.reduce((n,k)=>n+(s.segDeeds[k]||0),0)),g.n];};
 export const save=s=>JSON.stringify(s);
 export function load(txt){
-  try{const s=JSON.parse(txt);if(s.version!==VERSION||!LEVELS[s.level])return null;montar(defs(s));if(s.ended||!STAGES[s.level][s.stage]||!Array.isArray(s.people)||!s.people.every(p=>who(p.id)&&Number.isFinite(p.x+p.y+p.energy+p.fear))||!get(s,s.ctrl))return null;adaptar(s);return s;}catch{return null;}
+  try{const s=JSON.parse(txt);if(s.version!==VERSION||!LEVELS[s.level])return null;montar(defs(s));if(s.ended||!STAGES[s.level][s.stage]||!Array.isArray(s.people)||!s.people.every(p=>who(p.id)&&Number.isFinite(p.x+p.y+p.energy+p.fear))||!get(s,s.ctrl))return null;adaptar(s);adaptarMando(s);return s;}catch{return null;}
 }
 export const chants=s=>chantsOf(s,block(s,lead(s).b));

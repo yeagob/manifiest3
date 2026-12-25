@@ -3,6 +3,7 @@ import {EN as agentes} from './en/agentes.js';
 import {EN as album} from './en/album.js';
 import {EN as alrededor} from './en/alrededor.js';
 import {EN as analisis} from './en/analisis.js';
+import {EN as armas} from './en/armas.js';
 import {EN as arrastrar} from './en/arrastrar.js';
 import {EN as asamblea} from './en/asamblea.js';
 import {EN as asambleas} from './en/asambleas.js';
@@ -47,14 +48,17 @@ import {EN as ficha} from './en/ficha.js';
 import {EN as fijadas} from './en/fijadas.js';
 import {EN as filtros} from './en/filtros.js';
 import {EN as formato} from './en/formato.js';
+import {EN as fuerza} from './en/fuerza.js';
 import {EN as gente} from './en/gente.js';
 import {EN as gentio} from './en/gentio.js';
 import {EN as grabaciones} from './en/grabaciones.js';
 import {EN as gritos} from './en/gritos.js';
 import {EN as guia} from './en/guia.js';
+import {EN as heridas} from './en/heridas.js';
 import {EN as huellas} from './en/huellas.js';
 import {EN as index} from './en/index.js';
 import {EN as infiltrado} from './en/infiltrado.js';
+import {EN as informe} from './en/informe.js';
 import {EN as inventario} from './en/inventario.js';
 import {EN as lanzamiento} from './en/lanzamiento.js';
 import {EN as levels} from './en/levels.js';
@@ -113,6 +117,7 @@ export const EN=Object.assign({},
   album,
   alrededor,
   analisis,
+  armas,
   arrastrar,
   asamblea,
   asambleas,
@@ -157,14 +162,17 @@ export const EN=Object.assign({},
   fijadas,
   filtros,
   formato,
+  fuerza,
   gente,
   gentio,
   grabaciones,
   gritos,
   guia,
+  heridas,
   huellas,
   index,
   infiltrado,
+  informe,
   inventario,
   lanzamiento,
   levels,
