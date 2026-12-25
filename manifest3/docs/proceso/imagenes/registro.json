@@ -9573,5 +9573,174 @@
   "publicada": [
    "capturas/calle/ancha.jpg"
   ]
+ },
+ "2026-12-25-0921-escuadrones-y-refuerzos-por-el-mapa/policia-escuadrones-cordon.jpg": {
+  "sha": "fe67e9a6d4c735b30732d36d0fe2000184c8d011",
+  "fecha": "2026-12-25T08:21:19.255Z",
+  "publicada": [
+   "capturas/policia/escuadrones-cordon.jpg"
+  ]
+ },
+ "2026-12-25-0921-escuadrones-y-refuerzos-por-el-mapa/policia-escuadrones-despliegue.jpg": {
+  "sha": "cbbafb37c5c4c221dd97f02d8f7903cc9b3f59d6",
+  "fecha": "2026-12-25T08:21:19.250Z",
+  "publicada": [
+   "capturas/policia/escuadrones-despliegue.jpg"
+  ]
+ },
+ "2026-12-25-0921-escuadrones-y-refuerzos-por-el-mapa/policia-escuadrones-editor.jpg": {
+  "sha": "8762059b1fa0dffd4d2e9edaab1fa5bed98229c8",
+  "fecha": "2026-12-25T08:21:19.248Z",
+  "publicada": [
+   "capturas/policia/escuadrones-editor.jpg"
+  ]
+ },
+ "2026-12-25-0921-escuadrones-y-refuerzos-por-el-mapa/policia-escuadrones-linea.jpg": {
+  "sha": "bfc4a4e64cdfd66b516ba5f93ec38d7afaee0c57",
+  "fecha": "2026-12-25T08:21:19.253Z",
+  "publicada": [
+   "capturas/policia/escuadrones-linea.jpg"
+  ]
+ },
+ "2026-12-25-0921-escuadrones-y-refuerzos-por-el-mapa/policia-escuadrones-mapa-vertical.jpg": {
+  "sha": "69290a50cc3b18a8adf555ffbe669685d4b511c4",
+  "fecha": "2026-12-25T08:21:19.257Z",
+  "publicada": [
+   "capturas/policia/escuadrones-mapa-vertical.jpg"
+  ]
+ },
+ "2026-12-25-0921-escuadrones-y-refuerzos-por-el-mapa/policia-escuadrones-mapa.jpg": {
+  "sha": "9c2ea73c39986e5b9bc27f7caad50ea658666588",
+  "fecha": "2026-12-25T08:21:19.251Z",
+  "publicada": [
+   "capturas/policia/escuadrones-mapa.jpg"
+  ]
+ },
+ "2026-12-25-0921-escuadrones-y-refuerzos-por-el-mapa/policia-turno-agentes.jpg": {
+  "sha": "82bbd7622608391f21340485dcbcec8f8817875c",
+  "fecha": "2026-12-25T08:21:19.237Z",
+  "publicada": [
+   "capturas/policia/turno-agentes.jpg"
+  ]
+ },
+ "2026-12-25-0921-escuadrones-y-refuerzos-por-el-mapa/policia-turno-despliegue.jpg": {
+  "sha": "46d145c2d10c80acdb0e43d1bc774167799dd4cd",
+  "fecha": "2026-12-25T08:21:19.230Z",
+  "publicada": [
+   "capturas/policia/turno-despliegue.jpg"
+  ]
+ },
+ "2026-12-25-0921-escuadrones-y-refuerzos-por-el-mapa/policia-turno-dispersion.jpg": {
+  "sha": "fba6b5c0d7252995a6b66bf721d6aa0667a3bfba",
+  "fecha": "2026-12-25T08:21:19.239Z",
+  "publicada": [
+   "capturas/policia/turno-dispersion.jpg"
+  ]
+ },
+ "2026-12-25-0921-escuadrones-y-refuerzos-por-el-mapa/policia-turno-horizontal.jpg": {
+  "sha": "d37def61c14361e298055f6772cd53857785bd21",
+  "fecha": "2026-12-25T08:21:19.246Z",
+  "publicada": [
+   "capturas/policia/turno-horizontal.jpg"
+  ]
+ },
+ "2026-12-25-0921-escuadrones-y-refuerzos-por-el-mapa/policia-turno-orden-de-disolver.jpg": {
+  "sha": "bac7d8cf54ee7205e994803a690dc5199b50cdf8",
+  "fecha": "2026-12-25T08:21:19.232Z",
+  "publicada": [
+   "capturas/policia/turno-orden-de-disolver.jpg"
+  ]
+ },
+ "2026-12-25-0921-escuadrones-y-refuerzos-por-el-mapa/policia-turno-salidas.jpg": {
+  "sha": "fd3d07fde309db3faef8be2e2334f7cfea984538",
+  "fecha": "2026-12-25T08:21:19.234Z",
+  "publicada": [
+   "capturas/policia/turno-salidas.jpg"
+  ]
+ },
+ "2026-12-25-0921-escuadrones-y-refuerzos-por-el-mapa/policia-turno-vertical.jpg": {
+  "sha": "6cc9800c0a63436d620643036c55c8b6e4476308",
+  "fecha": "2026-12-25T08:21:19.244Z",
+  "publicada": [
+   "capturas/policia/turno-vertical.jpg"
+  ]
+ },
+ "2026-12-25-0921-escuadrones-y-refuerzos-por-el-mapa/policia-turno-vuelta.jpg": {
+  "sha": "6274287e01cf9f2d322aad3e29c7f4ff0cf36697",
+  "fecha": "2026-12-25T08:21:19.241Z",
+  "publicada": [
+   "capturas/policia/turno-vuelta.jpg"
+  ]
+ },
+ "2026-12-25-0938-calle-ancha-con-arboles-y-obras/calle-a-pie.jpg": {
+  "sha": "e57b5accced32028a3aa74ab50bdfdcd83feece6",
+  "fecha": "2026-12-25T08:38:28.812Z",
+  "publicada": [
+   "capturas/calle/a-pie.jpg"
+  ]
+ },
+ "2026-12-25-0938-calle-ancha-con-arboles-y-obras/calle-arboles.jpg": {
+  "sha": "5ac74beb2e00b8614ab0f4bb896e7a58fb311e4d",
+  "fecha": "2026-12-25T08:38:28.464Z",
+  "publicada": [
+   "capturas/calle/arboles.jpg"
+  ]
+ },
+ "2026-12-25-0938-calle-ancha-con-arboles-y-obras/calle-contenedores.jpg": {
+  "sha": "9f0c2cb96cae43cca40d15805165df023769951e",
+  "fecha": "2026-12-25T08:38:28.640Z",
+  "publicada": [
+   "capturas/calle/contenedores.jpg"
+  ]
+ },
+ "2026-12-25-0938-calle-ancha-con-arboles-y-obras/calle-dron.jpg": {
+  "sha": "69e241b1ae3de1acfdc06ac61ec79e029688ef81",
+  "fecha": "2026-12-25T08:38:28.532Z",
+  "publicada": [
+   "capturas/calle/dron.jpg"
+  ]
+ },
+ "2026-12-25-0938-calle-ancha-con-arboles-y-obras/calle-marcha.jpg": {
+  "sha": "9310846d0a16ee805de1b252000df4ec0d40a531",
+  "fecha": "2026-12-25T08:38:28.704Z",
+  "publicada": [
+   "capturas/calle/marcha.jpg"
+  ]
+ },
+ "2026-12-25-0938-calle-ancha-con-arboles-y-obras/calle-movil.jpg": {
+  "sha": "40b785dd77026a60945a3d419837a92f37dabf1d",
+  "fecha": "2026-12-25T08:38:28.478Z",
+  "publicada": [
+   "capturas/calle/movil.jpg"
+  ]
+ },
+ "2026-12-25-0938-calle-ancha-con-arboles-y-obras/calle-mural.jpg": {
+  "sha": "3cc34e67552074c5705e54305ee1cb4ca789a8b6",
+  "fecha": "2026-12-25T08:38:28.825Z",
+  "publicada": [
+   "capturas/calle/mural.jpg"
+  ]
+ },
+ "2026-12-25-0938-calle-ancha-con-arboles-y-obras/calle-obras.jpg": {
+  "sha": "b792a912861df147d50debd1aeab48a15d6c1c02",
+  "fecha": "2026-12-25T08:38:28.585Z",
+  "publicada": [
+   "capturas/calle/obras.jpg"
+  ]
+ },
+ "2026-12-25-0938-calle-ancha-con-arboles-y-obras/calle-perro.jpg": {
+  "sha": "972e8e962723192c6920664456f877667ca743ba",
+  "fecha": "2026-12-25T08:38:28.753Z",
+  "publicada": [
+   "capturas/calle/perro.jpg"
+  ]
+ },
+ "2026-12-25-0938-calle-ancha-con-arboles-y-obras/coche-en-el-cruce.jpg": {
+  "sha": "01bad681d2bc0a8fa6fe80e24842d7445e6156e4",
+  "fecha": "2026-12-25T08:38:42.719Z"
+ },
+ "2026-12-25-0938-calle-ancha-con-arboles-y-obras/perro-sobre-un-coche.jpg": {
+  "sha": "b60702dd03c1531feeb65d3829f2b49fd7e38d50",
+  "fecha": "2026-12-25T08:38:42.722Z"
  }
 }

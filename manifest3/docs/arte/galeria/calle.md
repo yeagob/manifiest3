@@ -1,6 +1,6 @@
 ---
 titulo: Capturas de la calle
-resumen: Las aceras nuevas y la propuesta de calle ancha, vistas desde la calle, el dron, a pie y en un móvil.
+resumen: La calle ancha con árboles, obras, contenedores y perros, desde la calle, el dron, a pie y en un móvil.
 estado: hecho
 actualizado: 2026-12-25
 codigo: []
@@ -14,51 +14,56 @@ Estás en: [Documentación de Manifiest](../../INDICE.md) › [Arte](../INDICE.m
 
 **Contenido**
 
-- [Aceras](#aceras)
-- [Aceras desde el dron](#aceras-desde-el-dron)
-- [Calle ancha](#calle-ancha)
-- [Un cruce](#un-cruce)
-- [Calle ancha desde el dron](#calle-ancha-desde-el-dron)
-- [Calle ancha a pie](#calle-ancha-a-pie)
+- [Árboles](#árboles)
+- [Obras](#obras)
+- [Pasear al perro](#pasear-al-perro)
+- [Contenedores](#contenedores)
 - [Una mani grande](#una-mani-grande)
+- [Un mural](#un-mural)
+- [Desde el dron](#desde-el-dron)
+- [A pie](#a-pie)
 - [En un móvil](#en-un-móvil)
 - [Relacionado](#relacionado)
 
 <!-- navegacion:fin -->
 
-Las dos primeras son del juego actual. Las demás son la [propuesta de calle ancha](../../mundo/calle-ancha.md), que ninguna misión usa todavía.
+La calle del juego, con su [acera ancha y su fila de aparcamiento](../../mundo/calle-ancha.md). Las versiones anteriores están en [Aceras nuevas y propuesta de calle ancha](../../proceso/pasos/2026-12-25-0914-aceras-nuevas-y-propuesta-de-calle-ancha.md).
 
-## Aceras
+## Árboles
 
-![La acera con bordillo, baldosas y sumidero](../../capturas/calle/aceras.jpg)
+![Una hilera de árboles ante las tiendas](../../capturas/calle/arboles.jpg)
 
-## Aceras desde el dron
+## Obras
 
-![La misma acera desde arriba](../../capturas/calle/aceras-dron.jpg)
+![Una zona en obras con escombros](../../capturas/calle/obras.jpg)
 
-## Calle ancha
+## Pasear al perro
 
-![Un coche aparcado, un árbol y una farola detrás de la mani](../../capturas/calle/ancha.jpg)
+![Una persona pasea a su perro](../../capturas/calle/perro.jpg)
 
-## Un cruce
+## Contenedores
 
-![Un coche espera en el cruce](../../capturas/calle/ancha-cruce.jpg)
-
-## Calle ancha desde el dron
-
-![La fila de aparcamiento desde arriba](../../capturas/calle/ancha-dron.jpg)
-
-## Calle ancha a pie
-
-![La mani de espaldas, con los coches a la izquierda](../../capturas/calle/ancha-a-pie.jpg)
+![Un contenedor de resto al final de la pancarta](../../capturas/calle/contenedores.jpg)
 
 ## Una mani grande
 
-![La batucada pasa ante la imprenta](../../capturas/calle/ancha-grande.jpg)
+![La batucada y el sindicato pasan ante la imprenta](../../capturas/calle/marcha.jpg)
+
+## Un mural
+
+![Eli pinta desde la acera](../../capturas/calle/mural.jpg)
+
+## Desde el dron
+
+![La acera y el aparcamiento desde arriba](../../capturas/calle/dron.jpg)
+
+## A pie
+
+![La calle a la altura de los ojos](../../capturas/calle/a-pie.jpg)
 
 ## En un móvil
 
-![La calle ancha en vertical](../../capturas/calle/ancha-movil.jpg)
+![La calle de noche, en vertical](../../capturas/calle/movil.jpg)
 
 ## Relacionado
 

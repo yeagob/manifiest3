@@ -96,7 +96,7 @@ El aviso dice a quién detienen y cuánto queda para rodearle.
 
 ## Al mando de la policía
 
-![El despliegue, con el plano y los cinco equipos](../../capturas/policia/turno-despliegue.jpg)
+![El despliegue, con el plano y los cinco grupos](../../capturas/policia/turno-despliegue.jpg)
 
 ![Dos equipos en línea ante la pancarta, con la orden de disolver](../../capturas/policia/turno-orden-de-disolver.jpg)
 
@@ -115,6 +115,18 @@ El aviso dice a quién detienen y cuánto queda para rodearle.
 ![En horizontal](../../capturas/policia/turno-horizontal.jpg)
 
 ![Una diana marca adónde irá la pelota de goma](../../capturas/policia/armas-apunta.jpg)
+
+![El reparto de 1.300 agentes en catorce escuadrones](../../capturas/policia/escuadrones-despliegue.jpg)
+
+![Se cambia un escuadrón](../../capturas/policia/escuadrones-editor.jpg)
+
+![Un escuadrón en línea ante diez mil personas](../../capturas/policia/escuadrones-linea.jpg)
+
+![Un cordón en una calle prohibida](../../capturas/policia/escuadrones-cordon.jpg)
+
+![El mapa para mover un escuadrón](../../capturas/policia/escuadrones-mapa.jpg)
+
+![El mapa, en vertical](../../capturas/policia/escuadrones-mapa-vertical.jpg)
 
 Cómo se juega está en [Al mando de la policía](../../policia/al-mando.md).
 

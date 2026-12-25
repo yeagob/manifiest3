@@ -101,5 +101,9 @@ export const EN={
   'El día del pleno, por la mañana':'Council day, in the morning',
   'El día del pleno, a mediodía':'Council day, at midday',
   'El día del pleno, por la tarde':'Council day, in the afternoon',
-  'El pleno vota hoy si vende la imprenta al banco. Delante hay una fila de escudos.':'Today the council votes on selling the print shop to the bank. There\'s a line of shields in front.'
+  'El pleno vota hoy si vende la imprenta al banco. Delante hay una fila de escudos.':'Today the council votes on selling the print shop to the bank. There\'s a line of shields in front.',
+  'Diez mil en Barcelona':'Ten thousand in Barcelona',
+  'Mandas hasta 1.300 agentes, en escuadrones de cincuenta o más.':'You command up to 1,300 officers, in squadrons of fifty or more.',
+  'Diez mil en Madrid':'Ten thousand in Madrid',
+  'Mandas hasta 1.000 agentes, en escuadrones de cincuenta o más.':'You command up to 1,000 officers, in squadrons of fifty or more.'
 };

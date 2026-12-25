@@ -24,7 +24,7 @@ El dibujo de los escenarios, que va en [Arte](../arte/INDICE.md), y el mapa en p
 
 | Documento | Qué encontrarás | Estado |
 |---|---|---|
-| [Calle ancha](calle-ancha.md) | Propuesta de calle más ancha, con acera ancha, coches aparcados, árboles, farolas y bancos, siempre detrás de la mani. | propuesta |
+| [Calle ancha](calle-ancha.md) | Acera ancha y aparcamiento detrás de la mani, con árboles, obras, contenedores variados y gente que pasea al perro. | hecho |
 | [Describir un sitio](describir-un-sitio.md) | Cómo se describen las calles de una ciudad real con ayuda de Gemini para que el nivel se le parezca, y de dónde salen los datos. | hecho |
 | [Formato de los mapas](formato-de-mapas.md) | Qué datos da el generador de niveles desde mapas reales y cómo los usa cada parte del juego. | en-curso |
 | [Locales](locales.md) | Los bancos, multinacionales, inmobiliarias y comercios de la calle, cómo se atacan y qué cuesta cada uno. | hecho |
