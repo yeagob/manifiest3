@@ -42,7 +42,7 @@ Entre los coches que esperan en la avenida hay también taxis y furgonetas de re
 
 ## Las luces
 
-Las luces azules se encienden cuando la tensión llega a `ENCIENDE`, cuando la policía forma línea, carga o corta la mani y mientras detiene a alguien. También si el vehículo tiene `luces: true`. Las dos luces se turnan y alumbran el suelo, la fachada y a la gente que hay detrás.
+Las luces azules se encienden cuando la tensión llega a `ENCIENDE`, cuando la policía forma línea, carga o corta la mani y mientras detiene a alguien. También si el vehículo tiene `luces: true`. En «El turno de Ferrer» hay además un botón para encenderlas y apagarlas. Las dos luces se turnan y alumbran el suelo, la fachada y a la gente que hay detrás.
 
 ![Un furgón antidisturbios y uno de detenidos con las luces encendidas](../capturas/policia/luces.jpg)
 

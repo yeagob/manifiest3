@@ -28,6 +28,7 @@ export const ORDENES={
   soltar:(s,k)=>soltar(s,k),
   desplegar:(s,plan)=>!!s.mando&&!s.mando.listo&&desplegar(s,plan),
   mandar:(s,id,k)=>!!s.mando&&mandar(s,id,k),
+  luces:(s,si)=>!!s.mando?.listo&&(s.mando.sirenas=!!si,true),
   disolver:(s,l)=>!!s.mando&&disolver(s,l),
   dialogar:(s,k)=>!!s.mando&&hablarCon(s,k),
   mirar:(s,x)=>{s.eye=clamp(x,Math.min(-30,...s.blocks.map(b=>b.on?b.x-b.len-6:0)),LEN(s)+6);sync(s);}

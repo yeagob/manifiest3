@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {EFECTOS,CAPAS,efecto,efectosStep,pintarEfecto,pintarGas,pintarDisparo,pintarLuces} from '../src/particulas.js';
 import {vehiculoDe,encendidas,claseDe,tieneDe,cocheDe} from '../src/dotacion.js';
 import {newGame,step} from '../src/sim.js';
+import {ordenar} from '../src/ordenes.js';
 const pinta=f=>{const l=[];f((...a)=>l.push(a));return l;};
 test('un efecto dura lo suyo y no cambia las reglas',()=>{
   const s={time:10};for(const k of Object.keys(EFECTOS))efecto(s,k,3,2);efecto(s,'nada',3,2);assert.equal(s.efectos.length,6);
@@ -26,10 +27,13 @@ test('una mani pequeña lleva patrullas y una grande, furgones',()=>{
   const a=newGame('papel'),b=newGame('grande');assert.ok(a.vans.every(v=>['patrulla','moto'].includes(vehiculoDe(a,v))));
   const t=new Set(b.vans.map(v=>vehiculoDe(b,v)));for(const k of ['antidisturbios','furgon','ambulancia'])assert.ok(t.has(k),k);
   assert.equal(vehiculoDe(a,{id:'z1',tipo:'coche'}),'patrulla');assert.equal(vehiculoDe(a,{id:'z1',tipo:'celular'}),'celular');
-  assert.ok(a.cops.every(c=>claseDe(a,c)==='agente'));assert.ok(b.cops.some(c=>claseDe(b,c)==='antidisturbios'));assert.equal(claseDe(a,{unidad:'antidisturbios'}),'antidisturbios');
+  assert.ok(a.cops.every(c=>claseDe(a,c)==='normal'));assert.ok(b.cops.some(c=>claseDe(b,c)==='antidisturbios'));assert.equal(claseDe(a,{clase:'antidisturbios'}),'antidisturbios');
   assert.ok(tieneDe({},'casco'));assert.ok(!tieneDe({lleva:['porra']},'casco'));assert.equal(cocheDe({id:'coche1',n:1}),'taxi');
 });
 test('las luces se encienden con tensión, en una carga o si alguien las enciende',()=>{
   const s=newGame('grande'),v=s.vans[0];s.tension=0;assert.ok(!encendidas(s,v));assert.ok(encendidas(s,{...v,luces:true}));s.tension=60;assert.ok(encendidas(s,v));s.tension=0;s.charge={};assert.ok(encendidas(s,v));
 });
 test('la partida limpia los efectos sola',()=>{const s=newGame('grande');s.ev=null;efecto(s,'impacto',2,2);for(let i=0;i<60;i++)step(s);assert.equal(s.efectos.length,0);});
+test('al mando de la policía, quien juega enciende y apaga las luces',()=>{
+  const s=newGame('turno');ordenar(s,'desplegar',s.mando.plan);s.tension=0;const v=s.vans[0];assert.ok(ordenar(s,'luces',true));assert.ok(encendidas(s,v));ordenar(s,'luces',false);s.tension=90;assert.ok(!encendidas(s,v));assert.ok(encendidas(s,{...v,luces:true}));
+});

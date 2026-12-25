@@ -5,7 +5,7 @@ export const EN={
   'EXP. 1962':'FILE 1962',
   'Furgón antidisturbios':'Riot van',
   'ANTIDISTURBIOS':'RIOT UNIT',
-  'Furgón de detenidos':'Prisoner van',
+  'Furgón de detenidos':'Detainee van',
   'TRASLADOS':'TRANSFERS',
   'Moto de policía':'Police motorbike',
   'Ambulancia':'Ambulance',

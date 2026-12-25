@@ -17,7 +17,7 @@ import {mobiliarioStep} from './mobiliario.js';
 import {barricadasStep,esquivar,estorbos,lastre} from './barricadas.js';
 import {actStep,poseAct} from './acciones.js';
 import {desalojoStep,nuevoDesalojo} from './desalojo.js';
-import {mandoStep,nuevoMando,preparar} from './mando.js';
+import {mandoStep,nuevoMando,preparar,adaptarMando} from './mando.js';
 import {efectosStep} from './particulas.js';
 import {stage,stages,end,STAGES,CANTICOS} from './etapas.js';
 import {portaStep,puesto,rodeo,contener} from './lona.js';
@@ -465,6 +465,6 @@ function routeStep(s){
 export const goalNow=s=>{const g=optOf(s,s.seg).goal;if(!g)return [0,1];if(g.join)return [block(s,g.join).on?1:0,1];return [Math.min(g.n,g.deeds.reduce((n,k)=>n+(s.segDeeds[k]||0),0)),g.n];};
 export const save=s=>JSON.stringify(s);
 export function load(txt){
-  try{const s=JSON.parse(txt);if(s.version!==VERSION||!LEVELS[s.level])return null;montar(defs(s));if(s.ended||!STAGES[s.level][s.stage]||!Array.isArray(s.people)||!s.people.every(p=>who(p.id)&&Number.isFinite(p.x+p.y+p.energy+p.fear))||!get(s,s.ctrl))return null;adaptar(s);return s;}catch{return null;}
+  try{const s=JSON.parse(txt);if(s.version!==VERSION||!LEVELS[s.level])return null;montar(defs(s));if(s.ended||!STAGES[s.level][s.stage]||!Array.isArray(s.people)||!s.people.every(p=>who(p.id)&&Number.isFinite(p.x+p.y+p.energy+p.fear))||!get(s,s.ctrl))return null;adaptar(s);adaptarMando(s);return s;}catch{return null;}
 }
 export const chants=s=>chantsOf(s,block(s,lead(s).b));
