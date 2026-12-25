@@ -41,6 +41,7 @@ Lo más reciente va arriba, agrupado por día. Cada fila dice qué se decidió y
 
 | Decisión | Afecta a |
 |---|---|
+| Hay un tráiler del lado de la policía, solo en castellano, que da la vuelta al de la imprenta: unos okupas están en un edificio que no les pertenece y hay que echarlos. Se cuenta en serio, sin ironía, y la causa y la campaña son las mismas en los dos lados | [Tráiler policial](../produccion/trailer-policial.md) |
 | Hay buenos informes de heridos, de policías y de manifestantes. Al mando de la policía se puede mentir sobre cuántos heridos propios hay | [Informe de heridos](../policia/heridos.md) |
 | Al mando de la policía se pueden usar gases lacrimógenos, la pistola de pelotas de goma, porras y escudos, y disparar a la gente. El camión de agua queda fuera y el espray pimienta, por ahora, también | [Armas y equipo](../policia/armas.md) |
 | Un policía rodeado por la multitud puede perder el casco, el escudo y la porra | [Armas y equipo](../policia/armas.md#cuando-rodean-a-un-agente) |

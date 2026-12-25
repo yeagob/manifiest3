@@ -67,7 +67,7 @@ Aquí empieza cualquier trabajo sobre el juego. Elige la carpeta por lo que nece
 | [Policía](policia/INDICE.md) | Unidades, vehículos, cordones, detenciones y cargas, y qué las provoca. | 8 |
 | [Proceso](proceso/INDICE.md) | Archivo de todas las versiones de las imágenes, en orden, con los pasos que se dieron y cómo se hizo cada una. | 75 |
 | &nbsp;&nbsp;↳ [Pasos](proceso/pasos/INDICE.md) | Un documento por paso, del primero al último: qué se buscaba, cómo se hizo, qué cambió y sus imágenes. | 74 |
-| [Producción](produccion/INDICE.md) | Compilar, probar, publicar, plan de trabajo y resultados de las pruebas. | 5 |
+| [Producción](produccion/INDICE.md) | Compilar, probar, publicar, plan de trabajo y resultados de las pruebas. | 6 |
 | [Técnica](tecnica/INDICE.md) | Arquitectura, simulación, rendimiento, carga por zonas, móvil, WebGL y guardado. | 11 |
 | [Visión](vision/INDICE.md) | Qué juego es, qué ha decidido Santiago, qué deja para más adelante y qué significa cada palabra propia. | 7 |
 
