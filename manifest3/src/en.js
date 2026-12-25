@@ -69,6 +69,7 @@ import {EN as mando} from './en/mando.js';
 import {EN as manis} from './en/manis.js';
 import {EN as mapa} from './en/mapa.js';
 import {EN as marcas} from './en/marcas.js';
+import {EN as maquetas} from './en/maquetas.js';
 import {EN as microfono} from './en/microfono.js';
 import {EN as misiones} from './en/misiones.js';
 import {EN as mobiliario} from './en/mobiliario.js';
@@ -182,6 +183,7 @@ export const EN=Object.assign({},
   mando,
   manis,
   mapa,
+  maquetas,
   marcas,
   microfono,
   misiones,

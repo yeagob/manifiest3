@@ -40,6 +40,8 @@ La policía llega a cada mani con vehículos distintos según cuánta gente trae
 
 Entre los coches que esperan en la avenida hay también taxis y furgonetas de reparto. Se puede hablar con quien conduce, como en los demás.
 
+La patrulla y el furgón son ya maquetas en 3D. Los demás son todavía recortes planos.
+
 ## Las luces
 
 Las luces azules se encienden cuando la tensión llega a `ENCIENDE`, cuando la policía forma línea, carga o corta la mani y mientras detiene a alguien. También si el vehículo tiene `luces: true`. En «El turno de Ferrer» hay además un botón para encenderlas y apagarlas. Las dos luces se turnan y alumbran el suelo, la fachada y a la gente que hay detrás.
@@ -54,7 +56,7 @@ Están en `s.vans`: `id`, `x`, `y`, `tipo`, `luces`, `dir` (1 mira a la derecha 
 
 ## Cómo se añade otro
 
-Su dibujo va en `VEHICULOS`, en `src/vehiculos.js`, con `box` si es más grande que el furgón y `luces` si las lleva: una lista con el centro de cada una, en metros. Después se añade a las listas de `src/dotacion.js` si tiene que salir solo.
+Su [maqueta de cartón](../arte/maquetas.md) va en `MAQUETAS`, en `src/maquetas.js`, como explica la skill `ampliar-maquetas`. Su recorte plano va en `VEHICULOS`, en `src/vehiculos.js`, con `box` si es más grande que el furgón y `luces` si las lleva: una lista con el centro de cada una, en metros. Después se añade a las listas de `src/dotacion.js` si tiene que salir solo.
 
 ## Límites
 
@@ -62,6 +64,7 @@ No hay camión de agua: Santiago lo dejó fuera. Los vehículos solo se dibujan;
 
 ## Relacionado
 
+- [Maquetas de cartón](../arte/maquetas.md)
 - [Partículas y luces](../arte/particulas.md)
 - [Táctica policial](tactica.md)
 - [Al mando de la policía](al-mando.md)

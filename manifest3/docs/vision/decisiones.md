@@ -41,6 +41,7 @@ Lo más reciente va arriba, agrupado por día. Cada fila dice qué se decidió y
 
 | Decisión | Afecta a |
 |---|---|
+| Todos los vehículos, también los de la policía, y los contenedores son maquetas de cartón en 3D, simples pero reconocibles. Se mezclan con objetos planos y no giran hacia la cámara | [Maquetas de cartón](../arte/maquetas.md) |
 | Hay buenos informes de heridos, de policías y de manifestantes. Al mando de la policía se puede mentir sobre cuántos heridos propios hay | [Informe de heridos](../policia/heridos.md) |
 | Al mando de la policía se pueden usar gases lacrimógenos, la pistola de pelotas de goma, porras y escudos, y disparar a la gente. El camión de agua queda fuera y el espray pimienta, por ahora, también | [Armas y equipo](../policia/armas.md) |
 | Un policía rodeado por la multitud puede perder el casco, el escudo y la porra | [Armas y equipo](../policia/armas.md#cuando-rodean-a-un-agente) |
