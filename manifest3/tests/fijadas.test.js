@@ -21,5 +21,5 @@ test('en una mani tranquila los contenedores no ofrecen nada y lo dicen',()=>{co
 test('en un desalojo, sacar a quien tiene miedo y el banco salen aunque la barra esté llena',()=>{
   const s=newGame('desalojo',null,3),p=lead(s),q=s.people.find(q=>q.role==='mani'&&!q.kid&&q!==p),l=s.locales.find(l=>l.tipo==='banco'),llena=usa('vamos','parad','ruido','sentaos');s.stage=1;s.tension=70;
   q.doubt=40;p.x=q.x-.5;p.y=q.y;assert(ks(barra(s,[],llena)).includes('hacer:sacar'));
-  p.x=l.x+l.w/2;p.y=1;const b=barra(s,[],llena);assert(ks(b).includes('hacer:escaparate'),ks(b).join());assert(b.length<=HUECOS);
+  p.x=l.x+l.w/2;p.y=-3;const b=barra(s,[],llena);assert(ks(b).includes('hacer:escaparate'),ks(b).join());assert(b.length<=HUECOS);
 });

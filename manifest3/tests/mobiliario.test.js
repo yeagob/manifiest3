@@ -11,8 +11,8 @@ const corre=(s,t,i)=>{for(let n=0;n<t*30;n++)step(s,i);};
 const junto=(p,o,d=-1.4)=>{p.x=p.ox=o.x+d;p.y=p.oy=o.y;p.ord='sola';p.stay=true;};
 const hace=(s,p,id)=>{assert(act(s,id,p),id);while(p.act)step(s);};
 const pieza=(s,k,n=0)=>s.objects.filter(o=>o.k===k)[n];
-const cruza=(s,p,o)=>{junto(p,o);hace(s,p,'arrastrar');corre(s,3.2,{x:0,y:1});hace(s,p,'arrastrar');};
-test('hay contenedores en el recorrido de todas las misiones',()=>{for(const k of ORDEN){const l=LEVELS[k].objects.filter(o=>o.k==='contenedor');assert(l.length>=3,k);}assert(Object.values(LEVELS).filter(L=>L.objects.some(o=>o.k==='obra')).length>=5);});
+const cruza=(s,p,o)=>{junto(p,o);hace(s,p,'arrastrar');corre(s,5,{x:0,y:1});hace(s,p,'arrastrar');};
+test('hay contenedores en el recorrido de todas las misiones',()=>{for(const k of ORDEN){const l=LEVELS[k].objects.filter(o=>o.k==='contenedor');assert(l.length>=2,k);l.map(o=>o.x).sort((a,b)=>a-b).forEach((x,i,t)=>assert(!i||x-t[i-1]>=15,k+x));}assert(Object.values(LEVELS).filter(L=>L.objects.some(o=>o.k==='obra')).length>=5);});
 test('de un contenedor salen palos y cosas que lanzar, y se acaba',()=>{
   const {s,p}=nueva(),o=pieza(s,'contenedor'),visto=new Set();
   for(let i=0;i<DENTRO.length;i++){junto(p,o);hace(s,p,'rebuscar');p.items.forEach(k=>visto.add(k));}
@@ -48,6 +48,6 @@ test('arde todo lo que puede arder, y las piedras no',()=>{
   const t=nueva();t.p.items=['mechero'];const o=pieza(t.s,'contenedor');o.y=3;o.bar=1;junto(t.p,o);hace(t.s,t.p,'fuego');assert(o.fire>0&&o.bar);
 });
 test('con un palo se rompe un escaparate y el palo se gasta',()=>{
-  const {s,p}=nueva('cordon',10),l=s.locales.find(l=>!l.roto);p.x=p.ox=l.x+l.w/2;p.y=p.oy=.7;p.ord='sola';p.stay=true;assert.equal(act(s,'escaparate',p),false);p.items=['palo'];hace(s,p,'escaparate');
+  const {s,p}=nueva('cordon',10),l=s.locales.find(l=>!l.roto);p.x=p.ox=l.x+l.w/2;p.y=p.oy=-3;p.ord='sola';p.stay=true;assert.equal(act(s,'escaparate',p),false);p.items=['palo'];hace(s,p,'escaparate');
   assert(l.roto);assert.equal(queda(p,'palo'),2);
 });

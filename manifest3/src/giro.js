@@ -13,12 +13,13 @@ export const LEJOS=46;
 export const ALCANCE=30;
 export const ENFRENTE=8.3;
 export const HOLGURA=1.9;
-const FONDO=-.3,DESFASE=17,BRAZO=1.45,CORTE=.3,TIRAS=12,BLANCO=0xffffff,NEGRO=0x261b20,ROJO=num(RED),ORO=num(GOLD),PAPEL=num(CREAM);
-export function crearGiro({G,Z,R,calle,figurar,vehicular,tirado,suelta,luzSuelo,coche,pegadas=()=>{}}){
+const ADORNO=/^(farola|papelera|cono|aviso|arena|arbol\d)$/,DESFASE=17,BRAZO=1.45,CORTE=.3,TIRAS=12,BLANCO=0xffffff,NEGRO=0x261b20,ROJO=num(RED),ORO=num(GOLD),PAPEL=num(CREAM);
+export function crearGiro({perro,G,Z,R,calle,figurar,vehicular,tirado,suelta,luzSuelo,coche,vol,modelo,rumbo,maqueta,destellos,hojaT,pegadas=()=>{}}){
   const C={x:0,y:0,c:1,s:0,F:1,W:1,H:1,hor:0,alto:OJOS,D:1};
-  let vistos=[];
+  let vistos=[],FONDO=0;
   const hondo=(x,y)=>(x-C.x)*C.c+(y-C.y)*C.s,lado=(x,y)=>(y-C.y)*C.c-(x-C.x)*C.s;
   const X=(r,z)=>C.W/2+C.F*r/z,Y=(h,z)=>C.hor+C.F*(C.alto-h)/z;
+  const K={ojo:[0,0,0],cerca:.12,foco:1,ver:(x,y,h)=>[lado(x,y),h,hondo(x,y)],pon(q){q[0]=X(q[0],q[2]);q[1]=Y(q[1],q[2]);}};
   function camara(s,q,w,h,d){
     const p=get(s,q.id)||get(s,s.ctrl),a=q.ang||0,campo=clamp(q.campo||1.2,.3,2);C.W=w;C.H=h;C.D=d;C.c=Math.cos(a);C.s=Math.sin(a);C.F=w/2/Math.tan(campo/2);C.hor=h/2+C.F*Math.tan(clamp(q.alto||0,-.6,.6));C.alto=OJOS+(q.sube||0);C.x=q.x??p.x;C.y=q.y??p.y;
     if(q.selfie){const r=-.15*w*BRAZO/C.F;C.alto=p.kid?1.15:1.62;C.x=p.x-C.c*BRAZO+C.s*r;C.y=p.y-C.s*BRAZO-C.c*r;}return p;
@@ -41,7 +42,7 @@ export function crearGiro({G,Z,R,calle,figurar,vehicular,tirado,suelta,luzSuelo,
     const t=calle.tema(C.x),{W,H,hor}=C,top=clamp(hor,0,H);G.cuad([0,top,W,top,W,H,0,H],tono(t.ground,-.12));const w=3.4,a=Math.floor((C.x-LEJOS*1.5)/w),b=Math.ceil((C.x+LEJOS*1.5)/w);
     for(let i=a;i<=b;i++){
       const x=i*w,c=calle.color(i,x+1),pie=Math.abs(x+w/2-C.x)<22;if(!pie){suelo4(x,x+w+.05,FONDO,ENFRENTE,c,1);continue;}
-      for(let m=0;m<2;m++)for(let n=0;n<5;n++){
+      for(let m=0;m<2;m++)for(let n=0;n<Math.ceil((ENFRENTE-FONDO)/1.72);n++){
         const x0=x+m*w/2,x1=x0+w/2+.02,y0=FONDO+n*1.72,y1=y0+1.74,l=[[x0,y0],[x1,y0],[x1,y1],[x0,y1]],z=l.map(q=>hondo(...q));if(Math.max(...z)<CORTE)continue;
         if(Math.min(...z)<CORTE){plano(l,c);continue;}const o=i&1,g=o?1.5:.22,u=[];const p=[];for(let k=0;k<4;k++){p.push(X(lado(...l[k]),z[k]),Y(0,z[k]));u.push(l[k][0]*g,l[k][1]*g*(o?1:1.23));}G.cuad(p,c,1,u,o?.2:.18,o);
       }
@@ -81,28 +82,38 @@ export function crearGiro({G,Z,R,calle,figurar,vehicular,tirado,suelta,luzSuelo,
   }
   function pinta(s,q,t,w,h,d){
     const clave=o=>o.k==='objeto'?'o'+s.objects.indexOf(o.o):o.k==='suelo'?'s'+s.suelo.indexOf(o.o):o.o?.id;
-    const yo=camara(s,q,w,h,d),oculta=q.dron?'':q.oculta??yo.id,l=[],mete=(o,k,x,y,m=CERCA)=>{let z=hondo(x,y),r=lado(x,y),n=Math.hypot(z,r);if(q.ojos&&(k==='persona'||k==='npc'||k==='objeto'&&q.foco?.has('o'+s.objects.indexOf(o)))&&n<HOLGURA&&n>.05){const g=HOLGURA/n;z*=g;r*=g;n=HOLGURA;}if(z<.5||n<m||n>LEJOS||Math.abs(r)*C.F/z>w/2+C.F*3.4/z)return;l.push({o,k,z,n,X:X(r,z),Y:Y(0,z),e:C.F/z});};
+    const yo=camara(s,q,w,h,d),oculta=q.dron?'':q.oculta??yo.id,l=[],mete=(o,k,x,y,m=CERCA)=>{const mo=/^(objeto|coche|furgon|camion)$/.test(k)&&modelo(s,k,o);if(mo){monta(o,k,x,y,mo);return;}let z=hondo(x,y),r=lado(x,y),n=Math.hypot(z,r);if(q.ojos&&(k==='persona'||k==='npc'||k==='objeto'&&q.foco?.has('o'+s.objects.indexOf(o)))&&n<HOLGURA&&n>.05){const g=HOLGURA/n;z*=g;r*=g;n=HOLGURA;}if(z<.5||n<m||n>LEJOS||Math.abs(r)*C.F/z>w/2+C.F*3.4/z)return;l.push({o,k,z,n,X:X(r,z),Y:Y(0,z),e:C.F/z});};
+    function monta(o,k,x,y,m){
+      let z=hondo(x,y),r=lado(x,y),n=Math.hypot(z,r);if(q.ojos&&k==='objeto'&&q.foco?.has('o'+s.objects.indexOf(o))&&n<HOLGURA&&n>.05){const g=HOLGURA/n;x=C.x+(x-C.x)*g;y=C.y+(y-C.y)*g;z*=g;r*=g;n=HOLGURA;}
+      if(n>LEJOS||z<-3||z>3&&Math.abs(r)*C.F/z>w/2+C.F*3.4/z)return;const p={x,y,ang:rumbo(k,o)};K.ojo=[C.x,C.y,C.alto];if(vol.dentro(K,m,p))return;const d=Math.max(z,.5);l.push({o,k,z,n,m,p,X:X(r,d),Y:Y(0,d),e:C.F/d});
+    }
     for(const p of s.people)if(p.role!=='arrested'&&p.id!==oculta)mete(p,'persona',p.x,p.y,q.selfie?2:CERCA);for(const p of s.cops)mete(p,'policia',p.x,p.y,1.3);for(const p of s.npcs)mete(p,'npc',p.x,p.y);
-    for(const o of s.suelo||[])mete(o,'suelo',o.x,o.y);for(const o of s.objects)mete(o,'objeto',o.x,o.y,1.2);for(const o of s.cars)mete(o,'coche',o.x,o.y,2.6);for(const o of s.vans)mete(o,'furgon',o.x,o.y,2.8);
+    for(const o of s.suelo||[])mete(o,'suelo',o.x,o.y);for(const o of s.objects)mete(o,'objeto',o.x,o.y,1.2);for(const o of s.cars)mete(o,'coche',o.x,o.y,2.6);for(const o of s.vans)mete(o,'furgon',o.x,o.y,2.8);for(const o of s.comitiva||[])mete(o,o.abre?'furgon':'coche',o.x,o.y,2.6);
     for(const g of s.gases||[])for(let i=0;i<CAPAS.length;i++)mete({g,i},'gas',g.x,g.y+pasoGas(g,i));for(const o of s.disparos||[])mete(o,'disparo',o.x,o.y);for(const o of s.efectos||[])mete(o,'efecto',o.x,o.y);
+    for(const q of calle.adornos())mete(q.o,q.k,q.x,q.y,1.2);
     for(const b of s.blocks)if(b.on&&b.kind==='sindicato')mete(b,'camion',b.x-3.6*b.len/b.full,4.5,2.8);
     const c=portadores(s),tela=i=>{const q=telaEn(c,1-i/TIRAS);return [q.x,q.y];};if(c&&Math.abs(c.lejos.x-C.x)<LEJOS)for(let i=0;i<TIRAS;i++){const m=tela(i+.5),z=hondo(...m);if(z>.4)l.push({k:'lona',i,z});}
-    l.sort((a,b)=>b.z-a.z);G.empezar(w,h);calle.unir();cielo();suelo();casas(s);
-    for(const a of calle.arboles()){const z=hondo(a.x,-.1);if(z>1&&z<LEJOS)G.pieza(Z['arbol'+a.i%4],C.F/z,0,0,C.F/z,X(lado(a.x,-.1),z),Y(0,z),BLANCO,1,false);}
-    const gira=o=>-C.s*(o.o.dir||1)<0;for(const o of l)if(o.k==='furgon')luzSuelo(s,o.o,vehiculoDe(s,o.o),o.X,o.Y,o.e,gira(o));
-    for(const o of l)if(!/^(lona|gas|disparo|efecto)$/.test(o.k)){const g=/^(coche|furgon|camion)$/.test(o.k)?3.2:1;G.pieza(Z.sombra,o.e*g,0,0,o.e*g*.9,o.X,o.Y,NEGRO,.5,false);}
+    l.sort((a,b)=>b.z-a.z);K.ojo=[C.x,C.y,C.alto];K.foco=C.F;G.empezar(w,h);calle.unir();FONDO=calle.sec.fachada;cielo();suelo();casas(s);
+    for(const a of calle.arboles()){const y=calle.sec.arbol,z=hondo(a.x,y);if(z>1&&z<LEJOS)G.pieza(Z['arbol'+a.i%4],C.F/z,0,0,C.F/z,X(lado(a.x,y),z),Y(0,z),BLANCO,1,false);}
+    const gira=o=>-C.s*(o.o.dir||1)<0;for(const o of l)if(o.m)destellos(s,K,o.m,o.o,o.p,true);else if(o.k==='furgon')luzSuelo(s,o.o,vehiculoDe(s,o.o),o.X,o.Y,o.e,gira(o));
+    for(const o of l)if(o.m)vol.sombra(K,o.m,o.p,NEGRO,.42);else if(!/^(lona|gas|disparo|efecto)$/.test(o.k)){const g=/^(coche|furgon|camion)$/.test(o.k)?3.2:1;G.pieza(Z.sombra,o.e*g,0,0,o.e*g*.9,o.X,o.Y,NEGRO,.5,false);}
     const marca={flip:false,vista:'',cerco:0,grosor:0},dentro=o=>o.k==='lona'?o.z<4:!!q.foco?.has(clave(o)),orden=q.ojos?[...l.filter(o=>!dentro(o)),null,...l.filter(o=>dentro(o)&&clave(o)!==q.elige),...l.filter(o=>dentro(o)&&clave(o)===q.elige)]:l;if(q.ojos)vistos=[];
     for(const o of orden){
       if(!o){if(q.miran)G.cuad([0,0,w,0,w,h,0,h],NEGRO,.38);continue;}
       const cerca=q.ojos&&o.k!=='lona'&&dentro(o);if(q.ojos&&(cerca||o.k==='persona'))vistos.push({id:clave(o),X:o.X,Y:o.Y,k:o.e,z:o.z});marca.cerco=!cerca?0:clave(o)===q.elige?ORO:o.k==='objeto'||q.mios.has(o.o.id)?PAPEL:0;marca.grosor=marca.cerco===ORO?5*d:2.6*d;
       if(o.k==='lona'){const p=lona(R,s.lemaTexto||lemaOf(s).text,1.4),a=tela(o.i),b=tela(o.i+1),v={pag:p.pag,v0:p.v0,v1:p.v1,u0:p.u0+(p.u1-p.u0)*o.i/TIRAS,u1:p.u0+(p.u1-p.u0)*(o.i+1)/TIRAS};pared(R.tex,v,a[0],b[0],a[1],b[1],.48,1.46);continue;}
-      if(o.k==='objeto'||o.k==='coche'){const m=o.k==='coche'?coche(o.o):Z[o.o.k+(o.o.dead||o.o.life<45?'!':'')];if(m&&marca.cerco&&o.k==='objeto')for(let i=0;i<8;i++)G.pieza(m,o.e,0,0,o.e,o.X+Math.cos(i*.7854)*marca.grosor,o.Y+Math.sin(i*.7854)*marca.grosor,marca.cerco,1,true);if(m)G.pieza(m,o.e,0,0,o.e,o.X,o.Y,BLANCO,1,false);if(m&&o.k==='objeto'&&!o.o.dead)pegadas(s,s.objects.indexOf(o.o),(p,x,y,e)=>G.pieza(p,o.e*e,0,0,o.e*e,o.X+x*o.e,o.Y-y*o.e,BLANCO,1,false));
+      if(o.m){
+        maqueta(s,K,o.m,o.o,o.p,o.k==='objeto'?marca.cerco:0,marca.grosor);const f=o.p.y+.5;if(o.k==='objeto'&&!o.o.dead&&C.y>f)pegadas(s,s.objects.indexOf(o.o),(p,x,h,e)=>{const x0=o.p.x+x-p.ox*e,h1=h+p.oy*e;pared(hojaT,p,x0,x0+p.w*e,f,f,h1-p.h*e,h1);});
+        if(!(o.o.fire>0))continue;
+      }
+      if(o.k==='objeto'||o.k==='coche'){const m=o.m?null:o.k==='coche'?coche(o.o):Z[o.o.k+(o.o.dead||o.o.life<45?'!':'')];if(m&&marca.cerco&&o.k==='objeto')for(let i=0;i<8;i++)G.pieza(m,o.e,0,0,o.e,o.X+Math.cos(i*.7854)*marca.grosor,o.Y+Math.sin(i*.7854)*marca.grosor,marca.cerco,1,true);if(m)G.pieza(m,o.e,0,0,o.e,o.X,o.Y,BLANCO,1,false);if(m&&o.k==='objeto'&&!o.o.dead)pegadas(s,s.objects.indexOf(o.o),(p,x,y,e)=>G.pieza(p,o.e*e,0,0,o.e*e,o.X+x*o.e,o.Y-y*o.e,BLANCO,1,false));
         if(o.o.fire>0)for(let i=0;i<9;i++){const r=seeded(i*13+(o.o.id||0));G.pieza(Z['llama'+i%4],o.e*(.8+r()*.5),0,0,o.e*(1+r()),o.X+((i/8-.5)*2.2)*o.e,o.Y-.25*o.e,[ROJO,0xd9702f,ORO][i%3],1,false);}continue;}
+      if(ADORNO.test(o.k)){G.pieza(Z[o.k],o.e*(o.o.e||1),0,0,o.e*(o.o.e||1),o.X,o.Y,o.o.tinte??BLANCO,1,false);continue;}
       if(o.k==='suelo'){tirado(o.o,o.X,o.Y,o.e);continue;}
       if(o.k==='furgon'||o.k==='camion'){vehicular(s,o.o,o.k==='camion'?'camion':vehiculoDe(s,o.o),o.X,o.Y,o.e,o.k==='camion'?-C.s<0:gira(o));continue;}
       if(o.k==='gas'||o.k==='disparo'||o.k==='efecto'){suelta(s,o.k,o.o,o.X,o.Y,o.e);continue;}
       const sen=(o.o.dir||1)*-C.s,atras=(o.o.dir||1)*C.c;if(cerca||q.miran&&(o.k==='persona'||o.k==='npc')||!q.dron&&(!q.ojos||q.miran)&&o.n<9&&(o.o.h||0)%6||atras<-.55){marca.vista='frente';marca.flip=o.X>w/2;}else if(atras>.55){marca.vista='espalda';marca.flip=sen<0;}else {marca.vista='';marca.flip=sen<0;}
-      figurar(s,o.o,o.k,o.X,o.Y,o.e,t,marca);
+      figurar(s,o.o,o.k,o.X,o.Y,o.e,t,marca);if(o.o.perro&&o.k==='persona')perro(o.o,o.X,o.Y,o.e,marca.flip?-1:1,t);
     }
     if(q.ojos)for(const u of q.puntos||[]){const z=hondo(u.x,u.y);if(z>.5)vistos.push({id:u.id,X:X(lado(u.x,u.y),z),Y:Y(0,z),k:C.F/z,z});}
     if(q.selfie){const z=BRAZO;marca.vista='frente';marca.flip=false;marca.cerco=0;figurar(s,yo,'persona',X(lado(yo.x,yo.y),z),Y(0,z),C.F/z,t,marca);}

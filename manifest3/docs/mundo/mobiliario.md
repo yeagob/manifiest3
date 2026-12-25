@@ -2,7 +2,7 @@
 titulo: Contenedores y vallas de obra
 resumen: Lo que hay en la calle para rebuscar, empujar, quemar, pintar y levantar barricadas, y cuándo se puede.
 estado: hecho
-actualizado: 2026-12-24
+actualizado: 2026-12-25
 codigo: [src/mobiliario.js, src/barricadas.js]
 skills: [ampliar-acciones]
 ---
@@ -28,7 +28,7 @@ Estás en: [Documentación de Manifiest](../INDICE.md) › [Mundo](INDICE.md)
 
 <!-- navegacion:fin -->
 
-En la acera hay contenedores en todas las misiones y, según la zona, vallas de obra, palés, papeleras y puestos del mercado. En contenedores y vallas se puede pintar y pegar carteles siempre. Lo demás, solo cuando la calle se revuelve: todos arden, de los contenedores se sacan cosas, y contenedores y vallas se empujan hasta la calzada para hacer una barricada.
+Junto a la acera hay contenedores en todas las misiones y, según la zona, vallas de obra, palés, papeleras y puestos del mercado. En contenedores y vallas se puede pintar y pegar carteles siempre. Lo demás, solo cuando la calle se revuelve: todos arden, de los contenedores se sacan cosas, y contenedores y vallas se empujan hasta la calzada para hacer una barricada.
 
 ![Un contenedor y una valla en la calzada frenan a cuatro agentes](../capturas/acciones/barricada.jpg)
 
@@ -95,7 +95,7 @@ En una mani tranquila, si no se puede hacer nada con una pieza, la etiqueta dice
 
 ## Dónde están
 
-Cada misión los coloca en `objects`, en `levels.js`: `contenedor`, `obra`, `puesto`, `pales` y `papelera`. En el [editor](../editor/diseno.md) cada una tiene su herramienta.
+Cada misión los coloca en `objects`, en `levels.js`: `contenedor`, `obra`, `escombros`, `puesto`, `pales` y `papelera`. Los escombros van en una [zona en obras](calle-ancha.md#zonas-en-obras) y los contenedores, [separados y de cinco clases](calle-ancha.md#contenedores). En el [editor](../editor/diseno.md) cada una tiene su herramienta.
 
 ## Límites
 
@@ -107,6 +107,7 @@ Desde `manifest3`, `node --test tests/mobiliario.test.js` prueba las reglas. Tra
 
 ## Relacionado
 
+- [Maquetas de cartón](../arte/maquetas.md): cómo está hecho el contenedor.
 - [Cosas de la calle](../interfaz/cosas-de-la-calle.md)
 - [Acciones de calle](../acciones/acciones-de-calle.md)
 - [Objetos](../acciones/inventario/objetos.md)

@@ -51,7 +51,7 @@ test('en un furgón no suben más de los que caben',()=>{
   ordenar(s,'custodiar','furgon');corre(s,90,s=>!noSubir(s));ordenar(s,'custodiar','subir');corre(s,120,s=>cuentaDe(s).furgon>=PLAZAS&&!detenidos(s).sube);assert.equal(cuentaDe(s).furgon,PLAZAS);assert.ok(cuentaDe(s).lugar>=1);
 });
 test('sin nadie que vigile, los detenidos se van y vuelven a la mani',()=>{
-  const s=conPresos(1);const n=gente(s);corre(s,25,s=>!cuentaDe(s).total,s=>{for(const c of s.cops)c.herido=c.fuera=true;});assert.equal(cuentaDe(s).total,0);assert.equal(detenidos(s).escapados,1);assert.equal(gente(s),n+1);assert.equal(s.stats.arrested.length,0);
+  const s=conPresos(1);s.mando.prohibidas=[];corre(s,20);const n=gente(s);corre(s,25,s=>!cuentaDe(s).total,s=>{for(const c of s.cops)c.herido=c.fuera=true;});assert.equal(cuentaDe(s).total,0);assert.equal(detenidos(s).escapados,1);assert.equal(gente(s),n+1);assert.equal(s.stats.arrested.length,0);
 });
 test('el turno no acaba mientras quede alguien detenido en la calle',()=>{
   const s=conPresos(1);ordenar(s,'disolver',[0,1,2]);corre(s,260);assert.ok(!s.ended);assert.equal(cuentaDe(s).total,1);
@@ -60,4 +60,16 @@ test('el turno no acaba mientras quede alguien detenido en la calle',()=>{
 });
 test('una partida guardada con detenidos sigue igual',()=>{
   const s=conPresos(2);ordenar(s,'custodiar','furgon');const q=load(save(s));corre(s,20);corre(q,20);assert.equal(save(s),save(q));
+});
+test('en una mani de diez mil también se detiene y se traslada',()=>{
+  const s=newGame('diezmil');ordenar(s,'desplegar',s.mando.plan);s.eye=cola(s);corre(s,5);const e=s.mando.equipos.find(e=>e.lugar==='detras');
+  assert.ok(ordenar(s,'custodiar','lugar',cola(s)-12,1));for(const p of cerca(s,2))p.visto=VISTO;assert.ok(ordenar(s,'mandar',e.id,'detener'));corre(s,40,s=>cuentaDe(s).lugar===2);assert.equal(cuentaDe(s).lugar,2);
+  assert.ok(ordenar(s,'custodiar','furgon'));corre(s,300,s=>!noSubir(s));assert.ok(ordenar(s,'custodiar','subir'));corre(s,30,s=>!noLlevar(s));assert.ok(ordenar(s,'custodiar','llevar'));corre(s,60,s=>cuentaDe(s).llevados===2);assert.equal(cuentaDe(s).llevados,2);
+});
+test('un equipo que va de camino no detiene, y quien vigila se queda aunque su equipo se vaya',()=>{
+  const s=conPresos(1);corre(s,2);const [c]=guardias(s),e=equipo(s,c.equipo);assert.ok(ordenar(s,'trasladar',e.id,e.lugar==='detras'?'reserva':'detras'));assert.ok(e.viaje);assert.ok(PUEDE.detener(s,e));
+  corre(s,40,s=>!e.viaje,()=>assert.ok(Math.abs(c.x-detenidos(s).lugar.x)<8));assert.equal(cuentaDe(s).lugar,1);
+});
+test('los coches que siguen a la mani dejan libre el lugar de detenidos',()=>{
+  const s=conPresos(1),l=detenidos(s).lugar;corre(s,8);for(const v of s.comitiva)if(!v.abre&&v.x>l.x-5&&v.x<l.x+5)assert.ok(v.y>4);
 });

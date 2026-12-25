@@ -24,6 +24,7 @@ Estás en: [Documentación de Manifiest](../../INDICE.md) › [Arte](../INDICE.m
 - [Una detención](#una-detención)
 - [Al mando de la policía](#al-mando-de-la-policía)
 - [Vehículos, luces y gas](#vehículos-luces-y-gas)
+- [Los dos niveles y la comitiva](#los-dos-niveles-y-la-comitiva)
 - [Heridos](#heridos)
 - [Relacionado](#relacionado)
 
@@ -95,7 +96,7 @@ El aviso dice a quién detienen y cuánto queda para rodearle.
 
 ## Al mando de la policía
 
-![El despliegue, con el plano y los cinco equipos](../../capturas/policia/turno-despliegue.jpg)
+![El despliegue, con el plano y los cinco grupos](../../capturas/policia/turno-despliegue.jpg)
 
 ![Dos equipos en línea ante la pancarta, con la orden de disolver](../../capturas/policia/turno-orden-de-disolver.jpg)
 
@@ -125,6 +126,18 @@ El aviso dice a quién detienen y cuánto queda para rodearle.
 
 ![Una diana marca adónde irá la pelota de goma](../../capturas/policia/armas-apunta.jpg)
 
+![El reparto de 1.300 agentes en catorce escuadrones](../../capturas/policia/escuadrones-despliegue.jpg)
+
+![Se cambia un escuadrón](../../capturas/policia/escuadrones-editor.jpg)
+
+![Un escuadrón en línea ante diez mil personas](../../capturas/policia/escuadrones-linea.jpg)
+
+![Un cordón en una calle prohibida](../../capturas/policia/escuadrones-cordon.jpg)
+
+![El mapa para mover un escuadrón](../../capturas/policia/escuadrones-mapa.jpg)
+
+![El mapa, en vertical](../../capturas/policia/escuadrones-mapa-vertical.jpg)
+
 Cómo se juega está en [Al mando de la policía](../../policia/al-mando.md).
 
 ## Vehículos, luces y gas
@@ -144,6 +157,16 @@ Todos los efectos a la vez, colocados a mano.
 ![Un furgón encendido y gas, vistos desde dentro de la mani](../../capturas/policia/luces-360.jpg)
 
 Lo mismo en la vista de 360 grados.
+
+## Los dos niveles y la comitiva
+
+![Agentes de diario con gorra y antidisturbios con armadura, escudo y armas](../../capturas/policia/dos-niveles.jpg)
+
+Colocados a mano. A la agente del centro le han quitado el casco y el escudo.
+
+![Dos vehículos de policía avanzan delante de la mani](../../capturas/policia/comitiva-delante.jpg)
+
+![Un coche y un taxi siguen a la mani](../../capturas/policia/comitiva-detras.jpg)
 
 ## Heridos
 

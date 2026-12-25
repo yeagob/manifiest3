@@ -26,6 +26,7 @@ La explicación de cómo funciona lo que se ve, que va en su categoría. Las im�
 |---|---|---|
 | [Capturas de acciones](acciones.md) | Capturas de lo que se puede hacer: inventario, objetos y trato con la gente. | en-curso |
 | [Capturas de bloques](bloques.md) | Cada tipo de bloque de la mani dentro del juego. | en-curso |
+| [Capturas de la calle](calle.md) | La calle ancha con árboles, obras, contenedores y perros, desde la calle, el dron, a pie y en un móvil. | hecho |
 | [Láminas de la ciudad](ciudad.md) | La ciudad sola, sus papeles y edificios, y cada tipo de personaje con la ciudad detrás. | hecho |
 | [Capturas del dron](dron.md) | El vuelo, los filtros, la biblioteca y el vídeo de la mani, en ordenador y en móvil. | hecho |
 | [Capturas del editor](editor.md) | Capturas del editor de manis y campañas, y de una mani creada mientras se juega. | hecho |
@@ -34,6 +35,7 @@ La explicación de cómo funciona lo que se ve, que va en su categoría. Las im�
 | [Capturas de locales](locales.md) | Un local intacto, con el escaparate roto y ardiendo. | hecho |
 | [Capturas de lugares](lugares.md) | Capturas de cada lugar del recorrido, con lo que ocurre en él. | en-curso |
 | [Capturas de mapas](mapas.md) | Capturas de rutas reales en València, Madrid y Barcelona, del mapa para marcarla y de las calles que se abren al fondo. | hecho |
+| [Capturas de maquetas](maquetas.md) | Los vehículos y los contenedores de cartón vistos desde la calle, desde el dron, a pie y en un móvil. | hecho |
 | [Capturas de móvil](movil.md) | Capturas del juego en la pantalla de un móvil. | en-curso |
 | [Galería del multijugador](multijugador.md) | Capturas de convocar, elegir grupo y ver la portada común, en escritorio y en móvil. | en-curso |
 | [Láminas de personajes](personajes.md) | Láminas de cada tipo de personaje, sus cabezas, retratos, objetos, gigantes y vehículos. | en-curso |

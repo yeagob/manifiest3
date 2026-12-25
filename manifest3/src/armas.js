@@ -6,7 +6,7 @@ import {wound} from './policia.js';
 import {registrar} from './relato.js';
 import {impacto,LEVE,HERIDA,GRAVE} from './impactos.js';
 import {efecto} from './particulas.js';
-import {avisa,enPie,deEquipo,equipo,cortoDe} from './equipos.js';
+import {avisa,enPie,deEquipo,equipo,ElGrupo,porCerca} from './equipos.js';
 export const MUNICION={pelotas:12,gas:4};
 export const ALCANZA={pelotas:18,gas:26};
 export const RODEAN=5;
@@ -30,7 +30,7 @@ export function disparar(s,id,k,x,y){
   const m=s.mando;if(!m?.listo||s.ended)return false;const e=equipo(s,id);if(!e||!MUNICION[k]||noDispara(s,e,k))return false;
   const w=punteria(s,id,k,+x,+y,true);if(!w)return false;
   const c=w.c;c.tiro={k,x:w.x,y:w.y};c.arma=k;c.dispara=APUNTA;c.dir=w.x>c.x?1:-1;
-  if(s.time-(e.avisoTiro??-99)>12)avisa(s,k==='gas'?tr('El equipo de {a} lanza gases.',{a:cortoDe(id)}):tr('El equipo de {a} dispara pelotas de goma.',{a:cortoDe(id)}),'mal',id);e.avisoTiro=s.time;
+  if(s.time-(e.avisoTiro??-99)>12)avisa(s,k==='gas'?tr('{a} lanza gases.',{a:ElGrupo(s,id)}):tr('{a} dispara pelotas de goma.',{a:ElGrupo(s,id)}),'mal',id);e.avisoTiro=s.time;
   return true;
 }
 function sale(s,c){
@@ -70,7 +70,7 @@ function gasear(s,g,dt){
   if(g.fuerza>.4)for(const b of s.blocks)if(b.on&&b.st==='sienta'&&g.x<b.x+1&&g.x>b.x-b.len-1){b.st='para';avisa(s,tr('El gas levanta a quien se había sentado.'),'mal');}
 }
 export const rodeado=(s,c)=>{
-  let a=0,b=0;for(const p of s.people)if(p.role==='mani'&&!p.kid&&!p.hurt&&!p.held&&Math.abs(p.x-c.x)<CORRO&&gap(p,c)<CORRO)p.x<c.x?a++:b++;
+  let a=0,b=0;for(const p of porCerca(s,c.x,CORRO))if(!p.kid&&!p.hurt&&!p.held&&Math.abs(p.x-c.x)<CORRO&&gap(p,c)<CORRO)p.x<c.x?a++:b++;
   return a>0&&b>0&&a+b>=RODEAN&&s.cops.filter(q=>q!==c&&!q.fuera&&!q.herido&&gap(q,c)<SOLO).length<2;
 };
 const QUITAN={porra:a=>tr('A {a} le han quitado la porra.',{a}),escudo:a=>tr('A {a} le han quitado el escudo.',{a}),casco:a=>tr('A {a} le han quitado el casco.',{a}),pelotas:a=>tr('A {a} le han quitado la pistola de pelotas.',{a}),gas:a=>tr('A {a} le han quitado el lanzador de gases.',{a})};

@@ -1,4 +1,5 @@
 export const EN={
+  'Va de camino':'On its way',
   'Está en la reserva. Úsalo de relevo':'In reserve. Use them as relief',
   'Está cargando':'They are charging',
   'Hacen falta dos agentes por persona':'It takes two officers per person',

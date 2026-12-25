@@ -1,3 +1,4 @@
+import {APARCA} from './seccion.js';
 import {deed,bump,log} from './nucleo.js';
 import {tr} from './idioma.js';
 export const EMPUJABLES={contenedor:{name:tr('el contenedor'),ancho:1.1,paso:.5},obra:{name:tr('la valla de obra'),ancho:.95,paso:.75}};
@@ -24,7 +25,7 @@ export function barricadasStep(s,dt){
   for(const o of s.objects){
     if(!o.asedio)continue;o.asedio=false;if(o.fire>0||!corta(o))continue;
     o.aguante=(o.aguante??AGUANTE)-dt;if(o.aguante>0)continue;
-    o.bar=0;o.aguante=0;o.y=.6;if(!s.objects.some(corta))log(s,tr('La policía aparta la barricada.'),'bad');
+    o.bar=0;o.aguante=0;o.y=APARCA;if(!s.objects.some(corta))log(s,tr('La policía aparta la barricada.'),'bad');
   }
 }
 export function esquivar(p,l,dt){

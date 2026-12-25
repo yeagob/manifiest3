@@ -22,7 +22,7 @@ Si las mangas van de otro color que la prenda, añade `mangas` al tipo, como en 
 - **Prenda:** su largo en `LARGO`, su silueta en `base`, sus detalles en `adorno`, y su nombre en `tops`.
 - **Objeto de mano:** en `ENSERES`, de `src/enseres.js`, con el mismo id que en `objetos.js`.
 - **Juguete de las familias:** su dibujo en `ENSERES`, su parte del reparto en `aspecto` y cómo se sujeta y se mueve en `juguete`, de `src/figura.js`. No va en `objetos.js`. Míralo con `node qa/arte.mjs criaturas`.
-- **Gigante o vehículo:** en `gigantes` o `VEHICULOS`. Van en la página 1 del atlas.
+- **Gigante o vehículo:** en `gigantes` o `VEHICULOS`. Van en la página 1 del atlas. La versión en 3D de un vehículo sigue la skill `ampliar-maquetas`.
 
 ## Láminas
 

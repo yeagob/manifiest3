@@ -1,3 +1,4 @@
+import {FACHADA} from './seccion.js';
 import {lead,get,block,able,mine,total,mid,nameOf,atHead,separada,meta,llegada,enMeta,gap} from './nucleo.js';
 import {LLEVAR} from './policia.js';
 import {who} from './gente.js';
@@ -54,7 +55,7 @@ export function makePantalla({scene,estado,hacer,v,menu=()=>{},sonar=()=>{},cama
     });
   }
   function apunta(q,w){
-    const s=estado(),u=USOS[usando],p=lead(s);if(!u||!p)return;const l=q.k==='suelo'?[{k:'calzada',o:{x:w.x,y:Math.max(2.4,w.y)}}]:['local','muro'].includes(q.k)?[q,{k:'fachada',o:{x:q.x,y:0}}]:[q];
+    const s=estado(),u=USOS[usando],p=lead(s);if(!u||!p)return;const l=q.k==='suelo'?[{k:'calzada',o:{x:w.x,y:Math.max(2.4,w.y)}}]:['local','muro'].includes(q.k)?[q,{k:'fachada',o:{x:q.x,y:FACHADA}}]:[q];
     for(const c of l)if(u.en.includes(c.k))for(const id of u.ids)if(evaluar(s,p,c,id).si){hazlo(c,id);pintar();return;}
     avisa(tr('Ahí no se puede. Prueba en lo que está marcado.'));pintar();
   }
@@ -76,7 +77,7 @@ export function makePantalla({scene,estado,hacer,v,menu=()=>{},sonar=()=>{},cama
     if(u.pedir){if(!abierto(s,'pedir')){avisa(tr('Te hará falta en cuanto la mani eche a andar.'));return;}pedir=true;avisa(tr('Elige qué pedir. Con el megáfono se oye el doble de lejos.'));return;}
     if(u.lanza){control.quieto();usando=k;mano=null;return;}
     if(u.en){if(dianas(s,k).length)usando=k;else avisa(sinDianas(s,k));return;}
-    if(u.acera){const q=enLaAcera(s);if(!q){avisa(tr('No queda nadie mirando en la acera.'));return;}v.mira=null;const va=()=>{const s=estado(),a=lead(s),q=enLaAcera(s);return q&&a?{x:q.x+(a.x<q.x?-1:1),y:Math.max(.8,q.y+.5),d:Math.hypot(q.x-a.x,q.y-a.y)}:null;};control.irCosa(va(),()=>(va()?.d??99)<2.6,()=>{accion('hacer:'+u.ids[0]);},va);return;}
+    if(u.acera){const q=enLaAcera(s);if(!q){avisa(tr('No queda nadie mirando en la acera.'));return;}v.mira=null;const va=()=>{const s=estado(),a=lead(s),q=enLaAcera(s);return q&&a?{x:q.x+(a.x<q.x?-1:1),y:q.y+.5,d:Math.hypot(q.x-a.x,q.y-a.y)}:null;};control.irCosa(va(),()=>(va()?.d??99)<2.6,()=>{accion('hacer:'+u.ids[0]);},va);return;}
     if(hacer('accion',u.ids[0])!==false)usada('hacer:'+u.ids[0]);else if(p.act)avisa(tr('Termina antes lo que estás haciendo.'));
   }
   function elegir(id){usando='';cosa=null;elegida=elegida===id?'':id;viendo=false;pintar();}

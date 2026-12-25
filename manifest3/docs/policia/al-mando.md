@@ -3,7 +3,7 @@ titulo: Al mando de la policía
 resumen: Cómo se juega «El turno de Ferrer»: dónde se pone a los agentes, qué se les ordena, cómo les afecta y cómo puede acabar.
 estado: hecho
 actualizado: 2026-12-25
-codigo: [src/mando.js, src/fuerza.js, src/agentes.js, src/turno.js, src/turno.css]
+codigo: [src/mando.js, src/agentes.js, src/turno.js, src/turno.css]
 skills: [ampliar-policia]
 ---
 # Al mando de la policía
@@ -16,7 +16,6 @@ Estás en: [Documentación de Manifiest](../INDICE.md) › [Policía](INDICE.md)
 
 - [Qué es](#qué-es)
 - [Antes: el despliegue](#antes-el-despliegue)
-- [Cuánta fuerza hay](#cuánta-fuerza-hay)
 - [Durante: las órdenes](#durante-las-órdenes)
 - [Lo que ordena Delegación](#lo-que-ordena-delegación)
 - [Cómo está cada agente](#cómo-está-cada-agente)
@@ -32,34 +31,15 @@ Estás en: [Documentación de Manifiest](../INDICE.md) › [Policía](INDICE.md)
 
 ## Qué es
 
-En «El turno de Ferrer» se manda a la policía durante la tarde de [La fila azul](../historia/misiones/misiones-por-grupo.md). Se dirige a treinta agentes y la mani se mueve sola. Delegación da órdenes y quien juega decide si las cumple. Se abre desde «Misiones», en «Desde el otro lado».
+En «El turno de Ferrer» se manda a la policía durante la tarde de [La fila azul](../historia/misiones/misiones-por-grupo.md). Se dirige a treinta agentes y la mani se mueve sola. «Diez mil en Barcelona» y «Diez mil en Madrid» son lo mismo con diez mil personas y escuadrones de cincuenta agentes o más: 1.300 en Barcelona y 1.000 en Madrid. Delegación da órdenes y quien juega decide si las cumple. Las tres se abren desde «Misiones», en «Desde el otro lado».
 
 No hay puntos ni un final bueno. Al terminar se lee la portada y se ve cómo vuelve cada agente al cuartel.
 
 ## Antes: el despliegue
 
-Un plano enseña la ruta, cuánta gente viene, en qué grupos y por qué calles puede salir. Cada equipo se pone en un sitio, con sus vehículos.
+Se decide cuántos agentes van a cada sitio, qué llevan y qué calles se cierran, como explica [Repartir y mover a la policía](escuadrones.md).
 
-| Sitio | Para qué sirve |
-|---|---|
-| Detrás | Sigue a la mani |
-| Delante | Cierra el paso a la plaza |
-| Reserva | Descansa y releva a quien se canse |
-
-A los lados no se puede poner a nadie. Un vehículo cerca ayuda a descansar, pero sube la tensión. El último despliegue se guarda para la vez siguiente.
-
-![El plano, los tres sitios y los cinco equipos](../capturas/policia/turno-despliegue.jpg)
-
-## Cuánta fuerza hay
-
-`recursos` da los agentes, el equipo y los vehículos según la gente que viene. Con cien personas hay treinta agentes; con diez mil, quinientos, que es el máximo. Las pelotas de goma aparecen desde trescientas personas y los gases, desde mil.
-
-| Clase | Puede llevar |
-|---|---|
-| Agentes | Porra |
-| Antidisturbios | Casco, escudo, porra, pelotas de goma y gases |
-
-De cada seis antidisturbios, uno lleva las pelotas y otro los gases, sin escudo. No hay camión de agua ni spray pimienta.
+![El plano, las calles y los cinco grupos](../capturas/policia/turno-despliegue.jpg)
 
 ## Durante: las órdenes
 
@@ -73,6 +53,7 @@ Se pulsa un equipo, abajo o en la calle, y se elige una orden.
 | Pedir relevo | Lo cambia por el equipo de la reserva más descansado |
 | Detener | Dos agentes van a por quien ha tirado algo y se lo llevan al lugar de [detenidos](detenidos.md) |
 | Cargar | La fila cierra, avisa y avanza unos metros. Empuja y hiere |
+| Mover | Lo lleva a otro sitio [por el mapa](escuadrones.md#mover-refuerzos) |
 | Pelotas de goma y Gases | Solo si el equipo los lleva. Se apunta y se dispara, como explica [Armas y equipo](armas.md) |
 
 Una carga de detrás empuja hacia delante y una de delante, hacia atrás. Nadie rodea a la mani.
@@ -122,7 +103,7 @@ La Voz del Barrio cuenta también [quién empezó](../historia/quien-empezo.md).
 
 El botón «Luces» enciende o apaga las de todos los vehículos. Si no se toca, [se encienden solas](vehiculos.md#las-luces); un vehículo de viaje las lleva siempre encendidas.
 
-Los paneles van en los bordes para no tapar la mani: arriba, la orden, la tensión y la calle entera con los equipos; abajo, los equipos y sus órdenes. Se mueve la vista arrastrando, tocando la calle de arriba o con A y D; se acerca con la rueda. Las teclas del 1 al 5 eligen equipo y P para el tiempo. Con el tiempo parado se pueden dar órdenes.
+Los paneles van en los bordes para no tapar la mani: arriba, la orden, la tensión y la calle entera con los equipos; abajo, los equipos y sus órdenes. Se mueve la vista arrastrando, tocando la calle de arriba o con A y D; se acerca con la rueda. Si hay más de cinco grupos, la fila se desliza. Las teclas del 1 al 5 eligen equipo y P para el tiempo. Con el tiempo parado se pueden dar órdenes.
 
 ![En vertical](../capturas/policia/turno-vertical.jpg)
 
@@ -137,17 +118,18 @@ Quien amplíe el equipo, los vehículos, los heridos o las detenciones usa estos
 | `c.tarea` | Si existe, el agente no vuelve solo a su sitio en el grupo |
 | `s.vans` | `tipo`, `grupo`, `plazas`, `luces` y `viaje`. Está libre si `grupo` y `viaje` son nulos |
 | `enviar(s,id,x)` | Manda un vehículo a un punto de la calle. Con `null`, se va |
-| `AGENTES` | Los quinientos nombres, de `m0` a `m499` |
+| `AGENTES` | Los 1.300 nombres, de `m0` a `m1299` |
+| `e.viaje` | Existe mientras el grupo se mueve por el mapa, con `lugar` igual a `viaje` |
 
 ## En el código
 
 - `mando.js` lleva las reglas y guarda todo en `s.mando`. Sustituye a `copsStep` cuando el nivel tiene `mando`.
 - `agentes.js` guarda los equipos y los temples.
-- `turno.js` dibuja el despliegue, la pantalla y la vuelta. Todo pasa por `ordenar`, con `desplegar`, `mandar`, `dialogar` y `disolver`.
+- `turno.js` dibuja la pantalla y la vuelta. Todo pasa por `ordenar`, con `desplegar`, `mandar`, `trasladar`, `dialogar` y `disolver`.
 
 ## Límites
 
-- Solo hay una misión y es para una persona. No abre nada de la progresión.
+- Son misiones para una persona. No abren nada de la progresión.
 - La mani no aprende de turnos anteriores.
 - Suposición: los nombres, los tiempos, los costes y las cifras son una primera propuesta, pendiente de que la juegue Santiago.
 
@@ -158,6 +140,7 @@ Desde `manifest3`, `node --test tests/mando.test.js` prueba las reglas. Tras `no
 ## Relacionado
 
 - [Detenidos](detenidos.md): dónde se los agrupa y cómo se los lleva el furgón.
+- [Repartir y mover a la policía](escuadrones.md)
 - [Táctica policial](tactica.md): cómo actúa la policía cuando no la manda quien juega.
 - [Misiones por grupo](../historia/misiones/misiones-por-grupo.md)
 - [Decisiones](../vision/decisiones.md#24-de-diciembre-de-2026)

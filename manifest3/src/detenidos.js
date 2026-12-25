@@ -2,7 +2,8 @@ import {tr} from './idioma.js';
 import {LEVELS} from './levels.js';
 import {rnd,clamp,gap,get,block,column,total,able,say,pick,bump,suena,LEN} from './nucleo.js';
 import {walkTo,pace} from './policia.js';
-import {enviar,trayecto,libreVehiculo,VEHICULOS} from './fuerza.js';
+import {trayecto} from './viajes.js';
+import {enviar,libreVehiculo,VEHICULOS} from './fuerza.js';
 import {soltar} from './inventario.js';
 import {VOZ} from './voces.js';
 export const PLAZAS=VEHICULOS.celular.plazas;
@@ -10,8 +11,7 @@ export const VISTO=40;
 export const ALCANCE=18;
 export const POR_GUARDIA=3;
 export const VUELVE=45;
-const PAREJAS=2,RINDE=14,DEJAN=26,ANDA=1.9,SUBE=1.8,APRIETAN=5,ESCAPA=6,OLVIDO=10,FILAS=3,LIBRE=5,ENTRADA=2.5;
-export const ATRAS=-30;
+const PAREJAS=2,RINDE=14,DEJAN=26,ANDA=1.9,SUBE=1.8,APRIETAN=5,ESCAPA=6,OLVIDO=10,FILAS=3,LIBRE=5,ENTRADA=2.5,ATRAS=-30;
 export const nuevosDetenidos=()=>({lugar:null,presos:[],furgon:null,llega:false,sale:false,sube:false,turno:0,casa:null,vuelven:[],llevados:[],escapados:0,aviso:0});
 export const detenidos=s=>s.mando.detenidos??=nuevosDetenidos();
 export const cuentaDe=s=>{
@@ -20,13 +20,15 @@ export const cuentaDe=s=>{
 };
 const agente=(s,id)=>s.cops.find(c=>c.id===id);
 const sirve=c=>!!c&&!c.fuera&&!c.herido&&!(c.huye>0);
-const libre=c=>sirve(c)&&!c.tarea;
+const libre=c=>sirve(c)&&!c.tarea&&c.x>-9000;
 const cola=s=>{const l=column(s),b=l[l.length-1];return b.x-b.len;};
+export const atras=s=>Math.min(ATRAS,cola(s)-22,(detenidos(s).lugar?.x??0)-6);
 const cabeza=s=>block(s,'cabeza').x;
 const vacia=s=>total(s)<12;
 export const detenible=(s,p)=>able(p)&&p.role==='mani'&&!p.kid&&p.id!==s.ctrl&&!p.salida&&(p.visto>0||s.mando.disuelve?.fase==='empuja'&&s.mando.disuelve.t>DEJAN);
 const buscadas=(s,e)=>{const l=s.cops.filter(c=>c.equipo===e.id&&libre(c));if(!l.length)return [];const x=l.reduce((n,c)=>n+c.x,0)/l.length;return s.people.filter(p=>Math.abs(p.x-x)<ALCANCE&&detenible(s,p)&&!detenidos(s).presos.some(q=>q.id===p.id)).sort((a,b)=>Math.abs(a.x-x)-Math.abs(b.x-x));};
 export function puedeDetener(s,e){
+  if(e.viaje)return tr('Va de camino');
   if(e.lugar==='reserva'&&!e.sitio)return tr('Está en la reserva. Úsalo de relevo');
   if(e.orden==='cargar')return tr('Está cargando');
   if(s.cops.filter(c=>c.equipo===e.id&&libre(c)).length<2)return tr('Hacen falta dos agentes por persona');
@@ -57,7 +59,7 @@ export const largo=n=>Math.max(3,Math.ceil(n/FILAS))*.95+.3;
 export function noLugar(s,x){
   const n=largo(detenidos(s).presos.length),L=LEVELS[s.level];
   if(!s.mando.listo||s.ended)return tr('Ahora no se puede');
-  if(x<ATRAS||x+n>L.length+4)return tr('Ahí se acaba la calle');
+  if(x<atras(s)||x+n>L.length+4)return tr('Ahí se acaba la calle');
   if(!vacia(s)&&x+n>cola(s)-LIBRE&&x<cabeza(s)+LIBRE)return tr('Demasiado cerca de la mani');
   if(s.mando.salidas.some(q=>q.x>x-1.5&&q.x<x+n+1.5))return tr('Taparía una salida');
   if(detenidos(s).furgon||detenidos(s).presos.some(q=>q.fase==='furgon'))return tr('El furgón ya está en camino');
@@ -74,7 +76,7 @@ export function noFurgon(s){
 }
 const aparca=l=>l.x-3;
 export function pedirFurgon(s,avisa){
-  if(noFurgon(s))return false;const d=detenidos(s),x=aparca(d.lugar),v=s.vans.filter(v=>vacio(s,v)).map(v=>[trayecto(s,v.x,x,1).metros,v]).sort((a,b)=>a[0]-b[0])[0][1];
+  if(noFurgon(s))return false;const d=detenidos(s),x=aparca(d.lugar),v=s.vans.filter(v=>vacio(s,v)).map(v=>[trayecto(s,v.x,x).metros,v]).sort((a,b)=>a[0]-b[0])[0][1];
   if(!enviar(s,v.id,x))return false;d.casa=[v.x,v.y];v.grupo='detenidos';d.furgon=v.id;d.llega=false;d.sube=false;
   avisa(s,v.viaje.rodea?tr('El furgón da la vuelta por otras calles. Tardará un poco.'):tr('Viene un furgón a por los detenidos.'),'');return true;
 }
@@ -129,7 +131,7 @@ function presoStep(s,q,dt,avisa){
 }
 function apartar(s,dt){
   const d=detenidos(s),l=d.lugar;if(!l)return;const n=largo(d.presos.length),x=l.x+n/2;
-  for(const v of s.vans){if(v.id===d.furgon||v.viaje)continue;v.y0??=v.y;const y=Math.abs(v.x-x)<n/2+7?l.y<3?4.7:1.2:v.y0;v.y+=clamp(y-v.y,-1.6*dt,1.6*dt);}
+  for(const v of s.vans){if(v.id===d.furgon||v.viaje){delete v.y0;continue;}v.y0??=v.y;const y=Math.abs(v.x-x)<n/2+7?l.y<3?4.7:1.2:v.y0;v.y+=clamp(y-v.y,-1.6*dt,1.6*dt);}
 }
 function furgonStep(s,dt,avisa){
   const d=detenidos(s),v=furgon(s);

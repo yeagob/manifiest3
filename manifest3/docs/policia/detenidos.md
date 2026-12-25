@@ -1,7 +1,7 @@
 ---
 titulo: Detenidos
 resumen: Cómo se detiene a alguien en el modo policía, dónde se agrupa a los detenidos, quién los vigila y cómo se los lleva el furgón.
-estado: en-curso
+estado: hecho
 actualizado: 2026-12-25
 codigo: [src/detenidos.js]
 skills: [ampliar-policia]
@@ -41,8 +41,8 @@ Al mando de la policía, quien es detenido sigue en la calle. Dos agentes le lle
 
 ## Los pasos
 
-1. **Detener.** Es una orden de equipo. Van dos agentes por persona, hacia dos personas como mucho cada vez. Si tardan demasiado, la pierden entre la gente. Cada detención sube la tensión.
-2. **Elegir el lugar.** En «Detenidos» se pulsa «Elegir el lugar de detenidos» y se toca la calle. No vale encima de la mani ni pegado a ella, ni delante de una salida. Sin lugar, los agentes se quedan sujetando a la persona donde está.
+1. **Detener.** Es una orden de equipo. Van dos agentes por persona, hacia dos personas como mucho cada vez. Un equipo que va de camino por el mapa no puede. Si tardan demasiado, la pierden entre la gente. Cada detención sube la tensión.
+2. **Elegir el lugar.** En «Detenidos» se pulsa «Elegir el lugar de detenidos» y se toca la calle. No vale encima de la mani ni pegado a ella, ni delante de una salida. En una mani larga se puede poner también detrás de la cola. Sin lugar, los agentes se quedan sujetando a la persona donde está.
 3. **Agrupar.** Los detenidos van andando y se sientan. Hace falta un agente por cada tres; se queda el más cercano y los demás vuelven a su equipo. El lugar crece con la gente y se puede cambiar de sitio hasta que se pide el furgón: los detenidos van andando al nuevo.
 4. **Pedir un furgón.** Viene uno de los de detenidos. Si la mani está en medio, da la vuelta y tarda más.
 5. **Subirlos.** Suben de uno en uno hasta llenar las plazas.
@@ -77,7 +77,6 @@ El lugar es una zona azul con borde de cinta, vallas detrás y un rótulo con el
 
 ## Límites
 
-- Es una prueba de concepto. Santiago pidió probarla en su propio pull request antes de decidir si se integra.
 - Los detenidos no se identifican ni se sueltan a mano.
 - Suposición: a quién se puede detener, cuántos agentes hacen falta y que la gente pueda sacar a los detenidos son una propuesta, pendiente de que la juegue Santiago.
 
@@ -89,4 +88,5 @@ Desde `manifest3`, `node --test tests/detenidos.test.js` prueba las reglas. Tras
 
 - [Al mando de la policía](al-mando.md)
 - [Táctica policial](tactica.md)
+- [Repartir y mover a la policía](escuadrones.md)
 - [Informe de heridos](heridos.md)

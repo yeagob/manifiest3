@@ -99,5 +99,10 @@ Las decisiones de Santiago, que van en [Decisiones](../../vision/decisiones.md).
 | [Vehículos, luces y partículas de policía](2026-12-25-0831-vehiculos-luces-y-particulas-de-policia.md) | Cinco vehículos policiales, ambulancia, taxi y reparto, luces azules que alumbran la calle y nubes de gas de papel. | hecho |
 | [Armas de la policía](2026-12-25-0835-armas-de-la-policia.md) | Apuntar y disparar pelotas de goma y gases desde el modo policía, en ordenador y en móvil. | hecho |
 | [El lugar de detenidos](2026-12-25-0839-el-lugar-de-detenidos.md) | Los detenidos se sientan en una zona acotada de la calle y suben de uno en uno al furgón. | hecho |
+| [Vehículos y contenedores de cartón en 3D](2026-12-25-0906-vehiculos-y-contenedores-de-carton-en-3d.md) | Coche, patrulla, furgón, camión del altavoz y contenedores pasan de recortes planos a maquetas de cartón. | hecho |
+| [Dos niveles de policía y vehículos con la mani](2026-12-25-0907-dos-niveles-de-policia-y-vehiculos-con-la-mani.md) | Agentes de diario con gorra, antidisturbios con armadura de placas y coches delante y detrás de la mani. | hecho |
+| [Aceras nuevas y propuesta de calle ancha](2026-12-25-0914-aceras-nuevas-y-propuesta-de-calle-ancha.md) | Las aceras ganan baldosas y bordillo, y se prueba una calle con más fondo para coches aparcados y árboles. | hecho |
+| [Escuadrones y refuerzos por el mapa](2026-12-25-0921-escuadrones-y-refuerzos-por-el-mapa.md) | El despliegue pasa a repartir hasta 1.300 agentes en escuadrones, y el turno gana un mapa para moverlos. | hecho |
+| [Calle ancha con árboles y obras](2026-12-25-0938-calle-ancha-con-arboles-y-obras.md) | La calle ancha pasa a todas las misiones, con más árboles, obras, contenedores variados y perros. | hecho |
 
 <!-- arbol:fin -->
