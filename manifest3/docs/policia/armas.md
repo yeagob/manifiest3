@@ -9,6 +9,22 @@ skills: [ampliar-policia]
 # Armas y equipo de la policía
 
 <!-- navegacion:inicio -->
+
+Estás en: [Documentación de Manifiest](../INDICE.md) › [Policía](INDICE.md)
+
+**Contenido**
+
+- [Qué hace cada cosa](#qué-hace-cada-cosa)
+- [Cómo se dispara](#cómo-se-dispara)
+- [Qué hace una pelota](#qué-hace-una-pelota)
+- [Qué hace el gas](#qué-hace-el-gas)
+- [Lo que cuesta](#lo-que-cuesta)
+- [Cuando rodean a un agente](#cuando-rodean-a-un-agente)
+- [En el código](#en-el-código)
+- [Límites](#límites)
+- [Cómo se comprueba](#cómo-se-comprueba)
+- [Relacionado](#relacionado)
+
 <!-- navegacion:fin -->
 
 Vale cuando la policía la manda quien juega. Qué lleva cada grupo y cuántas armas hay lo decide [el despliegue](al-mando.md#cuánta-fuerza-hay): las pelotas de goma aparecen con trescientas personas y los gases, con mil. En «El turno de Ferrer» vienen cien y no hay ninguna de las dos.
