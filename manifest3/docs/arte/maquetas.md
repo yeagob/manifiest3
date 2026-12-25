@@ -28,7 +28,11 @@ Los vehículos y los contenedores son maquetas de cartón: cajas plegadas con un
 
 ## Cuáles hay
 
-Están en `MAQUETAS`, en `src/maquetas.js`: el coche, con seis colores, la patrulla, el furgón, el camión del altavoz y el contenedor, entero y quemado. Un vehículo que todavía no tiene maqueta se dibuja plano, con su recorte de `VEHICULOS`.
+Están en `MAQUETAS`, en `src/maquetas.js`: el coche, con seis colores, la patrulla, el furgón, el furgón antidisturbios, el de detenidos con sus puertas, la moto con su agente, la ambulancia, el taxi, la furgoneta de reparto, el camión del altavoz y el contenedor, entero y quemado. Los furgones con caja salen de `furgoneta`.
+
+![La flota nueva desde la calle](../capturas/maquetas/flota-calle.jpg)
+
+Un vehículo que todavía no tiene maqueta se dibuja plano, con su recorte de `VEHICULOS`.
 
 ## Cómo funciona
 
@@ -40,7 +44,7 @@ El lado contrario usa el mismo dibujo del revés, con los rótulos escritos del 
 |---|---|
 | `color` y `papel` | El cartón de base y el papel impreso que lleva encima |
 | `partes` | Las piezas |
-| `arte` | Una función por cara, que pega los recortes. Mide en metros, con el origen abajo y en el centro. `lado` usa las medidas del vehículo entero |
+| `arte` | Una función por cara, que pega los recortes. Mide en metros, con el origen abajo y en el centro. `lado` usa las medidas del vehículo entero; cualquier otro nombre, las de su pieza |
 | `luces` | Dónde está cada luz: `[x, y, altura]`. Se encienden como dice [Vehículos de la policía](../policia/vehiculos.md#las-luces) |
 
 | Campo de la pieza | Qué es |

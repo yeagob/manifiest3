@@ -18,6 +18,7 @@ Estás en: [Documentación de Manifiest](../../INDICE.md) › [Arte](../INDICE.m
 - [Desde el dron](#desde-el-dron)
 - [A pie](#a-pie)
 - [En un móvil](#en-un-móvil)
+- [Flota nueva](#flota-nueva)
 - [Relacionado](#relacionado)
 
 <!-- navegacion:fin -->
@@ -45,6 +46,18 @@ A la altura de quien camina, entre los coches.
 ## En un móvil
 
 ![El furgón y dos coches en un móvil en vertical](../../capturas/maquetas/movil.jpg)
+
+## Flota nueva
+
+![Ambulancia, taxi, patrulla, furgón antidisturbios y furgones de detenidos](../../capturas/maquetas/flota-calle.jpg)
+
+![La flota desde el dron](../../capturas/maquetas/flota-dron.jpg)
+
+![Los dos lados del furgón de detenidos](../../capturas/maquetas/flota-detras.jpg)
+
+![La moto y la patrulla a pie de calle](../../capturas/maquetas/flota-a-pie.jpg)
+
+Todas colocadas a mano con `node qa/webgl/maquetas.mjs`.
 
 ## Relacionado
 

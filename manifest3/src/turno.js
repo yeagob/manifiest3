@@ -1,4 +1,4 @@
-import {sirenas} from './dotacion.js';
+import {sirenas,claseDe} from './dotacion.js';
 import {tr} from './idioma.js';
 import {LEVELS} from './levels.js';
 import {AGENTES,LIDERES,TEMPLES} from './agentes.js';
@@ -16,7 +16,7 @@ const EXPLICA=tr({detras:'Sigue a la mani. Es lo normal.',delante:'Cierra el pas
 const BARRAS=tr([['animo','Ánimo','a'],['miedo','Miedo','d'],['cansancio','Cansancio','c'],['rabia','Rabia','r']]);
 const VIENEN={cabeza:tr('en la pancarta de cabeza'),sindicato:tr('del sindicato, con su camión'),vecindario:tr('del vecindario'),batucada:tr('de la batucada'),instituto:tr('del instituto')};
 const FONDO=['#a9b3b8','#c9b98d','#b3a88f'],caras=new Map();
-const cara=id=>{if(!caras.has(id))caras.set(id,retrato(id,120,136,'policia',{fondo:FONDO[+id.slice(1)%3],descubierta:true}).toDataURL('image/png'));return caras.get(id);};
+const cara=(id,tipo='policia')=>{const k=tipo+id;if(!caras.has(k))caras.set(k,retrato(id,120,136,tipo,{fondo:FONDO[+id.slice(1)%3],descubierta:true}).toDataURL('image/png'));return caras.get(k);};
 const liderDe=id=>'m'+Object.keys(LIDERES).indexOf(id)*6;
 const barras=(m,textos=true)=>'<div class="tu-barras">'+BARRAS.map(([k,t,c])=>'<span title="'+t+'">'+(textos?'<em>'+t+'</em>':'')+'<i class="meter '+c+'" role="img" aria-label="'+tr('{t}: {n} de 100',{t,n:Math.round(m[k])})+'"><i style="width:'+Math.round(m[k])+'%"></i></i></span>').join('')+'</div>';
 const reloj=t=>{const n=Math.max(0,Math.ceil(t));return Math.floor(n/60)+':'+String(n%60).padStart(2,'0');};
@@ -38,7 +38,7 @@ export function parteHtml(s){
 function agentesHtml(s,id){
   const e=equipo(s,id);
   return '<h2>'+nombreDe(id)+'</h2><p>'+NOMBRE_LUGAR[e.lugar]+'. '+HACE[e.orden]+'.</p><div class="tu-gente">'+deEquipo(s,id).map(c=>{const A=AGENTES[c.id],T=TEMPLES[A.temple],como=c.baja==='deja'?tr('Ha dejado el escudo'):c.herido||c.baja?tr('En el hospital'):c.huye>0?tr('Se ha apartado, con miedo'):c.pega?tr('Ha pegado sin orden'):c.insultos>18?tr('Lleva un rato oyendo insultos'):tr('En su puesto');
-    return '<div class="'+(c.herido||c.baja?'fuera':'')+'"><img src="'+cara(c.id)+'" alt=""><div><b>'+esc(A.name)+', '+A.age+'</b><small>'+como+'</small><small>'+(c.lleva?.length?tr('Lleva: {cosas}',{cosas:enumera(cosas(c.lleva))}):tr('No le queda equipo'))+'</small><p>'+esc(A.frase)+'</p><small><b>'+T.name+'.</b> '+T.ayuda+'</small>'+(c.herido||c.baja?'':barras(c))+'</div></div>';}).join('')+'</div><div class="choices pie">'+boton('close',tr('Volver a la calle'))+'</div>';
+    return '<div class="'+(c.herido||c.baja?'fuera':'')+'"><img src="'+cara(c.id,claseDe(s,c)==='antidisturbios'?'antidisturbios':'policia')+'" alt=""><div><b>'+esc(A.name)+', '+A.age+'</b><small>'+como+'</small><small>'+(c.lleva?.length?tr('Lleva: {cosas}',{cosas:enumera(cosas(c.lleva))}):tr('No le queda equipo'))+'</small><p>'+esc(A.frase)+'</p><small><b>'+T.name+'.</b> '+T.ayuda+'</small>'+(c.herido||c.baja?'':barras(c))+'</div></div>';}).join('')+'</div><div class="choices pie">'+boton('close',tr('Volver a la calle'))+'</div>';
 }
 export function crearTurno({scene,estado,hacer,v,P,sonar=()=>{},empezar}){
   const e=document.createElement('section');e.id='turno';e.hidden=true;e.setAttribute('aria-label',tr('Al mando de la policía'));

@@ -88,7 +88,7 @@ export function crearGiro({G,Z,R,calle,figurar,vehicular,tirado,suelta,luzSuelo,
       if(n>LEJOS||z<-3||z>3&&Math.abs(r)*C.F/z>w/2+C.F*3.4/z)return;const p={x,y,ang:rumbo(k,o)};K.ojo=[C.x,C.y,C.alto];if(vol.dentro(K,m,p))return;const d=Math.max(z,.5);l.push({o,k,z,n,m,p,X:X(r,d),Y:Y(0,d),e:C.F/d});
     }
     for(const p of s.people)if(p.role!=='arrested'&&p.id!==oculta)mete(p,'persona',p.x,p.y,q.selfie?2:CERCA);for(const p of s.cops)mete(p,'policia',p.x,p.y,1.3);for(const p of s.npcs)mete(p,'npc',p.x,p.y);
-    for(const o of s.suelo||[])mete(o,'suelo',o.x,o.y);for(const o of s.objects)mete(o,'objeto',o.x,o.y,1.2);for(const o of s.cars)mete(o,'coche',o.x,o.y,2.6);for(const o of s.vans)mete(o,'furgon',o.x,o.y,2.8);
+    for(const o of s.suelo||[])mete(o,'suelo',o.x,o.y);for(const o of s.objects)mete(o,'objeto',o.x,o.y,1.2);for(const o of s.cars)mete(o,'coche',o.x,o.y,2.6);for(const o of s.vans)mete(o,'furgon',o.x,o.y,2.8);for(const o of s.comitiva||[])mete(o,o.abre?'furgon':'coche',o.x,o.y,2.6);
     for(const g of s.gases||[])for(let i=0;i<CAPAS.length;i++)mete({g,i},'gas',g.x,g.y+pasoGas(g,i));for(const o of s.disparos||[])mete(o,'disparo',o.x,o.y);for(const o of s.efectos||[])mete(o,'efecto',o.x,o.y);
     for(const b of s.blocks)if(b.on&&b.kind==='sindicato')mete(b,'camion',b.x-3.6*b.len/b.full,4.5,2.8);
     const c=portadores(s),tela=i=>{const q=telaEn(c,1-i/TIRAS);return [q.x,q.y];};if(c&&Math.abs(c.lejos.x-C.x)<LEJOS)for(let i=0;i<TIRAS;i++){const m=tela(i+.5),z=hondo(...m);if(z>.4)l.push({k:'lona',i,z});}
