@@ -2,7 +2,7 @@
 titulo: Capturas de policía
 resumen: Capturas de la policía y de las personas infiltradas.
 estado: en-curso
-actualizado: 2026-12-24
+actualizado: 2026-12-25
 codigo: []
 skills: []
 ---
@@ -23,6 +23,7 @@ Estás en: [Documentación de Manifiest](../../INDICE.md) › [Arte](../INDICE.m
 - [Disolver por los lados](#disolver-por-los-lados)
 - [Una detención](#una-detención)
 - [Al mando de la policía](#al-mando-de-la-policía)
+- [Heridos](#heridos)
 - [Relacionado](#relacionado)
 
 <!-- navegacion:fin -->
@@ -112,6 +113,16 @@ El aviso dice a quién detienen y cuánto queda para rodearle.
 ![En horizontal](../../capturas/policia/turno-horizontal.jpg)
 
 Cómo se juega está en [Al mando de la policía](../../policia/al-mando.md).
+
+## Heridos
+
+![El parte antes de firmarlo, con diez agentes heridos de más](../../capturas/policia/heridos-parte.jpg)
+
+![El informe que se abre desde la portada](../../capturas/policia/heridos-informe.jpg)
+
+![El parte en vertical](../../capturas/policia/heridos-vertical.jpg)
+
+Se explica en [Informe de heridos](../../policia/heridos.md).
 
 ## Relacionado
 
