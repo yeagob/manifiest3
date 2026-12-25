@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#25201f"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="version" content="0.0.2-dev"><title>MANIFIEST!</title><style>:root{--ink:#25201f;--cream:#efe2bd;--red:#b7392f;--gold:#e3b75c;--blue:#2d5b80;--kraft:#d8c79a;--green:#7d8b4d;--news:none;--fs:16px;--toque:44px;--st:env(safe-area-inset-top,0px);--sr:env(safe-area-inset-right,0px);--sb:env(safe-area-inset-bottom,0px);--sl:env(safe-area-inset-left,0px);--m:16px;--tela:0px;--pie:0px}
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#25201f"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="version" content="0.0.3-dev"><title>MANIFIEST!</title><style>:root{--ink:#25201f;--cream:#efe2bd;--red:#b7392f;--gold:#e3b75c;--blue:#2d5b80;--kraft:#d8c79a;--green:#7d8b4d;--news:none;--fs:16px;--toque:44px;--st:env(safe-area-inset-top,0px);--sr:env(safe-area-inset-right,0px);--sb:env(safe-area-inset-bottom,0px);--sl:env(safe-area-inset-left,0px);--m:16px;--tela:0px;--pie:0px}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none;background:var(--ink);color:var(--ink);font:var(--fs)/1.4 Arial,Helvetica,sans-serif;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-text-size-adjust:100%;text-size-adjust:100%}
 #stage{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;outline:0}#grain{position:fixed;inset:0;pointer-events:none;box-shadow:inset 0 0 130px rgba(37,24,20,.34)}
 [hidden]{display:none!important}button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;touch-action:manipulation}button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}button:disabled{cursor:default}
@@ -387,6 +387,7 @@ body.lanza :is(#objetivo,#mapa,#sistema){visibility:hidden}
 .tu-barras{display:grid;grid-template-columns:1fr 1fr;gap:3px 10px;margin-top:5px}.tu-barras em{display:block;font:700 .7em/1.25 Arial}.tu-barras .meter{height:7px}
 #tu-ordenes{left:calc(var(--sl) + var(--m));right:calc(var(--sr) + var(--m));bottom:calc(var(--sb) + var(--m) + 126px);display:flex;flex-wrap:wrap;gap:7px;justify-content:center;pointer-events:none!important}#tu-ordenes>*{pointer-events:auto}#tu-ordenes p{margin:0;align-self:center;background:var(--ink);color:var(--cream);font-weight:700;font-size:.86em;padding:9px 14px}#tu-ordenes button,.tu-salidas button{background:var(--cream);font-weight:800;font-size:.88em;min-height:var(--toque);padding:8px 14px}#tu-ordenes .fuerte{background:var(--red);color:var(--cream)}#tu-ordenes .alt{background:var(--kraft)}#tu-ordenes .tu-voz{background:var(--ink);color:var(--cream)}#tu-ordenes .on,.tu-salidas .on{background:var(--gold)!important;color:var(--ink)!important}#tu-ordenes button:disabled:not(.on){background:#cfc3a1;color:#6a605a}
 #tu-panel{right:calc(var(--sr) + var(--m));bottom:calc(var(--sb) + var(--m) + 172px);width:min(430px,calc(100vw - 2*var(--m)));max-height:56dvh;overflow:auto;padding:12px 16px 16px;z-index:2}#tu-panel h3{margin:0 0 4px;font-size:1.05em}#tu-panel p{margin:0 0 8px;font-size:.88em}#tu-panel .choices{margin-top:8px}.tu-salidas{display:grid;gap:6px}.tu-salidas button{text-align:left;background:var(--kraft)}
+.tu-cuenta{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.tu-cuenta span{background:#25201f12;text-align:center;font-size:.76em;line-height:1.2;padding:5px 3px}.tu-cuenta b{display:block;font:800 1.5em/1.15 Arial}
 .tu-plan{display:grid;grid-template-columns:3fr 2fr;gap:18px}.tu-plano svg{width:100%;height:auto;display:block}#modal .tu-saber h3{margin:0 0 4px}#modal .tu-saber p{margin:0 0 10px;font-size:.92em}.tu-saber span{display:block}
 #modal .de-cabecera{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between;margin-top:12px}#modal .de-cabecera h3{margin:0}.de-cabecera button{background:var(--kraft)!important}
 .tu-plano,#tu-plano{position:relative;align-self:start}.tu-plano .encima,#tu-plano .encima{position:absolute;inset:0;width:100%;height:100%}.encima g{cursor:pointer}.de-punto{display:inline-block;width:14px;height:14px;border-radius:50%;border:2px solid var(--ink);background:var(--cream);vertical-align:-2px;margin-right:7px}.de-punto.azul{background:var(--blue)}.de-punto.rojo{background:var(--red)}
@@ -401,11 +402,11 @@ body.lanza :is(#objetivo,#mapa,#sistema){visibility:hidden}
 @media(max-width:760px) and (orientation:portrait){
 #tu-orden{width:calc(100vw - 3*var(--m) - 150px);padding:8px 10px 9px}#tu-orden h1{font-size:.96em}#tu-mapa{width:150px;padding:6px 7px}#tu-mapa small{font-size:.68em;white-space:nowrap}#tu-mapa text{font-size:18px}#tu-sistema{top:calc(var(--st) + var(--m) + 74px);gap:4px;width:150px;flex-wrap:wrap}#tu-sistema button{flex:1 1 40%;padding:6px 4px;font-size:.78em}
 #turno>#tu-aviso{left:var(--m);right:var(--m);transform:none;max-width:none;top:calc(var(--st) + var(--m) + 170px)}
-#tu-equipos{scrollbar-width:none;gap:5px;grid-auto-columns:minmax(max(64px,(100% - 20px)/5),1fr)}#tu-equipos>button{padding:5px 6px 9px}#tu-equipos .tu-nombre b{font-size:.92em}#tu-equipos .tu-nombre small{font-size:.66em;white-space:normal;min-height:2.5em}#tu-equipos .tu-barras{grid-template-columns:1fr;gap:1px}#tu-equipos .tu-barras em{font-size:.58em;line-height:1.15}#tu-equipos .meter{height:6px}.tu-bajas{right:3px;top:3px;font-size:.72em}#tu-ordenes{bottom:calc(var(--sb) + var(--m) + 158px);gap:6px}#tu-ordenes button{flex:1 1 30%;padding:6px 8px;font-size:.84em}#tu-ordenes p{flex:1 1 100%;text-align:center}#tu-panel{left:var(--m);right:var(--m);width:auto;bottom:calc(var(--sb) + var(--m) + 200px)}
+#tu-equipos{scrollbar-width:none;gap:5px;grid-auto-columns:minmax(max(64px,(100% - 20px)/5),1fr)}#tu-equipos>button{padding:5px 6px 9px}#tu-equipos .tu-nombre b{font-size:.92em}#tu-equipos .tu-nombre small{font-size:.66em;white-space:normal;min-height:2.5em}#tu-equipos .tu-barras{grid-template-columns:1fr;gap:1px}#tu-equipos .tu-barras em{font-size:.58em;line-height:1.15}#tu-equipos .meter{height:6px}.tu-bajas{right:3px;top:3px;font-size:.72em}#tu-ordenes{bottom:calc(var(--sb) + var(--m) + 158px);gap:6px}#tu-ordenes button{flex:1 1 22%;padding:4px 5px;font-size:.8em}#tu-ordenes p{flex:1 1 100%;text-align:center}#tu-panel{left:var(--m);right:var(--m);width:auto;bottom:calc(var(--sb) + var(--m) + 200px)}#tu-panel[data-k=detenidos] h3,#tu-panel[data-k=detenidos] button:not(:disabled) small{display:none}#tu-panel[data-k=detenidos] .choices{grid-template-columns:1fr 1fr}
 .tu-plan{grid-template-columns:1fr;gap:10px}.de-grupos{grid-template-columns:1fr 1fr}.de-fila .de-chapas button{flex:1 1 44%}.de-grupo img{width:34px;height:39px}.de-fila>b{width:100%}}
 @media(max-height:520px) and (orientation:landscape){
 #tu-orden{width:min(250px,30vw);padding:5px 10px 7px}#tu-orden h1{font-size:.9em}#tu-orden p{display:none}#tu-orden label{margin-top:3px}#tu-mapa{width:200px;padding:4px 7px}#tu-sistema{right:calc(var(--sr) + var(--m) + 208px);top:calc(var(--st) + var(--m));flex-direction:column}#tu-sistema button{padding:4px 10px}#turno>#tu-aviso{max-width:24vw;font-size:.88em}
-#tu-equipos{scrollbar-width:none;gap:5px;grid-auto-columns:minmax(max(130px,(100% - 20px)/5),1fr)}#tu-equipos>button{padding:3px 8px 6px;border-top-width:4px}.tu-nombre{display:flex;gap:6px;align-items:baseline;overflow:hidden}.tu-nombre b{font-size:.92em}.tu-nombre small{font-size:.68em}#tu-equipos .tu-barras em{display:none}#tu-equipos .tu-barras{margin-top:3px}#tu-equipos .meter{height:5px}#tu-ordenes{bottom:calc(var(--sb) + var(--m) + 58px);gap:5px}#tu-ordenes button{padding:4px 11px;font-size:.82em}#tu-panel{bottom:calc(var(--sb) + var(--m) + 110px);max-height:calc(100dvh - 130px);width:min(560px,66vw)}#tu-panel p{display:none}#tu-panel .choices:not(.tu-salidas + *){grid-template-columns:1fr 1fr}.tu-salidas{grid-template-columns:repeat(4,1fr)}
+#tu-equipos{scrollbar-width:none;gap:5px;grid-auto-columns:minmax(max(130px,(100% - 20px)/5),1fr)}#tu-equipos>button{padding:3px 8px 6px;border-top-width:4px}.tu-nombre{display:flex;gap:6px;align-items:baseline;overflow:hidden}.tu-nombre b{font-size:.92em}.tu-nombre small{font-size:.68em}#tu-equipos .tu-barras em{display:none}#tu-equipos .tu-barras{margin-top:3px}#tu-equipos .meter{height:5px}#tu-ordenes{bottom:calc(var(--sb) + var(--m) + 58px);gap:5px}#tu-ordenes{gap:4px}#tu-ordenes button{padding:4px 7px;font-size:.76em}#tu-panel[data-k=detenidos]{width:min(400px,50vw);padding:7px 10px 10px}#tu-panel[data-k=detenidos] h3{display:none}#tu-panel[data-k=detenidos] button:not(:disabled) small{display:none}.tu-cuenta b{font-size:1.1em}#tu-panel{bottom:calc(var(--sb) + var(--m) + 110px);max-height:calc(100dvh - 130px);width:min(560px,66vw)}#tu-panel p{display:none}#tu-panel .choices:not(.tu-salidas + *){grid-template-columns:1fr 1fr}.tu-salidas{grid-template-columns:repeat(4,1fr)}
 #tu-panel.con-mapa{width:calc(100vw - var(--sl) - var(--sr) - 2*var(--m));display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:0 10px;padding:8px 10px}#tu-panel.con-mapa h3{grid-column:1/-1}#tu-destinos{margin:0;grid-template-columns:1fr 1fr;align-content:start;max-height:calc(100dvh - 180px);overflow:auto}}
 
 .informe{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:18px}.informe section>div{display:flex;gap:10px;align-items:center;margin-top:7px;padding:6px 8px;background:#25201f12;border-left:6px solid #8a7a98;font-size:.88em;line-height:1.3}.informe img{width:46px;height:52px;object-fit:cover;flex:none}.informe section>div b,.informe small{display:block}.informe em{font-style:normal;font-weight:700}#modal .informe h3{margin-top:8px}
@@ -2793,6 +2794,52 @@ const EN={
 };
 
 return {EN};})();
+const M_en_detenidos_js=(()=>{
+
+const EN={
+  'Va de camino':'On its way',
+  'Está en la reserva. Úsalo de relevo':'In reserve. Use them as relief',
+  'Está cargando':'They are charging',
+  'Hacen falta dos agentes por persona':'It takes two officers per person',
+  'Nadie cerca ha tirado nada':'Nobody nearby has thrown anything',
+  'Dos agentes van a por {name}.':'Two officers go after {name}.',
+  'Detienen a {name}.':'{name} is arrested.',
+  'Detienen a {name}. Elige un lugar para los detenidos.':'{name} is arrested. Choose an area for the detainees.',
+  'Ahora no se puede':'Not possible right now',
+  'Ahí se acaba la calle':'The street ends there',
+  'Demasiado cerca de la mani':'Too close to the march',
+  'Taparía una salida':'It would block a way out',
+  'El furgón ya está en camino':'The van is already on its way',
+  'Los detenidos cambian de lugar.':'The detainees are being moved.',
+  'Ya hay un lugar para los detenidos.':'The detention area is set.',
+  'Primero elige el lugar de detenidos':'Choose the detention area first',
+  'Ya hay un furgón':'There is already a van',
+  'No queda ningún furgón libre':'No vans available',
+  'El furgón da la vuelta por otras calles. Tardará un poco.':'The van is going round by other streets. It will take a while.',
+  'Viene un furgón a por los detenidos.':'A van is coming for the detainees.',
+  'El furgón aún no ha llegado':'The van hasn’t arrived yet',
+  'El furgón ya se va':'The van is leaving',
+  'Ya están subiendo':'They are already boarding',
+  'El furgón está lleno':'The van is full',
+  'No hay nadie en el lugar de detenidos':'There is nobody in the detention area',
+  'Los detenidos suben al furgón, de uno en uno.':'The detainees board the van, one at a time.',
+  'Aún están subiendo':'They are still boarding',
+  'El furgón está vacío':'The van is empty',
+  'El furgón se lleva a una persona a comisaría.':'The van takes one person to the station.',
+  'El furgón se lleva a {n} personas a comisaría.':'The van takes {n} people to the station.',
+  'La mani ha llegado al lugar de detenidos y pide que los sueltes.':'The march has reached the detention area and wants them released.',
+  'Nadie vigilaba a {name} y se ha ido.':'Nobody was guarding {name}, who has walked away.',
+  'La gente rodea el lugar y saca a {name}.':'People surround the area and get {name} out.',
+  '{name} se suelta. No queda nadie que le sujete.':'{name} breaks free. There is nobody left to hold on.',
+  'Pierden de vista a {name} entre la gente.':'They lose sight of {name} in the crowd.',
+  'El furgón está junto a los detenidos.':'The van is next to the detainees.',
+  'El furgón está lleno. Ya puede irse.':'The van is full. It can go now.',
+  'Han subido todos. El furgón ya puede irse.':'Everyone is on board. The van can go now.',
+  'En la calle queda una persona detenida. Llévatela para acabar el turno.':'There is one detainee left on the street. Take them away to end the shift.',
+  'En la calle quedan {n} personas detenidas. Llévatelas para acabar el turno.':'There are {n} detainees left on the street. Take them away to end the shift.'
+};
+
+return {EN};})();
 const M_en_despliegue_js=(()=>{
 
 const EN={
@@ -3268,7 +3315,8 @@ const EN={
   'HABÉIS LLEGADO':'YOU\'VE ARRIVED',
   '¡PIII!':'HOOONK!',
   'DETIENEN A {name}':'ARRESTING {name}',
-  'LE HAN VISTO':'THEY WERE SEEN'
+  'LE HAN VISTO':'THEY WERE SEEN',
+  'DETENIDOS: {n}':'DETAINEES: {n}'
 };
 
 return {EN};})();
@@ -4395,6 +4443,10 @@ const EN={
   'agentes heridos, según la policía':'officers injured, police say',
   'carga':'charge',
   'cargas':'charges',
+  'persona detenida':'person arrested',
+  'personas detenidas':'people arrested',
+  'Hay una persona detenida.':'One person was arrested.',
+  'Hay {n} personas detenidas.':'{n} people were arrested.',
   'Ha vuelto sin su equipo. Le falta: {cosas}.':'Came back without all the gear. Missing: {cosas}.',
   'pelota de goma disparada':'rubber bullet fired',
   'pelotas de goma disparadas':'rubber bullets fired',
@@ -6051,6 +6103,27 @@ const EN={
   'La calle, de la cola a la plaza':'The street, from the tail to the square',
   'Plaza':'Square',
   '{n} personas en la calle':'{n} people in the street',
+  'Detener':'Arrest',
+  'Vigila a los detenidos':'Guarding the detainees',
+  'Está con una detención':'Making an arrest',
+  'Toca la calle donde quieras agrupar a los detenidos, lejos de la mani':'Tap the street where you want to gather the detainees, away from the march',
+  'Cancelar':'Cancel',
+  'Detenidos':'Detainees',
+  'Detenidos: {n}':'Detainees: {n}',
+  'Los detenidos':'The detainees',
+  'de camino':'on the way',
+  'en el lugar':'in the area',
+  'en el furgón':'in the van',
+  'en comisaría':'at the station',
+  'Cambiar el lugar de detenidos':'Move the detention area',
+  'Elegir el lugar de detenidos':'Choose the detention area',
+  'Aquí se agrupa a todos. Lejos de la mani se vigilan mejor.':'Everyone is gathered here. Away from the march they are easier to guard.',
+  'Subirlos al furgón':'Load them into the van',
+  'Suben de uno en uno.':'They board one at a time.',
+  'Llevárselos':'Take them away',
+  'El furgón se va a comisaría y tarda en volver.':'The van goes to the station and takes a while to come back.',
+  'Pedir un furgón':'Call a van',
+  'Caben {n} personas.':'It holds {n} people.',
   'Lleva: {cosas}':'Carrying: {cosas}',
   'No le queda equipo':'No gear left',
   'Toca dónde cae el bote. Quedan {n}.':'Tap where the canister lands. {n} left.',
@@ -6470,6 +6543,7 @@ const {EN:coro}=M_en_coro_js;
 const {EN:cosas}=M_en_cosas_js;
 const {EN:cruce}=M_en_cruce_js;
 const {EN:desalojo}=M_en_desalojo_js;
+const {EN:detenidos}=M_en_detenidos_js;
 const {EN:despliegue}=M_en_despliegue_js;
 const {EN:dialogo}=M_en_dialogo_js;
 const {EN:documento}=M_en_documento_js;
@@ -6588,6 +6662,7 @@ const EN=Object.assign({},
   cosas,
   cruce,
   desalojo,
+  detenidos,
   despliegue,
   dialogo,
   documento,
@@ -9820,7 +9895,7 @@ function noPuedeIr(s,e,lugar){
 const vansDe=(s,e)=>s.vans.filter(v=>v.grupo===e.id);
 function llegar(s,e,lugar,aparca){
   const q=e.viaje;e.viaje=null;e.lugar=lugar;e.orden=ORDEN_AL_LLEGAR[tipoLugar(lugar)];e.t=0;if(q||esCruce(lugar))e.x=xDe(s,lugar);
-  if(q)for(const c of s.cops)if(c.equipo===e.id&&!c.fuera&&!c.herido){c.x=c.ox=e.x+(lugar==='detras'?-4:4);c.y=c.oy=.8+c.n%6*.8;}
+  if(q)for(const c of s.cops)if(c.equipo===e.id&&!c.fuera&&!c.herido&&!c.tarea){c.x=c.ox=e.x+(lugar==='detras'?-4:4);c.y=c.oy=.8+c.n%6*.8;}
   for(const v of vansDe(s,e)){v.viaje=null;delete v.luces;aparca(s,v,lugar);}
 }
 function trasladar(s,e,lugar,{avisa,aparca,corto}){
@@ -9895,7 +9970,7 @@ function noDispara(s,e,k){
   const l=deEquipo(s,e.id).filter(c=>lleva(c,k));
   return !l.length?tr('Nadie lo lleva'):e.lugar==='reserva'&&!e.sitio?tr('Está en la reserva. Úsalo de relevo'):e.orden==='cargar'?tr('Está cargando'):!municion(s,e.id,k)?tr('Se ha gastado la munición'):'';
 }
-const tirador=(s,id,k,x,y,listo)=>enPie(s,id).filter(c=>queda(c,k)>0&&(!listo||!c.recarga&&!c.dispara&&!(c.huye>0))).sort((a,b)=>Math.hypot(a.x-x,a.y-y)-Math.hypot(b.x-x,b.y-y))[0];
+const tirador=(s,id,k,x,y,listo)=>enPie(s,id).filter(c=>!c.tarea&&queda(c,k)>0&&(!listo||!c.recarga&&!c.dispara&&!(c.huye>0))).sort((a,b)=>Math.hypot(a.x-x,a.y-y)-Math.hypot(b.x-x,b.y-y))[0];
 function punteria(s,id,k,x,y,listo=false){
   const c=tirador(s,id,k,x,y,listo);if(!c||!Number.isFinite(x)||!Number.isFinite(y))return null;
   const Y=clamp(y,.6,5.7),dx=x-c.x,dy=Y-c.y,d=Math.hypot(dx,dy)||.01,q=clamp(d,MINIMO[k],ALCANZA[k])/d;
@@ -9945,7 +10020,7 @@ function gasear(s,g,dt){
   if(g.fuerza>.4)for(const b of s.blocks)if(b.on&&b.st==='sienta'&&g.x<b.x+1&&g.x>b.x-b.len-1){b.st='para';avisa(s,tr('El gas levanta a quien se había sentado.'),'mal');}
 }
 const rodeado=(s,c)=>{
-  let a=0,b=0;for(const p of porCerca(s,c.x,CORRO))if(!p.kid&&!p.hurt&&Math.abs(p.x-c.x)<CORRO&&gap(p,c)<CORRO)p.x<c.x?a++:b++;
+  let a=0,b=0;for(const p of porCerca(s,c.x,CORRO))if(!p.kid&&!p.hurt&&!p.held&&Math.abs(p.x-c.x)<CORRO&&gap(p,c)<CORRO)p.x<c.x?a++:b++;
   return a>0&&b>0&&a+b>=RODEAN&&s.cops.filter(q=>q!==c&&!q.fuera&&!q.herido&&gap(q,c)<SOLO).length<2;
 };
 const QUITAN={porra:a=>tr('A {a} le han quitado la porra.',{a}),escudo:a=>tr('A {a} le han quitado el escudo.',{a}),casco:a=>tr('A {a} le han quitado el casco.',{a}),pelotas:a=>tr('A {a} le han quitado la pistola de pelotas.',{a}),gas:a=>tr('A {a} le han quitado el lanzador de gases.',{a})};
@@ -9979,6 +10054,172 @@ function armasStep(s,dt){
 const cosas=l=>l.map(k=>DOTACION[k].name.toLowerCase());
 
 return {MUNICION,ALCANZA,RODEAN,lleva,queda,municion,armar,noDispara,punteria,disparar,rodeado,quitar,armasStep,cosas};})();
+const M_detenidos_js=(()=>{
+const {tr}=M_idioma_js;
+const {LEVELS}=M_levels_js;
+const {rnd,clamp,gap,get,block,column,total,able,say,pick,bump,suena,LEN}=M_nucleo_js;
+const {walkTo,pace}=M_policia_js;
+const {trayecto}=M_viajes_js;
+const {enviar,libreVehiculo,VEHICULOS}=M_fuerza_js;
+const {soltar}=M_inventario_js;
+const {VOZ}=M_voces_js;
+const PLAZAS=VEHICULOS.celular.plazas;
+const VISTO=40;
+const ALCANCE=18;
+const POR_GUARDIA=3;
+const VUELVE=45;
+const PAREJAS=2,RINDE=14,DEJAN=26,ANDA=1.9,SUBE=1.8,APRIETAN=5,ESCAPA=6,OLVIDO=10,FILAS=3,LIBRE=5,ENTRADA=2.5,ATRAS=-30;
+const nuevosDetenidos=()=>({lugar:null,presos:[],furgon:null,llega:false,sale:false,sube:false,turno:0,casa:null,vuelven:[],llevados:[],escapados:0,aviso:0});
+const detenidos=s=>s.mando.detenidos??=nuevosDetenidos();
+const cuentaDe=s=>{
+  const l=detenidos(s).presos,n=k=>l.filter(q=>k.includes(q.fase)).length;
+  return {calle:n(['sujeta','camino']),lugar:n(['lugar','sube']),furgon:n(['furgon']),llevados:detenidos(s).llevados.length,total:l.length};
+};
+const agente=(s,id)=>s.cops.find(c=>c.id===id);
+const sirve=c=>!!c&&!c.fuera&&!c.herido&&!(c.huye>0);
+const libre=c=>sirve(c)&&!c.tarea&&c.x>-9000;
+const cola=s=>{const l=column(s),b=l[l.length-1];return b.x-b.len;};
+const atras=s=>Math.min(ATRAS,cola(s)-22,(detenidos(s).lugar?.x??0)-6);
+const cabeza=s=>block(s,'cabeza').x;
+const vacia=s=>total(s)<12;
+const detenible=(s,p)=>able(p)&&p.role==='mani'&&!p.kid&&p.id!==s.ctrl&&!p.salida&&(p.visto>0||s.mando.disuelve?.fase==='empuja'&&s.mando.disuelve.t>DEJAN);
+const buscadas=(s,e)=>{const l=s.cops.filter(c=>c.equipo===e.id&&libre(c));if(!l.length)return [];const x=l.reduce((n,c)=>n+c.x,0)/l.length;return s.people.filter(p=>Math.abs(p.x-x)<ALCANCE&&detenible(s,p)&&!detenidos(s).presos.some(q=>q.id===p.id)).sort((a,b)=>Math.abs(a.x-x)-Math.abs(b.x-x));};
+function puedeDetener(s,e){
+  if(e.viaje)return tr('Va de camino');
+  if(e.lugar==='reserva'&&!e.sitio)return tr('Está en la reserva. Úsalo de relevo');
+  if(e.orden==='cargar')return tr('Está cargando');
+  if(s.cops.filter(c=>c.equipo===e.id&&libre(c)).length<2)return tr('Hacen falta dos agentes por persona');
+  return buscadas(s,e).length?'':tr('Nadie cerca ha tirado nada');
+}
+function detener(s,e,avisa){
+  const d=detenidos(s),l=buscadas(s,e).slice(0,PAREJAS);let n=0;
+  for(const p of l){
+    const par=s.cops.filter(c=>c.equipo===e.id&&libre(c)).sort((a,b)=>gap(a,p)-gap(b,p)).slice(0,2);if(par.length<2)break;
+    for(const [i,c] of par.entries())c.tarea={k:'detener',p:p.id,i};d.presos.push({id:p.id,fase:'busca',t:0,equipo:e.id,agentes:par.map(c=>c.id)});n++;
+    avisa(s,tr('Dos agentes van a por {name}.',{name:p.name}),'',e.id);
+  }
+  return n>0;
+}
+const suelta=(s,q)=>{for(const id of q.agentes){const c=agente(s,id);if(c)c.tarea=null;}q.agentes=[];};
+const fuera=(d,q)=>{d.presos=d.presos.filter(w=>w!==q);};
+function agarrar(s,q,p,avisa){
+  q.fase='sujeta';q.t=0;p.held={by:q.agentes[0],t:0,preso:true};p.visto=0;p.act=null;p.pose='';p.huye=0;p.stay=false;p.tx=null;p.ord='fila';for(const k of [...p.items])if(k!=='dni'&&k!=='movil')soltar(s,k,p);
+  const b=block(s,p.b);if(b)b.n--;s.stats.arrested.push(p.id);s.mando.ira=clamp(s.mando.ira+6,0,100);bump(s,'tension',6);suena(s,'abucheo',p.x);
+  const v=s.people.filter(w=>w!==p&&able(w)&&gap(w,p)<9);if(v.length)say(s,pick(s,v),pick(s,VOZ.abucheo),2.8);
+  avisa(s,detenidos(s).lugar?tr('Detienen a {name}.',{name:p.name}):tr('Detienen a {name}. Elige un lugar para los detenidos.',{name:p.name}),detenidos(s).lugar?'':'mal',q.equipo);
+}
+function escapa(s,q,p,avisa,texto){
+  const d=detenidos(s);suelta(s,q);fuera(d,q);p.held=null;const b=block(s,p.b);if(b)b.n++;s.stats.arrested=s.stats.arrested.filter(i=>i!==p.id);d.escapados++;p.huye=2;p.huyeA=cabeza(s)>p.x?1:-1;if(s.mando.disuelve)p.salida=null;avisa(s,texto,'mal',q.equipo);
+}
+const hueco=(l,i)=>[l.x+.5+Math.floor(i/FILAS)*.95,l.y+.35+(i%FILAS)*.55];
+const largo=n=>Math.max(3,Math.ceil(n/FILAS))*.95+.3;
+function noLugar(s,x){
+  const n=largo(detenidos(s).presos.length),L=LEVELS[s.level];
+  if(!s.mando.listo||s.ended)return tr('Ahora no se puede');
+  if(x<atras(s)||x+n>L.length+4)return tr('Ahí se acaba la calle');
+  if(!vacia(s)&&x+n>cola(s)-LIBRE&&x<cabeza(s)+LIBRE)return tr('Demasiado cerca de la mani');
+  if(s.mando.salidas.some(q=>q.x>x-1.5&&q.x<x+n+1.5))return tr('Taparía una salida');
+  if(detenidos(s).furgon||detenidos(s).presos.some(q=>q.fase==='furgon'))return tr('El furgón ya está en camino');
+  return '';
+}
+function ponerLugar(s,x,y,avisa){
+  if(!Number.isFinite(x+y)||noLugar(s,x))return false;const d=detenidos(s),habia=!!d.lugar;d.lugar={x,y:y<3?.55:3.9};
+  avisa(s,habia?tr('Los detenidos cambian de lugar.'):tr('Ya hay un lugar para los detenidos.'),'bien');suena(s,'filas',x);return true;
+}
+const vacio=(s,v)=>v.tipo==='celular'&&libreVehiculo(s,v);
+function noFurgon(s){
+  const d=detenidos(s);if(!d.lugar)return tr('Primero elige el lugar de detenidos');if(d.furgon)return tr('Ya hay un furgón');
+  return s.vans.some(v=>vacio(s,v))?'':tr('No queda ningún furgón libre');
+}
+const aparca=l=>l.x-3;
+function pedirFurgon(s,avisa){
+  if(noFurgon(s))return false;const d=detenidos(s),x=aparca(d.lugar),v=s.vans.filter(v=>vacio(s,v)).map(v=>[trayecto(s,v.x,x).metros,v]).sort((a,b)=>a[0]-b[0])[0][1];
+  if(!enviar(s,v.id,x))return false;d.casa=[v.x,v.y];v.grupo='detenidos';d.furgon=v.id;d.llega=false;d.sube=false;
+  avisa(s,v.viaje.rodea?tr('El furgón da la vuelta por otras calles. Tardará un poco.'):tr('Viene un furgón a por los detenidos.'),'');return true;
+}
+const furgon=s=>{const d=detenidos(s);return d.furgon&&s.vans.find(v=>v.id===d.furgon);};
+const enFurgon=s=>detenidos(s).presos.filter(q=>q.fase==='furgon').length;
+const espera=s=>{const d=detenidos(s);return !!furgon(s)&&d.llega&&!d.sale;};
+const falta=s=>espera(s)?'':detenidos(s).sale?tr('El furgón ya se va'):tr('El furgón aún no ha llegado');
+function noSubir(s){
+  if(falta(s))return falta(s);if(detenidos(s).sube)return tr('Ya están subiendo');
+  if(enFurgon(s)>=PLAZAS)return tr('El furgón está lleno');return cuentaDe(s).lugar?'':tr('No hay nadie en el lugar de detenidos');
+}
+function subir(s,avisa){if(noSubir(s))return false;detenidos(s).sube=true;avisa(s,tr('Los detenidos suben al furgón, de uno en uno.'),'');return true;}
+function noLlevar(s){return falta(s)||(detenidos(s).sube||detenidos(s).presos.some(q=>q.fase==='sube')?tr('Aún están subiendo'):enFurgon(s)?'':tr('El furgón está vacío'));}
+function llevar(s,avisa){
+  if(noLlevar(s))return false;const d=detenidos(s),v=furgon(s),n=enFurgon(s);d.sube=false;const {viaje,luces,...van}=v;if(!enviar(s,v.id,null))return false;v.abierto=false;d.sale={van:{...van,abierto:false,grupo:null,y:d.casa[1]},casa:d.casa};
+  avisa(s,n===1?tr('El furgón se lleva a una persona a comisaría.'):tr('El furgón se lleva a {n} personas a comisaría.',{n}),'bien');suena(s,'filas',v.x);return true;
+}
+const guardiasPara=n=>Math.ceil(n/POR_GUARDIA);
+const guardias=s=>s.cops.filter(c=>c.tarea?.k==='guarda'&&sirve(c));
+function vigilar(s,dt,avisa){
+  const d=detenidos(s),l=d.presos.filter(q=>q.fase==='lugar'||q.fase==='sube'),g=guardias(s),hacen=guardiasPara(l.length);
+  if(g.length>hacen)for(const c of g.slice(hacen))c.tarea=null;
+  else for(let i=g.length;i<hacen;i++){const c=s.cops.filter(c=>libre(c)&&!s.mando.equipos.some(e=>e.id===c.equipo&&e.orden==='cargar')).sort((a,b)=>Math.abs(a.x-d.lugar.x)-Math.abs(b.x-d.lugar.x))[0];if(!c)break;c.tarea={k:'guarda'};}
+  guardias(s).forEach((c,i)=>{c.tarea.i=i;});if(!l.length){d.aprieta=0;return;}
+  const n=largo(l.length),x=d.lugar.x+n/2;let gente=0;for(const p of s.people)if(able(p)&&p.role==='mani'&&!p.kid&&!p.salida&&Math.abs(p.x-x)<n/2+3)gente++;
+  const cerca=guardias(s).filter(c=>Math.abs(c.x-x)<n/2+4).length,sola=!cerca&&!guardias(s).length;
+  if(gente>=APRIETAN){bump(s,'tension',dt*.8);if(!d.avisado){d.avisado=true;avisa(s,tr('La mani ha llegado al lugar de detenidos y pide que los sueltes.'),'mal');}}else if(!gente)d.avisado=false;
+  const pueden=sola?1:gente>=APRIETAN&&gente>cerca*5&&s.tension>45?1:0;d.aprieta=pueden?(d.aprieta||0)+dt:0;
+  if(d.aprieta>(sola?OLVIDO:ESCAPA)){d.aprieta=0;const q=l.find(q=>q.fase==='lugar'),p=q&&get(s,q.id);if(p)escapa(s,q,p,avisa,sola?tr('Nadie vigilaba a {name} y se ha ido.',{name:p.name}):tr('La gente rodea el lugar y saca a {name}.',{name:p.name}));}
+}
+function presoStep(s,q,dt,avisa){
+  const d=detenidos(s),p=get(s,q.id);q.t+=dt;
+  if(q.fase==='furgon')return;
+  if(!p||p.role!=='mani'||p.hurt){suelta(s,q);fuera(d,q);if(p?.hurt&&q.fase!=='busca')s.stats.arrested=s.stats.arrested.filter(i=>i!==q.id);return;}
+  if(q.fase==='busca'||q.fase==='sujeta'||q.fase==='camino'){
+    for(const id of q.agentes){const c=agente(s,id);if(!sirve(c)&&c)c.tarea=null;}q.agentes=q.agentes.filter(id=>agente(s,id)?.tarea);
+    if(!q.agentes.length){if(q.fase==='busca')fuera(d,q);else escapa(s,q,p,avisa,tr('{name} se suelta. No queda nadie que le sujete.',{name:p.name}));return;}
+  }
+  if(q.fase==='busca'){
+    if(q.t>RINDE||p.salida){suelta(s,q);fuera(d,q);avisa(s,tr('Pierden de vista a {name} entre la gente.',{name:p.name}),'',q.equipo);return;}
+    if(q.agentes.some(id=>gap(agente(s,id),p)<.95))agarrar(s,q,p,avisa);return;
+  }
+  p.held.t=Math.min(p.held.t+dt,7);
+  if(q.fase==='sujeta'){if(d.lugar&&q.t>1.5){q.fase='camino';q.t=0;}return;}
+  const i=d.presos.filter(w=>w.fase!=='busca'&&w.fase!=='furgon'&&w.fase!=='sujeta').indexOf(q);
+  if(q.fase==='sube'){
+    const v=furgon(s);if(!espera(s)){q.fase='lugar';return;}
+    p.held.sentada=false;if(walkTo(p,v.x+ENTRADA,v.y+.05,ANDA,dt)){q.fase='furgon';q.t=0;s.out[p.id]='arrested';p.role='arrested';suena(s,'filas',v.x);}return;
+  }
+  const [x,y]=hueco(d.lugar,i),lejos=Math.abs(x-p.x)>2.5,ya=walkTo(p,x,lejos?d.lugar.y<3?.4:5.7:y,ANDA,dt);
+  p.held.sentada=ya&&!lejos;if(q.fase==='camino'&&ya&&!lejos){q.fase='lugar';q.t=0;suelta(s,q);p.dir=-1;}
+}
+function apartar(s,dt){
+  const d=detenidos(s),l=d.lugar;if(!l)return;const n=largo(d.presos.length),x=l.x+n/2;
+  for(const v of s.vans){if(v.id===d.furgon||v.viaje){delete v.y0;continue;}v.y0??=v.y;const y=Math.abs(v.x-x)<n/2+7?l.y<3?4.7:1.2:v.y0;v.y+=clamp(y-v.y,-1.6*dt,1.6*dt);}
+}
+function furgonStep(s,dt,avisa){
+  const d=detenidos(s),v=furgon(s);
+  for(const q of d.vuelven)if((q.t-=dt)<=0){const x=q.casa[0]>cabeza(s)?LEN(s)+40:cola(s)-70;s.vans.push({...q.van,x,viaje:null});enviar(s,q.van.id,q.casa[0]);}
+  d.vuelven=d.vuelven.filter(q=>q.t>0);if(!d.furgon)return;
+  if(!v){if(d.sale){for(const q of d.presos.filter(q=>q.fase==='furgon'))d.llevados.push(q.id);d.presos=d.presos.filter(q=>q.fase!=='furgon');d.vuelven.push({t:VUELVE,...d.sale});}d.furgon=null;d.llega=d.sale=d.sube=false;return;}
+  if(d.sale)return;
+  if(!d.llega){v.y+=clamp(d.lugar.y+.9-v.y,-1.2*dt,1.2*dt);if(!v.viaje){d.llega=true;v.y=d.lugar.y+.9;v.dir=-1;v.abierto=true;avisa(s,tr('El furgón está junto a los detenidos.'),'bien');}return;}
+  const q=d.presos.filter(q=>q.fase==='lugar'),subiendo=d.presos.filter(q=>q.fase==='sube').length;d.turno=Math.max(0,d.turno-dt);if(!d.sube)return;
+  if(enFurgon(s)+subiendo>=PLAZAS||!q.length){if(!subiendo){d.sube=false;avisa(s,enFurgon(s)>=PLAZAS?tr('El furgón está lleno. Ya puede irse.'):tr('Han subido todos. El furgón ya puede irse.'),'bien');}}
+  else if(!d.turno){q[0].fase='sube';d.turno=SUBE;}
+}
+function agenteStep(s,c,dt){
+  const t=c.tarea,d=detenidos(s);if(!t)return false;if(!sirve(c)){c.tarea=null;return false;}
+  if(t.k==='guarda'){
+    if(!d.lugar){c.tarea=null;return false;}const n=largo(d.presos.filter(q=>q.fase==='lugar'||q.fase==='sube').length),i=t.i||0,x=d.lugar.x+(i%2?n+.35:-.45)+(i>1?(i%2?1:-1)*Math.floor(i/2)*.1:0),y=d.lugar.y+.35+(i>>1)%3*.6;
+    c.mode='mando';if(walkTo(c,x,y,2.8,dt))c.dir=i%2?-1:1;pace(c,dt);return true;
+  }
+  const p=get(s,t.p);if(!p||!d.presos.some(q=>q.agentes.includes(c.id))){c.tarea=null;return false;}
+  c.mode=p.held?'mando':'persigue';if(walkTo(c,p.x+(p.held?t.i?.55:-.55:0),p.y+(p.held?.04:0),p.held?2.8:4.1,dt)&&p.held)c.dir=t.i?-1:1;pace(c,dt);return true;
+}
+function detenidosStep(s,dt,avisa){
+  const d=detenidos(s);for(const p of s.people)if(p.visto>0)p.visto=Math.max(0,p.visto-dt);
+  apartar(s,dt);furgonStep(s,dt,avisa);for(const q of [...d.presos])presoStep(s,q,dt,avisa);if(d.lugar)vigilar(s,dt,avisa);
+}
+function faltanPorLlevar(s,avisa){
+  const d=detenidos(s),n=d.presos.filter(q=>q.fase!=='busca').length;if(!n)return false;
+  if(!d.aviso){d.aviso=1;avisa(s,n===1?tr('En la calle queda una persona detenida. Llévatela para acabar el turno.'):tr('En la calle quedan {n} personas detenidas. Llévatelas para acabar el turno.',{n}),'orden');}return true;
+}
+
+return {PLAZAS,VISTO,ALCANCE,POR_GUARDIA,VUELVE,nuevosDetenidos,detenidos,cuentaDe,atras,detenible,puedeDetener,detener,hueco,largo,noLugar,ponerLugar,noFurgon,pedirFurgon,enFurgon,noSubir,subir,noLlevar,llevar,guardias,agenteStep,detenidosStep,faltanPorLlevar};})();
 const M_heridas_js=(()=>{
 const {tr}=M_idioma_js;
 const {clamp}=M_nucleo_js;
@@ -10044,6 +10285,7 @@ const {registrar}=M_relato_js;
 const {impacto,LEVE,HERIDA}=M_impactos_js;
 const {armar,lleva,cosas,armasStep}=M_armas_js;
 const {end}=M_etapas_js;
+const {nuevosDetenidos,detenidos,detenidosStep,agenteStep,detener,puedeDetener,ponerLugar,pedirFurgon,subir,llevar,faltanPorLlevar,VISTO}=M_detenidos_js;
 const {heridos,caidos,versionOficial,loFirmado}=M_heridas_js;
 const E=M_equipos_js;
 const NOMBRE_LUGAR=tr({detras:'Detrás',delante:'Delante',reserva:'Reserva',viaje:'De camino'});
@@ -10059,7 +10301,7 @@ const cop=(id,g,i)=>({id,equipo:g.id,clase:g.unidad,lleva:llevaDe(g,i),n:i,mode:
 function salidasDe(level){
   return RUTAS[level].flatMap(g=>g.opts[0].via?.cruces||[]).filter(c=>c.x>8&&c.x<LEVELS[level].cordon-4).map(c=>({x:c.x,y:c.lado==='frente'?6.05:ACERA,name:c.name,lado:c.lado,w:c.w}));
 }
-const nuevoMando=()=>({plan:null,gente:0,listo:false,equipos:[],salidas:[],prohibidas:[],colados:[],avisadas:[],elegidas:[],orden:{k:'camino',t:0},ira:0,tregua:0,hablo:-99,espera:0,tira:4,disuelve:null,cargas:0,sinOrden:0,aviso:[],calle:0,obedece:'',fin:0,golpes:0,parte:null});
+const nuevoMando=()=>({plan:null,gente:0,listo:false,equipos:[],salidas:[],prohibidas:[],colados:[],avisadas:[],elegidas:[],orden:{k:'camino',t:0},ira:0,tregua:0,hablo:-99,espera:0,tira:4,disuelve:null,cargas:0,sinOrden:0,aviso:[],calle:0,obedece:'',fin:0,golpes:0,parte:null,detenidos:nuevosDetenidos()});
 function adaptarMando(s){
   const m=s.mando;if(!m)return;m.prohibidas??=[];m.colados??=[];m.avisadas??=[];if(m.gente)return;const plan=planPara(100);m.gente=100;m.plan=plan;m.equipos=m.equipos.map(e=>({...structuredClone(plan.grupos.find(g=>g.id===e.id)),...e}));
   for(const c of s.cops){const e=equipo(s,c.equipo);c.clase=e.unidad;c.lleva=llevaDe(e,c.n);armar(c);}
@@ -10123,7 +10365,8 @@ const PUEDE={
   linea:(s,e)=>quieto(e),
   retirar:(s,e)=>e.viaje?VIAJA:e.lugar==='reserva'?tr('Ya descansa'):esCruce(e.lugar)?tr('Está cerrando la calle. Muévelo'):'',
   relevar:(s,e)=>e.viaje?VIAJA:e.lugar==='reserva'?tr('Elige a quien está en la calle'):!descansado(s,e)?tr('No queda nadie en la reserva'):'',
-  cargar:(s,e)=>quieto(e)?quieto(e):esCruce(e.lugar)?tr('A los lados no se carga'):s.charge?tr('Ya hay una carga'):s.open&&e.lugar==='delante'?tr('El paso está abierto'):medidas(s,e.id).n<3?tr('Quedan muy pocos en pie'):distancia(s,e)>16?tr('La mani está lejos'):''
+  cargar:(s,e)=>quieto(e)?quieto(e):esCruce(e.lugar)?tr('A los lados no se carga'):s.charge?tr('Ya hay una carga'):s.open&&e.lugar==='delante'?tr('El paso está abierto'):medidas(s,e.id).n<3?tr('Quedan muy pocos en pie'):distancia(s,e)>16?tr('La mani está lejos'):'',
+  detener:puedeDetener
 };
 const distancia=(s,e)=>e.viaje?99:esCruce(e.lugar)?Math.max(0,cola(s)-e.x,e.x-cabeza(s)):e.lugar==='detras'?cola(s)-e.x:e.lugar==='delante'?e.x-cabeza(s):99;
 const descansado=(s,e)=>s.mando.equipos.filter(q=>q!==e&&q.lugar==='reserva'&&!q.sitio&&medidas(s,q.id).n>2).sort((a,b)=>medidas(s,a.id).cansancio-medidas(s,b.id).cansancio)[0]||null;
@@ -10132,6 +10375,7 @@ function mandar(s,id,k){
   if(e.orden==='cargar'&&k!=='cargar')pararCarga(s,e);
   if(k==='relevar'&&!aMano(s,{...descansado(s,e)},e.lugar)){const q=descansado(s,e);if(!trasladar(s,q,e.lugar,MANOS))return false;q.viaje.releva=e.id;return true;}
   if(k==='relevar'){const q=descansado(s,e);[q.lugar,e.lugar]=[e.lugar,'reserva'];q.orden=e.orden==='cargar'||e.orden==='retirar'?'linea':e.orden;e.orden='retirar';avisa(s,tr('{a} releva al de {b}.',{a:E.ElGrupo(s,q.id),b:cortoDe(e.id)}),'bien',q.id);suena(s,'filas',e.x);return true;}
+  if(k==='detener')return detener(s,e,avisa);
   e.orden=k;e.t=0;
   if(k==='cargar')cargar(s,e);
   else if(k==='linea')suena(s,'shield',e.x);
@@ -10190,7 +10434,7 @@ function ordenes(s,dt){
   else if(o.k==='disolver'&&o.t>PLAZO){m.orden={k:'insiste',t:0};avisa(s,tr('Delegación: capitana, es una orden. No me haga repetirla.'),'orden');suena(s,'goal');}
   else if(o.k==='insiste'&&o.t>45){m.orden={k:'cuelga',t:0};m.obedece='ignora';m.vuelven=true;avisa(s,tr('Delegación ha colgado. En la calle leen el manifiesto.'),'bien');}
 }
-const cerca=(s,c,r)=>{let n=0;for(const p of E.porCerca(s,c.x,r))if(Math.abs(p.x-c.x)<r&&!p.hurt&&gap(p,c)<r)n++;return n;};
+const cerca=(s,c,r)=>{let n=0;for(const p of E.porCerca(s,c.x,r))if(Math.abs(p.x-c.x)<r&&!p.hurt&&!p.held&&gap(p,c)<r)n++;return n;};
 const GRITOS=tr(['¡Vergüenza!','¡Quítate el casco!','¿Te pagan por esto?','¡Fuera!','¡Que somos vecinas!']);
 function tensar(s,dt){
   const m=s.mando,todos=s.cops.length||1,hay=s.vans.filter(v=>v.grupo).length||1;let t=8+m.ira*.72;
@@ -10216,11 +10460,13 @@ function responden(s,dt){
   const frente=m.equipos.filter(e=>e.lugar==='delante'&&e.orden!=='retirar'),fuerza=frente.reduce((n,e)=>n+enPie(s,e.id).reduce((n,c)=>n+(c.huye?0:lleva(c,'escudo')?1:.7),0),0);
   if(ante&&!m.disuelve&&!m.vuelven){m.empuje=clamp((m.empuje||0)+dt*(s.tension>74?1.4-fuerza*.09*Math.sqrt(100/Math.max(100,m.gente)):!fuerza?2:-1),0,14);if(m.empuje>=14)abrir(s,fuerza?'fuerza':'palabra');}
 }
+const CUSTODIA={lugar:(s,x,y)=>ponerLugar(s,x,y,avisa),furgon:s=>pedirFurgon(s,avisa),subir:s=>subir(s,avisa),llevar:s=>llevar(s,avisa)};
+const custodiar=(s,k,...d)=>!!s.mando?.listo&&!s.ended&&!!CUSTODIA[k]&&CUSTODIA[k](s,...d);
 function impactos(s){
   for(const k of s.stones){
     if(k.dado||!k.who||k.t<.93)continue;k.dado=true;const c=s.cops.find(c=>c.id===k.who);if(!c||c.fuera)continue;
     const e=equipo(s,c.equipo),escudo=(e.orden==='linea'||e.orden==='cargar')&&lleva(c,'escudo'),casco=lleva(c,'casco'),T=TEMPLES[AGENTES[c.id].temple];
-    registrar(s,'mani',c.x,'piedra');c.miedo=clamp(c.miedo+(escudo?5:12)*T.miedo,0,100);c.rabia=clamp(c.rabia+(escudo?6:11)*T.rabia,0,100);s.mando.golpes++;
+    registrar(s,'mani',c.x,'piedra');const de=get(s,k.by);if(de&&!de.held)de.visto=VISTO;c.miedo=clamp(c.miedo+(escudo?5:12)*T.miedo,0,100);c.rabia=clamp(c.rabia+(escudo?6:11)*T.rabia,0,100);s.mando.golpes++;
     const con=k.k==='piedra'?'piedra':'trasto',por=s.people.find(p=>p.id===k.by)||{bando:'mani',id:k.by};
     if(k.k==='piedra'&&rnd(s)<(escudo?.1:casco?.42:.7)||k.k!=='piedra'&&!escudo&&rnd(s)<(casco?.12:.3))herir(s,c,{por,con,...casco?{}:{zona:'cabeza'}});else if(!escudo)impacto(s,c,{por,con,grave:LEVE});
   }
@@ -10250,12 +10496,12 @@ function cargaStep(s,e,dt){
   if(e.fase==='forma'){q.frente=e.x;if(q.t<FORMAN)return;e.fase='avanza';q.fase='avanza';q.hasta=e.x+d*RECORRE;m.ira=clamp(m.ira+26,0,100);bump(s,'tension',12);registrar(s,'policia',e.x,'carga');suena(s,'shield',e.x);avisa(s,tr('{a} carga.',{a:E.ElGrupo(s,e.id)}),'mal',e.id);
     if(s.tension<45||block(s,'cabeza').st==='sienta')for(const c of enPie(s,e.id)){c.animo=clamp(c.animo-(AGENTES[c.id].temple==='dudas'?26:12),0,100);}}
   e.x=q.frente=d>0?Math.min(q.hasta,e.x+AVANCE*dt):Math.max(q.hasta,tope(s,e.x,e.x-AVANCE*dt));q.x=e.x;
-  for(const p of s.people)if(p.role==='mani'&&!p.hurt){const f=(p.x-e.x)*d;if(f<.9&&f>-.6){p.x=e.x+d*.9;if(p.id!==s.ctrl){p.huye=1.6;p.huyeA=d;p.fear=clamp(p.fear+10,0,100);}}}
+  for(const p of s.people)if(p.role==='mani'&&!p.hurt&&!p.held){const f=(p.x-e.x)*d;if(f<.9&&f>-.6){p.x=e.x+d*.9;if(p.id!==s.ctrl){p.huye=1.6;p.huyeA=d;p.fear=clamp(p.fear+10,0,100);}}}
   if(e.x===q.hasta||Math.abs(e.x-q.hasta)<.05){pararCarga(s,e);avisa(s,tr('{a} se detiene y mantiene la línea.',{a:E.ElGrupo(s,e.id)}),'',e.id);}
 }
 function golpear(s,c,e,dt){
   if(e.orden!=='cargar'||e.fase!=='avanza'||c.cool)return;const d=hacia(e);let b=null,min=1.6;
-  for(const p of s.people){if(p.role!=='mani'||p.hurt||p.kid||p.id===s.ctrl||(p.x-c.x)*d<-.3)continue;const g=gap(p,c);if(g<min){min=g;b=p;}}
+  for(const p of s.people){if(p.role!=='mani'||p.hurt||p.held||p.kid||p.id===s.ctrl||(p.x-c.x)*d<-.3)continue;const g=gap(p,c);if(g<min){min=g;b=p;}}
   if(!b)return;const con=lleva(c,'porra')?'porra':lleva(c,'escudo')?'escudo':'empujon';c.golpe=.6;c.cool=2.6;suena(s,'impacto',c.x);if(rnd(s)<PORTAZO*(con==='porra'?1:.35)){wound(s,b,{por:c,con});s.mando.ira=clamp(s.mando.ira+4,0,100);c.animo=clamp(c.animo-(AGENTES[c.id].temple==='dudas'?9:3),0,100);}else {impacto(s,b,{por:c,con});b.huye=2;b.huyeA=d;}
 }
 function marcha(s,dt){
@@ -10268,6 +10514,7 @@ function marcha(s,dt){
   for(const c of s.cops){
     if(c.fuera)continue;const e=equipo(s,c.equipo);if(e.viaje?.fase==='va'&&!c.herido&&!c.tarea){c.x=c.ox=-9999;c.v=0;c.cansancio=Math.max(0,c.cansancio-dt*(e.viaje.andando?-.2:.6));continue;}
     c.cool=Math.max(0,c.cool-dt);c.golpe=Math.max(0,c.golpe-dt);
+    if(c.tarea&&agenteStep(s,c,dt)){if((s.tick+c.n)%6===0)sentir(s,c,e,dt*6);continue;}
     if(c.tarea&&!c.herido){pace(c,dt);continue;}
     if(c.herido){c.t+=dt;c.mode='herido';if(c.t>4){c.mode='mando';const x=e.lugar==='detras'?cola(s)-24:reservaX(s)+10;if(walkTo(c,x,e.lugar==='detras'?1:.6,1.5,dt)||c.t>26){c.fuera=true;c.calm=true;c.x=c.ox=-999;c.baja='herido';}}pace(c,dt);continue;}
     const linea=e.orden==='linea'||e.orden==='cargar'||!!e.sitio;c.mode=c.huye>0?'mando':linea?'linea':'mando';
@@ -10295,7 +10542,7 @@ function marcharse(s,b){b.n--;b.fueron=(b.fueron||0)+1;if(b.n<=0)b.on=false;}
 function salir(s){
   const m=s.mando;
   for(const p of [...s.people]){
-    if(!p.salida||p.role!=='mani')continue;if(p.hurt){p.salida=null;continue;}
+    if(!p.salida||p.role!=='mani')continue;if(p.hurt||p.held){p.salida=null;continue;}
     p.ord='sola';p.stay=false;p.tx=p.salida.x;p.ty=clamp(p.salida.y,.35,5.6);p.run=!!m.disuelve;
     if(Math.abs(p.x-p.tx)<1.4&&Math.abs(p.y-p.ty)<.7){s.out[p.id]='gone';if(!p.salida.cuela)m.calle++;const b=block(s,p.b);if(b)b.n--;s.people.splice(s.people.indexOf(p),1);}
   }
@@ -10312,14 +10559,14 @@ function coladero(s,dt){
 }
 function acabar(s,dt){
   const m=s.mando,n=total(s);
-  if(s.open&&!m.disuelve){if(cabeza(s)>LEVELS[s.level].plaza.x+14){m.fin+=dt;if(m.fin>14)cerrar(s,m.obedece==='rompen'?'desborda':'paso');}return;}
+  if(s.open&&!m.disuelve){if(cabeza(s)>LEVELS[s.level].plaza.x+14){m.fin+=dt;if(m.fin>14&&!faltanPorLlevar(s,avisa))cerrar(s,m.obedece==='rompen'?'desborda':'paso');}return;}
   const queda=s.people.filter(p=>p.role==='mani'&&able(p)&&!p.salida).length;
-  if((m.disuelve||m.acaban)&&(n<Math.max(MIN_MANI,m.gente*.012)||queda<4&&column(s).every(b=>b.in||!b.n))){m.fin+=dt;if(m.fin>4)cerrar(s,m.disuelve?'dispersada':'vuelven');}
+  if((m.disuelve||m.acaban)&&(n<Math.max(MIN_MANI,m.gente*.012)||queda<4&&column(s).every(b=>b.in||!b.n))){m.fin+=dt;if(m.fin>4&&!faltanPorLlevar(s,avisa))cerrar(s,m.disuelve?'dispersada':'vuelven');}
 }
 function cerrar(s,kind){s.charge=null;end(s,kind);}
 function mandoStep(s,dt){
   const m=s.mando;if(!m.listo||s.ended)return;s.doubtAt=s.time;s.cutCool=99;
-  ordenes(s,dt);tensar(s,dt);responden(s,dt);impactos(s);viajesStep(s,dt,MANOS);marcha(s,dt);armasStep(s,dt);coladero(s,dt);seVan(s,dt);salir(s);acabar(s,dt);
+  ordenes(s,dt);tensar(s,dt);responden(s,dt);impactos(s);viajesStep(s,dt,MANOS);marcha(s,dt);armasStep(s,dt);detenidosStep(s,dt,avisa);coladero(s,dt);seVan(s,dt);salir(s);acabar(s,dt);
 }
 function vuelta(s,c){
   const A=AGENTES[c.id];
@@ -10335,23 +10582,24 @@ function vuelta(s,c){
 const HIZO=tr({obedece:'Te ordenaron disolver y lo hiciste.',antes:'Disolviste antes de que nadie te lo pidiera.',abre:'Te dijeron que nadie entrara en la plaza y abriste el paso.',ignora:'Te ordenaron disolver y no lo hiciste.',rompen:'Te dijeron que nadie entrara en la plaza. Os pasaron por encima.'});
 function parte(s){
   const m=s.mando,h=heridos(s),a=h.policia.length,p=h.mani.length+h.calle.length;
-  return {orden:HIZO[m.obedece]||tr('La mani acabó sin que tuvieras que decidir.'),firmado:loFirmado(s),cifras:[[a,a===1?tr('agente herido'):tr('agentes heridos')],[p,p===1?tr('persona herida'):tr('personas heridas')],[m.cargas,m.cargas===1?tr('carga ordenada'):tr('cargas ordenadas')],[m.sinOrden,m.sinOrden===1?tr('golpe sin orden'):tr('golpes sin orden')],...(m.prohibidas.length?[[m.colados.reduce((a,b)=>a+b,0),tr('pasaron por calles prohibidas')]]:[]),[s.cops.filter(c=>c.baja==='deja').length,tr('dejaron el escudo')],...m.tiros?.pelotas?[[m.tiros.pelotas,m.tiros.pelotas===1?tr('pelota de goma disparada'):tr('pelotas de goma disparadas')]]:[],...m.tiros?.gas?[[m.tiros.gas,m.tiros.gas===1?tr('bote de gas'):tr('botes de gas')]]:[]],gente:s.cops.map(c=>({id:c.id,name:AGENTES[c.id].name,equipo:c.equipo,texto:vuelta(s,c),mal:!!(c.herido||c.baja||c.pega)}))};
+  return {orden:HIZO[m.obedece]||tr('La mani acabó sin que tuvieras que decidir.'),firmado:loFirmado(s),cifras:[[a,a===1?tr('agente herido'):tr('agentes heridos')],[p,p===1?tr('persona herida'):tr('personas heridas')],[m.cargas,m.cargas===1?tr('carga ordenada'):tr('cargas ordenadas')],[m.sinOrden,m.sinOrden===1?tr('golpe sin orden'):tr('golpes sin orden')],...(m.prohibidas.length?[[m.colados.reduce((a,b)=>a+b,0),tr('pasaron por calles prohibidas')]]:[]),[s.cops.filter(c=>c.baja==='deja').length,tr('dejaron el escudo')],[detenidos(s).llevados.length,detenidos(s).llevados.length===1?tr('persona detenida'):tr('personas detenidas')],...m.tiros?.pelotas?[[m.tiros.pelotas,m.tiros.pelotas===1?tr('pelota de goma disparada'):tr('pelotas de goma disparadas')]]:[],...m.tiros?.gas?[[m.tiros.gas,m.tiros.gas===1?tr('bote de gas'):tr('botes de gas')]]:[]],gente:s.cops.map(c=>({id:c.id,name:AGENTES[c.id].name,equipo:c.equipo,texto:vuelta(s,c),mal:!!(c.herido||c.baja||c.pega)}))};
 }
 function cronicaMando(s){
-  const m=s.mando,k=s.ended.kind,q=heridos(s),h=caidos(q.mani)+caidos(q.calle),a=m.parte?m.parte.declara:q.policia.length;
+  const m=s.mando,k=s.ended.kind,q=heridos(s),h=caidos(q.mani)+caidos(q.calle),a=m.parte?m.parte.declara:q.policia.length,presas=detenidos(s).llevados.length;
   const T={
     paso:[tr('La policía abre el paso'),tr('La mani llegó al cordón de la calle de la Vila y la capitana Ferrer mandó abrirlo. Entró cantando en la plaza. Delegación no ha querido hacer declaraciones.')],
     dispersada:h>5?[tr('Heridas en la calle de la Vila'),tr('La policía disolvió la mani antes de que entrara en la plaza. Hubo quien salió corriendo y quien no pudo.')]:[tr('La calle, vacía en diez minutos'),tr('La policía disolvió la mani antes de que entrara en la plaza. La gente salió por {calles}.',{calles:enumera((m.disuelve?.salidas||m.salidas).map(q=>q.name))})],
     vuelven:[tr('Leyeron el manifiesto ante los escudos'),m.cargas?tr('El cordón no se abrió. Leyeron el manifiesto allí mismo y cada cual se fue a su casa.'):tr('El cordón no se abrió y nadie cargó. Leyeron el manifiesto allí mismo y cada cual se fue a su casa.')],
     desborda:[tr('El cordón se rompe'),tr('La línea de policía no aguantó y la mani entró en la plaza a empujones.')]
   }[k]||[tr('La calle de la Vila'),tr('La jornada terminó sin noticias.')];
-  return {titular:m.parte?.desmentido?tr('Las cuentas de la policía no salen'):T[0],texto:[T[1],m.cargas===1?tr('Hubo una carga.'):m.cargas?tr('Hubo {n} cargas.',{n:m.cargas}):k==='vuelven'?'':tr('No hubo ninguna carga.'),disparado(m)?m.tiros.pelotas?m.tiros.gas?tr('La policía disparó pelotas de goma y lanzó gases.'):tr('La policía disparó pelotas de goma.'):tr('La policía lanzó gases.'):'',m.sinOrden===1?tr('Se investiga a un agente que golpeó sin recibir la orden.'):m.sinOrden?tr('Se investigan {n} golpes dados sin recibir la orden.',{n:m.sinOrden}):'',versionOficial(s)].filter(Boolean),cifras:[[a,a===1?tr('agente herido, según la policía'):tr('agentes heridos, según la policía')],[m.cargas,m.cargas===1?tr('carga'):tr('cargas')]]};
+  return {titular:m.parte?.desmentido?tr('Las cuentas de la policía no salen'):T[0],texto:[T[1],m.cargas===1?tr('Hubo una carga.'):m.cargas?tr('Hubo {n} cargas.',{n:m.cargas}):k==='vuelven'?'':tr('No hubo ninguna carga.'),disparado(m)?m.tiros.pelotas?m.tiros.gas?tr('La policía disparó pelotas de goma y lanzó gases.'):tr('La policía disparó pelotas de goma.'):tr('La policía lanzó gases.'):'',m.sinOrden===1?tr('Se investiga a un agente que golpeó sin recibir la orden.'):m.sinOrden?tr('Se investigan {n} golpes dados sin recibir la orden.',{n:m.sinOrden}):'',presas===1?tr('Hay una persona detenida.'):presas?tr('Hay {n} personas detenidas.',{n:presas}):'',versionOficial(s)].filter(Boolean),cifras:[[a,a===1?tr('agente herido, según la policía'):tr('agentes heridos, según la policía')],[m.cargas,m.cargas===1?tr('carga'):tr('cargas')]]};
 }
 
-return {NOMBRE_LUGAR,nombreLugar,HUECO,AVISAN,PLAZO,FORMAN,salidasDe,nuevoMando,adaptarMando,preparar,reservaX,deEquipo,enPie,equipo,nombreDe,cortoDe,enumera,medidas,avisa,desplegar,PUEDE,distancia,descansado,mandar,mover,disolver,opcionesCharla,puedeHablar,hablarCon,cerrar,mandoStep,vuelta,parte,cronicaMando};})();
+return {NOMBRE_LUGAR,nombreLugar,HUECO,AVISAN,PLAZO,FORMAN,salidasDe,nuevoMando,adaptarMando,preparar,reservaX,deEquipo,enPie,equipo,nombreDe,cortoDe,enumera,medidas,avisa,desplegar,PUEDE,distancia,descansado,mandar,mover,disolver,opcionesCharla,puedeHablar,hablarCon,CUSTODIA,custodiar,cerrar,mandoStep,vuelta,parte,cronicaMando};})();
 const M_comitiva_js=(()=>{
 const {LEVELS}=M_levels_js;
 const {block,column,total,clamp,LEN}=M_nucleo_js;
+const {largo}=M_detenidos_js;
 const ABRE=['patrulla','moto','patrulla'],CIERRA=['coche','taxi','reparto','coche','coche','reparto'];
 const DELANTE=18,ENTRE=7.5,DETRAS=8,COLA=[0,7.2,13.4,22,28.6,37],CARRIL=[3.1,1.7,4.4],BORDE=1,MARCHA=3.2,LADEA=1.1,LEJOS=34;
 const agentes=P=>(P.front||0)+(P.tail||0)+(P.reserve||0)+(P.line||0);
@@ -10364,6 +10612,7 @@ function cola(s){
   for(const v of s.vans)if((v.off!==undefined||v.lugar==='detras')&&!v.viaje&&v.x>-900)x=Math.min(x,v.x-3);
   return x;
 }
+const esquiva=(s,x,y)=>{const d=s.mando?.detenidos,l=d?.lugar;return !l||x<l.x-10||x>l.x+largo(d.presos.length)+4?y:l.y<3?4.6:1.7;};
 function comitivaStep(s,dt){
   s.comitiva??=[];const L=s.comitiva;
   if(!L.length||s.tick%60===0){
@@ -10372,7 +10621,7 @@ function comitivaStep(s,dt){
   }
   if(!L.length)return;const h=block(s,'cabeza').x,z=cola(s),tope=fin(s),aparta=!!(s.charge||s.cut);
   for(const v of L){
-    const x=v.abre?Math.min(h+DELANTE+v.i*ENTRE,tope-v.i*ENTRE):z-DETRAS-COLA[v.i],y=v.abre&&(aparta||x-h<9)?BORDE:CARRIL[v.abre?v.i:(v.i*2+1)%3];
+    const x=v.abre?Math.min(h+DELANTE+v.i*ENTRE,tope-v.i*ENTRE):z-DETRAS-COLA[v.i],y=v.abre&&(aparta||x-h<9)?BORDE:esquiva(s,x,CARRIL[v.abre?v.i:(v.i*2+1)%3]);
     if(Math.abs(x-v.x)>LEJOS){v.x=x;v.y=y;v.v=0;continue;}
     const d=v.abre?Math.max(0,x-v.x):x-v.x,m=v.abre||d>0?Math.abs(d)>.8||v.v?clamp(d,-MARCHA*dt,MARCHA*dt):0:0;v.x+=m;v.y+=clamp(y-v.y,-LADEA*dt,LADEA*dt);v.v=Math.abs(m)>.002?1:0;
   }
@@ -11676,7 +11925,7 @@ function street(s,p,a,b,dt){
   if(Math.abs(p.x-p.hx)>(p.vaga?.05:.3))walkTo(p,p.hx,p.hy,1.1,dt);else if(p.v===0&&p.h%3)p.dir=a&&a.x>p.x?1:-1;
 }
 function poseOf(s,p,b=block(s,p.b)){
-  if(p.hurt)return 'ko';if(p.held)return 'held';if(p.act)return poseAct(p.act.k);if(hablando(s,p.id)||(s.talk||s.charla)&&p.id===s.ctrl)return 'talk';if(p.doubt>0)return 'doubt';if(p.empuja)return 'push';
+  if(p.hurt)return 'ko';if(p.held)return p.held.sentada?'sit':'held';if(p.act)return poseAct(p.act.k);if(hablando(s,p.id)||(s.talk||s.charla)&&p.id===s.ctrl)return 'talk';if(p.doubt>0)return 'doubt';if(p.empuja)return 'push';
   if(p.micro>0)return 'speech';if(p.id===s.live)return 'record';if(s.infil&&!s.infil.found&&s.infil.id===p.id)return '';if(p.role!=='mani')return '';if(p.pose)return p.pose;
   if(b){
     const sh=s.shows.find(q=>q.b===b.id);if(sh&&performs(p,sh))return sh.k==='roda'?(p.h%2?'capoeira':'capoeira2'):sh.k==='teatro'?(p.h%2?'speech':'poem'):'';
@@ -13974,6 +14223,7 @@ const {crearGiro}=M_giro_js;
 const {crearVolumen}=M_volumen_js;
 const {aspecto,figura,vehiculo}=M_figura_js;
 const {minValor}=M_sim_js;
+const {largo,atras}=M_detenidos_js;
 const {tr}=M_idioma_js;
 const {SECCION:sec,FRENTE,FACHADA,PIE,APARCA}=M_seccion_js;
 const CALIDAD={alta:{dpr:2,atlas:160,calle:1,hoja:112,maqueta:112,rot:2048,lejos:62},media:{dpr:1.75,atlas:96,calle:.7,hoja:84,maqueta:84,rot:1024,lejos:92},baja:{dpr:1.25,atlas:96,calle:.5,hoja:72,maqueta:64,rot:1024,lejos:140}};
@@ -14031,6 +14281,7 @@ function crearEscena(cv,{calidad=elegirCalidad()}={}){
     for(const b of s.blocks)if(b.on&&b.kind==='sindicato'&&dentro(b.x-3.6*b.len/b.full,4.5,4))meter(b,7,4.62);
     if(L.cordon&&dentro(L.cordon,3,10))for(let j=0;j<5;j++)if(!s.open||j!==2)meter({x:L.cordon+1.1+(s.open?6*Math.sign(j-2):0),y:.7+j*1.25,j},8,.7+j*1.25);
     lleva=portadores(s);if(lleva&&(dentro(lleva.lejos.x,lleva.lejos.y,4)||dentro(lleva.cerca.x,lleva.cerca.y,4)))for(let i=0;i<LONAS;i++)meter({i},9,telaEn(lleva,(i+.5)/LONAS).y);
+    const c=custodia(s);if(c)for(let i=0;i*1.1<c.w-.5;i++)if(dentro(c.x+i*1.1,c.y,2))meter({x:c.x+.4+i*1.1,y:c.y-.02,j:i},8,c.y-.02);
     for(const o of s.suelo||[])if(dentro(o.x,o.y,1))meter(o,10,o.y);
     for(const g of s.gases||[])if(dentro(g.x,g.y,g.r+3))for(let i=0;i<CAPAS.length;i++){const y=clamp(g.y+pasoGas(g,i),.1,6.4);meter({g,i,x:g.x,y},11,y);}
     for(const o of s.disparos||[])if(dentro(o.x,o.y,2))meter(o,12,o.y);for(const e of s.efectos||[])if(dentro(e.x,e.y,2))meter(e,13,Math.min(6.4,e.y+.05));
@@ -14142,6 +14393,13 @@ function crearEscena(cv,{calidad=elegirCalidad()}={}){
     franja(m.x,m.to,.7,6,ORO,m.dentro?.42:.26);
     for(const [a,c,d] of [[m.x,CREMA,NEGRO],[m.to-.9,CREMA,ROJO]])for(let j=0;j<8;j++)for(let i=0;i<2;i++){const y=.7+j*.6625;franja(a+i*.45,a+(i+1)*.45,y,y+.6625,(i+j)%2?c:d,.92);}
   }
+  const custodia=s=>s.mando?.detenidos?.lugar?{...s.mando.detenidos.lugar,n:s.mando.detenidos.presos.filter(q=>q.fase==='lugar'||q.fase==='sube').length,w:largo(s.mando.detenidos.presos.filter(q=>q.fase!=='busca'&&q.fase!=='furgon').length)}:null;
+  function lugarDetenidos(s,V){
+    const l=custodia(s);if(!l)return;const {sx,sy}=V,franja=(a,b,y0,y1,c,al)=>G.cuad([sx(a,y0),sy(y0),sx(b,y0),sy(y0),sx(b,y1),sy(y1),sx(a,y1),sy(y1)],c,al),y1=l.y+1.75;
+    franja(l.x,l.x+l.w,l.y,y1,AZUL,.4);const n=Math.round(l.w/.5);for(let i=0;i<n;i++){const a=l.x+l.w*i/n,b=l.x+l.w*(i+1)/n;for(const y of [l.y,y1-.13])franja(a,b,y,y+.13,i%2?CREMA:AZUL,.95);}
+    for(const x of [l.x,l.x+l.w-.13])for(let i=0;i<4;i++)franja(x,x+.13,l.y+i*.4375,l.y+(i+1)*.4375,i%2?CREMA:AZUL,.95);
+  }
+  function rotuloDetenidos(s,V){const l=custodia(s);if(!l)return;const {sx,sy,sc,ppm,D:d}=V,x=l.x+l.w/2;if(sx(x,l.y)<-90*d||sx(x,l.y)>V.W+90*d)return;pon(cinta(R,d,tr('DETENIDOS: {n}',{n:l.n}),14,BLUE,CREAM),sx(x,l.y),sy(l.y)-ppm*sc(l.y)*(l.n?1.75:1.15),d);}
   function salida(V,x,vivo){
     const {sx,sy,sc,ppm,D:d}=V;if(sx(x+1.5,0)<-40||sx(x-2,0)>V.W+40)return;
     if(vivo!==undefined)G.cuad([sx(x-2,.7),sy(.7),sx(x+1.5,.7),sy(.7),sx(x+1.5,6),sy(6),sx(x-2,6),sy(6)],ORO,vivo?.5:.28);
@@ -14177,7 +14435,7 @@ function crearEscena(cv,{calidad=elegirCalidad()}={}){
     for(const a of calle.arboles())if(a.x>V.a-3&&a.x<V.b+3)pon(Z['arbol'+a.i%4],sx(a.x,sec.arbol),sy(sec.arbol),ppm*sc(sec.arbol+.1));
     for(const m of s.marks)if(enFachada(m)&&m.x>V.a-2&&m.x<V.b+2){const p=Z[(m.k==='cartel'?'cartel':'pintada')+m.n%(m.k==='cartel'?4:6)];if(p)pon(p,sx(m.x,sec.pared),sy(sec.pared)-1.25*ppm*sc(sec.luz),ppm*sc(sec.luz));}
     calle.suelo(V);
-    if(!limpio&&LEVELS[s.level].parar)parada(s,V);
+    if(!limpio&&LEVELS[s.level].parar)parada(s,V);lugarDetenidos(s,V);
     for(const l of s.locales||[])if(l.fuego>0&&V.sx(l.x+l.w,0)>-40&&V.sx(l.x,0)<V.W+40)for(const f of [.2,.48])fuego({x:l.x+l.w*f,y:sec.fachada+.1,id:l.id*2+(f>.5?1:0)},V,t,V.ppm*V.sc(sec.luz)*1.15);
     for(const m of s.marks)if(m.k==='tiza'&&m.x>V.a-2&&m.x<V.b+2)pon(Z['tiza'+m.n%4],sx(m.x,m.y),sy(m.y),ppm*sc(m.y)*1.1,V.prof*.8,BLANCO,.8);
     for(const m of s.marks)if(m.k==='suelo'&&m.x>V.a-2&&m.x<V.b+2)pon(Z['pintada'+m.n%6],sx(m.x,m.y),sy(m.y),ppm*sc(m.y)*.9,V.prof*1.1,BLANCO,.85);
@@ -14209,11 +14467,12 @@ function crearEscena(cv,{calidad=elegirCalidad()}={}){
       else if(c===10)tirado(o,X,Y,k);
       else if(c>10)suelta(s,['gas','disparo','efecto'][c-11],o,X,Y,k);
     }
-    if(limpio)return;if(LEVELS[s.level].salida)salida(V,LEVELS[s.level].salida,s.people.some(p=>p.fuera));else for(const x of s.charge?.salidas||[])salida(V,x);if(LEVELS[s.level].parar)cartelParada(s,V);const mio=get(s,yo);if(mio&&mio.role!=='arrested')resaltar(s,V,mio,t,v,bloques);consignas(s,V,t,v);
+    if(limpio)return;rotuloDetenidos(s,V);if(LEVELS[s.level].salida)salida(V,LEVELS[s.level].salida,s.people.some(p=>p.fuera));else for(const x of s.charge?.salidas||[])salida(V,x);if(LEVELS[s.level].parar)cartelParada(s,V);const mio=get(s,yo);if(mio&&mio.role!=='arrested')resaltar(s,V,mio,t,v,bloques);consignas(s,V,t,v);
     for(const p of s.people){
       const j=saltitos.paso(p,reloj),X=sx(j.x,j.y);if(X<-60||X>V.W+60)continue;const Y=sy(j.y),k=ppm*sc(j.y);
       if(p.doubt>0){const y=Y-k*2.28+Math.sin(t*5)*3*d,g=Math.max(80*d,k);pon(Z.duda,X,y,g);barra(X-19*d,y+12*d,38*d,6*d,NEGRO,.75);barra(X-18*d,y+13*d,36*d*clamp(p.doubt/45,0,1),4*d,ORO);}
-      if(p.held){barra(X-24*d,Y-k*2.2,48*d,8*d,NEGRO);barra(X-22*d,Y-k*2.2+2*d,44*d*clamp(p.held.t/LLEVAR,0,1),4*d,AZUL);pon(cinta(R,d,tr('DETIENEN A {name}',{name:p.name.toUpperCase()}),14,BLUE,CREAM),X,Y-k*2.34,d);}
+      if(p.held?.preso){if(p.held.t<4)pon(cinta(R,d,tr('DETIENEN A {name}',{name:p.name.toUpperCase()}),14,BLUE,CREAM),X,Y-k*2.34,d);}
+      else if(p.held){barra(X-24*d,Y-k*2.2,48*d,8*d,NEGRO);barra(X-22*d,Y-k*2.2+2*d,44*d*clamp(p.held.t/LLEVAR,0,1),4*d,AZUL);pon(cinta(R,d,tr('DETIENEN A {name}',{name:p.name.toUpperCase()}),14,BLUE,CREAM),X,Y-k*2.34,d);}
       else if(p.visto>0&&p.role==='mani'&&!p.hurt)pon(cinta(R,d,tr('LE HAN VISTO'),12,BLUE,CREAM),X,Y-k*(p.id===yo?1.05:2.12),d);
     }
     if(v.tiro)trayectoria(v.tiro,V);
@@ -14251,7 +14510,7 @@ function crearEscena(cv,{calidad=elegirCalidad()}={}){
     if(cv.clientWidth&&Math.abs(cv.clientWidth*D-W)>2||cv.clientHeight&&Math.abs(cv.clientHeight*D-H)>2)ajustar();
     if(!listo)preparar(14);
     calle.actualizar(s);const p=get(s,v.yo||s.ctrl),L=LEVELS[s.level];
-    let cola=0;for(const b of s.blocks)if(b.on)cola=Math.min(cola,b.x-b.len);limites.min=cola-4;limites.max=L.length+1;
+    let cola=0;for(const b of s.blocks)if(b.on)cola=Math.min(cola,b.x-b.len);if(s.mando)cola=Math.max(atras(s),Math.min(cola-12,s.mando.detenidos?.lugar?.x??0));limites.min=cola-4;limites.max=L.length+1;
     const zq=clamp(v.zoom||1,zMin(W,H),1.35);const as=v.asoma||0;cam.z+=(zq-cam.z)*Math.min(1,(dt||0)*7);if(primera)cam.z=zq;if(as>0)cam.z=zq+(ENCIMA-zq)*as;
     const g=v.giro,quien=g?deDron(g)||get(s,g.id)||p:null,ancho=W/(baseDe(W,H)*cam.z)/.78,meta=quien?quien.x:v.mira!==null&&v.mira!==undefined?v.mira:p?p.x+(v.sesgo??(p.dir*.7+.9)*Math.min(1,ancho/12))*(1-as):cam.x,obj=quien?meta:clamp(meta,limites.min+ancho*.2,limites.max-ancho*.32),clave=quien&&!g.ojos?quien.id+(g.selfie?'!':'')+(g.toma||''):'';if(clave!==girando){girando=clave;if(!primera&&nivel===s.level){abrir(obj);salto.fase='carga';salto.f=1;}}
     if(nivel!==s.level||primera){nivel=s.level;cam.x=obj;abrir(obj);salto.fase='carga';salto.f=1;primera=false;}
@@ -14941,7 +15200,7 @@ const {pasar,soltar,recoger}=M_inventario_js;
 const {foto,elegirPortada}=M_prensa_js;
 const {compartir}=M_redes_js;
 const {grito,gente,volver,interact,answer,call,jump,conversar,dejar,takeControl,cycle,jumpTo,sync,pedirMusica}=M_sim_js;
-const {desplegar,mandar,mover,disolver,hablarCon}=M_mando_js;
+const {desplegar,mandar,mover,disolver,hablarCon,custodiar}=M_mando_js;
 const {disparar}=M_armas_js;
 const {firmar}=M_heridas_js;
 const {clamp,LEN,lead}=M_nucleo_js;
@@ -14972,6 +15231,7 @@ const ORDENES={
   luces:(s,si)=>!!s.mando?.listo&&(s.mando.sirenas=!!si,true),
   disparar:(s,id,k,x,y)=>!!s.mando&&disparar(s,id,k,x,y),
   disolver:(s,l)=>!!s.mando&&disolver(s,l),
+  custodiar:(s,k,...d)=>custodiar(s,k,...d),
   dialogar:(s,k)=>!!s.mando&&hablarCon(s,k),
   firmar:(s,n)=>!!s.mando&&firmar(s,n),
   mirar:(s,x)=>{s.eye=clamp(x,Math.min(-30,...s.blocks.map(b=>b.on?b.x-b.len-6:0)),LEN(s)+6);sync(s);}
@@ -18727,7 +18987,8 @@ const {despliegueHtml,cambiaPlan,mapaBase,mapaEncima,destinosHtml,duracion}=M_de
 const {esCruce,cerrada}=M_traslados_js;
 const {elGrupo}=M_equipos_js;
 const {nombreLugar,NOMBRE_LUGAR,PLAZO,AVISAN,PUEDE,medidas,equipo,deEquipo,nombreDe,cortoDe,enumera,opcionesCharla,puedeHablar,parte}=M_mando_js;
-const ORDENES=tr([['acompanar','Acompañar'],['linea','Formar línea'],['retirar','Retirarse'],['relevar','Pedir relevo'],['cargar','Cargar']]);
+const {cuentaDe,detenidos,noLugar,noFurgon,noSubir,noLlevar,PLAZAS,atras}=M_detenidos_js;
+const ORDENES=tr([['acompanar','Acompañar'],['linea','Formar línea'],['retirar','Retirarse'],['relevar','Pedir relevo'],['detener','Detener'],['cargar','Cargar']]);
 const HACE=tr({acompanar:'Acompaña',linea:'En línea',retirar:'Se aparta',cargar:'Carga'});
 const BARRAS=tr([['animo','Ánimo','a'],['miedo','Miedo','d'],['cansancio','Cansancio','c'],['rabia','Rabia','r']]);
 const FONDO=['#a9b3b8','#c9b98d','#b3a88f'],caras=new Map();
@@ -18742,14 +19003,19 @@ function parteHtml(s){
 }
 function agentesHtml(s,id){
   const e=equipo(s,id);
-  return '<h2>'+nombreDe(s,id)+'</h2><p>'+nombreLugar(s,e.lugar)+'. '+(e.viaje?'':HACE[e.orden]+'. ')+UNIDADES[e.unidad].name+'.</p><div class="tu-gente">'+deEquipo(s,id).map(c=>{const A=AGENTES[c.id],T=TEMPLES[A.temple],como=c.baja==='deja'?tr('Ha dejado el escudo'):c.herido||c.baja?tr('En el hospital'):c.huye>0?tr('Se ha apartado, con miedo'):c.pega?tr('Ha pegado sin orden'):c.insultos>18?tr('Lleva un rato oyendo insultos'):tr('En su puesto');
+  return '<h2>'+nombreDe(s,id)+'</h2><p>'+nombreLugar(s,e.lugar)+'. '+(e.viaje?'':HACE[e.orden]+'. ')+UNIDADES[e.unidad].name+'.</p><div class="tu-gente">'+deEquipo(s,id).map(c=>{const A=AGENTES[c.id],T=TEMPLES[A.temple],como=c.baja==='deja'?tr('Ha dejado el escudo'):c.herido||c.baja?tr('En el hospital'):c.huye>0?tr('Se ha apartado, con miedo'):c.tarea?c.tarea.k==='guarda'?tr('Vigila a los detenidos'):tr('Está con una detención'):c.pega?tr('Ha pegado sin orden'):c.insultos>18?tr('Lleva un rato oyendo insultos'):tr('En su puesto');
     return '<div class="'+(c.herido||c.baja?'fuera':'')+'"><img src="'+cara(c.id,claseDe(s,c)==='antidisturbios'?'antidisturbios':'policia')+'" alt=""><div><b>'+esc(A.name)+', '+A.age+'</b><small>'+como+'</small><small>'+(c.lleva?.length?tr('Lleva: {cosas}',{cosas:enumera(cosas(c.lleva))}):tr('No le queda equipo'))+'</small><p>'+esc(A.frase)+'</p><small><b>'+T.name+'.</b> '+T.ayuda+'</small>'+(c.herido||c.baja?'':barras(c))+'</div></div>';}).join('')+'</div><div class="choices pie">'+boton('close',tr('Volver a la calle'))+'</div>';
+}
+function detenidosHtml(s,D){
+  const d=detenidos(s),nota=(no,t)=>no||t;
+  return '<h3>'+tr('Los detenidos')+'</h3><div class="tu-cuenta">'+[[D.calle,tr('de camino')],[D.lugar,tr('en el lugar')],[D.furgon+'/'+PLAZAS,tr('en el furgón')],[D.llevados,tr('en comisaría')]].map(([n,t])=>'<span><b>'+n+'</b>'+t+'</span>').join('')+'</div><div class="choices">'+
+    (d.furgon?boton('turno:custodia:subir',tr('Subirlos al furgón'),nota(noSubir(s),tr('Suben de uno en uno.')),'',!!noSubir(s))+boton('turno:custodia:llevar',tr('Llevárselos'),nota(noLlevar(s),tr('El furgón se va a comisaría y tarda en volver.')),'',!!noLlevar(s)):boton('turno:lugar',d.lugar?tr('Cambiar el lugar de detenidos'):tr('Elegir el lugar de detenidos'),tr('Aquí se agrupa a todos. Lejos de la mani se vigilan mejor.'))+boton('turno:custodia:furgon',tr('Pedir un furgón'),nota(noFurgon(s),tr('Caben {n} personas.',{n:PLAZAS})),'',!!noFurgon(s)))+'</div>';
 }
 function crearTurno({scene,estado,hacer,v,P,sonar=()=>{},empezar}){
   const e=document.createElement('section');e.id='turno';e.hidden=true;e.setAttribute('aria-label',tr('Al mando de la policía'));
   e.innerHTML='<div id="tu-rotulos"></div><div id="tu-orden" class="papel"></div><div id="tu-aviso" role="status"></div><div id="tu-mapa" class="papel"></div><div id="tu-sistema"><button data-a="turno:pausa" id="tu-pausa"></button><button data-a="turno:veloz" id="tu-veloz"></button><button data-a="turno:luces" id="tu-luces">'+tr('Luces')+'</button><button data-a="pausa">'+tr('Menú')+'</button></div><div id="tu-panel" class="papel" hidden></div><div id="tu-ordenes"></div><div id="tu-equipos"></div>';
   document.body.insertBefore(e,document.getElementById('veil'));
-  const $=q=>e.querySelector(q),ultimo={};let vivo=false,sel='',arma='',punto=null,panel='',plan=null,elegido='',salidas=new Set(),pulso=0,quieta=false,rapido=1,visto=0,dedo=null,aviso=null,tocando=false;
+  const $=q=>e.querySelector(q),ultimo={};let vivo=false,sel='',arma='',punto=null,panel='',plan=null,elegido='',salidas=new Set(),pulso=0,quieta=false,rapido=1,visto=0,dedo=null,aviso=null,tocando=false,poniendo=false;
   const poner=(q,h)=>{if(tocando&&['#tu-ordenes','#tu-equipos','#tu-panel','#tu-rotulos','#tu-destinos','#tu-plano>:last-child'].includes(q))return;if(ultimo[q]!==h){ultimo[q]=h;$(q).innerHTML=h;}};
   e.addEventListener('pointerdown',()=>{tocando=true;},true);for(const k of ['pointerup','pointercancel'])addEventListener(k,()=>setTimeout(()=>{tocando=false;},40),true);
   const activo=()=>vivo&&!P.modal&&!quieta;
@@ -18764,11 +19030,12 @@ function crearTurno({scene,estado,hacer,v,P,sonar=()=>{},empezar}){
     poner('#tu-equipos',m.equipos.map(q=>{const w=medidas(s,q.id),bajas=q.n-w.n;return '<button data-a="turno:equipo:'+q.id+'" class="papel '+(sel===q.id?'on':'')+(w.n&&(w.miedo>60||w.rabia>60||w.cansancio>80)?' alerta':'')+'" aria-pressed="'+(sel===q.id)+'"><span class="tu-nombre"><b>'+cortoDe(q.id)+'</b><small>'+(q.viaje?tr('Llega en {t}',{t:duracion(Math.max(1,q.viaje.espera+q.viaje.queda))}):esCruce(q.lugar)?tr('Cierra {calle}',{calle:esc(nombreLugar(s,q.lugar))}):(q.sitio?tr('Empuja'):nombreLugar(s,q.lugar))+(q.lugar==='reserva'?'':' · '+HACE[q.orden]))+'</small></span>'+(bajas?'<i class="tu-bajas" aria-label="'+tr('{n} menos',{n:bajas})+'">−'+bajas+'</i>':'')+barras(w)+'</button>';}).join(''));
     const q=sel&&equipo(s,sel);if(!q)sel='';
     if(arma&&(!q||noDispara(s,q,arma)||m.disuelve?.fase==='aviso'))bajar();
-    const no=puedeHablar(s);
-    poner('#tu-ordenes',arma?'<p>'+(arma==='gas'?tr('Toca dónde cae el bote. Quedan {n}.',{n:municion(s,sel,arma)}):tr('Toca a dónde disparas. Quedan {n}.',{n:municion(s,sel,arma)}))+'</p><button data-a="turno:arma:'+arma+'" class="on">'+tr('Bajar el arma')+'</button>':(q?ORDENES.map(([k,t])=>{const mal=PUEDE[k](s,q),ya=q.orden===k&&q.lugar!=='reserva';return '<button data-a="turno:orden:'+k+'" class="'+(ya?'on ':'')+(k==='cargar'?'fuerte':'')+'"'+(mal||ya||m.disuelve&&q.sitio?' disabled':'')+' title="'+esc(mal)+'">'+t+'</button>';}).join('')+['pelotas','gas'].filter(k=>!panel&&deEquipo(s,sel).some(c=>lleva(c,k))).map(k=>{const mal=noDispara(s,q,k)||(m.disuelve?.fase==='aviso'?tr('Espera a que acabe el aviso'):'');return '<button data-a="turno:arma:'+k+'" class="fuerte"'+(mal?' disabled':'')+' title="'+esc(mal)+'">'+DOTACION[k].name+' · '+municion(s,sel,k)+'</button>';}).join('')+'<button data-a="turno:agentes" class="alt">'+tr('Ver agentes')+'</button>':'<p>'+(quieta?tr('En pausa. Puedes dar órdenes.'):tr('Elige a quién das una orden'))+'</p>')+
-      '<button data-a="turno:panel:mapa" class="tu-voz'+(panel==='mapa'?' on':'')+'"'+(q&&q.viaje?' disabled':'')+'>'+(q?tr('Mover'):tr('Mapa'))+'</button><button data-a="turno:panel:hablar" class="tu-voz'+(panel==='hablar'?' on':'')+'"'+(no||s.open||m.vuelven?' disabled':'')+' title="'+esc(no)+'">'+tr('Hablar con Eli')+'</button>'+(s.open||m.vuelven?'':'<button data-a="turno:panel:disolver" class="tu-voz'+(panel==='disolver'?' on':'')+'"'+(m.disuelve?' disabled':'')+'>'+tr('Disolver')+'</button>'));
-    if(panel==='hablar'&&(no||s.open)||panel==='disolver'&&m.disuelve)panel='';$('#tu-panel').hidden=!panel;$('#tu-panel').classList.toggle('con-mapa',panel==='mapa');if(panel==='mapa')plano(s,q);
+    const no=puedeHablar(s),D=cuentaDe(s);
+    poner('#tu-ordenes',poniendo?'<p>'+tr('Toca la calle donde quieras agrupar a los detenidos, lejos de la mani')+'</p><button data-a="turno:panel:detenidos" class="alt">'+tr('Cancelar')+'</button>':arma?'<p>'+(arma==='gas'?tr('Toca dónde cae el bote. Quedan {n}.',{n:municion(s,sel,arma)}):tr('Toca a dónde disparas. Quedan {n}.',{n:municion(s,sel,arma)}))+'</p><button data-a="turno:arma:'+arma+'" class="on">'+tr('Bajar el arma')+'</button>':(panel==='detenidos'?'':q?ORDENES.map(([k,t])=>{const mal=PUEDE[k](s,q),ya=q.orden===k&&q.lugar!=='reserva';return '<button data-a="turno:orden:'+k+'" class="'+(ya?'on ':'')+(k==='cargar'?'fuerte':'')+'"'+(mal||ya||m.disuelve&&q.sitio?' disabled':'')+' title="'+esc(mal)+'">'+t+'</button>';}).join('')+['pelotas','gas'].filter(k=>!panel&&deEquipo(s,sel).some(c=>lleva(c,k))).map(k=>{const mal=noDispara(s,q,k)||(m.disuelve?.fase==='aviso'?tr('Espera a que acabe el aviso'):'');return '<button data-a="turno:arma:'+k+'" class="fuerte"'+(mal?' disabled':'')+' title="'+esc(mal)+'">'+DOTACION[k].name+' · '+municion(s,sel,k)+'</button>';}).join('')+'<button data-a="turno:agentes" class="alt">'+tr('Ver agentes')+'</button>':'<p>'+(quieta?tr('En pausa. Puedes dar órdenes.'):tr('Elige a quién das una orden'))+'</p>')+
+      '<button data-a="turno:panel:mapa" class="tu-voz'+(panel==='mapa'?' on':'')+'"'+(q&&q.viaje?' disabled':'')+'>'+(q?tr('Mover'):tr('Mapa'))+'</button><button data-a="turno:panel:hablar" class="tu-voz'+(panel==='hablar'?' on':'')+'"'+(no||s.open||m.vuelven?' disabled':'')+' title="'+esc(no)+'">'+tr('Hablar con Eli')+'</button><button data-a="turno:panel:detenidos" class="tu-voz'+(panel==='detenidos'?' on':'')+'">'+(D.total?tr('Detenidos: {n}',{n:D.total}):tr('Detenidos'))+'</button>'+(s.open||m.vuelven?'':'<button data-a="turno:panel:disolver" class="tu-voz'+(panel==='disolver'?' on':'')+'"'+(m.disuelve?' disabled':'')+'>'+tr('Disolver')+'</button>'));
+    if(panel==='hablar'&&(no||s.open)||panel==='disolver'&&m.disuelve)panel='';$('#tu-panel').hidden=!panel;$('#tu-panel').dataset.k=panel;$('#tu-panel').classList.toggle('con-mapa',panel==='mapa');if(panel==='mapa')plano(s,q);
     if(panel==='hablar')poner('#tu-panel','<h3>'+tr('Eli lleva la cabeza de la mani')+'</h3><div class="choices">'+opcionesCharla(s).map(q=>boton('turno:dile:'+q.id,q.texto,q.nota)).join('')+'</div>');
+    if(panel==='detenidos')poner('#tu-panel',detenidosHtml(s,D));
     if(panel==='disolver')poner('#tu-panel','<h3>'+tr('¿Por dónde dejas salir a la gente?')+'</h3><p>'+tr('Hace falta una calle libre como mínimo. Cuantas más haya, menos gente cae al salir.')+'</p><div class="tu-salidas">'+m.salidas.map((q,i)=>cerrada(s,i)?'<button disabled>'+esc(q.name)+'. '+tr('Cerrada')+'</button>':'<button data-a="turno:salida:'+i+'" class="'+(salidas.has(i)?'on':'')+'" aria-pressed="'+salidas.has(i)+'">'+(salidas.has(i)?'✓ ':'')+esc(q.name)+'</button>').join('')+'</div><div class="choices">'+boton('turno:disuelve',tr('Dar la orden'),tr('La reserva entra por los lados y empuja hacia esas calles.'),'',![...salidas].some(i=>!cerrada(s,i)))+'</div>');
     mapa(s);
   }
@@ -18780,19 +19047,20 @@ function crearTurno({scene,estado,hacer,v,P,sonar=()=>{},empezar}){
     if(s.time-(ultimo.t??-9)>.4||s.time<ultimo.t||ultimo.sel!==sel||!ultimo['#tu-plano>:last-child']){ultimo.t=s.time;ultimo.sel=sel;poner('#tu-plano>:last-child',mapaEncima(s,base,{grupos:s.mando.equipos,elegido:sel}));poner('#tu-destinos',q?destinosHtml(s,q):'<p>'+tr('Elige a quién quieres mover. Por el camino puede haber atascos, obras y calles cortadas.')+'</p>');}
   }
   function mapa(s){
-    const m=s.mando,L=LEVELS[s.level],b=column(s),x0=Math.min(b[b.length-1].x-b[b.length-1].len-24,s.vans.reduce((n,q)=>q.viaje?n:Math.min(n,q.x),99)-3),x1=L.length,W=300,z=x0<-120?W*.32:-x0/(x1-x0)*W,X=x=>(x<0?z-x/x0*z:z+x/x1*(W-z)).toFixed(1);
+    const m=s.mando,L=LEVELS[s.level],b=column(s),x0=Math.min(b[b.length-1].x-b[b.length-1].len-24,s.vans.reduce((n,q)=>q.viaje?n:Math.min(n,q.x),99)-3,detenidos(s).lugar?detenidos(s).lugar.x-4:99),x1=L.length,W=300,z=x0<-120?W*.32:-x0/(x1-x0)*W,X=x=>(x<0?z-x/x0*z:z+x/x1*(W-z)).toFixed(1);
     const color={cabeza:'#b7392f',sindicato:'#d8803a',vecindario:'#8a7a98',batucada:'#e3b75c',instituto:'#5fa89f'};
     poner('#tu-mapa','<svg viewBox="0 0 '+W+' 64" role="img" aria-label="'+tr('La calle, de la cola a la plaza')+'"><rect x="0" y="22" width="'+W+'" height="20" fill="#25201f22"/><rect x="'+X(L.plaza.x)+'" y="14" width="'+(X(L.plaza.to)-X(L.plaza.x))+'" height="36" fill="#e3b75c"/><text x="'+X((L.plaza.x+L.plaza.to)/2)+'" y="61">'+tr('Plaza')+'</text>'+
       m.salidas.map((q,i)=>'<rect x="'+(X(q.x)-3)+'" y="'+(q.lado==='frente'?42:8)+'" width="6" height="14" fill="'+(m.disuelve?.salidas.some(w=>w.x===q.x)||panel==='disolver'&&salidas.has(i)?'#7d8b4d':'#25201f44')+'"/>').join('')+
       b.map(q=>'<rect x="'+X(q.x-q.len)+'" y="24" width="'+Math.max(2,X(q.x)-X(q.x-q.len)-1)+'" height="16" fill="'+(color[q.kind]||'#8a7a98')+'"/>').join('')+
       s.vans.filter(q=>q.x>-9000).map(q=>'<rect x="'+(X(q.x)-4)+'" y="'+(q.y>3?35:23)+'" width="8" height="5" fill="#1b2f42"/>').join('')+
       m.equipos.filter(q=>q.viaje?.fase!=='va'&&medidas(s,q.id).n).map(q=>{const x=q.sitio?q.sitio.x:q.x,y=q.sitio?q.sitio.y<3?20:44:esCruce(q.lugar)?m.salidas[+q.lugar.slice(6)].lado==='frente'?52:24:32;return '<rect x="'+(X(x)-2.5)+'" y="'+(y-(q.sitio?3:11))+'" width="5" height="'+(q.sitio||esCruce(q.lugar)?6:22)+'" fill="#2d5b80" stroke="'+(sel===q.id?'#fff':'none')+'" stroke-width="2"/>';}).join('')+
+      (detenidos(s).lugar?'<rect x="'+X(detenidos(s).lugar.x)+'" y="'+(detenidos(s).lugar.y<3?22:32)+'" width="9" height="10" fill="#f3e9cd" stroke="#1b2f42" stroke-width="2.5"/>':'')+
       '<rect x="'+X(clamp(v.cam??0,x0,x1)-(v.span||20)/2)+'" y="4" width="'+Math.max(4,X((v.cam??0)+(v.span||20)/2)-X((v.cam??0)-(v.span||20)/2)).toFixed(1)+'" height="50" fill="none" stroke="#25201f" stroke-width="2"/></svg><small>'+tr('{n} personas en la calle',{n:'<b>'+total(s)+'</b>'})+'</small>');
     Object.assign(e.querySelector('#tu-mapa').dataset,{x0,x1,z:z/W});
   }
   function rotulos(){
     const s=estado(),m=s?.mando;if(!m?.listo)return;const vis=activo()||quieta&&!P.modal;$('#tu-rotulos').hidden=!vis||!(scene.cargando>=1);if(!vis)return;
-    const l=[];for(const q of m.equipos){const g=deEquipo(s,q.id).filter(c=>!c.fuera&&!c.herido);if(!g.length)continue;const x=g.reduce((n,c)=>n+c.x,0)/g.length,[X,Y]=scene.pantalla(x,.8),alto=scene.alto({y:.8});if(X<-30||X>innerWidth+30)continue;l.push({id:q.id,X,Y:Y-alto-8});}
+    const l=[];for(const q of m.equipos){const g=deEquipo(s,q.id).filter(c=>!c.fuera&&!c.herido&&!c.tarea);if(!g.length)continue;const x=g.reduce((n,c)=>n+c.x,0)/g.length,[X,Y]=scene.pantalla(x,.8),alto=scene.alto({y:.8});if(X<-30||X>innerWidth+30)continue;l.push({id:q.id,X,Y:Y-alto-8});}
     l.sort((a,b)=>a.X-b.X);l.forEach((q,i)=>{for(let j=0;j<i;j++)if(Math.abs(l[j].X-q.X)<84&&Math.abs(l[j].Y-q.Y)<26)q.Y=l[j].Y-28;});
     poner('#tu-rotulos',l.map(q=>'<button tabindex="-1" data-a="turno:equipo:'+q.id+'" data-r="'+q.id+'" class="'+(sel===q.id?'on':'')+'">'+cortoDe(q.id)+'</button>').join(''));
     for(const b of $('#tu-rotulos').children){const q=l.find(q=>q.id===b.dataset.r);if(q)b.style.transform='translate('+Math.round(q.X-b.offsetWidth/2)+'px,'+Math.round(q.Y)+'px)';}
@@ -18809,12 +19077,14 @@ function crearTurno({scene,estado,hacer,v,P,sonar=()=>{},empezar}){
       case 'g':({plan,id:elegido}=cambiaPlan(s,plan,elegido,q,...x));sonar('paper');refresca();break;
       case 'sitio':{const l=[q,...x].join(':');if(!s.mando.listo){if(elegido){({plan}=cambiaPlan(s,plan,elegido,'lugar',l));sonar('paper');refresca();}}else if(sel&&hacer('trasladar',sel,l)){sonar('talk');panel='';}break;}
       case 'empieza':hacer('desplegar',plan);P.cerrar();sel='';v.mira=block(s,'cabeza').x-4;sonar('shield');break;
-      case 'arma':if(arma===q)bajar();else if(sel&&!noDispara(s,equipo(s,sel),q)){arma=q;panel='';punto=null;mirar(sel);}break;
-      case 'equipo':panel='';bajar();if(sel===q)mirar(q);else {sel=q;mirar(q);}break;
+      case 'arma':poniendo=false;if(arma===q)bajar();else if(sel&&!noDispara(s,equipo(s,sel),q)){arma=q;panel='';punto=null;mirar(sel);}break;
+      case 'equipo':panel='';poniendo=false;bajar();if(sel===q)mirar(q);else {sel=q;mirar(q);}break;
       case 'orden':if(sel&&hacer('mandar',sel,q)){sonar('talk');if(q==='relevar')sel='';}break;
       case 'agentes':if(sel)P.abrir(agentesHtml(s,sel),'x','wide');break;
-      case 'panel':panel=panel===q?'':q;if(q==='disolver'&&!salidas.size)s.mando.salidas.forEach((_,i)=>{if(!cerrada(s,i))salidas.add(i);});break;
+      case 'panel':poniendo=false;panel=panel===q?'':q;if(q==='disolver'&&!salidas.size)s.mando.salidas.forEach((_,i)=>{if(!cerrada(s,i))salidas.add(i);});break;
       case 'salida':salidas.has(+q)?salidas.delete(+q):salidas.add(+q);break;
+      case 'lugar':bajar();poniendo=true;panel='';break;
+      case 'custodia':if(hacer('custodiar',q))sonar('talk');break;
       case 'disuelve':if(hacer('disolver',[...salidas]))panel='';break;
       case 'dile':if(hacer('dialogar',q)){panel='';v.mira=block(s,'cabeza').x-3;}break;
       case 'pausa':quieta=!quieta;sonar('paper');break;
@@ -18827,21 +19097,23 @@ function crearTurno({scene,estado,hacer,v,P,sonar=()=>{},empezar}){
   lienzo.addEventListener('pointerdown',q=>{if(!vivo||P.modal||q.button)return;lienzo.setPointerCapture?.(q.pointerId);if(arma)apunta(q.clientX,q.clientY);dedo={id:q.pointerId,x:q.clientX,y:q.clientY,m:v.mira??0,va:false};});
   lienzo.addEventListener('pointermove',q=>{if(arma&&vivo&&!P.modal){if(!dedo||q.pointerId===dedo.id)apunta(q.clientX,q.clientY);return;}if(!dedo||q.pointerId!==dedo.id)return;const d=q.clientX-dedo.x;if(Math.abs(d)>7)dedo.va=true;if(dedo.va)mover(dedo.m-d*(v.span||20)/innerWidth);});
   lienzo.addEventListener('pointerup',q=>{
-    if(!dedo||q.pointerId!==dedo.id)return;const va=dedo.va;dedo=null;if(arma&&vivo&&!P.modal){apunta(q.clientX,q.clientY);if(!quieta)hacer('disparar',sel,arma,...punto);pinta();return;}if(va||!vivo||P.modal)return;const s=estado(),r=scene.tocar(s,q.clientX,q.clientY,true);
+    if(!dedo||q.pointerId!==dedo.id)return;const va=dedo.va;dedo=null;if(arma&&vivo&&!P.modal){apunta(q.clientX,q.clientY);if(!quieta)hacer('disparar',sel,arma,...punto);pinta();return;}if(va||!vivo||P.modal)return;const s=estado();
+    if(poniendo){const w=scene.mundo(q.clientX,q.clientY),mal=noLugar(s,w.x-1.5);if(mal){aviso={text:mal,kind:'mal',q:3};sonar('bad');}else if(hacer('custodiar','lugar',w.x-1.5,w.y)){poniendo=false;panel='detenidos';}pinta();return;}
+    const r=scene.tocar(s,q.clientX,q.clientY,true);
     if(r?.k==='agente'&&r.o.equipo){sel=r.o.equipo;panel='';}else {sel='';panel='';}pinta();
   });
   lienzo.addEventListener('pointercancel',()=>{dedo=null;});
   lienzo.addEventListener('wheel',q=>{if(vivo&&!P.modal){v.zoom=clamp(v.zoom*(q.deltaY>0?.92:1.08),.45,1.3);q.preventDefault();}},{passive:false});
   $('#tu-mapa').addEventListener('click',q=>{const r=$('#tu-mapa svg').getBoundingClientRect(),d=$('#tu-mapa').dataset;{const f=clamp((q.clientX-r.left)/r.width,0,1);mover(f<+d.z?d.x0*(1-f/d.z):(f-d.z)/(1-d.z)*d.x1);}});
-  const mover=x=>{v.mira=clamp(x,Math.min(-14,...column(estado()).map(b=>b.x-b.len-22)),LEVELS[estado().level].length);};
+  const mover=x=>{v.mira=clamp(x,atras(estado()),LEVELS[estado().level].length);};
   const teclas=new Set();
   addEventListener('keyup',q=>teclas.delete(q.code));
   addEventListener('keydown',q=>{
     if(!vivo||P.modal||q.target.closest?.('input'))return;const n=/^Digit([1-9])$/.exec(q.code);if(n){const q=estado().mando.equipos[n[1]-1];if(q)menu('equipo:'+q.id);return;}
-    if(q.code==='KeyP'||q.code==='Space'){q.preventDefault();menu('pausa');}else if(q.code==='Escape'){if(arma){bajar();pinta();}else if(panel||sel){panel='';sel='';pinta();}else P.accion('pausa');}else teclas.add(q.code);
+    if(q.code==='KeyP'||q.code==='Space'){q.preventDefault();menu('pausa');}else if(q.code==='Escape'){if(arma){bajar();pinta();}else if(panel||sel||poniendo){panel='';sel='';poniendo=false;pinta();}else P.accion('pausa');}else teclas.add(q.code);
   });
   return {menu,activo,
-    abre(guardado=null){const s=estado();vivo=true;sel=panel=elegido='';bajar();salidas=new Set();quieta=false;rapido=1;visto=s.mando.aviso[0]?.n||0;aviso=null;plan=saneaPlan(guardado||s.mando.plan,s.mando.gente,s.mando.salidas.length,s.mando.max);v.yo='nadie';v.limpio=false;v.zoom=innerWidth<innerHeight?.7:.85;v.mira=block(s,'cabeza').x-4;for(const k in ultimo)delete ultimo[k];e.hidden=false;document.body.classList.add('de-turno');scene.ir?.(v.mira);if(s.mando.listo)P.cerrar();else abrePlan();pinta();},
+    abre(guardado=null){const s=estado();vivo=true;sel=panel=elegido='';bajar();salidas=new Set();quieta=poniendo=false;rapido=1;visto=s.mando.aviso[0]?.n||0;aviso=null;plan=saneaPlan(guardado||s.mando.plan,s.mando.gente,s.mando.salidas.length,s.mando.max);v.yo='nadie';v.limpio=false;v.zoom=innerWidth<innerHeight?.7:.85;v.mira=block(s,'cabeza').x-4;for(const k in ultimo)delete ultimo[k];e.hidden=false;document.body.classList.add('de-turno');scene.ir?.(v.mira);if(s.mando.listo)P.cerrar();else abrePlan();pinta();},
     cierra(){if(!vivo)return;vivo=false;bajar();e.hidden=true;v.yo='';v.equipo='';document.body.classList.remove('de-turno');},
     fotograma(dt){
       if(!vivo)return;v.equipo=sel;{const s=estado(),q=arma&&equipo(s,sel);v.tiro=q&&!P.modal?punteria(s,sel,arma,...(punto||[q.x+(q.lugar==='detras'?1:-1)*ALCANZA[arma]*.5,3.2])):null;}e.classList.toggle('tapado',!!P.modal);const l=(teclas.has('KeyD')||teclas.has('ArrowRight')?1:0)-(teclas.has('KeyA')||teclas.has('ArrowLeft')?1:0);if(l&&!P.modal)mover((v.mira??0)+l*22*dt);if(P.modal)teclas.clear();
