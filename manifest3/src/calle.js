@@ -141,7 +141,7 @@ export function crearCalle(G,q,arbol){
     }
   }
   function disco(x,y,r,c,al=1){for(let i=0;i<30;i++){const a=i*.20944,b=a+.20944;G.tri(x,y,x+Math.cos(a)*r,y+Math.sin(a)*r,x+Math.cos(b)*r,y+Math.sin(b)*r,c,al);}}
-  function suelta(p,x,y,k){G.poner(4,p.tex);G.pieza(p,k,0,0,k,x,y,0xffffff,1,false);}
+  function suelta(p,x,y,k){G.suelta(p.tex,()=>G.pieza(p,k,0,0,k,x,y,0xffffff,1,false));}
   function casas(P,s){
     const {sx,sy,sc,ppm,a,b}=P,k=ppm*sc(-.3),y=sy(-.3);
     for(const c of cruces)if(c.x0<b+2&&c.x1>a-2)fondos.pinta(P,c,TEMAS[tramoEn(c.x).theme],l=>{const p=lista(l);if(p)p.uso=uso;return p;});

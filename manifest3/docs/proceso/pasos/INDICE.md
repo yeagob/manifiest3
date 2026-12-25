@@ -96,7 +96,8 @@ Las decisiones de Santiago, que van en [Decisiones](../../vision/decisiones.md).
 | [Miniaturas e iconos para compartir](2026-12-24-2334-miniaturas-e-iconos-para-compartir.md) | La miniatura de las redes, con la pancarta de cabeza en cada idioma, y el icono del juego. | hecho |
 | [La imprenta con una historia sencilla](2026-12-25-0023-la-imprenta-con-una-historia-sencilla.md) | La sala pasa a ser un sitio de talleres, teatro, conciertos y baile, y desaparece la madre de Eli. | hecho |
 | [Informe y parte de heridos](2026-12-25-0831-informe-y-parte-de-heridos.md) | El informe con los heridos de cada lado y el parte que firma la policía, con una cifra falsa. | hecho |
-| [El lugar de detenidos](2026-12-25-0839-el-lugar-de-detenidos.md) | Los detenidos se sientan en una zona acotada de la calle y suben de uno en uno al furgón. | hecho |
+| [Vehículos, luces y partículas de policía](2026-12-25-0831-vehiculos-luces-y-particulas-de-policia.md) | Cinco vehículos policiales, ambulancia, taxi y reparto, luces azules que alumbran la calle y nubes de gas de papel. | hecho |
 | [Armas de la policía](2026-12-25-0835-armas-de-la-policia.md) | Apuntar y disparar pelotas de goma y gases desde el modo policía, en ordenador y en móvil. | hecho |
+| [El lugar de detenidos](2026-12-25-0839-el-lugar-de-detenidos.md) | Los detenidos se sientan en una zona acotada de la calle y suben de uno en uno al furgón. | hecho |
 
 <!-- arbol:fin -->

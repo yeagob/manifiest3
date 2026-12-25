@@ -1,7 +1,7 @@
 ---
 titulo: Detenidos
 resumen: Cómo se detiene a alguien en el modo policía, dónde se agrupa a los detenidos, quién los vigila y cómo se los lleva el furgón.
-estado: hecho
+estado: en-curso
 actualizado: 2026-12-25
 codigo: [src/detenidos.js]
 skills: [ampliar-policia]
@@ -73,10 +73,11 @@ El lugar es una zona azul con borde de cinta, vallas detrás y un rótulo con el
 
 ## En el código
 
-`src/detenidos.js` lleva las reglas y guarda todo en `s.mando.detenidos`. `mando.js` lo llama en cada paso, y las órdenes pasan por `ordenar` con `custodiar` y uno de estos nombres: `lugar`, `furgon`, `subir` o `llevar`. Un agente ocupado lleva `tarea`, y así su equipo no le recoloca. El furgón se mueve con `enviar`, de `src/fuerza.js`.
+`src/detenidos.js` lleva las reglas y guarda todo en `s.mando.detenidos`. `mando.js` lo llama en cada paso, y las órdenes pasan por `ordenar` con `custodiar` y uno de estos nombres: `lugar`, `furgon`, `subir` o `llevar`. El furgón es el `celular` de [Vehículos](vehiculos.md), con `abierto` mientras suben. Un agente ocupado lleva `tarea`, y así su equipo no le recoloca. El furgón se mueve con `enviar`, de `src/fuerza.js`.
 
 ## Límites
 
+- Es una prueba de concepto. Santiago pidió probarla en su propio pull request antes de decidir si se integra.
 - Los detenidos no se identifican ni se sueltan a mano.
 - Suposición: a quién se puede detener, cuántos agentes hacen falta y que la gente pueda sacar a los detenidos son una propuesta, pendiente de que la juegue Santiago.
 

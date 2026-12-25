@@ -30,6 +30,7 @@ export const ORDENES={
   soltar:(s,k)=>soltar(s,k),
   desplegar:(s,plan)=>!!s.mando&&!s.mando.listo&&desplegar(s,plan),
   mandar:(s,id,k)=>!!s.mando&&mandar(s,id,k),
+  luces:(s,si)=>!!s.mando?.listo&&(s.mando.sirenas=!!si,true),
   disparar:(s,id,k,x,y)=>!!s.mando&&disparar(s,id,k,x,y),
   disolver:(s,l)=>!!s.mando&&disolver(s,l),
   custodiar:(s,k,...d)=>custodiar(s,k,...d),

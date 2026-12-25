@@ -120,6 +120,8 @@ La Voz del Barrio cuenta también [quién empezó](../historia/quien-empezo.md).
 
 ## La pantalla
 
+El botón «Luces» enciende o apaga las de todos los vehículos. Si no se toca, [se encienden solas](vehiculos.md#las-luces); un vehículo de viaje las lleva siempre encendidas.
+
 Los paneles van en los bordes para no tapar la mani: arriba, la orden, la tensión y la calle entera con los equipos; abajo, los equipos y sus órdenes. Se mueve la vista arrastrando, tocando la calle de arriba o con A y D; se acerca con la rueda. Las teclas del 1 al 5 eligen equipo y P para el tiempo. Con el tiempo parado se pueden dar órdenes.
 
 ![En vertical](../capturas/policia/turno-vertical.jpg)

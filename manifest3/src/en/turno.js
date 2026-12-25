@@ -100,5 +100,6 @@ export const EN={
   'Bajar el arma':'Lower the weapon',
   'Espera a que acabe el aviso':'Wait for the warning to finish',
   'Eres la capitana Ferrer. Bajan {n} personas hacia la plaza de la Vila y tienes {a} agentes en {g} equipos.':'You are Captain Ferrer. {n} people are coming down to Town Hall Square and you have {a} officers in {g} teams.',
+  'Luces':'Lights',
   'Sin vehículos':'No vehicles'
 };

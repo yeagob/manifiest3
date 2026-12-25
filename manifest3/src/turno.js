@@ -1,3 +1,4 @@
+import {sirenas} from './dotacion.js';
 import {tr} from './idioma.js';
 import {LEVELS} from './levels.js';
 import {AGENTES,LIDERES,TEMPLES} from './agentes.js';
@@ -47,7 +48,7 @@ function detenidosHtml(s,D){
 }
 export function crearTurno({scene,estado,hacer,v,P,sonar=()=>{},empezar}){
   const e=document.createElement('section');e.id='turno';e.hidden=true;e.setAttribute('aria-label',tr('Al mando de la policía'));
-  e.innerHTML='<div id="tu-rotulos"></div><div id="tu-orden" class="papel"></div><div id="tu-aviso" role="status"></div><div id="tu-mapa" class="papel"></div><div id="tu-sistema"><button data-a="turno:pausa" id="tu-pausa"></button><button data-a="turno:veloz" id="tu-veloz"></button><button data-a="pausa">'+tr('Menú')+'</button></div><div id="tu-panel" class="papel" hidden></div><div id="tu-ordenes"></div><div id="tu-equipos"></div>';
+  e.innerHTML='<div id="tu-rotulos"></div><div id="tu-orden" class="papel"></div><div id="tu-aviso" role="status"></div><div id="tu-mapa" class="papel"></div><div id="tu-sistema"><button data-a="turno:pausa" id="tu-pausa"></button><button data-a="turno:veloz" id="tu-veloz"></button><button data-a="turno:luces" id="tu-luces">'+tr('Luces')+'</button><button data-a="pausa">'+tr('Menú')+'</button></div><div id="tu-panel" class="papel" hidden></div><div id="tu-ordenes"></div><div id="tu-equipos"></div>';
   document.body.insertBefore(e,document.getElementById('veil'));
   const $=q=>e.querySelector(q),ultimo={};let vivo=false,sel='',arma='',punto=null,panel='',plan=null,elegido='',salidas=new Set(),pulso=0,quieta=false,rapido=1,visto=0,dedo=null,aviso=null,tocando=false,poniendo=false;
   const poner=(q,h)=>{if(tocando&&['#tu-ordenes','#tu-equipos','#tu-panel','#tu-rotulos'].includes(q))return;if(ultimo[q]!==h){ultimo[q]=h;$(q).innerHTML=h;}};
@@ -60,7 +61,7 @@ export function crearTurno({scene,estado,hacer,v,P,sonar=()=>{},empezar}){
     poner('#tu-orden','<small>'+(m.disuelve||s.open||m.vuelven?tr('En la calle'):tr('Delegación ordena'))+'</small><h1>'+esc(texto)+'</h1>'+(plazo?'<b class="tu-plazo">'+reloj(plazo)+'</b>':falta>6&&!m.disuelve?'<p>'+tr('Llega en {n} m',{n:Math.ceil(falta)})+'</p>':'')+'<label>'+tr('Tensión')+'<i class="meter d"><i style="width:'+Math.round(s.tension)+'%"></i></i></label>');
     const a=m.aviso[0];if(a&&a.n!==visto){visto=a.n;aviso={...a,q:5};sonar(a.kind==='mal'?'bad':a.kind==='bien'?'join':'goal');}
     poner('#tu-aviso',aviso?'<p class="'+aviso.kind+'">'+esc(aviso.text)+'</p>':'');
-    poner('#tu-pausa',quieta?tr('Seguir'):tr('Parar'));poner('#tu-veloz','×'+rapido);$('#tu-pausa').classList.toggle('on',quieta);
+    poner('#tu-pausa',quieta?tr('Seguir'):tr('Parar'));poner('#tu-veloz','×'+rapido);$('#tu-pausa').classList.toggle('on',quieta);{const hay=sirenas(s),l=$('#tu-luces');l.classList.toggle('on',hay);l.setAttribute('aria-pressed',hay);}
     poner('#tu-equipos',m.equipos.map(q=>{const w=medidas(s,q.id),bajas=q.n-w.n;return '<button data-a="turno:equipo:'+q.id+'" class="papel '+(sel===q.id?'on':'')+(w.n&&(w.miedo>60||w.rabia>60||w.cansancio>80)?' alerta':'')+'" aria-pressed="'+(sel===q.id)+'"><span class="tu-nombre"><b>'+cortoDe(q.id)+'</b><small>'+(q.sitio?tr('Empuja'):NOMBRE_LUGAR[q.lugar])+(q.lugar==='reserva'?'':' · '+HACE[q.orden])+'</small></span>'+(bajas?'<i class="tu-bajas" aria-label="'+tr('{n} menos',{n:bajas})+'">−'+bajas+'</i>':'')+barras(w)+'</button>';}).join(''));
     const q=sel&&equipo(s,sel);if(!q)sel='';
     if(arma&&(!q||noDispara(s,q,arma)||m.disuelve?.fase==='aviso'))bajar();
@@ -114,6 +115,7 @@ export function crearTurno({scene,estado,hacer,v,P,sonar=()=>{},empezar}){
       case 'disuelve':if(hacer('disolver',[...salidas]))panel='';break;
       case 'dile':if(hacer('dialogar',q)){panel='';v.mira=block(s,'cabeza').x-3;}break;
       case 'pausa':quieta=!quieta;sonar('paper');break;
+      case 'luces':hacer('luces',!sirenas(s));break;
       case 'veloz':rapido=rapido%3+1;break;
     }
     pinta();

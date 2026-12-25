@@ -40,12 +40,14 @@ La zona se pinta en el suelo con las franjas de la meta y las vallas de la polic
 
 <!-- imagenes:inicio -->
 
-5 imágenes, por orden.
+10 imágenes, por orden.
 
 | | | |
 |---|---|---|
 | [![policia-detenidos-de-camino](../imagenes/2026-12-25-0839-el-lugar-de-detenidos/policia-detenidos-de-camino.jpg)](../imagenes/2026-12-25-0839-el-lugar-de-detenidos/policia-detenidos-de-camino.jpg)<br>policia-detenidos-de-camino, 08:39 | [![policia-detenidos-lugar](../imagenes/2026-12-25-0839-el-lugar-de-detenidos/policia-detenidos-lugar.jpg)](../imagenes/2026-12-25-0839-el-lugar-de-detenidos/policia-detenidos-lugar.jpg)<br>policia-detenidos-lugar, 08:39 | [![policia-detenidos-suben](../imagenes/2026-12-25-0839-el-lugar-de-detenidos/policia-detenidos-suben.jpg)](../imagenes/2026-12-25-0839-el-lugar-de-detenidos/policia-detenidos-suben.jpg)<br>policia-detenidos-suben, 08:39 |
-| [![policia-detenidos-vertical](../imagenes/2026-12-25-0839-el-lugar-de-detenidos/policia-detenidos-vertical.jpg)](../imagenes/2026-12-25-0839-el-lugar-de-detenidos/policia-detenidos-vertical.jpg)<br>policia-detenidos-vertical, 08:39 | [![policia-detenidos-horizontal](../imagenes/2026-12-25-0839-el-lugar-de-detenidos/policia-detenidos-horizontal.jpg)](../imagenes/2026-12-25-0839-el-lugar-de-detenidos/policia-detenidos-horizontal.jpg)<br>policia-detenidos-horizontal, 08:39 |  |
+| [![policia-detenidos-vertical](../imagenes/2026-12-25-0839-el-lugar-de-detenidos/policia-detenidos-vertical.jpg)](../imagenes/2026-12-25-0839-el-lugar-de-detenidos/policia-detenidos-vertical.jpg)<br>policia-detenidos-vertical, 08:39 | [![policia-detenidos-horizontal](../imagenes/2026-12-25-0839-el-lugar-de-detenidos/policia-detenidos-horizontal.jpg)](../imagenes/2026-12-25-0839-el-lugar-de-detenidos/policia-detenidos-horizontal.jpg)<br>policia-detenidos-horizontal, 08:39 | [![policia-detenidos-de-camino-2](../imagenes/2026-12-25-0839-el-lugar-de-detenidos/policia-detenidos-de-camino-2.jpg)](../imagenes/2026-12-25-0839-el-lugar-de-detenidos/policia-detenidos-de-camino-2.jpg)<br>policia-detenidos-de-camino-2, 09:02 |
+| [![policia-detenidos-lugar-2](../imagenes/2026-12-25-0839-el-lugar-de-detenidos/policia-detenidos-lugar-2.jpg)](../imagenes/2026-12-25-0839-el-lugar-de-detenidos/policia-detenidos-lugar-2.jpg)<br>policia-detenidos-lugar-2, 09:02 | [![policia-detenidos-suben-2](../imagenes/2026-12-25-0839-el-lugar-de-detenidos/policia-detenidos-suben-2.jpg)](../imagenes/2026-12-25-0839-el-lugar-de-detenidos/policia-detenidos-suben-2.jpg)<br>policia-detenidos-suben-2, 09:02 | [![policia-detenidos-vertical-2](../imagenes/2026-12-25-0839-el-lugar-de-detenidos/policia-detenidos-vertical-2.jpg)](../imagenes/2026-12-25-0839-el-lugar-de-detenidos/policia-detenidos-vertical-2.jpg)<br>policia-detenidos-vertical-2, 09:02 |
+| [![policia-detenidos-horizontal-2](../imagenes/2026-12-25-0839-el-lugar-de-detenidos/policia-detenidos-horizontal-2.jpg)](../imagenes/2026-12-25-0839-el-lugar-de-detenidos/policia-detenidos-horizontal-2.jpg)<br>policia-detenidos-horizontal-2, 09:02 |  |  |
 
 <!-- imagenes:fin -->
 
