@@ -4,9 +4,10 @@ import {partes,GESTOS,FINA,HAIRS,GORROS,CARAS,EYES,CIERRES,MOUTHS,SHOUTS,NOSES} 
 import {torso,adorno,recorte,manga,antebrazo,muslo,espinilla,ZAPATOS,CORTAS,mochila,panuelo,brazalete,mano,gigantes} from './prendas.js';
 import {ENSERES} from './enseres.js';
 import {MASAS,masa,ABIERTAS,abierta,FLECOS,fleco,CARASF,caraF,caraFina,narizF,nucaE,barbaF,gafasF,gorroV,tapadoV,cascoV,auricularesV,zapatoV,capuchaE,cuelloE,bandaE,mochilaE,correaF,pancartaE,giganteE,manoMovil,manoDedos} from './vistas.js';
-import {VEHICULOS} from './vehiculos.js';
+import {VEHICULOS,puerta} from './vehiculos.js';
 import {CAST,NPC} from './cast.js';
 export const LADO=2048;
+export const PAGINAS=[0,1,4];
 const HUECO=6;
 export const prendasDe=()=>{
   const m={};for(const [k,T] of Object.entries(TIPOS))m[k]=new Set(T.tops);
@@ -33,7 +34,8 @@ function trazos(){
   for(const [k,f] of Object.entries({nucaE,auricularesV,zapatoV,capuchaE,cuelloE,bandaE,mochilaE,correaF}))q(k,f);q('obj.pancartaE',pancartaE,[1.4,1.6,.7,1.4]);
   for(let i=0;i<3;i++)q('giganteE'+i,giganteE(i),[1.7,3.3,.85,3.2],1);q('mano.movil',manoMovil,[1.2,2,.6,1.8],1);q('mano.dedos',manoDedos,[1.6,1.9,.8,.9],1);
   gigantes.forEach((o,i)=>q('gigante'+i,o.draw,[1.7,3.3,.85,3.2],1));
-  for(const [k,o] of Object.entries(VEHICULOS))q('vehiculo.'+k,o.draw,[5.6,3,2.8,2.7],1);
+  for(const [k,o] of Object.entries(VEHICULOS))q('vehiculo.'+k,o.draw,o.box||[5.6,3,2.8,2.7],4);
+  q('puerta',puerta,[2.2,2.9,1.1,2.6],4);
   return l;
 }
 function recortar(t,R){
@@ -52,14 +54,16 @@ function recortar(t,R){
 let hecho=null;
 export const atlasPasos=function*(res=128){
   const l=[];let n=0;for(const t of trazos()){l.push(recortar(t,res));if(++n%6===0)yield n;}
-  const paginas=[0,1].map(()=>canvas(LADO,LADO)),piezas={},lista=[];
-  for(const pag of [0,1]){
-    const g=paginas[pag].getContext('2d');let x=HUECO,y=HUECO,f=0;
+  const paginas=[],piezas={},lista=[];
+  for(const pag of PAGINAS){
+    let x=HUECO,y=HUECO,f=0;const puestas=[];
     for(const p of l.filter(p=>p.pag===pag).sort((a,b)=>b.H-a.H)){
       if(x+p.W+HUECO>LADO){x=HUECO;y+=f+HUECO;f=0;}if(y+p.H+HUECO>LADO)throw Error(`El atlas no cabe en la página ${pag}: ${p.n}`);
-      g.drawImage(p.img,x,y);const q=piezas[p.n]={i:lista.length,nombre:p.n,pag,u0:x/LADO,v0:y/LADO,u1:(x+p.W)/LADO,v1:(y+p.H)/LADO,ox:p.ox,oy:p.oy,w:p.w,h:p.h};lista.push(q);x+=p.W+HUECO;f=Math.max(f,p.H);
+      puestas.push([p,x,y]);x+=p.W+HUECO;f=Math.max(f,p.H);
     }
-    paginas[pag].usado=y+f;yield n;
+    const alto=pag===4&&y+f+HUECO<=LADO/2?LADO/2:LADO,c=paginas[pag]=canvas(LADO,alto),g=c.getContext('2d');c.usado=y+f;
+    for(const [p,x,y] of puestas){g.drawImage(p.img,x,y);const q=piezas[p.n]={i:lista.length,nombre:p.n,pag,u0:x/LADO,v0:y/alto,u1:(x+p.W)/LADO,v1:(y+p.H)/alto,ox:p.ox,oy:p.oy,w:p.w,h:p.h};lista.push(q);}
+    yield n;
   }
   return hecho={lado:LADO,res,paginas,piezas,lista};
 };

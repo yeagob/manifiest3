@@ -1,13 +1,13 @@
-const VS=`attribute vec2 q;attribute vec4 m;attribute vec2 p;attribute vec4 r;attribute vec4 t;attribute vec4 k;uniform vec2 s;varying vec2 u;varying vec4 c;varying vec2 g;
-void main(){vec2 w=vec2(m.x*q.x+m.z*q.y,m.y*q.x+m.w*q.y)+p;gl_Position=vec4(w.x*s.x-1.,s.y<0.?-1.-w.y*s.y:1.-w.y*s.y,0.,1.);u=mix(r.xy,r.zw,q);c=t;g=vec2(k.x*255.,k.y);}`;
+const VS=`attribute vec2 q;attribute vec4 m;attribute vec2 p;attribute vec4 r;attribute vec4 t;attribute vec4 k;uniform vec2 s;varying vec2 u;varying vec4 c;varying vec3 g;
+void main(){vec2 w=vec2(m.x*q.x+m.z*q.y,m.y*q.x+m.w*q.y)+p;gl_Position=vec4(w.x*s.x-1.,s.y<0.?-1.-w.y*s.y:1.-w.y*s.y,0.,1.);u=mix(r.xy,r.zw,q);c=t;g=vec3(k.x*255.,k.y,k.z);}`;
 const FS=`#ifdef GL_FRAGMENT_PRECISION_HIGH
 precision highp float;
 #else
 precision mediump float;
 #endif
-varying vec2 u;varying vec4 c;varying vec2 g;uniform sampler2D a0;uniform sampler2D a1;uniform sampler2D a2;uniform sampler2D a3;uniform sampler2D a4;
+varying vec2 u;varying vec4 c;varying vec3 g;uniform sampler2D a0;uniform sampler2D a1;uniform sampler2D a2;uniform sampler2D a3;uniform sampler2D a4;
 void main(){vec4 x;if(g.x<.5)x=texture2D(a0,u);else if(g.x<1.5)x=texture2D(a1,u);else if(g.x<2.5)x=texture2D(a2,u);else if(g.x<3.5)x=texture2D(a3,u);else x=texture2D(a4,u);
-gl_FragColor=vec4(mix(x.rgb*c.rgb,c.rgb*x.a,g.y),x.a)*c.a;}`;
+gl_FragColor=vec4(mix(x.rgb*c.rgb,c.rgb*x.a,g.y),x.a*(1.-g.z))*c.a;}`;
 const VM=`attribute vec2 p;attribute vec2 v;attribute vec4 t;attribute vec4 k;uniform vec2 s;varying vec2 u;varying vec4 c;varying vec2 g;
 void main(){gl_Position=vec4(p.x*s.x-1.,s.y<0.?-1.-p.y*s.y:1.-p.y*s.y,0.,1.);u=v;c=t;g=k.xy;}`;
 const FM=`#ifdef GL_FRAGMENT_PRECISION_HIGH
@@ -65,7 +65,7 @@ export function crearGL(cv,{suave=false}={}){
   const sb=new ArrayBuffer(MAXS*40),F=new Float32Array(sb),U=new Uint32Array(sb),H=new Uint16Array(sb),B=new Uint8Array(sb),bufS=gl.createBuffer();
   const mb=new ArrayBuffer(MAXV*24),MF=new Float32Array(mb),MU=new Uint32Array(mb),bufM=gl.createBuffer();
   const cb=new ArrayBuffer(MAXC*24),CF=new Float32Array(cb),CU=new Uint32Array(cb),bufC=gl.createBuffer();
-  let n=0,nv=0,nc=0,hojaC=null,mode=0,W=1,HH=1,flip=1,destino=null,hueco=null;const info={piezas:0,lotes:0,mb:0};
+  let n=0,nv=0,nc=0,hojaC=null,mode=0,W=1,HH=1,flip=1,destino=null,hueco=null,fija=null;const info={piezas:0,lotes:0,mb:0};
   gl.disable(gl.DEPTH_TEST);gl.disable(gl.CULL_FACE);gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,true);
   const blank=gl.createTexture();for(let i=0;i<7;i++){gl.activeTexture(gl.TEXTURE0+i);gl.bindTexture(gl.TEXTURE_2D,blank);}gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,1,1,0,gl.RGBA,gl.UNSIGNED_BYTE,new Uint8Array(4));
   function useS(){
@@ -85,10 +85,10 @@ export function crearGL(cv,{suave=false}={}){
     }
   }
   const abgr=(c,al)=>((al*255+.5|0)<<24|(c&255)<<16|c&0xff00|c>>>16)>>>0;
-  function pieza(P,a,b,c,d,e,f,tint,al,flat){
+  function pieza(P,a,b,c,d,e,f,tint,al,flat,suma=0){
     if(nv||nc||n>=MAXS)volcar();const i=n*10,w=P.w,h=P.h;
     F[i]=a*w;F[i+1]=b*w;F[i+2]=c*h;F[i+3]=d*h;F[i+4]=e-a*P.ox-c*P.oy;F[i+5]=f-b*P.ox-d*P.oy;
-    H[i*2+12]=P.u0*65535;H[i*2+13]=P.v0*65535;H[i*2+14]=P.u1*65535;H[i*2+15]=P.v1*65535;U[i+8]=al===1?(0xff000000|(tint&255)<<16|tint&0xff00|tint>>>16)>>>0:abgr(tint,al);U[i+9]=P.pag|(flat?255:0)<<8;n++;
+    H[i*2+12]=P.u0*65535;H[i*2+13]=P.v0*65535;H[i*2+14]=P.u1*65535;H[i*2+15]=P.v1*65535;U[i+8]=al===1?(0xff000000|(tint&255)<<16|tint&0xff00|tint>>>16)>>>0:abgr(tint,al);U[i+9]=P.pag|(flat?255:0)<<8|(suma?255:0)<<16;n++;
   }
   function vert(x,y,u,v,col,k){const i=nv*6;MF[i]=x;MF[i+1]=y;MF[i+2]=u;MF[i+3]=v;MU[i+4]=col;MU[i+5]=k;nv++;}
   function tri(x0,y0,x1,y1,x2,y2,c,al=1){if(n||nc||nv>MAXV-6)volcar();const q=abgr(c,al);vert(x0,y0,0,0,q,0);vert(x1,y1,0,0,q,0);vert(x2,y2,0,0,q,0);}
@@ -128,13 +128,15 @@ export function crearGL(cv,{suave=false}={}){
   function subir(q,img,x=0,y=0){gl.activeTexture(gl.TEXTURE7);gl.bindTexture(gl.TEXTURE_2D,q.t);gl.texSubImage2D(gl.TEXTURE_2D,0,x,y,gl.RGBA,gl.UNSIGNED_BYTE,img);if(q.mip)gl.generateMipmap(gl.TEXTURE_2D);}
   function borrar(q){gl.deleteTexture(q.t);info.mb-=q.mb;}
   function poner(i,q){volcar();gl.activeTexture(gl.TEXTURE0+i);gl.bindTexture(gl.TEXTURE_2D,q.t);}
+  function suelta(q,f){poner(SUELTA,q);f();if(fija){volcar();gl.activeTexture(gl.TEXTURE0+SUELTA);gl.bindTexture(gl.TEXTURE_2D,fija.t);}}
+  function fijar(q){fija=q;poner(SUELTA,q);}
   function empezar(w,h){W=w;HH=h;info.piezas=info.lotes=0;gl.viewport(0,0,w,h);for(const [p,s] of [[S,sS],[M,sM],[L,sL],[T,sT],[Q,sQ]]){gl.useProgram(p);gl.uniform2f(s,2/w,flip*2/h);}mode=0;gl.clearColor(.2,.17,.17,1);gl.clear(gl.COLOR_BUFFER_BIT);}
   function aparte(w,h,f){
     const t=textura(w,h,{mip:false}),b=gl.createFramebuffer();gl.bindFramebuffer(gl.FRAMEBUFFER,b);gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,t.t,0);flip=-1;destino=b;
     const d=new Uint8ClampedArray(w*h*4);try{f();volcar();gl.readPixels(0,0,w,h,gl.RGBA,gl.UNSIGNED_BYTE,new Uint8Array(d.buffer));}finally{flip=1;destino=null;gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.deleteFramebuffer(b);borrar(t);}
     for(let i=3;i<d.length;i+=4)d[i]=255;return new ImageData(d,w,h);
   }
-  return {gl,info,carton,lienzo,tintado,silueta,pieza,tri,cuad,volcar,textura,subir,borrar,poner,empezar,aparte,dos:!!two,max:gl.getParameter(gl.MAX_TEXTURE_SIZE)};
+  return {gl,info,carton,lienzo,tintado,silueta,pieza,tri,cuad,volcar,textura,subir,borrar,poner,suelta,fijar,empezar,aparte,dos:!!two,max:gl.getParameter(gl.MAX_TEXTURE_SIZE)};
 }
 export const num=h=>parseInt(h.slice(1),16);
 export const tono=(n,k)=>{const f=v=>Math.max(0,Math.min(255,Math.round(k<0?v*(1+k):v+(255-v)*k)));return f(n>>16)<<16|f(n>>8&255)<<8|f(n&255);};

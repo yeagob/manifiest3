@@ -11,6 +11,13 @@ function lista(){
   add('sombra',[1.5,.2,.62,.09],(g,R)=>llena(g,R,[[-.55,0],[-.24,-.055],[.2,-.05],[.78,.015],[.22,.06],[-.3,.055]],'#fff'));
   for(let i=0;i<4;i++){const r=seeded(i*13+4);add('llama'+i,[.7,1.5,.35,1.4],(g,R)=>{const w=.2+r()*.1;cut(g,esc(g,R,[[-w,0],[-w*.8,-.5],[(r()-.5)*.2,-1.3],[w*.7,-.6],[w,0]]),'#ffffff',{shadow:0,amp:2,step:12,seed:i,dots:.18});});}
   for(let i=0;i<3;i++)add('humo'+i,[1.3,1,.65,.5],(g,R)=>cut(g,esc(g,R,poly(9,(k,a)=>{const m=.45+.12*Math.sin(k*2.4+i*2);return [Math.cos(a)*m,Math.sin(a)*m*.72];})),'#ffffff',{shadow:0,amp:3,step:12,seed:i+7,text:.28,dots:.14}),.8);
+  add('halo',[1,1,.5,.5],(g,R)=>{for(let i=0;i<5;i++){g.globalAlpha=.2;g.fillStyle='#fff';g.beginPath();g.arc(0,0,(.48-i*.09)*R,0,7);g.fill();}});
+  add('rayo',[1.3,1.3,.65,.65],(g,R)=>cut(g,esc(g,R,poly(20,(k,a)=>{const m=k%2?.2:k%4?.42:.58;return [Math.cos(a)*m,Math.sin(a)*m];})),'#ffffff',{shadow:0,amp:.8,seed:31}),.8);
+  add('destello',[1.2,.8,.16,.4],(g,R)=>cut(g,esc(g,R,[[-.08,-.06],[.2,-.14],[.16,-.32],[.42,-.16],[.94,0],[.42,.16],[.18,.3],[.2,.12],[-.08,.06]]),'#ffffff',{shadow:0,amp:1,seed:32}));
+  add('chispa',[.24,.08,.12,.04],(g,R)=>llena(g,R,[[-.1,0],[0,-.025],[.1,0],[0,.025]],'#fff'));
+  for(let i=0;i<3;i++)add('trozo'+i,[.3,.26,.15,.13],(g,R)=>cut(g,esc(g,R,[[[-.1,-.06],[.09,-.09],[.05,.08]],[[-.1,-.02],[0,-.1],[.11,.0],[-.02,.09]],[[-.11,-.05],[.1,-.03],[.08,.04],[-.09,.06]]][i]),'#ffffff',{shadow:1,clean:true}));
+  add('pelota',[.16,.16,.08,.08],(g,R)=>{llena(g,R,poly(14,(k,a)=>[Math.cos(a)*.065,Math.sin(a)*.065]),'#1c1a1c');llena(g,R,poly(8,(k,a)=>[-.02+Math.cos(a)*.018,-.022+Math.sin(a)*.018]),'#8a8486');});
+  add('bote',[.34,.2,.17,.1],(g,R)=>{cut(g,rect(-.12*R,-.05*R,.24*R,.1*R),'#8b98a3',{shadow:1,clean:true});cut(g,rect(-.05*R,-.052*R,.09*R,.104*R),'#b7392f',{shadow:0,clean:true});cut(g,rect(.11*R,-.03*R,.03*R,.06*R),'#25201f',{shadow:0,clean:true});});
   add('piedra',[.24,.22,.12,.11],(g,R)=>cut(g,esc(g,R,[[-.07,-.02],[-.02,-.07],[.06,-.05],[.08,.02],[.02,.07],[-.06,.05]]),'#8b8577',{shadow:1,dots:.4,dotScale:.5}));
   add('papel',[.34,.16,.17,.08],(g,R)=>cut(g,esc(g,R,[[-.13,-.05],[.12,-.06],[.13,.04],[-.12,.05]]),CREAM,{shadow:1,text:.5,textScale:.3,amp:.6}));
   for(let i=0;i<2;i++)add('valla'+i,[.9,1.2,.16,1.1],(g,R)=>{for(const x of [-.05,.5])cut(g,rect(x*R,-1.02*R,.06*R,1.02*R),BLUE,{shadow:2,amp:.5});cut(g,rect(-.09*R,-.95*R,.72*R,.2*R,1),i?CREAM:RED,{shadow:2,dots:.1});cut(g,rect(-.09*R,-.62*R,.72*R,.18*R,1),i?RED:CREAM,{shadow:2,dots:.1});});
@@ -21,7 +28,7 @@ function lista(){
   },1.2);
   add('duda',[.4,.4,.2,.3],(g,R)=>{cut(g,esc(g,R,[[-.15,.05],[.01,-.25],[.16,.06]]),RED,{shadow:2,amp:.8});g.fillStyle=CREAM;g.font='bold '+.18*R+'px Arial';g.textAlign='center';g.fillText('?',.005*R,.02*R);});
   add('marca',[1,.36,.5,.18],(g,R)=>{g.strokeStyle='#fff';g.lineWidth=.045*R;g.beginPath();g.ellipse(0,0,.44*R,.13*R,0,0,7);g.stroke();});
-  for(const k of MUEBLES)for(const q of [0,1]){const m=mueble(k,!!q);add(k+(q?'!':''),m.box,m.draw,k==='coche'||k==='puesto'?.85:.8);}
+  for(const k of MUEBLES)if(k!=='coche'&&k!=='contenedor')for(const q of [0,1]){const m=mueble(k,!!q);add(k+(q?'!':''),m.box,m.draw,k==='coche'||k==='puesto'?.85:.8);}
   for(let i=0;i<4;i++){const a=arbol(i+3);add('arbol'+i,a.box,a.draw,.45);}
   PINTADAS.forEach(([t,c],i)=>add('pintada'+i,[2.3,.95,1.15,.5],(g,R)=>{const r=seeded(i*31+5);g.rotate((r()-.5)*.09);g.textAlign='center';g.textBaseline='middle';let z=.5*R;g.font=sans(z,'italic 900');const w=g.measureText(t).width;if(w>2.05*R){z*=2.05*R/w;g.font=sans(z,'italic 900');}g.globalAlpha=.9;g.fillStyle=c;g.fillText(t,0,0);g.globalAlpha=.75;for(let k=0;k<9;k++)g.fillRect((r()*1.8-.9)*R,z*.24,(.008+r()*.014)*R,r()*.22*R);},.8));
   CARTELES.forEach(([a,b,c],i)=>add('cartel'+i,[.8,1,.4,.5],(g,R)=>{cut(g,rect(-.31*R,-.42*R,.6*R,.84*R,3),c,{text:.18,textScale:.5,shadow:3,seed:i+40});g.fillStyle=c===RED?CREAM:INK;g.textAlign='center';g.textBaseline='middle';for(const [t,y] of [[a,-.18],[b,.12]]){let z=.2*R;g.font=sans(z,'900');const w=g.measureText(t).width;if(w>.52*R){z*=.52*R/w;g.font=sans(z,'900');}g.fillText(t,0,y*R);}g.fillRect(-.24*R,-.02*R,.48*R,.014*R);}));

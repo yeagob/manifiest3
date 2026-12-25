@@ -23,11 +23,13 @@ export function piezasDe(m){
     const W=Math.max(w0,w1)/2,caja=p.caja||[Math.min(...xs),Math.max(...xs),c-W,c+W,a,b];y1=Math.max(y1,Math.abs(c)+W);caras.push(...mas);
     return {caras:mas,caja,luz:!!p.luz,abre:p.abre||'',i};
   });
-  return {partes,hojas:[...hojas.values()],caja:[x0,x1,-y1,y1,0,h1]};
+  return {partes,luces:m.luces||null,hojas:[...hojas.values()],caja:[x0,x1,-y1,y1,0,h1]};
 }
 export function delante(a,b,ojo){
-  for(let i=0;i<3;i++){const [a0,a1]=[a[i*2],a[i*2+1]],[b0,b1]=[b[i*2],b[i*2+1]];if(a1<=b0+HOLGURA&&ojo[i]>a1-HOLGURA)return -1;if(b1<=a0+HOLGURA&&ojo[i]>b1-HOLGURA){if(ojo[i]>a0-HOLGURA)return 1;}else if(b1<=a0+HOLGURA)return -1;else if(a1<=b0+HOLGURA)return 1;}
-  return 0;
+  let n=0;for(let i=0;i<3;i++){
+    const j=i*2,antes=a[j+1]<=b[j]+HOLGURA,luego=b[j+1]<=a[j]+HOLGURA;if(!antes&&!luego)continue;const [u,w]=antes?[a[j+1],b[j]]:[b[j+1],a[j]];if(ojo[i]>=u&&ojo[i]<=w)return 0;const q=(ojo[i]>(u+w)/2)===antes?-1:1;if(n&&n!==q)return 0;n=q;
+  }
+  return n;
 }
 export function enOrden(l,ojo){
   const q=[...l],o=[];while(q.length){let k=q.findIndex((a,i)=>q.every((b,j)=>i===j||delante(a.caja,b.caja,ojo)<=0));if(k<0)k=0;o.push(q.splice(k,1)[0]);}return o;
@@ -73,5 +75,7 @@ export function crearVolumen(G,R=96){
     const [x0,x1,y0,y1,h0,h1]=de(k).caja,l=[];for(const x of [x0,x1])for(const y of [y0,y1])for(const h of [h0,h1]){const q=C.ver(...sitio(o,x,y),h);C.pon(q);l.push(q);}
     return {x0:Math.min(...l.map(q=>q[0])),x1:Math.max(...l.map(q=>q[0])),y0:Math.min(...l.map(q=>q[1])),y1:Math.max(...l.map(q=>q[1]))};
   }
-  return {hay,de,pinta,sombra,caja,medida:k=>de(k).caja,hecho:k=>hechos.has(k)};
+  function luces(C,k,o){return (de(k).luces||[]).map(([x,y,h])=>[h+(o.sube||0),0].map(h=>{const q=C.ver(...sitio(o,x,y),h);if(C.cerca&&q[2]<C.cerca)return null;C.pon(q);return [q[0],q[1],C.foco/q[2]];}));}
+  const dentro=(C,k,o)=>{const e=mira(C,o),b=de(k).caja;return e.every((n,i)=>n>b[i*2]-.35&&n<b[i*2+1]+.35);};
+  return {luces,dentro,hay,de,pinta,sombra,caja,medida:k=>de(k).caja,hecho:k=>hechos.has(k)};
 }

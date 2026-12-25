@@ -1,0 +1,7 @@
+export const EN={
+  'POLICÍA':'POLICE',
+  'UNIDAD 07':'UNIT 07',
+  'EXP. 1962':'FILE 1962',
+  'NI UN DESPIDO MÁS':'NOT ONE MORE JOB CUT',
+  'PAPEL':'PAPER'
+};

@@ -202,10 +202,10 @@ export function figura(emit,a,o,nivel=0){
   brazo(a,false,nivel,item,pose,q,o);
   if(a.baston&&pose!=='sit'&&pose!=='ko'&&pose!=='dance'){lej(.27,-.25,-W.lean);pon(a.baston,0xffffff);pop();}
 }
-export function vehiculo(emit,tipo,o={}){const f=o.flip?-1:1,y=o.v?Math.abs(Math.sin((o.t||0)*9))*-.02:0;emit(pieza('vehiculo.'+tipo),f,0,0,1,0,y,0xffffff);}
+export function vehiculo(emit,tipo,o={}){const f=o.flip?-1:1,y=o.v?Math.abs(Math.sin((o.t||0)*9))*-.02:0;emit(pieza('vehiculo.'+tipo),f,0,0,1,0,y,0xffffff);if(o.abierto)emit(pieza('puerta'),f,0,0,1,-2.2*f,y,0xffffff);}
 const tintas=new Map();
 function tenida(p,t){
-  const k=p.i*16777216+t;let c=tintas.get(k);if(c)return c;const T=atlas(),L=T.lado,W=Math.round((p.u1-p.u0)*L),H=Math.round((p.v1-p.v0)*L);c=canvas(W,H);const g=c.getContext('2d'),s=()=>g.drawImage(T.paginas[p.pag],p.u0*L,p.v0*L,W,H,0,0,W,H);
+  const k=p.i*16777216+t;let c=tintas.get(k);if(c)return c;const T=atlas(),L=T.lado,V=T.paginas[p.pag].height,W=Math.round((p.u1-p.u0)*L),H=Math.round((p.v1-p.v0)*V);c=canvas(W,H);const g=c.getContext('2d'),s=()=>g.drawImage(T.paginas[p.pag],p.u0*L,p.v0*V,W,H,0,0,W,H);
   s();if(t!==0xffffff){g.globalCompositeOperation='multiply';g.fillStyle='#'+t.toString(16).padStart(6,'0');g.fillRect(0,0,W,H);g.globalCompositeOperation='destination-in';s();}
   if(tintas.size>900)tintas.clear();tintas.set(k,c);return c;
 }
