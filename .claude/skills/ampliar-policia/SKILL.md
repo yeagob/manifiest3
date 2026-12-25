@@ -9,7 +9,7 @@ Todas las órdenes se ejecutan desde `D:\Projects\Manifiest 2\manifest3`. El có
 
 Para los agentes infiltrados, usa `ampliar-infiltrados`.
 
-Cuando la policía la manda quien juega, las reglas están en `src/mando.js` y no pasan por `copsStep`. Una orden nueva se añade a `PUEDE` y a `mandar`, y su botón a `ORDENES`, en `src/turno.js`. Los agentes están en `src/agentes.js`. Se explica en `docs/policia/al-mando.md` y se prueba con `tests/mando.test.js` y `qa/turno.mjs`.
+Cuando la policía la manda quien juega, las reglas están en `src/mando.js` y no pasan por `copsStep`. Una orden nueva se añade a `PUEDE` y a `mandar`, y su botón a `ORDENES`, en `src/turno.js`. Los agentes están en `src/agentes.js`. Las detenciones de ese modo están en `src/detenidos.js`, se explican en `docs/policia/detenidos.md` y se prueban con `tests/detenidos.test.js` y `qa/detenidos.mjs`. El resto se explica en `docs/policia/al-mando.md` y se prueba con `tests/mando.test.js` y `qa/turno.mjs`.
 
 ## Pasos
 

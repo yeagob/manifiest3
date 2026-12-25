@@ -71,6 +71,7 @@ Se pulsa un equipo, abajo o en la calle, y se elige una orden.
 | Formar línea | Escudos en fila. Protege de lo que tiran, cansa y tensa |
 | Retirarse | Se aparta y descansa |
 | Pedir relevo | Lo cambia por el equipo de la reserva más descansado |
+| Detener | Dos agentes van a por quien ha tirado algo y se lo llevan al lugar de [detenidos](detenidos.md) |
 | Cargar | La fila cierra, avisa y avanza unos metros. Empuja y hiere |
 
 Una carga de detrás empuja hacia delante y una de delante, hacia atrás. Nadie rodea a la mani.
@@ -109,6 +110,8 @@ Cargar contra gente tranquila o sentada también baja el ánimo de quien carga. 
 | `vuelven` | Leen el manifiesto ante los escudos y se van |
 | `dispersada` | Se da la orden de disolver |
 | `desborda` | La mani rompe el cordón a empujones |
+
+Antes de la portada se firma el [parte de heridos](heridos.md), donde se puede mentir sobre los agentes heridos.
 
 La Voz del Barrio cuenta también [quién empezó](../historia/quien-empezo.md). Después, «La vuelta al cuartel» dice qué se ordenó, qué se hizo y una frase de cada agente.
 
@@ -151,6 +154,7 @@ Desde `manifest3`, `node --test tests/mando.test.js` prueba las reglas. Tras `no
 
 ## Relacionado
 
+- [Detenidos](detenidos.md): dónde se los agrupa y cómo se los lleva el furgón.
 - [Táctica policial](tactica.md): cómo actúa la policía cuando no la manda quien juega.
 - [Misiones por grupo](../historia/misiones/misiones-por-grupo.md)
 - [Decisiones](../vision/decisiones.md#24-de-diciembre-de-2026)

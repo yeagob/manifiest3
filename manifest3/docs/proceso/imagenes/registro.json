@@ -9277,5 +9277,75 @@
   "publicada": [
    "capturas/historia/imprenta-talleres.jpg"
   ]
+ },
+ "2026-12-25-0831-informe-y-parte-de-heridos/policia-heridos-informe.jpg": {
+  "sha": "eb276d7c6bcc4d8b29e7eb0d2cfbb63d4f27cd04",
+  "fecha": "2026-12-25T07:31:33.668Z",
+  "publicada": [
+   "capturas/policia/heridos-informe.jpg"
+  ]
+ },
+ "2026-12-25-0831-informe-y-parte-de-heridos/policia-heridos-parte.jpg": {
+  "sha": "5f4d1a2ea3ac1c14dd70671dddf33122b7e68721",
+  "fecha": "2026-12-25T07:31:33.664Z",
+  "publicada": [
+   "capturas/policia/heridos-parte.jpg"
+  ]
+ },
+ "2026-12-25-0831-informe-y-parte-de-heridos/policia-heridos-vertical.jpg": {
+  "sha": "9202bfc9a93ec0d30c4d7fe4334431facbc43cfc",
+  "fecha": "2026-12-25T07:31:33.680Z",
+  "publicada": [
+   "capturas/policia/heridos-vertical.jpg"
+  ]
+ },
+ "2026-12-25-0831-informe-y-parte-de-heridos/policia-turno-portada.jpg": {
+  "sha": "ce9b2e0a501abbe3735dc7fe88e38c417d1e30d4",
+  "fecha": "2026-12-25T07:31:33.674Z",
+  "publicada": [
+   "capturas/policia/turno-portada.jpg"
+  ]
+ },
+ "2026-12-25-0831-informe-y-parte-de-heridos/policia-turno-vuelta.jpg": {
+  "sha": "da511caeaeff3c8006276a428b5f050899d76fbe",
+  "fecha": "2026-12-25T07:31:33.677Z",
+  "publicada": [
+   "capturas/policia/turno-vuelta.jpg"
+  ]
+ },
+ "2026-12-25-0839-el-lugar-de-detenidos/policia-detenidos-de-camino.jpg": {
+  "sha": "602eb098e8845929462b7d4b60ad27abac7a7e1f",
+  "fecha": "2026-12-25T07:39:13.295Z",
+  "publicada": [
+   "capturas/policia/detenidos-de-camino.jpg"
+  ]
+ },
+ "2026-12-25-0839-el-lugar-de-detenidos/policia-detenidos-horizontal.jpg": {
+  "sha": "4e1d8605ea382e54bc05d72ba8f16f4f5803dc31",
+  "fecha": "2026-12-25T07:39:13.302Z",
+  "publicada": [
+   "capturas/policia/detenidos-horizontal.jpg"
+  ]
+ },
+ "2026-12-25-0839-el-lugar-de-detenidos/policia-detenidos-lugar.jpg": {
+  "sha": "d225c817d5b9910c055e2e626daf112f97c8ebb4",
+  "fecha": "2026-12-25T07:39:13.297Z",
+  "publicada": [
+   "capturas/policia/detenidos-lugar.jpg"
+  ]
+ },
+ "2026-12-25-0839-el-lugar-de-detenidos/policia-detenidos-suben.jpg": {
+  "sha": "db81faaeec291ba469c7e66d7943ebd4e31aeced",
+  "fecha": "2026-12-25T07:39:13.299Z",
+  "publicada": [
+   "capturas/policia/detenidos-suben.jpg"
+  ]
+ },
+ "2026-12-25-0839-el-lugar-de-detenidos/policia-detenidos-vertical.jpg": {
+  "sha": "2d7f515dc69afea1457558821e8a1c8c8ee22327",
+  "fecha": "2026-12-25T07:39:13.300Z",
+  "publicada": [
+   "capturas/policia/detenidos-vertical.jpg"
+  ]
  }
 }
