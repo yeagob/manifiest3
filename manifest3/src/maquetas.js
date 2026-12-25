@@ -132,6 +132,9 @@ export const MAQUETAS={
       altavoz(g,R,put,{w,h}){put(g,[[-1,-1],[1,-1],[1,1],[-1,1]],'#3b3634',{shadow:0,text:.2});for(const [y,r] of [[-.3,.25],[-.7,.14]]){put(g,disco(0,y,r),'#a99b7d',{dots:.6,dotScale:.6});put(g,disco(0,y,r*.42),INK,{shadow:0});}},
       negro(g,R,put){put(g,[[-2,-2],[2,-2],[2,2],[-2,2]],'#3b3634',{shadow:0,text:.12});},bocina(g,R,put){put(g,[[-2,-2],[2,-2],[2,2],[-2,2]],CREAM,{shadow:0,text:.4,textScale:.5});},boca(g,R,put,{w,h}){put(g,[[-2,-2],[2,-2],[2,2],[-2,2]],RED,{shadow:0});put(g,disco(0,-h/2,.13),INK,{shadow:0});},
       cabina:lunaEntera(.12,'#efe4c2'),frente:parrilla(GOLD,.6),luna:lunaEntera(.1,'#efe4c2')}}),
+  banco:()=>({color:'#8a6344',res:90,papel:papelde('tabla',.4,.5),
+    partes:[...[-.72,.72].map(x=>caja(x-.05,x+.05,0,.4,.42,{lado:'hierro',caras:['hierro','hierro','hierro']})),caja(-.95,.95,.4,.47,.5,{lado:'liston',caras:['liston','liston','liston']}),{...caja(-.95,.95,.56,.9,.07,{lado:'respaldo',caras:['liston','liston','liston']}),centro:-.26}],
+    arte:{hierro(g,R,put,a){put(g,a.caja(-2,-2,4,4),'#33474f',{shadow:0});},liston(g,R,put,{w,h,caja}){for(let i=1;i<3;i++)put(g,caja(-w/2,-h*i/3,w,.02),'#5a4030',{shadow:0});},respaldo(g,R,put,a){put(g,a.caja(-1,-.74,2,.03),'#5a4030',{shadow:0});}}}),
   contenedor:()=>contenedor(c=>c,true),
   'contenedor!':()=>contenedor(c=>mix(c,'#1f1a19',.82),false)
 };
