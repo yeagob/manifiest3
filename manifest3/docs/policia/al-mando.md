@@ -73,6 +73,7 @@ Se pulsa un equipo, abajo o en la calle, y se elige una orden.
 | Pedir relevo | Lo cambia por el equipo de la reserva más descansado |
 | Detener | Dos agentes van a por quien ha tirado algo y se lo llevan al lugar de [detenidos](detenidos.md) |
 | Cargar | La fila cierra, avisa y avanza unos metros. Empuja y hiere |
+| Pelotas de goma y Gases | Solo si el equipo los lleva. Se apunta y se dispara, como explica [Armas y equipo](armas.md) |
 
 Una carga de detrás empuja hacia delante y una de delante, hacia atrás. Nadie rodea a la mani.
 

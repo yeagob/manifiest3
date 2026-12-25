@@ -93,6 +93,12 @@ export const EN={
   'El furgón se va a comisaría y tarda en volver.':'The van goes to the station and takes a while to come back.',
   'Pedir un furgón':'Call a van',
   'Caben {n} personas.':'It holds {n} people.',
+  'Lleva: {cosas}':'Carrying: {cosas}',
+  'No le queda equipo':'No gear left',
+  'Toca dónde cae el bote. Quedan {n}.':'Tap where the canister lands. {n} left.',
+  'Toca a dónde disparas. Quedan {n}.':'Tap where to shoot. {n} left.',
+  'Bajar el arma':'Lower the weapon',
+  'Espera a que acabe el aviso':'Wait for the warning to finish',
   'Eres la capitana Ferrer. Bajan {n} personas hacia la plaza de la Vila y tienes {a} agentes en {g} equipos.':'You are Captain Ferrer. {n} people are coming down to Town Hall Square and you have {a} officers in {g} teams.',
   'Sin vehículos':'No vehicles'
 };
