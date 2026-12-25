@@ -19,7 +19,7 @@ export function deploy(s){
   for(let i=0;i<P.tail;i++)l.push(cop('t'+i,'cola',-99,P.tail>6?.9+(i%7)*.75:3.2+(i-(P.tail-1)/2)*.8,{n:i}));
   for(let i=0;i<P.reserve;i++)l.push(L.desalojo?cop('r'+i,'reserva',P.rx+Math.floor(i/9)*1.05,.75+(i%9)*.6):cop('r'+i,'reserva',P.rx+Math.floor(i/3)*.9,.35+(i%3)*.5));
   for(let i=0;i<(P.line||0);i++)l.push(cop('c'+i,'linea',L.cordon+Math.floor(i/10)*.95+(i%2)*.2,.75+(i%10)*.54));
-  s.vans=[...P.vans.map((off,i)=>({id:'v'+i,off,x:-99,y:1.6+(i%3)*1.5})),...P.park.map((x,i)=>({id:'p'+i,x,y:i%2?4.9:.8}))];
+  s.vans=[...P.vans.map((off,i)=>({id:'v'+i,off,x:-99,y:1.6+(i%3)*1.5})),...(P.vans.length>1?[{id:'a0',tipo:'ambulancia',off:Math.min(...P.vans)-8,x:-99,y:4.6}]:[]),...P.park.map((x,i)=>({id:'p'+i,x,y:i%2?4.9:.8}))];
 }
 export function walkTo(p,x,y,sp,dt){
   const dx=x-p.x,dy=y-p.y,d=Math.hypot(dx,dy);if(d<.05)return true;

@@ -18,6 +18,7 @@ import {barricadasStep,esquivar,estorbos,lastre} from './barricadas.js';
 import {actStep,poseAct} from './acciones.js';
 import {desalojoStep,nuevoDesalojo} from './desalojo.js';
 import {mandoStep,nuevoMando,preparar} from './mando.js';
+import {efectosStep} from './particulas.js';
 import {stage,stages,end,STAGES,CANTICOS} from './etapas.js';
 import {portaStep,puesto,rodeo,contener} from './lona.js';
 import {empezar,responder} from './dialogo.js';
@@ -440,7 +441,7 @@ export function step(s,input={x:0,y:0,run:false},dt=DT){
   if(s.talk){const t=talker(s,s.talk),q=lead(s);if(!t||gap(t,q)>4.2)s.talk=null;else {s.talk.t+=dt;if(s.talk.t>=s.talk.dur)finishTalk(s);}}
   const cells=new Map();if(s.charge)for(const p of s.people){const k=Math.floor(p.x/4);cells.has(k)?cells.get(k).push(p):cells.set(k,[p]);}
   if(s.mando)mandoStep(s,dt);else copsStep(s,dt,(x,r)=>{const l=[];for(let k=Math.floor((x-r)/4);k<=Math.floor((x+r)/4);k++)if(cells.has(k))l.push(...cells.get(k));return l;});
-  cutStep(s,dt);infilStep(s,dt);desalojoStep(s,dt);autonomiaStep(s,dt);companerosStep(s,dt);carsStep(s,dt);streetStep(s,dt);routeStep(s);
+  efectosStep(s);cutStep(s,dt);infilStep(s,dt);desalojoStep(s,dt);autonomiaStep(s,dt);companerosStep(s,dt);carsStep(s,dt);streetStep(s,dt);routeStep(s);
   const col=column(s),n=total(s),frac=f=>col.reduce((v,b)=>v+(f(b)?b.n:0),0)/n,sing=frac(b=>b.chant||b.noise>0),sit=frac(b=>b.st==='sienta'),cop=col.some(b=>b.kind==='tapados');s.stats.peak=Math.max(s.stats.peak,n);
   bump(s,'ambient',dt*(sing*.55+s.shows.length*.5-.32-(s.tension>60?.3:0)));bump(s,'local',dt*(sing*.045+(s.lema==='barrio'?.03:0)));bump(s,'media',dt*((s.radio?.09*sing:0)+(s.live?.05:0)+s.shows.length*.06));
   bump(s,'tension',dt*((s.tension>12?-.17:0)-sit*1.6+(cop?.12:0)+(deviated(s)?.07:0)+(s.guard?-.06:0)));

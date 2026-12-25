@@ -11,6 +11,13 @@ function lista(){
   add('sombra',[1.5,.2,.62,.09],(g,R)=>llena(g,R,[[-.55,0],[-.24,-.055],[.2,-.05],[.78,.015],[.22,.06],[-.3,.055]],'#fff'));
   for(let i=0;i<4;i++){const r=seeded(i*13+4);add('llama'+i,[.7,1.5,.35,1.4],(g,R)=>{const w=.2+r()*.1;cut(g,esc(g,R,[[-w,0],[-w*.8,-.5],[(r()-.5)*.2,-1.3],[w*.7,-.6],[w,0]]),'#ffffff',{shadow:0,amp:2,step:12,seed:i,dots:.18});});}
   for(let i=0;i<3;i++)add('humo'+i,[1.3,1,.65,.5],(g,R)=>cut(g,esc(g,R,poly(9,(k,a)=>{const m=.45+.12*Math.sin(k*2.4+i*2);return [Math.cos(a)*m,Math.sin(a)*m*.72];})),'#ffffff',{shadow:0,amp:3,step:12,seed:i+7,text:.28,dots:.14}),.8);
+  add('halo',[1,1,.5,.5],(g,R)=>{for(let i=0;i<5;i++){g.globalAlpha=.2;g.fillStyle='#fff';g.beginPath();g.arc(0,0,(.48-i*.09)*R,0,7);g.fill();}});
+  add('rayo',[1.3,1.3,.65,.65],(g,R)=>cut(g,esc(g,R,poly(20,(k,a)=>{const m=k%2?.2:k%4?.42:.58;return [Math.cos(a)*m,Math.sin(a)*m];})),'#ffffff',{shadow:0,amp:.8,seed:31}),.8);
+  add('destello',[1.2,.8,.16,.4],(g,R)=>cut(g,esc(g,R,[[-.08,-.06],[.2,-.14],[.16,-.32],[.42,-.16],[.94,0],[.42,.16],[.18,.3],[.2,.12],[-.08,.06]]),'#ffffff',{shadow:0,amp:1,seed:32}));
+  add('chispa',[.24,.08,.12,.04],(g,R)=>llena(g,R,[[-.1,0],[0,-.025],[.1,0],[0,.025]],'#fff'));
+  for(let i=0;i<3;i++)add('trozo'+i,[.3,.26,.15,.13],(g,R)=>cut(g,esc(g,R,[[[-.1,-.06],[.09,-.09],[.05,.08]],[[-.1,-.02],[0,-.1],[.11,.0],[-.02,.09]],[[-.11,-.05],[.1,-.03],[.08,.04],[-.09,.06]]][i]),'#ffffff',{shadow:1,clean:true}));
+  add('pelota',[.16,.16,.08,.08],(g,R)=>{llena(g,R,poly(14,(k,a)=>[Math.cos(a)*.065,Math.sin(a)*.065]),'#1c1a1c');llena(g,R,poly(8,(k,a)=>[-.02+Math.cos(a)*.018,-.022+Math.sin(a)*.018]),'#8a8486');});
+  add('bote',[.34,.2,.17,.1],(g,R)=>{cut(g,rect(-.12*R,-.05*R,.24*R,.1*R),'#8b98a3',{shadow:1,clean:true});cut(g,rect(-.05*R,-.052*R,.09*R,.104*R),'#b7392f',{shadow:0,clean:true});cut(g,rect(.11*R,-.03*R,.03*R,.06*R),'#25201f',{shadow:0,clean:true});});
   add('piedra',[.24,.22,.12,.11],(g,R)=>cut(g,esc(g,R,[[-.07,-.02],[-.02,-.07],[.06,-.05],[.08,.02],[.02,.07],[-.06,.05]]),'#8b8577',{shadow:1,dots:.4,dotScale:.5}));
   add('papel',[.34,.16,.17,.08],(g,R)=>cut(g,esc(g,R,[[-.13,-.05],[.12,-.06],[.13,.04],[-.12,.05]]),CREAM,{shadow:1,text:.5,textScale:.3,amp:.6}));
   for(let i=0;i<2;i++)add('valla'+i,[.9,1.2,.16,1.1],(g,R)=>{for(const x of [-.05,.5])cut(g,rect(x*R,-1.02*R,.06*R,1.02*R),BLUE,{shadow:2,amp:.5});cut(g,rect(-.09*R,-.95*R,.72*R,.2*R,1),i?CREAM:RED,{shadow:2,dots:.1});cut(g,rect(-.09*R,-.62*R,.72*R,.18*R,1),i?RED:CREAM,{shadow:2,dots:.1});});
