@@ -16,6 +16,7 @@ Estás en: [Documentación de Manifiest](../INDICE.md) › [Producción](INDICE.
 
 - [Qué cuenta](#qué-cuenta)
 - [Cómo se graba](#cómo-se-graba)
+- [Añadir una portada](#añadir-una-portada)
 - [Música, voz y sonido](#música-voz-y-sonido)
 - [Rehacerlo](#rehacerlo)
 - [Relacionado](#relacionado)
@@ -47,6 +48,12 @@ Hay tres versiones, y los vídeos de las tres se conservan. La primera, del 23 d
 Para algunos planos se aparta gente, policía o contenedores que tapaban la cámara, y el incendio del banco se provoca. En «Aguantar», la carga no se da por terminada mientras dura el plano. `TOMA.cara` fija la expresión de una persona: sirve para que nadie sonría en un momento triste.
 
 La variable `IDIOMA`, `es` o `en`, elige el idioma del juego, los rótulos, la voz y los cánticos. Hay que dar la misma a todas las órdenes. Las escenas del taller, el baile y la función usan el dibujo de las asambleas, con las personas colocadas para el tráiler y sin el panel de la charla. Los retoques de color, los rótulos y los papeles rasgados son del montaje.
+
+## Añadir una portada
+
+`portada.mjs` pone una imagen fija al principio o al final de un vídeo ya montado, sin volver a generarlo. La imagen se ve entera; si no es apaisada, el fondo se rellena con ella misma desenfocada. Dura tres segundos en silencio si no se indica otra cosa. El vídeo de partida no se toca: hay que dar otro nombre al resultado.
+
+    node trailer/portada.mjs <imagen> principio|final <vídeo> <resultado> [segundos]
 
 ## Música, voz y sonido
 
