@@ -112,6 +112,8 @@ El aviso dice a quién detienen y cuánto queda para rodearle.
 
 ![En horizontal](../../capturas/policia/turno-horizontal.jpg)
 
+![Una diana marca adónde irá la pelota de goma](../../capturas/policia/armas-apunta.jpg)
+
 Cómo se juega está en [Al mando de la policía](../../policia/al-mando.md).
 
 ## Heridos

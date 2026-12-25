@@ -9312,5 +9312,52 @@
   "publicada": [
    "capturas/policia/turno-vuelta.jpg"
   ]
+ },
+ "2026-12-25-0835-armas-de-la-policia/hor-1-ordenes.jpg": {
+  "sha": "8e23ff47b3281b3391b5f191bb5e2123aee69354",
+  "fecha": "2026-12-25T07:37:24.960Z"
+ },
+ "2026-12-25-0835-armas-de-la-policia/hor-2-apunta.jpg": {
+  "sha": "2236cc5617d4ebeffc013a678ef23f85d7131fc8",
+  "fecha": "2026-12-25T07:37:24.960Z"
+ },
+ "2026-12-25-0835-armas-de-la-policia/hor-3-gas.jpg": {
+  "sha": "cfe4d38eaae7336d22a5e3d1924a2fccd160ac77",
+  "fecha": "2026-12-25T07:37:24.961Z"
+ },
+ "2026-12-25-0835-armas-de-la-policia/hor-4-equipo.jpg": {
+  "sha": "6520299bd810b6c5217ddbccc332b907ce98837b",
+  "fecha": "2026-12-25T07:37:24.961Z"
+ },
+ "2026-12-25-0835-armas-de-la-policia/pc-2-apunta.jpg": {
+  "sha": "9b91d6d480bdeef699c865efca80b09ab63afc27",
+  "fecha": "2026-12-25T07:37:24.958Z",
+  "publicada": [
+   "capturas/policia/armas-apunta.jpg"
+  ]
+ },
+ "2026-12-25-0835-armas-de-la-policia/pc-3-gas.jpg": {
+  "sha": "5c35c25017ad74177a3062edabc60fb6f52892db",
+  "fecha": "2026-12-25T07:37:24.959Z"
+ },
+ "2026-12-25-0835-armas-de-la-policia/pc-4-equipo.jpg": {
+  "sha": "6a9224a2145d21cd67f8b0c2edc0ce7bed7839fc",
+  "fecha": "2026-12-25T07:37:24.959Z"
+ },
+ "2026-12-25-0835-armas-de-la-policia/vert-1-ordenes.jpg": {
+  "sha": "bad89b677c3d4dea80085b5d7d51d9efdb6e0ebd",
+  "fecha": "2026-12-25T07:37:24.960Z"
+ },
+ "2026-12-25-0835-armas-de-la-policia/vert-2-apunta.jpg": {
+  "sha": "ceefeb25ee9dcf679f87c3b1d1547c6dee5b5cd1",
+  "fecha": "2026-12-25T07:37:24.960Z"
+ },
+ "2026-12-25-0835-armas-de-la-policia/vert-3-gas.jpg": {
+  "sha": "9babfea47b3998da7917e4d79f0000d677605789",
+  "fecha": "2026-12-25T07:37:24.960Z"
+ },
+ "2026-12-25-0835-armas-de-la-policia/vert-4-equipo.jpg": {
+  "sha": "aa22facd77b88e8cf300a2b504dd5b0b6176d284",
+  "fecha": "2026-12-25T07:37:24.960Z"
  }
 }

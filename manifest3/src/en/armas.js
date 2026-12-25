@@ -1,0 +1,18 @@
+export const EN={
+  'Nadie lo lleva':'Nobody is carrying it',
+  'Está en la reserva. Úsalo de relevo':'In reserve. Use them as relief',
+  'Está cargando':'They are charging',
+  'Se ha gastado la munición':'Out of ammunition',
+  'El equipo de {a} lanza gases.':'{a}’s team fires tear gas.',
+  'El equipo de {a} dispara pelotas de goma.':'{a}’s team fires rubber bullets.',
+  '{a} se lleva las manos a un ojo. Le ha dado una pelota.':'{a} clutches an eye. Hit by a rubber bullet.',
+  'Una pelota le ha dado en la cabeza a {a}.':'A rubber bullet has hit {a} in the head.',
+  'El gas levanta a quien se había sentado.':'The gas gets the sit-in back on its feet.',
+  'A {a} le han quitado la porra.':'{a}’s baton has been taken.',
+  'A {a} le han quitado el escudo.':'{a}’s shield has been taken.',
+  'A {a} le han quitado el casco.':'{a}’s helmet has been taken.',
+  'A {a} le han quitado la pistola de pelotas.':'{a}’s rubber bullet gun has been taken.',
+  'A {a} le han quitado el lanzador de gases.':'{a}’s gas launcher has been taken.',
+  'Un agente':'An officer',
+  '{a} se ha quedado entre la gente. Sácalo de ahí o perderá el equipo.':'{a} is stuck in the crowd. Get them out or they will lose their gear.',
+};

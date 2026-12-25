@@ -72,6 +72,7 @@ Se pulsa un equipo, abajo o en la calle, y se elige una orden.
 | Retirarse | Se aparta y descansa |
 | Pedir relevo | Lo cambia por el equipo de la reserva más descansado |
 | Cargar | La fila cierra, avisa y avanza unos metros. Empuja y hiere |
+| Pelotas de goma y Gases | Solo si el equipo los lleva. Se apunta y se dispara, como explica [Armas y equipo](armas.md) |
 
 Una carga de detrás empuja hacia delante y una de delante, hacia atrás. Nadie rodea a la mani.
 

@@ -10,5 +10,7 @@ export const EN={
   '{firma} lo prueba: la policía cargó primero.':'{firma} proves it: the police charged first.',
   'Los vídeos de los balcones lo prueban: la policía cargó primero.':'The videos from the balconies prove it: the police charged first.',
   '{x} lo grabó: antes de cualquier carga hubo {x2}.':'{x} recorded it: before any charge there was {x2}.',
-  'Una cámara':'A camera'
+  'Una cámara':'A camera',
+  'Lo graban: la policía ha disparado primero. La prensa se pone de vuestro lado.':'It’s on camera: the police fired first. The press takes your side.',
+  'Los vídeos lo prueban: la policía disparó primero.':'The videos prove it: the police fired first.',
 };
