@@ -48,6 +48,7 @@ import {EN as ficha} from './en/ficha.js';
 import {EN as fijadas} from './en/fijadas.js';
 import {EN as filtros} from './en/filtros.js';
 import {EN as formato} from './en/formato.js';
+import {EN as fuerza} from './en/fuerza.js';
 import {EN as gente} from './en/gente.js';
 import {EN as gentio} from './en/gentio.js';
 import {EN as grabaciones} from './en/grabaciones.js';
@@ -143,6 +144,7 @@ export const EN=Object.assign({},
   cosas,
   cruce,
   desalojo,
+  detenidos,
   dialogo,
   documento,
   dron,
@@ -158,6 +160,7 @@ export const EN=Object.assign({},
   fijadas,
   filtros,
   formato,
+  fuerza,
   gente,
   gentio,
   grabaciones,

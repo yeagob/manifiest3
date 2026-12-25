@@ -23,14 +23,9 @@ export const EN={
   '{t}: {n} de 100':'{t}: {n} out of 100',
   'LA PLAZA':'THE SQUARE',
   '¿Dónde pones a tu gente?':'Where do you put your people?',
-  'Eres la capitana Ferrer. Bajan {n} personas hacia la plaza de la Vila y tienes cinco equipos de seis agentes.':'You are Captain Ferrer. {n} people are coming down to Town Hall Square and you have five teams of six officers.',
   'Quién viene':'Who’s coming',
   'Por dónde puede salir la gente':'Where people can get out',
   'A los lados no se pone a nadie: esas calles quedan libres.':'Nobody is posted at the sides: those streets stay clear.',
-  'Quitar un furgón: {sitio}':'Remove a van: {sitio}',
-  'furgón':'van',
-  'furgones':'vans',
-  'Poner un furgón: {sitio}':'Add a van: {sitio}',
   'Ahora pulsa el sitio adonde va el equipo de {a}.':'Now press where {a}’s team should go.',
   'Pulsa un equipo y después el sitio adonde va. Junto a un furgón se descansa antes, pero verlo cerca pone nerviosa a la gente.':'Press a team, then the place it should go. They rest sooner next to a van, but seeing one close by makes people nervous.',
   'Empezar el turno':'Start the shift',
@@ -97,5 +92,7 @@ export const EN={
   'Llevárselos':'Take them away',
   'El furgón se va a comisaría y tarda en volver.':'The van goes to the station and takes a while to come back.',
   'Pedir un furgón':'Call a van',
-  'Caben {n} personas.':'It holds {n} people.'
+  'Caben {n} personas.':'It holds {n} people.',
+  'Eres la capitana Ferrer. Bajan {n} personas hacia la plaza de la Vila y tienes {a} agentes en {g} equipos.':'You are Captain Ferrer. {n} people are coming down to Town Hall Square and you have {a} officers in {g} teams.',
+  'Sin vehículos':'No vehicles'
 };

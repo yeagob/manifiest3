@@ -3,8 +3,10 @@ import assert from 'node:assert/strict';
 import {newGame,step,save,load} from '../src/sim.js';
 import {ordenar} from '../src/ordenes.js';
 import {LEVELS} from '../src/levels.js';
-import {PLAN,PUEDE,equipo,parte,deEquipo} from '../src/mando.js';
+import {planPara} from '../src/fuerza.js';
+import {PUEDE,equipo,parte,deEquipo} from '../src/mando.js';
 import {detenidos,cuentaDe,detenible,noLugar,noFurgon,noSubir,noLlevar,guardias,PLAZAS,VISTO} from '../src/detenidos.js';
+const PLAN=planPara(100);
 const turno=(seed=7)=>{const s=newGame('turno',null,seed);ordenar(s,'desplegar',PLAN);return s;};
 const corre=(s,t,hasta=()=>false,cada=()=>{})=>{for(let i=0;i<t*30&&!s.ended&&!hasta(s);i++){step(s,{x:0,y:0,run:false});cada(s);}return s;};
 const cola=s=>Math.min(...s.blocks.filter(b=>b.on).map(b=>b.x-b.len)),gente=s=>s.blocks.reduce((n,b)=>n+(b.on?b.n:0),0);
@@ -39,10 +41,10 @@ test('alguien vigila a los detenidos y el resto vuelve a su equipo',()=>{
 test('primero se agrupan, después suben de uno en uno y el furgón se los lleva',()=>{
   const s=conPresos(2);assert.ok(noSubir(s));assert.ok(noLlevar(s));assert.ok(ordenar(s,'custodiar','furgon'));assert.ok(noFurgon(s));
   corre(s,60,s=>!noSubir(s));assert.ok(noLlevar(s));assert.ok(ordenar(s,'custodiar','subir'));const visto=new Set();
-  corre(s,40,s=>cuentaDe(s).furgon===2,s=>visto.add(cuentaDe(s).furgon));assert.ok(visto.has(1));assert.equal(cuentaDe(s).furgon,2);
+  corre(s,40,s=>cuentaDe(s).furgon===2&&!detenidos(s).sube,s=>visto.add(cuentaDe(s).furgon));assert.ok(visto.has(1));assert.equal(cuentaDe(s).furgon,2);
   assert.ok(ordenar(s,'custodiar','llevar'));corre(s,60,s=>cuentaDe(s).llevados===2);assert.equal(cuentaDe(s).llevados,2);assert.equal(cuentaDe(s).total,0);
   assert.ok(detenidos(s).llevados.every(id=>s.out[id]==='arrested'&&!s.people.some(p=>p.id===id)));
-  corre(s,90,()=>s.vans.every(v=>!v.viaje));assert.ok(s.ended||s.vans.every(v=>!v.viaje));
+  assert.ok(noFurgon(s));corre(s,120,s=>!noFurgon(s));assert.equal(noFurgon(s),'');
 });
 test('en un furgón no suben más de los que caben',()=>{
   const s=conPresos(2);s.tension=20;for(const p of cerca(s,PLAZAS)){p.held={by:'',t:7,preso:true};s.blocks.find(b=>b.id===p.b).n--;detenidos(s).presos.push({id:p.id,fase:'lugar',t:0,equipo:'vidal',agentes:[]});}

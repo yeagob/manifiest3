@@ -2,16 +2,17 @@ import {tr} from './idioma.js';
 import {LEVELS} from './levels.js';
 import {rnd,clamp,gap,get,block,column,total,able,say,pick,bump,suena,LEN} from './nucleo.js';
 import {walkTo,pace} from './policia.js';
+import {enviar,trayecto,libreVehiculo,VEHICULOS} from './fuerza.js';
 import {soltar} from './inventario.js';
 import {VOZ} from './voces.js';
-export const PLAZAS=8;
+export const PLAZAS=VEHICULOS.celular.plazas;
 export const VISTO=40;
 export const ALCANCE=18;
 export const POR_GUARDIA=3;
 export const VUELVE=45;
-const PAREJAS=2,RINDE=14,DEJAN=26,ANDA=1.9,CONDUCE=6,RODEA=18,SUBE=1.8,APRIETAN=5,ESCAPA=6,OLVIDO=10,FILAS=3,LIBRE=5,ENTRADA=2.5;
+const PAREJAS=2,RINDE=14,DEJAN=26,ANDA=1.9,SUBE=1.8,APRIETAN=5,ESCAPA=6,OLVIDO=10,FILAS=3,LIBRE=5,ENTRADA=2.5;
 export const ATRAS=-30;
-export const nuevosDetenidos=()=>({lugar:null,presos:[],furgon:null,sube:false,turno:0,llevados:[],escapados:0,aviso:0});
+export const nuevosDetenidos=()=>({lugar:null,presos:[],furgon:null,llega:false,sale:false,sube:false,turno:0,casa:null,vuelven:[],llevados:[],escapados:0,aviso:0});
 export const detenidos=s=>s.mando.detenidos??=nuevosDetenidos();
 export const cuentaDe=s=>{
   const l=detenidos(s).presos,n=k=>l.filter(q=>k.includes(q.fase)).length;
@@ -66,20 +67,21 @@ export function ponerLugar(s,x,y,avisa){
   if(!Number.isFinite(x+y)||noLugar(s,x))return false;const d=detenidos(s),habia=!!d.lugar;d.lugar={x,y:y<3?.55:3.9};
   avisa(s,habia?tr('Los detenidos cambian de lugar.'):tr('Ya hay un lugar para los detenidos.'),'bien');suena(s,'filas',x);return true;
 }
-const lado=(s,x)=>vacia(s)?0:x<cola(s)?-1:1;
+const vacio=(s,v)=>v.tipo==='celular'&&libreVehiculo(s,v);
 export function noFurgon(s){
   const d=detenidos(s);if(!d.lugar)return tr('Primero elige el lugar de detenidos');if(d.furgon)return tr('Ya hay un furgón');
-  return s.vans.some(v=>!v.viaje)?'':tr('No queda ningún furgón libre');
+  return s.vans.some(v=>vacio(s,v))?'':tr('No queda ningún furgón libre');
 }
 const aparca=l=>l.x-3;
 export function pedirFurgon(s,avisa){
-  if(noFurgon(s))return false;const d=detenidos(s),x=aparca(d.lugar),aqui=lado(s,d.lugar.x),l=s.vans.filter(v=>!v.viaje).sort((a,b)=>(aqui&&lado(s,a.x)!==aqui)-(aqui&&lado(s,b.x)!==aqui)||Math.abs(a.x-x)-Math.abs(b.x-x)),v=l[0],rodea=aqui&&lado(s,v.x)!==aqui;
-  v.viaje={k:rodea?'rodea':'viene',t:0,casa:[v.x,v.y]};d.furgon=v.id;d.sube=false;
-  avisa(s,rodea?tr('El furgón da la vuelta por otras calles. Tardará un poco.'):tr('Viene un furgón a por los detenidos.'),'');return true;
+  if(noFurgon(s))return false;const d=detenidos(s),x=aparca(d.lugar),v=s.vans.filter(v=>vacio(s,v)).map(v=>[trayecto(s,v.x,x,1).metros,v]).sort((a,b)=>a[0]-b[0])[0][1];
+  if(!enviar(s,v.id,x))return false;d.casa=[v.x,v.y];v.grupo='detenidos';d.furgon=v.id;d.llega=false;d.sube=false;
+  avisa(s,v.viaje.rodea?tr('El furgón da la vuelta por otras calles. Tardará un poco.'):tr('Viene un furgón a por los detenidos.'),'');return true;
 }
 const furgon=s=>{const d=detenidos(s);return d.furgon&&s.vans.find(v=>v.id===d.furgon);};
 export const enFurgon=s=>detenidos(s).presos.filter(q=>q.fase==='furgon').length;
-const falta=s=>{const k=furgon(s)?.viaje.k;return k==='espera'?'':k==='sale'?tr('El furgón ya se va'):tr('El furgón aún no ha llegado');};
+const espera=s=>{const d=detenidos(s);return !!furgon(s)&&d.llega&&!d.sale;};
+const falta=s=>espera(s)?'':detenidos(s).sale?tr('El furgón ya se va'):tr('El furgón aún no ha llegado');
 export function noSubir(s){
   if(falta(s))return falta(s);if(detenidos(s).sube)return tr('Ya están subiendo');
   if(enFurgon(s)>=PLAZAS)return tr('El furgón está lleno');return cuentaDe(s).lugar?'':tr('No hay nadie en el lugar de detenidos');
@@ -87,7 +89,7 @@ export function noSubir(s){
 export function subir(s,avisa){if(noSubir(s))return false;detenidos(s).sube=true;avisa(s,tr('Los detenidos suben al furgón, de uno en uno.'),'');return true;}
 export function noLlevar(s){return falta(s)||(detenidos(s).sube||detenidos(s).presos.some(q=>q.fase==='sube')?tr('Aún están subiendo'):enFurgon(s)?'':tr('El furgón está vacío'));}
 export function llevar(s,avisa){
-  if(noLlevar(s))return false;const d=detenidos(s),v=furgon(s),n=enFurgon(s);d.sube=false;v.viaje.k='sale';v.viaje.t=0;v.abierto=false;
+  if(noLlevar(s))return false;const d=detenidos(s),v=furgon(s),n=enFurgon(s);d.sube=false;const {viaje,luces,...van}=v;if(!enviar(s,v.id,null))return false;v.abierto=false;d.sale={van:{...van,abierto:false,grupo:null,y:d.casa[1]},casa:d.casa};
   avisa(s,n===1?tr('El furgón se lleva a una persona a comisaría.'):tr('El furgón se lleva a {n} personas a comisaría.',{n}),'bien');suena(s,'filas',v.x);return true;
 }
 const guardiasPara=n=>Math.ceil(n/POR_GUARDIA);
@@ -119,28 +121,22 @@ function presoStep(s,q,dt,avisa){
   if(q.fase==='sujeta'){if(d.lugar&&q.t>1.5){q.fase='camino';q.t=0;}return;}
   const i=d.presos.filter(w=>w.fase!=='busca'&&w.fase!=='furgon'&&w.fase!=='sujeta').indexOf(q);
   if(q.fase==='sube'){
-    const v=furgon(s);if(!v||v.viaje.k!=='espera'){q.fase='lugar';return;}
+    const v=furgon(s);if(!espera(s)){q.fase='lugar';return;}
     p.held.sentada=false;if(walkTo(p,v.x+ENTRADA,v.y+.05,ANDA,dt)){q.fase='furgon';q.t=0;s.out[p.id]='arrested';p.role='arrested';suena(s,'filas',v.x);}return;
   }
   const [x,y]=hueco(d.lugar,i),lejos=Math.abs(x-p.x)>2.5,ya=walkTo(p,x,lejos?d.lugar.y<3?.4:5.7:y,ANDA,dt);
   p.held.sentada=ya&&!lejos;if(q.fase==='camino'&&ya&&!lejos){q.fase='lugar';q.t=0;suelta(s,q);p.dir=-1;}
 }
 function furgonStep(s,dt,avisa){
-  const d=detenidos(s);
-  for(const v of s.vans){
-    const j=v.viaje;if(!j)continue;j.t+=dt;const ir=(x,y,k=1)=>{if(Math.abs(x-v.x)>.1)v.dir=x>v.x?1:-1;v.x+=clamp(x-v.x,-CONDUCE*k*dt,CONDUCE*k*dt);v.y+=clamp(y-v.y,-1.2*dt,1.2*dt);return Math.abs(x-v.x)<.1;};
-    if(j.k==='rodea'){if(j.t<3)ir(lado(s,v.x)<0?v.x-9:v.x+9,v.y);else if(j.t<RODEA)v.x=-999;else {v.x=lado(s,d.lugar.x)<0?ATRAS-16:LEN(s)+14;v.y=d.lugar.y+.9;j.k='viene';}}
-    else if(j.k==='viene'){if(ir(aparca(d.lugar),d.lugar.y+.9)){j.k='espera';j.t=0;v.dir=-1;v.abierto=true;avisa(s,tr('El furgón está junto a los detenidos.'),'bien');}}
-    else if(j.k==='espera'){
-      const q=d.presos.filter(q=>q.fase==='lugar');d.turno=Math.max(0,d.turno-dt);
-      if(d.sube&&(enFurgon(s)+d.presos.filter(q=>q.fase==='sube').length>=PLAZAS||!q.length)){if(!d.presos.some(q=>q.fase==='sube')){d.sube=false;avisa(s,enFurgon(s)>=PLAZAS?tr('El furgón está lleno. Ya puede irse.'):tr('Han subido todos. El furgón ya puede irse.'),'bien');}}
-      else if(d.sube&&!d.turno){q[0].fase='sube';d.turno=SUBE;}
-    } else if(j.k==='sale'){
-      const x=lado(s,v.x)>0||!lado(s,v.x)&&v.x>LEN(s)/2?LEN(s)+16:ATRAS-18;
-      if(ir(x,v.y,1.3)){for(const q of d.presos.filter(q=>q.fase==='furgon'))d.llevados.push(q.id);d.presos=d.presos.filter(q=>q.fase!=='furgon');d.furgon=null;j.k='fuera';j.t=0;v.x=-999;}
-    } else if(j.k==='fuera'&&j.t>VUELVE){v.x=v.off!==undefined?ATRAS-16:LEN(s)+14;v.y=j.casa[1];j.k='vuelve';}
-    else if(j.k==='vuelve'&&(v.off!==undefined||ir(j.casa[0],j.casa[1])))delete v.viaje;
-  }
+  const d=detenidos(s),v=furgon(s);
+  for(const q of d.vuelven)if((q.t-=dt)<=0){const x=q.casa[0]>cabeza(s)?LEN(s)+40:cola(s)-70;s.vans.push({...q.van,x,viaje:null});enviar(s,q.van.id,q.casa[0]);}
+  d.vuelven=d.vuelven.filter(q=>q.t>0);if(!d.furgon)return;
+  if(!v){if(d.sale){for(const q of d.presos.filter(q=>q.fase==='furgon'))d.llevados.push(q.id);d.presos=d.presos.filter(q=>q.fase!=='furgon');d.vuelven.push({t:VUELVE,...d.sale});}d.furgon=null;d.llega=d.sale=d.sube=false;return;}
+  if(d.sale)return;
+  if(!d.llega){v.y+=clamp(d.lugar.y+.9-v.y,-1.2*dt,1.2*dt);if(!v.viaje){d.llega=true;v.y=d.lugar.y+.9;v.dir=-1;v.abierto=true;avisa(s,tr('El furgón está junto a los detenidos.'),'bien');}return;}
+  const q=d.presos.filter(q=>q.fase==='lugar'),subiendo=d.presos.filter(q=>q.fase==='sube').length;d.turno=Math.max(0,d.turno-dt);if(!d.sube)return;
+  if(enFurgon(s)+subiendo>=PLAZAS||!q.length){if(!subiendo){d.sube=false;avisa(s,enFurgon(s)>=PLAZAS?tr('El furgón está lleno. Ya puede irse.'):tr('Han subido todos. El furgón ya puede irse.'),'bien');}}
+  else if(!d.turno){q[0].fase='sube';d.turno=SUBE;}
 }
 export function agenteStep(s,c,dt){
   const t=c.tarea,d=detenidos(s);if(!t)return false;if(!sirve(c)){c.tarea=null;return false;}

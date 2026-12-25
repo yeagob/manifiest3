@@ -113,5 +113,6 @@ export const EN={
   'persona detenida':'person arrested',
   'personas detenidas':'people arrested',
   'Hay una persona detenida.':'One person was arrested.',
-  'Hay {n} personas detenidas.':'{n} people were arrested.'
+  'Hay {n} personas detenidas.':'{n} people were arrested.',
+  'Equipo de {a}':'{a}’s team'
 };

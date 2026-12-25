@@ -1,12 +1,13 @@
 import {tr} from './idioma.js';
 import {LEVELS} from './levels.js';
-import {AGENTES,EQUIPOS,TEMPLES} from './agentes.js';
+import {AGENTES,LIDERES,TEMPLES} from './agentes.js';
 import {block,column,total,clamp} from './nucleo.js';
 import {boton,esc} from './ficha.js';
 import {retrato} from './figura.js';
 import {planoSvg} from './plano.js';
 import {RUTAS} from './rutas.js';
-import {LUGARES,NOMBRE_LUGAR,FURGONES,PLAZO,AVISAN,PUEDE,saneaPlan,medidas,equipo,deEquipo,nombreDe,cortoDe,enumera,opcionesCharla,puedeHablar,parte} from './mando.js';
+import {LUGARES,UNIDADES,VEHICULOS,saneaPlan} from './fuerza.js';
+import {NOMBRE_LUGAR,PLAZO,AVISAN,PUEDE,medidas,equipo,deEquipo,nombreDe,cortoDe,enumera,opcionesCharla,puedeHablar,parte} from './mando.js';
 import {cuentaDe,detenidos,noLugar,noFurgon,noSubir,noLlevar,PLAZAS,ATRAS} from './detenidos.js';
 const ORDENES=tr([['acompanar','Acompañar'],['linea','Formar línea'],['retirar','Retirarse'],['relevar','Pedir relevo'],['detener','Detener'],['cargar','Cargar']]);
 const HACE=tr({acompanar:'Acompaña',linea:'En línea',retirar:'Se aparta',cargar:'Carga'});
@@ -15,25 +16,22 @@ const BARRAS=tr([['animo','Ánimo','a'],['miedo','Miedo','d'],['cansancio','Cans
 const VIENEN={cabeza:tr('en la pancarta de cabeza'),sindicato:tr('del sindicato, con su camión'),vecindario:tr('del vecindario'),batucada:tr('de la batucada'),instituto:tr('del instituto')};
 const FONDO=['#a9b3b8','#c9b98d','#b3a88f'],caras=new Map();
 const cara=id=>{if(!caras.has(id))caras.set(id,retrato(id,120,136,'policia',{fondo:FONDO[+id.slice(1)%3],descubierta:true}).toDataURL('image/png'));return caras.get(id);};
+const liderDe=id=>'m'+Object.keys(LIDERES).indexOf(id)*6;
 const barras=(m,textos=true)=>'<div class="tu-barras">'+BARRAS.map(([k,t,c])=>'<span title="'+t+'">'+(textos?'<em>'+t+'</em>':'')+'<i class="meter '+c+'" role="img" aria-label="'+tr('{t}: {n} de 100',{t,n:Math.round(m[k])})+'"><i style="width:'+Math.round(m[k])+'%"></i></i></span>').join('')+'</div>';
 const reloj=t=>{const n=Math.max(0,Math.ceil(t));return Math.floor(n/60)+':'+String(n%60).padStart(2,'0');};
 export function despliegueHtml(s,plan,elegido){
-  const L=LEVELS[s.level],m=s.mando,X=x=>4+x/L.length*92,zona={detras:X(24),delante:X(L.cordon),reserva:X(L.cordon+24)},en=l=>EQUIPOS.filter(e=>plan[e.id]===l);
+  const L=LEVELS[s.level],m=s.mando,X=x=>4+x/L.length*92,zona={detras:X(24),delante:X(L.cordon),reserva:X(L.cordon+24)},en=l=>plan.grupos.filter(g=>g.lugar===l),coches=l=>Object.entries(en(l).reduce((n,g)=>{for(const [k,q] of Object.entries(g.vehiculos))n[k]=(n[k]||0)+q;return n;},{})).map(([k,n])=>n+' '+VEHICULOS[k][n===1?'name':'varios'].toLowerCase());
   const mapa=planoSvg(RUTAS[s.level],{ciudad:L.ciudad||'valencia',eleccion:s.route,x:L.start,W:560,H:210,letras:true,fin:{x:L.plaza.x,to:L.plaza.to,rotulo:tr('LA PLAZA')}});
-  return '<h2>'+tr('¿Dónde pones a tu gente?')+'</h2><p>'+tr('Eres la capitana Ferrer. Bajan {n} personas hacia la plaza de la Vila y tienes cinco equipos de seis agentes.',{n:total(s)})+'</p>'+
+  return '<h2>'+tr('¿Dónde pones a tu gente?')+'</h2><p>'+tr('Eres la capitana Ferrer. Bajan {n} personas hacia la plaza de la Vila y tienes {a} agentes en {g} equipos.',{n:total(s),a:plan.grupos.reduce((n,g)=>n+g.n,0),g:plan.grupos.length})+'</p>'+
     '<div class="tu-plan"><div class="tu-plano">'+mapa+'</div><div class="tu-saber"><h3>'+tr('Quién viene')+'</h3><p>'+column(s).map(b=>'<span><b>'+b.n+'</b> '+esc(VIENEN[b.kind]||b.kind)+'</span>').join('')+'</p><h3>'+tr('Por dónde puede salir la gente')+'</h3><p>'+esc(enumera(m.salidas.map(q=>q.name)))+'. '+tr('A los lados no se pone a nadie: esas calles quedan libres.')+'</p></div></div>'+
-    '<div class="tu-zonas">'+LUGARES.map(l=>'<div class="tu-zona"><button data-a="turno:zona:'+l+'"'+(elegido?' class="espera"':'')+'><b>'+NOMBRE_LUGAR[l]+'</b><small>'+EXPLICA[l]+'</small></button><div class="tu-fichas">'+en(l).map(e=>'<button data-a="turno:ficha:'+e.id+'" class="'+(elegido===e.id?'on':'')+'" aria-pressed="'+(elegido===e.id)+'"><img src="'+cara('m'+EQUIPOS.indexOf(e)*6)+'" alt=""><span>'+e.corto+'</span></button>').join('')+'</div><div class="tu-furgon"><button data-a="turno:furgon:'+l+':-1" aria-label="'+tr('Quitar un furgón: {sitio}',{sitio:NOMBRE_LUGAR[l]})+'"'+(plan.furgones[l]?'':' disabled')+'>−</button><span><b>'+plan.furgones[l]+'</b> '+(plan.furgones[l]===1?tr('furgón'):tr('furgones'))+'</span><button data-a="turno:furgon:'+l+':1" aria-label="'+tr('Poner un furgón: {sitio}',{sitio:NOMBRE_LUGAR[l]})+'"'+(l==='reserva'&&plan.furgones[l]===FURGONES||l!=='reserva'&&!plan.furgones.reserva&&!plan.furgones[l==='detras'?'delante':'detras']?' disabled':'')+'>+</button></div></div>').join('')+'</div>'+
+    '<div class="tu-zonas">'+LUGARES.map(l=>'<div class="tu-zona"><button data-a="turno:zona:'+l+'"'+(elegido?' class="espera"':'')+'><b>'+NOMBRE_LUGAR[l]+'</b><small>'+EXPLICA[l]+'</small></button><div class="tu-fichas">'+en(l).map(e=>'<button data-a="turno:ficha:'+e.id+'" class="'+(elegido===e.id?'on':'')+'" aria-pressed="'+(elegido===e.id)+'"><img src="'+cara(liderDe(e.id))+'" alt=""><span>'+LIDERES[e.id]+' · '+e.n+'</span><small>'+UNIDADES[e.unidad].name+'</small></button>').join('')+'</div><div class="tu-furgon">'+(coches(l).join(', ')||tr('Sin vehículos'))+'</div></div>').join('')+'</div>'+
     '<p class="tu-pista">'+(elegido?tr('Ahora pulsa el sitio adonde va el equipo de {a}.',{a:cortoDe(elegido)}):tr('Pulsa un equipo y después el sitio adonde va. Junto a un furgón se descansa antes, pero verlo cerca pone nerviosa a la gente.'))+'</p>'+
     '<div class="choices row pie">'+boton('turno:empieza',tr('Empezar el turno'))+boton('menu',tr('Volver a la portada'),'','alt')+'</div>';
-}
-export function ponFurgon(plan,l,d){
-  const f={...plan.furgones};if(d<0&&f[l]>0){f[l]--;f[l==='reserva'?'detras':'reserva']++;}
-  else if(d>0){const de=['reserva','delante','detras'].find(q=>q!==l&&f[q]>0);if(de){f[de]--;f[l]++;}}return {...plan,furgones:f};
 }
 export function parteHtml(s){
   const p=parte(s);
   return '<h2>'+tr('La vuelta al cuartel')+'</h2><p class="quote">'+esc(p.orden)+'</p><div class="tally">'+p.cifras.map(([n,t])=>'<span><b>'+n+'</b>'+t+'</span>').join('')+'</div>'+
-    EQUIPOS.map(e=>'<h3>'+e.name+'</h3><div class="tu-vuelta">'+p.gente.filter(g=>g.equipo===e.id).map(g=>'<div class="'+(g.mal?'mal':'')+'"><img src="'+cara(g.id)+'" alt=""><span><b>'+esc(g.name)+'</b>'+esc(g.texto)+'</span></div>').join('')+'</div>').join('')+
+    s.mando.equipos.map(e=>'<h3>'+nombreDe(e.id)+'</h3><div class="tu-vuelta">'+p.gente.filter(g=>g.equipo===e.id).map(g=>'<div class="'+(g.mal?'mal':'')+'"><img src="'+cara(g.id)+'" alt=""><span><b>'+esc(g.name)+'</b>'+esc(g.texto)+'</span></div>').join('')+'</div>').join('')+
     '<div class="choices row pie">'+boton('restart',tr('Repetir el turno'))+boton('menu',tr('Portada'),'','alt')+'</div>';
 }
 function agentesHtml(s,id){
@@ -62,7 +60,7 @@ export function crearTurno({scene,estado,hacer,v,P,sonar=()=>{},empezar}){
     const a=m.aviso[0];if(a&&a.n!==visto){visto=a.n;aviso={...a,q:5};sonar(a.kind==='mal'?'bad':a.kind==='bien'?'join':'goal');}
     poner('#tu-aviso',aviso?'<p class="'+aviso.kind+'">'+esc(aviso.text)+'</p>':'');
     poner('#tu-pausa',quieta?tr('Seguir'):tr('Parar'));poner('#tu-veloz','×'+rapido);$('#tu-pausa').classList.toggle('on',quieta);
-    poner('#tu-equipos',m.equipos.map(q=>{const w=medidas(s,q.id),bajas=6-w.n;return '<button data-a="turno:equipo:'+q.id+'" class="papel '+(sel===q.id?'on':'')+(w.n&&(w.miedo>60||w.rabia>60||w.cansancio>80)?' alerta':'')+'" aria-pressed="'+(sel===q.id)+'"><span class="tu-nombre"><b>'+cortoDe(q.id)+'</b><small>'+(q.sitio?tr('Empuja'):NOMBRE_LUGAR[q.lugar])+(q.lugar==='reserva'?'':' · '+HACE[q.orden])+'</small></span>'+(bajas?'<i class="tu-bajas" aria-label="'+tr('{n} menos',{n:bajas})+'">−'+bajas+'</i>':'')+barras(w)+'</button>';}).join(''));
+    poner('#tu-equipos',m.equipos.map(q=>{const w=medidas(s,q.id),bajas=q.n-w.n;return '<button data-a="turno:equipo:'+q.id+'" class="papel '+(sel===q.id?'on':'')+(w.n&&(w.miedo>60||w.rabia>60||w.cansancio>80)?' alerta':'')+'" aria-pressed="'+(sel===q.id)+'"><span class="tu-nombre"><b>'+cortoDe(q.id)+'</b><small>'+(q.sitio?tr('Empuja'):NOMBRE_LUGAR[q.lugar])+(q.lugar==='reserva'?'':' · '+HACE[q.orden])+'</small></span>'+(bajas?'<i class="tu-bajas" aria-label="'+tr('{n} menos',{n:bajas})+'">−'+bajas+'</i>':'')+barras(w)+'</button>';}).join(''));
     const q=sel&&equipo(s,sel);if(!q)sel='';
     const no=puedeHablar(s),D=cuentaDe(s);
     poner('#tu-ordenes',poniendo?'<p>'+tr('Toca la calle donde quieras agrupar a los detenidos, lejos de la mani')+'</p><button data-a="turno:panel:detenidos" class="alt">'+tr('Cancelar')+'</button>':(panel==='detenidos'?'':q?ORDENES.map(([k,t])=>{const mal=PUEDE[k](s,q),ya=q.orden===k&&q.lugar!=='reserva';return '<button data-a="turno:orden:'+k+'" class="'+(ya?'on ':'')+(k==='cargar'?'fuerte':'')+'"'+(mal||ya||m.disuelve&&q.sitio?' disabled':'')+' title="'+esc(mal)+'">'+t+'</button>';}).join('')+'<button data-a="turno:agentes" class="alt">'+tr('Ver agentes')+'</button>':'<p>'+(quieta?tr('En pausa. Puedes dar órdenes.'):tr('Elige un equipo para darle una orden'))+'</p>')+
@@ -96,11 +94,10 @@ export function crearTurno({scene,estado,hacer,v,P,sonar=()=>{},empezar}){
   const refresca=()=>{const y=document.querySelector('#modal').scrollTop;abrePlan();document.querySelector('#modal').scrollTop=y;};
   function mirar(id){const s=estado(),q=equipo(s,id);if(q)v.mira=q.sitio?q.sitio.x:q.x+(q.lugar==='detras'?5:-5);}
   function menu(a){
-    const s=estado(),[k,q,n]=a.split(':');
+    const s=estado(),[k,q]=a.split(':');
     switch(k){
       case 'ficha':elegido=elegido===q?'':q;refresca();break;
-      case 'zona':if(elegido){plan={...plan,[elegido]:q};elegido='';sonar('paper');}refresca();break;
-      case 'furgon':plan=ponFurgon(plan,q,+n);refresca();break;
+      case 'zona':if(elegido){plan={grupos:plan.grupos.map(g=>g.id===elegido?{...g,lugar:q}:g)};elegido='';sonar('paper');}refresca();break;
       case 'empieza':hacer('desplegar',plan);P.cerrar();sel='';v.mira=block(s,'cabeza').x-4;sonar('shield');break;
       case 'equipo':panel='';poniendo=false;if(sel===q)mirar(q);else {sel=q;mirar(q);}break;
       case 'orden':if(sel&&hacer('mandar',sel,q)){sonar('talk');if(q==='relevar')sel='';}break;
@@ -132,11 +129,11 @@ export function crearTurno({scene,estado,hacer,v,P,sonar=()=>{},empezar}){
   const teclas=new Set();
   addEventListener('keyup',q=>teclas.delete(q.code));
   addEventListener('keydown',q=>{
-    if(!vivo||P.modal||q.target.closest?.('input'))return;const n=/^Digit([1-5])$/.exec(q.code);if(n){menu('equipo:'+EQUIPOS[n[1]-1].id);return;}
+    if(!vivo||P.modal||q.target.closest?.('input'))return;const n=/^Digit([1-5])$/.exec(q.code);if(n){const q=estado().mando.equipos[n[1]-1];if(q)menu('equipo:'+q.id);return;}
     if(q.code==='KeyP'||q.code==='Space'){q.preventDefault();menu('pausa');}else if(q.code==='Escape'){if(panel||sel||poniendo){panel='';sel='';poniendo=false;pinta();}else P.accion('pausa');}else teclas.add(q.code);
   });
   return {menu,activo,
-    abre(guardado=null){const s=estado();vivo=true;sel=panel=elegido='';salidas=new Set();quieta=poniendo=false;rapido=1;visto=s.mando.aviso[0]?.n||0;aviso=null;plan=saneaPlan(guardado||s.mando.plan);v.yo='nadie';v.limpio=false;v.zoom=innerWidth<innerHeight?.7:.85;v.mira=block(s,'cabeza').x-4;for(const k in ultimo)delete ultimo[k];e.hidden=false;document.body.classList.add('de-turno');scene.ir?.(v.mira);if(s.mando.listo)P.cerrar();else abrePlan();pinta();},
+    abre(guardado=null){const s=estado();vivo=true;sel=panel=elegido='';salidas=new Set();quieta=poniendo=false;rapido=1;visto=s.mando.aviso[0]?.n||0;aviso=null;plan=saneaPlan(guardado||s.mando.plan,s.mando.gente);v.yo='nadie';v.limpio=false;v.zoom=innerWidth<innerHeight?.7:.85;v.mira=block(s,'cabeza').x-4;for(const k in ultimo)delete ultimo[k];e.hidden=false;document.body.classList.add('de-turno');scene.ir?.(v.mira);if(s.mando.listo)P.cerrar();else abrePlan();pinta();},
     cierra(){if(!vivo)return;vivo=false;e.hidden=true;v.yo='';v.equipo='';document.body.classList.remove('de-turno');},
     fotograma(dt){
       if(!vivo)return;v.equipo=sel;e.classList.toggle('tapado',!!P.modal);const l=(teclas.has('KeyD')||teclas.has('ArrowRight')?1:0)-(teclas.has('KeyA')||teclas.has('ArrowLeft')?1:0);if(l&&!P.modal)mover((v.mira??0)+l*22*dt);if(P.modal)teclas.clear();
