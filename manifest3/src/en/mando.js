@@ -109,5 +109,6 @@ export const EN={
   'En el hospital hay {n} agentes.':'{n} officers are in hospital.',
   'agentes en el hospital':'officers in hospital',
   'carga':'charge',
-  'cargas':'charges'
+  'cargas':'charges',
+  'Equipo de {a}':'{a}’s team'
 };
