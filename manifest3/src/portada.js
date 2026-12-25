@@ -3,7 +3,7 @@ import {LEVELS} from './levels.js';
 import {asunto,fotoDePortada,firma} from './prensa.js';
 import {cronica as delDesalojo} from './desalojo.js';
 import {cronicaMando} from './mando.js';
-import {lineasDeHeridos} from './heridas.js';
+import {lineasDeHeridos,heridos} from './heridas.js';
 import {pieDeFoto} from './movil.js';
 import {entradilla} from './relato.js';
 import {botonCompartir} from './compartir.js';
@@ -45,8 +45,8 @@ export function redaccion(s,img){
 function pieDePortada(f){const l=f.nombres.filter(i=>i!==f.by);return pieDeFoto(f)+(l.length?' '+tr('En la imagen, {quienes}.',{quienes:lista(l)}):'');}
 export function datosDePortada(s,img){const f=fotoDePortada(s);return {mision:LEVELS[s.level].name,titular:titular(s),entradilla:entradilla(s),foto:f?img(s,f.n):'',pie:f?pieDePortada(f):'',cuerpo:cuerpo(s)};}
 export function hoja(s,src=''){
-  const e=s.ended,t=s.stats,f=fotoDePortada(s),pie=f?pieDePortada(f):'';
-  return '<div class="pr-diario"><div class="pr-cabecera">'+tr('La Voz del Barrio')+'</div><div class="pr-fecha"><span>San Telmo</span><span>'+esc(LEVELS[s.level].name)+'</span><span>'+tr('Edición de mañana')+'</span></div><h2>'+esc(titular(s))+'</h2>'+(entradilla(s)?'<p class="pr-entradilla">'+esc(entradilla(s))+'</p>':'')+(src?'<figure><img src="'+src+'" alt="'+esc(f.cap)+'"><figcaption>'+esc(pie)+'</figcaption></figure>':'')+'<div class="pr-columnas">'+cuerpo(s).map(q=>'<p>'+esc(q)+'</p>').join('')+'</div><div class="pr-cifras">'+[...(conCronica(s)?cronica(s).cifras:[[e.standing,tr('en pie al final')]]),...(s.mando?[]:[[t.joined,tr('se sumaron')],[t.faced.length,tr('miedos afrontados')],[t.left.length,tr('se fueron')]]),[t.hurt.length,t.hurt.length===1?tr('persona herida'):tr('personas heridas')],[t.arrested.length,tr('detenciones')],...(s.mando?[]:[[e.score,tr('puntos')]])].map(([n,q])=>'<span><b>'+n+'</b>'+q+'</span>').join('')+'</div></div>';
+  const e=s.ended,t=s.stats,q=heridos(s),caen=q.mani.length+q.calle.length,f=fotoDePortada(s),pie=f?pieDePortada(f):'';
+  return '<div class="pr-diario"><div class="pr-cabecera">'+tr('La Voz del Barrio')+'</div><div class="pr-fecha"><span>San Telmo</span><span>'+esc(LEVELS[s.level].name)+'</span><span>'+tr('Edición de mañana')+'</span></div><h2>'+esc(titular(s))+'</h2>'+(entradilla(s)?'<p class="pr-entradilla">'+esc(entradilla(s))+'</p>':'')+(src?'<figure><img src="'+src+'" alt="'+esc(f.cap)+'"><figcaption>'+esc(pie)+'</figcaption></figure>':'')+'<div class="pr-columnas">'+cuerpo(s).map(q=>'<p>'+esc(q)+'</p>').join('')+'</div><div class="pr-cifras">'+[...(conCronica(s)?cronica(s).cifras:[[e.standing,tr('en pie al final')]]),...(s.mando?[]:[[t.joined,tr('se sumaron')],[t.faced.length,tr('miedos afrontados')],[t.left.length,tr('se fueron')]]),[caen,caen===1?tr('persona herida'):tr('personas heridas')],[t.arrested.length,tr('detenciones')],...(s.mando?[]:[[e.score,tr('puntos')]])].map(([n,q])=>'<span><b>'+n+'</b>'+q+'</span>').join('')+'</div></div>';
 }
 export function portada(s,img,botones=''){
   const f=fotoDePortada(s);return hoja(s,f?img(s,f.n):'')+'<div class="choices row">'+(botones||boton('next',tr('Seguir'))+boton('menu',tr('Volver a la portada del juego'),'alt'))+botonCompartir('enviar:portada',tr('Compartir'),'alt')+'</div>';

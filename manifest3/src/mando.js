@@ -8,7 +8,7 @@ import {tope} from './barricadas.js';
 import {registrar} from './relato.js';
 import {impacto,LEVE,HERIDA} from './impactos.js';
 import {end} from './etapas.js';
-import {heridos,versionOficial,loFirmado} from './heridas.js';
+import {heridos,caidos,versionOficial,loFirmado} from './heridas.js';
 export const LUGARES=['detras','delante','reserva'];
 export const NOMBRE_LUGAR=tr({detras:'Detrás',delante:'Delante',reserva:'Reserva'});
 export const FURGONES=3;
@@ -257,7 +257,7 @@ export function parte(s){
   return {orden:HIZO[m.obedece]||tr('La mani acabó sin que tuvieras que decidir.'),firmado:loFirmado(s),cifras:[[a,a===1?tr('agente herido'):tr('agentes heridos')],[p,p===1?tr('persona herida'):tr('personas heridas')],[m.cargas,m.cargas===1?tr('carga ordenada'):tr('cargas ordenadas')],[m.sinOrden,m.sinOrden===1?tr('golpe sin orden'):tr('golpes sin orden')],[s.cops.filter(c=>c.baja==='deja').length,tr('dejaron el escudo')]],gente:s.cops.map(c=>({id:c.id,name:AGENTES[c.id].name,equipo:c.equipo,texto:vuelta(s,c),mal:!!(c.herido||c.baja||c.pega)}))};
 }
 export function cronicaMando(s){
-  const m=s.mando,k=s.ended.kind,q=heridos(s),h=q.mani.length+q.calle.length,a=m.parte?m.parte.declara:q.policia.length;
+  const m=s.mando,k=s.ended.kind,q=heridos(s),h=caidos(q.mani)+caidos(q.calle),a=m.parte?m.parte.declara:q.policia.length;
   const T={
     paso:[tr('La policía abre el paso'),tr('La mani llegó al cordón de la calle de la Vila y la capitana Ferrer mandó abrirlo. Entró cantando en la plaza. Delegación no ha querido hacer declaraciones.')],
     dispersada:h>5?[tr('Heridas en la calle de la Vila'),tr('La policía disolvió la mani antes de que entrara en la plaza. Hubo quien salió corriendo y quien no pudo.')]:[tr('La calle, vacía en diez minutos'),tr('La policía disolvió la mani antes de que entrara en la plaza. La gente salió por {calles}.',{calles:enumera((m.disuelve?.salidas||m.salidas).map(q=>q.name))})],

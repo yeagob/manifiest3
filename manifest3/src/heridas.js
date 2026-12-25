@@ -3,7 +3,7 @@ import {clamp} from './nucleo.js';
 import {who} from './gente.js';
 import {AGENTES} from './agentes.js';
 export const MARGEN=2;
-export const GRADOS=tr({1:'Leve',2:'Necesita cura',3:'Grave, en el hospital'});
+export const GRADOS=tr({1:'Leve',2:'Necesita cura',3:'Grave'});
 const GOLPE=tr({porra:'Porrazo',escudo:'Golpe de escudo',pelota:'Pelota de goma',gas:'Gas lacrimógeno',piedra:'Pedrada',trasto:'Golpe de un objeto lanzado',empujon:'Empujón',caida:'Golpe al caer',fuego:'Quemadura'});
 const ZONA=tr({cabeza:'en la cabeza',ojo:'en un ojo',torso:'en el torso',brazo:'en un brazo',pierna:'en una pierna',pulmones:'en los pulmones'});
 export const queLePaso=h=>{const golpe=GOLPE[h.con]||tr('Golpe');return ZONA[h.zona]?tr('{golpe} {zona}',{golpe,zona:ZONA[h.zona]}):golpe;};
@@ -18,6 +18,7 @@ export function heridos(s){
   const todos=[...l.values()].sort((a,b)=>b.grave-a.grave||a.t-b.t),de=b=>todos.filter(h=>h.bando===b);
   return {policia:de('policia'),mani:de('mani'),calle:de('calle'),total:todos.length};
 }
+export const caidos=l=>l.filter(h=>h.grave>1).length;
 export const graves=l=>l.filter(h=>h.grave>2).length;
 export const margen=real=>Math.max(MARGEN,Math.round(real*.1));
 export function firmar(s,n){

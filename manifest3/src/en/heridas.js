@@ -1,7 +1,7 @@
 export const EN={
   'Leve':'Minor',
   'Necesita cura':'Needs treatment',
-  'Grave, en el hospital':'Serious, in hospital',
+  'Grave':'Serious',
   'Porrazo':'Baton blow',
   'Golpe de escudo':'Shield blow',
   'Pelota de goma':'Rubber bullet',
