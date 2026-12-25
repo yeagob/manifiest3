@@ -20,7 +20,7 @@ import {crearVolumen} from './volumen.js';
 import {aspecto,figura,vehiculo} from './figura.js';
 import {minValor} from './sim.js';
 import {tr} from './idioma.js';
-import {SECCIONES,seccionDe,FRENTE} from './seccion.js';
+import {SECCION as sec,FRENTE,FACHADA,PIE,APARCA} from './seccion.js';
 const CALIDAD={alta:{dpr:2,atlas:160,calle:1,hoja:112,maqueta:112,rot:2048,lejos:62},media:{dpr:1.75,atlas:96,calle:.7,hoja:84,maqueta:84,rot:1024,lejos:92},baja:{dpr:1.25,atlas:96,calle:.5,hoja:72,maqueta:64,rot:1024,lejos:140}};
 const BLANCO=0xffffff,NEGRO=0x261b20,ORO=num(GOLD),ROJO=num(RED),CREMA=num(CREAM),AZUL=0x2d5b80,LETRA='#25201f';
 const ENCIMA=2.5,PRISA=15,SALTO=45,CUBOS=192,TOPE=4096;
@@ -30,7 +30,7 @@ export function elegirCalidad(){
 }
 export function crearEscena(cv,{calidad=elegirCalidad()}={}){
   const Q=CALIDAD[calidad]||CALIDAD.media;
-  let sec=SECCIONES.estrecha,vol=null,giro=null,girando='',G=null,calle=null,R=null,Z=null,pasos=null,listo=false,perdido=false,D=1,W=1,H=1,rebaja=1,lento=0,suave=.016;
+  let vol=null,giro=null,girando='',G=null,calle=null,R=null,Z=null,pasos=null,listo=false,perdido=false,D=1,W=1,H=1,rebaja=1,lento=0,suave=.016;
   let ult=null,nivel='',yoAntes='',salto=null,espera=[],carga=0,dir=1,primera=true,P={},personas=0,ms=0,faltan=0;
   const cam={x:0,z:1,ancho:20},aspectos=new Map(),est={pose:'',walk:0,v:0,t:0,item:null,raised:false,id:'',jump:0,k:0,flip:false};
   const cab=new Int32Array(CUBOS),sig=new Int32Array(TOPE),ent=new Array(TOPE),cla=new Uint8Array(TOPE);let nEnt=0;
@@ -39,7 +39,7 @@ export function crearEscena(cv,{calidad=elegirCalidad()}={}){
   function iniciar(){
     G=crearGL(cv,{suave:(devicePixelRatio||1)<1.5&&calidad==='alta'});if(!G)throw Error(tr('Este navegador no tiene WebGL'));
     pasos=atlasPasos(Q.atlas);listo=false;carga=0;aspectos.clear();calle=crearCalle(G,Q.calle,n=>Z['arbol'+n%4]);R=rotulos(G,3,Q.rot);G.poner(3,R.tex);
-    const h=hoja(Q.hoja,2),t=G.textura(h.lado,h.lado);G.subir(t,h.canvas);G.poner(2,t);Z=h.piezas;vol=crearVolumen(G,Q.maqueta);giro=crearGiro({G,Z,R,calle,figurar,vehicular,tirado,pegadas,suelta,luzSuelo,coche,vol,modelo,rumbo,maqueta,destellos,hojaT:t});
+    const h=hoja(Q.hoja,2),t=G.textura(h.lado,h.lado);G.subir(t,h.canvas);G.poner(2,t);Z=h.piezas;vol=crearVolumen(G,Q.maqueta);giro=crearGiro({perro,G,Z,R,calle,figurar,vehicular,tirado,pegadas,suelta,luzSuelo,coche,vol,modelo,rumbo,maqueta,destellos,hojaT:t});
   }
   function preparar(tope){
     const fin=performance.now()+tope;let q;do{q=pasos.next();if(!q.done)carga=Math.min(.95,q.value/650);}while(!q.done&&performance.now()<fin);
@@ -66,7 +66,7 @@ export function crearEscena(cv,{calidad=elegirCalidad()}={}){
   const calzado=(s,p)=>!!s.infil&&rasgos(s,p).includes('botas');
   const asp=(id,tipo,botas=false,casco)=>{const k=(tipo==='policia'?'~':tipo==='antidisturbios'?'#':'')+(casco===undefined?'':casco?'!':'-')+(botas?'^':'')+id;let a=aspectos.get(k);if(!a){if(aspectos.size>4000)aspectos.clear();a=aspecto(id,tipo,{botas,casco});aspectos.set(k,a);}return a;};
   const sitios=[];
-  const meter=(o,c,y,q)=>{if(nEnt>=TOPE)return;sitios[nEnt]=q;const b=clamp(Math.floor((y+.6)*26),0,CUBOS-1);ent[nEnt]=o;cla[nEnt]=c;sig[nEnt]=cab[b];cab[b]=nEnt++;};
+  const meter=(o,c,y,q)=>{if(nEnt>=TOPE)return;sitios[nEnt]=q;const b=clamp(Math.floor((y+4.2)*18),0,CUBOS-1);ent[nEnt]=o;cla[nEnt]=c;sig[nEnt]=cab[b];cab[b]=nEnt++;};
   function reunir(s,V){
     cab.fill(-1);nEnt=0;personas=0;const L=LEVELS[s.level],dentro=(x,y,m)=>{const X=V.sx(x,y);return X>-m*V.ppm&&X<V.W+m*V.ppm;};
     for(let i=s.people.length-1;i>=0;i--){const p=s.people[i];if(p.role==='arrested'||!dentro(p.x,p.y,1.2))continue;personas++;const q=saltitos.paso(p,reloj);meter(p,0,p.hurt?q.y-.2:q.y,q);}
@@ -134,7 +134,7 @@ export function crearEscena(cv,{calidad=elegirCalidad()}={}){
   const CV={ojo:[0,60,0],cerca:0,foco:1,ver:null,pon(){}};
   function mirador(V){CV.ojo[0]=V.cx;CV.ojo[2]=2*V.G/V.ppm;CV.foco=V.ppm;CV.ver=(x,y,h)=>{const k=V.sc(y);return [V.sx(x,y),V.sy(y)-h*V.ppm*k,1/k];};return CV;}
   function modelo(s,k,o){
-    const n=k==='objeto'?o.k==='banco'?o.k:o.k==='contenedor'?o.k+(o.dead||o.life<45?'!':''):'':k==='camion'?k:k==='coche'?cocheDe(o):vehiculoDe(s,o);return !n||!vol.hay(n)?'':n==='coche'?n+'#'+(o.n||0)%6:n;
+    const n=k==='objeto'?o.k==='banco'||o.k==='boca'?o.k:o.k==='contenedor'?o.k+(o.dead||o.life<45?'!':''):'':k==='camion'?k:k==='coche'?cocheDe(o):vehiculoDe(s,o);return !n||!vol.hay(n)?'':n==='coche'?n+'#'+(o.n||0)%6:n==='contenedor'?n+'#'+(o.id||0)%5:n;
   }
   const rumbo=(k,o)=>o.ang??(k==='objeto'||k==='camion'?0:(o.dir||(k==='coche'?-1:1))<0?Math.PI:0);
   function destellos(s,C,m,o,q,suelo){
@@ -161,7 +161,7 @@ export function crearEscena(cv,{calidad=elegirCalidad()}={}){
     const a=colocar(s,V,p,c,t,v,bloques,j),X=eX,Y=eY,n=eK<Q.lejos?1:0;
     const cerco=v.limpio||c||p.id===yo?0:p.id===v.sobre||p.id===v.sel?ORO:0,elige=c===1&&v.equipo&&p.equipo===v.equipo;
     if(cerco||elige){plano=cerco||ORO;const g=2.6*V.D;for(let i=0;i<8;i++){eX=X+Math.cos(i*.7854)*g;eY=Y+Math.sin(i*.7854)*g;figura(emit,a,est,n);}plano=-1;}
-    eX=X;eY=Y;figura(emit,a,est,n);eA=1;eC=1;eS=0;
+    eX=X;eY=Y;figura(emit,a,est,n);eA=1;eC=1;eS=0;if(p.perro&&!c)perro(p,V.sx(j.x,j.y),V.sy(j.y),V.ppm*V.sc(j.y),est.flip?-1:1,reloj);
   }
   function resaltar(s,V,p,t,v,bloques){
     const j=saltitos.paso(p,reloj),a=colocar(s,V,p,0,t,v,bloques,j),k=eK,X=eX,Y=eY,x=X-1.5*k,y=Y-3.5*k,n=k<Q.lejos?1:0;eA=1;
@@ -170,6 +170,11 @@ export function crearEscena(cv,{calidad=elegirCalidad()}={}){
   function pegadas(s,n,f){let i=0;for(const m of s.marks)if(m.o===n){const c=m.k==='cartel';f(Z[c?'cartel'+m.n%4:'pintada'+m.n%6],i++?.42:-.42,.62,c?.62:.42);}}
   const cima=(s,p)=>{const q=poseOf(s,p);return (q==='ko'?.75:q==='sit'?1.3:q==='suelo'?1.35:who(p.id)?.giant!==undefined&&who(p.id).tags.includes('gigante')?3.1:1.98)*(p.kid?.72:1);};
   let yo='';
+  const PERROS=3;
+  function perro(p,X,Y,k,dir,t){
+    const i=p.h%PERROS,anda=p.v>.1,q=Z['perro'+i+(anda&&golpe(t,6)*6%2<1?'!':'')],x=X+dir*.95*k,y=Y+.02*k,a=[X+dir*.24*k,Y-.86*k],b=[x+dir*.2*k,y-.44*k],l=Math.hypot(b[0]-a[0],b[1]-a[1]);
+    pon(Z.sombra,x,y,k*.62,k*.8,NEGRO,.5);pon(Z.blanco,(a[0]+b[0])/2,(a[1]+b[1])/2,l/.2,k*.022/.2,NEGRO,.9,Math.atan2(b[1]-a[1],b[0]-a[0]));pon(q,x,y,dir*k,k);
+  }
   function fuego(o,V,t,k){
     const X=V.sx(o.x,o.y),Y=V.sy(o.y),q=v0.calma?0:Math.floor(t*10);
     for(let i=0;i<9;i++){const r=seeded(i*13+q%6*5+(o.id||0)),x=(i/8-.5)*2.2,h=.75+r()*.75;pon(Z['llama'+i%4],X+x*k,Y-.25*k,k*(.8+r()*.5),k*h*1.4,[ROJO,0xd9702f,ORO][i%3]);}
@@ -202,10 +207,14 @@ export function crearEscena(cv,{calidad=elegirCalidad()}={}){
   function trayectoria(w,V){
     const d=V.D,n=16;for(let i=1;i<n;i++){const t=i/n,x=w.x0+(w.x-w.x0)*t,y=w.y0+(w.y-w.y0)*t,e=(9-t*3)*d,X=V.sx(x,y),Y=V.sy(y)-altura(t,w.fin)*V.ppm*V.sc(y);barra(X-e/2-1.5*d,Y-e/2-1.5*d,e+3*d,e+3*d,NEGRO,.9);barra(X-e/2,Y-e/2,e,e,ORO);}
   }
+  let adornos=[];
   function adornar(s,V){
     const {sx,sy,sc,ppm}=V,C=mirador(V),l=calle.adornos().filter(q=>q.x>V.a-3&&q.x<V.b+3).map(q=>({...q,m:/^(coche|objeto)$/.test(q.k)&&modelo(s,q.k,q.o)}));
     for(const q of l)if(q.m)vol.sombra(C,q.m,{x:q.x,y:q.y,ang:q.o.ang},NEGRO,.5);else pon(Z.sombra,sx(q.x,q.y),sy(q.y),ppm*sc(q.y)*.8,ppm*sc(q.y)*.8,NEGRO,.5);
-    for(const q of l){if(q.m){vol.pinta(C,q.m,{x:q.x,y:q.y,ang:q.o.ang});continue;}const p=q.k==='coche'?coche(q.o):Z[q.k];if(p)pon(p,sx(q.x,q.y),sy(q.y),ppm*sc(q.y));}
+    adornos=l;
+  }
+  function adorna(q,V,C){
+    if(q.m){vol.pinta(C,q.m,{x:q.x,y:q.y,ang:q.o.ang});return;}const p=q.k==='coche'?coche(q.o):Z[q.k];if(p)pon(p,V.sx(q.x,q.y),V.sy(q.y),V.ppm*V.sc(q.y)*(q.o.e||1),undefined,q.o.tinte);
   }
   function pintar(s,v,t,V,limpio){
     v0=v;reloj=t;ahora=v.calma?0:golpe(t,5);t=golpe(t,8);yo=v.yo||s.ctrl;const bloques=new Map(),{sx,sy,sc,ppm,D:d}=V;for(const b of s.blocks)bloques.set(b.id,b);
@@ -222,13 +231,13 @@ export function crearEscena(cv,{calidad=elegirCalidad()}={}){
     if(!limpio)for(const w of s.waves)if(w.r<26){const al=clamp(1-w.r/Math.min(26,w.max),0,1)*.75;pon(Z.marca,sx(w.x,w.y),sy(w.y),ppm*sc(w.y)*w.r/.44,V.prof*Math.min(4,w.r)/.13,ORO,al);}
     if(!limpio&&v.marca&&v.marca.t>0){const r=1.7-v.marca.t;pon(Z.marca,sx(v.marca.x,v.marca.y),sy(v.marca.y),ppm*sc(v.marca.y)*r,ppm*sc(v.marca.y)*r,ORO);}
     if(!limpio)materiales(s,V);if(!limpio&&v.tiro)diana(v.tiro,V);
-    adornar(s,V);reunir(s,V);anclar(s,V,t,v,bloques);
+    adornar(s,V);reunir(s,V);for(const q of adornos)meter(q,14,q.y);anclar(s,V,t,v,bloques);
     const CC=mirador(V),CLASES={3:'objeto',4:'coche',5:'furgon',7:'camion'};
     for(let i=0;i<nEnt;i++)if(cla[i]===5){const o=ent[i],j=saltitos.rueda(o,reloj),m=modelo(s,'furgon',o);if(m){destellos(s,CC,m,o,{x:j.x,y:j.y,ang:rumbo('furgon',o)},true);continue;}luzSuelo(s,o,vehiculoDe(s,o),sx(j.x,j.y),sy(j.y),ppm*sc(j.y),o.dir<0);}
     for(let i=0;i<nEnt;i++){const c=cla[i],o=ent[i];if(c===6||c>8)continue;const j=c<3?sitios[i]:c>2&&c<6?saltitos.rueda(o,reloj):o,y=c===7?4.62:j.y,x=c===7?o.x-3.6*o.len/o.full:j.x,k=ppm*sc(y),w=c===4||c===5||c===7?3.4:c===3?1.9:1,m=CLASES[c]&&modelo(s,CLASES[c],o);if(m)vol.sombra(CC,m,{x,y,ang:rumbo(CLASES[c],o)},NEGRO,.5);else pon(Z.sombra,sx(x,y),sy(y),k*w,k*(w>1?1.5:1),NEGRO,.62);}
     for(let q=0;q<CUBOS;q++)for(let i=cab[q];i>=0;i=sig[i]){
       const o=ent[i],c=cla[i];if(c<3){gente(s,V,o,c,t,v,bloques,sitios[i]);continue;}
-      if(c===9){trozoLona(o,V,s);continue;}
+      if(c===9){trozoLona(o,V,s);continue;}if(c===14){adorna(o,V,CC);continue;}
       const j=c>2&&c<6?saltitos.rueda(o,reloj):o,y=c===7?4.62:c===3?j.y:o.y,k=ppm*sc(y),X=sx(j.x,y),Y=sy(y)-(j.aire&&!v.calma?.03*k:0),m3=CLASES[c]&&modelo(s,CLASES[c],o);
       if(m3){
         const x=c===7?Math.round((o.x-3.6*o.len/o.full)*3)/3:j.x,yy=c===7?y:j.y,bota=j.aire&&!v.calma,cerco=c===3&&v.cosas?.has(o)&&!limpio?v.cosas.get(o)?ORO:CREMA:0;
@@ -286,7 +295,7 @@ export function crearEscena(cv,{calidad=elegirCalidad()}={}){
     suave+=(Math.min(.1,dt||.016)-suave)*.03;if(listo&&!salto&&suave>.0235){if((lento+=dt)>2.5&&rebaja>.6){rebaja*=.85;lento=0;suave=.016;ajustar();}}else lento=0;
     if(cv.clientWidth&&Math.abs(cv.clientWidth*D-W)>2||cv.clientHeight&&Math.abs(cv.clientHeight*D-H)>2)ajustar();
     if(!listo)preparar(14);
-    sec=seccionDe(s);calle.actualizar(s);const p=get(s,v.yo||s.ctrl),L=LEVELS[s.level];
+    calle.actualizar(s);const p=get(s,v.yo||s.ctrl),L=LEVELS[s.level];
     let cola=0;for(const b of s.blocks)if(b.on)cola=Math.min(cola,b.x-b.len);limites.min=cola-4;limites.max=L.length+1;
     const zq=clamp(v.zoom||1,zMin(W,H),1.35);const as=v.asoma||0;cam.z+=(zq-cam.z)*Math.min(1,(dt||0)*7);if(primera)cam.z=zq;if(as>0)cam.z=zq+(ENCIMA-zq)*as;
     const g=v.giro,quien=g?deDron(g)||get(s,g.id)||p:null,ancho=W/(baseDe(W,H)*cam.z)/.78,meta=quien?quien.x:v.mira!==null&&v.mira!==undefined?v.mira:p?p.x+(v.sesgo??(p.dir*.7+.9)*Math.min(1,ancho/12))*(1-as):cam.x,obj=quien?meta:clamp(meta,limites.min+ancho*.2,limites.max-ancho*.32),clave=quien&&!g.ojos?quien.id+(g.selfie?'!':'')+(g.toma||''):'';if(clave!==girando){girando=clave;if(!primera&&nivel===s.level){abrir(obj);salto.fase='carga';salto.f=1;}}
@@ -311,8 +320,8 @@ export function crearEscena(cv,{calidad=elegirCalidad()}={}){
     const u=g&&(deDron(g)||get(s,g.id)||get(s,s.ctrl)),[a,b]=u?giro.rango(u):[V.a,V.b];for(let i=0;i<14&&calle.preparar(s,a,b,0,60);i++);foto=true;const im=G.aparte(w,h,()=>u?giro.pinta(s,g,t,w,h,Math.max(1,w/1200)):pintar(s,v,t,V,limpio));foto=false;G.gl.viewport(0,0,W,H);
     if(w===ancho&&h===alto)c.getContext('2d').putImageData(im,0,0);else {const q=canvas(w,h);q.getContext('2d').putImageData(im,0,0);c.getContext('2d').drawImage(q,0,0,ancho,alto);}return c;
   }
-  const mundo=(X,Y)=>{const y=clamp(P.yde(Y*D),.7,5.5);return {x:P.cx+(X*D-W/2)/(P.ppm*P.sc(y)),y,suelo:Y*D>P.sy(Math.min(0,sec.bordillo))-8*D};};
-  const blanco=(X,Y)=>{const w=mundo(X,Y);return w.suelo?w:{x:P.cx+(X*D-W/2)/(P.ppm*P.sc(sec.pared)),y:0};};
+  const mundo=(X,Y)=>{const y=clamp(P.yde(Y*D),PIE,5.5);return {x:P.cx+(X*D-W/2)/(P.ppm*P.sc(y)),y,suelo:Y*D>P.sy(sec.luz)-8*D};};
+  const blanco=(X,Y)=>{const w=mundo(X,Y);return w.suelo?w:{x:P.cx+(X*D-W/2)/(P.ppm*P.sc(sec.pared)),y:FACHADA};};
   const pantalla=(x,y)=>[P.sx(x,y)/D,P.sy(y)/D];
   const caja=p=>{const k=P.ppm*P.sc(p.y)/D,[X,Y]=pantalla(p.x,p.y),e=p.kid?.65:1;return {x0:X-k*.4,x1:X+k*.4,y0:Y-k*(p.hurt?.8:1.95*e),y1:Y+5,y:Y};};
   function tocar(s,X,Y,cosas=false){
@@ -325,7 +334,7 @@ export function crearEscena(cv,{calidad=elegirCalidad()}={}){
     for(const [l,k] of [[s.objects,'objeto'],[s.cars,'coche']])for(const o of l){const m=modelo(s,k,o);if(m){const q=vol.caja(mirador(P),m,{x:o.x,y:o.y,ang:rumbo(k,o)});if(X*D>q.x0&&X*D<q.x1&&Y*D>q.y0&&Y*D<q.y1+5*D)return {k,o};continue;}const q=k==='coche'?coche(o):Z[o.k];if(!q)continue;const e=P.ppm*P.sc(o.y)/D,[x,y]=pantalla(o.x,o.y);if(Math.abs(X-x)<q.w*e*.5&&Y<y+5&&Y>y-q.h*e)return {k,o};}
     const w=mundo(X,Y),e=P.ppm*P.sc(sec.pared)/D,alto=(pantalla(0,sec.pared)[1]-Y)/e;if(alto<.15||alto>4.2)return {k:'suelo',x:w.x,y:w.y};
     const x=P.cx+(X*D-W/2)/(P.ppm*P.sc(sec.pared)),l=s.locales.find(l=>x>l.x&&x<l.x+l.w),u=s.walls.find(u=>Math.abs(x-u.x)<u.w/2&&u.art<0);
-    return l?{k:'local',o:l,x:clamp(x,l.x+.6,l.x+l.w-.6)}:u?{k:'muro',o:u,x:clamp(x,u.x-u.w/2+.6,u.x+u.w/2-.6)}:{k:'fachada',o:{x,y:0}};
+    return l?{k:'local',o:l,x:clamp(x,l.x+.6,l.x+l.w-.6)}:u?{k:'muro',o:u,x:clamp(x,u.x-u.w/2+.6,u.x+u.w/2-.6)}:{k:'fachada',o:{x,y:FACHADA}};
   }
   function ir(x){if(Math.abs(x-cam.x)<Math.max(14,cam.ancho*.8)&&!salto)return Promise.resolve(true);if(!salto||salto.fase==='abre')abrir(x);else salto.x=x;return new Promise(f=>espera.push(f));}
   iniciar();ajustar();

@@ -1,3 +1,4 @@
+import {PIE} from './seccion.js';
 import {tr,region} from './idioma.js';
 import {LEVELS} from './levels.js';
 import {RUTAS} from './rutas.js';
@@ -219,7 +220,7 @@ function mover(s,dt){
     const [x,y]=sitio(s,e,c);let tx=x;if(c.huye>0){c.huye=Math.max(0,c.huye-dt);tx=x-hacia(e)*7;c.miedo=clamp(c.miedo-dt*2.4,0,100);}
     if(Math.abs(tx-c.x)>45){c.x=c.ox=tx;c.y=c.oy=y;}
     if(walkTo(c,tx,y,e.orden==='cargar'?3.4:3.1,dt))c.dir=e.sitio?(cabeza(s)+cola(s)>c.x*2?1:-1):hacia(e);
-    golpear(s,c,e,dt);c.x=Math.min(c.x,LEN(s)+8);c.y=clamp(c.y,.3,6.1);pace(c,dt);if((s.tick+c.n)%6===0)sentir(s,c,e,dt*6);
+    golpear(s,c,e,dt);c.x=Math.min(c.x,LEN(s)+8);c.y=clamp(c.y,PIE,6.1);pace(c,dt);if((s.tick+c.n)%6===0)sentir(s,c,e,dt*6);
   }
   rodar(s,dt);for(const v of s.vans)if(v.off!==undefined&&!v.viaje){const x=cola(s)-14+v.off-fondo(s,'detras');v.x+=clamp(x-v.x,-3*dt,3*dt);}
 }

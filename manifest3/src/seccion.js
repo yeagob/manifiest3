@@ -1,7 +1,14 @@
 export const FRENTE=6;
-const haz=q=>({...q,sc:y=>1-(FRENTE-y)*q.m,pared:q.fachada+.02,muro:q.fachada+.25,luz:q.fachada+.3});
-export const SECCIONES={
-  estrecha:haz({fachada:-.3,bordillo:.62,arbol:-.1,m:.5/FRENTE,g:1,carril:null}),
-  ancha:haz({fachada:-3.9,bordillo:-1.95,arbol:-2.45,m:.525/9.9,g:1.16,carril:[-1.63,.12]})
-};
-export const seccionDe=s=>SECCIONES[s.calle]||SECCIONES.estrecha;
+export const FACHADA=-3.9;
+export const BORDILLO=-1.95;
+export const PIE=-3.2;
+export const JUNTO=-3;
+export const ALCANCE=-1.4;
+export const ACERA=-2.4;
+export const APARCA=-.75;
+export const CARRIL=[-1.63,.12];
+export const ARBOL=-2.45;
+const PENDIENTE=.525/9.9;
+export const SECCION={fachada:FACHADA,bordillo:BORDILLO,arbol:ARBOL,carril:CARRIL,m:PENDIENTE,g:1.16,sc:y=>1-(FRENTE-y)*PENDIENTE,pared:FACHADA+.02,muro:FACHADA+.25,luz:FACHADA+.3};
+export const enAcera=p=>p.y<BORDILLO;
+export const alPie=p=>p.y<ALCANCE;

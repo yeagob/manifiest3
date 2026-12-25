@@ -1,3 +1,4 @@
+import {APARCA} from './seccion.js';
 import {get,able,holds,dar,queda,log,bump,deed,edge,clamp,puedeAtacar,elegido} from './nucleo.js';
 import {LIMITE,PIEDRAS,carga} from './inventario.js';
 import {OBJETOS} from './objetos.js';
@@ -8,7 +9,7 @@ export const ARDE={
   contenedor:{name:tr('un contenedor'),dura:30,tension:20,media:12,local:-11},puesto:{name:tr('un puesto del mercado'),dura:30,tension:28,media:12,local:-24},obra:{name:tr('una valla de obra'),dura:25,tension:14,media:8,local:-6},
   pales:{name:tr('una pila de palés'),dura:45,tension:12,media:8,local:-5},papelera:{name:tr('una papelera'),dura:18,tension:8,media:4,local:-4}
 };
-const PUNADO=2,ALCANCE=2.4,LINDE=.6,FONDO=5.3;
+const PUNADO=2,ALCANCE=2.4,LINDE=APARCA,FONDO=5.3;
 const lejos=(o,p)=>Math.hypot(o.x-p.x,(o.y-p.y)*.8);
 const cerca=(s,p,f)=>s.objects.filter(o=>f(o)&&!o.dead&&!(o.fire>0)&&!o.por&&lejos(o,p)<ALCANCE).sort((a,b)=>(b===elegido(s,p))-(a===elegido(s,p))||lejos(a,p)-lejos(b,p))[0];
 const lleno=(s,p)=>cerca(s,p,o=>o.k==='contenedor'&&(o.sacado||0)<DENTRO.length);

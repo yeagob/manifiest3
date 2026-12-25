@@ -10,9 +10,9 @@ import {FS,casa,local,imprenta,ministerio,villa,muro} from './edificios.js';
 import {papel,foto,recortesListos} from './papeles.js';
 import {estadoLocal,nombreLocal} from './locales.js';
 import {tr} from './idioma.js';
-import {SECCIONES,seccionDe} from './seccion.js';
+import {SECCION as sec} from './seccion.js';
 import {ornato} from './ornato.js';
-const RITMO=[[7,10],[13,17],[5.5,8],[10,17],[8,11.5],[14.5,17],[6,13]],PORTE={avenida:['ensanche','piedra','oficina','colmena','tinta'],calle:['ensanche','vecinal','tinta','retales','piedra','bloque'],peatonal:['estrecha','madera','tinta','vecinal','ensanche'],callejon:['estrecha','madera','medianera','vecinal','retales']},ENCAJE={mercado:.7,estacion:.7,ayuntamiento:.5,iglesia:.8,teatro:.76,instituto:.8},ATRAS=130,SOLAPE=.14,BARRIOS=['escuelas','avenida','manana','callejon','cristal'],TINTA=num(INK),CREMA=num(CREAM),BORDILLO=0xd3cbb6,GRIS=0x9b9688,SIN_CARRIL=new Set(['plaza','ministerio','solar','avenida','mercado']);
+const RITMO=[[7,10],[13,17],[5.5,8],[10,17],[8,11.5],[14.5,17],[6,13]],PORTE={avenida:['ensanche','piedra','oficina','colmena','tinta'],calle:['ensanche','vecinal','tinta','retales','piedra','bloque'],peatonal:['estrecha','madera','tinta','vecinal','ensanche'],callejon:['estrecha','madera','medianera','vecinal','retales']},ENCAJE={mercado:.7,estacion:.7,ayuntamiento:.5,iglesia:.8,teatro:.76,instituto:.8},ATRAS=130,SOLAPE=.14,BARRIOS=['escuelas','avenida','manana','callejon','cristal'],TINTA=num(INK),CREMA=num(CREAM),BORDILLO=0xd3cbb6,GRIS=0x9b9688,ZANJA=[-1.72,.1],SIN_CARRIL=new Set(['plaza','ministerio','solar','avenida','mercado']);
 const TEMAS=Object.fromEntries(Object.entries(THEMES).map(([k,t])=>[k,Object.fromEntries(Object.entries(t).filter(([,v])=>typeof v==='string').map(([q,v])=>[q,num(v)]))]));
 const pot=n=>{let p=256;while(p<n)p*=2;return p;};
 const SUELOS={manana:['kraft','news'],escuelas:['cuaderno','dots'],avenida:['asfalto','news'],callejon:['lija','tabla'],cristal:['asfalto','folleto'],plaza:['billete','panot'],solar:['kraft','mapa'],noche:['asfalto','news']},FUERZA={news:.2,dots:.22,kraft:.5,cuaderno:.42,lija:.5,asfalto:.55,tabla:.3,folleto:.3,billete:.42,panot:.42,mapa:.4};
@@ -26,7 +26,7 @@ export function crearCalle(G,q,arbol){
   }
   const pares=(...q)=>{const [a,b]=q.map(n=>n==='asfalto'&&!foto(n)?'lija':n);if(puestas[0]===a&&puestas[1]===b)return;G.volcar();[a,b].forEach((n,i)=>{const h=hojaDe(n);G.gl.activeTexture(G.gl.TEXTURE5+i);G.gl.bindTexture(G.gl.TEXTURE_2D,h.t);puestas[i]=n;});};
   const unir=()=>{puestas[0]='';pares('news','dots');};unir();
-  let sec=SECCIONES.estrecha,adorno={piezas:[],alcorques:[]},firma='',nivel='',tramos=[],lotes=[],arboles=[],minX=-60,maxX=100,tarea=null,uso=0,huecos=0;
+  let adorno={piezas:[],alcorques:[],zanjas:[]},firma='',nivel='',tramos=[],lotes=[],arboles=[],minX=-60,maxX=100,tarea=null,uso=0,huecos=0;
   const paredes=new Map(),faltanParedes=[],listas=new Map(),libres=new Map(),mesas=new Map(),colores=new Map();
   const lejos=[];let largo=0;for(let k=0;k<41;k++){const r=seeded(k*7+90),w=5+r()*4;lejos.push({x:largo,w,h:5+r()*7,k});largo+=w-.2;}
   function tramoEn(x){for(const t of tramos)if(x<t.x1)return t;return tramos[tramos.length-1];}
@@ -43,7 +43,7 @@ export function crearCalle(G,q,arbol){
   }
   function actualizar(s){
     let cola=0;for(const b of s.blocks)if(b.on)cola=Math.min(cola,b.x-b.len);
-    sec=seccionDe(s);const f=s.level+s.route.join()+(s.locales||[]).length+(s.calle||'');if(f===firma&&cola-70>minX){repasar();return;}firma=f;
+    const f=s.level+s.route.join()+(s.locales||[]).length;if(f===firma&&cola-70>minX){repasar();return;}firma=f;
     const L=LEVELS[s.level],R=RUTAS[s.level];nivel=s.level;minX=Math.floor((cola-150)/ATRAS)*ATRAS;maxX=L.length+40;tramos=[];lotes=[];arboles=[];
     for(let x=minX,i=Math.round(-minX/ATRAS);x<0;x+=ATRAS,i--)tramos.push({x0:x,x1:Math.min(0,x+ATRAS),theme:i===1?optOf(s,0).theme:BARRIOS[i%BARRIOS.length],id:'atras'});
     R.forEach((g,i)=>{const o=optOf(s,i);tramos.push({x0:g.x,x1:i===R.length-1?maxX+400:g.to,theme:o.theme,id:o.id});});
@@ -79,7 +79,7 @@ export function crearCalle(G,q,arbol){
     for(const c of cruces){const l=[lotes[c.n-1],lotes[c.n]].find(casa);if(l&&c.name)l.o.calle=c.name;}
     for(const c of cruces){const v=lotes.slice(Math.max(0,c.n-5),c.n+5).filter(casa),q=v.filter(l=>!l.o.calle);c.vecinas=q.length>1?q:v;}
     for(const l of lotes)l.clave=l.local?claveLocal(l):l.k+l.seed+'.'+l.w+'.'+l.h+l.theme+(l.o.name||'')+(l.o.shop===false?'s':'')+(l.o.blank?'b':'')+(l.o.awning?'t':'')+(l.o.tipo||'')+(l.o.tono||'')+(l.o.tienda||'')+(l.o.calle||'')+(l.o.hito||'');
-    adorno=ornato({sec,tramos,cruces,muros:s.walls,lotes,objetos:s.objects,min:minX,max:maxX});
+    adorno=ornato({tramos,cruces,muros:s.walls,lotes,objetos:[...s.objects,...s.vans.filter(v=>v.id[0]==='p'&&v.y<1)],min:minX,max:maxX});
   }
   function coser(){
     const libre=l=>l.k==='casa'&&!l.o.name,mas=(l,n)=>{l.o={base:l.w,...l.o};l.w=Math.ceil((l.w+n/l.e)*20)/20;};
@@ -182,7 +182,8 @@ export function crearCalle(G,q,arbol){
     cada(.6,0,x=>tira(x,x+.025,f,b-.05,TINTA,.16));cada(1.2,.3,x=>tira(x,x+.03,b-.05,b+.13,TINTA,.42));
     cada(17,6,x=>{tira(x,x+.8,b+.2,b+.44,0x2b2526,.92);for(let i=0;i<5;i++)tira(x+.08+i*.14,x+.14+i*.14,b+.23,b+.41,GRIS,.75);});
     for(const x of adorno.alcorques)if(x>lo&&x<hi){tira(x-.55,x+.55,sec.arbol-.36,sec.arbol+.36,BORDILLO,.9);tira(x-.45,x+.45,sec.arbol-.28,sec.arbol+.28,0x5a4030,.95);}
-    if(!sec.carril)return;const [y0,y1]=sec.carril;
+    for(const z of adorno.zanjas)if(z.x1>lo&&z.x0<hi){tira(z.x0,z.x1,ZANJA[0],ZANJA[1],0x6b4c37,.96);tira(z.x0,z.x1,ZANJA[0],ZANJA[0]+.16,0x33241d,.75);for(let x=z.x0+.2,i=0;x<z.x1-.4;x+=.55,i++)tira(x,x+.3,ZANJA[0]+.4+i%3*.38,ZANJA[0]+.56+i%3*.38,i%2?0x8b8577:0xa3907a,.9);for(const y of ZANJA)tira(z.x0-.06,z.x1+.06,y-.05,y+.05,CREMA,.75);}
+    const [y0,y1]=sec.carril;
     for(const t of tramos){if(t.x1<lo||t.x0>hi||SIN_CARRIL.has(t.id))continue;const p=Math.max(lo,t.x0),q=Math.min(hi,t.x1);tira(p,q,y0+.1,y1,TINTA,.1);for(let n=Math.ceil(p/5.4);n*5.4<q;n++){const x=n*5.4;if(cortada(x))continue;tira(x-.05,x+.05,y1-.75,y1,CREMA,.8);tira(x-.55,x+.55,y1-.05,y1+.05,CREMA,.8);}}
   }
   function franjas(lo,hi,tira){
@@ -198,5 +199,5 @@ export function crearCalle(G,q,arbol){
   const tema=x=>TEMAS[tramoEn(x).theme];
   const fachadas=(a,b,s)=>{const l=[];for(const q of lotes)if(q.x<b&&q.x1>a){const p=lista(q);if(p)p.uso=uso;l.push({x:q.x,x1:q.x1,k:q.k,e:q.e,h:q.h,p,l:q});}muros(s,a,b,q=>{const p=listas.get(q.clave);if(p)l.push({x:q.x,x1:q.x+q.w,k:'muro',e:1,p});});return l;};
   const papelDe=(i,x)=>{const o=i&1,n=SUELOS[tramoEn(x).theme][o];return {n,textura:hojaDe(n),fuerza:FUERZA[n]};};
-  return {adornos:()=>adorno.piezas,get sec(){return sec;},lateral,lotes:()=>lotes,papel:papelDe,cruces:()=>cruces,textura:l=>{const p=lista(l);if(p)p.uso=uso;return p;},tema,fachadas,franjas,color:colorDe,actualizar,preparar,cielo,casas,suelo,unir,tramoEn,get min(){return minX;},get max(){return maxX;},arboles:()=>arboles,huecos:()=>huecos,pendientes:()=>listas.size};
+  return {adornos:()=>adorno.piezas,sec,lateral,lotes:()=>lotes,papel:papelDe,cruces:()=>cruces,textura:l=>{const p=lista(l);if(p)p.uso=uso;return p;},tema,fachadas,franjas,color:colorDe,actualizar,preparar,cielo,casas,suelo,unir,tramoEn,get min(){return minX;},get max(){return maxX;},arboles:()=>arboles,huecos:()=>huecos,pendientes:()=>listas.size};
 }

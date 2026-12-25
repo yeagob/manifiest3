@@ -79,7 +79,7 @@ test('si te alejas, la conversación se corta y se avisa',()=>{
   assert.equal(s.charla,null);assert.match(s.log[0].text,/a medias/);const g=juego();ordenar(g,'conversar','monica');ordenar(g,'controlar','monica');assert.equal(g.charla,null);
 });
 test('quien mira desde la acera acompaña mientras habla y se le puede convencer hablando',()=>{
-  const s=juego('vispera'),a=lead(s),p=s.people.find(p=>p.role==='calle');Object.assign(a,{x:p.x-1,y:.9,ox:p.x-1,oy:.9});assert(ordenar(s,'conversar',p.id));assert.equal(s.charla.k,'argue');
+  const s=juego('vispera'),a=lead(s),p=s.people.find(p=>p.role==='calle');Object.assign(a,{x:p.x-1,y:p.y,ox:p.x-1,oy:p.y});assert(ordenar(s,'conversar',p.id));assert.equal(s.charla.k,'argue');
   const mal=Object.keys(MOTIVES).findIndex(m=>m!==who(p.id).motive);p.support=22;ordenar(s,'responder',mal);assert.equal(s.charla.k,'dialogo');assert(conversacion(s.charla.conv).id.startsWith('acera-'));
   a.x+=4;for(let i=0;i<90;i++)step(s);assert(gap(a,p)<3,'lejos '+gap(a,p));for(let k=0;k<20&&s.charla&&p.role==='calle';k++)ordenar(s,'responder',0);assert.equal(p.role,'mani');
 });

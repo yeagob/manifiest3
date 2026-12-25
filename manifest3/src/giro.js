@@ -13,10 +13,10 @@ export const LEJOS=46;
 export const ALCANCE=30;
 export const ENFRENTE=8.3;
 export const HOLGURA=1.9;
-const ADORNO=/^(farola|papelera|arbol\d)$/,DESFASE=17,BRAZO=1.45,CORTE=.3,TIRAS=12,BLANCO=0xffffff,NEGRO=0x261b20,ROJO=num(RED),ORO=num(GOLD),PAPEL=num(CREAM);
-export function crearGiro({G,Z,R,calle,figurar,vehicular,tirado,suelta,luzSuelo,coche,vol,modelo,rumbo,maqueta,destellos,hojaT,pegadas=()=>{}}){
+const ADORNO=/^(farola|papelera|cono|aviso|arena|arbol\d)$/,DESFASE=17,BRAZO=1.45,CORTE=.3,TIRAS=12,BLANCO=0xffffff,NEGRO=0x261b20,ROJO=num(RED),ORO=num(GOLD),PAPEL=num(CREAM);
+export function crearGiro({perro,G,Z,R,calle,figurar,vehicular,tirado,suelta,luzSuelo,coche,vol,modelo,rumbo,maqueta,destellos,hojaT,pegadas=()=>{}}){
   const C={x:0,y:0,c:1,s:0,F:1,W:1,H:1,hor:0,alto:OJOS,D:1};
-  let vistos=[],FONDO=-.3;
+  let vistos=[],FONDO=0;
   const hondo=(x,y)=>(x-C.x)*C.c+(y-C.y)*C.s,lado=(x,y)=>(y-C.y)*C.c-(x-C.x)*C.s;
   const X=(r,z)=>C.W/2+C.F*r/z,Y=(h,z)=>C.hor+C.F*(C.alto-h)/z;
   const K={ojo:[0,0,0],cerca:.12,foco:1,ver:(x,y,h)=>[lado(x,y),h,hondo(x,y)],pon(q){q[0]=X(q[0],q[2]);q[1]=Y(q[1],q[2]);}};
@@ -108,12 +108,12 @@ export function crearGiro({G,Z,R,calle,figurar,vehicular,tirado,suelta,luzSuelo,
       }
       if(o.k==='objeto'||o.k==='coche'){const m=o.m?null:o.k==='coche'?coche(o.o):Z[o.o.k+(o.o.dead||o.o.life<45?'!':'')];if(m&&marca.cerco&&o.k==='objeto')for(let i=0;i<8;i++)G.pieza(m,o.e,0,0,o.e,o.X+Math.cos(i*.7854)*marca.grosor,o.Y+Math.sin(i*.7854)*marca.grosor,marca.cerco,1,true);if(m)G.pieza(m,o.e,0,0,o.e,o.X,o.Y,BLANCO,1,false);if(m&&o.k==='objeto'&&!o.o.dead)pegadas(s,s.objects.indexOf(o.o),(p,x,y,e)=>G.pieza(p,o.e*e,0,0,o.e*e,o.X+x*o.e,o.Y-y*o.e,BLANCO,1,false));
         if(o.o.fire>0)for(let i=0;i<9;i++){const r=seeded(i*13+(o.o.id||0));G.pieza(Z['llama'+i%4],o.e*(.8+r()*.5),0,0,o.e*(1+r()),o.X+((i/8-.5)*2.2)*o.e,o.Y-.25*o.e,[ROJO,0xd9702f,ORO][i%3],1,false);}continue;}
-      if(ADORNO.test(o.k)){G.pieza(Z[o.k],o.e,0,0,o.e,o.X,o.Y,BLANCO,1,false);continue;}
+      if(ADORNO.test(o.k)){G.pieza(Z[o.k],o.e*(o.o.e||1),0,0,o.e*(o.o.e||1),o.X,o.Y,o.o.tinte??BLANCO,1,false);continue;}
       if(o.k==='suelo'){tirado(o.o,o.X,o.Y,o.e);continue;}
       if(o.k==='furgon'||o.k==='camion'){vehicular(s,o.o,o.k==='camion'?'camion':vehiculoDe(s,o.o),o.X,o.Y,o.e,o.k==='camion'?-C.s<0:gira(o));continue;}
       if(o.k==='gas'||o.k==='disparo'||o.k==='efecto'){suelta(s,o.k,o.o,o.X,o.Y,o.e);continue;}
       const sen=(o.o.dir||1)*-C.s,atras=(o.o.dir||1)*C.c;if(cerca||q.miran&&(o.k==='persona'||o.k==='npc')||!q.dron&&(!q.ojos||q.miran)&&o.n<9&&(o.o.h||0)%6||atras<-.55){marca.vista='frente';marca.flip=o.X>w/2;}else if(atras>.55){marca.vista='espalda';marca.flip=sen<0;}else {marca.vista='';marca.flip=sen<0;}
-      figurar(s,o.o,o.k,o.X,o.Y,o.e,t,marca);
+      figurar(s,o.o,o.k,o.X,o.Y,o.e,t,marca);if(o.o.perro&&o.k==='persona')perro(o.o,o.X,o.Y,o.e,marca.flip?-1:1,t);
     }
     if(q.ojos)for(const u of q.puntos||[]){const z=hondo(u.x,u.y);if(z>.5)vistos.push({id:u.id,X:X(lado(u.x,u.y),z),Y:Y(0,z),k:C.F/z,z});}
     if(q.selfie){const z=BRAZO;marca.vista='frente';marca.flip=false;marca.cerco=0;figurar(s,yo,'persona',X(lado(yo.x,yo.y),z),Y(0,z),C.F/z,t,marca);}

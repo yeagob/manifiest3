@@ -15,7 +15,7 @@ const terminar=(s,hacer=()=>G.step(s))=>{while(!s.ended&&s.time<300){libre(s);ha
 const contraElBanco=(s,quemar)=>terminar(s,()=>{
   const l=banco(s),a=lead(s);if(!l||a.act||l.roto&&(!quemar||l.fuego||l.quemado)){paso(s,53,2.2,2);return;}
   const p=s.people.find(p=>able(p)&&mine(s,p)&&p.activism>=70&&(!quemar||holds(p,'mechero')));if(p&&p.id!==s.ctrl)G.takeControl(s,p.id);
-  if(paso(s,l.x+l.w/2,1,.8)){const q=actionsOf(s,lead(s)).find(q=>q.id===(l.roto?'incendio':'escaparate'));if(q&&!q.dis)act(s,q.id,lead(s));}
+  if(paso(s,l.x+l.w/2,-3,.8)){const q=actionsOf(s,lead(s)).find(q=>q.id===(l.roto?'incendio':'escaparate'));if(q&&!q.dis)act(s,q.id,lead(s));}
 });
 const sacando=s=>terminar(s,()=>{
   const a=lead(s),van=s.people.filter(p=>p.fuera),miedo=s.people.filter(p=>p.doubt>0&&!p.hurt&&!p.held&&!p.kid).sort((p,q)=>gap(p,a)-gap(q,a))[0];

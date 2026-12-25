@@ -1,7 +1,7 @@
 import {LEVELS} from './levels.js';
 import {block,column,total,clamp,LEN} from './nucleo.js';
 const ABRE=['patrulla','moto','patrulla'],CIERRA=['coche','taxi','reparto','coche','coche','reparto'];
-const DELANTE=18,ENTRE=7.5,DETRAS=8,COLA=[0,7.2,13.4,22,28.6,37],CARRIL=[3.1,1.7,4.4],BORDE=.35,MARCHA=3.2,LADEA=1.1,LEJOS=34;
+const DELANTE=18,ENTRE=7.5,DETRAS=8,COLA=[0,7.2,13.4,22,28.6,37],CARRIL=[3.1,1.7,4.4],BORDE=1,MARCHA=3.2,LADEA=1.1,LEJOS=34;
 const agentes=P=>(P.front||0)+(P.tail||0)+(P.reserve||0)+(P.line||0);
 export const cuantosAbren=s=>{const L=LEVELS[s.level],n=total(s);return s.mando||L.desalojo||!agentes(L.police||{})?0:n<60?1:n<400?2:3;};
 export const cuantosCierran=s=>LEVELS[s.level].desalojo?0:clamp(2+Math.floor(total(s)/70),2,CIERRA.length);
