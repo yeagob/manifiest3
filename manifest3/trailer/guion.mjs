@@ -44,7 +44,7 @@ const T=TEXTOS[IDIOMA];
 export const DURA=112.2;
 export const PLANOS=[
   [0,'cierre',{negro:1,rojo:1,k:.8,entra:1.2,color:[2.7,3.7]}],[4.4,'ensena',{}],[6.2,'baila',{}],[7.8,'funcion',{}],[9.8,'llena',{}],
-  [12,'venta',{rasga:'negro',precio:12.9}],[14.6,'sola',{negro:1,k:1.5,de:.6}],[17,'acera',{negro:1}],[18.7,'cara',{negro:1,sale:.2}],
+  [12,'venta',{rasga:'negro',precio:12.9}],[14.6,'sola',{negro:1,k:1.5,de:.6}],[17,'acera',{negro:1}],[18.7,'cara',{negro:1}],
   [20,'monica',{ficha:0,rasga:'color'}],[22,'francisco',{ficha:1}],[24,'manuel',{ficha:2}],
   [26,'diez',{k:1.3}],[28.6,'vispera',{de:.6}],
   [32,'frente',{rasga:'rojo'}],[34,'charla',{zoom:[1.6,1.85,.5,.0],verbo:T.verbos[0]}],[36,'pintada',{verbo:T.verbos[1],lado:1}],[38,'juego',{zoom:[1.5,1.12,.42,.8],verbo:T.verbos[2]}],
