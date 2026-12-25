@@ -69,6 +69,6 @@ Aquí empieza cualquier trabajo sobre el juego. Elige la carpeta por lo que nece
 | &nbsp;&nbsp;↳ [Pasos](proceso/pasos/INDICE.md) | Un documento por paso, del primero al último: qué se buscaba, cómo se hizo, qué cambió y sus imágenes. | 72 |
 | [Producción](produccion/INDICE.md) | Compilar, probar, publicar, plan de trabajo y resultados de las pruebas. | 4 |
 | [Técnica](tecnica/INDICE.md) | Arquitectura, simulación, rendimiento, carga por zonas, móvil, WebGL y guardado. | 11 |
-| [Visión](vision/INDICE.md) | Qué juego es, qué ha decidido Santiago, qué deja para más adelante y qué significa cada palabra propia. | 6 |
+| [Visión](vision/INDICE.md) | Qué juego es, qué ha decidido Santiago, qué deja para más adelante y qué significa cada palabra propia. | 7 |
 
 <!-- arbol:fin -->
