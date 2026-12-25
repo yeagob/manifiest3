@@ -49,6 +49,8 @@ Lo más reciente va arriba, agrupado por día. Cada fila dice qué se decidió y
 | Quien manda crea los grupos, decide qué llevan y dónde van, y los mueve en vehículo por el mapa, con tiempo y complicaciones. Lo normal es que la policía cierre las calles prohibidas con cordones | [Repartir y mover a la policía](../policia/escuadrones.md#mover-refuerzos) |
 | Hay dos niveles de policía: agentes normales con coches normales, y antidisturbios como los Mossos, con «armaduras de Terminator» | [Vehículos](../policia/vehiculos.md#los-dos-niveles-de-agente) |
 | Delante de la mani suele avanzar un coche de policía, o varios, y detrás pueden venir coches y vehículos | [Vehículos](../policia/vehiculos.md#delante-y-detrás-de-la-mani) |
+| La calle ancha se usa en todas las misiones, con más elementos y siempre detrás. La parte de delante no se ensucia | [Calle ancha](../mundo/calle-ancha.md) |
+| Hay muchos más árboles, alguna boca de incendios y zonas en obras, que es de donde se sacan las piedras. Los contenedores son de varias clases y no van seguidos. Al fondo, alguien pasea a un perro. Sobre todo, elementos sencillos | [Calle ancha](../mundo/calle-ancha.md#qué-se-coloca-solo) |
 
 ## 24 de diciembre de 2026
 

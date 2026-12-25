@@ -1,8 +1,9 @@
+import {FACHADA} from './seccion.js';
 import {get,lead,block,able,holds,has,log,bump,deed,clamp} from './nucleo.js';
 import {who} from './gente.js';
 import {tr} from './idioma.js';
 const A=(id,puntos,pie,titular,efecto,ver)=>({id,puntos,pie,titular,efecto,ver});
-const Y={y:.2};
+const Y={y:FACHADA+.4};
 const media=l=>l.length?{x:l.reduce((n,q)=>n+q.x,0)/l.length,y:l.reduce((n,q)=>n+(q.y??Y.y),0)/l.length}:null;
 const varios=(l,n)=>l.length>=n?media(l):null;
 const local=(barrio,f)=>q=>varios(q.locales.filter(l=>(l.tipo==='comercio')===barrio&&f(l)),1);

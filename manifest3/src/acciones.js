@@ -1,4 +1,5 @@
 
+import {alPie} from './seccion.js';
 import {who} from './gente.js';
 import {LEVELS,GRAFFITI} from './levels.js';
 import {rnd,clamp,gap,block,mid,holds,has,able,isActivist,log,say,bump,deed,nearTruck,crowdNear,gastar,haySon,disturbio,voice,atHead,suena,enMeta,puedeAtacar,enFachada,elegido} from './nucleo.js';
@@ -8,10 +9,10 @@ import {ACC_MOBILIARIO,ARDE,arrojadizo} from './mobiliario.js';
 import {witness,openLine} from './policia.js';
 import {ACC_DESALOJO} from './desalojo.js';
 import {canto,chantsOf} from './gritos.js';
-import {lanzada} from './lanzamiento.js';
+import {lanzada,PARED} from './lanzamiento.js';
 import {localEn,nombreLocal,pintarLocal,romperLocal,quemarLocal} from './locales.js';
 import {tr} from './idioma.js';
-const face=(s,p)=>p.y<2.3;
+const face=(s,p)=>alPie(p);
 export const wallAt=(s,p)=>s.walls.find(w=>Math.abs(w.x-p.x)<w.w/2+.4);
 const aLaMano=(s,p)=>s.ctrl===p.id&&!p.kid&&!['o','g'].includes(p.en?.[0])&&wallAt(s,p)?.art<0;
 const delMuro=(s,p)=>face(s,p)&&aLaMano(s,p);
@@ -59,7 +60,7 @@ export const ACCIONES=tr([
   {id:'barricada',name:'Levantar una barricada',hint:'Tres personas y un contenedor. Corta el paso a los furgones.',who:(s,p)=>has(p,'tapado'),can:(s,p)=>!s.objects.some(o=>o.k==='contenedor'&&!o.dead&&!o.fire&&!o.bar&&Math.hypot(o.x-p.x,(o.y-p.y)*.8)<3)?tr('Busca un contenedor'):mates(s,p,6,q=>has(q,'tapado')).length<2?tr('Hacen falta tres del bloque tapado: tráete a tu gente'):'',pose:'strike',dur:2.4,
     done(s,p){const o=s.objects.filter(o=>o.k==='contenedor'&&!o.dead&&!o.bar).sort((a,b)=>gap(a,p)-gap(b,p))[0];o.bar=1;s.objects.push({id:s.objects.length,k:'escombros',x:o.x-1.2,y:2.4,life:100,fire:0,bar:1},{id:s.objects.length+1,k:'contenedor',x:o.x-.2,y:4.2,life:100,fire:0,bar:1});s.guard=true;deed(s,'barricada');bump(s,'tension',9);log(s,tr('Una barricada cubre la cola. Los furgones no podrán seguiros.'),'goal');witness(s,p,14);}},
   {id:'escaparate',name:'Romper el escaparate',nombre:(s,p)=>tr('Romper {nombreLocal}',{nombreLocal:nombreLocal(localEn(s,p))}),hint:'Tú decides contra quién. El barrio se fija en eso.',who:(s,p)=>puedeAtacar(s,p)&&(disturbio(s)||holds(p,'piedra')||holds(p,'pancarta')||holds(p,'bandera')||holds(p,'palo'))&&!!localEn(s,p)&&!localEn(s,p).roto,pose:'throw',dur:.7,
-    done(s,p){const l=localEn(s,p);if(!l||l.roto)return;if(holds(p,'piedra')){gastar(s,p,'piedra');s.stats.stones++;s.stones.push({x:p.x,y:p.y,x0:p.x,y0:p.y,tx:l.x+l.w/2,ty:.1,t:0,by:p.id,local:l.id});}else {if(holds(p,'palo'))gastar(s,p,'palo');romperLocal(s,p.id,l);}}},
+    done(s,p){const l=localEn(s,p);if(!l||l.roto)return;if(holds(p,'piedra')){gastar(s,p,'piedra');s.stats.stones++;s.stones.push({x:p.x,y:p.y,x0:p.x,y0:p.y,tx:l.x+l.w/2,ty:PARED,t:0,by:p.id,local:l.id});}else {if(holds(p,'palo'))gastar(s,p,'palo');romperLocal(s,p.id,l);}}},
   {id:'incendio',name:'Quemar el local',nombre:(s,p)=>tr('Quemar {nombreLocal}',{nombreLocal:nombreLocal(localEn(s,p))}),hint:'Hay casas encima. No tiene vuelta atrás.',who:(s,p)=>puedeAtacar(s,p)&&holds(p,'mechero')&&!!localEn(s,p)?.roto&&!localEn(s,p).fuego&&!localEn(s,p).quemado,can:(s,p)=>holds(p,'liquido')?'':tr('Hace falta líquido inflamable'),pose:'paint',dur:1.6,
     done(s,p){const l=localEn(s,p);if(!l?.roto||l.fuego||l.quemado)return;gastar(s,p,'liquido');quemarLocal(s,p,l);}},
   {id:'fuego',name:'Quemar',hint:'Se ve desde muy lejos y el barrio no lo perdona fácil.',who:(s,p)=>puedeAtacar(s,p)&&holds(p,'mechero'),can:(s,p)=>fuel(s,p)?'':tr('Busca algo que arda'),pose:'paint',dur:1.4,

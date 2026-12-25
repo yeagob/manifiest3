@@ -1,3 +1,4 @@
+import {APARCA} from './seccion.js';
 import {byId,CAST} from './cast.js';
 import {crew,reunir,register,KINDS,LEMAS} from './gente.js';
 import {LEVELS,THEMES} from './levels.js';
@@ -61,7 +62,7 @@ export function sanear(raw){
   if(ruta.length<2)ruta.unshift({id:'',x:0,to:120,opts:[{id:'lugar',name:tr('El mercado'),theme:'manana',ok:true,text:'',goal:null}]});
   const doc={formato:FORMATO,id:/^c-[a-z0-9]{4,20}$/.test(r.id)?r.id:nuevoId('c'),nivel:{name:txt(v.name,40,tr('Mani sin nombre')),kicker:txt(v.kicker,40,tr('Mani creada')),text:txt(v.text,140),auto:true,blocks,
     lema:LEMAS.some(l=>l.id===v.lema)?v.lema:'imprenta',tension:num(v.tension,0,80,14),cordon:v.cordon?1:0,infiltrado:v.infiltrado?true:undefined,
-    objects:lista(v.objects,LIMITES.objetos).filter(o=>tiene(TIPOS_OBJETO,o.k)).map(o=>({k:o.k,x:num(o.x,0,960,60),y:.6})),walls:lista(v.walls,LIMITES.muros).map(w=>({x:num(w.x,0,960,60),w:6})),
+    objects:lista(v.objects,LIMITES.objetos).filter(o=>tiene(TIPOS_OBJETO,o.k)).map(o=>({k:o.k,x:num(o.x,0,960,60),y:APARCA})),walls:lista(v.walls,LIMITES.muros).map(w=>({x:num(w.x,0,960,60),w:6})),
     police:{front:num(P.front,0,LIMITES.avanzadilla,0),tail:num(num(P.tail,0,LIMITES.policia,26)+num(P.flank,0,LIMITES.policia,0),0,LIMITES.policia,26),reserve:num(P.reserve,0,LIMITES.policia,12),vans:lista((Array.isArray(P.vans)?P.vans:[]).map(x=>({x})),LIMITES.furgones).map(q=>q.x),park:[]},
     peds:[20,200,num(v.peds?.[2],0,LIMITES.acera,24)],calls:[]},ruta,
     equipos:lista(r.equipos,LIMITES.equipos).map((e,k)=>({id:clave(e.id)||'grupo-'+(k+1),name:txt(e.name,40,tr('Grupo {n}',{n:k+1})),foco:[...new Set(Array.isArray(e.foco)?e.foco:[])].filter(f=>ids.has(f)||f==='cabeza'),lead:REPARTO.includes(e.lead)?e.lead:'',objetivos:lista(e.objetivos,LIMITES.objetivos).map(objetivo).filter(Boolean)}))};
@@ -80,7 +81,7 @@ export function ajustar(doc){
   R.forEach((g,i)=>{const w=g.to-g.x;g.id=i===0?'salida':i===R.length-1?'llegada':'cruce'+i;g.x=x;x=g.to=x+w;if(g.opts.length>1)g.ask=g.ask||tr('¿Por dónde seguimos?');else delete g.ask;});
   const fin=R[R.length-1],c=!!v.cordon;v.id=doc.id;v.length=fin.to;v.start=Math.min(58,R[0].to-8);v.cordon=c?fin.x:0;v.plaza={x:fin.x+(c?14:6),to:fin.to-4};
   const dentro=q=>Math.max(4,Math.min(fin.x-4,q));for(const l of [v.objects,v.walls])for(const o of l)o.x=dentro(o.x);
-  v.objects.forEach((o,i)=>{o.y=.6+(i%2)*.2;});v.peds=[Math.min(20,v.start),fin.x-2,v.peds[2]];
+  v.objects.forEach((o,i)=>{o.y=APARCA;});v.peds=[Math.min(20,v.start),fin.x-2,v.peds[2]];
   v.police.rx=fin.to-8;v.police.vans=v.police.vans.map((q,i)=>-5-7*i);v.police.park=[fin.to-14];if(c){v.police.line=40;v.police.park.push(fin.x+5);}else delete v.police.line;
   for(const b of v.blocks)if(b.wait)b.wait=Math.max(v.start+4,Math.min(fin.x-6,b.wait));
   const premio=R.some(g=>g.opts.some(o=>o.prize==='portales')),hay=bloqueDe(doc,'portales');

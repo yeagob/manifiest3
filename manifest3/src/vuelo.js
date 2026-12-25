@@ -1,7 +1,8 @@
+import {PIE} from './seccion.js';
 import {clamp} from './nucleo.js';
 export const BAJO=.5;
 export const ALTO=9;
-export const LADO=[.4,7.8];
+export const LADO=[PIE,7.8];
 const PECHO=1.2,MIRA=[-.6,.35];
 export const foco=(w,h)=>Math.max(w*.72,Math.min(h*.75,w*1.3));
 export const campoDe=(w,h,zoom=1)=>2*Math.atan(w/2/(foco(w,h)*zoom));

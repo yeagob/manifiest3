@@ -135,17 +135,21 @@ export const MAQUETAS={
   banco:()=>({color:'#8a6344',res:90,papel:papelde('tabla',.4,.5),
     partes:[...[-.72,.72].map(x=>caja(x-.05,x+.05,0,.4,.42,{lado:'hierro',caras:['hierro','hierro','hierro']})),caja(-.95,.95,.4,.47,.5,{lado:'liston',caras:['liston','liston','liston']}),{...caja(-.95,.95,.56,.9,.07,{lado:'respaldo',caras:['liston','liston','liston']}),centro:-.26}],
     arte:{hierro(g,R,put,a){put(g,a.caja(-2,-2,4,4),'#33474f',{shadow:0});},liston(g,R,put,{w,h,caja}){for(let i=1;i<3;i++)put(g,caja(-w/2,-h*i/3,w,.02),'#5a4030',{shadow:0});},respaldo(g,R,put,a){put(g,a.caja(-1,-.74,2,.03),'#5a4030',{shadow:0});}}}),
-  contenedor:()=>contenedor(c=>c,true),
+  boca:()=>({color:'#b7392f',res:110,papel:papelde('chapa',.4,.5),
+    partes:[caja(-.17,.17,0,.09,.34,{lado:'liso',caras:['liso','liso','liso']}),{perfil:[[-.12,.09],[-.12,.56],[.12,.56],[.12,.09]],ancho:.24,lado:'cuerpo',caras:['cuerpo','liso','cuerpo']},{perfil:[[-.15,.56],[-.09,.72],[.09,.72],[.15,.56]],ancho:[.3,.16],lado:'liso',caras:['liso','tapon','liso']},...[1,-1].map(s=>({...caja(-.06,.06,.36,.48,.1,{lado:'tapon',caras:['tapon','tapon','tapon']}),centro:s*.17}))],
+    arte:{cuerpo(g,R,put,{w,h,caja}){put(g,caja(-w/2,-h+.03,w,.05),'#8a2b27',{shadow:0});put(g,caja(-w/2,-h*.36,w,.05),CREAM,{shadow:0});},tapon(g,R,put,{w,h,caja}){put(g,caja(-w,-h*2,w*2,h*3),GOLD,{shadow:0});}}}),
+  contenedor:i=>contenedor(c=>c,true,RESIDUOS()[i%5]),
   'contenedor!':()=>contenedor(c=>mix(c,'#1f1a19',.82),false)
 };
-function contenedor(f,vivo){
-  const cuerpo=f('#5c8067'),tapa=f('#37523f'),chapa=papelde('chapa',.5,.7),nervios=(g,R,put,{w,h,caja})=>{for(let x=-w/2+.22;x<w/2-.1;x+=.36)put(g,caja(x,-h+.14,.05,h-.2),shade(cuerpo,-.2),{shadow:1});};
+const RESIDUOS=()=>[[tr('PAPEL'),'#3f6a8c','#27465f'],[tr('RESTO'),'#6b706c','#454a48'],[tr('VIDRIO'),'#5c8067','#37523f'],[tr('ENVASES'),'#cfa23a','#93701f'],[tr('ORGÁNICA'),'#8a6344','#5c3f2a']];
+function contenedor(f,vivo,[nombre,uno,dos]=['','#5c8067','#37523f']){
+  const cuerpo=f(uno),tapa=f(dos),chapa=papelde('chapa',.5,.7),nervios=(g,R,put,{w,h,caja})=>{for(let x=-w/2+.22;x<w/2-.1;x+=.36)put(g,caja(x,-h+.14,.05,h-.2),shade(cuerpo,-.2),{shadow:1});};
   return {color:cuerpo,papel:chapa,res:120,
     partes:[{perfil:[[-.8,.2],[-.98,1.2],[.98,1.2],[.8,.2]],ancho:[.84,1.04],lado:'cuerpo',caras:['costado','fondo','costado']},
       {perfil:vivo?[[-1.05,1.18],[-1.05,1.29],[-.86,1.46],[.86,1.46],[1.05,1.29],[1.05,1.18]]:[[-1.05,1.18],[-1.05,1.24],[-.5,1.3],[.7,1.44],[1.05,1.26],[1.05,1.18]],ancho:[1.16,.94],lado:'tapa',caras:['tapa','tapa','cubierta','tapa','tapa']},
       ...[-.58,.58].flatMap(x=>[1,-1].map(s=>({...rueda(x,s,.3,.14)}))),...[-1,1].map(s=>({...caja(s>0?.9:-1.1,s>0?1.1:-.9,.92,1.0,.3,{lado:'tapa',caras:['tapa','tapa','tapa']}),caja:[s>0?.98:-1.1,s>0?1.1:-.98,-.15,.15,.9,1]}))],
     arte:{...comunes,
-      cuerpo(g,R,put,a){nervios(g,R,put,a);if(vivo){put(g,[[-.44,-.68],[.44,-.71],[.45,-.38],[-.43,-.35]],CREAM,{text:.12});rotulo(g,R,a,tr('PAPEL'),0,-.53,.21,INK);}},
+      cuerpo(g,R,put,a){nervios(g,R,put,a);if(vivo){put(g,[[-.44,-.68],[.44,-.71],[.45,-.38],[-.43,-.35]],CREAM,{text:.12});rotulo(g,R,a,nombre,0,-.53,Math.min(.21,1.08/nombre.length),INK);}},
       costado(g,R,put,a){nervios(g,R,put,a);if(vivo)put(g,disco(0,-.52,.17),CREAM);},
       tapa(g,R,put,{w,h}){put(g,[[-3,-3],[3,-3],[3,3],[-3,3]],tapa,{shadow:0,dots:.2});},
       cubierta(g,R,put,{w,h,caja}){put(g,[[-3,-3],[3,-3],[3,3],[-3,3]],tapa,{shadow:0,dots:.2});if(vivo)for(const x of [-.42,.42])put(g,disco(x,-h/2,.18),'#1f2f25');for(const y of [-h+.05,-.1])put(g,caja(-w/2,y,w,.05),shade(tapa,.12),{shadow:0});}}};

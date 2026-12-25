@@ -5,7 +5,7 @@ import {lead,dar} from '../src/nucleo.js';
 import {LEVELS,ORDEN,APARTE} from '../src/levels.js';
 import {act,actionsOf} from '../src/acciones.js';
 import {MARCAS,CLASES,estadoLocal,localEn} from '../src/locales.js';
-const nueva=(tipo,nivel='grande')=>{const s=newGame(nivel,null,5);if(s.ev)answer(s,0);s.cops=[];for(const i of [1,2]){s.ev={k:'cruce',i};answer(s,0);}s.traffic=0;const p=lead(s),l=s.locales.find(l=>l.tipo===tipo&&l.x>0);p.x=p.ox=l.x+1;p.y=p.oy=1;p.activism=90;return {s,p,l};};
+const nueva=(tipo,nivel='grande')=>{const s=newGame(nivel,null,5);if(s.ev)answer(s,0);s.cops=[];for(const i of [1,2]){s.ev={k:'cruce',i};answer(s,0);}s.traffic=0;const p=lead(s),l=s.locales.find(l=>l.tipo===tipo&&l.x>0);p.x=p.ox=l.x+1;p.y=p.oy=-3;p.activism=90;return {s,p,l};};
 const corre=(s,t)=>{for(let i=0;i<t*30;i++){s.cops=[];step(s);}};
 test('los locales no se pisan entre sí ni tapan los muros',()=>{for(const k of [...ORDEN,...APARTE]){const l=newGame(k).locales;l.sort((a,b)=>a.x-b.x).forEach((q,i)=>{assert(MARCAS[q.tipo].some(m=>m.id===q.marca)&&CLASES[q.tipo]);if(i)assert(q.x>=l[i-1].x+l[i-1].w);for(const w of LEVELS[k].walls)assert(q.x>=w.x+w.w/2||q.x+q.w<=w.x-w.w/2);});}});
 test('todas las misiones con ruta larga tienen locales de las cuatro clases',()=>{for(let r=0;r<3;r++){const s=newGame('grande');for(const e of [1,2]){s.ev={k:'cruce',i:e};answer(s,Math.min(r,e));}for(const k in CLASES)assert(s.locales.some(q=>q.tipo===k),r+k);assert(s.locales.filter(q=>q.x>60).length>=2&&s.locales.some(q=>q.x>60&&q.tipo!=='comercio'),'ruta '+r);s.locales.forEach((q,i)=>assert.equal(q.id,i));}});

@@ -1,3 +1,4 @@
+import {ALCANCE} from './seccion.js';
 import {LEVELS} from './levels.js';
 import {RUTAS} from './rutas.js';
 import {clamp,bump,deed,log,say,get,pick,able,suena} from './nucleo.js';
@@ -35,7 +36,7 @@ export function localesDe(level){
 export function localesDelCruce(s,g,o){if(!LEVELS[s.level].locales)abrir(s.level,g,o,g.x,s.locales);}
 export const nombreLocal=l=>MARCAS[l.tipo].find(m=>m.id===l.marca)?.name||l.name||CLASES[l.tipo].name;
 export const estadoLocal=l=>l.fuego>0?'ardiendo':l.quemado?'quemado':l.roto?'roto':l.pintado?'pintado':'intacto';
-export const localEn=(s,p)=>p.y<2.6?(s.locales||[]).find(l=>p.x>l.x-.3&&p.x<l.x+l.w+.3):null;
+export const localEn=(s,p)=>p.y<ALCANCE+.3?(s.locales||[]).find(l=>p.x>l.x-.3&&p.x<l.x+l.w+.3):null;
 function efecto(s,p,l,k){
   for(const [q,n] of Object.entries(CLASES[l.tipo][k]))bump(s,q,n);
   if(k==='pintar')return;

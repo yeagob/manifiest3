@@ -1,3 +1,4 @@
+import {PIE,ACERA} from './seccion.js';
 import {tr,region} from './idioma.js';
 import {LEVELS} from './levels.js';
 import {RUTAS} from './rutas.js';
@@ -24,7 +25,7 @@ const DIST={acompanar:9,linea:5.5,cargar:5.5,retirar:20};
 const DELANTE={acompanar:0,linea:0,cargar:0,retirar:9};
 const cop=(id,g,i)=>({id,equipo:g.id,clase:g.unidad,lleva:llevaDe(g,i),n:i,mode:'mando',base:'mando',x:-99,y:1+i%6*.8,ox:-99,oy:1,hx:0,hy:0,dir:-1,v:0,walk:0,cool:0,t:0,target:null,calm:false,golpe:0,animo:66+(i*7)%20,miedo:8+(i*5)%12,cansancio:6+(i*3)%10,rabia:8+(i*11)%14,herido:false,fuera:false,baja:'',pega:0,insultos:0});
 export function salidasDe(level){
-  return RUTAS[level].flatMap(g=>g.opts[0].via?.cruces||[]).filter(c=>c.x>8&&c.x<LEVELS[level].cordon-4).map(c=>({x:c.x,y:c.lado==='frente'?6.05:.12,name:c.name,lado:c.lado,w:c.w}));
+  return RUTAS[level].flatMap(g=>g.opts[0].via?.cruces||[]).filter(c=>c.x>8&&c.x<LEVELS[level].cordon-4).map(c=>({x:c.x,y:c.lado==='frente'?6.05:ACERA,name:c.name,lado:c.lado,w:c.w}));
 }
 export const nuevoMando=()=>({plan:null,gente:0,listo:false,equipos:[],salidas:[],prohibidas:[],colados:[],avisadas:[],elegidas:[],orden:{k:'camino',t:0},ira:0,tregua:0,hablo:-99,espera:0,tira:4,disuelve:null,cargas:0,sinOrden:0,aviso:[],calle:0,obedece:'',fin:0,golpes:0,parte:null});
 export function adaptarMando(s){
@@ -241,7 +242,7 @@ function marcha(s,dt){
     const [x,y]=sitio(s,e,c);let tx=x;if(c.huye>0){c.huye=Math.max(0,c.huye-dt);tx=x-hacia(e)*7;c.miedo=clamp(c.miedo-dt*2.4,0,100);}
     if(Math.abs(tx-c.x)>45){c.x=c.ox=tx;c.y=c.oy=y;}
     if(walkTo(c,tx,y,e.orden==='cargar'?3.4:3.1,dt))c.dir=e.sitio||esCruce(e.lugar)?(cabeza(s)+cola(s)>c.x*2?1:-1):hacia(e);
-    golpear(s,c,e,dt);c.x=Math.min(c.x,LEN(s)+8);c.y=clamp(c.y,.3,6.1);pace(c,dt);if((s.tick+c.n)%6===0)sentir(s,c,e,dt*6);
+    golpear(s,c,e,dt);c.x=Math.min(c.x,LEN(s)+8);c.y=clamp(c.y,PIE,6.1);pace(c,dt);if((s.tick+c.n)%6===0)sentir(s,c,e,dt*6);
   }
   rodar(s,dt);for(const v of s.vans)if(v.off!==undefined&&!v.viaje){const x=cola(s)-14+v.off-fondo(s,'detras');v.x+=clamp(x-v.x,-3*dt,3*dt);}
 }

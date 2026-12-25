@@ -102,5 +102,6 @@ Las decisiones de Santiago, que van en [Decisiones](../../vision/decisiones.md).
 | [Dos niveles de policía y vehículos con la mani](2026-12-25-0907-dos-niveles-de-policia-y-vehiculos-con-la-mani.md) | Agentes de diario con gorra, antidisturbios con armadura de placas y coches delante y detrás de la mani. | hecho |
 | [Aceras nuevas y propuesta de calle ancha](2026-12-25-0914-aceras-nuevas-y-propuesta-de-calle-ancha.md) | Las aceras ganan baldosas y bordillo, y se prueba una calle con más fondo para coches aparcados y árboles. | hecho |
 | [Escuadrones y refuerzos por el mapa](2026-12-25-0921-escuadrones-y-refuerzos-por-el-mapa.md) | El despliegue pasa a repartir hasta 1.300 agentes en escuadrones, y el turno gana un mapa para moverlos. | hecho |
+| [Calle ancha con árboles y obras](2026-12-25-0938-calle-ancha-con-arboles-y-obras.md) | La calle ancha pasa a todas las misiones, con más árboles, obras, contenedores variados y perros. | hecho |
 
 <!-- arbol:fin -->

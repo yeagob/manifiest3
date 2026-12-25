@@ -60,7 +60,7 @@ test('cantar va primero y bailar solo sale si hay música cerca',()=>{
   const p=get(s,'marcos');p.x=a.x+2;p.y=a.y;p.pose='music';assert(l().includes('bailar'));
 });
 test('los locales se atacan en los disturbios y no en las manis tranquilas',()=>{
-  for(const [n,t,si] of [['tapadas',60,true],['tapadas',10,false],['papel',60,false]]){const s=newGame(n,null,3),a=lead(s),l=s.locales.find(q=>q.x>0);a.activism=50;a.items=[];a.x=l.x+1;a.y=1;s.tension=t;assert.equal(actionsOf(s,a,2).some(q=>q.id==='escaparate'),si,n+t);}
+  for(const [n,t,si] of [['tapadas',60,true],['tapadas',10,false],['papel',60,false]]){const s=newGame(n,null,3),a=lead(s),l=s.locales.find(q=>q.x>0);a.activism=50;a.items=[];a.x=l.x+1;a.y=-3;s.tension=t;assert.equal(actionsOf(s,a,2).some(q=>q.id==='escaparate'),si,n+t);}
 });
 test('quien habla contigo te espera y la charla no se corta',()=>{
   const s=newGame('gatos'),a=lead(s),p=get(s,'monica');p.x-=8;Object.assign(a,{x:p.x-1.5,y:p.y,ord:'sola'});assert(ordenar(s,'hablar','monica'));const x=p.x;

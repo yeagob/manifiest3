@@ -1,7 +1,9 @@
+import {PIE} from './seccion.js';
 import {lead,get,clamp,gap,edge,block} from './nucleo.js';
 import {near} from './sim.js';
 import {sobrePancarta} from './pancarta.js';
 import {rodeo} from './lona.js';
+import {aparcados,esquivar,despejado} from './estorbos.js';
 import {extremos} from './mapa.js';
 import {tr} from './idioma.js';
 const LENTO=24;
@@ -10,7 +12,8 @@ export function makeControl({lienzo,scene,estado,hacer,v,activo,al}){
   const quieto=()=>{meta=null;teclas.clear();},cosa=q=>['objeto','coche','npc','suelto','local','muro','fachada'].includes(q.k);
   const punto=e=>{const r=lienzo.getBoundingClientRect();return [e.clientX-r.left,e.clientY-r.top];};
   const que=(X,Y)=>{const s=estado(),q=scene.tocar(s,X,Y);if(q&&!['suelo','local','muro','fachada'].includes(q.k))return q;const w=scene.mundo(X,Y);if(sobrePancarta(s,w))return {k:'pancarta'};return q||{k:'suelo',x:w.x,y:w.y};};
-  function andar(w,run){v.mira=null;meta={x:clamp(w.x,-400,edge(estado())),y:clamp(w.y,.35,5.6),run,t:0};v.marca={x:meta.x,y:meta.y,t:1};}
+  const coches=()=>aparcados(scene.calle?.()?.adornos?.()||[]);
+  function andar(w,run){v.mira=null;w=despejado(w,coches());meta={x:clamp(w.x,-400,edge(estado())),y:clamp(w.y,PIE,5.6),run,t:0};v.marca={x:meta.x,y:meta.y,t:1};}
   function irA(id){v.mira=null;meta={id,t:0,cerca:0};}
   function irCosa(w,vale,al,sigue=null){const a=lead(estado());if(!a)return;if(vale()){quieto();al();return;}andar(w,Math.abs(w.x-a.x)>6);Object.assign(meta,{vale,al,sigue});}
   function toque(X,Y,tipo){
@@ -62,7 +65,8 @@ export function makeControl({lienzo,scene,estado,hacer,v,activo,al}){
     arrastra(dt);const x=k('KeyD','ArrowRight')-k('KeyA','ArrowLeft');if(!x)return;
     const [a,b]=extremos(estado());v.mira=clamp((v.mira??scene.cam.x)+x*dt*(k('ShiftLeft','ShiftRight')?LENTO:LENTO/2),a-6,b+6);
   }
-  function entrada(dt){
+  function entrada(dt){const i=pasos(dt),a=lead(estado());return a?esquivar(a,i,coches()):i;}
+  function pasos(dt){
     const s=estado(),a=lead(s);arrastra(dt);
     const x=k('KeyD','ArrowRight')-k('KeyA','ArrowLeft'),y=k('KeyS','ArrowDown')-k('KeyW','ArrowUp'),run=!!k('ShiftLeft','ShiftRight');
     if(x||y){meta=null;v.mira=null;return {x,y,run};}
