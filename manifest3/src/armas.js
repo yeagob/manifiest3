@@ -1,26 +1,20 @@
 import {tr} from './idioma.js';
 import {rnd,clamp,gap,able,bump,suena} from './nucleo.js';
 import {AGENTES,TEMPLES} from './agentes.js';
+import {DOTACION} from './fuerza.js';
 import {wound} from './policia.js';
 import {registrar} from './relato.js';
 import {impacto,LEVE,HERIDA,GRAVE} from './impactos.js';
-import {avisa,enPie,deEquipo,equipo,cortoDe} from './mando.js';
-export const EQUIPACION=tr({casco:'Casco',escudo:'Escudo',porra:'Porra',pelotas:'Pelotas de goma',gas:'Gases'});
-export const DOTACION_BASE=['casco','escudo','porra','pelotas','gas'];
+import {avisa,enPie,deEquipo,equipo,cortoDe} from './equipos.js';
 export const MUNICION={pelotas:12,gas:4};
 export const ALCANZA={pelotas:18,gas:26};
 export const RODEAN=5;
-const DEFENSA=['casco','escudo','porra'],CADA=6,APUNTA=.6,SALE=.25,RECARGA={pelotas:1.4,gas:3},VELOCIDAD={pelotas:42,gas:15},MINIMO={pelotas:1.5,gas:5},IRA={pelotas:5,gas:8};
+const DEFENSA=['casco','escudo','porra'],APUNTA=.6,SALE=.25,RECARGA={pelotas:1.4,gas:3},VELOCIDAD={pelotas:42,gas:15},MINIMO={pelotas:1.5,gas:5},IRA={pelotas:5,gas:8};
 const ERROR={pelotas:.045,gas:.035},DA=.95,CERCA=7,ASUSTA=5,NUBE=4.5,DURA=18,AGUANTA=3,PIERDE=2.5,CORRO=2.2,SOLO=1.8;
 export const lleva=(c,k)=>c.lleva?c.lleva.includes(k):DEFENSA.includes(k);
 export const queda=(c,k)=>lleva(c,k)?c.municion?.[k]||0:0;
 export const municion=(s,id,k)=>enPie(s,id).reduce((n,c)=>n+queda(c,k),0);
-export function dotar(l,dotacion=DOTACION_BASE){
-  l.forEach((c,i)=>{
-    const arma=dotacion.includes('pelotas')&&(i%CADA===1||l.length===1)?'pelotas':dotacion.includes('gas')&&(i%CADA===4||l.length<5&&i===l.length-1)?'gas':'';
-    c.lleva=dotacion.filter(k=>k===arma||DEFENSA.includes(k)&&!(k==='escudo'&&arma));c.municion=arma?{[arma]:MUNICION[arma]}:{};c.dispara=0;c.arma='';c.recarga=0;c.tiro=null;c.rodeado=0;c.perdido=[];
-  });
-}
+export const armar=c=>{const arma=['pelotas','gas'].find(k=>c.lleva.includes(k));return Object.assign(c,{municion:arma?{[arma]:MUNICION[arma]}:{},dispara:0,arma:'',recarga:0,tiro:null,rodeado:0,perdido:[]});};
 export function noDispara(s,e,k){
   const l=deEquipo(s,e.id).filter(c=>lleva(c,k));
   return !l.length?tr('Nadie lo lleva'):e.lugar==='reserva'&&!e.sitio?tr('Está en la reserva. Úsalo de relevo'):e.orden==='cargar'?tr('Está cargando'):!municion(s,e.id,k)?tr('Se ha gastado la munición'):'';
@@ -106,4 +100,4 @@ export function armasStep(s,dt){
   for(const g of s.gases){g.t+=dt;g.r=Math.min(NUBE,.8+g.t*1.5);g.fuerza=g.t<1?.3+g.t*.7:clamp(1-(g.t-6)/(g.dur-6),0,1);if(s.tick%6===0)gasear(s,g,dt*6);}
   if(s.gases.length)s.gases=s.gases.filter(g=>g.t<g.dur);
 }
-export const cosas=l=>l.map(k=>EQUIPACION[k].toLowerCase());
+export const cosas=l=>l.map(k=>DOTACION[k].name.toLowerCase());

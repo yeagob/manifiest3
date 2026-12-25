@@ -29,7 +29,7 @@ La prensa se pone del lado de quien no empezó. Manda lo primero que grabe una c
 | Lo primero | Hace falta una cámara cerca | De qué lado se pone |
 |---|---|---|
 | Una piedra contra los escudos, un fuego, un escaparate roto o un empujón al cordón | Sí. Si nadie lo graba, no consta | Del de la policía |
-| Una carga policial | No. Siempre la graba alguien desde un balcón | Del de quienes se manifiestan |
+| Una carga policial, una pelota de goma o un bote de gas | No. Siempre la graba alguien desde un balcón | Del de quienes se manifiestan |
 
 Pintar o pegar carteles no cuenta como incidente. Lo que provoca una persona infiltrada sí cuenta, si hay una cámara cerca. Qué es una cámara se explica en [Táctica policial](../policia/tactica.md#delante-de-una-cámara).
 

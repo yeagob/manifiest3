@@ -118,4 +118,5 @@ export const EN={
   'La policía disparó pelotas de goma y lanzó gases.':'Police fired rubber bullets and tear gas.',
   'La policía disparó pelotas de goma.':'Police fired rubber bullets.',
   'La policía lanzó gases.':'Police fired tear gas.',
+  'Equipo de {a}':'{a}’s team'
 };

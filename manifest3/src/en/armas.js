@@ -1,9 +1,4 @@
 export const EN={
-  'Casco':'Helmet',
-  'Escudo':'Shield',
-  'Porra':'Baton',
-  'Pelotas de goma':'Rubber bullets',
-  'Gases':'Tear gas',
   'Nadie lo lleva':'Nobody is carrying it',
   'Está en la reserva. Úsalo de relevo':'In reserve. Use them as relief',
   'Está cargando':'They are charging',
