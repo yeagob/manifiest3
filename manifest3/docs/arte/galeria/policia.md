@@ -24,6 +24,7 @@ Estás en: [Documentación de Manifiest](../../INDICE.md) › [Arte](../INDICE.m
 - [Una detención](#una-detención)
 - [Al mando de la policía](#al-mando-de-la-policía)
 - [Vehículos, luces y gas](#vehículos-luces-y-gas)
+- [Los dos niveles y la comitiva](#los-dos-niveles-y-la-comitiva)
 - [Heridos](#heridos)
 - [Relacionado](#relacionado)
 
@@ -134,6 +135,16 @@ Todos los efectos a la vez, colocados a mano.
 ![Un furgón encendido y gas, vistos desde dentro de la mani](../../capturas/policia/luces-360.jpg)
 
 Lo mismo en la vista de 360 grados.
+
+## Los dos niveles y la comitiva
+
+![Agentes de diario con gorra y antidisturbios con armadura, escudo y armas](../../capturas/policia/dos-niveles.jpg)
+
+Colocados a mano. A la agente del centro le han quitado el casco y el escudo.
+
+![Dos vehículos de policía avanzan delante de la mani](../../capturas/policia/comitiva-delante.jpg)
+
+![Un coche y un taxi siguen a la mani](../../capturas/policia/comitiva-detras.jpg)
 
 ## Heridos
 

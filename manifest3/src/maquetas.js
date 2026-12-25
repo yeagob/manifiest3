@@ -40,6 +40,18 @@ const coche=(color,mas={})=>{
 const barraLuz=(x,h,ancho,largo=.26)=>({...caja(x-largo/2,x+largo/2,h,h+.17,ancho,{lado:'faro',caras:['faro','faro','faro'],luz:true}),caja:[x-largo/2,x+largo/2,-ancho/2,ancho/2,h+.02,h+.17]});
 const faro=(g,R,put,{w,h,caja})=>{put(g,caja(-w,-h*2,w*2,h*3),LUZ,{shadow:0,dots:.25});if(w>.6)put(g,caja(-.09,-h*2,.18,h*3),CREAM,{shadow:0});};
 const reja=(g,R,put,x,y,w,h)=>{luna(g,R,put,[[x,y],[x+w,y],[x+w,y+h],[x,y+h]],VIDRIO);g.strokeStyle='#1d3d5b';g.lineWidth=.022*R;for(let k=1;k<6;k++){g.beginPath();g.moveTo((x+k*w/6)*R,y*R);g.lineTo((x+k*w/6)*R,(y+h)*R);g.stroke();}};
+const todo=c=>(g,R,put)=>put(g,[[-4,-4],[4,-4],[4,4],[-4,4]],c,{shadow:0,text:.1});
+const arcos=(g,R,put,xs,r,c)=>{for(const x of xs)put(g,disco(x,-r,r+.09).map(([q,y])=>[q,Math.min(-.3,y)]),c,{shadow:0});};
+const barrotes=(g,R,put,x,y,w,h,n,c='#2d3338',l='#b9c0c0')=>{put(g,[[x,y],[x+w,y],[x+w,y+h],[x,y+h]],c,{shadow:0});g.strokeStyle=l;g.lineWidth=.026*R;for(let k=1;k<n;k++){g.beginPath();g.moveTo((x+k*w/n)*R,y*R);g.lineTo((x+k*w/n)*R,(y+h)*R);g.stroke();}};
+const techado=(x0,x1,h,alto,ancho,mas)=>({...caja(x0,x1,h-.02,h+alto,ancho,mas),caja:[x0,x1,-ancho/2,ancho/2,h,h+alto]});
+const furgoneta=({x0,x1,xm,xf,alto,cabina,cinta,ancho=1.86,eje,r,cristal=VIDRIO2,partes=[],arte={},cab,...mas})=>({res:112,...mas,
+  partes:[caja(x0,x1,.42,alto,ancho,{lado:'lado',caras:['puertas','techo','testero']}),
+    {perfil:[[x1,.42],[x1,cabina],[x1+(xm-x1)*.55,cabina+.02],[xm,cinta],[xm,.42]],ancho:[ancho-.08,ancho-.2],lado:'lado',caras:['liso','sobre','luna']},
+    {perfil:[[xm,.42],[xm,cinta],[xf-.03,cinta-.14],[xf,.42]],ancho:[ancho-.1,ancho-.16],lado:'lado',caras:['liso','sobre','frente']},...partes,...ruedas(eje,ancho/2-.02,r)],
+  arte:{...comunes,faro,testero:todo(mas.color),sobre:todo(cab),
+    lado(g,R,put,a){put(g,a.caja(x1,-3,3,4),cab,{shadow:0,text:.1});const m=x1+(xm-x1)*.55;luna(g,R,put,[[x1+.12,-cabina+.14],[m-.06,-cabina+.13],[xm-.18,-cinta-.02],[x1+.12,-cinta-.02]],cristal);g.strokeStyle='rgba(37,32,31,.5)';g.lineWidth=.02*R;g.strokeRect((x1+.07)*R,-(cinta+.02)*R,(xm-x1-.14)*R,(cinta-.6)*R);put(g,a.caja(x1+.16,-cinta+.14,.18,.05),INK,{shadow:0});arte.franja?.(g,R,put,a);put(g,a.caja(xf-.22,-cinta+.22,.24,.2),GOLD);arte.cajon(g,R,put,a);arcos(g,R,put,eje,r,'#2b2425');},
+    frente(g,R,put,a){todo(cab)(g,R,put);parrilla(GOLD,.6)(g,R,put,a);},luna:lunaEntera(.1,cristal),techo:todo(mas.color),...arte}});
+const plancha='#54616b',NOCHE='#1f3a56',HUESO='#dfe3cf';
 export const MAQUETAS={
   coche:i=>coche(COLORES[i%COLORES.length]),
   patrulla:()=>coche(CLARO,{luces:[[-.25,.36,1.58],[-.25,-.36,1.58]],papel:impreso('expediente',.6,.5),partes:[barraLuz(-.25,1.47,1.0)],
@@ -57,6 +69,51 @@ export const MAQUETAS={
       },
       cola(g,R,put,a){g.strokeStyle='#1d3d5b';g.lineWidth=.03*R;g.beginPath();g.moveTo(0,0);g.lineTo(0,-a.h*R);g.stroke();for(const x of [-.72,.08])reja(g,R,put,x,-1.74,.64,.56);put(g,a.caja(-1,-.82,2,.24),'#dfe3cf',{shadow:1});cartel(g,R,tr('POLICÍA'),0,-.7,.2,AZUL);for(const s of [-1,1])put(g,a.caja(s*.8-.09,-.5,.18,.3),RED);},
       frente:parrilla(GOLD,.6),luna:lunaEntera(.1),techo(g,R,put,{h}){cartel(g,R,'07',-.6,-h/2,1,'#dfe3cf');}}}),
+  antidisturbios:()=>({color:NOCHE,luces:[[1.15,.5,3],[1.15,-.5,3],[-2.7,0,3]],res:112,papel:impreso('expediente',.7,.35),
+    partes:[{perfil:[[-2.85,.4],[-2.85,2.82],[1.6,2.86],[2.3,1.7],[2.3,.4]],ancho:[1.96,1.84],lado:'lado',caras:['cola','techo','luna']},
+      {perfil:[[2.3,.4],[2.3,1.7],[2.78,1.5],[2.82,.4]],ancho:[1.92,1.84],lado:'lado',caras:['liso','liso','frente']},
+      caja(2.82,3,.3,1.4,1.7,{lado:'plancha',caras:['plancha','plancha','empuje']}),techado(-2.5,.6,2.86,.12,1.4,{lado:'plancha',caras:['plancha','baca','plancha']}),
+      barraLuz(1.15,2.86,1.5,.3),barraLuz(-2.7,2.86,.9,.22),...ruedas([-1.75,1.7],.95,.5)],
+    arte:{...comunes,faro,plancha:todo(plancha),
+      lado(g,R,put,a){
+        put(g,a.caja(-3,-1.36,6,.32),HUESO,{shadow:1});put(g,a.caja(-3,-1.04,6,.1),'#a53a32',{shadow:0});put(g,a.caja(-3,-.72,6,.34),'#14202c',{shadow:0});
+        for(let i=0;i<4;i++){const x=-2.62+i*.88;luna(g,R,put,[[x,-2.52],[x+.72,-2.52],[x+.72,-1.8],[x,-1.8]],VIDRIO);g.strokeStyle='#0f1b27';g.lineWidth=.022*R;g.beginPath();for(let k=1;k<5;k++){g.moveTo((x+k*.144)*R,-2.52*R);g.lineTo((x+k*.144)*R,-1.8*R);}for(let k=1;k<4;k++){g.moveTo(x*R,(-2.52+k*.18)*R);g.lineTo((x+.72)*R,(-2.52+k*.18)*R);}g.stroke();}
+        luna(g,R,put,[[1.04,-2.58],[1.52,-2.6],[2.04,-1.74],[1.04,-1.74]]);g.strokeStyle='#0f1b27';g.lineWidth=.022*R;g.beginPath();for(let k=1;k<6;k++){const x=1.04+k*.16;g.moveTo(x*R,Math.min(-1.74,-2.6+Math.max(0,x-1.52)*1.66)*R);g.lineTo(x*R,-1.74*R);}g.stroke();g.strokeRect(.96*R,-2.68*R,1.14*R,2.02*R);
+        rotulo(g,R,a,tr('POLICÍA'),-.95,-1.19,.27,NOCHE);rotulo(g,R,a,tr('ANTIDISTURBIOS'),-.02,-.55,.2,HUESO);put(g,a.caja(2.58,-1.3,.24,.22),GOLD);arcos(g,R,put,[-1.75,1.7],.5,'#0f1822');
+      },
+      cola(g,R,put,a){put(g,a.caja(-2,-1.36,4,.32),HUESO,{shadow:1});g.strokeStyle='#0f1b27';g.lineWidth=.03*R;g.beginPath();g.moveTo(0,0);g.lineTo(0,-a.h*R);g.stroke();for(const x of [-.76,.1])reja(g,R,put,x,-2.2,.66,.62);cartel(g,R,tr('POLICÍA'),0,-.8,.25,NOCHE);for(const q of [-1,1])put(g,a.caja(q*.82-.09,-.5,.18,.3),RED);},
+      frente:parrilla(GOLD,.7),empuje(g,R,put,a){todo(plancha)(g,R,put);for(let i=0;i<4;i++)put(g,a.caja(-a.w/2,-a.h+.12+i*.25,a.w,.09),'#14202c',{shadow:0});},
+      baca(g,R,put,a){todo('#8b98a3')(g,R,put);for(let i=0;i<8;i++)put(g,a.caja(-a.w/2+.2+i*.38,-a.h,.07,a.h),plancha,{shadow:0});},
+      luna(g,R,put,a){lunaEntera(.1)(g,R,put,a);g.strokeStyle='#0f1b27';g.lineWidth=.022*R;g.beginPath();for(let k=1;k<9;k++){g.moveTo((-a.w/2+k*a.w/9)*R,-a.h*R);g.lineTo((-a.w/2+k*a.w/9)*R,0);}g.stroke();},techo(g,R,put,a){cartel(g,R,'07',a.w*.36,-a.h/2,.9,HUESO);}}}),
+  celular:()=>furgoneta({color:'#e4e1d0',cab:AZUL,luces:[[1.3,.4,2.56],[1.3,-.4,2.56],[-2.45,0,2.9]],papel:impreso('expediente',.8,.45),x0:-2.62,x1:1.05,xm:2.2,xf:2.6,alto:2.76,cabina:2.38,cinta:1.5,eje:[-1.5,1.62],r:.44,
+    partes:[barraLuz(1.3,2.4,1.2),barraLuz(-2.45,2.76,.9,.24),{...caja(-2.68,-2.63,.5,2.66,1.7,{lado:'hueco',caras:['hueco','hueco','hueco']}),abre:'abierto'},...[1,-1].map(q=>({...caja(-3.46,-2.69,.5,2.66,.06,{lado:'hoja',caras:['hoja','hoja','hoja'],centro:q*.86}),caja:[-3.46,-2.69,q*.86-.03,q*.86+.03,.5,2.66],abre:'abierto'}))],
+    arte:{franja(g,R,put,a){put(g,a.caja(1,-.68,2,.26),MARINO,{shadow:0});},
+      cajon(g,R,put,a){put(g,a.caja(-3,-1.38,4.05,.38),AZUL,{shadow:0});put(g,a.caja(-3,-.68,4.05,.3),MARINO,{shadow:0});for(let i=0;i<5;i++)barrotes(g,R,put,-2.36+i*.68,-2.34,.46,.38,4);rotulo(g,R,a,tr('POLICÍA'),-.78,-1.185,.29,HUESO);rotulo(g,R,a,tr('TRASLADOS'),-.3,-.84,.18,'#1d3d5b');},
+      puertas(g,R,put,a){put(g,a.caja(-2,-.96,4,.38),AZUL,{shadow:0});g.strokeStyle='#8a8f86';g.lineWidth=.03*R;g.beginPath();g.moveTo(0,0);g.lineTo(0,-a.h*R);g.stroke();for(const x of [-.68,.2])barrotes(g,R,put,x,-1.94,.48,.4,4);cartel(g,R,tr('POLICÍA'),0,-.765,.25,HUESO);for(const q of [-1,1])put(g,a.caja(q*.8-.08,-.4,.16,.28),RED);},
+      hueco(g,R,put,a){todo('#14181c')(g,R,put);for(const y of [.5,.7])put(g,a.caja(-.7,-y,1.4,.08),plancha,{shadow:0});},
+      hoja(g,R,put,a){todo('#cfccb9')(g,R,put);if(a.w<.2)return;put(g,a.caja(-1,-.88,2,.38),AZUL,{shadow:0});barrotes(g,R,put,-.22,-1.84,.44,.38,4);}}}),
+  ambulancia:()=>furgoneta({color:'#f4ecd0',cab:'#f1e6b0',luces:[[1.3,.4,2.54],[1.3,-.4,2.54],[-2.4,0,2.84]],papel:papelde('kraft',.6,.25),x0:-2.55,x1:1,xm:2.2,xf:2.62,alto:2.68,cabina:2.34,cinta:1.48,eje:[-1.5,1.62],r:.43,
+    partes:[barraLuz(1.3,2.36,1.2),barraLuz(-2.4,2.68,.9,.24)],
+    arte:{franja(g,R,put,a){put(g,a.caja(.9,-1.1,2,.3),'#d8803a',{shadow:0});},
+      cajon(g,R,put,a){put(g,a.caja(-3,-1.3,4,.36),'#d8803a',{shadow:0});for(let i=0;i<7;i++)put(g,[[-2.4+i*.5,-1.3],[-2.18+i*.5,-1.3],[-2.34+i*.5,-.94],[-2.56+i*.5,-.94]],'#f4ecd0',{shadow:0});put(g,a.caja(-2.12,-2.44,.26,.86),RED);put(g,a.caja(-2.42,-2.14,.86,.26),RED);luna(g,R,put,[[-.7,-2.42],[.6,-2.42],[.6,-1.86],[-.7,-1.86]],VIDRIO);rotulo(g,R,a,tr('AMBULANCIA'),-.3,-1.58,.27,RED);},
+      puertas(g,R,put,a){put(g,a.caja(-2,-.88,4,.36),'#d8803a',{shadow:0});g.strokeStyle='rgba(37,32,31,.5)';g.lineWidth=.03*R;g.beginPath();g.moveTo(0,0);g.lineTo(0,-a.h*R);g.stroke();for(const x of [-.74,.12])luna(g,R,put,[[x,-2.0],[x+.62,-2.0],[x+.62,-1.5],[x,-1.5]],VIDRIO);cartel(g,R,tr('AMBULANCIA'),0,-1.18,.24,RED);for(const q of [-1,1])put(g,a.caja(q*.8-.08,-.42,.16,.28),RED);},
+      techo(g,R,put,a){todo('#f4ecd0')(g,R,put);put(g,a.caja(-.13,-a.h/2-.5,.26,1),RED);put(g,a.caja(-.5,-a.h/2-.13,1,.26),RED);}}}),
+  taxi:()=>coche('#2d2829',{partes:[caja(-.45,-.12,1.485,1.68,.6,{lado:'letrero',caras:['aviso','letrero','aviso']})],
+    lado(g,R,put,a){for(const x of [-.98,-.14])put(g,a.caja(x,-.93,.8,.55),GOLD,{shadow:0,text:.12});rotulo(g,R,a,tr('TAXI'),.26,-.64,.22,INK);},
+    arte:{letrero:todo(CREAM),aviso(g,R,put,a){todo(CREAM)(g,R,put);cartel(g,R,tr('TAXI'),0,-a.h/2,.16,INK);}}}),
+  reparto:()=>furgoneta({color:'#c9a878',cab:'#6f8f96',papel:papelde('kraft',.6,.6),x0:-2.25,x1:.8,xm:1.86,xf:2.24,alto:2.3,cabina:1.98,cinta:1.28,ancho:1.7,eje:[-1.4,1.42],r:.38,cristal:'#dbe4e0',
+    arte:{cajon(g,R,put,a){put(g,a.caja(-.98,-2.4,.3,2.4),'#a8804e',{shadow:0});put(g,[[-2.05,-1.68],[.6,-1.72],[.6,-1.12],[-2.05,-1.08]],CREAM,{amp:1.4});rotulo(g,R,a,tr('LLEGO TARDE'),-.72,-1.4,.33,RED);},
+      puertas(g,R,put,a){put(g,a.caja(-.15,-a.h,.3,a.h),'#a8804e',{shadow:0});g.strokeStyle='rgba(37,32,31,.6)';g.lineWidth=.03*R;g.beginPath();g.moveTo(0,0);g.lineTo(0,-a.h*R);g.stroke();for(const q of [-1,1])put(g,a.caja(q*.72-.08,-.36,.16,.26),RED);},
+      techo(g,R,put,a){put(g,a.caja(-.3,-a.h,.3,a.h),'#a8804e',{shadow:0});}}}),
+  moto:()=>({color:CLARO,luces:[[-.98,0,1.6]],res:112,papel:impreso('expediente',.6,.35),
+    partes:[...[-.74,.78].map(x=>({...rueda(x,1,0,.36),centro:0,ancho:.14,caja:[x-.36,x+.36,-.07,.07,0,.72]})),caja(-.36,.4,.24,.74,.3,{lado:'negro',caras:['negro','negro','negro']}),caja(-.95,.6,.74,.96,.36,{lado:'chasis',caras:['liso','negro','liso']}),
+      {perfil:[[.6,.74],[.6,1.3],[.7,1.3],[.9,.74]],ancho:[.2,.3],lado:'gris',caras:['gris','gris','faros']},{perfil:[[.6,1.3],[.52,1.64],[.6,1.64],[.72,1.3]],ancho:[.56,.44],lado:'luna',caras:['luna','luna','luna']},
+      caja(-1.06,-.46,.96,1.26,.56,{lado:'maleta',caras:['maleta','liso','maleta']}),{perfil:[[-.4,.96],[-.36,1.48],[-.14,1.62],[.12,1.55],[.16,.96]],ancho:[.42,.5],lado:'cuerpo',caras:['cuerpo','cuerpo','cuerpo','cuerpo']},
+      ...[1,-1].flatMap(q=>[{perfil:[[.1,.26],[-.3,.88],[.2,.95],[.42,.6],[.36,.26]],ancho:[.13,.13],centro:q*.27,lado:'pierna',caras:['pierna','pierna','pierna','pierna'],caja:[-.3,.42,q>0?.2:-.34,q>0?.34:-.2,.26,.95]},{perfil:[[-.12,1.28],[-.12,1.46],[.58,1.22],[.56,1.1]],ancho:[.1,.1],centro:q*.31,lado:'brazo',caras:['brazo','brazo','negro'],caja:[-.12,.58,q>0?.255:-.37,q>0?.37:-.255,1.1,1.46]}]),
+      {perfil:[[-.16,1.63],[-.22,1.86],[-.06,2.03],[.14,2.03],[.25,1.86],[.2,1.63]],ancho:[.34,.3],lado:'casco',caras:['liso','franja','franja','visera','visera']},{...caja(-1,-.96,1.26,1.48,.04,{lado:'gris',caras:['gris','gris','gris']}),caja:[-1,-.96,-.02,.02,1.26,1.48]},barraLuz(-.98,1.48,.16,.16)],
+    arte:{...comunes,faro,negro:todo('#2d2829'),gris:todo('#8b98a3'),pierna:todo(MARINO),brazo:todo('#35628a'),luna:todo(VIDRIO2),visera:todo('#2d3338'),franja:todo(AZUL),
+      faros(g,R,put,a){todo('#8b98a3')(g,R,put);put(g,disco(0,-a.h*.5,.1),GOLD);},chasis(g,R,put,a){put(g,a.caja(-2,-.16,4,.09),AZUL,{shadow:0});},maleta(g,R,put,a){put(g,a.caja(-2,-.18,4,.08),AZUL,{shadow:0});},
+      cuerpo(g,R,put,a){todo('#35628a')(g,R,put);put(g,a.caja(-2,-.36,4,.12),'#e3d95c',{shadow:0});},casco(g,R,put,a){put(g,a.caja(-.4,-.3,.8,.07),AZUL,{shadow:0});put(g,a.caja(.02,-.24,.4,.17),'#2d3338',{shadow:0});}}}),
   camion:()=>({color:'#d8803a',res:112,papel:papelde('kraft',.6,.6),
     partes:[caja(-2.1,.98,.42,1.0,1.7,{lado:'lado',caras:['tablas','tablas','tablas']}),
       {...caja(-2.05,.95,1.0,1.46,1.62,{lado:'lona',caras:['tablas','tablas','tablas']})},

@@ -1,6 +1,6 @@
 ---
 titulo: Tipos de personaje
-resumen: Colores, recortes, formas y porqué de los catorce tipos de personaje, y cómo se reconoce cada grupo.
+resumen: Colores, recortes, formas y porqué de los quince tipos de personaje, y cómo se reconoce cada grupo.
 estado: en-curso
 actualizado: 2026-12-23
 codigo: [src/vestuario.js, src/prendas.js, src/enseres.js, src/figura.js, src/gente.js]
@@ -14,7 +14,7 @@ Estás en: [Documentación de Manifiest](../../INDICE.md) › [Arte](../INDICE.m
 
 **Contenido**
 
-- [Los catorce tipos](#los-catorce-tipos)
+- [Los quince tipos](#los-quince-tipos)
 - [Maestras y maestros](#maestras-y-maestros)
 - [Familias, juguetes y niños a hombros](#familias-juguetes-y-niños-a-hombros)
 - [Dos capas de recorte](#dos-capas-de-recorte)
@@ -26,9 +26,9 @@ Estás en: [Documentación de Manifiest](../../INDICE.md) › [Arte](../INDICE.m
 
 <!-- navegacion:fin -->
 
-Cada tipo se reconoce por tres cosas a la vez: su paleta, la publicación de la que está recortada su ropa y su silueta. Las catorce láminas están hechas con el dibujo real del juego. Falta verlas dentro de una partida.
+Cada tipo se reconoce por tres cosas a la vez: su paleta, la publicación de la que está recortada su ropa y su silueta. Las quince láminas están hechas con el dibujo real del juego. Falta verlas dentro de una partida.
 
-## Los catorce tipos
+## Los quince tipos
 
 | Tipo | Colores | Recorte | Forma | Por qué |
 |---|---|---|---|---|
@@ -45,7 +45,8 @@ Cada tipo se reconoce por tres cosas a la vez: su paleta, la publicación de la 
 | [Cola y cuidados](../../capturas/personajes/cola-7.jpg) | Verdes y cremas claros con rojo | Plano del barrio con cruces | Petos claros | El peto con cruz tiene que encontrarse en medio segundo |
 | [Prensa](../../capturas/personajes/prensa-7.jpg) | Ocre de gabardina y negro | Hoja de contactos fotográficos | Bolsillos y correa cruzada | Cada prenda es una tira de fotos sin publicar |
 | [Gente de la acera](../../capturas/personajes/calle-7.jpg) | Los tonos más apagados | Bolsa y tiempo | Siluetas estrechas | Todavía están en la página de al lado |
-| [Policía](../../capturas/personajes/policia.jpg) | El único azul oscuro | Impresos oficiales, casillas y sellos | Rectángulos sin rasgar, todos iguales | El Estado se escribe en formularios |
+| [Policía](../../capturas/personajes/policia-2.jpg) | El único azul oscuro | Impresos oficiales, casillas y sellos | Rectángulos sin rasgar, gorra y cara visible | El Estado se escribe en formularios |
+| [Antidisturbios](../../capturas/personajes/antidisturbios.jpg) | Azul casi negro y placas grises | Los mismos impresos | Bloques anchos de placas, más altos que nadie y sin cara | Son personas encerradas en una máquina |
 
 Los colores exactos, las prendas y la frecuencia de cada sombrero están en `TIPOS`, en `src/vestuario.js`.
 
@@ -86,7 +87,7 @@ Quienes vienen juntos comparten un color, en un brazalete o en un pañuelo. Los 
 
 ## Quien tiene nombre propio
 
-Las personas del reparto conservan su prenda, su color, su piel y su pelo, y toman el estampado de su tipo. La capitana Ferrer va a cara descubierta y con gorra; el resto de agentes lleva casco.
+Las personas del reparto conservan su prenda, su color, su piel y su pelo, y toman el estampado de su tipo. La capitana Ferrer lleva gorra, como los agentes de diario. Los antidisturbios llevan casco, y sin él se les ve la cara.
 
 ## Gigantes
 
