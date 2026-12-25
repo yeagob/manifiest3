@@ -7,6 +7,7 @@ import {rnd,clamp,gap,get,block,column,total,able,isActivist,log,say,pick,bump,s
 import {walkTo,pace,wound,openLine} from './policia.js';
 import {tope} from './barricadas.js';
 import {registrar} from './relato.js';
+import {impacto,LEVE,HERIDA} from './impactos.js';
 import {end} from './etapas.js';
 export const NOMBRE_LUGAR=tr({detras:'Detrás',delante:'Delante',reserva:'Reserva'});
 export const HUECO=9;
@@ -162,10 +163,12 @@ function impactos(s){
     if(k.dado||!k.who||k.t<.93)continue;k.dado=true;const c=s.cops.find(c=>c.id===k.who);if(!c||c.fuera)continue;
     const e=equipo(s,c.equipo),escudo=e.orden==='linea'||e.orden==='cargar',T=TEMPLES[AGENTES[c.id].temple];
     registrar(s,'mani',c.x,'piedra');c.miedo=clamp(c.miedo+(escudo?5:12)*T.miedo,0,100);c.rabia=clamp(c.rabia+(escudo?6:11)*T.rabia,0,100);s.mando.golpes++;
-    if(k.k==='piedra'&&rnd(s)<(escudo?.1:.42)||k.k!=='piedra'&&!escudo&&rnd(s)<.12)herir(s,c);
+    const con=k.k==='piedra'?'piedra':'trasto',por=s.people.find(p=>p.id===k.by)||{bando:'mani',id:k.by};
+    if(k.k==='piedra'&&rnd(s)<(escudo?.1:.42)||k.k!=='piedra'&&!escudo&&rnd(s)<.12)herir(s,c,{por,con});else if(!escudo)impacto(s,c,{por,con,grave:LEVE});
   }
 }
-function herir(s,c){
+function herir(s,c,q){
+  impacto(s,c,{grave:HERIDA,...q});
   c.herido=true;c.t=0;c.golpe=0;const A=AGENTES[c.id];suena(s,'caida',c.x);avisa(s,tr('{a} está en el suelo. Van a por la camilla.',{a:A.name}),'mal',c.equipo);
   for(const q of enPie(s,c.equipo)){q.miedo=clamp(q.miedo+9*TEMPLES[AGENTES[q.id].temple].miedo,0,100);q.rabia=clamp(q.rabia+8*TEMPLES[AGENTES[q.id].temple].rabia,0,100);q.animo=clamp(q.animo-6,0,100);}
 }
@@ -181,7 +184,7 @@ function sentir(s,c,e,dt){
   if(c.rabia>86&&!c.cool&&!c.huye&&e.orden!=='cargar'){const p=s.people.filter(p=>able(p)&&!p.kid&&p.id!==s.ctrl&&Math.abs(p.x-c.x)<3).sort((a,b)=>gap(a,c)-gap(b,c))[0];if(p){sinOrden(s,c,p,e);}}
 }
 function sinOrden(s,c,p,e){
-  const m=s.mando;c.golpe=.7;c.cool=12;c.pega++;c.rabia=38;m.sinOrden++;m.ira=clamp(m.ira+12,0,100);bump(s,'tension',9);registrar(s,'policia',c.x,'carga');suena(s,'impacto',c.x);wound(s,p);
+  const m=s.mando;c.golpe=.7;c.cool=12;c.pega++;c.rabia=38;m.sinOrden++;m.ira=clamp(m.ira+12,0,100);bump(s,'tension',9);registrar(s,'policia',c.x,'carga');suena(s,'impacto',c.x);wound(s,p,{por:c,con:'porra',orden:false});
   avisa(s,tr('{a} ha pegado a {b} sin que lo ordenes.',{a:AGENTES[c.id].name,b:p.name}),'mal',e.id);
 }
 function cargaStep(s,e,dt){
@@ -195,7 +198,7 @@ function cargaStep(s,e,dt){
 function golpear(s,c,e,dt){
   if(e.orden!=='cargar'||e.fase!=='avanza'||c.cool)return;const d=hacia(e);let b=null,min=1.6;
   for(const p of s.people){if(p.role!=='mani'||p.hurt||p.kid||p.id===s.ctrl||(p.x-c.x)*d<-.3)continue;const g=gap(p,c);if(g<min){min=g;b=p;}}
-  if(!b)return;c.golpe=.6;c.cool=2.6;suena(s,'impacto',c.x);if(rnd(s)<PORTAZO){wound(s,b);s.mando.ira=clamp(s.mando.ira+4,0,100);c.animo=clamp(c.animo-(AGENTES[c.id].temple==='dudas'?9:3),0,100);}else {b.huye=2;b.huyeA=d;}
+  if(!b)return;c.golpe=.6;c.cool=2.6;suena(s,'impacto',c.x);if(rnd(s)<PORTAZO){wound(s,b,{por:c,con:'porra'});s.mando.ira=clamp(s.mando.ira+4,0,100);c.animo=clamp(c.animo-(AGENTES[c.id].temple==='dudas'?9:3),0,100);}else {impacto(s,b,{por:c,con:'porra'});b.huye=2;b.huyeA=d;}
 }
 function mover(s,dt){
   const m=s.mando;
@@ -225,7 +228,7 @@ function seVan(s,dt){
   const cuenta=d||m;while(cuenta.pasos>=1&&libres.length){
     cuenta.pasos--;const i=Math.floor(rnd(s)*libres.length),p=libres.splice(i,1)[0];
     if(d&&d.fase==='aviso'&&p.valor>70)continue;const q=puertas.slice().sort((a,b)=>Math.abs(a.x-p.x)-Math.abs(b.x-p.x))[0];p.salida={x:q.x+rnd(s)*2-1,y:q.y};p.pose='';p.stay=false;p.act=null;
-    if(d&&d.fase==='empuja'&&rnd(s)<.05/puertas.length&&!p.kid){wound(s,p);p.salida=null;}
+    if(d&&d.fase==='empuja'&&rnd(s)<.05/puertas.length&&!p.kid){wound(s,p,{con:'caida'});p.salida=null;}
   }
   for(const p of [...s.people]){
     if(!p.salida||p.role!=='mani')continue;if(p.hurt){p.salida=null;continue;}
