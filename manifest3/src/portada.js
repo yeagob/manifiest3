@@ -3,6 +3,7 @@ import {LEVELS} from './levels.js';
 import {asunto,fotoDePortada,firma} from './prensa.js';
 import {cronica as delDesalojo} from './desalojo.js';
 import {cronicaMando} from './mando.js';
+import {lineasDeHeridos} from './heridas.js';
 import {pieDeFoto} from './movil.js';
 import {entradilla} from './relato.js';
 import {botonCompartir} from './compartir.js';
@@ -28,7 +29,7 @@ const conCronica=s=>s.mando||s.desalojo&&s.ended.kind!=='disuelta';
 const cronica=s=>s.mando?cronicaMando(s):delDesalojo(s);
 function cuerpo(s){
   const e=s.ended,t=s.stats,como={palabra:tr('El cordón se abrió tras una conversación.'),flor:tr('El cordón se abrió por una flor. En comisaría nadie ha querido comentarlo.'),sentada:tr('Una sentada abrió el cordón sin un solo empujón.'),fuerza:tr('El cordón se rompió a empujones y el ambiente no volvió a ser el mismo.')}[s.flags.opened];
-  const suya=conCronica(s)?cronica(s).texto:null;return [...(suya||[e.kind==='mision'?MISION[s.level]||tr('La marcha cumplió lo que se había propuesto y siguió andando.'):(FIN[e.kind]||FIN.aguanta)[1]]),como,
+  const suya=conCronica(s)?cronica(s).texto:null;return [...(suya||[e.kind==='mision'?MISION[s.level]||tr('La marcha cumplió lo que se había propuesto y siguió andando.'):(FIN[e.kind]||FIN.aguanta)[1]]),como,...lineasDeHeridos(s),
     t.joined>1?tr('{n} personas se sumaron por el camino.',{n:t.joined}):t.joined?tr('Una persona se sumó por el camino.'):'',
     t.honks>1?tr('{n} coches pitaron con la mani.',{n:t.honks}):'',t.walls>1?tr('{n} murales nuevos amanecen en el barrio.',{n:t.walls}):t.walls?tr('Un mural nuevo amanece en el barrio.'):'',
     t.burned>1?tr('También hay que lamentar {n} incendios. Parte del vecindario ha retirado su apoyo.',{n:t.burned}):t.burned?tr('También hay que lamentar un incendio. Parte del vecindario ha retirado su apoyo.'):'',
@@ -45,7 +46,7 @@ function pieDePortada(f){const l=f.nombres.filter(i=>i!==f.by);return pieDeFoto(
 export function datosDePortada(s,img){const f=fotoDePortada(s);return {mision:LEVELS[s.level].name,titular:titular(s),entradilla:entradilla(s),foto:f?img(s,f.n):'',pie:f?pieDePortada(f):'',cuerpo:cuerpo(s)};}
 export function hoja(s,src=''){
   const e=s.ended,t=s.stats,f=fotoDePortada(s),pie=f?pieDePortada(f):'';
-  return '<div class="pr-diario"><div class="pr-cabecera">'+tr('La Voz del Barrio')+'</div><div class="pr-fecha"><span>San Telmo</span><span>'+esc(LEVELS[s.level].name)+'</span><span>'+tr('Edición de mañana')+'</span></div><h2>'+esc(titular(s))+'</h2>'+(entradilla(s)?'<p class="pr-entradilla">'+esc(entradilla(s))+'</p>':'')+(src?'<figure><img src="'+src+'" alt="'+esc(f.cap)+'"><figcaption>'+esc(pie)+'</figcaption></figure>':'')+'<div class="pr-columnas">'+cuerpo(s).map(q=>'<p>'+esc(q)+'</p>').join('')+'</div><div class="pr-cifras">'+[...(conCronica(s)?cronica(s).cifras:[[e.standing,tr('en pie al final')]]),...(s.mando?[]:[[t.joined,tr('se sumaron')],[t.faced.length,tr('miedos afrontados')],[t.left.length,tr('se fueron')]]),[t.hurt.length,tr('heridas')],[t.arrested.length,tr('detenciones')],...(s.mando?[]:[[e.score,tr('puntos')]])].map(([n,q])=>'<span><b>'+n+'</b>'+q+'</span>').join('')+'</div></div>';
+  return '<div class="pr-diario"><div class="pr-cabecera">'+tr('La Voz del Barrio')+'</div><div class="pr-fecha"><span>San Telmo</span><span>'+esc(LEVELS[s.level].name)+'</span><span>'+tr('Edición de mañana')+'</span></div><h2>'+esc(titular(s))+'</h2>'+(entradilla(s)?'<p class="pr-entradilla">'+esc(entradilla(s))+'</p>':'')+(src?'<figure><img src="'+src+'" alt="'+esc(f.cap)+'"><figcaption>'+esc(pie)+'</figcaption></figure>':'')+'<div class="pr-columnas">'+cuerpo(s).map(q=>'<p>'+esc(q)+'</p>').join('')+'</div><div class="pr-cifras">'+[...(conCronica(s)?cronica(s).cifras:[[e.standing,tr('en pie al final')]]),...(s.mando?[]:[[t.joined,tr('se sumaron')],[t.faced.length,tr('miedos afrontados')],[t.left.length,tr('se fueron')]]),[t.hurt.length,t.hurt.length===1?tr('persona herida'):tr('personas heridas')],[t.arrested.length,tr('detenciones')],...(s.mando?[]:[[e.score,tr('puntos')]])].map(([n,q])=>'<span><b>'+n+'</b>'+q+'</span>').join('')+'</div></div>';
 }
 export function portada(s,img,botones=''){
   const f=fotoDePortada(s);return hoja(s,f?img(s,f.n):'')+'<div class="choices row">'+(botones||boton('next',tr('Seguir'))+boton('menu',tr('Volver a la portada del juego'),'alt'))+botonCompartir('enviar:portada',tr('Compartir'),'alt')+'</div>';

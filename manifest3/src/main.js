@@ -3,7 +3,7 @@ import {crearEscena} from './escena.js';
 import {crearSonido} from './sonido.js';
 import {LEVELS,ORDEN,personasDe} from './levels.js';
 import {newGame,carryFrom,step,save,load} from './sim.js';
-import {DT,lead,block,mine} from './nucleo.js';
+import {DT,lead,block,mine,clamp} from './nucleo.js';
 import {stage} from './etapas.js';
 import {ordenar} from './ordenes.js';
 import {makePantalla} from './pantalla.js';
@@ -37,6 +37,8 @@ import {redes} from './redes.js';
 import {who} from './gente.js';
 import {optOf} from './rutas.js';
 import {crearTurno,parteHtml} from './turno.js';
+import {parteDeHeridos,cifraHtml,informeHtml,hayHeridos} from './informe.js';
+import {heridos} from './heridas.js';
 import {tr,idioma,region,ponerIdioma,conIdioma,trasladar,traducirPagina} from './idioma.js';
 import * as U from './ui.js';
 const $=q=>document.querySelector(q),KEY='manifest3:';
@@ -59,6 +61,7 @@ const vitrina=crearVitrina({abrir:P.abrir,antiguas:()=>store.get('best',[])});
 function comparte(n,pie){
   const f=s.photos.find(q=>q.n===+n),foto=f&&camara.imagen(s,f.n);if(foto)guardar({clase:'compartida',id:'compartida-'+cinta.id+'-'+f.n,foto,titulo:f.cap,pie});
 }
+let declara=0;
 function cierra(...d){ultima=d;P.abrir(...d);}
 const turno=crearTurno({scene:escena,estado:()=>s,hacer,v,P,sonar:(k,d)=>{sonido.despertar();sonido.suena(k,d);}});
 function aplicar(){document.documentElement.style.setProperty('--fs',opt.text+'px');sonido.poner({general:opt.general,musica:opt.music,gente:opt.gente,efectos:opt.fx});v.calma=opt.calm;if(s)s.easy=opt.easy;store.set('opt',opt);}
@@ -124,6 +127,10 @@ function menu(a){
     case 'compania':compania();break;
     case 'sala':regresar();break;
     case 'turno':if(q==='empieza')store.set('despliegue',turno.plan);turno.menu(a.slice(6));break;
+    case 'heridos':declara=clamp(declara+ +q,0,Math.max(heridos(s).policia.length,s.cops.length));$('#modal .in-cifra').innerHTML=cifraHtml(s,declara);($('#modal [data-a="'+a+'"]:not(:disabled)')||$('#modal .in-cifra button:not(:disabled)'))?.focus({preventScroll:true});break;
+    case 'firma':if(hacer('firmar',declara))prensa();break;
+    case 'informe':P.abrir(informeHtml(s),'informe','wide');break;
+    case 'diario':P.abrir(...ultima);break;
     case 'vuelta':P.abrir(parteHtml(s),'vuelta','wide');break;
     case 'restart':{const p=propia;p?.codigo?parte(p):p?jugar(empezarDoc(p.doc,p.equipo,p.ctx?.carry||null,semilla()),p):mision(s.level);break;}
     case 'next':{const n=siguiente();n&&asambleaTras(s.level)?asamblea(s.level):n?mision(n):menu('asamblea');break;}
@@ -143,7 +150,7 @@ function anotar(bien){
 function prensa(){
   const n=siguiente(),bien=!FALLO.includes(s.ended.kind);anotar(bien);
   const f=fotoDePortada(s);guardar({clase:'portada',id:'portada-'+cinta.id,titulo:titular(s),foto:f&&camara.imagen(s,f.n)||null,html:hojaDelDiario(s,f?'{{foto}}':''),puntos:s.ended.score,gente:s.ended.standing});
-  cierra(diario(s,camara.imagen,s.mando?boton('vuelta',tr('La vuelta al cuartel'))+U.VIDEO:propia?.codigo?boton('sala',tr('Volver con los demás'))+U.VIDEO:(propia?boton('paso',tr('Seguir')):bien&&n?boton('next',tr('Siguiente: {mision}',{mision:LEVELS[n].name})):bien?boton('asamblea',U.noche(s)):'')+U.VIDEO+boton('restart',tr('Repetir'),'','alt')+boton('menu',tr('Portada'),'','alt')),'diario','wide');
+  cierra(diario(s,camara.imagen,(hayHeridos(s)?boton('informe',tr('Informe de heridos'),'','alt'):'')+(s.mando?boton('vuelta',tr('La vuelta al cuartel'))+U.VIDEO:propia?.codigo?boton('sala',tr('Volver con los demás'))+U.VIDEO:(propia?boton('paso',tr('Seguir')):bien&&n?boton('next',tr('Siguiente: {mision}',{mision:LEVELS[n].name})):bien?boton('asamblea',U.noche(s)):'')+U.VIDEO+boton('restart',tr('Repetir'),'','alt')+boton('menu',tr('Portada'),'','alt'))),'diario','wide');
 }
 function terminar(){
   visto=true;store.set('auto',null);if(propia?.codigo){red??=crearCompania({clave:claveDe()});entrega=red.entregar({codigo:propia.codigo,jornada:propia.jornada,resultado:resumir(s)}).catch(()=>{});}camara.cierra();dron.cierra();ojos.cierra(true);P.parar();sonido.suena(FALLO.includes(s.ended.kind)?'bad':'done');
@@ -167,7 +174,7 @@ function fotograma(ahora){
     auto+=dt;if(auto>10){auto=0;persistir();}
   }else if(juego){P.recorrer(dt);dron.pasa(dt);}
   if(mando)turno.fotograma(dt);if(juego)ojos.pinta(s,dt);escena.dibujar(s,v,reloj,dt);hacer('mirar',dron.abierto?dron.mira():escena.cam.x);
-  if(mando){camara.revisa(s);if(s.ended&&!visto){visto=true;store.set('auto',null);sonido.suena('done');const f=candidatas(s,camara.imagen).sort((a,b)=>b.t-a.t)[0];if(f)hacer('portada',f.n);prensa();}}
+  if(mando){camara.revisa(s);if(s.ended&&!visto){visto=true;store.set('auto',null);sonido.suena('done');const f=candidatas(s,camara.imagen).sort((a,b)=>b.t-a.t)[0];if(f)hacer('portada',f.n);declara=heridos(s).policia.length;cierra(parteDeHeridos(s,declara),'parte','wide');}}
   if(juego){
     camara.pinta(s);camara.revisa(s);P.fotograma(dt);
     if(s.stamp!==ultimaPista){const l=s.log.find(l=>l.kind);if(l&&l.n>ultimaPista)sonido.suena(l.kind);ultimaPista=s.stamp;}

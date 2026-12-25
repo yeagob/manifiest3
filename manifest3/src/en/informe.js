@@ -1,0 +1,22 @@
+export const EN={
+  'Le dieron {n} veces.':'Hit {n} times.',
+  'Nadie lo ordenó.':'Nobody ordered it.',
+  'Lo grabó {name}.':'Filmed by {name}.',
+  'Y {n} más.':'And {n} more.',
+  'Policías':'Police officers',
+  'Ningún agente herido.':'No officers injured.',
+  'Manifestantes':'Protesters',
+  'Nadie de la mani está herido.':'Nobody on the march is injured.',
+  'Gente que pasaba':'Passers-by',
+  'Informe de heridos':'Injury report',
+  'Volver al periódico':'Back to the paper',
+  'Declarar {n} más':'Declare {n} more',
+  'Declarar {n} menos':'Declare {n} fewer',
+  'Mientes: son {n} más de los que hay.':'You’re lying: that’s {n} more than there are.',
+  'Mientes: callas {n}.':'You’re lying: you’re leaving out {n}.',
+  'Es la verdad.':'That’s the truth.',
+  'El parte de heridos':'The casualty report',
+  'Delegación y la prensa esperan una cifra: cuántos de tus agentes están heridos. La firmas tú.':'Headquarters and the press want a figure: how many of your officers are injured. You sign it.',
+  'Agentes heridos que vas a declarar':'Injured officers you will declare',
+  'Firmar el parte':'Sign the report'
+};

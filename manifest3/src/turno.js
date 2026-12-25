@@ -31,7 +31,7 @@ export function ponFurgon(plan,l,d){
 }
 export function parteHtml(s){
   const p=parte(s);
-  return '<h2>'+tr('La vuelta al cuartel')+'</h2><p class="quote">'+esc(p.orden)+'</p><div class="tally">'+p.cifras.map(([n,t])=>'<span><b>'+n+'</b>'+t+'</span>').join('')+'</div>'+
+  return '<h2>'+tr('La vuelta al cuartel')+'</h2><p class="quote">'+esc(p.orden)+'</p>'+(p.firmado?'<p>'+esc(p.firmado)+'</p>':'')+'<div class="tally">'+p.cifras.map(([n,t])=>'<span><b>'+n+'</b>'+t+'</span>').join('')+'</div>'+
     EQUIPOS.map(e=>'<h3>'+e.name+'</h3><div class="tu-vuelta">'+p.gente.filter(g=>g.equipo===e.id).map(g=>'<div class="'+(g.mal?'mal':'')+'"><img src="'+cara(g.id)+'" alt=""><span><b>'+esc(g.name)+'</b>'+esc(g.texto)+'</span></div>').join('')+'</div>').join('')+
     '<div class="choices row pie">'+boton('restart',tr('Repetir el turno'))+boton('menu',tr('Portada'),'','alt')+'</div>';
 }
