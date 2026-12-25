@@ -33,5 +33,6 @@ export const EN={
   'Se quedó hasta el final, con su miedo al lado.':'Stayed to the end, with their fear alongside.',
   'Ya pregunta por la próxima.':'Already asking about the next one.',
   'Estuvo hasta el final.':'Stayed to the end.',
-  'Estás al mando del cordón':'You are in command of the cordon'
+  'Estás al mando del cordón':'You are in command of the cordon',
+  'Estás al mando de los escuadrones':'You are in command of the squadrons'
 };

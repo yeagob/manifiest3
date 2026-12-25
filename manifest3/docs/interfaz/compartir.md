@@ -25,7 +25,7 @@ Estás en: [Documentación de Manifiest](../INDICE.md) › [Interfaz](INDICE.md)
 
 <!-- navegacion:fin -->
 
-Compartir manda el juego, una foto o una portada fuera de Manifiest, siempre con el enlace a [manifiest3.vercel.app](https://manifiest3.vercel.app). No es lo mismo que publicar en las [redes inventadas](../acciones/comunicar-en-redes.md), que ocurre dentro de la partida.
+Compartir manda el juego, una foto o una portada fuera de Manifiest, siempre con el enlace al juego en el idioma en que se está jugando: [manifiest3.vercel.app/es](https://manifiest3.vercel.app/es) o [manifiest3.vercel.app/en](https://manifiest3.vercel.app/en). La miniatura y el texto que enseña cada red al pegarlo están en [Buscadores y miniaturas](../tecnica/buscadores-y-miniaturas.md). No es lo mismo que publicar en las [redes inventadas](../acciones/comunicar-en-redes.md), que ocurre dentro de la partida.
 
 ## Los iconos de la portada
 
@@ -65,7 +65,7 @@ El panel se cierra con su botón, con Escape o pinchando fuera, y deja debajo lo
 ## Límites
 
 - Las páginas de WhatsApp, Telegram y las demás solo admiten texto y enlace. La imagen hay que pegarla o adjuntarla; el panel lo dice.
-- Facebook solo recibe el enlace.
+- Facebook solo recibe el enlace, y pone la miniatura y el texto de la página.
 - La portada común de «Jugar en compañía» no tiene botón de compartir.
 - La hoja del teléfono está probada con una simulación, no en un móvil de verdad.
 

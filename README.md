@@ -4,7 +4,7 @@
 
 ![La marcha corea «¡La imprenta no se cierra!» ante la Casa de la Vila](manifest3/docs/capturas/lugares/casa-de-la-vila.jpg)
 
-La imprenta de San Telmo va a cerrar y el barrio sale a la calle. En Manifiest caminas con una persona de carne y hueso: tiene oficio, un motivo para estar ahí, un miedo concreto y alguien a quien no quiere perder de vista. Convences a quien mira desde la acera, escuchas a quien duda y decides cómo pasar cuando la policía cierra la calle.
+Los vecinos de San Telmo convirtieron la vieja imprenta en su centro cultural. Ahora un banco la quiere comprar y el barrio sale a la calle. En Manifiest caminas con una persona de carne y hueso: tiene oficio, un motivo para estar ahí, un miedo concreto y alguien a quien no quiere perder de vista. Convences a quien mira desde la acera, escuchas a quien duda y decides cómo pasar cuando la policía cierra la calle.
 
 Todo está dibujado como un collage de recortes de prensa. Al día siguiente, el periódico cuenta lo que hiciste.
 
@@ -72,7 +72,7 @@ npm test
 
 El resto de órdenes está en [Compilar y probar](manifest3/docs/produccion/compilar-y-probar.md).
 
-El repositorio sigue Git Flow, con una rama por issue, y las versiones empiezan en la 0.0.1 alfa: [Ramas y versiones](manifest3/docs/produccion/ramas-y-versiones.md).
+El repositorio sigue Git Flow, con una rama por issue, y las versiones empiezan en la 0.0.1 alfa: [Ramas y versiones](manifest3/docs/produccion/ramas-y-versiones.md). Lo que trae cada versión está en el [changelog](CHANGELOG.md).
 
 Todo lo que se define o se construye queda documentado. Empieza siempre por el [índice de la documentación](manifest3/docs/INDICE.md); estos son buenos primeros pasos:
 

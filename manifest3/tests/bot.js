@@ -44,8 +44,8 @@ export function bot(s,style='calma',max=900,until=()=>false){
     else if(id==='vamos'){if(beat)G.grito(s,'vamos');}
     else if(id==='gente'){if(beat){be(p=>p.b==='cabeza'&&G.leads(p));G.gente(s,'venid');}}
     else if(id==='bailar'){if(beat){be(p=>holds(p,'musica'));act(s,holds(lead(s),'musica')?'musica':'bailar',lead(s));}}
-    else if(id==='mural'){zone('vecindario');const p=be(p=>holds(p,'spray'));if(p&&go({x:s.walls[0].x,y:1.2},.8))act(s,'mural',p);}
-    else if(id==='sumar'){const p=s.people.filter(p=>p.role==='calle'&&s.time-p.talkAt>6).sort((p,q)=>gap(p,a)-gap(q,a))[0];if(p&&go({x:p.x,y:.9},1.3))G.interact(s);}
+    else if(id==='mural'){zone('vecindario');const p=be(p=>holds(p,'spray'));if(p&&go({x:s.walls[0].x,y:-2.9},.8))act(s,'mural',p);}
+    else if(id==='sumar'){const p=s.people.filter(p=>p.role==='calle'&&s.time-p.talkAt>6).sort((p,q)=>gap(p,a)-gap(q,a))[0];if(p&&go({x:p.x,y:p.y+.4},1.3))G.interact(s);}
     else if(id==='pasear'){G.jumpTo(s,'sindicato');s.flags.salto=true;}
     else if(id==='unisono'){if(beat&&s.uni.share<.75){
       const cam=column(s).find(b=>b.kind==='sindicato'),t=column(s).filter(b=>b.chant!=='¡SE NOS OYE!'&&b.kind!=='cabeza');
@@ -71,8 +71,8 @@ export function bot(s,style='calma',max=900,until=()=>false){
       if(style==='sentada'||style==='fuego'){if(beat&&s.sitT<=0)rows('sentaos',6);}
       else {zone('cabeza');const f=s.npcs.find(n=>n.id==='ferrer');if(go(f,2.4)&&beat)G.interact(s);}
     }
-    else if(MIS[id]&&beat){const [acc,f,z]=MIS[id];if(z)zone(z);const p=be(f);if(!p){}else if(['cartel','pintada','panfletos'].includes(acc)&&p.y>1.7){inp={x:0,y:-1};s.walk=30;}else act(s,acc,p);}
-    else if(['cartel','pintada','panfletos'].includes(id))inp=lead(s).y>1.6?{x:.05,y:-1}:{x:.9,y:0};
+    else if(MIS[id]&&beat){const [acc,f,z]=MIS[id];if(z)zone(z);const p=be(f);if(!p){}else if(['cartel','pintada','panfletos'].includes(acc)&&p.y>-1.6){inp={x:0,y:-1};s.walk=30;}else act(s,acc,p);}
+    else if(['cartel','pintada','panfletos'].includes(id))inp=lead(s).y>-1.6?{x:.05,y:-1}:{x:.9,y:0};
     else if(id==='pasar'&&beat){const q=lead(s),k=q.items.find(k=>['cartel','panfleto','pancarta','cacerola','spray','bandera'].includes(k));if(k){const c=cercanos(s,k)[0];if(c)pasar(s,k,c.id);}else be(p=>p.items.some(k=>['cartel','panfleto','pancarta','cacerola'].includes(k)));}
     else if(id==='consigna'&&beat)G.grito(s,'consigna',0);
     else if(id==='mitad'&&beat){const t=column(s).filter(b=>b.chant!=='¡SE NOS OYE!');G.grito(s,'consigna',G.chants(s).length-1);}

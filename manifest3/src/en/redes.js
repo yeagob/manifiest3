@@ -35,7 +35,6 @@ export const EN={
   'He venido con mi gente. Y he encontrado a más.':'I came with my people. And I found more of them.',
   'Venía a acompañar y ya no me quiero ir.':'I only came to keep someone company and now I don\'t want to leave.',
   'Alguien me ha dado agua sin preguntarme nada.':'Someone gave me water without asking me anything.',
-  'Mi madre aprendió a leer en la imprenta. Hoy he venido por ella.':'My mother learned to read at the print shop. I\'m here for her today.',
   'Si te lo estás pensando, vente. Yo también me lo pensé.':'If you\'re thinking about it, come. I had to think about it too.',
   'Estamos aquí ahora mismo. Baja, que se te oiga.':'We\'re here right now. Come down and make yourself heard.',
   'La Voz del Barrio':'The Neighbourhood Voice',
@@ -51,7 +50,6 @@ export const EN={
   'Otra persona que baja del autobús y se queda.':'Another person getting off the bus and staying.',
   'Se oye desde mi cocina. Ya me la sé.':'I can hear it from my kitchen. I know it already.',
   'En el recreo la estamos cantando también.':'We\'re singing it at break time too.',
-  'El coro de los miércoles nunca ha sonado así.':'The Wednesday choir has never sounded like that.',
   'A mi edad y con estas rodillas. Pues he bailado.':'At my age, and with these knees. Well, I danced.',
   'Eso es una fiesta, no una protesta.':'That\'s a party, not a protest.',
   'El alcalde de cartón habla mejor que el de verdad.':'The cardboard mayor speaks better than the real one.',
@@ -62,7 +60,6 @@ export const EN={
   '¿Y quién limpia eso?':'And who\'s going to clean that up?',
   'La letra es buena, hay que decirlo.':'Good lettering, you have to admit.',
   'El mercado ha amanecido empapelado.':'The market woke up covered in posters.',
-  'La vida cultural del barrio nos importa. Por eso la trasladamos.':'The cultural life of the neighbourhood matters to us. That\'s why we\'re relocating it.',
   'He pitado yo también. Que me abran otro parte.':'I honked too. Let them write me up again.',
   'Llevo media hora parado.':'I\'ve been stuck here for half an hour.',
   'Llevamos un año sin autobús y nadie pitaba.':'We\'ve gone a year without a bus and nobody honked.',
@@ -124,5 +121,8 @@ export const EN={
   'Lo pongo en el grupo del cole.':'I\'ll put it on the school group chat.',
   '{name} comparte una foto en {red}. Lo ven {n} personas.':'{name} shares a photo on {red}. {n} people see it.',
   '{name} comparte un mensaje en {red}. Lo ven {n} personas.':'{name} shares a message on {red}. {n} people see it.',
-  'Lo estaban viendo en las redes.':'They were watching it on social media.'
+  'Lo estaban viendo en las redes.':'They were watching it on social media.',
+  'Hice un taller en la imprenta y salí con siete amistades.':'I did a workshop at the print shop and came out with seven friends.',
+  'La imprenta merece una nueva vida. Con cajero.':'The print shop deserves a new life. With a cash machine.',
+  'El coro de la imprenta nunca ha sonado así.':'The print shop choir has never sounded like this.'
 };

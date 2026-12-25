@@ -4,7 +4,16 @@ export const IDIOMAS={es:{nombre:'Castellano',region:'es-ES'},en:{nombre:'Englis
 const CATALOGOS={es:{},en:EN};
 const valido=k=>Object.hasOwn(IDIOMAS,k);
 const guardado=()=>{try{return JSON.parse(globalThis.localStorage?.getItem(CLAVE)??'null');}catch{return null;}};
-let actual=valido(guardado())?guardado():'es';
+const CERCANOS=['ca','gl','eu'];
+const enCamino=ruta=>/^\/([a-z]{2})\/?$/.exec(ruta||'')?.[1];
+export const delEnlace=({pathname,search}={})=>[new URLSearchParams(search||'').get('lang')?.toLowerCase().slice(0,2),enCamino(pathname)].find(k=>k&&valido(k))||'';
+export function delNavegador(lista){
+  const l=(lista||[]).map(q=>q.toLowerCase().split('-')[0]);
+  return l.length?l.find(valido)||(l.some(k=>CERCANOS.includes(k))?'es':'en'):'es';
+}
+export const elegir=(enlace,suyo,lista)=>delEnlace(enlace)||(valido(suyo)?suyo:delNavegador(lista));
+export function conIdioma(enlace,k){const u=new URL(enlace);if(valido(enCamino(u.pathname)))u.pathname='/';u.searchParams.set('lang',k);u.hash='';return u.href;}
+let actual=elegir(globalThis.location,guardado(),globalThis.document&&globalThis.navigator?.languages);
 export const idioma=()=>actual;
 export const region=()=>IDIOMAS[actual].region;
 export function ponerIdioma(k){if(!valido(k))return false;actual=k;try{localStorage.setItem(CLAVE,JSON.stringify(k));return true;}catch{return false;}}
@@ -24,7 +33,7 @@ export function trasladar(o,de,a=actual){
   return recorrer(o,t=>{const k=vuelta.get(t)??t;return Object.hasOwn(llega,k)?llega[k]:k;});
 }
 export function traducirPagina(raiz=document){
-  document.documentElement.lang=actual;
+  document.documentElement.lang=actual;const titulo=document.querySelector('title')?.dataset[actual];if(titulo)document.title=titulo;
   for(const e of raiz.querySelectorAll('[aria-label],[title]'))for(const a of ['aria-label','title'])if(e.hasAttribute(a))e.setAttribute(a,tr(e.getAttribute(a)));
   for(const e of raiz.querySelectorAll('[data-tr]'))e.textContent=tr(e.textContent);
 }

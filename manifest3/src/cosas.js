@@ -1,3 +1,4 @@
+import {FACHADA,JUNTO,PIE,alPie} from './seccion.js';
 import {lead,able,gap,grupo,get,clamp,puedeAtacar} from './nucleo.js';
 import {who} from './gente.js';
 import {recogible,noCabe} from './inventario.js';
@@ -8,7 +9,7 @@ import {nombreLocal} from './locales.js';
 import {tr} from './idioma.js';
 export const A_LA_VISTA=14;
 export const MARCADAS=5;
-const EN_PARED=['cartel','pintada'],AYUDA=26,ALTURA=.8;
+const EN_PARED=['cartel','pintada'],AYUDA=26;
 const MUEBLES=tr({
   contenedor:{name:'Contenedor',ops:['fuego','rebuscar','arrastrar',...EN_PARED,'barricada']},obra:{name:'Valla de obra',ops:['fuego','arrastrar',...EN_PARED]},
   puesto:{name:'Puesto del mercado',ops:['fuego']},pales:{name:'Palés',ops:['fuego']},papelera:{name:'Papelera',ops:['fuego']}
@@ -24,19 +25,19 @@ export const clave=(s,q)=>{
 export function cosaDe(s,c){
   const k=c[0],r=c.slice(1),de={o:['objeto',s.objects],s:['suelto',s.suelo||[]],l:['local',s.locales],w:['muro',s.walls]}[k];
   if(k==='c'){const o=s.cops.find(q=>String(q.id)===r);return o?{k:'agente',o}:null;}
-  if(k==='g'){const [x,y]=r.split('_').map(Number);return {k:'calzada',o:{x,y}};}if(k==='x')return {k:'fachada',o:{x:+r,y:0}};
+  if(k==='g'){const [x,y]=r.split('_').map(Number);return {k:'calzada',o:{x,y}};}if(k==='x')return {k:'fachada',o:{x:+r,y:FACHADA}};
   const o=de?.[1][+r];return o?{k:de[0],o}:null;
 }
 export const lugar=(s,q)=>{
-  const o=q.o,p=lead(s);if(q.k==='local')return {x:q.x??clamp(p?.x??o.x,o.x+1,o.x+o.w-1),y:-.2,alto:1.7};
-  if(q.k==='muro')return {x:q.x??clamp(p?.x??o.x,o.x-o.w/2+1,o.x+o.w/2-1),y:-.2,alto:1.7};
+  const o=q.o,p=lead(s);if(q.k==='local')return {x:q.x??clamp(p?.x??o.x,o.x+1,o.x+o.w-1),y:FACHADA+.1,alto:1.7};
+  if(q.k==='muro')return {x:q.x??clamp(p?.x??o.x,o.x-o.w/2+1,o.x+o.w/2-1),y:FACHADA+.1,alto:1.7};
   return {x:o.x,y:o.y,alto:q.k==='fachada'?1.7:q.k==='agente'?2:q.k==='calzada'||q.k==='suelto'?.4:o.k==='puesto'?2.2:o.k==='escombros'?.7:1.35};
 };
 export function destino(s,q,p=lead(s)){
-  const o=q.o;if(q.k==='objeto')return {x:o.x+(p.x<o.x?-1.2:1.2),y:clamp(o.y+.35,.35,5.6)};
+  const o=q.o;if(q.k==='objeto')return {x:o.x+(p.x<o.x?-1.2:1.2),y:clamp(o.y+(o.y<0?0:.35),PIE,5.6)};
   if(q.k==='agente')return Math.abs(o.x-p.x)<14?{x:p.x,y:p.y}:{x:o.x+(p.x<o.x?-12:12),y:p.y};
-  if(['suelto','calzada'].includes(q.k))return {x:o.x-(q.k==='calzada'?p.dir*.5:0),y:clamp(o.y,.35,5.6)};
-  return {x:lugar(s,q).x,y:ALTURA};
+  if(['suelto','calzada'].includes(q.k))return {x:o.x-(q.k==='calzada'?p.dir*.5:0),y:clamp(o.y,PIE,5.6)};
+  return {x:lugar(s,q).x,y:JUNTO};
 }
 const listaDe=q=>q.k==='objeto'?q.o.k==='escombros'?['coger']:MUEBLES[q.o.k]?.ops||[]:q.k==='suelto'?['coger']:SITIOS[q.k]||[];
 function motivo(s,p,q,id){
@@ -80,7 +81,7 @@ export function sirve(s,q){
   if(q.k==='npc')return true;if(q.k==='coche')return !!o.who&&o.v<.3;if(!['objeto','suelto','local','muro','fachada'].includes(q.k))return false;
   const l=opciones(s,q);return l.ops.length>0||q.k!=='fachada'&&!!l.sub;
 }
-const lejos=(s,q,p)=>{const w=lugar(s,q);return Math.hypot(w.x-p.x,(Math.max(ALTURA,w.y)-p.y)*.8);};
+const lejos=(s,q,p)=>{const w=lugar(s,q);return Math.hypot(w.x-p.x,(Math.max(JUNTO,w.y)-p.y)*.8);};
 const todas=(s,tipos)=>[
   ...tipos.includes('objeto')?s.objects.map(o=>({k:'objeto',o})):[],...tipos.includes('suelto')?(s.suelo||[]).map(o=>({k:'suelto',o})):[],
   ...tipos.includes('local')?s.locales.map(o=>({k:'local',o})):[],...tipos.includes('muro')?s.walls.map(o=>({k:'muro',o})):[],...tipos.includes('agente')?s.cops.map(o=>({k:'agente',o})):[]
@@ -93,7 +94,7 @@ export function cosasCerca(s,radio=A_LA_VISTA,max=MARCADAS){
 export function destinos(s,ids,tipos,radio,p=lead(s)){
   if(!p||!able(p))return [];const vale=q=>ids.find(id=>listaDe(q).includes(id)&&evaluar(s,p,q,id).si),l=[];
   for(const q of todas(s,tipos)){const d=lejos(s,q,p);if(d>=(q.k==='agente'?Math.min(radio,14):radio))continue;const id=vale(q);if(id)l.push({q,id,d});}
-  if(tipos.includes('fachada'))for(const m of [0,1.5,-1.5,3,-3,5,-5,8,-8]){const q={k:'fachada',o:{x:p.x+m,y:0}},id=vale(q);if(id){l.push({q,id,d:Math.hypot(m,p.y-ALTURA)});break;}}
-  if(tipos.includes('calzada')&&p.y>2.3){const q={k:'calzada',o:{x:p.x+p.dir*.5,y:p.y}},id=vale(q);if(id)l.push({q,id,d:0});}
+  if(tipos.includes('fachada'))for(const m of [0,1.5,-1.5,3,-3,5,-5,8,-8]){const q={k:'fachada',o:{x:p.x+m,y:FACHADA}},id=vale(q);if(id){l.push({q,id,d:Math.hypot(m,p.y-JUNTO)});break;}}
+  if(tipos.includes('calzada')&&!alPie(p)){const q={k:'calzada',o:{x:p.x+p.dir*.5,y:p.y}},id=vale(q);if(id)l.push({q,id,d:0});}
   let agentes=0;return l.sort((a,b)=>a.d-b.d).filter(w=>w.q.k!=='agente'||agentes++<3).map(w=>({...w,name:opciones(s,w.q).name,clave:clave(s,w.q),icono:ICONOS[w.id]}));
 }

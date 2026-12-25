@@ -54,7 +54,7 @@ También se puede publicar a mano, desde una versión de `main`:
 
 En los dos casos, abre después la dirección en un navegador sin sesión de Vercel, en escritorio y en tamaño de móvil. Comprueba que la portada enseña la versión nueva y que no hay errores en la consola.
 
-Vercel ejecuta `servidor/publicar.mjs`, que prepara la página. La API corre en Dublín, según `regions` en `vercel.json`.
+Vercel ejecuta `servidor/publicar.mjs`, que prepara una página por idioma, con sus [textos y miniaturas](buscadores-y-miniaturas.md). La API corre en Dublín, según `regions` en `vercel.json`.
 
 ## Enseñar develop
 
@@ -70,7 +70,7 @@ Si al publicar falta alguna de las dos, `servidor/publicar.mjs` marca la página
 
 ## Qué se sube
 
-`.vercelignore` nombra lo que no se sube: `.env`, la documentación, las pruebas, los mapas, los recortes, la música y `datos`, que tiene las partidas de este ordenador. Se nombra lo que se quita, y no lo que se deja, para que valga igual si las reglas se leen desde `manifest3` o desde la raíz del repositorio. En la dirección pública solo se puede abrir el juego y la API.
+`.vercelignore` nombra lo que no se sube: `.env`, la documentación, las pruebas, los mapas, los recortes, la música y `datos`, que tiene las partidas de este ordenador. Se nombra lo que se quita, y no lo que se deja, para que valga igual si las reglas se leen desde `manifest3` o desde la raíz del repositorio. En la dirección pública solo se puede abrir el juego, la API y lo que leen buscadores y redes: los iconos y miniaturas de `web`, `robots.txt`, `sitemap.xml` y los manifiestos de instalación.
 
 Las partidas de prueba no pasan a internet: allí se empieza con la base vacía.
 

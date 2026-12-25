@@ -9,7 +9,7 @@ import {register,crew,who,STREET} from './gente.js';
 import {CARAS,EYES,MOUTHS,SHOUTS,HAIRS,combinaciones} from './cabezas.js';
 const D={};
 export const gentes=tipo=>{
-  if(tipo==='policia')return Array.from({length:12},(_,i)=>'z'+i);if(tipo==='calle')return STREET.flat().slice(0,24);
+  if(tipo==='policia'||tipo==='antidisturbios')return Array.from({length:12},(_,i)=>'m'+i*3);if(tipo==='calle')return STREET.flat().slice(0,24);
   if(!D[tipo]){const d={id:'lam'+tipo,kind:tipo==='prensa'?'vecindario':tipo,n:44};register([d]);D[tipo]=crew(d);}return tipo==='prensa'?['lidia',...D[tipo]]:tipo==='maestros'?['consuelo','nil',...D[tipo]]:tipo==='seguidores'?['vera',...D[tipo]]:D[tipo];
 };
 let ajeno=null;
@@ -19,15 +19,15 @@ function fondo(c,w,h,color,suelo){
 }
 const sombra=(c,x,y,k,w=1)=>{c.fillStyle='rgba(38,27,32,.6)';c.beginPath();c.ellipse(x+.1*k,y,.46*k*w,.07*k,0,0,7);c.fill();};
 export function persona(c,id,tipo,x,y,k,o={},nivel=0){sombra(c,x,y,k*(o.gig?1.6:1));c.save();c.translate(x,y);c.scale(k,k);figura(lienzo(c),aspecto(id,tipo,o),o,nivel);c.restore();}
-const MUESTRA={cabeza:['','pancarta','chant','megafono'],batucada:['tambor','tambor','bocina','dance'],familias:['','tiza','pancarta','dance'],vecindario:['cacerola','panfleto','cartel','chant'],artistas:['dance','ovni','poem','musica'],sindicato:['bandera','megafono','cartel','chant'],instituto:['chant','spray','bocina','movil'],maestros:['pancarta','tiza','poem','megafono','cacerola'],tapados:['spray','mechero','liquido','piedra'],seguidores:['movil','movil','flor','movil'],cola:['bocina','flor','alto','panfleto'],prensa:['camara','movil','',''],calle:['','','talk','doubt'],policia:['escudo','','escudo','porra']};
+const MUESTRA={cabeza:['','pancarta','chant','megafono'],batucada:['tambor','tambor','bocina','dance'],familias:['','tiza','pancarta','dance'],vecindario:['cacerola','panfleto','cartel','chant'],artistas:['dance','ovni','poem','musica'],sindicato:['bandera','megafono','cartel','chant'],instituto:['chant','spray','bocina','movil'],maestros:['pancarta','tiza','poem','megafono','cacerola'],tapados:['spray','mechero','liquido','piedra'],seguidores:['movil','movil','flor','movil'],cola:['bocina','flor','alto','panfleto'],prensa:['camara','movil','',''],calle:['','','talk','doubt'],policia:['firme','','porra','firme'],antidisturbios:['escudo','pelotas','gas','porra','escudo']};
 const POSES=['chant','dance','poem','talk','doubt','alto'];
-const est=(m,i)=>POSES.includes(m)?{pose:m,t:.4+i*.31}:m==='tambor'?{pose:'tambor',item:m,t:i*.3}:m==='cacerola'?{pose:'cacerola',item:m,t:i*.3}:m==='movil'||m==='camara'?{pose:'record',item:m}:m==='megafono'?{pose:'speech',item:m,t:.5}:m==='bocina'?{pose:'grito',item:m}:m==='ovni'?{pose:'ufo',item:m}:m==='spray'?{pose:'paint',item:m}:m==='escudo'?{pose:'shield',item:m}:m==='pancarta'||m==='bandera'?{item:m,raised:true}:{item:m||null,walk:1.1+i,v:1.3};
+const est=(m,i)=>POSES.includes(m)?{pose:m,t:.4+i*.31}:m==='tambor'?{pose:'tambor',item:m,t:i*.3}:m==='cacerola'?{pose:'cacerola',item:m,t:i*.3}:m==='movil'||m==='camara'?{pose:'record',item:m}:m==='megafono'?{pose:'speech',item:m,t:.5}:m==='bocina'?{pose:'grito',item:m}:m==='ovni'?{pose:'ufo',item:m}:m==='spray'?{pose:'paint',item:m}:m==='escudo'?{pose:'shield',item:m}:m==='firme'?{pose:m}:m==='pelotas'||m==='gas'?{pose:'apunta',item:m}:m==='porra'?{pose:'strike',item:m}:m==='pancarta'||m==='bandera'?{item:m,raised:true}:{item:m||null,walk:1.1+i,v:1.3};
 function tipo(t){
   const w=1600,h=900,c=canvas(w,h),g=c.getContext('2d'),T=TIPOS[t],l=gentes(t).filter(i=>!who(i)||who(i).giant===undefined),kid=t==='familias'?l.filter(i=>who(i).kid):[],ad=t==='familias'?l.filter(i=>!who(i).kid):l;
-  fondo(g,w,h,t==='policia'||t==='tapados'?'#a9a796':'#c9b98d',560);
+  fondo(g,w,h,t==='policia'||t==='antidisturbios'||t==='tapados'?'#a9a796':'#c9b98d',560);
   for(let i=0;i<9;i++)persona(g,l[(i+6)%l.length],t,130+i*170,640,150,{walk:i*1.3,v:1.4,t:i},0);
-  const f=kid.length?[ad[0],kid[0],ad[2],kid[1],kid[2]]:[l[0],l[1],l[2],l[3],l[4]];
-  f.forEach((id,i)=>persona(g,id,t,200+i*300,850,265,est((MUESTRA[t][i]??MUESTRA[t][0]),i)));
+  const f=kid.length?[ad[0],kid[0],ad[2],kid[1],kid[2]]:t==='antidisturbios'?l.slice(0,4):l.slice(0,5);
+  f.forEach((id,i)=>persona(g,id,t,200+i*(t==='antidisturbios'?390:300),850,265,est((MUESTRA[t][i]??MUESTRA[t][0]),i)));
   label(g,T.name.toUpperCase(),250,58,420,58,{color:GOLD,rot:-.015});return c;
 }
 function cabezas(){
@@ -63,7 +63,7 @@ function criaturas(){
 function vehs(){
   const w=1600,h=900,c=canvas(w,h),g=c.getContext('2d');fondo(g,w,h,'#a9ad9c',430);
   [['patrulla',330,410,120],['furgon',1130,440,140],['camion',480,860,150]].forEach(([k,x,y,s])=>{sombra(g,x,y,s,5.4);g.save();g.translate(x,y);g.scale(s,s);vehiculo(lienzo(g),k);g.restore();label(g,VEHICULOS[k].name,x,y-s*(k==='patrulla'?2.05:2.85),VEHICULOS[k].name.length*17+30,38,{color:CREAM});});
-  const s=gentes('sindicato');persona(g,s[2],'sindicato',1180,850,190,{item:'megafono',pose:'speech',t:.4});persona(g,'z1','policia',1370,850,190,{item:'escudo',pose:'shield'});persona(g,s[4],'sindicato',1520,850,190,{pose:'chant',t:.3});return c;
+  const s=gentes('sindicato');persona(g,s[2],'sindicato',1180,850,190,{item:'megafono',pose:'speech',t:.4});persona(g,'z1','antidisturbios',1370,850,190,{item:'escudo',pose:'shield'});persona(g,s[4],'sindicato',1520,850,190,{pose:'chant',t:.3});return c;
 }
 function gig(){
   const w=1600,h=900,c=canvas(w,h),g=c.getContext('2d');fondo(g,w,h,'#c9c08a',700);const l=gentes('artistas');
@@ -94,8 +94,12 @@ function mani(){
   for(let r=0;r<9;r++)for(let i=0;i<26;i++){const x=20+i*62+(r%2)*30,t=ts[Math.min(10,Math.floor(x/1600*11))],p=gentes(t);l.push([p[(r*7+i*3)%p.length],t,x,400+r*56,r]);}
   l.forEach(([id,t,x,y,r],i)=>{const m=MUESTRA[t][i%4],gi=who(id).giant!==undefined;persona(g,id,t,x,y,78+r*7,i%3?{walk:i,v:1.3,t:i}:est(m,i));});return c;
 }
+function flota(){
+  const w=1600,h=1240,c=canvas(w,h),g=c.getContext('2d');fondo(g,w,h,'#a9ad9c',300);
+  [['moto',190,320,112],['patrulla',640,320,112],['furgon',1250,320,112],['antidisturbios',420,775,118],['celular',1210,775,118],['ambulancia',300,1165,98],['taxi',830,1165,98],['reparto',1320,1165,98]].forEach(([k,x,y,s])=>{sombra(g,x,y,s,k==='moto'?2.6:5.4);g.save();g.translate(x,y);g.scale(s,s);vehiculo(lienzo(g),k,{abierto:k==='celular'});g.restore();const n=VEHICULOS[k].name;label(g,n,x,y+34,n.length*14+34,34,{color:CREAM});});return c;
+}
 function hoja(p){const T=atlas(),c=canvas(2048,2048),g=c.getContext('2d');g.fillStyle='#8a8f8a';g.fillRect(0,0,2048,2048);g.drawImage(T.paginas[p],0,0);return c;}
-const LISTA={...Object.fromEntries(Object.keys(TIPOS).map(t=>[t,()=>tipo(t)])),cabezas,vehiculos:vehs,gigantes:gig,objetos:objs,mani,criaturas,ojos,bocas,parpadeo,expresiones,retratos,frente:()=>vuelta('frente'),espalda:()=>vuelta('espalda'),'cabezas-vistas':cabezasV,selfie,'atlas-0':()=>hoja(0),'atlas-1':()=>hoja(1)};
+const LISTA={...Object.fromEntries(Object.keys(TIPOS).map(t=>[t,()=>tipo(t)])),cabezas,vehiculos:vehs,flota,gigantes:gig,objetos:objs,mani,criaturas,ojos,bocas,parpadeo,expresiones,retratos,frente:()=>vuelta('frente'),espalda:()=>vuelta('espalda'),'cabezas-vistas':cabezasV,selfie,'atlas-0':()=>hoja(0),'atlas-1':()=>hoja(1),'atlas-4':()=>hoja(4)};
 let ms=0;
 export const nombres=()=>{if(!ms){const t=performance.now();atlas(128);ms=performance.now()-t;}return Object.keys(LISTA);};
 export const medida=()=>{const T=atlas(),l=lienzo(canvas(9,9).getContext('2d'));let n=0,n1=0;const a=aspecto(gentes('instituto')[3],'instituto');figura(()=>n++,a,{});figura(()=>n1++,a,{},1);const q=Array.from({length:600},(_,i)=>aspecto(gentes('vecindario')[i%40],'vecindario')),t=performance.now();let z=0;for(let r=0;r<20;r++)for(const p of q)figura(()=>{z++;},p,{walk:r,v:1,t:r});return {atlasMs:Math.round(ms),piezas:T.lista.length,alto:T.paginas.map(p=>Math.round(p.usado)),piezasPorPersona:[n,n1],msPor600:+((performance.now()-t)/20).toFixed(2),cabezas:combinaciones()};};

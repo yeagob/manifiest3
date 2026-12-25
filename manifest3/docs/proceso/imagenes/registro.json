@@ -8906,76 +8906,6 @@
   "sha": "9f1afa77638b4958af1139f3baffe709d0e94336",
   "fecha": "2026-12-24T12:51:16.847Z"
  },
- "2026-12-24-1414-dron-biblioteca-y-video-de-la-mani/dron-biblioteca-foto-movil.jpg": {
-  "sha": "4e7ee010212b0d61215864dfdfb038ecd3df225d",
-  "fecha": "2026-12-24T13:15:10.850Z",
-  "publicada": [
-   "capturas/dron/biblioteca-foto-movil.jpg"
-  ]
- },
- "2026-12-24-1414-dron-biblioteca-y-video-de-la-mani/dron-biblioteca.jpg": {
-  "sha": "80ccf651371975ca563335d9a6dc1e969e047407",
-  "fecha": "2026-12-24T13:15:10.848Z",
-  "publicada": [
-   "capturas/dron/biblioteca.jpg"
-  ]
- },
- "2026-12-24-1414-dron-biblioteca-y-video-de-la-mani/dron-filtro-diario-movil.jpg": {
-  "sha": "1c0c242adea32e9f877587467980234a74365cf3",
-  "fecha": "2026-12-24T13:15:10.846Z",
-  "publicada": [
-   "capturas/dron/filtro-diario-movil.jpg"
-  ]
- },
- "2026-12-24-1414-dron-biblioteca-y-video-de-la-mani/dron-filtro-tinta-roja.jpg": {
-  "sha": "4b7ea02501036cd96ef13baa0c3f54eac8a14143",
-  "fecha": "2026-12-24T13:15:10.845Z",
-  "publicada": [
-   "capturas/dron/filtro-tinta-roja.jpg"
-  ]
- },
- "2026-12-24-1414-dron-biblioteca-y-video-de-la-mani/dron-ver-el-video-movil.jpg": {
-  "sha": "8fb89cbdb6f71675a67d8a5a697174c3212c0af1",
-  "fecha": "2026-12-24T13:15:10.858Z",
-  "publicada": [
-   "capturas/dron/ver-el-video-movil.jpg"
-  ]
- },
- "2026-12-24-1414-dron-biblioteca-y-video-de-la-mani/dron-video-final.jpg": {
-  "sha": "4c0bdf307747771a19160e26ecffa4069142cf87",
-  "fecha": "2026-12-24T13:15:10.856Z",
-  "publicada": [
-   "capturas/dron/video-final.jpg"
-  ]
- },
- "2026-12-24-1414-dron-biblioteca-y-video-de-la-mani/dron-video-movil.jpg": {
-  "sha": "04f4fe1fed9a3ce220e3a2a60befbbfcfc4b14f7",
-  "fecha": "2026-12-24T13:15:10.854Z",
-  "publicada": [
-   "capturas/dron/video-movil.jpg"
-  ]
- },
- "2026-12-24-1414-dron-biblioteca-y-video-de-la-mani/dron-video.jpg": {
-  "sha": "0b4eafaeb843cdf717dd57fa5f022456e97f1d96",
-  "fecha": "2026-12-24T13:15:10.852Z",
-  "publicada": [
-   "capturas/dron/video.jpg"
-  ]
- },
- "2026-12-24-1414-dron-biblioteca-y-video-de-la-mani/dron-volar-movil.jpg": {
-  "sha": "c95450d0372e196786d303a7f09becd887ff42c6",
-  "fecha": "2026-12-24T13:15:10.843Z",
-  "publicada": [
-   "capturas/dron/volar-movil.jpg"
-  ]
- },
- "2026-12-24-1414-dron-biblioteca-y-video-de-la-mani/dron-volar.jpg": {
-  "sha": "6f5752be7f54ef8010564befc9ceb3651cf2a488",
-  "fecha": "2026-12-24T13:15:10.841Z",
-  "publicada": [
-   "capturas/dron/volar.jpg"
-  ]
- },
  "2026-12-24-1354-la-persona-elegida-sale-abajo/interfaz-persona-elegida-ver.jpg": {
   "sha": "93886a97960b47cbfb013a3eba7537431cc581c7",
   "fecha": "2026-12-24T12:54:44.396Z",
@@ -9199,5 +9129,758 @@
   "publicada": [
    "capturas/policia/salida.jpg"
   ]
+ },
+ "2026-12-24-1414-dron-biblioteca-y-video-de-la-mani/dron-biblioteca-foto-movil.jpg": {
+  "sha": "4e7ee010212b0d61215864dfdfb038ecd3df225d",
+  "fecha": "2026-12-24T13:15:10.850Z",
+  "publicada": [
+   "capturas/dron/biblioteca-foto-movil.jpg"
+  ]
+ },
+ "2026-12-24-1414-dron-biblioteca-y-video-de-la-mani/dron-biblioteca.jpg": {
+  "sha": "80ccf651371975ca563335d9a6dc1e969e047407",
+  "fecha": "2026-12-24T13:15:10.848Z",
+  "publicada": [
+   "capturas/dron/biblioteca.jpg"
+  ]
+ },
+ "2026-12-24-1414-dron-biblioteca-y-video-de-la-mani/dron-filtro-diario-movil.jpg": {
+  "sha": "1c0c242adea32e9f877587467980234a74365cf3",
+  "fecha": "2026-12-24T13:15:10.846Z",
+  "publicada": [
+   "capturas/dron/filtro-diario-movil.jpg"
+  ]
+ },
+ "2026-12-24-1414-dron-biblioteca-y-video-de-la-mani/dron-filtro-tinta-roja.jpg": {
+  "sha": "4b7ea02501036cd96ef13baa0c3f54eac8a14143",
+  "fecha": "2026-12-24T13:15:10.845Z",
+  "publicada": [
+   "capturas/dron/filtro-tinta-roja.jpg"
+  ]
+ },
+ "2026-12-24-1414-dron-biblioteca-y-video-de-la-mani/dron-ver-el-video-movil.jpg": {
+  "sha": "8fb89cbdb6f71675a67d8a5a697174c3212c0af1",
+  "fecha": "2026-12-24T13:15:10.858Z",
+  "publicada": [
+   "capturas/dron/ver-el-video-movil.jpg"
+  ]
+ },
+ "2026-12-24-1414-dron-biblioteca-y-video-de-la-mani/dron-video-final.jpg": {
+  "sha": "4c0bdf307747771a19160e26ecffa4069142cf87",
+  "fecha": "2026-12-24T13:15:10.856Z",
+  "publicada": [
+   "capturas/dron/video-final.jpg"
+  ]
+ },
+ "2026-12-24-1414-dron-biblioteca-y-video-de-la-mani/dron-video-movil.jpg": {
+  "sha": "04f4fe1fed9a3ce220e3a2a60befbbfcfc4b14f7",
+  "fecha": "2026-12-24T13:15:10.854Z",
+  "publicada": [
+   "capturas/dron/video-movil.jpg"
+  ]
+ },
+ "2026-12-24-1414-dron-biblioteca-y-video-de-la-mani/dron-video.jpg": {
+  "sha": "0b4eafaeb843cdf717dd57fa5f022456e97f1d96",
+  "fecha": "2026-12-24T13:15:10.852Z",
+  "publicada": [
+   "capturas/dron/video.jpg"
+  ]
+ },
+ "2026-12-24-1414-dron-biblioteca-y-video-de-la-mani/dron-volar-movil.jpg": {
+  "sha": "c95450d0372e196786d303a7f09becd887ff42c6",
+  "fecha": "2026-12-24T13:15:10.843Z",
+  "publicada": [
+   "capturas/dron/volar-movil.jpg"
+  ]
+ },
+ "2026-12-24-1414-dron-biblioteca-y-video-de-la-mani/dron-volar.jpg": {
+  "sha": "6f5752be7f54ef8010564befc9ceb3651cf2a488",
+  "fecha": "2026-12-24T13:15:10.841Z",
+  "publicada": [
+   "capturas/dron/volar.jpg"
+  ]
+ },
+ "2026-12-24-2334-miniaturas-e-iconos-para-compartir/icono-180.png": {
+  "sha": "9eeade21459a7d3b171df6796f7b51c599013c13",
+  "fecha": "2026-12-24T22:35:16.013Z"
+ },
+ "2026-12-24-2334-miniaturas-e-iconos-para-compartir/icono-192.png": {
+  "sha": "2e9a6734a7e75b11aba7964a0df78b58816e7a9d",
+  "fecha": "2026-12-24T22:35:16.013Z"
+ },
+ "2026-12-24-2334-miniaturas-e-iconos-para-compartir/icono-48.png": {
+  "sha": "5f9481420cf4113a6da089dc5cc61c166e4192fd",
+  "fecha": "2026-12-24T22:35:16.013Z"
+ },
+ "2026-12-24-2334-miniaturas-e-iconos-para-compartir/icono-512.png": {
+  "sha": "119081db541d4eb9089eb93f11b1907c4bfb3d03",
+  "fecha": "2026-12-24T22:35:16.013Z"
+ },
+ "2026-12-24-2334-miniaturas-e-iconos-para-compartir/icono-recortable.png": {
+  "sha": "c8793c29eff306ab2ba90df7413a3fd436bc8795",
+  "fecha": "2026-12-24T22:35:16.013Z"
+ },
+ "2026-12-24-2334-miniaturas-e-iconos-para-compartir/miniatura-1-en.jpg": {
+  "sha": "4d80de26b6578e2cc1fab77991a042f1e10fba67",
+  "fecha": "2026-12-24T22:35:16.011Z"
+ },
+ "2026-12-24-2334-miniaturas-e-iconos-para-compartir/miniatura-1-es.jpg": {
+  "sha": "ce6ca7c7b277902c64a2ad8394d9e5979637db87",
+  "fecha": "2026-12-24T22:35:16.010Z"
+ },
+ "2026-12-24-2334-miniaturas-e-iconos-para-compartir/miniatura-en.jpg": {
+  "sha": "6166738a9ba3348e56f482723b08b3d3a3143f1c",
+  "fecha": "2026-12-24T22:35:16.013Z"
+ },
+ "2026-12-24-2334-miniaturas-e-iconos-para-compartir/miniatura-es.jpg": {
+  "sha": "89c15213c42c7e48598cefa8643b59cb30d5146b",
+  "fecha": "2026-12-24T22:35:16.014Z"
+ },
+ "2026-12-25-0023-la-imprenta-con-una-historia-sencilla/historia-imprenta-en-venta-2.jpg": {
+  "sha": "12c61820b6fa77d22374d57206f47a888d3ce884",
+  "fecha": "2026-12-24T23:23:32.263Z",
+  "publicada": [
+   "capturas/historia/imprenta-en-venta-2.jpg"
+  ]
+ },
+ "2026-12-25-0023-la-imprenta-con-una-historia-sencilla/historia-imprenta-movil-2.jpg": {
+  "sha": "4f1838634edfedd1f68fed9a4785a1eac9c56d97",
+  "fecha": "2026-12-24T23:23:32.269Z",
+  "publicada": [
+   "capturas/historia/imprenta-movil-2.jpg"
+  ]
+ },
+ "2026-12-25-0023-la-imprenta-con-una-historia-sencilla/historia-imprenta-noche-antes.jpg": {
+  "sha": "3345b014ef7343d4b69dcaad71e58922baa23f6c",
+  "fecha": "2026-12-24T23:23:32.264Z",
+  "publicada": [
+   "capturas/historia/imprenta-noche-antes.jpg"
+  ]
+ },
+ "2026-12-25-0023-la-imprenta-con-una-historia-sencilla/historia-imprenta-que-contestar.jpg": {
+  "sha": "0222aa091551dfcd58ca76c76e4466b0ce20a7ab",
+  "fecha": "2026-12-24T23:23:32.266Z",
+  "publicada": [
+   "capturas/historia/imprenta-que-contestar.jpg"
+  ]
+ },
+ "2026-12-25-0023-la-imprenta-con-una-historia-sencilla/historia-imprenta-sigue-abierta.jpg": {
+  "sha": "d088b16b56b9373c626aff77a8182a7cd8274e59",
+  "fecha": "2026-12-24T23:23:32.267Z",
+  "publicada": [
+   "capturas/historia/imprenta-sigue-abierta.jpg"
+  ]
+ },
+ "2026-12-25-0023-la-imprenta-con-una-historia-sencilla/historia-imprenta-talleres.jpg": {
+  "sha": "5656a1325f799cfd1095bbffafb51cc53b485842",
+  "fecha": "2026-12-24T23:23:32.261Z",
+  "publicada": [
+   "capturas/historia/imprenta-talleres.jpg"
+  ]
+ },
+ "2026-12-25-0831-informe-y-parte-de-heridos/policia-heridos-informe.jpg": {
+  "sha": "eb276d7c6bcc4d8b29e7eb0d2cfbb63d4f27cd04",
+  "fecha": "2026-12-25T07:31:33.668Z",
+  "publicada": [
+   "capturas/policia/heridos-informe.jpg"
+  ]
+ },
+ "2026-12-25-0831-informe-y-parte-de-heridos/policia-heridos-parte.jpg": {
+  "sha": "5f4d1a2ea3ac1c14dd70671dddf33122b7e68721",
+  "fecha": "2026-12-25T07:31:33.664Z",
+  "publicada": [
+   "capturas/policia/heridos-parte.jpg"
+  ]
+ },
+ "2026-12-25-0831-informe-y-parte-de-heridos/policia-heridos-vertical.jpg": {
+  "sha": "9202bfc9a93ec0d30c4d7fe4334431facbc43cfc",
+  "fecha": "2026-12-25T07:31:33.680Z",
+  "publicada": [
+   "capturas/policia/heridos-vertical.jpg"
+  ]
+ },
+ "2026-12-25-0831-informe-y-parte-de-heridos/policia-turno-portada.jpg": {
+  "sha": "ce9b2e0a501abbe3735dc7fe88e38c417d1e30d4",
+  "fecha": "2026-12-25T07:31:33.674Z",
+  "publicada": [
+   "capturas/policia/turno-portada.jpg"
+  ]
+ },
+ "2026-12-25-0831-informe-y-parte-de-heridos/policia-turno-vuelta.jpg": {
+  "sha": "da511caeaeff3c8006276a428b5f050899d76fbe",
+  "fecha": "2026-12-25T07:31:33.677Z",
+  "publicada": [
+   "capturas/policia/turno-vuelta.jpg"
+  ]
+ },
+ "2026-12-25-0831-vehiculos-luces-y-particulas-de-policia/particulas-movil.jpg": {
+  "sha": "4fd50415a40c1c801363ce68fb127e7eae610e30",
+  "fecha": "2026-12-25T07:29:24.692Z"
+ },
+ "2026-12-25-0831-vehiculos-luces-y-particulas-de-policia/policia-flota.jpg": {
+  "sha": "7c72b7263dd323a8fc45bcab8f0871a966085929",
+  "fecha": "2026-12-25T07:31:58.852Z",
+  "publicada": [
+   "capturas/policia/flota.jpg"
+  ]
+ },
+ "2026-12-25-0831-vehiculos-luces-y-particulas-de-policia/policia-luces-360.jpg": {
+  "sha": "88fc2a25182b18b2fd6306faf8f27caa431495f8",
+  "fecha": "2026-12-25T07:31:58.859Z",
+  "publicada": [
+   "capturas/policia/luces-360.jpg"
+  ]
+ },
+ "2026-12-25-0831-vehiculos-luces-y-particulas-de-policia/policia-luces.jpg": {
+  "sha": "c1e2c45f1e43c367c9e513612565145fe1128d73",
+  "fecha": "2026-12-25T07:31:58.855Z",
+  "publicada": [
+   "capturas/policia/luces.jpg"
+  ]
+ },
+ "2026-12-25-0831-vehiculos-luces-y-particulas-de-policia/policia-particulas.jpg": {
+  "sha": "9bb466011877579e40435f94604a7ff180d7bae8",
+  "fecha": "2026-12-25T07:31:58.857Z",
+  "publicada": [
+   "capturas/policia/particulas.jpg"
+  ]
+ },
+ "2026-12-25-0835-armas-de-la-policia/hor-1-ordenes.jpg": {
+  "sha": "8e23ff47b3281b3391b5f191bb5e2123aee69354",
+  "fecha": "2026-12-25T07:37:24.960Z"
+ },
+ "2026-12-25-0835-armas-de-la-policia/hor-2-apunta.jpg": {
+  "sha": "2236cc5617d4ebeffc013a678ef23f85d7131fc8",
+  "fecha": "2026-12-25T07:37:24.960Z"
+ },
+ "2026-12-25-0835-armas-de-la-policia/hor-3-gas.jpg": {
+  "sha": "cfe4d38eaae7336d22a5e3d1924a2fccd160ac77",
+  "fecha": "2026-12-25T07:37:24.961Z"
+ },
+ "2026-12-25-0835-armas-de-la-policia/hor-4-equipo.jpg": {
+  "sha": "6520299bd810b6c5217ddbccc332b907ce98837b",
+  "fecha": "2026-12-25T07:37:24.961Z"
+ },
+ "2026-12-25-0835-armas-de-la-policia/pc-2-apunta.jpg": {
+  "sha": "9b91d6d480bdeef699c865efca80b09ab63afc27",
+  "fecha": "2026-12-25T07:37:24.958Z",
+  "publicada": [
+   "capturas/policia/armas-apunta.jpg"
+  ]
+ },
+ "2026-12-25-0835-armas-de-la-policia/pc-3-gas.jpg": {
+  "sha": "5c35c25017ad74177a3062edabc60fb6f52892db",
+  "fecha": "2026-12-25T07:37:24.959Z"
+ },
+ "2026-12-25-0835-armas-de-la-policia/pc-4-equipo.jpg": {
+  "sha": "6a9224a2145d21cd67f8b0c2edc0ce7bed7839fc",
+  "fecha": "2026-12-25T07:37:24.959Z"
+ },
+ "2026-12-25-0835-armas-de-la-policia/vert-1-ordenes.jpg": {
+  "sha": "bad89b677c3d4dea80085b5d7d51d9efdb6e0ebd",
+  "fecha": "2026-12-25T07:37:24.960Z"
+ },
+ "2026-12-25-0835-armas-de-la-policia/vert-2-apunta.jpg": {
+  "sha": "ceefeb25ee9dcf679f87c3b1d1547c6dee5b5cd1",
+  "fecha": "2026-12-25T07:37:24.960Z"
+ },
+ "2026-12-25-0835-armas-de-la-policia/vert-3-gas.jpg": {
+  "sha": "9babfea47b3998da7917e4d79f0000d677605789",
+  "fecha": "2026-12-25T07:37:24.960Z"
+ },
+ "2026-12-25-0835-armas-de-la-policia/vert-4-equipo.jpg": {
+  "sha": "aa22facd77b88e8cf300a2b504dd5b0b6176d284",
+  "fecha": "2026-12-25T07:37:24.960Z"
+ },
+ "2026-12-25-0839-el-lugar-de-detenidos/policia-detenidos-de-camino-2.jpg": {
+  "sha": "46e30f57b65ad0ba3f23ad93b4f1bfc063b0d004",
+  "fecha": "2026-12-25T08:02:52.501Z",
+  "publicada": [
+   "capturas/policia/detenidos-de-camino.jpg"
+  ]
+ },
+ "2026-12-25-0839-el-lugar-de-detenidos/policia-detenidos-de-camino-3.jpg": {
+  "sha": "4b64f13990e2a1f2bbff162ab7158b9f94a21e09",
+  "fecha": "2026-12-25T09:01:38.701Z",
+  "publicada": [
+   "capturas/policia/detenidos-de-camino.jpg"
+  ]
+ },
+ "2026-12-25-0839-el-lugar-de-detenidos/policia-detenidos-de-camino-4.jpg": {
+  "sha": "f836456a959dd7395df7d58c15540a39951569a3",
+  "fecha": "2026-12-25T09:06:01.692Z",
+  "publicada": [
+   "capturas/policia/detenidos-de-camino.jpg"
+  ]
+ },
+ "2026-12-25-0839-el-lugar-de-detenidos/policia-detenidos-de-camino.jpg": {
+  "sha": "602eb098e8845929462b7d4b60ad27abac7a7e1f",
+  "fecha": "2026-12-25T07:39:13.295Z",
+  "publicada": [
+   "capturas/policia/detenidos-de-camino.jpg"
+  ]
+ },
+ "2026-12-25-0839-el-lugar-de-detenidos/policia-detenidos-horizontal-2.jpg": {
+  "sha": "e586b1b1dbaf55aae86c9930e2e951a24ed49efd",
+  "fecha": "2026-12-25T08:02:52.509Z",
+  "publicada": [
+   "capturas/policia/detenidos-horizontal.jpg"
+  ]
+ },
+ "2026-12-25-0839-el-lugar-de-detenidos/policia-detenidos-horizontal-3.jpg": {
+  "sha": "191f4987d002b40c869ca0b034381e864f1fa174",
+  "fecha": "2026-12-25T09:01:38.708Z",
+  "publicada": [
+   "capturas/policia/detenidos-horizontal.jpg"
+  ]
+ },
+ "2026-12-25-0839-el-lugar-de-detenidos/policia-detenidos-horizontal-4.jpg": {
+  "sha": "0c175b43513d32a64927f87946f626fae39b3d64",
+  "fecha": "2026-12-25T09:06:01.699Z",
+  "publicada": [
+   "capturas/policia/detenidos-horizontal.jpg"
+  ]
+ },
+ "2026-12-25-0839-el-lugar-de-detenidos/policia-detenidos-horizontal.jpg": {
+  "sha": "4e1d8605ea382e54bc05d72ba8f16f4f5803dc31",
+  "fecha": "2026-12-25T07:39:13.302Z",
+  "publicada": [
+   "capturas/policia/detenidos-horizontal.jpg"
+  ]
+ },
+ "2026-12-25-0839-el-lugar-de-detenidos/policia-detenidos-lugar-2.jpg": {
+  "sha": "9b6cf55785ab11595d50bd511e1f9c6661896d6f",
+  "fecha": "2026-12-25T08:02:52.503Z",
+  "publicada": [
+   "capturas/policia/detenidos-lugar.jpg"
+  ]
+ },
+ "2026-12-25-0839-el-lugar-de-detenidos/policia-detenidos-lugar-3.jpg": {
+  "sha": "be42df4928ad4d3fc1b40e09b7c8f666580ed8cd",
+  "fecha": "2026-12-25T09:01:38.703Z",
+  "publicada": [
+   "capturas/policia/detenidos-lugar.jpg"
+  ]
+ },
+ "2026-12-25-0839-el-lugar-de-detenidos/policia-detenidos-lugar-4.jpg": {
+  "sha": "93c4d60e6fa498d4772561e183dad40dc07b7821",
+  "fecha": "2026-12-25T09:06:01.694Z",
+  "publicada": [
+   "capturas/policia/detenidos-lugar.jpg"
+  ]
+ },
+ "2026-12-25-0839-el-lugar-de-detenidos/policia-detenidos-lugar.jpg": {
+  "sha": "d225c817d5b9910c055e2e626daf112f97c8ebb4",
+  "fecha": "2026-12-25T07:39:13.297Z",
+  "publicada": [
+   "capturas/policia/detenidos-lugar.jpg"
+  ]
+ },
+ "2026-12-25-0839-el-lugar-de-detenidos/policia-detenidos-suben-2.jpg": {
+  "sha": "27dce67e4e4fd6fcc1969212c19ebe708467a4bd",
+  "fecha": "2026-12-25T08:02:52.505Z",
+  "publicada": [
+   "capturas/policia/detenidos-suben.jpg"
+  ]
+ },
+ "2026-12-25-0839-el-lugar-de-detenidos/policia-detenidos-suben-3.jpg": {
+  "sha": "270bcc37002c1e427ac88e33f2792bd0889ef8a5",
+  "fecha": "2026-12-25T09:01:38.705Z",
+  "publicada": [
+   "capturas/policia/detenidos-suben.jpg"
+  ]
+ },
+ "2026-12-25-0839-el-lugar-de-detenidos/policia-detenidos-suben-4.jpg": {
+  "sha": "0df7b4ddd7719471de676580dda6527501898556",
+  "fecha": "2026-12-25T09:06:01.696Z",
+  "publicada": [
+   "capturas/policia/detenidos-suben.jpg"
+  ]
+ },
+ "2026-12-25-0839-el-lugar-de-detenidos/policia-detenidos-suben.jpg": {
+  "sha": "db81faaeec291ba469c7e66d7943ebd4e31aeced",
+  "fecha": "2026-12-25T07:39:13.299Z",
+  "publicada": [
+   "capturas/policia/detenidos-suben.jpg"
+  ]
+ },
+ "2026-12-25-0839-el-lugar-de-detenidos/policia-detenidos-vertical-2.jpg": {
+  "sha": "77ff00fd391866d1f57023387e30ba3efba85383",
+  "fecha": "2026-12-25T08:02:52.507Z",
+  "publicada": [
+   "capturas/policia/detenidos-vertical.jpg"
+  ]
+ },
+ "2026-12-25-0839-el-lugar-de-detenidos/policia-detenidos-vertical-3.jpg": {
+  "sha": "1e0e9d14a18ef2514b56a4a3f3c3252e2b340146",
+  "fecha": "2026-12-25T09:01:38.706Z",
+  "publicada": [
+   "capturas/policia/detenidos-vertical.jpg"
+  ]
+ },
+ "2026-12-25-0839-el-lugar-de-detenidos/policia-detenidos-vertical-4.jpg": {
+  "sha": "786a126386532b42f81c03b26952f4840900f17f",
+  "fecha": "2026-12-25T09:06:01.697Z",
+  "publicada": [
+   "capturas/policia/detenidos-vertical.jpg"
+  ]
+ },
+ "2026-12-25-0839-el-lugar-de-detenidos/policia-detenidos-vertical.jpg": {
+  "sha": "2d7f515dc69afea1457558821e8a1c8c8ee22327",
+  "fecha": "2026-12-25T07:39:13.300Z",
+  "publicada": [
+   "capturas/policia/detenidos-vertical.jpg"
+  ]
+ },
+ "2026-12-25-0906-vehiculos-y-contenedores-de-carton-en-3d/maquetas-a-pie.jpg": {
+  "sha": "3f85bc9f01fffadcfa6ed001b29ce620528a8505",
+  "fecha": "2026-12-25T08:04:39.900Z",
+  "publicada": [
+   "capturas/maquetas/a-pie.jpg"
+  ]
+ },
+ "2026-12-25-0906-vehiculos-y-contenedores-de-carton-en-3d/maquetas-calle.jpg": {
+  "sha": "49ea6cbb63a1cbae147474db05e3ebaaa2258deb",
+  "fecha": "2026-12-25T08:04:21.016Z",
+  "publicada": [
+   "capturas/maquetas/calle.jpg"
+  ]
+ },
+ "2026-12-25-0906-vehiculos-y-contenedores-de-carton-en-3d/maquetas-dron.jpg": {
+  "sha": "79b31b9af176b7163a54f1750edced0ed6f8b35d",
+  "fecha": "2026-12-25T08:04:30.980Z",
+  "publicada": [
+   "capturas/maquetas/dron.jpg"
+  ]
+ },
+ "2026-12-25-0906-vehiculos-y-contenedores-de-carton-en-3d/maquetas-movil.jpg": {
+  "sha": "a463ab9303db9d5ace96cd476f1881f89fce1e22",
+  "fecha": "2026-12-25T08:04:45.336Z",
+  "publicada": [
+   "capturas/maquetas/movil.jpg"
+  ]
+ },
+ "2026-12-25-0907-dos-niveles-de-policia-y-vehiculos-con-la-mani/maquetas-flota-a-pie.jpg": {
+  "sha": "91bdbbd6b9a77e36c9fcf8b9776147d7b1226a51",
+  "fecha": "2026-12-25T08:13:00.847Z",
+  "publicada": [
+   "capturas/maquetas/flota-a-pie.jpg"
+  ]
+ },
+ "2026-12-25-0907-dos-niveles-de-policia-y-vehiculos-con-la-mani/maquetas-flota-calle.jpg": {
+  "sha": "ce67489e3950734f81fbd413a219e0d3f3f67a3b",
+  "fecha": "2026-12-25T08:13:00.847Z",
+  "publicada": [
+   "capturas/maquetas/flota-calle.jpg"
+  ]
+ },
+ "2026-12-25-0907-dos-niveles-de-policia-y-vehiculos-con-la-mani/maquetas-flota-detras.jpg": {
+  "sha": "454261993214b3001df9190f9534a799ae26bb35",
+  "fecha": "2026-12-25T08:13:00.847Z",
+  "publicada": [
+   "capturas/maquetas/flota-detras.jpg"
+  ]
+ },
+ "2026-12-25-0907-dos-niveles-de-policia-y-vehiculos-con-la-mani/maquetas-flota-dron.jpg": {
+  "sha": "a8f33a52bb6271054608b83c80518e472ba6b0c1",
+  "fecha": "2026-12-25T08:13:00.847Z",
+  "publicada": [
+   "capturas/maquetas/flota-dron.jpg"
+  ]
+ },
+ "2026-12-25-0907-dos-niveles-de-policia-y-vehiculos-con-la-mani/personajes-antidisturbios.jpg": {
+  "sha": "5a4daa9c7e7abddda0df62388d1b28bdb6c108f7",
+  "fecha": "2026-12-25T08:07:30.356Z",
+  "publicada": [
+   "capturas/personajes/antidisturbios.jpg"
+  ]
+ },
+ "2026-12-25-0907-dos-niveles-de-policia-y-vehiculos-con-la-mani/personajes-policia-2.jpg": {
+  "sha": "cd860000ff84594de46d5528b52b2782df9aecf2",
+  "fecha": "2026-12-25T08:07:25.908Z",
+  "publicada": [
+   "capturas/personajes/policia-2.jpg"
+  ]
+ },
+ "2026-12-25-0907-dos-niveles-de-policia-y-vehiculos-con-la-mani/policia-comitiva-delante-2.jpg": {
+  "sha": "048e7327a95f3e8da3cfd5a3625b31812e8bec74",
+  "fecha": "2026-12-25T08:13:00.841Z",
+  "publicada": [
+   "capturas/policia/comitiva-delante.jpg"
+  ]
+ },
+ "2026-12-25-0907-dos-niveles-de-policia-y-vehiculos-con-la-mani/policia-comitiva-delante.jpg": {
+  "sha": "e43a80244ce0d5aa36453be9ed8e578e2d3fb10d",
+  "fecha": "2026-12-25T08:07:31.873Z",
+  "publicada": [
+   "capturas/policia/comitiva-delante.jpg"
+  ]
+ },
+ "2026-12-25-0907-dos-niveles-de-policia-y-vehiculos-con-la-mani/policia-comitiva-detras-2.jpg": {
+  "sha": "0800876ad08e643f002aed6168c504ad05ecee81",
+  "fecha": "2026-12-25T08:13:00.843Z",
+  "publicada": [
+   "capturas/policia/comitiva-detras.jpg"
+  ]
+ },
+ "2026-12-25-0907-dos-niveles-de-policia-y-vehiculos-con-la-mani/policia-comitiva-detras.jpg": {
+  "sha": "dee09f7ea11efd3af0c6ec8658aa34a47faa7bf8",
+  "fecha": "2026-12-25T08:07:31.873Z",
+  "publicada": [
+   "capturas/policia/comitiva-detras.jpg"
+  ]
+ },
+ "2026-12-25-0907-dos-niveles-de-policia-y-vehiculos-con-la-mani/policia-dos-niveles-2.jpg": {
+  "sha": "53cd9b8d74749bed1b9d09103b70b251bcc3a334",
+  "fecha": "2026-12-25T08:13:00.839Z",
+  "publicada": [
+   "capturas/policia/dos-niveles.jpg"
+  ]
+ },
+ "2026-12-25-0907-dos-niveles-de-policia-y-vehiculos-con-la-mani/policia-dos-niveles.jpg": {
+  "sha": "b937954199ae2d627a7a8873f0761dd21b561778",
+  "fecha": "2026-12-25T08:07:31.871Z",
+  "publicada": [
+   "capturas/policia/dos-niveles.jpg"
+  ]
+ },
+ "2026-12-25-0907-dos-niveles-de-policia-y-vehiculos-con-la-mani/policia-luces.jpg": {
+  "sha": "21b872346753a2a286e4a3f8a09604f2f9bbd00d",
+  "fecha": "2026-12-25T08:13:00.845Z",
+  "publicada": [
+   "capturas/policia/luces.jpg"
+  ]
+ },
+ "2026-12-25-0907-dos-niveles-de-policia-y-vehiculos-con-la-mani/policia-turno-agentes.jpg": {
+  "sha": "5e4dda814e7c2a3f381c34e274167c2646643fd1",
+  "fecha": "2026-12-25T08:07:31.875Z",
+  "publicada": [
+   "capturas/policia/turno-agentes.jpg"
+  ]
+ },
+ "2026-12-25-0914-aceras-nuevas-y-propuesta-de-calle-ancha/calle-aceras-dron.jpg": {
+  "sha": "36a7d4177d816f3cbad50bceca701b4e7cc972ed",
+  "fecha": "2026-12-25T08:13:36.100Z",
+  "publicada": [
+   "capturas/calle/aceras-dron.jpg"
+  ]
+ },
+ "2026-12-25-0914-aceras-nuevas-y-propuesta-de-calle-ancha/calle-aceras.jpg": {
+  "sha": "6ea199bfae0c56c8af4cc57597e4fe6be75db09f",
+  "fecha": "2026-12-25T08:13:29.420Z",
+  "publicada": [
+   "capturas/calle/aceras.jpg"
+  ]
+ },
+ "2026-12-25-0914-aceras-nuevas-y-propuesta-de-calle-ancha/calle-ancha-a-pie.jpg": {
+  "sha": "a85968147f6b6647483d262416be407921a2e29a",
+  "fecha": "2026-12-25T08:14:03.980Z",
+  "publicada": [
+   "capturas/calle/ancha-a-pie.jpg"
+  ]
+ },
+ "2026-12-25-0914-aceras-nuevas-y-propuesta-de-calle-ancha/calle-ancha-cruce.jpg": {
+  "sha": "327f08aac68628f23dd08c48c430df3357ca3660",
+  "fecha": "2026-12-25T08:13:49.160Z",
+  "publicada": [
+   "capturas/calle/ancha-cruce.jpg"
+  ]
+ },
+ "2026-12-25-0914-aceras-nuevas-y-propuesta-de-calle-ancha/calle-ancha-dron.jpg": {
+  "sha": "cd77fbeb882a00a9d6f6e9420c7f1f21a7aefb93",
+  "fecha": "2026-12-25T08:13:56.288Z",
+  "publicada": [
+   "capturas/calle/ancha-dron.jpg"
+  ]
+ },
+ "2026-12-25-0914-aceras-nuevas-y-propuesta-de-calle-ancha/calle-ancha-grande.jpg": {
+  "sha": "23853dda5d75da8921f1bd2908238b2c40ff1ae0",
+  "fecha": "2026-12-25T08:14:16.084Z",
+  "publicada": [
+   "capturas/calle/ancha-grande.jpg"
+  ]
+ },
+ "2026-12-25-0914-aceras-nuevas-y-propuesta-de-calle-ancha/calle-ancha-movil.jpg": {
+  "sha": "cc9282b050e738f86ed079159c5142e9c8a31b06",
+  "fecha": "2026-12-25T08:14:08.696Z",
+  "publicada": [
+   "capturas/calle/ancha-movil.jpg"
+  ]
+ },
+ "2026-12-25-0914-aceras-nuevas-y-propuesta-de-calle-ancha/calle-ancha.jpg": {
+  "sha": "fad84a24a487d73897fb69433c4fd15ffea228b8",
+  "fecha": "2026-12-25T08:13:43.020Z",
+  "publicada": [
+   "capturas/calle/ancha.jpg"
+  ]
+ },
+ "2026-12-25-0921-escuadrones-y-refuerzos-por-el-mapa/policia-escuadrones-cordon.jpg": {
+  "sha": "fe67e9a6d4c735b30732d36d0fe2000184c8d011",
+  "fecha": "2026-12-25T08:21:19.255Z",
+  "publicada": [
+   "capturas/policia/escuadrones-cordon.jpg"
+  ]
+ },
+ "2026-12-25-0921-escuadrones-y-refuerzos-por-el-mapa/policia-escuadrones-despliegue.jpg": {
+  "sha": "cbbafb37c5c4c221dd97f02d8f7903cc9b3f59d6",
+  "fecha": "2026-12-25T08:21:19.250Z",
+  "publicada": [
+   "capturas/policia/escuadrones-despliegue.jpg"
+  ]
+ },
+ "2026-12-25-0921-escuadrones-y-refuerzos-por-el-mapa/policia-escuadrones-editor.jpg": {
+  "sha": "8762059b1fa0dffd4d2e9edaab1fa5bed98229c8",
+  "fecha": "2026-12-25T08:21:19.248Z",
+  "publicada": [
+   "capturas/policia/escuadrones-editor.jpg"
+  ]
+ },
+ "2026-12-25-0921-escuadrones-y-refuerzos-por-el-mapa/policia-escuadrones-linea.jpg": {
+  "sha": "bfc4a4e64cdfd66b516ba5f93ec38d7afaee0c57",
+  "fecha": "2026-12-25T08:21:19.253Z",
+  "publicada": [
+   "capturas/policia/escuadrones-linea.jpg"
+  ]
+ },
+ "2026-12-25-0921-escuadrones-y-refuerzos-por-el-mapa/policia-escuadrones-mapa-vertical.jpg": {
+  "sha": "69290a50cc3b18a8adf555ffbe669685d4b511c4",
+  "fecha": "2026-12-25T08:21:19.257Z",
+  "publicada": [
+   "capturas/policia/escuadrones-mapa-vertical.jpg"
+  ]
+ },
+ "2026-12-25-0921-escuadrones-y-refuerzos-por-el-mapa/policia-escuadrones-mapa.jpg": {
+  "sha": "9c2ea73c39986e5b9bc27f7caad50ea658666588",
+  "fecha": "2026-12-25T08:21:19.251Z",
+  "publicada": [
+   "capturas/policia/escuadrones-mapa.jpg"
+  ]
+ },
+ "2026-12-25-0921-escuadrones-y-refuerzos-por-el-mapa/policia-turno-agentes.jpg": {
+  "sha": "82bbd7622608391f21340485dcbcec8f8817875c",
+  "fecha": "2026-12-25T08:21:19.237Z",
+  "publicada": [
+   "capturas/policia/turno-agentes.jpg"
+  ]
+ },
+ "2026-12-25-0921-escuadrones-y-refuerzos-por-el-mapa/policia-turno-despliegue.jpg": {
+  "sha": "46d145c2d10c80acdb0e43d1bc774167799dd4cd",
+  "fecha": "2026-12-25T08:21:19.230Z",
+  "publicada": [
+   "capturas/policia/turno-despliegue.jpg"
+  ]
+ },
+ "2026-12-25-0921-escuadrones-y-refuerzos-por-el-mapa/policia-turno-dispersion.jpg": {
+  "sha": "fba6b5c0d7252995a6b66bf721d6aa0667a3bfba",
+  "fecha": "2026-12-25T08:21:19.239Z",
+  "publicada": [
+   "capturas/policia/turno-dispersion.jpg"
+  ]
+ },
+ "2026-12-25-0921-escuadrones-y-refuerzos-por-el-mapa/policia-turno-horizontal.jpg": {
+  "sha": "d37def61c14361e298055f6772cd53857785bd21",
+  "fecha": "2026-12-25T08:21:19.246Z",
+  "publicada": [
+   "capturas/policia/turno-horizontal.jpg"
+  ]
+ },
+ "2026-12-25-0921-escuadrones-y-refuerzos-por-el-mapa/policia-turno-orden-de-disolver.jpg": {
+  "sha": "bac7d8cf54ee7205e994803a690dc5199b50cdf8",
+  "fecha": "2026-12-25T08:21:19.232Z",
+  "publicada": [
+   "capturas/policia/turno-orden-de-disolver.jpg"
+  ]
+ },
+ "2026-12-25-0921-escuadrones-y-refuerzos-por-el-mapa/policia-turno-salidas.jpg": {
+  "sha": "fd3d07fde309db3faef8be2e2334f7cfea984538",
+  "fecha": "2026-12-25T08:21:19.234Z",
+  "publicada": [
+   "capturas/policia/turno-salidas.jpg"
+  ]
+ },
+ "2026-12-25-0921-escuadrones-y-refuerzos-por-el-mapa/policia-turno-vertical.jpg": {
+  "sha": "6cc9800c0a63436d620643036c55c8b6e4476308",
+  "fecha": "2026-12-25T08:21:19.244Z",
+  "publicada": [
+   "capturas/policia/turno-vertical.jpg"
+  ]
+ },
+ "2026-12-25-0921-escuadrones-y-refuerzos-por-el-mapa/policia-turno-vuelta.jpg": {
+  "sha": "6274287e01cf9f2d322aad3e29c7f4ff0cf36697",
+  "fecha": "2026-12-25T08:21:19.241Z",
+  "publicada": [
+   "capturas/policia/turno-vuelta.jpg"
+  ]
+ },
+ "2026-12-25-0938-calle-ancha-con-arboles-y-obras/calle-a-pie.jpg": {
+  "sha": "e57b5accced32028a3aa74ab50bdfdcd83feece6",
+  "fecha": "2026-12-25T08:38:28.812Z",
+  "publicada": [
+   "capturas/calle/a-pie.jpg"
+  ]
+ },
+ "2026-12-25-0938-calle-ancha-con-arboles-y-obras/calle-arboles.jpg": {
+  "sha": "5ac74beb2e00b8614ab0f4bb896e7a58fb311e4d",
+  "fecha": "2026-12-25T08:38:28.464Z",
+  "publicada": [
+   "capturas/calle/arboles.jpg"
+  ]
+ },
+ "2026-12-25-0938-calle-ancha-con-arboles-y-obras/calle-contenedores.jpg": {
+  "sha": "9f0c2cb96cae43cca40d15805165df023769951e",
+  "fecha": "2026-12-25T08:38:28.640Z",
+  "publicada": [
+   "capturas/calle/contenedores.jpg"
+  ]
+ },
+ "2026-12-25-0938-calle-ancha-con-arboles-y-obras/calle-dron.jpg": {
+  "sha": "69e241b1ae3de1acfdc06ac61ec79e029688ef81",
+  "fecha": "2026-12-25T08:38:28.532Z",
+  "publicada": [
+   "capturas/calle/dron.jpg"
+  ]
+ },
+ "2026-12-25-0938-calle-ancha-con-arboles-y-obras/calle-marcha.jpg": {
+  "sha": "9310846d0a16ee805de1b252000df4ec0d40a531",
+  "fecha": "2026-12-25T08:38:28.704Z",
+  "publicada": [
+   "capturas/calle/marcha.jpg"
+  ]
+ },
+ "2026-12-25-0938-calle-ancha-con-arboles-y-obras/calle-movil.jpg": {
+  "sha": "40b785dd77026a60945a3d419837a92f37dabf1d",
+  "fecha": "2026-12-25T08:38:28.478Z",
+  "publicada": [
+   "capturas/calle/movil.jpg"
+  ]
+ },
+ "2026-12-25-0938-calle-ancha-con-arboles-y-obras/calle-mural.jpg": {
+  "sha": "3cc34e67552074c5705e54305ee1cb4ca789a8b6",
+  "fecha": "2026-12-25T08:38:28.825Z",
+  "publicada": [
+   "capturas/calle/mural.jpg"
+  ]
+ },
+ "2026-12-25-0938-calle-ancha-con-arboles-y-obras/calle-obras.jpg": {
+  "sha": "b792a912861df147d50debd1aeab48a15d6c1c02",
+  "fecha": "2026-12-25T08:38:28.585Z",
+  "publicada": [
+   "capturas/calle/obras.jpg"
+  ]
+ },
+ "2026-12-25-0938-calle-ancha-con-arboles-y-obras/calle-perro.jpg": {
+  "sha": "972e8e962723192c6920664456f877667ca743ba",
+  "fecha": "2026-12-25T08:38:28.753Z",
+  "publicada": [
+   "capturas/calle/perro.jpg"
+  ]
+ },
+ "2026-12-25-0938-calle-ancha-con-arboles-y-obras/coche-en-el-cruce.jpg": {
+  "sha": "01bad681d2bc0a8fa6fe80e24842d7445e6156e4",
+  "fecha": "2026-12-25T08:38:42.719Z"
+ },
+ "2026-12-25-0938-calle-ancha-con-arboles-y-obras/perro-sobre-un-coche.jpg": {
+  "sha": "b60702dd03c1531feeb65d3829f2b49fd7e38d50",
+  "fecha": "2026-12-25T08:38:42.722Z"
  }
 }

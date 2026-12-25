@@ -15,9 +15,9 @@ test('cae dentro del círculo que se ha visto',()=>{
   assert(!p.items.includes('piedra'));assert.equal(s.stats.stones,4);
 });
 test('apuntar a un cristal lo rompe, también con una botella y con cualquiera',()=>{
-  for(const k of ['piedra','trasto']){const {s,p}=nueva('desalojo',k),l=s.locales[1];p.x=p.ox=58;p.activism=20;const w=apuntar(s,p,l.x+l.w/2,0);assert.match(caida(s,w),/cristal de Banco Ladrillo/);tira(s,p,w,k);assert(l.roto);assert.match(caida(s,w),/ya está roto/);}
+  for(const k of ['piedra','trasto']){const {s,p}=nueva('desalojo',k),l=s.locales[1];p.x=p.ox=58;p.activism=20;const w=apuntar(s,p,l.x+l.w/2,-4);assert.match(caida(s,w),/cristal de Banco Ladrillo/);tira(s,p,w,k);assert(l.roto);assert.match(caida(s,w),/ya está roto/);}
 });
-test('en una mani tranquila la piedra no rompe nada',()=>{const {s,p}=nueva('compas'),l=s.locales.find(l=>l.w>4);p.x=p.ox=l.x+l.w/2;tira(s,p,apuntar(s,p,p.x,0));assert(s.locales.every(l=>!l.roto));});
+test('en una mani tranquila la piedra no rompe nada',()=>{const {s,p}=nueva('compas'),l=s.locales.find(l=>l.w>4);p.x=p.ox=l.x+l.w/2;tira(s,p,apuntar(s,p,p.x,-4));assert(s.locales.every(l=>!l.roto));});
 test('contra la policía da en un escudo; al suelo no da a nadie',()=>{
   const c=x=>({id:'x',mode:'reserva',base:'reserva',x,y:3,hx:x,hy:3,ox:x,oy:3,cool:9,t:0,v:0,walk:0}),r=x=>{const {s,p}=nueva();p.y=p.oy=3;s.cops=[c(p.x-4)];const w=apuntar(s,p,p.x+x,3),t=caida(s,w);tira(s,p,w);return [t,s.log.some(l=>/escudo/.test(l.text))];};
   assert.deepEqual(r(-4),['Caerá donde está la policía',true]);assert.deepEqual(r(5),['Caerá en la calle',false]);

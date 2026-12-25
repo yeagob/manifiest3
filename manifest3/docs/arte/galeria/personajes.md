@@ -135,7 +135,9 @@ Siluetas estrechas.
 
 ## Policía
 
-![Lámina del tipo Policía](../../capturas/personajes/policia.jpg)
+![Lámina del tipo Policía](../../capturas/personajes/policia-2.jpg)
+
+![Lámina del tipo Antidisturbios](../../capturas/personajes/antidisturbios.jpg)
 
 Rectángulos sin rasgar, todos iguales.
 

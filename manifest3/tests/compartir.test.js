@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {DIRECCION,REPOSITORIO,canales,enlacesPortada,mensaje,partir,botonCompartir} from '../src/compartir.js';
+import {DIRECCION,enlaceJuego,REPOSITORIO,canales,enlacesPortada,mensaje,partir,botonCompartir} from '../src/compartir.js';
+import {ponerIdioma} from '../src/idioma.js';
 import * as G from '../src/sim.js';
 import {foto} from '../src/prensa.js';
 import {movil} from '../src/movil.js';
@@ -11,8 +12,9 @@ test('la portada enlaza el repositorio y el bichito solo sale si hay formulario'
 });
 test('todos los canales llevan el enlace al juego y el texto bien escrito',()=>{
   const l=canales('Título & más','«¡Que sí!» & punto');assert.equal(l.length,6);
-  for(const [n,u] of l){assert.ok(decodeURIComponent(u).includes(DIRECCION),n);assert.ok(!/[«\s]/.test(u),n);}
-  assert.ok(mensaje('Hola').endsWith(DIRECCION));
+  for(const [n,u] of l){assert.ok(decodeURIComponent(u).includes(enlaceJuego()),n);assert.ok(!/[«\s]/.test(u),n);}
+  assert.ok(mensaje('Hola').endsWith(DIRECCION+'/es'));
+  ponerIdioma('en');try{assert.ok(mensaje('Hola').endsWith(DIRECCION+'/en'));assert.ok(canales('a','b').every(([,u])=>decodeURIComponent(u).includes(DIRECCION+'/en')));}finally{ponerIdioma('es');}
 });
 test('el texto se parte sin perder palabras',()=>{
   const t='Una mani de papel que cruza la plaza de la Vila',l=partir(t,12,q=>q.length);assert.equal(l.join(' '),t);assert.ok(l.every(q=>q.length<=12));assert.deepEqual(partir('',12,q=>q.length),[]);

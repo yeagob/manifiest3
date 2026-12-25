@@ -1,0 +1,14 @@
+export const FRENTE=6;
+export const FACHADA=-3.9;
+export const BORDILLO=-1.95;
+export const PIE=-3.2;
+export const JUNTO=-3;
+export const ALCANCE=-1.4;
+export const ACERA=-2.4;
+export const APARCA=-.75;
+export const CARRIL=[-1.63,.12];
+export const ARBOL=-2.45;
+const PENDIENTE=.525/9.9;
+export const SECCION={fachada:FACHADA,bordillo:BORDILLO,arbol:ARBOL,carril:CARRIL,m:PENDIENTE,g:1.16,sc:y=>1-(FRENTE-y)*PENDIENTE,pared:FACHADA+.02,muro:FACHADA+.25,luz:FACHADA+.3};
+export const enAcera=p=>p.y<BORDILLO;
+export const alPie=p=>p.y<ALCANCE;

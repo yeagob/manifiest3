@@ -21,7 +21,7 @@ Estás en: [Documentación de Manifiest](../../INDICE.md) › [Historia](../INDI
 
 <!-- navegacion:fin -->
 
-Las cinco manis de la progresión son la misma lucha: que un banco no venda [la imprenta](../la-imprenta.md), el centro cultural del barrio. Se empieza con diez personas, cada mani es algo mayor que la anterior y en la quinta se consigue. Cada una presenta algo nuevo. Un jugador automático las completa todas en las pruebas. Falta que las juegue una persona de principio a fin.
+Las cinco manis de la progresión son la misma lucha: que un banco no compre [la imprenta](../la-imprenta.md), el centro cultural del barrio. Se empieza con diez personas, cada mani es algo mayor que la anterior y en la quinta se consigue. Cada una presenta algo nuevo. Un jugador automático las completa todas en las pruebas. Falta que las juegue una persona de principio a fin.
 
 ## La progresión
 
@@ -33,7 +33,7 @@ Las cinco manis de la progresión son la misma lucha: que un banco no venda [la 
 | 4 | El compás | 60 | Batucada La Rotativa | Saltar desde el mapa, los bloques, el ruido y cómo se contagia una consigna |
 | 5 | La fila azul | 100 | Sindicato de Artes Gráficas | Camión, policía, tensión y cordón |
 
-Las tres últimas ocurren el día del cierre: por la mañana, a mediodía y por la tarde. Por eso no hay asamblea entre ellas. Al terminar la quinta, La Voz del Barrio titula «La imprenta no se cierra». Es el cierre `conseguido`.
+Las tres últimas ocurren el día en que vota el pleno: por la mañana, a mediodía y por la tarde. Por eso no hay asamblea entre ellas. Al terminar la quinta, La Voz del Barrio titula «La imprenta no se cierra». Es el cierre `conseguido`.
 
 En la última están abiertos todos los controles y recursos principales. No aparecen todos los grupos ni todos los objetos: esos quedan en las misiones para probar.
 
@@ -59,7 +59,7 @@ Estas están construidas y todavía no tienen sitio en la progresión. Están ab
 | [El desalojo](el-desalojo.md) | Quienes guardan la puerta | Disturbios: cuatro cargas ante la imprenta |
 | Diez mil | Toda la mani | Todo a la vez, con rutas y carga final |
 
-Aparte, en «Desde el otro lado», está «El turno de Ferrer», la tarde de «La fila azul» [al mando de la policía](../../policia/al-mando.md).
+Aparte, en «Desde el otro lado», está «El turno de Ferrer», la tarde de «La fila azul» [al mando de la policía](../../policia/al-mando.md). También «Diez mil en Barcelona» y «Diez mil en Madrid», con [escuadrones](../../policia/escuadrones.md).
 
 ## Cómo se añade una
 

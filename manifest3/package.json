@@ -1,12 +1,13 @@
 {
   "name": "manifest3",
-  "version": "0.0.1-alfa",
+  "version": "0.0.2-alfa",
   "private": true,
   "type": "module",
   "scripts": {
     "build": "node build.mjs",
     "test": "node --test tests/*.test.js",
     "qa": "node qa/play.mjs",
-    "entregar": "node qa/entregar.mjs"
+    "entregar": "node qa/entregar.mjs",
+    "version": "node ../.claude/skills/changelog/scripts/changelog.mjs version"
   }
 }

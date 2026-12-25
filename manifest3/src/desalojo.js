@@ -1,3 +1,4 @@
+import {ACERA,JUNTO} from './seccion.js';
 import {LEVELS} from './levels.js';
 import {clamp,get,lead,block,able,mine,log,say,pick,rnd,bump,deed,gap} from './nucleo.js';
 import {startCharge,chase} from './policia.js';
@@ -25,7 +26,7 @@ function llegar(s,d){
   log(s,tr('Los furgones doblan la esquina. Vienen a cerrar la imprenta.'),'bad');
 }
 function distraer(s,d,t,texto){
-  const l=banco(s);if(d.banco<=0)s.cops.filter(c=>c.base==='reserva'&&c.mode!=='persigue').sort((a,b)=>Math.abs(a.x-l.x)-Math.abs(b.x-l.x)).slice(0,6).forEach((c,i)=>{c.casa=[c.hx,c.hy];c.hx=l.x+i*l.w/5;c.hy=1.1+i%2*.7;if(c.mode==='carga')c.mode=c.base;});
+  const l=banco(s);if(d.banco<=0)s.cops.filter(c=>c.base==='reserva'&&c.mode!=='persigue').sort((a,b)=>Math.abs(a.x-l.x)-Math.abs(b.x-l.x)).slice(0,6).forEach((c,i)=>{c.casa=[c.hx,c.hy];c.hx=l.x+i*l.w/5;c.hy=ACERA+i%2*.7;if(c.mode==='carga')c.mode=c.base;});
   d.banco=Math.max(d.banco,t);log(s,texto,'goal');
 }
 function recoger(s){for(const c of s.cops)if(c.casa){[c.hx,c.hy]=c.casa;c.casa=null;}}
@@ -65,7 +66,7 @@ export function desalojoStep(s,dt){
   if(d.fase==='retirada'||d.fase==='cae'){if(d.fase==='cae'&&d.t<=0)end(s,'cerrada');return;}
   if(d.fase==='respiro'){if(d.t<=0)cargar(s,d);return;}
   d.puerta=Math.max(0,d.puerta-dt*GOLPE*(s.charge?.fase==='avanza'?s.cops.filter(c=>c.mode==='carga').length:0)/(1+fuerza(s)));
-  if(d.puerta<=0){d.fase='cae';d.t=9;if(s.charge)s.charge.t=99;s.cops.filter(c=>c.base==='reserva').slice(0,8).forEach((c,i)=>{c.mode=c.base;c.casa=null;c.hx=puertaX(s)-2+i*.6;c.hy=.5+i%2*.6;});llevarse(s,s.people.filter(p=>p.role==='mani'&&able(p)&&!p.kid).sort((a,b)=>Math.abs(a.x-puertaX(s))-Math.abs(b.x-puertaX(s))),3,tr('La puerta cede. La policía entra en la imprenta.'));return;}
+  if(d.puerta<=0){d.fase='cae';d.t=9;if(s.charge)s.charge.t=99;s.cops.filter(c=>c.base==='reserva').slice(0,8).forEach((c,i)=>{c.mode=c.base;c.casa=null;c.hx=puertaX(s)-2+i*.6;c.hy=JUNTO+i%2*.6;});llevarse(s,s.people.filter(p=>p.role==='mani'&&able(p)&&!p.kid).sort((a,b)=>Math.abs(a.x-puertaX(s))-Math.abs(b.x-puertaX(s))),3,tr('La puerta cede. La policía entra en la imprenta.'));return;}
   if(!s.charge)acabarCarga(s,d);
 }
 const asustada=(s,p)=>s.people.filter(q=>q!==p&&q.role==='mani'&&q.doubt>0&&gap(q,p)<3).sort((a,b)=>gap(a,p)-gap(b,p))[0];
@@ -85,7 +86,7 @@ export function cronica(s){
   const d=s.desalojo,r=recuento(s),si=s.ended.kind==='resiste',faltan=r.sin+r.detenidas,arde=d.fuego;
   const titular=si?(arde?tr('Resiste la imprenta, arde el banco'):faltan>6?tr('La imprenta resiste. ¿A qué precio?'):tr('La imprenta resiste')):arde?tr('Arde el banco y cierran la imprenta'):faltan>6?tr('Cierran la imprenta a golpes'):tr('Cierran la imprenta, no el barrio');
   return {titular,texto:[
-    si?tr('La policía cargó cuatro veces contra la puerta de la imprenta y se marchó sin precintarla. Dentro, alguien puso las máquinas en marcha. A las cinco hubo café, como cada tarde.'):tr('La policía entró en la imprenta en la {vez} carga y puso el precinto. El Banco Ladrillo ya tiene las llaves. En la acera quedaron doce sillas y una caja de letras.',{vez:[tr('primera'),tr('segunda'),tr('tercera'),tr('cuarta')][d.oleada-1]}),
+    si?tr('La policía cargó cuatro veces contra la puerta de la imprenta y se marchó sin precintarla. Dentro, alguien puso las máquinas en marcha. Por la tarde hubo taller, como siempre.'):tr('La policía entró en la imprenta en la {vez} carga y puso el precinto. El Banco Ladrillo ya tiene las llaves. En la acera quedaron las sillas del último concierto.',{vez:[tr('primera'),tr('segunda'),tr('tercera'),tr('cuarta')][d.oleada-1]}),
     arde?tr('El Banco Ladrillo, que se queda con el local, ardió durante el desalojo. Esa foto ha dado la vuelta al país.'):d.roto?tr('El Banco Ladrillo, que se queda con el local, amaneció sin escaparate.'):tr('Nadie tocó el Banco Ladrillo, que es quien se queda con el local.'),
     [tr('De {de} personas, {n} durmieron en casa.',{de:r.de,n:r.vuelven}),r.salvadas>1?tr('De ellas, {n} salieron antes, del brazo de alguien.',{n:r.salvadas}):r.salvadas?tr('Una de ellas salió antes, del brazo de alguien.'):'',r.sin>1?tr('Otras {n} quedaron en el suelo sin que nadie llegara a tiempo.',{n:r.sin}):r.sin?tr('Una quedó en el suelo sin que nadie llegara a tiempo.'):'',r.detenidas>1?tr('Otras {n} pasaron la noche en comisaría.',{n:r.detenidas}):r.detenidas?tr('Una pasó la noche en comisaría.'):''].filter(Boolean).join(' ')
   ],cifras:[[r.vuelven,tr('vuelven a casa')],[r.salvadas,tr('salieron acompañadas')]]};

@@ -1,0 +1,21 @@
+export const EN={
+  'Agentes':'Officers',
+  'Uniforme de diario. Cierran calles y acompañan.':'Everyday uniform. They close streets and walk alongside.',
+  'Antidisturbios':'Riot police',
+  'Con casco y protecciones. Aguantan más y asustan más.':'Helmets and body armour. They hold out longer and frighten people more.',
+  'Casco':'Helmet',
+  'Escudo':'Shield',
+  'Porra':'Baton',
+  'Pelotas de goma':'Rubber balls',
+  'Gases':'Tear gas',
+  'Coche patrulla':'Patrol car',
+  'Coches patrulla':'Patrol cars',
+  'Moto':'Motorbike',
+  'Motos':'Motorbikes',
+  'Furgón':'Van',
+  'Furgones':'Vans',
+  'Furgón antidisturbios':'Riot van',
+  'Furgones antidisturbios':'Riot vans',
+  'Furgón de detenidos':'Detainee van',
+  'Furgones de detenidos':'Detainee vans'
+};

@@ -29,7 +29,9 @@ export const TIPOS=tr({
   calle:{name:'Gente de la acera',print:'bolsa',k:.7,tops:['abrigo','camisa','chaqueta','bata','jersey'],pal:['#a8a58c','#9aa3a5','#b39a86','#8f8f82'],leg:['#54504c','#4a4a4c'],trim:'#d8c79a',hats:{sombrero:.1,gorra:.08},shape:'Siluetas cerradas, manos cerca del cuerpo',magazine:'Páginas de bolsa y del tiempo',
     why:'Todavía están en la página de al lado. Tienen los colores más apagados y los ganan cuando se suman.'},
   policia:{name:'Policía',print:'expediente',k:.75,tops:['uniforme'],pal:['#35628a'],leg:['#1b2f42'],trim:'#1d3d5b',hats:{},shape:'Rectángulos y ángulos rectos, todos iguales',magazine:'Impresos oficiales, casillas y sellos',
-    why:'El Estado se escribe en formularios. Cortes limpios, sin rasgar, y el único azul oscuro del juego.'}
+    why:'El Estado se escribe en formularios. Cortes limpios, sin rasgar, y el único azul oscuro del juego.'},
+  antidisturbios:{name:'Antidisturbios',print:'expediente',k:.75,tops:['armadura'],pal:['#ffffff'],leg:['#ffffff'],trim:'#1f2f42',hats:{},shape:'Bloques anchos de placas, más altos que nadie',magazine:'Catálogos de blindajes y de recambios',
+    why:'Una persona encerrada en una máquina. Las placas tapan el cuerpo y la visera, la cara.'}
 });
 const NAMED={lidia:'prensa',vera:'seguidores',dario:'vecindario',ferrer:'policia',ruiz:'policia',polis:'policia'};
 for(const L of Object.values(LEVELS))for(const b of L.blocks)for(const i of b.named||[])NAMED[i]??=b.kind;
