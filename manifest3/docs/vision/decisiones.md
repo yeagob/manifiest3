@@ -43,6 +43,7 @@ Lo más reciente va arriba, agrupado por día. Cada fila dice qué se decidió y
 |---|---|
 | Todos los vehículos, también los de la policía, y los contenedores son maquetas de cartón en 3D, simples pero reconocibles. Se mezclan con objetos planos y no giran hacia la cámara | [Maquetas de cartón](../arte/maquetas.md) |
 | Hay buenos informes de heridos, de policías y de manifestantes. Al mando de la policía se puede mentir sobre cuántos heridos propios hay | [Informe de heridos](../policia/heridos.md) |
+| Los detenidos están físicamente en la calle. Quien manda a la policía decide dónde se los agrupa, y después se los sube al furgón para llevárselos | [Detenidos](../policia/detenidos.md) |
 | Al mando de la policía se pueden usar gases lacrimógenos, la pistola de pelotas de goma, porras y escudos, y disparar a la gente. El camión de agua queda fuera y el espray pimienta, por ahora, también | [Armas y equipo](../policia/armas.md) |
 | Un policía rodeado por la multitud puede perder el casco, el escudo y la porra | [Armas y equipo](../policia/armas.md#cuando-rodean-a-un-agente) |
 | Lo que tiene la policía depende del tamaño de la mani. Como máximo, 1.300 agentes en Cataluña y 1.000 en Madrid. Nunca se manejan unidades sueltas: se mandan escuadrones de 50 o más, y unidades pequeñas solo en manis pequeñas | [Repartir y mover a la policía](../policia/escuadrones.md) |

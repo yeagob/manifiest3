@@ -33,6 +33,7 @@ import {EN as coro} from './en/coro.js';
 import {EN as cosas} from './en/cosas.js';
 import {EN as cruce} from './en/cruce.js';
 import {EN as desalojo} from './en/desalojo.js';
+import {EN as detenidos} from './en/detenidos.js';
 import {EN as despliegue} from './en/despliegue.js';
 import {EN as dialogo} from './en/dialogo.js';
 import {EN as documento} from './en/documento.js';
@@ -151,6 +152,7 @@ export const EN=Object.assign({},
   cosas,
   cruce,
   desalojo,
+  detenidos,
   despliegue,
   dialogo,
   documento,

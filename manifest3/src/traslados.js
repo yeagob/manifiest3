@@ -33,7 +33,7 @@ export function noPuedeIr(s,e,lugar){
 const vansDe=(s,e)=>s.vans.filter(v=>v.grupo===e.id);
 export function llegar(s,e,lugar,aparca){
   const q=e.viaje;e.viaje=null;e.lugar=lugar;e.orden=ORDEN_AL_LLEGAR[tipoLugar(lugar)];e.t=0;if(q||esCruce(lugar))e.x=xDe(s,lugar);
-  if(q)for(const c of s.cops)if(c.equipo===e.id&&!c.fuera&&!c.herido){c.x=c.ox=e.x+(lugar==='detras'?-4:4);c.y=c.oy=.8+c.n%6*.8;}
+  if(q)for(const c of s.cops)if(c.equipo===e.id&&!c.fuera&&!c.herido&&!c.tarea){c.x=c.ox=e.x+(lugar==='detras'?-4:4);c.y=c.oy=.8+c.n%6*.8;}
   for(const v of vansDe(s,e)){v.viaje=null;delete v.luces;aparca(s,v,lugar);}
 }
 export function trasladar(s,e,lugar,{avisa,aparca,corto}){

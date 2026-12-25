@@ -114,6 +114,16 @@ El aviso dice a quién detienen y cuánto queda para rodearle.
 
 ![En horizontal](../../capturas/policia/turno-horizontal.jpg)
 
+![Dos agentes por persona se llevan a cuatro detenidos](../../capturas/policia/detenidos-de-camino.jpg)
+
+![El lugar de detenidos, con el furgón al lado](../../capturas/policia/detenidos-lugar.jpg)
+
+![Suben al furgón de uno en uno](../../capturas/policia/detenidos-suben.jpg)
+
+![Los detenidos, en vertical](../../capturas/policia/detenidos-vertical.jpg)
+
+![Los detenidos, en horizontal](../../capturas/policia/detenidos-horizontal.jpg)
+
 ![Una diana marca adónde irá la pelota de goma](../../capturas/policia/armas-apunta.jpg)
 
 ![El reparto de 1.300 agentes en catorce escuadrones](../../capturas/policia/escuadrones-despliegue.jpg)

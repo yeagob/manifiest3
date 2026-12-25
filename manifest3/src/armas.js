@@ -20,7 +20,7 @@ export function noDispara(s,e,k){
   const l=deEquipo(s,e.id).filter(c=>lleva(c,k));
   return !l.length?tr('Nadie lo lleva'):e.lugar==='reserva'&&!e.sitio?tr('Está en la reserva. Úsalo de relevo'):e.orden==='cargar'?tr('Está cargando'):!municion(s,e.id,k)?tr('Se ha gastado la munición'):'';
 }
-const tirador=(s,id,k,x,y,listo)=>enPie(s,id).filter(c=>queda(c,k)>0&&(!listo||!c.recarga&&!c.dispara&&!(c.huye>0))).sort((a,b)=>Math.hypot(a.x-x,a.y-y)-Math.hypot(b.x-x,b.y-y))[0];
+const tirador=(s,id,k,x,y,listo)=>enPie(s,id).filter(c=>!c.tarea&&queda(c,k)>0&&(!listo||!c.recarga&&!c.dispara&&!(c.huye>0))).sort((a,b)=>Math.hypot(a.x-x,a.y-y)-Math.hypot(b.x-x,b.y-y))[0];
 export function punteria(s,id,k,x,y,listo=false){
   const c=tirador(s,id,k,x,y,listo);if(!c||!Number.isFinite(x)||!Number.isFinite(y))return null;
   const Y=clamp(y,.6,5.7),dx=x-c.x,dy=Y-c.y,d=Math.hypot(dx,dy)||.01,q=clamp(d,MINIMO[k],ALCANZA[k])/d;
@@ -70,7 +70,7 @@ function gasear(s,g,dt){
   if(g.fuerza>.4)for(const b of s.blocks)if(b.on&&b.st==='sienta'&&g.x<b.x+1&&g.x>b.x-b.len-1){b.st='para';avisa(s,tr('El gas levanta a quien se había sentado.'),'mal');}
 }
 export const rodeado=(s,c)=>{
-  let a=0,b=0;for(const p of porCerca(s,c.x,CORRO))if(!p.kid&&!p.hurt&&Math.abs(p.x-c.x)<CORRO&&gap(p,c)<CORRO)p.x<c.x?a++:b++;
+  let a=0,b=0;for(const p of porCerca(s,c.x,CORRO))if(!p.kid&&!p.hurt&&!p.held&&Math.abs(p.x-c.x)<CORRO&&gap(p,c)<CORRO)p.x<c.x?a++:b++;
   return a>0&&b>0&&a+b>=RODEAN&&s.cops.filter(q=>q!==c&&!q.fuera&&!q.herido&&gap(q,c)<SOLO).length<2;
 };
 const QUITAN={porra:a=>tr('A {a} le han quitado la porra.',{a}),escudo:a=>tr('A {a} le han quitado el escudo.',{a}),casco:a=>tr('A {a} le han quitado el casco.',{a}),pelotas:a=>tr('A {a} le han quitado la pistola de pelotas.',{a}),gas:a=>tr('A {a} le han quitado el lanzador de gases.',{a})};
