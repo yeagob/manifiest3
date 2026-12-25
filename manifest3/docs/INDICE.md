@@ -52,9 +52,9 @@ Aquí empieza cualquier trabajo sobre el juego. Elige la carpeta por lo que nece
 |---|---|---|
 | [Acciones](acciones/INDICE.md) | Lo que se puede hacer: solo, con tu grupo o gritando a toda la mani, y con qué objetos. | 6 |
 | &nbsp;&nbsp;↳ [Inventario](acciones/inventario/INDICE.md) | Objetos, qué lleva cada persona según su tipo y su grupo, qué se puede pasar y qué no. | 3 |
-| [Arte](arte/INDICE.md) | Estética de collage de prensa, personajes, escenarios, animación, música y sonido. | 31 |
-| &nbsp;&nbsp;↳ [Ciudad](arte/ciudad/INDICE.md) | De qué papel está hecha cada fachada, calle y cielo, qué piezas hay y cómo se combinan. | 3 |
-| &nbsp;&nbsp;↳ [Galería](arte/galeria/INDICE.md) | Todas las capturas y láminas del juego por secciones, con lo que se ve en cada una. | 19 |
+| [Arte](arte/INDICE.md) | Estética de collage de prensa, personajes, escenarios, animación, música y sonido. | 29 |
+| &nbsp;&nbsp;↳ [Ciudad](arte/ciudad/INDICE.md) | De qué papel está hecha cada fachada, calle y cielo, qué piezas hay y cómo se combinan. | 2 |
+| &nbsp;&nbsp;↳ [Galería](arte/galeria/INDICE.md) | Todas las capturas y láminas del juego por secciones, con lo que se ve en cada una. | 18 |
 | &nbsp;&nbsp;↳ [Personajes](arte/personajes/INDICE.md) | Vestuario, recortes, texturas, colores y cabezas de cada tipo de persona, y el porqué de cada elección. | 3 |
 | [Editor](editor/INDICE.md) | Crear manifestaciones y campañas a medida: qué se puede cambiar, su formato y cómo se comparten. | 6 |
 | [Historia](historia/INDICE.md) | Capítulos, escenas, finales, portadas del periódico y qué se desbloquea en cada momento. | 9 |
@@ -62,9 +62,9 @@ Aquí empieza cualquier trabajo sobre el juego. Elige la carpeta por lo que nece
 | [Interfaz](interfaz/INDICE.md) | Pantalla, controles con ratón y táctiles, mapa, cámara, menús y accesibilidad. | 15 |
 | [Manifestación](manifestacion/INDICE.md) | Cómo es la mani por dentro: zonas, bloques, consignas, energía y movimiento del conjunto. | 6 |
 | [Multijugador](multijugador/INDICE.md) | Jugar con otras personas: partidas, quién lleva qué grupo, perfil de usuario y vida social. | 4 |
-| [Mundo](mundo/INDICE.md) | Lugares, rutas acordadas y alternativas, tráfico y objetos de la calle. | 7 |
+| [Mundo](mundo/INDICE.md) | Lugares, rutas acordadas y alternativas, tráfico y objetos de la calle. | 6 |
 | [Personas](personas/INDICE.md) | Quién marcha: reparto, grupos, rasgos, miedos, motivos y papeles como periodista o influencer. | 6 |
-| [Policía](policia/INDICE.md) | Unidades, vehículos, cordones, detenciones y cargas, y qué las provoca. | 8 |
+| [Policía](policia/INDICE.md) | Unidades, vehículos, cordones, detenciones y cargas, y qué las provoca. | 9 |
 | [Proceso](proceso/INDICE.md) | Archivo de todas las versiones de las imágenes, en orden, con los pasos que se dieron y cómo se hizo cada una. | 78 |
 | &nbsp;&nbsp;↳ [Pasos](proceso/pasos/INDICE.md) | Un documento por paso, del primero al último: qué se buscaba, cómo se hizo, qué cambió y sus imágenes. | 77 |
 | [Producción](produccion/INDICE.md) | Compilar, probar, publicar, plan de trabajo y resultados de las pruebas. | 4 |

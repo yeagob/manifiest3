@@ -73,7 +73,7 @@ async function voces(doc){
 }
 function rueda(id=''){const nueva=id||Date.now().toString(36),hasta=s.tick;ultima=null;cinta.empieza(nueva);cintas.deja(nueva).then(()=>id?cintas.lee(id):[]).then(l=>cinta.une(nueva,l.filter(p=>p.t+p.dura<=hasta)));}
 function jugar(state,de=null,id=''){turno.cierra();if(state.mando){dirigir(state,id);return;}s=state;rueda(id);propia=de;voces(de?.doc);s.easy=opt.easy;modo='juego';visto=false;acc=0;v.limpio=false;ultimaPista=s.stamp;P.empezar();}
-function dirigir(state,id=''){P.parar();propia=null;s=state;rueda(id);modo='turno';visto=false;acc=0;ultimaPista=s.stamp;v.mira=null;turno.abre(state.mando.listo?null:store.get('despliegue'));}
+function dirigir(state,id=''){P.parar();propia=null;s=state;rueda(id);modo='turno';visto=false;acc=0;ultimaPista=s.stamp;v.mira=null;turno.abre(state.mando.listo?null:store.get('despliegue-'+state.level));}
 const mision=(id,carry=store.get('carry'))=>jugar(newGame(id,id===ORDEN[0]?null:carry,semilla()));
 const ficha=()=>({data:save(s),idioma:idioma(),propia,cinta:cinta.id});
 const enSuIdioma=q=>(q.idioma||'es')===idioma()?q.data:JSON.stringify(trasladar(JSON.parse(q.data),q.idioma||'es'));
@@ -126,7 +126,7 @@ function menu(a){
     case 'editor':editor();break;
     case 'compania':compania();break;
     case 'sala':regresar();break;
-    case 'turno':if(q==='empieza')store.set('despliegue',turno.plan);turno.menu(a.slice(6));break;
+    case 'turno':if(q==='empieza')store.set('despliegue-'+s.level,turno.plan);turno.menu(a.slice(6));break;
     case 'heridos':declara=clamp(declara+ +q,0,Math.max(heridos(s).policia.length,s.cops.length));$('#modal .in-cifra').innerHTML=cifraHtml(s,declara);($('#modal [data-a="'+a+'"]:not(:disabled)')||$('#modal .in-cifra button:not(:disabled)'))?.focus({preventScroll:true});break;
     case 'firma':if(hacer('firmar',declara))prensa();break;
     case 'informe':P.abrir(informeHtml(s),'informe','wide');break;

@@ -2,6 +2,7 @@ import {CREAM,seeded} from './paper.js';
 import {RUTAS,optOf} from './rutas.js';
 import {num,tono,mezcla} from './gl.js';
 import {SALE} from './costados.js';
+export const BOCA=-.3;
 const HONDO=14,TINTA=0x261b20,CREMA=num(CREAM),SIN=new Set(['solar','plaza','ministerio']),REMATES=['edificio','edificio','plaza','sigue'];
 const limpio=(c,i)=>({x:c.x,w:Math.max(2.6,Math.min(11,c.w||5)),ang:Math.max(-40,Math.min(40,c.ang||0)),prof:Math.max(18,Math.min(120,c.prof||50)),remate:c.remate||'edificio',tipo:c.tipo||'calle',lado:c.lado||'ambos',name:c.name||'',i});
 export function crucesDe(tramos,s,muros=[]){

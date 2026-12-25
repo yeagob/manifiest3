@@ -21,7 +21,6 @@ function lista(){
   add('piedra',[.24,.22,.12,.11],(g,R)=>cut(g,esc(g,R,[[-.07,-.02],[-.02,-.07],[.06,-.05],[.08,.02],[.02,.07],[-.06,.05]]),'#8b8577',{shadow:1,dots:.4,dotScale:.5}));
   add('papel',[.34,.16,.17,.08],(g,R)=>cut(g,esc(g,R,[[-.13,-.05],[.12,-.06],[.13,.04],[-.12,.05]]),CREAM,{shadow:1,text:.5,textScale:.3,amp:.6}));
   for(let i=0;i<2;i++)add('valla'+i,[.9,1.2,.16,1.1],(g,R)=>{for(const x of [-.05,.5])cut(g,rect(x*R,-1.02*R,.06*R,1.02*R),BLUE,{shadow:2,amp:.5});cut(g,rect(-.09*R,-.95*R,.72*R,.2*R,1),i?CREAM:RED,{shadow:2,dots:.1});cut(g,rect(-.09*R,-.62*R,.72*R,.18*R,1),i?RED:CREAM,{shadow:2,dots:.1});});
-  add('farola',[1.5,4.9,.36,4.75],(g,R)=>{const c='#33474f';cut(g,esc(g,R,[[-.16,0],[-.13,-.5],[.13,-.5],[.16,0]]),c,{shadow:3});cut(g,esc(g,R,[[-.055,-.45],[-.04,-4.5],[.05,-4.5],[.06,-.45]]),c,{shadow:3,dots:.12});cut(g,esc(g,R,[[-.03,-4.52],[.62,-4.66],[.62,-4.56],[-.01,-4.4]]),c,{shadow:2});cut(g,esc(g,R,[[.42,-4.6],[.98,-4.62],[1.04,-4.42],[.36,-4.4]]),c,{shadow:3});cut(g,esc(g,R,[[.42,-4.41],[.98,-4.43],[.9,-4.3],[.5,-4.29]]),GOLD,{shadow:0,dots:.25});},.55);
   add('indicador',[.52,.6,.26,.54],(g,R)=>{
     cut(g,esc(g,R,[[-.2,-.37],[-.01,-.49],[.2,-.38],[.01,.02]]),CREAM,{shadow:4,amp:1,step:14,seed:21,text:.3,textScale:.4});
     cut(g,esc(g,R,[[-.145,-.355],[-.004,-.435],[0,-.065]]),RED,{shadow:0,amp:.6,seed:22,dots:.12});cut(g,esc(g,R,[[-.004,-.435],[.145,-.36],[0,-.065]]),'#8a2b27',{shadow:0,amp:.6,seed:23,text:.2,textScale:.4});
