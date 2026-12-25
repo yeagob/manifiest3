@@ -2,7 +2,7 @@
 titulo: Capturas de policía
 resumen: Capturas de la policía y de las personas infiltradas.
 estado: en-curso
-actualizado: 2026-12-24
+actualizado: 2026-12-25
 codigo: []
 skills: []
 ---
@@ -24,6 +24,7 @@ Estás en: [Documentación de Manifiest](../../INDICE.md) › [Arte](../INDICE.m
 - [Una detención](#una-detención)
 - [Al mando de la policía](#al-mando-de-la-policía)
 - [Vehículos, luces y gas](#vehículos-luces-y-gas)
+- [Heridos](#heridos)
 - [Relacionado](#relacionado)
 
 <!-- navegacion:fin -->
@@ -131,6 +132,16 @@ Todos los efectos a la vez, colocados a mano.
 ![Un furgón encendido y gas, vistos desde dentro de la mani](../../capturas/policia/luces-360.jpg)
 
 Lo mismo en la vista de 360 grados.
+
+## Heridos
+
+![El parte antes de firmarlo, con diez agentes heridos de más](../../capturas/policia/heridos-parte.jpg)
+
+![El informe que se abre desde la portada](../../capturas/policia/heridos-informe.jpg)
+
+![El parte en vertical](../../capturas/policia/heridos-vertical.jpg)
+
+Se explica en [Informe de heridos](../../policia/heridos.md).
 
 ## Relacionado
 

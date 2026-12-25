@@ -9,6 +9,7 @@ import {tope} from './barricadas.js';
 import {registrar} from './relato.js';
 import {impacto,LEVE,HERIDA} from './impactos.js';
 import {end} from './etapas.js';
+import {heridos,caidos,versionOficial,loFirmado} from './heridas.js';
 export const NOMBRE_LUGAR=tr({detras:'Detrás',delante:'Delante',reserva:'Reserva'});
 export const HUECO=9;
 export const AVISAN=8;
@@ -21,7 +22,7 @@ const cop=(id,g,i)=>({id,equipo:g.id,clase:g.unidad,lleva:llevaDe(g,i),n:i,mode:
 export function salidasDe(level){
   return RUTAS[level].flatMap(g=>g.opts[0].via?.cruces||[]).filter(c=>c.x>8).map(c=>({x:c.x,y:c.lado==='frente'?6.05:.12,name:c.name,lado:c.lado}));
 }
-export const nuevoMando=()=>({plan:null,gente:0,listo:false,equipos:[],salidas:[],elegidas:[],orden:{k:'camino',t:0},ira:0,tregua:0,hablo:-99,espera:0,tira:4,disuelve:null,cargas:0,sinOrden:0,aviso:[],calle:0,obedece:'',fin:0,golpes:0});
+export const nuevoMando=()=>({plan:null,gente:0,listo:false,equipos:[],salidas:[],elegidas:[],orden:{k:'camino',t:0},ira:0,tregua:0,hablo:-99,espera:0,tira:4,disuelve:null,cargas:0,sinOrden:0,aviso:[],calle:0,obedece:'',fin:0,golpes:0,parte:null});
 export function adaptarMando(s){
   const m=s.mando;if(!m||m.gente)return;const plan=planPara(100);m.gente=100;m.plan=plan;m.equipos=m.equipos.map(e=>({...structuredClone(plan.grupos.find(g=>g.id===e.id)),...e}));
   for(const c of s.cops){const e=equipo(s,c.equipo);c.clase=e.unidad;c.lleva=llevaDe(e,c.n);}
@@ -259,16 +260,16 @@ export function vuelta(s,c){
 }
 const HIZO=tr({obedece:'Te ordenaron disolver y lo hiciste.',antes:'Disolviste antes de que nadie te lo pidiera.',abre:'Te dijeron que nadie entrara en la plaza y abriste el paso.',ignora:'Te ordenaron disolver y no lo hiciste.',rompen:'Te dijeron que nadie entrara en la plaza. Os pasaron por encima.'});
 export function parte(s){
-  const m=s.mando,t=s.stats,heridos=s.cops.filter(c=>c.herido||c.baja==='herido').length;
-  return {orden:HIZO[m.obedece]||tr('La mani acabó sin que tuvieras que decidir.'),cifras:[[heridos,heridos===1?tr('agente herido'):tr('agentes heridos')],[t.hurt.length,t.hurt.length===1?tr('manifestante herido'):tr('manifestantes heridos')],[m.cargas,m.cargas===1?tr('carga ordenada'):tr('cargas ordenadas')],[m.sinOrden,m.sinOrden===1?tr('golpe sin orden'):tr('golpes sin orden')],[s.cops.filter(c=>c.baja==='deja').length,tr('dejaron el escudo')]],gente:s.cops.map(c=>({id:c.id,name:AGENTES[c.id].name,equipo:c.equipo,texto:vuelta(s,c),mal:!!(c.herido||c.baja||c.pega)}))};
+  const m=s.mando,h=heridos(s),a=h.policia.length,p=h.mani.length+h.calle.length;
+  return {orden:HIZO[m.obedece]||tr('La mani acabó sin que tuvieras que decidir.'),firmado:loFirmado(s),cifras:[[a,a===1?tr('agente herido'):tr('agentes heridos')],[p,p===1?tr('persona herida'):tr('personas heridas')],[m.cargas,m.cargas===1?tr('carga ordenada'):tr('cargas ordenadas')],[m.sinOrden,m.sinOrden===1?tr('golpe sin orden'):tr('golpes sin orden')],[s.cops.filter(c=>c.baja==='deja').length,tr('dejaron el escudo')]],gente:s.cops.map(c=>({id:c.id,name:AGENTES[c.id].name,equipo:c.equipo,texto:vuelta(s,c),mal:!!(c.herido||c.baja||c.pega)}))};
 }
 export function cronicaMando(s){
-  const m=s.mando,k=s.ended.kind,h=s.stats.hurt.length,a=s.cops.filter(c=>c.herido||c.baja==='herido').length;
+  const m=s.mando,k=s.ended.kind,q=heridos(s),h=caidos(q.mani)+caidos(q.calle),a=m.parte?m.parte.declara:q.policia.length;
   const T={
     paso:[tr('La policía abre el paso'),tr('La mani llegó al cordón de la calle de la Vila y la capitana Ferrer mandó abrirlo. Entró cantando en la plaza. Delegación no ha querido hacer declaraciones.')],
     dispersada:h>5?[tr('Heridas en la calle de la Vila'),tr('La policía disolvió la mani antes de que entrara en la plaza. Hubo quien salió corriendo y quien no pudo.')]:[tr('La calle, vacía en diez minutos'),tr('La policía disolvió la mani antes de que entrara en la plaza. La gente salió por {calles}.',{calles:enumera((m.disuelve?.salidas||m.salidas).map(q=>q.name))})],
     vuelven:[tr('Leyeron el manifiesto ante los escudos'),m.cargas?tr('El cordón no se abrió. Leyeron el manifiesto allí mismo y cada cual se fue a su casa.'):tr('El cordón no se abrió y nadie cargó. Leyeron el manifiesto allí mismo y cada cual se fue a su casa.')],
     desborda:[tr('El cordón se rompe'),tr('La línea de policía no aguantó y la mani entró en la plaza a empujones.')]
   }[k]||[tr('La calle de la Vila'),tr('La jornada terminó sin noticias.')];
-  return {titular:T[0],texto:[T[1],m.cargas===1?tr('Hubo una carga.'):m.cargas?tr('Hubo {n} cargas.',{n:m.cargas}):k==='vuelven'?'':tr('No hubo ninguna carga.'),m.sinOrden===1?tr('Se investiga a un agente que golpeó sin recibir la orden.'):m.sinOrden?tr('Se investigan {n} golpes dados sin recibir la orden.',{n:m.sinOrden}):'',a===1?tr('En el hospital hay un agente.'):a?tr('En el hospital hay {n} agentes.',{n:a}):''].filter(Boolean),cifras:[[a,a===1?tr('agente en el hospital'):tr('agentes en el hospital')],[m.cargas,m.cargas===1?tr('carga'):tr('cargas')]]};
+  return {titular:m.parte?.desmentido?tr('Las cuentas de la policía no salen'):T[0],texto:[T[1],m.cargas===1?tr('Hubo una carga.'):m.cargas?tr('Hubo {n} cargas.',{n:m.cargas}):k==='vuelven'?'':tr('No hubo ninguna carga.'),m.sinOrden===1?tr('Se investiga a un agente que golpeó sin recibir la orden.'):m.sinOrden?tr('Se investigan {n} golpes dados sin recibir la orden.',{n:m.sinOrden}):'',versionOficial(s)].filter(Boolean),cifras:[[a,a===1?tr('agente herido, según la policía'):tr('agentes heridos, según la policía')],[m.cargas,m.cargas===1?tr('carga'):tr('cargas')]]};
 }
