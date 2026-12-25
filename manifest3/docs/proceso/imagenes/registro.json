@@ -9517,5 +9517,61 @@
   "publicada": [
    "capturas/policia/turno-agentes.jpg"
   ]
+ },
+ "2026-12-25-0914-aceras-nuevas-y-propuesta-de-calle-ancha/calle-aceras-dron.jpg": {
+  "sha": "36a7d4177d816f3cbad50bceca701b4e7cc972ed",
+  "fecha": "2026-12-25T08:13:36.100Z",
+  "publicada": [
+   "capturas/calle/aceras-dron.jpg"
+  ]
+ },
+ "2026-12-25-0914-aceras-nuevas-y-propuesta-de-calle-ancha/calle-aceras.jpg": {
+  "sha": "6ea199bfae0c56c8af4cc57597e4fe6be75db09f",
+  "fecha": "2026-12-25T08:13:29.420Z",
+  "publicada": [
+   "capturas/calle/aceras.jpg"
+  ]
+ },
+ "2026-12-25-0914-aceras-nuevas-y-propuesta-de-calle-ancha/calle-ancha-a-pie.jpg": {
+  "sha": "a85968147f6b6647483d262416be407921a2e29a",
+  "fecha": "2026-12-25T08:14:03.980Z",
+  "publicada": [
+   "capturas/calle/ancha-a-pie.jpg"
+  ]
+ },
+ "2026-12-25-0914-aceras-nuevas-y-propuesta-de-calle-ancha/calle-ancha-cruce.jpg": {
+  "sha": "327f08aac68628f23dd08c48c430df3357ca3660",
+  "fecha": "2026-12-25T08:13:49.160Z",
+  "publicada": [
+   "capturas/calle/ancha-cruce.jpg"
+  ]
+ },
+ "2026-12-25-0914-aceras-nuevas-y-propuesta-de-calle-ancha/calle-ancha-dron.jpg": {
+  "sha": "cd77fbeb882a00a9d6f6e9420c7f1f21a7aefb93",
+  "fecha": "2026-12-25T08:13:56.288Z",
+  "publicada": [
+   "capturas/calle/ancha-dron.jpg"
+  ]
+ },
+ "2026-12-25-0914-aceras-nuevas-y-propuesta-de-calle-ancha/calle-ancha-grande.jpg": {
+  "sha": "23853dda5d75da8921f1bd2908238b2c40ff1ae0",
+  "fecha": "2026-12-25T08:14:16.084Z",
+  "publicada": [
+   "capturas/calle/ancha-grande.jpg"
+  ]
+ },
+ "2026-12-25-0914-aceras-nuevas-y-propuesta-de-calle-ancha/calle-ancha-movil.jpg": {
+  "sha": "cc9282b050e738f86ed079159c5142e9c8a31b06",
+  "fecha": "2026-12-25T08:14:08.696Z",
+  "publicada": [
+   "capturas/calle/ancha-movil.jpg"
+  ]
+ },
+ "2026-12-25-0914-aceras-nuevas-y-propuesta-de-calle-ancha/calle-ancha.jpg": {
+  "sha": "fad84a24a487d73897fb69433c4fd15ffea228b8",
+  "fecha": "2026-12-25T08:13:43.020Z",
+  "publicada": [
+   "capturas/calle/ancha.jpg"
+  ]
  }
 }
