@@ -54,9 +54,11 @@ import {EN as gentio} from './en/gentio.js';
 import {EN as grabaciones} from './en/grabaciones.js';
 import {EN as gritos} from './en/gritos.js';
 import {EN as guia} from './en/guia.js';
+import {EN as heridas} from './en/heridas.js';
 import {EN as huellas} from './en/huellas.js';
 import {EN as index} from './en/index.js';
 import {EN as infiltrado} from './en/infiltrado.js';
+import {EN as informe} from './en/informe.js';
 import {EN as inventario} from './en/inventario.js';
 import {EN as lanzamiento} from './en/lanzamiento.js';
 import {EN as levels} from './en/levels.js';
@@ -166,9 +168,11 @@ export const EN=Object.assign({},
   grabaciones,
   gritos,
   guia,
+  heridas,
   huellas,
   index,
   infiltrado,
+  informe,
   inventario,
   lanzamiento,
   levels,

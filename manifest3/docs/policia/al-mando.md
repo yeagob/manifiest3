@@ -111,6 +111,8 @@ Cargar contra gente tranquila o sentada también baja el ánimo de quien carga. 
 | `dispersada` | Se da la orden de disolver |
 | `desborda` | La mani rompe el cordón a empujones |
 
+Antes de la portada se firma el [parte de heridos](heridos.md), donde se puede mentir sobre los agentes heridos.
+
 La Voz del Barrio cuenta también [quién empezó](../historia/quien-empezo.md). Después, «La vuelta al cuartel» dice qué se ordenó, qué se hizo y una frase de cada agente.
 
 ![La vuelta al cuartel](../capturas/policia/turno-vuelta.jpg)
