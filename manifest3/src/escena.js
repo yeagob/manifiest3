@@ -15,6 +15,7 @@ import {atlasPasos,atlas} from './atlas.js';
 import {crearGiro} from './giro.js';
 import {aspecto,figura,vehiculo} from './figura.js';
 import {minValor} from './sim.js';
+import {largo,ATRAS} from './detenidos.js';
 import {tr} from './idioma.js';
 const CALIDAD={alta:{dpr:2,atlas:160,calle:1,hoja:112,rot:2048,lejos:62},media:{dpr:1.75,atlas:96,calle:.7,hoja:84,rot:1024,lejos:92},baja:{dpr:1.25,atlas:96,calle:.5,hoja:72,rot:1024,lejos:140}};
 const BLANCO=0xffffff,NEGRO=0x261b20,ORO=num(GOLD),ROJO=num(RED),CREMA=num(CREAM),AZUL=0x2d5b80,LETRA='#25201f';
@@ -71,6 +72,7 @@ export function crearEscena(cv,{calidad=elegirCalidad()}={}){
     for(const b of s.blocks)if(b.on&&b.kind==='sindicato'&&dentro(b.x-3.6*b.len/b.full,4.5,4))meter(b,7,4.62);
     if(L.cordon&&dentro(L.cordon,3,10))for(let j=0;j<5;j++)if(!s.open||j!==2)meter({x:L.cordon+1.1+(s.open?6*Math.sign(j-2):0),y:.7+j*1.25,j},8,.7+j*1.25);
     lleva=portadores(s);if(lleva&&(dentro(lleva.lejos.x,lleva.lejos.y,4)||dentro(lleva.cerca.x,lleva.cerca.y,4)))for(let i=0;i<LONAS;i++)meter({i},9,telaEn(lleva,(i+.5)/LONAS).y);
+    const c=custodia(s);if(c)for(let i=0;i*1.1<c.w-.5;i++)if(dentro(c.x+i*1.1,c.y,2))meter({x:c.x+.4+i*1.1,y:c.y-.02,j:i},8,c.y-.02);
     for(const o of s.suelo||[])if(dentro(o.x,o.y,1))meter(o,10,o.y);
   }
   const LONAS=26,SUBE=.3,BAJA=.68,ancla=[{x:0,y:0},{x:0,y:0}];let lleva=null;
@@ -147,6 +149,13 @@ export function crearEscena(cv,{calidad=elegirCalidad()}={}){
     franja(m.x,m.to,.7,6,ORO,m.dentro?.42:.26);
     for(const [a,c,d] of [[m.x,CREMA,NEGRO],[m.to-.9,CREMA,ROJO]])for(let j=0;j<8;j++)for(let i=0;i<2;i++){const y=.7+j*.6625;franja(a+i*.45,a+(i+1)*.45,y,y+.6625,(i+j)%2?c:d,.92);}
   }
+  const custodia=s=>s.mando?.detenidos?.lugar?{...s.mando.detenidos.lugar,n:s.mando.detenidos.presos.filter(q=>q.fase==='lugar'||q.fase==='sube').length,w:largo(s.mando.detenidos.presos.filter(q=>q.fase!=='busca'&&q.fase!=='furgon').length)}:null;
+  function lugarDetenidos(s,V){
+    const l=custodia(s);if(!l)return;const {sx,sy}=V,franja=(a,b,y0,y1,c,al)=>G.cuad([sx(a,y0),sy(y0),sx(b,y0),sy(y0),sx(b,y1),sy(y1),sx(a,y1),sy(y1)],c,al),y1=l.y+1.75;
+    franja(l.x,l.x+l.w,l.y,y1,AZUL,.4);const n=Math.round(l.w/.5);for(let i=0;i<n;i++){const a=l.x+l.w*i/n,b=l.x+l.w*(i+1)/n;for(const y of [l.y,y1-.13])franja(a,b,y,y+.13,i%2?CREMA:AZUL,.95);}
+    for(const x of [l.x,l.x+l.w-.13])for(let i=0;i<4;i++)franja(x,x+.13,l.y+i*.4375,l.y+(i+1)*.4375,i%2?CREMA:AZUL,.95);
+  }
+  function rotuloDetenidos(s,V){const l=custodia(s);if(!l)return;const {sx,sy,sc,ppm,D:d}=V,x=l.x+l.w/2;if(sx(x,l.y)<-90*d||sx(x,l.y)>V.W+90*d)return;pon(cinta(R,d,tr('DETENIDOS: {n}',{n:l.n}),14,BLUE,CREAM),sx(x,l.y),sy(l.y)-ppm*sc(l.y)*(l.n?1.75:1.15),d);}
   function salida(V,x,vivo){
     const {sx,sy,sc,ppm,D:d}=V;if(sx(x+1.5,0)<-40||sx(x-2,0)>V.W+40)return;
     if(vivo!==undefined)G.cuad([sx(x-2,.7),sy(.7),sx(x+1.5,.7),sy(.7),sx(x+1.5,6),sy(6),sx(x-2,6),sy(6)],ORO,vivo?.5:.28);
@@ -173,7 +182,7 @@ export function crearEscena(cv,{calidad=elegirCalidad()}={}){
     for(const a of calle.arboles())if(a.x>V.a-3&&a.x<V.b+3)pon(Z['arbol'+a.i%4],sx(a.x,-.1),sy(-.1),ppm*sc(0));
     for(const m of s.marks)if(enFachada(m)&&m.x>V.a-2&&m.x<V.b+2){const p=Z[(m.k==='cartel'?'cartel':'pintada')+m.n%(m.k==='cartel'?4:6)];if(p)pon(p,sx(m.x,-.28),sy(-.28)-1.25*ppm*sc(0),ppm*sc(0));}
     calle.suelo(V);
-    if(!limpio&&LEVELS[s.level].parar)parada(s,V);
+    if(!limpio&&LEVELS[s.level].parar)parada(s,V);lugarDetenidos(s,V);
     for(const l of s.locales||[])if(l.fuego>0&&V.sx(l.x+l.w,0)>-40&&V.sx(l.x,0)<V.W+40)for(const f of [.2,.48])fuego({x:l.x+l.w*f,y:-.2,id:l.id*2+(f>.5?1:0)},V,t,V.ppm*V.sc(0)*1.15);
     for(const m of s.marks)if(m.k==='tiza'&&m.x>V.a-2&&m.x<V.b+2)pon(Z['tiza'+m.n%4],sx(m.x,m.y),sy(m.y),ppm*sc(m.y)*1.1,V.G/6*.8,BLANCO,.8);
     for(const m of s.marks)if(m.k==='suelo'&&m.x>V.a-2&&m.x<V.b+2)pon(Z['pintada'+m.n%6],sx(m.x,m.y),sy(m.y),ppm*sc(m.y)*.9,V.G/6*1.1,BLANCO,.85);
@@ -195,11 +204,12 @@ export function crearEscena(cv,{calidad=elegirCalidad()}={}){
       else if(c===8)pon(Z['valla'+o.j%2],X,Y,k);
       else if(c===10)tirado(o,X,Y,k);
     }
-    if(limpio)return;if(LEVELS[s.level].salida)salida(V,LEVELS[s.level].salida,s.people.some(p=>p.fuera));else for(const x of s.charge?.salidas||[])salida(V,x);if(LEVELS[s.level].parar)cartelParada(s,V);const mio=get(s,yo);if(mio&&mio.role!=='arrested')resaltar(s,V,mio,t,v,bloques);consignas(s,V,t,v);
+    if(limpio)return;rotuloDetenidos(s,V);if(LEVELS[s.level].salida)salida(V,LEVELS[s.level].salida,s.people.some(p=>p.fuera));else for(const x of s.charge?.salidas||[])salida(V,x);if(LEVELS[s.level].parar)cartelParada(s,V);const mio=get(s,yo);if(mio&&mio.role!=='arrested')resaltar(s,V,mio,t,v,bloques);consignas(s,V,t,v);
     for(const p of s.people){
       const j=saltitos.paso(p,reloj),X=sx(j.x,j.y);if(X<-60||X>V.W+60)continue;const Y=sy(j.y),k=ppm*sc(j.y);
       if(p.doubt>0){const y=Y-k*2.28+Math.sin(t*5)*3*d,g=Math.max(80*d,k);pon(Z.duda,X,y,g);barra(X-19*d,y+12*d,38*d,6*d,NEGRO,.75);barra(X-18*d,y+13*d,36*d*clamp(p.doubt/45,0,1),4*d,ORO);}
-      if(p.held){barra(X-24*d,Y-k*2.2,48*d,8*d,NEGRO);barra(X-22*d,Y-k*2.2+2*d,44*d*clamp(p.held.t/LLEVAR,0,1),4*d,AZUL);pon(cinta(R,d,tr('DETIENEN A {name}',{name:p.name.toUpperCase()}),14,BLUE,CREAM),X,Y-k*2.34,d);}
+      if(p.held?.preso){if(p.held.t<4)pon(cinta(R,d,tr('DETIENEN A {name}',{name:p.name.toUpperCase()}),14,BLUE,CREAM),X,Y-k*2.34,d);}
+      else if(p.held){barra(X-24*d,Y-k*2.2,48*d,8*d,NEGRO);barra(X-22*d,Y-k*2.2+2*d,44*d*clamp(p.held.t/LLEVAR,0,1),4*d,AZUL);pon(cinta(R,d,tr('DETIENEN A {name}',{name:p.name.toUpperCase()}),14,BLUE,CREAM),X,Y-k*2.34,d);}
       else if(p.visto>0&&p.role==='mani'&&!p.hurt)pon(cinta(R,d,tr('LE HAN VISTO'),12,BLUE,CREAM),X,Y-k*(p.id===yo?1.05:2.12),d);
     }
     if(v.tiro)trayectoria(v.tiro,V);
@@ -237,7 +247,7 @@ export function crearEscena(cv,{calidad=elegirCalidad()}={}){
     if(cv.clientWidth&&Math.abs(cv.clientWidth*D-W)>2||cv.clientHeight&&Math.abs(cv.clientHeight*D-H)>2)ajustar();
     if(!listo)preparar(14);
     calle.actualizar(s);const p=get(s,v.yo||s.ctrl),L=LEVELS[s.level];
-    let cola=0;for(const b of s.blocks)if(b.on)cola=Math.min(cola,b.x-b.len);limites.min=cola-4;limites.max=L.length+1;
+    let cola=0;for(const b of s.blocks)if(b.on)cola=Math.min(cola,b.x-b.len);if(s.mando)cola=Math.max(ATRAS,Math.min(cola-12,s.mando.detenidos?.lugar?.x??0));limites.min=cola-4;limites.max=L.length+1;
     const zq=clamp(v.zoom||1,zMin(W,H),1.35);const as=v.asoma||0;cam.z+=(zq-cam.z)*Math.min(1,(dt||0)*7);if(primera)cam.z=zq;if(as>0)cam.z=zq+(ENCIMA-zq)*as;
     const g=v.giro,quien=g?deDron(g)||get(s,g.id)||p:null,ancho=W/(baseDe(W,H)*cam.z)/.78,meta=quien?quien.x:v.mira!==null&&v.mira!==undefined?v.mira:p?p.x+(v.sesgo??(p.dir*.7+.9)*Math.min(1,ancho/12))*(1-as):cam.x,obj=quien?meta:clamp(meta,limites.min+ancho*.2,limites.max-ancho*.32),clave=quien&&!g.ojos?quien.id+(g.selfie?'!':'')+(g.toma||''):'';if(clave!==girando){girando=clave;if(!primera&&nivel===s.level){abrir(obj);salto.fase='carga';salto.f=1;}}
     if(nivel!==s.level||primera){nivel=s.level;cam.x=obj;abrir(obj);salto.fase='carga';salto.f=1;primera=false;}
