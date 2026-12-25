@@ -9392,6 +9392,62 @@
   "sha": "aa22facd77b88e8cf300a2b504dd5b0b6176d284",
   "fecha": "2026-12-25T07:37:24.960Z"
  },
+ "2026-12-25-0906-vehiculos-y-contenedores-de-carton-en-3d/maquetas-a-pie.jpg": {
+  "sha": "3f85bc9f01fffadcfa6ed001b29ce620528a8505",
+  "fecha": "2026-12-25T08:04:39.900Z",
+  "publicada": [
+   "capturas/maquetas/a-pie.jpg"
+  ]
+ },
+ "2026-12-25-0906-vehiculos-y-contenedores-de-carton-en-3d/maquetas-calle.jpg": {
+  "sha": "49ea6cbb63a1cbae147474db05e3ebaaa2258deb",
+  "fecha": "2026-12-25T08:04:21.016Z",
+  "publicada": [
+   "capturas/maquetas/calle.jpg"
+  ]
+ },
+ "2026-12-25-0906-vehiculos-y-contenedores-de-carton-en-3d/maquetas-dron.jpg": {
+  "sha": "79b31b9af176b7163a54f1750edced0ed6f8b35d",
+  "fecha": "2026-12-25T08:04:30.980Z",
+  "publicada": [
+   "capturas/maquetas/dron.jpg"
+  ]
+ },
+ "2026-12-25-0906-vehiculos-y-contenedores-de-carton-en-3d/maquetas-movil.jpg": {
+  "sha": "a463ab9303db9d5ace96cd476f1881f89fce1e22",
+  "fecha": "2026-12-25T08:04:45.336Z",
+  "publicada": [
+   "capturas/maquetas/movil.jpg"
+  ]
+ },
+ "2026-12-25-0907-dos-niveles-de-policia-y-vehiculos-con-la-mani/maquetas-flota-a-pie.jpg": {
+  "sha": "91bdbbd6b9a77e36c9fcf8b9776147d7b1226a51",
+  "fecha": "2026-12-25T08:13:00.847Z",
+  "publicada": [
+   "capturas/maquetas/flota-a-pie.jpg"
+  ]
+ },
+ "2026-12-25-0907-dos-niveles-de-policia-y-vehiculos-con-la-mani/maquetas-flota-calle.jpg": {
+  "sha": "ce67489e3950734f81fbd413a219e0d3f3f67a3b",
+  "fecha": "2026-12-25T08:13:00.847Z",
+  "publicada": [
+   "capturas/maquetas/flota-calle.jpg"
+  ]
+ },
+ "2026-12-25-0907-dos-niveles-de-policia-y-vehiculos-con-la-mani/maquetas-flota-detras.jpg": {
+  "sha": "454261993214b3001df9190f9534a799ae26bb35",
+  "fecha": "2026-12-25T08:13:00.847Z",
+  "publicada": [
+   "capturas/maquetas/flota-detras.jpg"
+  ]
+ },
+ "2026-12-25-0907-dos-niveles-de-policia-y-vehiculos-con-la-mani/maquetas-flota-dron.jpg": {
+  "sha": "a8f33a52bb6271054608b83c80518e472ba6b0c1",
+  "fecha": "2026-12-25T08:13:00.847Z",
+  "publicada": [
+   "capturas/maquetas/flota-dron.jpg"
+  ]
+ },
  "2026-12-25-0907-dos-niveles-de-policia-y-vehiculos-con-la-mani/personajes-antidisturbios.jpg": {
   "sha": "5a4daa9c7e7abddda0df62388d1b28bdb6c108f7",
   "fecha": "2026-12-25T08:07:30.356Z",
@@ -9406,11 +9462,25 @@
    "capturas/personajes/policia-2.jpg"
   ]
  },
+ "2026-12-25-0907-dos-niveles-de-policia-y-vehiculos-con-la-mani/policia-comitiva-delante-2.jpg": {
+  "sha": "048e7327a95f3e8da3cfd5a3625b31812e8bec74",
+  "fecha": "2026-12-25T08:13:00.841Z",
+  "publicada": [
+   "capturas/policia/comitiva-delante.jpg"
+  ]
+ },
  "2026-12-25-0907-dos-niveles-de-policia-y-vehiculos-con-la-mani/policia-comitiva-delante.jpg": {
   "sha": "e43a80244ce0d5aa36453be9ed8e578e2d3fb10d",
   "fecha": "2026-12-25T08:07:31.873Z",
   "publicada": [
    "capturas/policia/comitiva-delante.jpg"
+  ]
+ },
+ "2026-12-25-0907-dos-niveles-de-policia-y-vehiculos-con-la-mani/policia-comitiva-detras-2.jpg": {
+  "sha": "0800876ad08e643f002aed6168c504ad05ecee81",
+  "fecha": "2026-12-25T08:13:00.843Z",
+  "publicada": [
+   "capturas/policia/comitiva-detras.jpg"
   ]
  },
  "2026-12-25-0907-dos-niveles-de-policia-y-vehiculos-con-la-mani/policia-comitiva-detras.jpg": {
@@ -9420,11 +9490,25 @@
    "capturas/policia/comitiva-detras.jpg"
   ]
  },
+ "2026-12-25-0907-dos-niveles-de-policia-y-vehiculos-con-la-mani/policia-dos-niveles-2.jpg": {
+  "sha": "53cd9b8d74749bed1b9d09103b70b251bcc3a334",
+  "fecha": "2026-12-25T08:13:00.839Z",
+  "publicada": [
+   "capturas/policia/dos-niveles.jpg"
+  ]
+ },
  "2026-12-25-0907-dos-niveles-de-policia-y-vehiculos-con-la-mani/policia-dos-niveles.jpg": {
   "sha": "b937954199ae2d627a7a8873f0761dd21b561778",
   "fecha": "2026-12-25T08:07:31.871Z",
   "publicada": [
    "capturas/policia/dos-niveles.jpg"
+  ]
+ },
+ "2026-12-25-0907-dos-niveles-de-policia-y-vehiculos-con-la-mani/policia-luces.jpg": {
+  "sha": "21b872346753a2a286e4a3f8a09604f2f9bbd00d",
+  "fecha": "2026-12-25T08:13:00.845Z",
+  "publicada": [
+   "capturas/policia/luces.jpg"
   ]
  },
  "2026-12-25-0907-dos-niveles-de-policia-y-vehiculos-con-la-mani/policia-turno-agentes.jpg": {

@@ -98,6 +98,7 @@ Las decisiones de Santiago, que van en [Decisiones](../../vision/decisiones.md).
 | [Informe y parte de heridos](2026-12-25-0831-informe-y-parte-de-heridos.md) | El informe con los heridos de cada lado y el parte que firma la policía, con una cifra falsa. | hecho |
 | [Vehículos, luces y partículas de policía](2026-12-25-0831-vehiculos-luces-y-particulas-de-policia.md) | Cinco vehículos policiales, ambulancia, taxi y reparto, luces azules que alumbran la calle y nubes de gas de papel. | hecho |
 | [Armas de la policía](2026-12-25-0835-armas-de-la-policia.md) | Apuntar y disparar pelotas de goma y gases desde el modo policía, en ordenador y en móvil. | hecho |
+| [Vehículos y contenedores de cartón en 3D](2026-12-25-0906-vehiculos-y-contenedores-de-carton-en-3d.md) | Coche, patrulla, furgón, camión del altavoz y contenedores pasan de recortes planos a maquetas de cartón. | hecho |
 | [Dos niveles de policía y vehículos con la mani](2026-12-25-0907-dos-niveles-de-policia-y-vehiculos-con-la-mani.md) | Agentes de diario con gorra, antidisturbios con armadura de placas y coches delante y detrás de la mani. | hecho |
 
 <!-- arbol:fin -->

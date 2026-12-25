@@ -28,7 +28,7 @@ function lista(){
   },1.2);
   add('duda',[.4,.4,.2,.3],(g,R)=>{cut(g,esc(g,R,[[-.15,.05],[.01,-.25],[.16,.06]]),RED,{shadow:2,amp:.8});g.fillStyle=CREAM;g.font='bold '+.18*R+'px Arial';g.textAlign='center';g.fillText('?',.005*R,.02*R);});
   add('marca',[1,.36,.5,.18],(g,R)=>{g.strokeStyle='#fff';g.lineWidth=.045*R;g.beginPath();g.ellipse(0,0,.44*R,.13*R,0,0,7);g.stroke();});
-  for(const k of MUEBLES)for(const q of [0,1]){const m=mueble(k,!!q);add(k+(q?'!':''),m.box,m.draw,k==='coche'||k==='puesto'?.85:.8);}
+  for(const k of MUEBLES)if(k!=='coche'&&k!=='contenedor')for(const q of [0,1]){const m=mueble(k,!!q);add(k+(q?'!':''),m.box,m.draw,k==='coche'||k==='puesto'?.85:.8);}
   for(let i=0;i<4;i++){const a=arbol(i+3);add('arbol'+i,a.box,a.draw,.45);}
   PINTADAS.forEach(([t,c],i)=>add('pintada'+i,[2.3,.95,1.15,.5],(g,R)=>{const r=seeded(i*31+5);g.rotate((r()-.5)*.09);g.textAlign='center';g.textBaseline='middle';let z=.5*R;g.font=sans(z,'italic 900');const w=g.measureText(t).width;if(w>2.05*R){z*=2.05*R/w;g.font=sans(z,'italic 900');}g.globalAlpha=.9;g.fillStyle=c;g.fillText(t,0,0);g.globalAlpha=.75;for(let k=0;k<9;k++)g.fillRect((r()*1.8-.9)*R,z*.24,(.008+r()*.014)*R,r()*.22*R);},.8));
   CARTELES.forEach(([a,b,c],i)=>add('cartel'+i,[.8,1,.4,.5],(g,R)=>{cut(g,rect(-.31*R,-.42*R,.6*R,.84*R,3),c,{text:.18,textScale:.5,shadow:3,seed:i+40});g.fillStyle=c===RED?CREAM:INK;g.textAlign='center';g.textBaseline='middle';for(const [t,y] of [[a,-.18],[b,.12]]){let z=.2*R;g.font=sans(z,'900');const w=g.measureText(t).width;if(w>.52*R){z*=.52*R/w;g.font=sans(z,'900');}g.fillText(t,0,y*R);}g.fillRect(-.24*R,-.02*R,.48*R,.014*R);}));

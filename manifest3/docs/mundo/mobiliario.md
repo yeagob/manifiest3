@@ -107,6 +107,7 @@ Desde `manifest3`, `node --test tests/mobiliario.test.js` prueba las reglas. Tra
 
 ## Relacionado
 
+- [Maquetas de cartón](../arte/maquetas.md): cómo está hecho el contenedor.
 - [Cosas de la calle](../interfaz/cosas-de-la-calle.md)
 - [Acciones de calle](../acciones/acciones-de-calle.md)
 - [Objetos](../acciones/inventario/objetos.md)

@@ -73,6 +73,8 @@ Quien ensambla copia `escena.cam.x` en `s.eye` en cada fotograma, para que la si
 | `marcas.js` | Hoja con sombras, humo, objetos, pintadas e indicador; rótulos, bocadillos y pancarta |
 | `giro.js` | Vista de 360 grados |
 | `fondos.js` | Calles que se abren entre las fachadas y se alejan, y las [paredes laterales](../arte/ciudad/edificios.md#paredes-laterales) en la vista de lado |
+| `volumen.js` | Pliega, recorta y ordena las [maquetas de cartón](../arte/maquetas.md) |
+| `maquetas.js` | Las piezas y los recortes de cada maqueta |
 | `particulas.js` | [Gas, disparos, impactos y luces](../arte/particulas.md) |
 | `dotacion.js` | Qué vehículo y qué uniforme toca a cada quien |
 | `saltitos.js` | [Movimiento a saltitos](../arte/movimiento.md) de personas y vehículos |

@@ -95,7 +95,7 @@ Son tres: el alcalde de cartón, la tipógrafa y la vecina del cuarto. Quien los
 
 ## Vehículos
 
-Están en `src/vehiculos.js`. Los policiales tienen cortes limpios; el camioncito del altavoz, la ambulancia, el taxi y el reparto, bordes rasgados. Cuáles hay y cuándo salen está en [Vehículos de la policía](../../policia/vehiculos.md).
+Los recortes planos están en `src/vehiculos.js` y las versiones en 3D son [maquetas de cartón](../maquetas.md). Los policiales tienen cortes limpios; el camioncito del altavoz, la ambulancia, el taxi y el reparto, bordes rasgados. Cuáles hay y cuándo salen está en [Vehículos de la policía](../../policia/vehiculos.md).
 
 ## Relacionado
 
