@@ -23,6 +23,7 @@ Estás en: [Documentación de Manifiest](../../INDICE.md) › [Arte](../INDICE.m
 - [Disolver por los lados](#disolver-por-los-lados)
 - [Una detención](#una-detención)
 - [Al mando de la policía](#al-mando-de-la-policía)
+- [Heridos](#heridos)
 - [Relacionado](#relacionado)
 
 <!-- navegacion:fin -->
