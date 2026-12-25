@@ -49,6 +49,8 @@ Para algunos planos se aparta gente, policía o contenedores que tapaban la cám
 
 La variable `IDIOMA`, `es` o `en`, elige el idioma del juego, los rótulos, la voz y los cánticos. Hay que dar la misma a todas las órdenes. Las escenas del taller, el baile y la función usan el dibujo de las asambleas, con las personas colocadas para el tráiler y sin el panel de la charla. Los retoques de color, los rótulos y los papeles rasgados son del montaje.
 
+Quien va justo detrás de la pancarta de cabecera puede alternar entre empujarla y levantar su cartel, y entonces el cartel parpadea. En `revela` se le quita a Felipe, y `dir.alza()` deja alzados los de los demás. En las fichas hay que dar primero el control a otra persona y colocar después a quien se presenta: si no, vuelve andando a su fila.
+
 ## Añadir una portada
 
 `portada.mjs` pone una imagen fija al principio o al final de un vídeo ya montado, sin volver a generarlo. La imagen se ve entera; si no es apaisada, el fondo se rellena con ella misma desenfocada. Dura tres segundos en silencio si no se indica otra cosa. El vídeo de partida no se toca: hay que dar otro nombre al resultado.

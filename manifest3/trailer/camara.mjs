@@ -15,6 +15,7 @@ const MANO=`window.dir={
   corre(seg,fps=30){const n=seg*fps;for(let i=0;i<n;i++){TOMA.ciego=i<n-6;avanza(1/fps);}TOMA.ciego=false;},
   aparta(ids){for(const p of qa.s.people)if(!ids.includes(p.id)){p.x=p.ox=150;p.stay=true;p.ord='sola';}},
   canta(q='¡LA IMPRENTA NO SE CIERRA!',animo=95){const t=/en/.test(localStorage.getItem('manifest3:idioma'))?{'¡LA IMPRENTA NO SE CIERRA!':'THE PRESS STAYS OPEN!','¡EL BARRIO NO SE VENDE!':'THESE STREETS ARE OURS!','¡NI UN DESPIDO MÁS!':'NOT ONE MORE JOB CUT!','¡SE NOS OYE!':'THEY HEAR US!'}[q]:q;for(const b of qa.s.blocks)if(b.on){b.chant=t;b.ct=99;b.heard=1;}for(const p of qa.s.people)if(p.role==='mani'){p.activism=Math.max(p.activism,animo);}},
+  alza(){for(const p of qa.s.people)if(p.items?.some(i=>i==='pancarta'||i==='bandera'))p.raised=true;},
   anda(v=1){qa.s.pace=v;for(const b of qa.s.blocks)if(b.on)b.st='anda';},
   para(){qa.s.pace=0;for(const b of qa.s.blocks)if(b.on)b.st='para';},
   de(id){return qa.s.people.find(p=>p.id===id);},
