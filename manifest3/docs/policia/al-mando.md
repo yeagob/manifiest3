@@ -3,7 +3,7 @@ titulo: Al mando de la policía
 resumen: Cómo se juega «El turno de Ferrer»: dónde se pone a los agentes, qué se les ordena, cómo les afecta y cómo puede acabar.
 estado: hecho
 actualizado: 2026-12-25
-codigo: [src/mando.js, src/agentes.js, src/turno.js, src/turno.css]
+codigo: [src/mando.js, src/fuerza.js, src/agentes.js, src/turno.js, src/turno.css]
 skills: [ampliar-policia]
 ---
 # Al mando de la policía
@@ -16,11 +16,13 @@ Estás en: [Documentación de Manifiest](../INDICE.md) › [Policía](INDICE.md)
 
 - [Qué es](#qué-es)
 - [Antes: el despliegue](#antes-el-despliegue)
+- [Cuánta fuerza hay](#cuánta-fuerza-hay)
 - [Durante: las órdenes](#durante-las-órdenes)
 - [Lo que ordena Delegación](#lo-que-ordena-delegación)
 - [Cómo está cada agente](#cómo-está-cada-agente)
 - [Cómo puede acabar](#cómo-puede-acabar)
 - [La pantalla](#la-pantalla)
+- [Los datos comunes](#los-datos-comunes)
 - [En el código](#en-el-código)
 - [Límites](#límites)
 - [Cómo se comprueba](#cómo-se-comprueba)
@@ -36,7 +38,7 @@ No hay puntos ni un final bueno. Al terminar se lee la portada y se ve cómo vue
 
 ## Antes: el despliegue
 
-Un plano enseña la ruta, cuánta gente viene, en qué grupos y por qué calles puede salir. Cada equipo de seis agentes se pone en un sitio, y los tres furgones se reparten.
+Un plano enseña la ruta, cuánta gente viene, en qué grupos y por qué calles puede salir. Cada equipo se pone en un sitio, con sus vehículos.
 
 | Sitio | Para qué sirve |
 |---|---|
@@ -44,9 +46,20 @@ Un plano enseña la ruta, cuánta gente viene, en qué grupos y por qué calles 
 | Delante | Cierra el paso a la plaza |
 | Reserva | Descansa y releva a quien se canse |
 
-A los lados no se puede poner a nadie. Un furgón cerca ayuda a descansar, pero sube la tensión. El último despliegue se guarda para la vez siguiente.
+A los lados no se puede poner a nadie. Un vehículo cerca ayuda a descansar, pero sube la tensión. El último despliegue se guarda para la vez siguiente.
 
 ![El plano, los tres sitios y los cinco equipos](../capturas/policia/turno-despliegue.jpg)
+
+## Cuánta fuerza hay
+
+`recursos` da los agentes, el equipo y los vehículos según la gente que viene. Con cien personas hay treinta agentes; con diez mil, quinientos, que es el máximo. Las pelotas de goma aparecen desde trescientas personas y los gases, desde mil.
+
+| Clase | Puede llevar |
+|---|---|
+| Agentes | Porra |
+| Antidisturbios | Casco, escudo, porra, pelotas de goma y gases |
+
+De cada seis antidisturbios, uno lleva las pelotas y otro los gases, sin escudo. No hay camión de agua ni spray pimienta.
 
 ## Durante: las órdenes
 
@@ -108,6 +121,19 @@ La Voz del Barrio cuenta también [quién empezó](../historia/quien-empezo.md).
 Los paneles van en los bordes para no tapar la mani: arriba, la orden, la tensión y la calle entera con los equipos; abajo, los equipos y sus órdenes. Se mueve la vista arrastrando, tocando la calle de arriba o con A y D; se acerca con la rueda. Las teclas del 1 al 5 eligen equipo y P para el tiempo. Con el tiempo parado se pueden dar órdenes.
 
 ![En vertical](../capturas/policia/turno-vertical.jpg)
+
+## Los datos comunes
+
+Quien amplíe el equipo, los vehículos, los heridos o las detenciones usa estos datos.
+
+| Dato | Contiene |
+|---|---|
+| `s.mando.equipos` | Los grupos: `id`, `unidad`, `n`, `lugar`, `orden`, `dotacion` y `vehiculos` |
+| `s.cops` | `equipo` es el `id` del grupo, `clase` es `normal` o `antidisturbios` y `lleva` es lo que tiene encima. Lo que se pierde sale de `lleva`, no del grupo |
+| `c.tarea` | Si existe, el agente no vuelve solo a su sitio en el grupo |
+| `s.vans` | `tipo`, `grupo`, `plazas`, `luces` y `viaje`. Está libre si `grupo` y `viaje` son nulos |
+| `enviar(s,id,x)` | Manda un vehículo a un punto de la calle. Con `null`, se va |
+| `AGENTES` | Los quinientos nombres, de `m0` a `m499` |
 
 ## En el código
 

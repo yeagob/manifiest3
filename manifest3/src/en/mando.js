@@ -108,5 +108,6 @@ export const EN={
   'agente herido, según la policía':'officer injured, police say',
   'agentes heridos, según la policía':'officers injured, police say',
   'carga':'charge',
-  'cargas':'charges'
+  'cargas':'charges',
+  'Equipo de {a}':'{a}’s team'
 };

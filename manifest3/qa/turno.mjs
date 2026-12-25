@@ -11,8 +11,7 @@ try{
   await p.size(w,h,m);if(m)await p.send('Emulation.setTouchEmulationEnabled',{enabled:true,maxTouchPoints:5});await p.open(process.env.JUEGO||'prueba.html');await p.until('window.qa&&qa.modo==="menu"',30000);
   await pulsa('misiones');await sleep(300);ok('está en Misiones',await p.ev("!!document.querySelector('[data-a=\"mision:turno\"]')"));await pulsa('mision:turno');await sleep(900);
   ok('se abre el despliegue',await p.ev("/Dónde pones/.test(document.querySelector('#modal').textContent)"));await foto('1-despliegue');ok('botones del despliegue a medida del dedo',await tope('#modal button'));
-  await pulsa('turno:ficha:luna');await pulsa('turno:zona:delante');ok('el equipo cambia de sitio',await p.ev("qa.turno.plan.luna==='delante'"));
-  await pulsa('turno:furgon:detras:1');ok('se ponen furgones',await p.ev('qa.turno.plan.furgones.detras+qa.turno.plan.furgones.delante+qa.turno.plan.furgones.reserva===3'));
+  await pulsa('turno:ficha:luna');await pulsa('turno:zona:delante');ok('el equipo cambia de sitio',await p.ev("qa.turno.plan.grupos.find(g=>g.id==='luna').lugar==='delante'"));
   await pulsa('turno:empieza');await sleep(1800);ok('empieza el turno',await p.ev('qa.s.mando.listo&&qa.turno.activo()'));await foto('2-turno');
   await pulsa('turno:equipo:'+await p.ev('qa.s.mando.equipos[0].id'));await sleep(500);ok('salen las órdenes',await p.ev("document.querySelectorAll('[data-a^=\"turno:orden:\"]').length===5"));await foto('3-ordenes');
   ok('órdenes a medida del dedo',await tope('#tu-ordenes button'));ok('órdenes dentro de la pantalla',await dentro('#tu-ordenes button'));
@@ -25,7 +24,7 @@ try{
   ok('botones del parte a medida del dedo',await tope('#modal button'));await pulsa('heridos:10');ok('avisa de la mentira',await p.ev("/Mientes/.test(document.querySelector('.in-cifra').textContent)"));await p.ev("document.querySelector('.in-cifra').scrollIntoView({block:'center'})");await foto('9-mentira');await pulsa('firma');ok('se firma el parte',await p.ev("qa.s.mando.parte?.miente==='infla'"));
   await p.until("document.querySelector('.pr-titular, .prensa, .diario')||document.querySelector('[data-a=\"vuelta\"]')",15000);await sleep(1200);await foto('10-portada');ok('la portada desmiente la cifra',await p.ev("/no salen/.test(document.querySelector('.pr-diario h2').textContent)"));if(await pulsa('informe')){await sleep(400);await foto('11-informe');await pulsa('diario');await sleep(400);ok('se vuelve al periódico',await p.ev("!!document.querySelector('.pr-diario')"));}
   ok('la portada lleva foto',await p.ev("document.querySelector('.pr-diario figure img')?.naturalWidth>100"));ok('hay portada',await p.ev("!!document.querySelector('[data-a=\"vuelta\"]')"));await pulsa('vuelta');await sleep(700);ok('vuelven treinta agentes',await p.ev("document.querySelectorAll('.tu-vuelta img').length===30"));await foto('12-vuelta');
-  await pulsa('restart');await sleep(700);ok('repetir abre el despliegue',await p.ev("/Dónde pones/.test(document.querySelector('#modal').textContent)&&qa.turno.plan.luna==='delante'"));
+  await pulsa('restart');await sleep(700);ok('repetir abre el despliegue',await p.ev("/Dónde pones/.test(document.querySelector('#modal').textContent)&&qa.turno.plan.grupos.find(g=>g.id==='luna').lugar==='delante'"));
   await pulsa('menu');await sleep(600);ok('al salir se quita',await p.ev("document.querySelector('#turno').hidden&&qa.modo==='menu'"));
   await p.ev("qa.mision('cordon')");await sleep(800);ok('La fila azul sigue igual',await p.ev("qa.modo==='juego'&&!qa.s.mando&&qa.v.yo===''"));
   ok('sin desbordar',await p.ev('document.documentElement.scrollWidth<=innerWidth'));ok('sin errores',!p.errors.length,JSON.stringify(p.errors.slice(0,2)));
