@@ -9,7 +9,7 @@ const dentro=q=>p.ev("[...document.querySelectorAll('"+q+"')].filter(b=>b.offset
 const tope=q=>p.ev("(()=>{const l=[...document.querySelectorAll('"+q+"')].filter(b=>b.offsetParent&&!b.disabled);return l.length&&l.every(b=>{const r=b.getBoundingClientRect();return r.height>=43.5&&r.width>=43.5;});})()");
 const D='qa.s.mando.detenidos',fase=k=>D+".presos.filter(q=>q.fase==='"+k+"').length";
 try{
-  await p.size(w,h,m);if(m)await p.send('Emulation.setTouchEmulationEnabled',{enabled:true,maxTouchPoints:5});await p.open((process.env.JUEGO||'prueba.html')+(process.env.LENGUA?'?lang='+process.env.LENGUA:''));await p.until('window.qa&&qa.modo==="menu"',30000);
+  await p.size(w,h,m);if(m)await p.send('Emulation.setTouchEmulationEnabled',{enabled:true,maxTouchPoints:5});await p.open(process.env.JUEGO||'prueba.html',(process.env.LENGUA?'?lang='+process.env.LENGUA:'')+'#qa');await p.until('window.qa&&qa.modo==="menu"',30000);
   await pulsa('misiones');await sleep(300);await pulsa('mision:turno');await sleep(700);await pulsa('turno:empieza');await sleep(1500);
   await corre('qa.s.time>5');await pulsa('turno:pausa');
   ok('se abre el panel de detenidos',await pulsa('turno:panel:detenidos'));await sleep(300);ok('el panel cabe',await dentro('#tu-panel')&&await p.ev("(()=>{const e=document.querySelector('#tu-panel');return e.scrollHeight<=e.clientHeight+2;})()"));ok('botones a medida del dedo',await tope('#tu-panel button'));await foto('1-panel');

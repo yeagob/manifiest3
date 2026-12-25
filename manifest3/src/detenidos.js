@@ -127,6 +127,10 @@ function presoStep(s,q,dt,avisa){
   const [x,y]=hueco(d.lugar,i),lejos=Math.abs(x-p.x)>2.5,ya=walkTo(p,x,lejos?d.lugar.y<3?.4:5.7:y,ANDA,dt);
   p.held.sentada=ya&&!lejos;if(q.fase==='camino'&&ya&&!lejos){q.fase='lugar';q.t=0;suelta(s,q);p.dir=-1;}
 }
+function apartar(s,dt){
+  const d=detenidos(s),l=d.lugar;if(!l)return;const n=largo(d.presos.length),x=l.x+n/2;
+  for(const v of s.vans){if(v.id===d.furgon||v.viaje)continue;v.y0??=v.y;const y=Math.abs(v.x-x)<n/2+7?l.y<3?4.7:1.2:v.y0;v.y+=clamp(y-v.y,-1.6*dt,1.6*dt);}
+}
 function furgonStep(s,dt,avisa){
   const d=detenidos(s),v=furgon(s);
   for(const q of d.vuelven)if((q.t-=dt)<=0){const x=q.casa[0]>cabeza(s)?LEN(s)+40:cola(s)-70;s.vans.push({...q.van,x,viaje:null});enviar(s,q.van.id,q.casa[0]);}
@@ -149,7 +153,7 @@ export function agenteStep(s,c,dt){
 }
 export function detenidosStep(s,dt,avisa){
   const d=detenidos(s);for(const p of s.people)if(p.visto>0)p.visto=Math.max(0,p.visto-dt);
-  furgonStep(s,dt,avisa);for(const q of [...d.presos])presoStep(s,q,dt,avisa);if(d.lugar)vigilar(s,dt,avisa);
+  apartar(s,dt);furgonStep(s,dt,avisa);for(const q of [...d.presos])presoStep(s,q,dt,avisa);if(d.lugar)vigilar(s,dt,avisa);
 }
 export function faltanPorLlevar(s,avisa){
   const d=detenidos(s),n=d.presos.filter(q=>q.fase!=='busca').length;if(!n)return false;

@@ -19,6 +19,7 @@ import {largo,ATRAS} from './detenidos.js';
 import {tr} from './idioma.js';
 const CALIDAD={alta:{dpr:2,atlas:160,calle:1,hoja:112,rot:2048,lejos:62},media:{dpr:1.75,atlas:96,calle:.7,hoja:84,rot:1024,lejos:92},baja:{dpr:1.25,atlas:96,calle:.5,hoja:72,rot:1024,lejos:140}};
 const BLANCO=0xffffff,NEGRO=0x261b20,ORO=num(GOLD),ROJO=num(RED),CREMA=num(CREAM),AZUL=0x2d5b80,LETRA='#25201f';
+const VEHICULO={patrulla:'patrulla',moto:'patrulla'};
 const ENCIMA=2.5,PRISA=15,SALTO=45,CUBOS=192,TOPE=4096;
 const EN_MANO=['tambor','pancarta','bandera','megafono','ovni','musica','cacerola','flor','bocina','palo'],EN_ACCION={foto:'camara',directo:'movil',fuego:'mechero',pintada:'spray',mural:'spray',cartel:'cartel',panfletos:'panfleto',panfleto:'panfleto',tiza:'tiza',piedra:'piedra',poema:'poema',ovni:'ovni',bocina:'bocina'};
 export function elegirCalidad(){
@@ -199,7 +200,7 @@ export function crearEscena(cv,{calidad=elegirCalidad()}={}){
       const j=c>2&&c<6?saltitos.rueda(o,reloj):o,y=c===7?4.62:c===3?j.y:o.y,k=ppm*sc(y),X=sx(j.x,y),Y=sy(y)-(j.aire&&!v.calma?.03*k:0);
       if(c===3){const n=s.objects.indexOf(o),m=Z[o.k+(o.dead||o.life<45?'!':'')];if(m&&v.cosas?.has(o)&&!limpio)for(let i=0;i<8;i++){const g=(v.cosas.get(o)?3.4:2)*d;G.pieza(m,k,0,0,k,X+Math.cos(i*.7854)*g,Y+Math.sin(i*.7854)*g,v.cosas.get(o)?ORO:CREMA,1,true);}if(m)pon(m,X+(o.hit&&!v.calma?Math.sin(t*60)*.05*k:0),Y,k);if(!o.dead)pegadas(s,n,(p,x,y,e)=>pon(p,X+x*k,Y-y*k,k*e));if(o.fire>0)fuego({x:j.x,y,id:o.id},V,t,k);}
       else if(c===4){pon(Z.coche,X,Y,k);if(o.honk>0&&!limpio){const b=cinta(R,d,tr('¡PIII!'),15);pon(b,X,Y-k*2.1+Math.sin(t*20)*2*d,d);}}
-      else if(c===5||c===7){eX=c===7?sx(Math.round((o.x-3.6*o.len/o.full)*3)/3,y):X;eY=Y;eK=k;eA=1;est.flip=false;est.v=0;est.t=t;if(j.aire&&!v.calma)eS=j.lado*.012;vehiculo(emit,c===7?'camion':/[02468]$/.test(o.id)?'furgon':'patrulla',est);eS=0;}
+      else if(c===5||c===7){eX=c===7?sx(Math.round((o.x-3.6*o.len/o.full)*3)/3,y):X;eY=Y;eK=k;eA=1;est.flip=false;est.v=0;est.t=t;if(j.aire&&!v.calma)eS=j.lado*.012;vehiculo(emit,c===7?'camion':o.tipo?VEHICULO[o.tipo]||'furgon':/[02468]$/.test(o.id)?'furgon':'patrulla',est);eS=0;}
       else if(c===6){const h=altura(o.t,o.fin);if(o.k==='trasto')pon(atlas().piezas['obj.trasto'],X,Y-h*k,k,k,BLANCO,1,Math.floor(t*10)*.8);else pon(Z.piedra,X,Y-h*k,k);}
       else if(c===8)pon(Z['valla'+o.j%2],X,Y,k);
       else if(c===10)tirado(o,X,Y,k);

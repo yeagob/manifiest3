@@ -13,7 +13,7 @@ try{
   ok('se abre el despliegue',await p.ev("/Dónde pones/.test(document.querySelector('#modal').textContent)"));await foto('1-despliegue');ok('botones del despliegue a medida del dedo',await tope('#modal button'));
   await pulsa('turno:ficha:luna');await pulsa('turno:zona:delante');ok('el equipo cambia de sitio',await p.ev("qa.turno.plan.grupos.find(g=>g.id==='luna').lugar==='delante'"));
   await pulsa('turno:empieza');await sleep(1800);ok('empieza el turno',await p.ev('qa.s.mando.listo&&qa.turno.activo()'));await foto('2-turno');
-  await pulsa('turno:equipo:'+await p.ev('qa.s.mando.equipos[0].id'));await sleep(500);ok('salen las órdenes',await p.ev("document.querySelectorAll('[data-a^=\"turno:orden:\"]').length===5"));await foto('3-ordenes');
+  await pulsa('turno:equipo:'+await p.ev('qa.s.mando.equipos[0].id'));await sleep(500);ok('salen las órdenes',await p.ev("document.querySelectorAll('[data-a^=\"turno:orden:\"]').length===6"));await foto('3-ordenes');
   ok('órdenes a medida del dedo',await tope('#tu-ordenes button'));ok('órdenes dentro de la pantalla',await dentro('#tu-ordenes button'));
   ok('nada se pisa',!await pisan('#tu-mapa','#tu-sistema')&&!await pisan('#tu-orden','#tu-mapa')&&!await pisan('#tu-orden','#tu-sistema')&&!await pisan('#tu-ordenes','#tu-equipos')&&!await pisan('#tu-orden','#tu-aviso')&&!await pisan('#tu-mapa','#tu-aviso')&&!await pisan('#tu-sistema','#tu-aviso'));
   await pulsa('turno:agentes');await sleep(500);ok('se ven los seis agentes',await p.ev("document.querySelectorAll('.tu-gente img').length===6"));await foto('4-agentes');await p.ev('qa.P.cerrar()');
