@@ -2,7 +2,7 @@ import {CREAM,RED,GOLD,BLUE,canvas,seeded} from './paper.js';
 import {LEVELS} from './levels.js';
 import {get,lemaOf,clamp,meta,enFachada} from './nucleo.js';
 import {altura,enPared} from './lanzamiento.js';
-import {vehiculoDe,encendidas,cocheDe} from './dotacion.js';
+import {vehiculoDe,encendidas,cocheDe,claseDe,tieneDe} from './dotacion.js';
 import {VEHICULOS} from './vehiculos.js';
 import {CAPAS,pasoGas,pintarEfecto,pintarGas,pintarDisparo,pintarLuces,sueloLuces} from './particulas.js';
 import {poseOf} from './sim.js';
@@ -62,7 +62,7 @@ export function crearEscena(cv,{calidad=elegirCalidad()}={}){
   const pon=(p,x,y,kx,ky=kx,t=BLANCO,al=1,r=0)=>{if(!r){G.pieza(p,kx,0,0,ky,x,y,t,al,false);return;}const c=Math.cos(r),s=Math.sin(r);G.pieza(p,c*kx,s*kx,-s*ky,c*ky,x,y,t,al,false);};
   const barra=(x,y,w,h,c,al=1)=>G.pieza(Z.blanco,w/.2,0,0,h/.2,x+w/2,y+h/2,c,al,true);
   const calzado=(s,p)=>!!s.infil&&rasgos(s,p).includes('botas');
-  const asp=(id,tipo,botas=false)=>{const k=(tipo==='policia'?'~':'')+(botas?'^':'')+id;let a=aspectos.get(k);if(!a){if(aspectos.size>4000)aspectos.clear();a=aspecto(id,tipo,{botas});aspectos.set(k,a);}return a;};
+  const asp=(id,tipo,botas=false,casco)=>{const k=(tipo==='policia'?'~':tipo==='antidisturbios'?'#':'')+(casco===undefined?'':casco?'!':'-')+(botas?'^':'')+id;let a=aspectos.get(k);if(!a){if(aspectos.size>4000)aspectos.clear();a=aspecto(id,tipo,{botas,casco});aspectos.set(k,a);}return a;};
   const sitios=[];
   const meter=(o,c,y,q)=>{if(nEnt>=TOPE)return;sitios[nEnt]=q;const b=clamp(Math.floor((y+.6)*26),0,CUBOS-1);ent[nEnt]=o;cla[nEnt]=c;sig[nEnt]=cab[b];cab[b]=nEnt++;};
   function reunir(s,V){
@@ -70,7 +70,7 @@ export function crearEscena(cv,{calidad=elegirCalidad()}={}){
     for(let i=s.people.length-1;i>=0;i--){const p=s.people[i];if(p.role==='arrested'||!dentro(p.x,p.y,1.2))continue;personas++;const q=saltitos.paso(p,reloj);meter(p,0,p.hurt?q.y-.2:q.y,q);}
     for(let i=s.cops.length-1;i>=0;i--){const p=s.cops[i];if(dentro(p.x,p.y,1.2)){personas++;const q=saltitos.paso(p,reloj);meter(p,1,q.y,q);}}
     for(const p of s.npcs)if(dentro(p.x,p.y,1.2)){personas++;const q=saltitos.paso(p,reloj);meter(p,2,q.y,q);}
-    for(const o of s.objects)if(dentro(o.x,o.y,3))meter(o,3,o.y);for(const o of s.cars)if(dentro(o.x,o.y,4))meter(o,4,o.y);for(const o of s.vans)if(dentro(o.x,o.y,4))meter(o,5,o.y);for(const o of s.stones)meter(o,6,o.y);
+    for(const o of s.objects)if(dentro(o.x,o.y,3))meter(o,3,o.y);for(const o of s.cars)if(dentro(o.x,o.y,4))meter(o,4,o.y);for(const o of s.vans)if(dentro(o.x,o.y,4))meter(o,5,o.y);for(const o of s.comitiva||[])if(dentro(o.x,o.y,4))meter(o,o.abre?5:4,o.y);for(const o of s.stones)meter(o,6,o.y);
     for(const b of s.blocks)if(b.on&&b.kind==='sindicato'&&dentro(b.x-3.6*b.len/b.full,4.5,4))meter(b,7,4.62);
     if(L.cordon&&dentro(L.cordon,3,10))for(let j=0;j<5;j++)if(!s.open||j!==2)meter({x:L.cordon+1.1+(s.open?6*Math.sign(j-2):0),y:.7+j*1.25,j},8,.7+j*1.25);
     lleva=portadores(s);if(lleva&&(dentro(lleva.lejos.x,lleva.lejos.y,4)||dentro(lleva.cerca.x,lleva.cerca.y,4)))for(let i=0;i<LONAS;i++)meter({i},9,telaEn(lleva,(i+.5)/LONAS).y);
@@ -103,13 +103,19 @@ export function crearEscena(cv,{calidad=elegirCalidad()}={}){
     const a=siente(s,p,pose),b=ANIMO[pose]==='habla';est.gesto=saltitos.gesto(j,b?'habla':a,t,b&&a!=='habla'?a:'');est.cierra=!foto&&(saltitos.parpadea(j,t)||saltitos.entorna(j,a,t));est.cierra2=!foto&&saltitos.parpadea(j,t+1.7);
   }
   const alLado=p=>{const {lejos:a,cerca:z}=lleva,u=(p.y-a.y)/((z.y-a.y)||1),d=u>0&&u<1?telaEn(lleva,u).x-p.x:9;return d>.2&&d<.75;};
+  function agente(s,p){
+    const anti=claseDe(s,p)==='antidisturbios',tipo=anti?'antidisturbios':'policia',tiene=(k,si)=>tieneDe(p,k,si),casco=tiene('casco',anti),escudo=tiene('escudo',anti)?'escudo':null,porra=tiene('porra',true)?'porra':null,arma=tiene('pelotas',false)?'pelotas':tiene('gas',false)?'gas':null,de=(q,i)=>[tipo,q,i,casco];
+    if(p.herido)return de(p.t>4?'held':'ko',null);if(p.golpe>0)return de('strike',porra||escudo);if(p.dispara>0)return de('apunta',p.arma||arma);if(p.mode==='persigue')return de('push',escudo||porra);
+    if(!(['linea','corte','fila','carga'].includes(p.mode)||s.desalojo?.llegan&&p.base==='reserva'))return de('',escudo||arma);
+    return p.mode==='carga'?de(escudo?'shield':'strike',escudo||porra):escudo?de('shield',escudo):arma?de('',arma):de('firme',null);
+  }
   function gesto(s,p,c,b,v){
-    if(c===1){if(p.herido)return ['policia',p.t>4?'held':'ko',null];if(p.golpe>0)return ['policia','strike','porra'];const q=p.mode==='persigue'?'push':['linea','corte','fila','carga'].includes(p.mode)||s.desalojo?.llegan&&p.base==='reserva'?'shield':'';return ['policia',q,q?'escudo':null];}
+    if(c===1)return agente(s,p);
     if(c===2)return [p.id==='ferrer'?'policia':'','',p.id==='dario'&&!p.given?'panfleto':null];
     const q=poseOf(s,p,b);if(lleva&&(p===lleva.lejos||p===lleva.cerca)&&q!=='ko'&&q!=='held'&&q!=='doubt')return ['',q==='sit'?q:'porta','mastil'];if(b&&b.kind==='cabeza'&&(q===''||q==='chant')&&lleva&&alLado(p))return ['','push',null];return [p.role==='calle'?'calle':'',q,objeto(p,q)];
   }
   function figurar(s,p,c,X,Y,k,t,m){
-    const [tipo,pose,item]=gesto(s,p,c==='policia'?1:c==='npc'?2:0,s.blocks.find(b=>b.id===p.b));poner(s,p,t,pose,item);expresa(s,p,saltitos.de(p),pose,ult.t);est.vista=m.vista;est.flip=m.flip;eA=1;eK=k;const a=asp(p.id,tipo,c==='persona'&&calzado(s,p)),n=k<Q.lejos?1:0;if(m.cerco){plano=m.cerco;for(let i=0;i<8;i++){eX=X+Math.cos(i*.7854)*m.grosor;eY=Y+Math.sin(i*.7854)*m.grosor;figura(emit,a,est,n);}}eX=X;eY=Y;plano=-1;figura(emit,a,est,n);est.vista='';
+    const [tipo,pose,item,casco]=gesto(s,p,c==='policia'?1:c==='npc'?2:0,s.blocks.find(b=>b.id===p.b));poner(s,p,t,pose,item);expresa(s,p,saltitos.de(p),pose,ult.t);est.vista=m.vista;est.flip=m.flip;eA=1;eK=k;const a=asp(p.id,tipo,c==='persona'&&calzado(s,p),casco),n=k<Q.lejos?1:0;if(m.cerco){plano=m.cerco;for(let i=0;i<8;i++){eX=X+Math.cos(i*.7854)*m.grosor;eY=Y+Math.sin(i*.7854)*m.grosor;figura(emit,a,est,n);}}eX=X;eY=Y;plano=-1;figura(emit,a,est,n);est.vista='';
   }
   let alza=0;
   function brinca(j,p,pose,calma){
@@ -133,8 +139,8 @@ export function crearEscena(cv,{calidad=elegirCalidad()}={}){
     const l=VEHICULOS[tipo].luces;if(l&&encendidas(s,o))pintarLuces(l,reloj,destiempo(o),flip?-1:1,!!v0.calma,rafaga(X,Y,k));
   }
   function colocar(s,V,p,c,t,v,bloques,j){
-    const X=V.sx(j.x,j.y),k=V.ppm*V.sc(j.y);let Y=V.sy(j.y);const [tipo,pose,item]=gesto(s,p,c,bloques.get(p.b));
-    poner(s,p,saltitos.reloj(j,pose,reloj),pose,item);expresa(s,p,j,pose,reloj);brinca(j,p,pose,v.calma);if(item==='mastil')est.flip=false;Y-=alza*k;eA=p.role==='gone'?.7:1;eK=k;eX=X;eY=Y;plano=-1;return asp(p.id,tipo,!c&&calzado(s,p));
+    const X=V.sx(j.x,j.y),k=V.ppm*V.sc(j.y);let Y=V.sy(j.y);const [tipo,pose,item,casco]=gesto(s,p,c,bloques.get(p.b));
+    poner(s,p,saltitos.reloj(j,pose,reloj),pose,item);expresa(s,p,j,pose,reloj);brinca(j,p,pose,v.calma);if(item==='mastil')est.flip=false;Y-=alza*k;eA=p.role==='gone'?.7:1;eK=k;eX=X;eY=Y;plano=-1;return asp(p.id,tipo,!c&&calzado(s,p),casco);
   }
   function gente(s,V,p,c,t,v,bloques,j){
     const a=colocar(s,V,p,c,t,v,bloques,j),X=eX,Y=eY,n=eK<Q.lejos?1:0;

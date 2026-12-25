@@ -9278,38 +9278,6 @@
    "capturas/historia/imprenta-talleres.jpg"
   ]
  },
- "2026-12-25-0831-vehiculos-luces-y-particulas-de-policia/particulas-movil.jpg": {
-  "sha": "4fd50415a40c1c801363ce68fb127e7eae610e30",
-  "fecha": "2026-12-25T07:29:24.692Z"
- },
- "2026-12-25-0831-vehiculos-luces-y-particulas-de-policia/policia-flota.jpg": {
-  "sha": "7c72b7263dd323a8fc45bcab8f0871a966085929",
-  "fecha": "2026-12-25T07:31:58.852Z",
-  "publicada": [
-   "capturas/policia/flota.jpg"
-  ]
- },
- "2026-12-25-0831-vehiculos-luces-y-particulas-de-policia/policia-luces-360.jpg": {
-  "sha": "88fc2a25182b18b2fd6306faf8f27caa431495f8",
-  "fecha": "2026-12-25T07:31:58.859Z",
-  "publicada": [
-   "capturas/policia/luces-360.jpg"
-  ]
- },
- "2026-12-25-0831-vehiculos-luces-y-particulas-de-policia/policia-luces.jpg": {
-  "sha": "c1e2c45f1e43c367c9e513612565145fe1128d73",
-  "fecha": "2026-12-25T07:31:58.855Z",
-  "publicada": [
-   "capturas/policia/luces.jpg"
-  ]
- },
- "2026-12-25-0831-vehiculos-luces-y-particulas-de-policia/policia-particulas.jpg": {
-  "sha": "9bb466011877579e40435f94604a7ff180d7bae8",
-  "fecha": "2026-12-25T07:31:58.857Z",
-  "publicada": [
-   "capturas/policia/particulas.jpg"
-  ]
- },
  "2026-12-25-0831-informe-y-parte-de-heridos/policia-heridos-informe.jpg": {
   "sha": "eb276d7c6bcc4d8b29e7eb0d2cfbb63d4f27cd04",
   "fecha": "2026-12-25T07:31:33.668Z",
@@ -9343,6 +9311,38 @@
   "fecha": "2026-12-25T07:31:33.677Z",
   "publicada": [
    "capturas/policia/turno-vuelta.jpg"
+  ]
+ },
+ "2026-12-25-0831-vehiculos-luces-y-particulas-de-policia/particulas-movil.jpg": {
+  "sha": "4fd50415a40c1c801363ce68fb127e7eae610e30",
+  "fecha": "2026-12-25T07:29:24.692Z"
+ },
+ "2026-12-25-0831-vehiculos-luces-y-particulas-de-policia/policia-flota.jpg": {
+  "sha": "7c72b7263dd323a8fc45bcab8f0871a966085929",
+  "fecha": "2026-12-25T07:31:58.852Z",
+  "publicada": [
+   "capturas/policia/flota.jpg"
+  ]
+ },
+ "2026-12-25-0831-vehiculos-luces-y-particulas-de-policia/policia-luces-360.jpg": {
+  "sha": "88fc2a25182b18b2fd6306faf8f27caa431495f8",
+  "fecha": "2026-12-25T07:31:58.859Z",
+  "publicada": [
+   "capturas/policia/luces-360.jpg"
+  ]
+ },
+ "2026-12-25-0831-vehiculos-luces-y-particulas-de-policia/policia-luces.jpg": {
+  "sha": "c1e2c45f1e43c367c9e513612565145fe1128d73",
+  "fecha": "2026-12-25T07:31:58.855Z",
+  "publicada": [
+   "capturas/policia/luces.jpg"
+  ]
+ },
+ "2026-12-25-0831-vehiculos-luces-y-particulas-de-policia/policia-particulas.jpg": {
+  "sha": "9bb466011877579e40435f94604a7ff180d7bae8",
+  "fecha": "2026-12-25T07:31:58.857Z",
+  "publicada": [
+   "capturas/policia/particulas.jpg"
   ]
  },
  "2026-12-25-0835-armas-de-la-policia/hor-1-ordenes.jpg": {
@@ -9391,5 +9391,47 @@
  "2026-12-25-0835-armas-de-la-policia/vert-4-equipo.jpg": {
   "sha": "aa22facd77b88e8cf300a2b504dd5b0b6176d284",
   "fecha": "2026-12-25T07:37:24.960Z"
+ },
+ "2026-12-25-0907-dos-niveles-de-policia-y-vehiculos-con-la-mani/personajes-antidisturbios.jpg": {
+  "sha": "5a4daa9c7e7abddda0df62388d1b28bdb6c108f7",
+  "fecha": "2026-12-25T08:07:30.356Z",
+  "publicada": [
+   "capturas/personajes/antidisturbios.jpg"
+  ]
+ },
+ "2026-12-25-0907-dos-niveles-de-policia-y-vehiculos-con-la-mani/personajes-policia-2.jpg": {
+  "sha": "cd860000ff84594de46d5528b52b2782df9aecf2",
+  "fecha": "2026-12-25T08:07:25.908Z",
+  "publicada": [
+   "capturas/personajes/policia-2.jpg"
+  ]
+ },
+ "2026-12-25-0907-dos-niveles-de-policia-y-vehiculos-con-la-mani/policia-comitiva-delante.jpg": {
+  "sha": "e43a80244ce0d5aa36453be9ed8e578e2d3fb10d",
+  "fecha": "2026-12-25T08:07:31.873Z",
+  "publicada": [
+   "capturas/policia/comitiva-delante.jpg"
+  ]
+ },
+ "2026-12-25-0907-dos-niveles-de-policia-y-vehiculos-con-la-mani/policia-comitiva-detras.jpg": {
+  "sha": "dee09f7ea11efd3af0c6ec8658aa34a47faa7bf8",
+  "fecha": "2026-12-25T08:07:31.873Z",
+  "publicada": [
+   "capturas/policia/comitiva-detras.jpg"
+  ]
+ },
+ "2026-12-25-0907-dos-niveles-de-policia-y-vehiculos-con-la-mani/policia-dos-niveles.jpg": {
+  "sha": "b937954199ae2d627a7a8873f0761dd21b561778",
+  "fecha": "2026-12-25T08:07:31.871Z",
+  "publicada": [
+   "capturas/policia/dos-niveles.jpg"
+  ]
+ },
+ "2026-12-25-0907-dos-niveles-de-policia-y-vehiculos-con-la-mani/policia-turno-agentes.jpg": {
+  "sha": "5e4dda814e7c2a3f381c34e274167c2646643fd1",
+  "fecha": "2026-12-25T08:07:31.875Z",
+  "publicada": [
+   "capturas/policia/turno-agentes.jpg"
+  ]
  }
 }

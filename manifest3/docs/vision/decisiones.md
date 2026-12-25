@@ -44,6 +44,8 @@ Lo más reciente va arriba, agrupado por día. Cada fila dice qué se decidió y
 | Hay buenos informes de heridos, de policías y de manifestantes. Al mando de la policía se puede mentir sobre cuántos heridos propios hay | [Informe de heridos](../policia/heridos.md) |
 | Al mando de la policía se pueden usar gases lacrimógenos, la pistola de pelotas de goma, porras y escudos, y disparar a la gente. El camión de agua queda fuera y el espray pimienta, por ahora, también | [Armas y equipo](../policia/armas.md) |
 | Un policía rodeado por la multitud puede perder el casco, el escudo y la porra | [Armas y equipo](../policia/armas.md#cuando-rodean-a-un-agente) |
+| Hay dos niveles de policía: agentes normales con coches normales, y antidisturbios como los Mossos, con «armaduras de Terminator» | [Vehículos](../policia/vehiculos.md#los-dos-niveles-de-agente) |
+| Delante de la mani suele avanzar un coche de policía, o varios, y detrás pueden venir coches y vehículos | [Vehículos](../policia/vehiculos.md#delante-y-detrás-de-la-mani) |
 
 ## 24 de diciembre de 2026
 
