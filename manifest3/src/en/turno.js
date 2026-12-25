@@ -76,5 +76,11 @@ export const EN={
   'La reserva entra por los lados y empuja hacia esas calles.':'The reserve comes in from the sides and pushes towards those streets.',
   'La calle, de la cola a la plaza':'The street, from the tail to the square',
   'Plaza':'Square',
-  '{n} personas en la calle':'{n} people in the street'
+  '{n} personas en la calle':'{n} people in the street',
+  'Lleva: {cosas}':'Carrying: {cosas}',
+  'No le queda equipo':'No gear left',
+  'Toca dónde cae el bote. Quedan {n}.':'Tap where the canister lands. {n} left.',
+  'Toca a dónde disparas. Quedan {n}.':'Tap where to shoot. {n} left.',
+  'Bajar el arma':'Lower the weapon',
+  'Espera a que acabe el aviso':'Wait for the warning to finish',
 };
