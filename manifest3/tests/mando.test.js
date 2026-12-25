@@ -2,6 +2,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {newGame,step,save,load} from '../src/sim.js';
 import {ordenar} from '../src/ordenes.js';
+import {estimar,noPuedeIr,cerrada} from '../src/traslados.js';
+import {trayecto} from '../src/viajes.js';
 import {LEVELS} from '../src/levels.js';
 import {AGENTES,EQUIPOS,LIDERES} from '../src/agentes.js';
 import {LUGARES,DOTACION,recursos,saneaPlan,planPara,gasto,libre,gentes,llevaDe,enviar} from '../src/fuerza.js';
@@ -14,11 +16,11 @@ const espera=s=>corre(s,200,s=>s.mando.orden.k==='disolver');
 
 test('hay cinco equipos de seis agentes con su nombre y ninguno se repite',()=>{
   assert.equal(EQUIPOS.length,5);assert.ok(EQUIPOS.every(e=>e.gente.length===6));
-  const l=Object.values(AGENTES);assert.equal(l.length,500);assert.equal(new Set(l.map(a=>a.name)).size,500);assert.ok(l.every(a=>a.frase&&a.temple&&a.age));
+  const l=Object.values(AGENTES);assert.equal(l.length,1300);assert.equal(new Set(l.map(a=>a.name)).size,1300);assert.ok(l.every(a=>a.frase&&a.temple&&a.age));
   assert.equal(Object.keys(LIDERES).length,24);Object.keys(LIDERES).forEach((id,i)=>assert.ok(AGENTES['m'+i*6].name.endsWith(LIDERES[id]),AGENTES['m'+i*6].name+' y '+LIDERES[id]));
 });
-test('la fuerza depende del tamaño de la mani: treinta agentes con cien personas y quinientos con diez mil',()=>{
-  const a=recursos(100),b=recursos(10000);assert.equal(a.agentes,30);assert.equal(b.agentes,500);assert.equal(recursos(90000).agentes,500);assert.ok(!a.dotacion.pelotas&&!a.dotacion.gas&&b.dotacion.pelotas&&b.dotacion.gas);
+test('la fuerza depende del tamaño de la mani: treinta agentes con cien personas y, con diez mil, 1.300 en Cataluña y 1.000 en Madrid',()=>{
+  const a=recursos(100),b=recursos(10000);assert.equal(a.agentes,30);assert.equal(b.agentes,1300);assert.equal(recursos(10000,1000).agentes,1000);assert.equal(recursos(90000).agentes,1300);assert.ok(!a.dotacion.pelotas&&!a.dotacion.gas&&b.dotacion.pelotas&&b.dotacion.gas);
   let n=0;for(const g of [10,50,100,300,900,2500,6000,10000]){const r=recursos(g);assert.ok(r.agentes>=n);n=r.agentes;assert.equal(r.unidad.normal+r.unidad.antidisturbios,r.agentes);const l=libre(planPara(g),g);assert.equal(l.agentes,0,'con '+g);assert.ok(Object.values({...l.dotacion,...l.vehiculos}).every(v=>v>=0));}
 });
 test('un despliegue roto se arregla y nunca pasa de lo que hay',()=>{
@@ -69,4 +71,37 @@ test('un turno guardado sigue igual',()=>{
 });
 test('en las demás misiones no hay nadie al mando',()=>{
   const s=newGame('cordon',null,2);assert.equal(s.mando,null);assert.ok(!ordenar(s,'mandar','ruiz','cargar'));assert.ok(!ordenar(s,'disolver',[0]));
+});
+
+const grupo=(s,l)=>s.mando.equipos.find(e=>e.lugar===l);
+test('un grupo que cambia de lado rodea la mani por las calles, tarda y llega con sus vehículos',()=>{
+  const s=turno(),e=grupo(s,'delante'),p=estimar(s,e,'detras');assert.ok(p.rodea&&p.metros>300&&p.segundos>8&&p.linea.length>3);
+  assert.ok(ordenar(s,'trasladar',e.id,'detras'));assert.equal(e.lugar,'viaje');assert.ok(!ordenar(s,'mandar',e.id,'linea'));assert.ok(!ordenar(s,'trasladar',e.id,'reserva'));
+  corre(s,6);assert.ok(s.cops.filter(c=>c.equipo===e.id).every(c=>c.x<-900));corre(s,120,()=>!e.viaje);assert.equal(e.lugar,'detras');corre(s,2);
+  assert.ok(s.cops.filter(c=>c.equipo===e.id).every(c=>c.x<cola(s)+1));assert.ok(s.vans.filter(v=>v.grupo===e.id).every(v=>!v.viaje&&v.lugar==='detras'&&v.x<cola(s)));
+});
+test('sin vehículos se tarda más y un viaje puede complicarse',()=>{
+  const s=turno(),e=grupo(s,'delante'),con=estimar(s,e,'detras');e.vehiculos={};const sin=estimar(s,e,'detras');assert.ok(sin.andando&&sin.segundos>con.segundos);
+  let tarde=0;for(let k=1;k<14;k++){const s=turno(k),e=grupo(s,'delante');ordenar(s,'trasladar',e.id,'detras');let q=e.viaje;corre(s,120,()=>!e.viaje,()=>{q=e.viaje||q;});assert.ok(!e.viaje);if(q.tarde>0&&q.motivo)tarde++;}assert.ok(tarde>1&&tarde<13,tarde+' de 13');
+});
+test('una calle prohibida sin cerrar deja pasar gente y con cordón no',()=>{
+  const cerrar=l=>({grupos:PLAN.grupos.map(g=>({...g,lugar:g.id==='luna'?l:g.lugar}))}),plan0=newGame('turno',null,5).mando,i=plan0.prohibidas[0],abierta=turno(5,cerrar('detras')),con=turno(5,cerrar('cruce:'+i));
+  corre(abierta,70);corre(con,70);assert.ok(cerrada(con,i));assert.equal(con.mando.colados[i],0);assert.ok(abierta.mando.colados[i]>0);assert.ok(abierta.mando.aviso.some(a=>a.kind==='orden'&&a.text.includes(abierta.mando.salidas[i].name)));
+});
+test('siempre queda una calle por la que salir',()=>{
+  const m=newGame('turno',null,3).mando,q=saneaPlan({grupos:['ruiz','soto','vidal'].map((id,i)=>({id,unidad:'normal',n:4,lugar:'cruce:'+i}))},100,m.salidas.length);assert.equal(q.grupos.filter(g=>g.lugar.startsWith('cruce:')).length,m.salidas.length-1);
+  const s=turno(3,{grupos:[...q.grupos.slice(0,2),{id:'luna',unidad:'normal',n:6,lugar:'reserva'}]});assert.ok(noPuedeIr(s,equipo(s,'luna'),'cruce:2'));assert.ok(!ordenar(s,'trasladar','luna','cruce:2'));
+  corre(s,3);assert.ok(!ordenar(s,'disolver',[0]));assert.ok(ordenar(s,'disolver',[2]));
+});
+test('con diez mil personas se mandan escuadrones y la calle se vacía del todo',()=>{
+  const s=newGame('diezmil',null,3);assert.ok(ordenar(s,'desplegar',s.mando.plan));assert.equal(s.cops.length,1300);assert.ok(s.mando.equipos.every(e=>e.n>=50));assert.equal(newGame('diezmilmadrid',null,3).mando.plan.grupos.reduce((n,g)=>n+g.n,0),1000);assert.ok(s.mando.prohibidas.every(i=>s.mando.salidas[i]));
+  corre(s,30);const t=performance.now();for(let i=0;i<120;i++)step(s,{x:0,y:0,run:false});assert.ok((performance.now()-t)/120<20);
+  corre(s,300,s=>s.mando.orden.k==='disolver');assert.ok(ordenar(s,'disolver',s.mando.salidas.map((_,i)=>i)));corre(s,300);assert.equal(s.ended?.kind,'dispersada');assert.ok(s.mando.calle>9000);assert.ok(load(save({...s,ended:null})));
+});
+test('en una mani grande no hay grupos de menos de cincuenta y en una pequeña sí',()=>{
+  for(const g of [1000,1500,3000,10000])assert.ok(planPara(g).grupos.every(q=>q.n>=50),'con '+g);assert.ok(planPara(100).grupos.every(q=>q.n<50));
+  const q=saneaPlan({grupos:[{id:'ruiz',unidad:'normal',n:20},{id:'soto',unidad:'normal',n:70}]},10000);assert.deepEqual(q.grupos.map(g=>g.n),[70]);
+});
+test('el camino por el mapa evita la calle que ocupa la mani',()=>{
+  const s=turno(),largo=trayecto(s,-20,LEVELS.turno.cordon),corto=trayecto(s,LEVELS.turno.cordon,LEVELS.turno.cordon+10);assert.ok(largo.metros>corto.metros*3);assert.ok(largo.calles.length>4&&largo.calles.some(c=>c.name));
 });

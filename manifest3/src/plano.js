@@ -1,7 +1,7 @@
 import {abrir,recorrer,lineaDe,cruceCerca,puntoEn} from './callejero.js';
 import {CIUDADES,listaCiudades,CREDITO,CREDITO_URL} from './ciudades.js';
 import {enSanTelmo} from './nombres.js';
-import {tramosDe,sanearMapa,sugerirDesvios,sueltos,TOPES} from './trazado.js';
+import {enRuta,tramosDe,sanearMapa,sugerirDesvios,sueltos,TOPES} from './trazado.js';
 import {hayDescriptor,pedirSitio} from './sitio.js';
 import {tr} from './idioma.js';
 const esc=t=>String(t).replace(/[<>&"]/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;'}[c]));
@@ -54,9 +54,9 @@ export const bandera=(x,y,k,{rotulo='',izquierda=false}={})=>{
   return '<g class="llegada"><circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="'+(6*k).toFixed(1)+'" fill="#e3b75c" stroke="#25201f" stroke-width="'+(2.4*k).toFixed(1)+'"/><rect x="'+(x-(l<0?26:2)*k).toFixed(1)+'" y="'+(y-36*k).toFixed(1)+'" width="'+(28*k).toFixed(1)+'" height="'+(22*k).toFixed(1)+'" fill="#25201f"/><path d="M'+x.toFixed(1)+' '+(y-35*k).toFixed(1)+'V'+y.toFixed(1)+'" stroke="#25201f" stroke-width="'+(3.4*k).toFixed(1)+'" stroke-linecap="round"/>'+q+
     (rotulo?'<rect x="'+rx.toFixed(1)+'" y="'+(y-36*k).toFixed(1)+'" width="'+w.toFixed(1)+'" height="'+(22*k).toFixed(1)+'" fill="#e3b75c" stroke="#25201f" stroke-width="'+(1.6*k).toFixed(1)+'"/><text x="'+(rx+w/2).toFixed(1)+'" y="'+(y-20.4*k).toFixed(1)+'" font-size="'+(13*k).toFixed(1)+'" style="text-anchor:middle;font-weight:800" fill="#25201f">'+rotulo+'</text>':'')+'</g>';
 };
-export function planoSvg(ruta,{ciudad,eleccion=[],x=0,premios={},W=320,H=180,letras=true,fin=null,fija=null}={}){
+export function planoSvg(ruta,{ciudad,eleccion=[],x=0,premios={},W=320,H=180,letras=true,fin=null,fija=null,encima=null}={}){
   if(!CIUDADES[ciudad]||!ruta?.every(g=>g.opts.some(o=>o.via)))return '';const inventada=ruta.some(g=>g.opts.some(o=>o.via?.inventada)),lineas=ruta.flatMap(g=>g.opts.flatMap(o=>o.via?.linea||[]));
-  const en=v=>{const g=ruta.find(g=>v<=g.to)||ruta[ruta.length-1],i=ruta.indexOf(g),o=g.opts.find(q=>q.id===eleccion[i]&&q.via)||g.opts.find(q=>q.ok&&q.via)||g.opts.find(q=>q.via);return puntoEn(o.via.linea,lim((v-g.x)/(g.to-g.x),0,1)*o.via.real);},pie=fin&&!fija&&en((fin.x+fin.to)/2);
+  const en=v=>enRuta(ruta,eleccion,v),pie=fin&&!fija&&en((fin.x+fin.to)/2);
   if(pie)lineas.push([pie[0],pie[1]-marco(lineas,W,H,45).k*(letras?48:34)]);
   const {x:x0,y:y0,k}=marco(lineas,W,H,45),u=n=>+(n*k).toFixed(1);
   let base='',roja='',marcas='',cabeza=null;const metas=[];
@@ -76,7 +76,7 @@ export function planoSvg(ruta,{ciudad,eleccion=[],x=0,premios={},W=320,H=180,let
   if(cabeza){const q=u(letras?9:6);marcas+='<path class="cabeza" d="M'+cabeza[0].toFixed(1)+' '+(cabeza[1]-q).toFixed(1)+'l'+q+' '+q+' '+-q+' '+q+' '+-q+' '+-q+'Z" fill="#b7392f" stroke="#efe2bd" stroke-width="'+u(2)+'"/>';}
   const x1=x0+W*k,y1=y0+H*k,firma=cada([[x1-u(100),y1-u(9)],[x1,y1-u(9)]],u(8)).map(q=>[...q,u(7)]),clave=[ciudad,inventada,W,H,x0,y0,k].join('|');
   if(letras&&clave!==puestos.clave)puestos={clave,svg:rotulosSvg(ciudad,k,{rutas:ruta.flatMap(g=>g.opts.flatMap(o=>o.via?[o.via.linea]:[])),marco:[x0,y0,x1,y1],ocupado:[...metas,...firma],tope:W<460?12:26,inventada})};
-  return '<svg class="ruta plano-real" viewBox="'+[x0,y0,W*k,H*k].map(n=>n.toFixed(1)).join(' ')+'" width="'+W+'" height="'+H+'" style="background:#d2c199" role="img" aria-label="'+tr('Ruta de la mani en {lugar}',{lugar:inventada?'San Telmo':esc(CIUDADES[ciudad].nombre)})+'">'+callejeroSvg(ciudad)+base+roja+(letras?puestos.svg:'')+marcas+final+(letras?'<text class="credito" x="'+(x0+W*k-u(6)).toFixed(1)+'" y="'+(y0+H*k-u(6)).toFixed(1)+'" style="text-anchor:end" font-size="'+u(10)+'" fill="#25201f">'+CREDITO+'</text>':'')+'</svg>';
+  return '<svg class="ruta plano-real" viewBox="'+[x0,y0,W*k,H*k].map(n=>n.toFixed(1)).join(' ')+'" width="'+W+'" height="'+H+'" style="background:#d2c199" role="img" aria-label="'+tr('Ruta de la mani en {lugar}',{lugar:inventada?'San Telmo':esc(CIUDADES[ciudad].nombre)})+'">'+callejeroSvg(ciudad)+base+roja+(letras?puestos.svg:'')+marcas+final+(encima?encima(en,u):'')+(letras?'<text class="credito" x="'+(x0+W*k-u(6)).toFixed(1)+'" y="'+(y0+H*k-u(6)).toFixed(1)+'" style="text-anchor:end" font-size="'+u(10)+'" fill="#25201f">'+CREDITO+'</text>':'')+'</svg>';
 }
 const BOTON='min-height:44px;padding:0 14px;border:2px solid #25201f;background:#efe2bd;color:#25201f;font:700 15px Georgia,serif;cursor:pointer;';
 export function crearPlano(caja,{mapa=null,ciudad='',alCambiar=()=>{}}={}){

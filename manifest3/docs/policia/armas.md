@@ -27,7 +27,7 @@ Estás en: [Documentación de Manifiest](../INDICE.md) › [Policía](INDICE.md)
 
 <!-- navegacion:fin -->
 
-Vale cuando la policía la manda quien juega. Qué lleva cada grupo y cuántas armas hay lo decide [el despliegue](al-mando.md#cuánta-fuerza-hay): las pelotas de goma aparecen con trescientas personas y los gases, con mil. En «El turno de Ferrer» vienen cien y no hay ninguna de las dos.
+Vale cuando la policía la manda quien juega. Qué lleva cada grupo y cuántas armas hay lo decide [el despliegue](escuadrones.md#cuánta-fuerza-hay): las pelotas de goma aparecen con trescientas personas y los gases, con mil. En «El turno de Ferrer» vienen cien y no hay ninguna de las dos.
 
 ## Qué hace cada cosa
 

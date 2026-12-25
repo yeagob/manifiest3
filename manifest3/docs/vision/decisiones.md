@@ -45,6 +45,8 @@ Lo más reciente va arriba, agrupado por día. Cada fila dice qué se decidió y
 | Hay buenos informes de heridos, de policías y de manifestantes. Al mando de la policía se puede mentir sobre cuántos heridos propios hay | [Informe de heridos](../policia/heridos.md) |
 | Al mando de la policía se pueden usar gases lacrimógenos, la pistola de pelotas de goma, porras y escudos, y disparar a la gente. El camión de agua queda fuera y el espray pimienta, por ahora, también | [Armas y equipo](../policia/armas.md) |
 | Un policía rodeado por la multitud puede perder el casco, el escudo y la porra | [Armas y equipo](../policia/armas.md#cuando-rodean-a-un-agente) |
+| Lo que tiene la policía depende del tamaño de la mani. Como máximo, 1.300 agentes en Cataluña y 1.000 en Madrid. Nunca se manejan unidades sueltas: se mandan escuadrones de 50 o más, y unidades pequeñas solo en manis pequeñas | [Repartir y mover a la policía](../policia/escuadrones.md) |
+| Quien manda crea los grupos, decide qué llevan y dónde van, y los mueve en vehículo por el mapa, con tiempo y complicaciones. Lo normal es que la policía cierre las calles prohibidas con cordones | [Repartir y mover a la policía](../policia/escuadrones.md#mover-refuerzos) |
 | Hay dos niveles de policía: agentes normales con coches normales, y antidisturbios como los Mossos, con «armaduras de Terminator» | [Vehículos](../policia/vehiculos.md#los-dos-niveles-de-agente) |
 | Delante de la mani suele avanzar un coche de policía, o varios, y detrás pueden venir coches y vehículos | [Vehículos](../policia/vehiculos.md#delante-y-detrás-de-la-mani) |
 

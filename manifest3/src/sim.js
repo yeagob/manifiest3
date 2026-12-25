@@ -45,6 +45,7 @@ function remember(s,p){
 const recall=(s,p)=>s.mem[p.id]?Object.assign(p,s.mem[p.id]):p;
 function hydrate(s,b){
   const d=defs(s).find(d=>d.id===b.id),l=layout(d,b),ids=roster(s,b),k=b.len/b.full,here=new Set(s.people.map(p=>p.id));
+  if(b.fueron)for(let i=ids.length-1;i>=0&&b.fueron>0;i--)if(!s.out[ids[i]]){s.out[ids[i]]='gone';b.fueron--;}
   ids.forEach((id,i)=>{
     if(s.out[id])return;const [sx,sy]=l.at[i];
     if(here.has(id)){const p=get(s,id);p.sx=sx;p.sy=sy;return;}

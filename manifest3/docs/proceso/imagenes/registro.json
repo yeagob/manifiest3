@@ -9573,5 +9573,103 @@
   "publicada": [
    "capturas/calle/ancha.jpg"
   ]
+ },
+ "2026-12-25-0921-escuadrones-y-refuerzos-por-el-mapa/policia-escuadrones-cordon.jpg": {
+  "sha": "fe67e9a6d4c735b30732d36d0fe2000184c8d011",
+  "fecha": "2026-12-25T08:21:19.255Z",
+  "publicada": [
+   "capturas/policia/escuadrones-cordon.jpg"
+  ]
+ },
+ "2026-12-25-0921-escuadrones-y-refuerzos-por-el-mapa/policia-escuadrones-despliegue.jpg": {
+  "sha": "cbbafb37c5c4c221dd97f02d8f7903cc9b3f59d6",
+  "fecha": "2026-12-25T08:21:19.250Z",
+  "publicada": [
+   "capturas/policia/escuadrones-despliegue.jpg"
+  ]
+ },
+ "2026-12-25-0921-escuadrones-y-refuerzos-por-el-mapa/policia-escuadrones-editor.jpg": {
+  "sha": "8762059b1fa0dffd4d2e9edaab1fa5bed98229c8",
+  "fecha": "2026-12-25T08:21:19.248Z",
+  "publicada": [
+   "capturas/policia/escuadrones-editor.jpg"
+  ]
+ },
+ "2026-12-25-0921-escuadrones-y-refuerzos-por-el-mapa/policia-escuadrones-linea.jpg": {
+  "sha": "bfc4a4e64cdfd66b516ba5f93ec38d7afaee0c57",
+  "fecha": "2026-12-25T08:21:19.253Z",
+  "publicada": [
+   "capturas/policia/escuadrones-linea.jpg"
+  ]
+ },
+ "2026-12-25-0921-escuadrones-y-refuerzos-por-el-mapa/policia-escuadrones-mapa-vertical.jpg": {
+  "sha": "69290a50cc3b18a8adf555ffbe669685d4b511c4",
+  "fecha": "2026-12-25T08:21:19.257Z",
+  "publicada": [
+   "capturas/policia/escuadrones-mapa-vertical.jpg"
+  ]
+ },
+ "2026-12-25-0921-escuadrones-y-refuerzos-por-el-mapa/policia-escuadrones-mapa.jpg": {
+  "sha": "9c2ea73c39986e5b9bc27f7caad50ea658666588",
+  "fecha": "2026-12-25T08:21:19.251Z",
+  "publicada": [
+   "capturas/policia/escuadrones-mapa.jpg"
+  ]
+ },
+ "2026-12-25-0921-escuadrones-y-refuerzos-por-el-mapa/policia-turno-agentes.jpg": {
+  "sha": "82bbd7622608391f21340485dcbcec8f8817875c",
+  "fecha": "2026-12-25T08:21:19.237Z",
+  "publicada": [
+   "capturas/policia/turno-agentes.jpg"
+  ]
+ },
+ "2026-12-25-0921-escuadrones-y-refuerzos-por-el-mapa/policia-turno-despliegue.jpg": {
+  "sha": "46d145c2d10c80acdb0e43d1bc774167799dd4cd",
+  "fecha": "2026-12-25T08:21:19.230Z",
+  "publicada": [
+   "capturas/policia/turno-despliegue.jpg"
+  ]
+ },
+ "2026-12-25-0921-escuadrones-y-refuerzos-por-el-mapa/policia-turno-dispersion.jpg": {
+  "sha": "fba6b5c0d7252995a6b66bf721d6aa0667a3bfba",
+  "fecha": "2026-12-25T08:21:19.239Z",
+  "publicada": [
+   "capturas/policia/turno-dispersion.jpg"
+  ]
+ },
+ "2026-12-25-0921-escuadrones-y-refuerzos-por-el-mapa/policia-turno-horizontal.jpg": {
+  "sha": "d37def61c14361e298055f6772cd53857785bd21",
+  "fecha": "2026-12-25T08:21:19.246Z",
+  "publicada": [
+   "capturas/policia/turno-horizontal.jpg"
+  ]
+ },
+ "2026-12-25-0921-escuadrones-y-refuerzos-por-el-mapa/policia-turno-orden-de-disolver.jpg": {
+  "sha": "bac7d8cf54ee7205e994803a690dc5199b50cdf8",
+  "fecha": "2026-12-25T08:21:19.232Z",
+  "publicada": [
+   "capturas/policia/turno-orden-de-disolver.jpg"
+  ]
+ },
+ "2026-12-25-0921-escuadrones-y-refuerzos-por-el-mapa/policia-turno-salidas.jpg": {
+  "sha": "fd3d07fde309db3faef8be2e2334f7cfea984538",
+  "fecha": "2026-12-25T08:21:19.234Z",
+  "publicada": [
+   "capturas/policia/turno-salidas.jpg"
+  ]
+ },
+ "2026-12-25-0921-escuadrones-y-refuerzos-por-el-mapa/policia-turno-vertical.jpg": {
+  "sha": "6cc9800c0a63436d620643036c55c8b6e4476308",
+  "fecha": "2026-12-25T08:21:19.244Z",
+  "publicada": [
+   "capturas/policia/turno-vertical.jpg"
+  ]
+ },
+ "2026-12-25-0921-escuadrones-y-refuerzos-por-el-mapa/policia-turno-vuelta.jpg": {
+  "sha": "6274287e01cf9f2d322aad3e29c7f4ff0cf36697",
+  "fecha": "2026-12-25T08:21:19.241Z",
+  "publicada": [
+   "capturas/policia/turno-vuelta.jpg"
+  ]
  }
 }
