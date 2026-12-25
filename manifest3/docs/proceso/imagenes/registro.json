@@ -9278,6 +9278,38 @@
    "capturas/historia/imprenta-talleres.jpg"
   ]
  },
+ "2026-12-25-0831-vehiculos-luces-y-particulas-de-policia/particulas-movil.jpg": {
+  "sha": "4fd50415a40c1c801363ce68fb127e7eae610e30",
+  "fecha": "2026-12-25T07:29:24.692Z"
+ },
+ "2026-12-25-0831-vehiculos-luces-y-particulas-de-policia/policia-flota.jpg": {
+  "sha": "7c72b7263dd323a8fc45bcab8f0871a966085929",
+  "fecha": "2026-12-25T07:31:58.852Z",
+  "publicada": [
+   "capturas/policia/flota.jpg"
+  ]
+ },
+ "2026-12-25-0831-vehiculos-luces-y-particulas-de-policia/policia-luces-360.jpg": {
+  "sha": "88fc2a25182b18b2fd6306faf8f27caa431495f8",
+  "fecha": "2026-12-25T07:31:58.859Z",
+  "publicada": [
+   "capturas/policia/luces-360.jpg"
+  ]
+ },
+ "2026-12-25-0831-vehiculos-luces-y-particulas-de-policia/policia-luces.jpg": {
+  "sha": "c1e2c45f1e43c367c9e513612565145fe1128d73",
+  "fecha": "2026-12-25T07:31:58.855Z",
+  "publicada": [
+   "capturas/policia/luces.jpg"
+  ]
+ },
+ "2026-12-25-0831-vehiculos-luces-y-particulas-de-policia/policia-particulas.jpg": {
+  "sha": "9bb466011877579e40435f94604a7ff180d7bae8",
+  "fecha": "2026-12-25T07:31:58.857Z",
+  "publicada": [
+   "capturas/policia/particulas.jpg"
+  ]
+ },
  "2026-12-25-0831-informe-y-parte-de-heridos/policia-heridos-informe.jpg": {
   "sha": "eb276d7c6bcc4d8b29e7eb0d2cfbb63d4f27cd04",
   "fecha": "2026-12-25T07:31:33.668Z",

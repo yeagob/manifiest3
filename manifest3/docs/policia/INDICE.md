@@ -31,5 +31,6 @@ Las acciones con las que responde la mani, que van en [Acciones](../acciones/IND
 | [Registro de golpes y heridas](impactos.md) | Qué se apunta cada vez que alguien recibe un golpe, sea de la mani o de la policía, y para qué sirve cada dato. | hecho |
 | [Infiltrados](infiltrados.md) | Cómo se esconde un agente en un bloque, qué pistas deja, cuándo se le puede señalar y qué cuesta equivocarse. | en-curso |
 | [Táctica policial](tactica.md) | Dónde se coloca la policía, cuándo forma línea, persigue, detiene, corta la mani o carga, y cómo se evita cada cosa. | hecho |
+| [Vehículos de la policía](vehiculos.md) | Qué vehículos trae la policía según el tamaño de la mani, cuándo se encienden sus luces y qué otros coches hay en la calle. | hecho |
 
 <!-- arbol:fin -->

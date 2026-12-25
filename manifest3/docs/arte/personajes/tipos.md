@@ -94,7 +94,7 @@ Son tres: el alcalde de cartón, la tipógrafa y la vecina del cuarto. Quien los
 
 ## Vehículos
 
-El furgón, el coche patrulla y el camioncito del altavoz están en `src/vehiculos.js`. Los policiales tienen cortes limpios; el camioncito, bordes rasgados y una pancarta en el lateral.
+Están en `src/vehiculos.js`. Los policiales tienen cortes limpios; el camioncito del altavoz, la ambulancia, el taxi y el reparto, bordes rasgados. Cuáles hay y cuándo salen está en [Vehículos de la policía](../../policia/vehiculos.md).
 
 ## Relacionado
 

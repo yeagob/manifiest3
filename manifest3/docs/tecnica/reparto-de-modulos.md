@@ -38,7 +38,7 @@ Cada archivo de `src` tiene un solo responsable, y las partes se hablan solo por
 |---|---|---|
 | Simulación y ensamblaje | `sim`, `nucleo`, `ordenes`, `acciones`, `gritos`, `gente`, `cast`, `policia`, `rutas`, `levels`, `misiones`, `etapas`, `locales`, `lona`, `main`, `sound`, `build.mjs`, `Jugar.html`, `tests/`, `qa/` | El estado `s`, `step` y `ordenar` |
 | Inventario, infiltrados y grupos autónomos | `objetos`, `inventario`, `infiltrado`, `trato`, `autonomia` | Catálogo de objetos, `ACC_OBJETOS`, DNI, reglas de quien no quiere hablar y bloques que se manejan solos |
-| Arte de personajes | `vestuario`, `cabezas`, `atlas`, `figura`, `vehiculos`, `prendas`, `enseres`, `laminas`, `vistas`, `documento` y la biblia de arte | Piezas y composición de cada figura |
+| Arte de personajes | `vestuario`, `cabezas`, `atlas`, `figura`, `vehiculos`, `dotacion`, `particulas`, `prendas`, `enseres`, `laminas`, `vistas`, `documento` y la biblia de arte | Piezas y composición de cada figura |
 | Ciudad | `papeles`, `recortes`, `fachadas`, `singulares`, `comercios`, `edificios`, `calle`, `laminas-ciudad` | Edificios, locales, suelo y cielo, y su reparto por la calle |
 | WebGL | `gl`, `marcas`, `escena`, `giro`, `fondos` | La escena dibujada, la vista y la selección con el puntero |
 | Pantalla y móvil | `ui`, `index.html`, `style.css`, `pantalla`, `ficha`, `mapa`, `pancarta`, `control` | La interfaz y la entrada |

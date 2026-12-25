@@ -5,6 +5,7 @@ import {DOTACION} from './fuerza.js';
 import {wound} from './policia.js';
 import {registrar} from './relato.js';
 import {impacto,LEVE,HERIDA,GRAVE} from './impactos.js';
+import {efecto} from './particulas.js';
 import {avisa,enPie,deEquipo,equipo,cortoDe} from './equipos.js';
 export const MUNICION={pelotas:12,gas:4};
 export const ALCANZA={pelotas:18,gas:26};
@@ -36,7 +37,7 @@ function sale(s,c){
   const {k,x,y}=c.tiro,m=s.mando;c.tiro=null;if(!queda(c,k))return;c.municion[k]--;c.recarga=RECARGA[k];
   const d=Math.hypot(x-c.x,y-c.y),a=rnd(s)*Math.PI*2,r=Math.sqrt(rnd(s))*(.3+d*ERROR[k]);
   s.disparos.push({k:k==='gas'?'bote':'pelota',x:c.x,y:c.y,x0:c.x,y0:c.y,tx:x+Math.cos(a)*r,ty:clamp(y+Math.sin(a)*r,.4,5.8),t:0,dur:Math.max(.12,d/VELOCIDAD[k]),by:c.id});
-  (m.tiros??={pelotas:0,gas:0})[k]++;m.ira=clamp(m.ira+IRA[k],0,100);registrar(s,'policia',c.x,'disparo');suena(s,k==='gas'?'lanzagases':'pelotazo',c.x);
+  (m.tiros??={pelotas:0,gas:0})[k]++;m.ira=clamp(m.ira+IRA[k],0,100);registrar(s,'policia',c.x,'disparo');suena(s,k==='gas'?'lanzagases':'pelotazo',c.x);efecto(s,'fogonazo',c.x,c.y,{dir:x>c.x?1:-1,h:1.25});
   if(s.tension<45||s.blocks.some(b=>b.on&&b.st==='sienta'&&x<b.x+2&&x>b.x-b.len-2))for(const q of enPie(s,c.equipo))q.animo=clamp(q.animo-(AGENTES[q.id]?.temple==='dudas'?5:2),0,100);
 }
 const DONDE=[['pierna',.4],['torso',.67],['brazo',.87],['cabeza',.96],['ojo',1]];
@@ -94,7 +95,7 @@ export function armasStep(s,dt){
   }
   for(const q of s.disparos){
     q.t=Math.min(1,q.t+dt/q.dur);q.x=q.x0+(q.tx-q.x0)*q.t;q.y=q.y0+(q.ty-q.y0)*q.t;if(q.t<1)continue;
-    if(q.k==='pelota')daPelota(s,q);else {s.gases.push({x:q.tx,y:q.ty,r:.8,t:0,dur:DURA,fuerza:.3,by:q.by});suena(s,'gases',q.tx);}
+    efecto(s,q.k==='pelota'?'impacto':'chispas',q.tx,q.ty,{h:q.k==='pelota'?1.1:.1});if(q.k==='pelota')daPelota(s,q);else {s.gases.push({x:q.tx,y:q.ty,r:.8,t:0,dur:DURA,fuerza:.3,by:q.by});suena(s,'gases',q.tx);}
   }
   if(s.disparos.length)s.disparos=s.disparos.filter(q=>q.t<1);
   for(const g of s.gases){g.t+=dt;g.r=Math.min(NUBE,.8+g.t*1.5);g.fuerza=g.t<1?.3+g.t*.7:clamp(1-(g.t-6)/(g.dur-6),0,1);if(s.tick%6===0)gasear(s,g,dt*6);}
