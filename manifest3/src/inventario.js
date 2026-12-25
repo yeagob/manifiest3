@@ -35,7 +35,7 @@ export function soltar(s,k,p=lead(s)){
 }
 export function recogible(s,p=lead(s)){
   if(!p||!able(p))return null;
-  const c=(s.suelo||[]).filter(o=>gap(o,p)<1.4&&!noCabe(s,o.k,p)).sort((a,b)=>gap(a,p)-gap(b,p))[0];
+  const c=(s.suelo||[]).filter(o=>OBJETOS[o.k]&&gap(o,p)<1.4&&!noCabe(s,o.k,p)).sort((a,b)=>gap(a,p)-gap(b,p))[0];
   if(c)return {k:'pick',p:c,objeto:c.k,label:tr('Coger: {nombre}',{nombre:nombre(c.k)})};
   if(p.id!==s.ctrl&&!has(p,'tapado')&&p.activism<70||noCabe(s,'piedra',p))return null;
   const o=s.objects.find(o=>o.k==='escombros'&&!o.bar&&Math.hypot(o.x-p.x,(o.y-p.y)*.8)<1.7);

@@ -26,6 +26,7 @@ Las acciones con las que responde la mani, que van en [Acciones](../acciones/IND
 |---|---|---|
 | [Al mando de la policía](al-mando.md) | Cómo se juega «El turno de Ferrer»: dónde se pone a los agentes, qué se les ordena, cómo les afecta y cómo puede acabar. | hecho |
 | [Análisis policial](analisis.md) | Cómo analiza la policía la calle, qué órdenes puede dar, cuándo da cada una y por qué ninguna encierra a la mani. | hecho |
+| [Armas y equipo de la policía](armas.md) | Qué hace cada arma y cada protección, cómo se dispara en el modo policía y cuándo un agente rodeado pierde lo que lleva. | hecho |
 | [Informe de heridos](heridos.md) | Cómo se cuentan los heridos de la mani y de la policía, cómo se firma el parte y qué pasa si se miente. | hecho |
 | [Registro de golpes y heridas](impactos.md) | Qué se apunta cada vez que alguien recibe un golpe, sea de la mani o de la policía, y para qué sirve cada dato. | hecho |
 | [Infiltrados](infiltrados.md) | Cómo se esconde un agente en un bloque, qué pistas deja, cuándo se le puede señalar y qué cuesta equivocarse. | en-curso |

@@ -72,6 +72,12 @@ export const EN={
   'La calle, de la cola a la plaza':'The street, from the tail to the square',
   'Plaza':'Square',
   '{n} personas en la calle':'{n} people in the street',
+  'Lleva: {cosas}':'Carrying: {cosas}',
+  'No le queda equipo':'No gear left',
+  'Toca dónde cae el bote. Quedan {n}.':'Tap where the canister lands. {n} left.',
+  'Toca a dónde disparas. Quedan {n}.':'Tap where to shoot. {n} left.',
+  'Bajar el arma':'Lower the weapon',
+  'Espera a que acabe el aviso':'Wait for the warning to finish',
   'Eres la capitana Ferrer. Bajan {n} personas hacia la plaza de la Vila y tienes {a} agentes en {g} equipos.':'You are Captain Ferrer. {n} people are coming down to Town Hall Square and you have {a} officers in {g} teams.',
   'Luces':'Lights',
   'Sin vehículos':'No vehicles'

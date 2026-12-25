@@ -7,7 +7,8 @@ import {boton,esc} from './ficha.js';
 import {retrato} from './figura.js';
 import {planoSvg} from './plano.js';
 import {RUTAS} from './rutas.js';
-import {LUGARES,UNIDADES,VEHICULOS,saneaPlan} from './fuerza.js';
+import {ALCANZA,municion,noDispara,punteria,lleva,cosas} from './armas.js';
+import {LUGARES,DOTACION,UNIDADES,VEHICULOS,saneaPlan} from './fuerza.js';
 import {NOMBRE_LUGAR,PLAZO,AVISAN,PUEDE,medidas,equipo,deEquipo,nombreDe,cortoDe,enumera,opcionesCharla,puedeHablar,parte} from './mando.js';
 const ORDENES=tr([['acompanar','Acompañar'],['linea','Formar línea'],['retirar','Retirarse'],['relevar','Pedir relevo'],['cargar','Cargar']]);
 const HACE=tr({acompanar:'Acompaña',linea:'En línea',retirar:'Se aparta',cargar:'Carga'});
@@ -37,13 +38,13 @@ export function parteHtml(s){
 function agentesHtml(s,id){
   const e=equipo(s,id);
   return '<h2>'+nombreDe(id)+'</h2><p>'+NOMBRE_LUGAR[e.lugar]+'. '+HACE[e.orden]+'.</p><div class="tu-gente">'+deEquipo(s,id).map(c=>{const A=AGENTES[c.id],T=TEMPLES[A.temple],como=c.baja==='deja'?tr('Ha dejado el escudo'):c.herido||c.baja?tr('En el hospital'):c.huye>0?tr('Se ha apartado, con miedo'):c.pega?tr('Ha pegado sin orden'):c.insultos>18?tr('Lleva un rato oyendo insultos'):tr('En su puesto');
-    return '<div class="'+(c.herido||c.baja?'fuera':'')+'"><img src="'+cara(c.id)+'" alt=""><div><b>'+esc(A.name)+', '+A.age+'</b><small>'+como+'</small><p>'+esc(A.frase)+'</p><small><b>'+T.name+'.</b> '+T.ayuda+'</small>'+(c.herido||c.baja?'':barras(c))+'</div></div>';}).join('')+'</div><div class="choices pie">'+boton('close',tr('Volver a la calle'))+'</div>';
+    return '<div class="'+(c.herido||c.baja?'fuera':'')+'"><img src="'+cara(c.id)+'" alt=""><div><b>'+esc(A.name)+', '+A.age+'</b><small>'+como+'</small><small>'+(c.lleva?.length?tr('Lleva: {cosas}',{cosas:enumera(cosas(c.lleva))}):tr('No le queda equipo'))+'</small><p>'+esc(A.frase)+'</p><small><b>'+T.name+'.</b> '+T.ayuda+'</small>'+(c.herido||c.baja?'':barras(c))+'</div></div>';}).join('')+'</div><div class="choices pie">'+boton('close',tr('Volver a la calle'))+'</div>';
 }
 export function crearTurno({scene,estado,hacer,v,P,sonar=()=>{},empezar}){
   const e=document.createElement('section');e.id='turno';e.hidden=true;e.setAttribute('aria-label',tr('Al mando de la policía'));
   e.innerHTML='<div id="tu-rotulos"></div><div id="tu-orden" class="papel"></div><div id="tu-aviso" role="status"></div><div id="tu-mapa" class="papel"></div><div id="tu-sistema"><button data-a="turno:pausa" id="tu-pausa"></button><button data-a="turno:veloz" id="tu-veloz"></button><button data-a="turno:luces" id="tu-luces">'+tr('Luces')+'</button><button data-a="pausa">'+tr('Menú')+'</button></div><div id="tu-panel" class="papel" hidden></div><div id="tu-ordenes"></div><div id="tu-equipos"></div>';
   document.body.insertBefore(e,document.getElementById('veil'));
-  const $=q=>e.querySelector(q),ultimo={};let vivo=false,sel='',panel='',plan=null,elegido='',salidas=new Set(),pulso=0,quieta=false,rapido=1,visto=0,dedo=null,aviso=null,tocando=false;
+  const $=q=>e.querySelector(q),ultimo={};let vivo=false,sel='',arma='',punto=null,panel='',plan=null,elegido='',salidas=new Set(),pulso=0,quieta=false,rapido=1,visto=0,dedo=null,aviso=null,tocando=false;
   const poner=(q,h)=>{if(tocando&&['#tu-ordenes','#tu-equipos','#tu-panel','#tu-rotulos'].includes(q))return;if(ultimo[q]!==h){ultimo[q]=h;$(q).innerHTML=h;}};
   e.addEventListener('pointerdown',()=>{tocando=true;},true);for(const k of ['pointerup','pointercancel'])addEventListener(k,()=>setTimeout(()=>{tocando=false;},40),true);
   const activo=()=>vivo&&!P.modal&&!quieta;
@@ -57,8 +58,9 @@ export function crearTurno({scene,estado,hacer,v,P,sonar=()=>{},empezar}){
     poner('#tu-pausa',quieta?tr('Seguir'):tr('Parar'));poner('#tu-veloz','×'+rapido);$('#tu-pausa').classList.toggle('on',quieta);{const hay=sirenas(s),l=$('#tu-luces');l.classList.toggle('on',hay);l.setAttribute('aria-pressed',hay);}
     poner('#tu-equipos',m.equipos.map(q=>{const w=medidas(s,q.id),bajas=q.n-w.n;return '<button data-a="turno:equipo:'+q.id+'" class="papel '+(sel===q.id?'on':'')+(w.n&&(w.miedo>60||w.rabia>60||w.cansancio>80)?' alerta':'')+'" aria-pressed="'+(sel===q.id)+'"><span class="tu-nombre"><b>'+cortoDe(q.id)+'</b><small>'+(q.sitio?tr('Empuja'):NOMBRE_LUGAR[q.lugar])+(q.lugar==='reserva'?'':' · '+HACE[q.orden])+'</small></span>'+(bajas?'<i class="tu-bajas" aria-label="'+tr('{n} menos',{n:bajas})+'">−'+bajas+'</i>':'')+barras(w)+'</button>';}).join(''));
     const q=sel&&equipo(s,sel);if(!q)sel='';
+    if(arma&&(!q||noDispara(s,q,arma)||m.disuelve?.fase==='aviso'))bajar();
     const no=puedeHablar(s);
-    poner('#tu-ordenes',(q?ORDENES.map(([k,t])=>{const mal=PUEDE[k](s,q),ya=q.orden===k&&q.lugar!=='reserva';return '<button data-a="turno:orden:'+k+'" class="'+(ya?'on ':'')+(k==='cargar'?'fuerte':'')+'"'+(mal||ya||m.disuelve&&q.sitio?' disabled':'')+' title="'+esc(mal)+'">'+t+'</button>';}).join('')+'<button data-a="turno:agentes" class="alt">'+tr('Ver agentes')+'</button>':'<p>'+(quieta?tr('En pausa. Puedes dar órdenes.'):tr('Elige un equipo para darle una orden'))+'</p>')+
+    poner('#tu-ordenes',arma?'<p>'+(arma==='gas'?tr('Toca dónde cae el bote. Quedan {n}.',{n:municion(s,sel,arma)}):tr('Toca a dónde disparas. Quedan {n}.',{n:municion(s,sel,arma)}))+'</p><button data-a="turno:arma:'+arma+'" class="on">'+tr('Bajar el arma')+'</button>':(q?ORDENES.map(([k,t])=>{const mal=PUEDE[k](s,q),ya=q.orden===k&&q.lugar!=='reserva';return '<button data-a="turno:orden:'+k+'" class="'+(ya?'on ':'')+(k==='cargar'?'fuerte':'')+'"'+(mal||ya||m.disuelve&&q.sitio?' disabled':'')+' title="'+esc(mal)+'">'+t+'</button>';}).join('')+['pelotas','gas'].filter(k=>!panel&&deEquipo(s,sel).some(c=>lleva(c,k))).map(k=>{const mal=noDispara(s,q,k)||(m.disuelve?.fase==='aviso'?tr('Espera a que acabe el aviso'):'');return '<button data-a="turno:arma:'+k+'" class="fuerte"'+(mal?' disabled':'')+' title="'+esc(mal)+'">'+DOTACION[k].name+' · '+municion(s,sel,k)+'</button>';}).join('')+'<button data-a="turno:agentes" class="alt">'+tr('Ver agentes')+'</button>':'<p>'+(quieta?tr('En pausa. Puedes dar órdenes.'):tr('Elige un equipo para darle una orden'))+'</p>')+
       '<button data-a="turno:panel:hablar" class="tu-voz'+(panel==='hablar'?' on':'')+'"'+(no||s.open||m.vuelven?' disabled':'')+' title="'+esc(no)+'">'+tr('Hablar con Eli')+'</button>'+(s.open||m.vuelven?'':'<button data-a="turno:panel:disolver" class="tu-voz'+(panel==='disolver'?' on':'')+'"'+(m.disuelve?' disabled':'')+'>'+tr('Disolver')+'</button>'));
     if(panel==='hablar'&&(no||s.open)||panel==='disolver'&&m.disuelve)panel='';$('#tu-panel').hidden=!panel;
     if(panel==='hablar')poner('#tu-panel','<h3>'+tr('Eli lleva la cabeza de la mani')+'</h3><div class="choices">'+opcionesCharla(s).map(q=>boton('turno:dile:'+q.id,q.texto,q.nota)).join('')+'</div>');
@@ -85,6 +87,8 @@ export function crearTurno({scene,estado,hacer,v,P,sonar=()=>{},empezar}){
   }
   const abrePlan=()=>{P.abrir(despliegueHtml(estado(),plan,elegido),'despliegue','wide');};
   const refresca=()=>{const y=document.querySelector('#modal').scrollTop;abrePlan();document.querySelector('#modal').scrollTop=y;};
+  function bajar(){arma='';punto=null;v.tiro=null;}
+  function apunta(X,Y){const w=scene.mundo(X,Y);punto=[w.x,w.y];}
   function mirar(id){const s=estado(),q=equipo(s,id);if(q)v.mira=q.sitio?q.sitio.x:q.x+(q.lugar==='detras'?5:-5);}
   function menu(a){
     const s=estado(),[k,q]=a.split(':');
@@ -92,7 +96,8 @@ export function crearTurno({scene,estado,hacer,v,P,sonar=()=>{},empezar}){
       case 'ficha':elegido=elegido===q?'':q;refresca();break;
       case 'zona':if(elegido){plan={grupos:plan.grupos.map(g=>g.id===elegido?{...g,lugar:q}:g)};elegido='';sonar('paper');}refresca();break;
       case 'empieza':hacer('desplegar',plan);P.cerrar();sel='';v.mira=block(s,'cabeza').x-4;sonar('shield');break;
-      case 'equipo':panel='';if(sel===q)mirar(q);else {sel=q;mirar(q);}break;
+      case 'arma':if(arma===q)bajar();else if(sel&&!noDispara(s,equipo(s,sel),q)){arma=q;panel='';punto=null;mirar(sel);}break;
+      case 'equipo':panel='';bajar();if(sel===q)mirar(q);else {sel=q;mirar(q);}break;
       case 'orden':if(sel&&hacer('mandar',sel,q)){sonar('talk');if(q==='relevar')sel='';}break;
       case 'agentes':if(sel)P.abrir(agentesHtml(s,sel),'x','wide');break;
       case 'panel':panel=panel===q?'':q;if(q==='disolver'&&!salidas.size)s.mando.salidas.forEach((_,i)=>salidas.add(i));break;
@@ -106,10 +111,10 @@ export function crearTurno({scene,estado,hacer,v,P,sonar=()=>{},empezar}){
     pinta();
   }
   const lienzo=document.getElementById('stage');
-  lienzo.addEventListener('pointerdown',q=>{if(!vivo||P.modal||q.button)return;lienzo.setPointerCapture?.(q.pointerId);dedo={id:q.pointerId,x:q.clientX,y:q.clientY,m:v.mira??0,va:false};});
-  lienzo.addEventListener('pointermove',q=>{if(!dedo||q.pointerId!==dedo.id)return;const d=q.clientX-dedo.x;if(Math.abs(d)>7)dedo.va=true;if(dedo.va)mover(dedo.m-d*(v.span||20)/innerWidth);});
+  lienzo.addEventListener('pointerdown',q=>{if(!vivo||P.modal||q.button)return;lienzo.setPointerCapture?.(q.pointerId);if(arma)apunta(q.clientX,q.clientY);dedo={id:q.pointerId,x:q.clientX,y:q.clientY,m:v.mira??0,va:false};});
+  lienzo.addEventListener('pointermove',q=>{if(arma&&vivo&&!P.modal){if(!dedo||q.pointerId===dedo.id)apunta(q.clientX,q.clientY);return;}if(!dedo||q.pointerId!==dedo.id)return;const d=q.clientX-dedo.x;if(Math.abs(d)>7)dedo.va=true;if(dedo.va)mover(dedo.m-d*(v.span||20)/innerWidth);});
   lienzo.addEventListener('pointerup',q=>{
-    if(!dedo||q.pointerId!==dedo.id)return;const va=dedo.va;dedo=null;if(va||!vivo||P.modal)return;const s=estado(),r=scene.tocar(s,q.clientX,q.clientY,true);
+    if(!dedo||q.pointerId!==dedo.id)return;const va=dedo.va;dedo=null;if(arma&&vivo&&!P.modal){apunta(q.clientX,q.clientY);if(!quieta)hacer('disparar',sel,arma,...punto);pinta();return;}if(va||!vivo||P.modal)return;const s=estado(),r=scene.tocar(s,q.clientX,q.clientY,true);
     if(r?.k==='agente'&&r.o.equipo){sel=r.o.equipo;panel='';}else {sel='';panel='';}pinta();
   });
   lienzo.addEventListener('pointercancel',()=>{dedo=null;});
@@ -120,13 +125,13 @@ export function crearTurno({scene,estado,hacer,v,P,sonar=()=>{},empezar}){
   addEventListener('keyup',q=>teclas.delete(q.code));
   addEventListener('keydown',q=>{
     if(!vivo||P.modal||q.target.closest?.('input'))return;const n=/^Digit([1-5])$/.exec(q.code);if(n){const q=estado().mando.equipos[n[1]-1];if(q)menu('equipo:'+q.id);return;}
-    if(q.code==='KeyP'||q.code==='Space'){q.preventDefault();menu('pausa');}else if(q.code==='Escape'){if(panel||sel){panel='';sel='';pinta();}else P.accion('pausa');}else teclas.add(q.code);
+    if(q.code==='KeyP'||q.code==='Space'){q.preventDefault();menu('pausa');}else if(q.code==='Escape'){if(arma){bajar();pinta();}else if(panel||sel){panel='';sel='';pinta();}else P.accion('pausa');}else teclas.add(q.code);
   });
   return {menu,activo,
-    abre(guardado=null){const s=estado();vivo=true;sel=panel=elegido='';salidas=new Set();quieta=false;rapido=1;visto=s.mando.aviso[0]?.n||0;aviso=null;plan=saneaPlan(guardado||s.mando.plan,s.mando.gente);v.yo='nadie';v.limpio=false;v.zoom=innerWidth<innerHeight?.7:.85;v.mira=block(s,'cabeza').x-4;for(const k in ultimo)delete ultimo[k];e.hidden=false;document.body.classList.add('de-turno');scene.ir?.(v.mira);if(s.mando.listo)P.cerrar();else abrePlan();pinta();},
-    cierra(){if(!vivo)return;vivo=false;e.hidden=true;v.yo='';v.equipo='';document.body.classList.remove('de-turno');},
+    abre(guardado=null){const s=estado();vivo=true;sel=panel=elegido='';bajar();salidas=new Set();quieta=false;rapido=1;visto=s.mando.aviso[0]?.n||0;aviso=null;plan=saneaPlan(guardado||s.mando.plan,s.mando.gente);v.yo='nadie';v.limpio=false;v.zoom=innerWidth<innerHeight?.7:.85;v.mira=block(s,'cabeza').x-4;for(const k in ultimo)delete ultimo[k];e.hidden=false;document.body.classList.add('de-turno');scene.ir?.(v.mira);if(s.mando.listo)P.cerrar();else abrePlan();pinta();},
+    cierra(){if(!vivo)return;vivo=false;bajar();e.hidden=true;v.yo='';v.equipo='';document.body.classList.remove('de-turno');},
     fotograma(dt){
-      if(!vivo)return;v.equipo=sel;e.classList.toggle('tapado',!!P.modal);const l=(teclas.has('KeyD')||teclas.has('ArrowRight')?1:0)-(teclas.has('KeyA')||teclas.has('ArrowLeft')?1:0);if(l&&!P.modal)mover((v.mira??0)+l*22*dt);if(P.modal)teclas.clear();
+      if(!vivo)return;v.equipo=sel;{const s=estado(),q=arma&&equipo(s,sel);v.tiro=q&&!P.modal?punteria(s,sel,arma,...(punto||[q.x+(q.lugar==='detras'?1:-1)*ALCANZA[arma]*.5,3.2])):null;}e.classList.toggle('tapado',!!P.modal);const l=(teclas.has('KeyD')||teclas.has('ArrowRight')?1:0)-(teclas.has('KeyA')||teclas.has('ArrowLeft')?1:0);if(l&&!P.modal)mover((v.mira??0)+l*22*dt);if(P.modal)teclas.clear();
       if(aviso&&activo()&&(aviso.q-=dt)<0)aviso=null;pulso+=dt;if(pulso>.12){pulso=0;pinta();}rotulos();
       const alto=innerHeight-Math.min($('#tu-ordenes').getBoundingClientRect().top||innerHeight,$('#tu-equipos').getBoundingClientRect().top||innerHeight);v.abajo=innerWidth<innerHeight?alto-6:Math.min(alto*.55,110);
     },

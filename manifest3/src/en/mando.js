@@ -109,5 +109,13 @@ export const EN={
   'agentes heridos, según la policía':'officers injured, police say',
   'carga':'charge',
   'cargas':'charges',
+  'Ha vuelto sin su equipo. Le falta: {cosas}.':'Came back without all the gear. Missing: {cosas}.',
+  'pelota de goma disparada':'rubber bullet fired',
+  'pelotas de goma disparadas':'rubber bullets fired',
+  'bote de gas':'gas canister',
+  'botes de gas':'gas canisters',
+  'La policía disparó pelotas de goma y lanzó gases.':'Police fired rubber bullets and tear gas.',
+  'La policía disparó pelotas de goma.':'Police fired rubber bullets.',
+  'La policía lanzó gases.':'Police fired tear gas.',
   'Equipo de {a}':'{a}’s team'
 };

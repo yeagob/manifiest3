@@ -4,6 +4,7 @@ import {foto,elegirPortada} from './prensa.js';
 import {compartir} from './redes.js';
 import {grito,gente,volver,interact,answer,call,jump,conversar,dejar,takeControl,cycle,jumpTo,sync,pedirMusica} from './sim.js';
 import {desplegar,mandar,disolver,hablarCon} from './mando.js';
+import {disparar} from './armas.js';
 import {firmar} from './heridas.js';
 import {clamp,LEN,lead} from './nucleo.js';
 export const ORDENES={
@@ -30,6 +31,7 @@ export const ORDENES={
   desplegar:(s,plan)=>!!s.mando&&!s.mando.listo&&desplegar(s,plan),
   mandar:(s,id,k)=>!!s.mando&&mandar(s,id,k),
   luces:(s,si)=>!!s.mando?.listo&&(s.mando.sirenas=!!si,true),
+  disparar:(s,id,k,x,y)=>!!s.mando&&disparar(s,id,k,x,y),
   disolver:(s,l)=>!!s.mando&&disolver(s,l),
   dialogar:(s,k)=>!!s.mando&&hablarCon(s,k),
   firmar:(s,n)=>!!s.mando&&firmar(s,n),
