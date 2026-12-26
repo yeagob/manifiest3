@@ -1,5 +1,5 @@
 #pr-visor{position:fixed;inset:0;z-index:4;touch-action:none;cursor:move;overflow:hidden}
-.pr-mirando #hud,.pr-mirando #pancarta{visibility:hidden}
+.pr-mirando #hud{visibility:hidden}
 .pr-marco{position:absolute;border-radius:22px;box-shadow:0 0 0 14px #25201f,0 0 0 16px #efe2bd66,0 0 0 200vmax rgba(24,17,18,.34)}.pr-prensa .pr-marco{border-radius:0;box-shadow:0 0 0 200vmax rgba(24,17,18,.62);outline:2px solid #efe2bdcc;outline-offset:-2px}#pr-visor:not(.pr-prensa) .pr-marco>i{display:none}
 .pr-marco>i{position:absolute;width:26px;height:26px;border:5px solid var(--gold);left:-5px;top:-5px;border-right:0;border-bottom:0}
 .pr-marco>i:nth-child(2){left:auto;right:-5px;border:5px solid var(--gold);border-left:0;border-bottom:0}

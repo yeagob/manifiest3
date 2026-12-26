@@ -2,7 +2,7 @@
 titulo: Decisiones tras jugar «Cuatro gatos»
 resumen: Lo que Santiago pidió el 22 de diciembre de 2026 tras jugar la primera mani y probar el editor.
 estado: hecho
-actualizado: 2026-12-25
+actualizado: 2026-12-26
 codigo: []
 skills: []
 ---
@@ -58,7 +58,7 @@ Santiago jugó la primera mani y probó el editor. En la mani encontró problema
 | El panel del tutorial destaca más, sobre todo al principio, por ejemplo parpadeando. Le gusta que vibre la opción que toca | [Aprender a jugar](../interfaz/aprender-a-jugar.md) |
 | Todos los paneles se cierran al pinchar fuera, y se vuelve a la calle | [Interfaz](../interfaz/INDICE.md) |
 | El DNI y la ficha son lo mismo para quien juega: desde el DNI se tiene que llegar siempre a la ficha | [Ficha](../interfaz/ficha.md) |
-| Que la pancarta principal aparezca arriba está muy bien y se queda | [Pancarta](../interfaz/pancarta.md) |
+| ~~Que la pancarta principal aparezca arriba está muy bien y se queda~~. Cambiada el [26 de diciembre](decisiones.md#26-de-diciembre-de-2026) | [Pancarta](../interfaz/pancarta.md) |
 
 ## La calle
 

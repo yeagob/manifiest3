@@ -1,4 +1,6 @@
 export const EN={
+  'Fijado abajo: {name}':'Pinned below: {name}',
+  'Ya no está fijado: {name}':'No longer pinned: {name}',
   'Ahora no se puede.':'You can\'t do that right now.',
   'Termina antes lo que estás haciendo.':'Finish what you\'re doing first.',
   'No se ha podido. Prueba otra vez.':'That didn\'t work. Try again.',

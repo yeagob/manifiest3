@@ -1,7 +1,4 @@
-import {block,get,lead,lemaOf} from './nucleo.js';
-import {tr} from './idioma.js';
-const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
-export const enCabeza=s=>{const a=lead(s),b=block(s,'cabeza');return !!a&&!!b&&a.b==='cabeza'&&Math.abs(a.x-(b.x-2))<14;};
+import {block,get,lemaOf} from './nucleo.js';
 export const ALCANCE_PALO=.53;
 const puede=p=>!!p&&p.role!=='gone'&&p.role!=='arrested';
 export function portadores(s){
@@ -14,8 +11,4 @@ export const telaEn=(q,u)=>({x:q.lejos.x+(q.cerca.x-q.lejos.x)*u+ALCANCE_PALO,y:
 export function sobrePancarta(s,w){
   const q=portadores(s);if(!q||w.y<=.5)return false;const alto=q.cerca.y-q.lejos.y,u=alto?Math.max(0,Math.min(1,(w.y-q.lejos.y)/alto)):0;return Math.abs(w.x-telaEn(q,u).x)<.9;
 }
-export const pancartaHtml=texto=>{
-  const l=String(texto).split(' ');let i=0;
-  return '<div class="tela" style="--n:'+Math.max(12,texto.length)+'" role="img" aria-label="'+esc(texto)+'">'+l.map(p=>'<span class="palabra">'+[...p].map(q=>'<b class="l'+(i++*7%5)+'">'+esc(q)+'</b>').join('')+'</span>').join('')+'</div>';
-};
 export const lemaActual=s=>s.lemaTexto||lemaOf(s).text;

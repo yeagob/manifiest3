@@ -82,6 +82,7 @@ import {EN as objetivos} from './en/objetivos.js';
 import {EN as objetos} from './en/objetos.js';
 import {EN as ojos} from './en/ojos.js';
 import {EN as pancarta} from './en/pancarta.js';
+import {EN as palanca} from './en/palanca.js';
 import {EN as pantalla} from './en/pantalla.js';
 import {EN as papeles} from './en/papeles.js';
 import {EN as paper} from './en/paper.js';
@@ -207,7 +208,7 @@ export const EN=Object.assign({},
   objetos,
   ojos,
   pancarta,
-  pantalla,
+  palanca,pantalla,
   papeles,
   paper,
   perfil,

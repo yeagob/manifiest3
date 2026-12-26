@@ -2,7 +2,7 @@
 titulo: Capturas de móvil
 resumen: Capturas del juego en la pantalla de un móvil.
 estado: en-curso
-actualizado: 2026-12-23
+actualizado: 2026-12-26
 codigo: []
 skills: []
 ---
@@ -17,12 +17,10 @@ Estás en: [Documentación de Manifiest](../../INDICE.md) › [Arte](../INDICE.m
 - [Inventario en vertical](#inventario-en-vertical)
 - [Pistas en vertical](#pistas-en-vertical)
 - [DNI en vertical](#dni-en-vertical)
-- [DNI y ficha en vertical](#dni-y-ficha-en-vertical)
 - [Cambio de persona en vertical](#cambio-de-persona-en-vertical)
 - [La mani grande en horizontal](#la-mani-grande-en-horizontal)
 - [La persona elegida](#la-persona-elegida)
 - [Dar arrastrando con el dedo](#dar-arrastrando-con-el-dedo)
-- [Dar arrastrando en horizontal](#dar-arrastrando-en-horizontal)
 - [La calle en vertical](#la-calle-en-vertical)
 - [Iconos de estado en vertical](#iconos-de-estado-en-vertical)
 - [Pedir en vertical](#pedir-en-vertical)
@@ -67,8 +65,6 @@ La charla con la persona infiltrada, con dos pistas reunidas.
 
 El documento de identidad en una pantalla de 390 píxeles de ancho.
 
-## DNI y ficha en vertical
-
 ![El panel de Mónica en un móvil, con los botones fijos abajo](../../capturas/movil/dni-2.jpg)
 
 Se desplaza con el dedo y los botones no se mueven.
@@ -97,8 +93,6 @@ Ocupa el sitio de los botones hasta que se cierra. Con «Ver» abierto se escond
 
 En vertical, los botones de acción se esconden mientras se arrastra.
 
-## Dar arrastrando en horizontal
-
 ![El espray arrastrado hasta Paloma en un móvil en horizontal](../../capturas/movil/dar-arrastrando-horizontal.jpg)
 
 En horizontal, «Viene con» aparecía al empezar a arrastrar. Ahora está siempre.
@@ -107,7 +101,19 @@ En horizontal, «Viene con» aparecía al empezar a arrastrar. Ahora está siemp
 
 ![La mani en un móvil en vertical](../../capturas/movil/vertical-calle.jpg)
 
-Los botones quedan al alcance del pulgar y la calle, en medio.
+La parte de arriba queda libre. La palanca, los huecos y el megáfono están al alcance del pulgar.
+
+![Consuelo entre los maestros, con dos huecos sugeridos y dos usados](../../capturas/movil/huecos.jpg)
+
+Borde discontinuo para lo sugerido y entero para lo que ya se ha usado.
+
+![La palanca llevada a la izquierda](../../capturas/movil/palanca.jpg)
+
+El círculo dorado dice que se está corriendo.
+
+![La cara de Eli espera en el borde derecho](../../capturas/movil/lejos-de-ti.jpg)
+
+Al tocarla, la cámara vuelve con ella.
 
 ## Iconos de estado en vertical
 
@@ -123,27 +129,19 @@ El panel sube desde abajo y se desplaza con el dedo.
 
 ## El mapa en vertical
 
-![Mapa esquemático en un móvil](../../capturas/movil/vertical-mapa.jpg)
-
-Primera versión del mapa. Después, con calles:
-
 ![Mapa de Valencia en un móvil](../../capturas/movil/vertical-mapa-2.jpg)
 
 El plano ocupa el ancho entero y los botones de salto quedan debajo.
 
 ## La cabeza en horizontal
 
-![La pancarta en un móvil en horizontal](../../capturas/movil/horizontal-cabeza.jpg)
+![La cabecera en un móvil en horizontal, con la tarjeta, los huecos y el megáfono en una fila](../../capturas/movil/horizontal-cabeza-2.jpg)
 
-La pancarta se estrecha para dejar sitio a la calle.
-
-![La pancarta y el mapa de calles pequeño](../../capturas/movil/horizontal-cabeza-2.jpg)
-
-La misma pantalla con las calles reales y los iconos de estado.
+Todo lo de abajo cabe en una fila y la calle queda libre.
 
 ## El mapa en horizontal
 
-![Mapa esquemático en horizontal](../../capturas/movil/horizontal-mapa.jpg)
+![El mapa ampliado en un móvil en horizontal](../../capturas/movil/horizontal-mapa.jpg)
 
 Se desplaza con el dedo si no cabe.
 

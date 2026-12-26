@@ -2,7 +2,7 @@
 titulo: Capturas de interfaz
 resumen: Capturas de la pantalla de juego: fichas, preguntas y paneles.
 estado: en-curso
-actualizado: 2026-12-24
+actualizado: 2026-12-26
 codigo: []
 skills: []
 ---
@@ -18,6 +18,7 @@ Estás en: [Documentación de Manifiest](../../INDICE.md) › [Arte](../INDICE.m
 - [Ficha de una persona](#ficha-de-una-persona)
 - [Al frente de la mani](#al-frente-de-la-mani)
 - [En la calle](#en-la-calle)
+- [Los huecos](#los-huecos)
 - [Elegir a alguien](#elegir-a-alguien)
 - [La persona elegida, abajo](#la-persona-elegida-abajo)
 - [Lo que está haciendo](#lo-que-está-haciendo)
@@ -63,15 +64,21 @@ Mónica: oficio, motivo, miedo, historia por descubrir y valores.
 
 ## Al frente de la mani
 
-![La pancarta de cabeza cruza la parte alta de la pantalla](../../capturas/interfaz/cabeza.jpg)
+![Eli en la cabeza, con el lema en pequeño sobre el objetivo](../../capturas/interfaz/cabeza.jpg)
 
-Al llevar a alguien de la cabeza, el lema se lee entero arriba. Debajo quedan el objetivo, el mapa y tres acciones.
+El lema va en la tira roja del objetivo. Abajo, dos sugerencias, dos huecos vacíos y el megáfono.
 
 ## En la calle
 
 ![Manuel en su bloque, con sus acciones abajo](../../capturas/interfaz/calle.jpg)
 
-Lejos de la cabeza no hay pancarta y la calle queda libre.
+La parte de arriba queda libre, salvo las dos esquinas.
+
+## Los huecos
+
+![La barra con sus cuatro huecos llenos y el megáfono](../../capturas/interfaz/huecos.jpg)
+
+Cada número es de su hueco. Lo sugerido lleva el borde discontinuo.
 
 ## Elegir a alguien
 
@@ -121,7 +128,7 @@ El botón dice a quién se pasa a manejar. Solo sale con la gente del grupo.
 
 ## Aviso del cambio
 
-![Aviso «Ahora manejas a Mónica» bajo la pancarta](../../capturas/interfaz/relevo.jpg)
+![Aviso «Ahora manejas a Mónica» arriba, en el centro](../../capturas/interfaz/relevo.jpg)
 
 Confirma a quién se maneja. La tarjeta de abajo lo repite.
 
@@ -147,7 +154,7 @@ La misma escena con el dibujo nuevo.
 
 ![Panel con lo que se puede pedir a los tuyos o a la mani](../../capturas/interfaz/pedir.jpg)
 
-Todas las órdenes a voces están detrás de un solo botón.
+Todas las órdenes a voces están detrás del megáfono, cada una con el icono que tendrá en la barra.
 
 ## Una conversación
 

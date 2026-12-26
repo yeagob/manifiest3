@@ -2,7 +2,7 @@
 titulo: Decisiones
 resumen: Lo que Santiago ha pedido, elegido o descartado, con su fecha. Se lee antes de cambiar diseño.
 estado: hecho
-actualizado: 2026-12-25
+actualizado: 2026-12-26
 codigo: []
 skills: []
 ---
@@ -15,6 +15,7 @@ Estás en: [Documentación de Manifiest](../INDICE.md) › [Visión](INDICE.md)
 **Contenido**
 
 - [Cómo se apunta](#cómo-se-apunta)
+- [26 de diciembre de 2026](#26-de-diciembre-de-2026)
 - [25 de diciembre de 2026](#25-de-diciembre-de-2026)
 - [24 de diciembre de 2026](#24-de-diciembre-de-2026)
 - [23 de diciembre de 2026](#23-de-diciembre-de-2026)
@@ -36,6 +37,16 @@ Registro de lo que Santiago ha decidido. Que algo esté aquí significa que lo q
 ## Cómo se apunta
 
 Lo más reciente va arriba, agrupado por día. Cada fila dice qué se decidió y a qué carpeta afecta. Si una decisión cambia otra anterior, la nueva lo dice y la antigua se tacha. Las propuestas y suposiciones de Claude no van aquí hasta que Santiago las acepta.
+
+## 26 de diciembre de 2026
+
+| Decisión | Afecta a |
+|---|---|
+| La frase grande de arriba desaparece: hay que liberar todo el espacio superior. El título de la mani va en pequeño encima del objetivo. Cambia lo decidido el 22 | [Pancarta](../interfaz/pancarta.md) |
+| Los botones del tiempo y del menú son mucho más pequeños, junto al mapa o al título, y solo con icono, sobre todo en móvil | [Pantalla](../interfaz/pantalla.md) |
+| La acción principal es pedir. Su botón es un megáfono con tres rayitas que avisan de que hay más dentro, y se distingue de los demás por color y forma. En el ordenador conserva el texto y en móvil es solo el megáfono | [Pantalla](../interfaz/pantalla.md#pocos-botones) |
+| Las demás acciones van en una barra con huecos que se ven vacíos y se van llenando al fijar o usar algo. Las teclas son del hueco, no del botón | [Pantalla](../interfaz/pantalla.md#pocos-botones) |
+| En móvil tiene que saberse en todo momento quién eres y dónde estás, elegir a alguien tocándole no puede fallar y hay que poder moverse entre mucha gente | [A quién llevas](../interfaz/a-quien-llevas.md), [Controles](../interfaz/controles.md) |
 
 ## 25 de diciembre de 2026
 
@@ -96,7 +107,7 @@ Lo más reciente va arriba, agrupado por día. Cada fila dice qué se decidió y
 | Hay otros dos momentos en los que se contesta sin que cambie nada, para pensar qué se le diría a alguien. Uno es «¿y si solo vienen diez?» | [Asambleas](../historia/asambleas.md) |
 | El mapa indica con mucha claridad el final de la ruta, donde hay que parar, y cuánto falta | [Mapa](../interfaz/mapa.md) |
 | Se pueden fijar en cualquier momento órdenes como «¡Vamos!» y «¡Parad!» para tenerlas a mano. Es una prueba: se queda si se entiende bien | [Pantalla](../interfaz/pantalla.md) |
-| La barra de abajo tiene cinco botones como mucho. «Pedir» está siempre; los demás son lo fijado y lo último que se ha hecho. Se fija con un botoncito o dejando el dedo apretado | [Pantalla](../interfaz/pantalla.md#pocos-botones) |
+| La barra de abajo tiene cinco botones como mucho. «Pedir» está siempre; los demás son lo fijado y lo último que se ha hecho, y desde el 26 van en huecos. Se fija con un botoncito o dejando el dedo apretado | [Pantalla](../interfaz/pantalla.md#pocos-botones) |
 | «Interactuar» sustituye a «Hablar» y sale solo al pinchar en alguien o en algo, como un contenedor, o en primera persona | [Persona elegida](../interfaz/ficha.md#la-persona-elegida) |
 | Los controles de tiempo se pueden ocultar y tienen pausa y seguir en un botón, ×2 y ×3. En pausa se congela todo, pero se recorre la mani, se pincha en la gente y se ven inventarios | [Pantalla](../interfaz/pantalla.md) |
 
@@ -140,7 +151,7 @@ Están en [Decisiones tras jugar «Cuatro gatos»](decisiones-cuatro-gatos.md).
 | Decisión | Afecta a |
 |---|---|
 | La cabeza lleva una pancarta grande que mira al frente. Al pasar el ratón por encima se puede leer | [Manifestación](../manifestacion/INDICE.md) |
-| Su lema cruza la parte superior de la pantalla cuando se está en la cabeza, y cambia según la mani | [Interfaz](../interfaz/INDICE.md) |
+| ~~Su lema cruza la parte superior de la pantalla cuando se está en la cabeza~~, y cambia según la mani. El sitio cambió el 26 | [Interfaz](../interfaz/INDICE.md) |
 | La foto del periódico es una captura de un momento real de la partida | [Historia](../historia/INDICE.md) |
 | Al sacar una cámara se para el tiempo y se mira alrededor en 360 grados, con la gente mirando a quien hace la foto | [Fotografiar](../acciones/fotografiar.md) |
 | Cualquier persona adulta hace fotos con su móvil, desde su punto de vista | [Fotografiar](../acciones/fotografiar.md) |
