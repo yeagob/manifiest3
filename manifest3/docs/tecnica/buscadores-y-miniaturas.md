@@ -2,7 +2,7 @@
 titulo: Buscadores y miniaturas
 resumen: Qué texto, icono y miniatura enseñan Google y las redes al compartir el juego, en cada idioma, y cómo se rehacen.
 estado: hecho
-actualizado: 2026-12-24
+actualizado: 2026-12-26
 codigo: [servidor/cabecera.mjs, servidor/publicar.mjs, vercel.json, qa/miniatura.mjs, tests/cabecera.test.js]
 skills: [localizacion]
 ---
@@ -23,11 +23,11 @@ Estás en: [Documentación de Manifiest](../INDICE.md) › [Técnica](INDICE.md)
 
 <!-- navegacion:fin -->
 
-Al pegar un enlace al juego, cada red enseña un título, una frase y una miniatura con la pancarta de cabeza, en el idioma de ese enlace. Los mismos datos, más una descripción, los lee Google.
+Al pegar un enlace al juego, cada red enseña un título, una frase y una miniatura con la imagen principal del juego. Los textos salen en el idioma de ese enlace. Los mismos datos, más una descripción, los lee Google.
 
 ## Una dirección por idioma
 
-| Dirección | Idioma del juego | Textos y miniatura |
+| Dirección | Idioma del juego | Textos |
 |---|---|---|
 | [manifiest3.vercel.app](https://manifiest3.vercel.app) | El del navegador | Castellano |
 | [/es](https://manifiest3.vercel.app/es) | Castellano | Castellano |
@@ -39,7 +39,7 @@ Las redes leen la página sin ejecutar el juego y no dicen de forma fiable en qu
 ## Qué lleva cada página
 
 - Título y descripción para buscadores, la dirección propia y las de los demás idiomas.
-- Título, frase, miniatura de 1200 × 630 y su texto alternativo para las redes, en los formatos Open Graph y Twitter.
+- Título, frase, miniatura de 1200 × 630, la misma en todos los idiomas porque solo lleva el nombre del juego, y su texto alternativo para las redes, en los formatos Open Graph y Twitter.
 - Una ficha de videojuego en el formato de [schema.org](https://schema.org/VideoGame).
 - El icono en varios tamaños y el manifiesto con el que un móvil añade el juego a la pantalla de inicio.
 - Un texto corto para quien tenga JavaScript apagado.
@@ -48,7 +48,7 @@ También se publican `robots.txt` y `sitemap.xml`. Los textos están en `PRESENT
 
 ## Rehacer la miniatura y los iconos
 
-Desde `manifest3`, `node qa/miniatura.mjs <compilación>` abre el juego en cada idioma, saca la foto de la cabeza de la mani, le pone el título y el lema y guarda todo en `web`. La gente cambia un poco cada vez. Después se archiva el resultado en [Proceso](../proceso/INDICE.md).
+Desde `manifest3`, `node qa/miniatura.mjs` recorta la [imagen en tonos rojos que pasó Santiago](../proceso/pasos/2026-12-26-1016-imagen-principal-en-rojo-para-compartir.md), dibuja los iconos y guarda todo en `web`. Del original solo se pierde una franja de abajo. Si la miniatura cambia, conviene darle otro nombre en `MINIATURA`, en `servidor/cabecera.mjs`, para que las redes no enseñen la guardada.
 
 ## Cómo se comprueba
 
