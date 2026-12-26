@@ -31,6 +31,7 @@ import {asambleaTras} from './asambleas.js';
 import {abrirAsamblea} from './asamblea.js';
 import {abrirPrevia,hayPrevia} from './preparacion.js';
 import {bandosHtml,introHtml,INTRO_POLICIA} from './bandos.js';
+import {vestirBandos} from './fondo-bandos.js';
 import {crearCinta} from './cinta.js';
 import {crearDron} from './dron.js';
 import {crearVideo} from './video.js';
@@ -118,7 +119,7 @@ function volver(){modo==='juego'||modo==='turno'&&s.mando.listo&&!s.ended?P.acci
 function menu(a){
   sonido.despertar();const [k,q]=a.split(':');
   switch(k){
-    case 'new':P.abrir(bandosHtml(),'bandos','bandos-modal');break;
+    case 'new':P.abrir(bandosHtml(),'bandos','bandos-modal');vestirBandos($('#modal'));break;
     case 'bando':bando=q==='policia'?q:'mani';intro=0;contar();break;
     case 'introNext':if(++intro<cuento().length)contar();else estrenar();break;
     case 'introSkip':estrenar();break;

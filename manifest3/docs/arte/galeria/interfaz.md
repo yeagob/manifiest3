@@ -186,7 +186,7 @@ La mani final sobre el plano de Valencia: en negro la ruta acordada, en azul las
 
 ![Elegir entre la mani y la policía](../../capturas/interfaz/elegir-bando.jpg) ![En vertical](../../capturas/interfaz/elegir-bando-vertical.jpg) ![En horizontal](../../capturas/interfaz/elegir-bando-horizontal.jpg)
 
-El menú principal, con la mani detrás. Arriba a la derecha, compartir y el código en GitHub.
+El menú principal, con la mani detrás. Arriba a la derecha, compartir y el código en GitHub. Al elegir bando, la calle se rasga en dos: la mani a un lado y la policía al otro.
 
 ## Elegir misión
 

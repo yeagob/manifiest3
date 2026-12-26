@@ -56,6 +56,7 @@ Lo más reciente va arriba, agrupado por día. Cada fila dice qué se decidió y
 | Decisión | Afecta a |
 |---|---|
 | «Nueva partida» pregunta primero si se juega con la mani o como la policía, con los dos carteles que ha hecho Santiago. El rótulo de la imagen azul se quita y los textos van debajo de cada título, escritos por el juego para poder traducirlos | [Elegir bando](../interfaz/elegir-bando.md) |
+| En la pantalla de elegir bando se conservan los dos carteles y se rehacen el fondo, el titular y el botón de volver, que quedaban pobres (2026-12-26) | [Elegir bando](../interfaz/elegir-bando.md#la-calle-partida) |
 | La campaña de la policía cubre la misma historia que la de la mani, con el mismo peso y valor | [Campaña de la policía](../policia/campana.md) |
 | Las pantallas de la policía son más visuales, con iconos y menos texto, sobre todo las de vehículos, agentes y equipo | [Iconos](../interfaz/iconos.md) |
 | Antes de cada mani hay una preparación. Si los agentes son pocos se les habla a todos y, si son muchos, la orden baja por jerarquías hasta un equipo | [Preparación](../policia/preparacion.md) |
