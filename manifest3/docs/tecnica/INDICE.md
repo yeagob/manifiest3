@@ -32,6 +32,7 @@ Las reglas de juego vistas por quien juega, que van en su categoría.
 | [Dibujo en WebGL](dibujo-webgl.md) | Cómo se pinta la calle con miles de personas, qué ofrece escena.js a los demás y cómo se carga cada zona. | en-curso |
 | [Localización](localizacion.md) | Cómo salen todos los textos del juego en castellano e inglés, dónde está cada traducción y qué impide que falte una. | hecho |
 | [Requisitos de móvil](movil.md) | Qué tiene que cumplir todo lo que se ve para funcionar en móvil, y cómo se comprueba. | hecho |
+| [Opiniones de quien juega](opiniones.md) | Cómo se envía una opinión desde el juego, dónde se guarda y cómo se entra en la base de datos para leerla. | hecho |
 | [Publicar en internet](publicar-en-internet.md) | Qué cuentas hacen falta y qué pasos siguen para poner el juego en Vercel con Turso. | en-curso |
 | [Reparto de módulos](reparto-de-modulos.md) | Qué archivo es de quién, qué expone la simulación, cómo se engancha cada parte y qué exige el multijugador. | en-curso |
 | [Simulación](simulacion.md) | Cómo avanza la partida con hasta diez mil personas: bloques, carga por zonas, miedo, policía, objetivos y final. | en-curso |

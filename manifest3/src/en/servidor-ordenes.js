@@ -28,5 +28,7 @@ export const EN={
   'Solo puede cerrar la jornada quien la ha convocado.':'Only the person who called the march can close the day.',
   'Todavía no ha jugado nadie. No hay nada que cerrar.':'Nobody has played yet. There’s nothing to close.',
   'Esa frase no está en la lista.':'That message isn’t on the list.',
-  'Elige un grupo antes de escribir en el tablón.':'Choose a group before writing on the noticeboard.'
+  'Elige un grupo antes de escribir en el tablón.':'Choose a group before writing on the noticeboard.',
+  'Escribe tu opinión o explica el problema antes de enviar.':'Write your feedback or describe the problem before sending.',
+  'Hoy han llegado muchas opiniones. Vuelve a intentarlo mañana.':'We’ve had a lot of feedback today. Please try again tomorrow.'
 };

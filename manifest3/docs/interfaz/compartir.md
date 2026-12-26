@@ -2,7 +2,7 @@
 titulo: Compartir fuera del juego
 resumen: Cómo se envían el juego, las fotos y las portadas del periódico por los canales del móvil o del ordenador, y qué iconos hay en la portada.
 estado: hecho
-actualizado: 2026-12-24
+actualizado: 2026-12-26
 codigo: [src/compartir.js, src/compartir.css, tests/compartir.test.js, qa/compartir.mjs]
 skills: [mobile-friendly]
 ---
@@ -35,9 +35,7 @@ Están arriba a la derecha de la pantalla principal:
 |---|---|
 | Una bolita unida por dos líneas a otras dos | Comparte el juego |
 | El gato de GitHub | Abre el [repositorio](https://github.com/yeagob/manifiest3) en otra pestaña |
-| Un bichito | Abre el formulario para avisar de fallos. No se ve mientras no haya formulario |
-
-La dirección del formulario va en `FALLOS`, en `src/compartir.js`. Al escribirla aparece el bichito.
+| Un bichito | Abre «Danos tu opinión», un panel del propio juego que guarda lo que se escribe en nuestra base de datos. Está en [Opiniones](../tecnica/opiniones.md) |
 
 ## Dónde está el botón
 

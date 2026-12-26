@@ -107,5 +107,6 @@ Las decisiones de Santiago, que van en [Decisiones](../../vision/decisiones.md).
 | [Usabilidad con el megáfono, los huecos y la palanca](2026-12-26-1010-usabilidad-con-el-megafono-los-huecos-y-la-palanca.md) | La pantalla se queda sin pancarta arriba, la barra pasa a tener huecos fijos y en móvil se camina con una palanca. | hecho |
 | [Imagen principal en rojo para compartir](2026-12-26-1016-imagen-principal-en-rojo-para-compartir.md) | La miniatura de las redes pasa a ser la imagen principal en tonos rojos que ha pasado Santiago. | hecho |
 | [Campaña de la policía y elección de bando](2026-12-26-1018-campana-de-la-policia-y-eleccion-de-bando.md) | Los dos carteles nuevos, la elección de bando, la preparación, la radio, el desalojo y las pantallas de la policía con iconos. | hecho |
+| [Panel para dar la opinión](2026-12-26-1031-panel-para-dar-la-opinion.md) | El bichito de la portada abre un panel propio que guarda la opinión en nuestra base de datos. | hecho |
 
 <!-- arbol:fin -->

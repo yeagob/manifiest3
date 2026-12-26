@@ -1,6 +1,6 @@
 import {canvas,INK,CREAM,RED} from './paper.js';
 import {idioma,tr} from './idioma.js';
-export const DIRECCION='https://manifiest3.vercel.app',REPOSITORIO='https://github.com/yeagob/manifiest3',FALLOS='';
+export const DIRECCION='https://manifiest3.vercel.app',REPOSITORIO='https://github.com/yeagob/manifiest3';
 export const enlaceJuego=()=>DIRECCION+'/'+idioma();
 const CORTA=DIRECCION.replace('https://',''),JUEGO=tr('Manifiest: una mani de papel en la que cada persona tiene su historia.');
 const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
@@ -11,7 +11,7 @@ const ICONOS={
 };
 const enlace=(url,icono,nombre)=>'<a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer" aria-label="'+nombre+'" title="'+nombre+'">'+ICONOS[icono]+'</a>';
 export const botonCompartir=(accion,texto='',css='')=>'<button data-a="'+accion+'" class="compartir '+css+'"'+(texto?'':' aria-label="'+tr('Compartir')+'" title="'+tr('Compartir')+'"')+'>'+ICONOS.compartir+(texto?'<b>'+texto+'</b>':'')+'</button>';
-export const enlacesPortada=(fallos=FALLOS)=>'<nav class="enlaces" aria-label="'+tr('Compartir y colaborar')+'">'+botonCompartir('enviar:juego')+enlace(REPOSITORIO,'github',tr('Código en GitHub'))+(fallos?enlace(fallos,'bicho',tr('Avisar de un fallo')):'')+'</nav>';
+export const enlacesPortada=(opinion=false)=>'<nav class="enlaces" aria-label="'+tr('Compartir y colaborar')+'">'+botonCompartir('enviar:juego')+enlace(REPOSITORIO,'github',tr('Código en GitHub'))+(opinion?'<button data-a="opinion" aria-label="'+tr('Danos tu opinión')+'" title="'+tr('Danos tu opinión')+'">'+ICONOS.bicho+'</button>':'')+'</nav>';
 export const conCompartir=(imagen,n)=>'<span class="con-compartir">'+imagen+botonCompartir('enviar:foto:'+n)+'</span>';
 export const mensaje=texto=>texto+' '+enlaceJuego();
 export function canales(titulo,texto){

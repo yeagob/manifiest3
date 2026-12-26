@@ -81,6 +81,7 @@ import {EN as nucleo} from './en/nucleo.js';
 import {EN as objetivos} from './en/objetivos.js';
 import {EN as objetos} from './en/objetos.js';
 import {EN as ojos} from './en/ojos.js';
+import {EN as opinion} from './en/opinion.js';
 import {EN as pancarta} from './en/pancarta.js';
 import {EN as palanca} from './en/palanca.js';
 import {EN as pantalla} from './en/pantalla.js';
@@ -207,6 +208,7 @@ export const EN=Object.assign({},
   objetivos,
   objetos,
   ojos,
+  opinion,
   pancarta,
   palanca,pantalla,
   papeles,

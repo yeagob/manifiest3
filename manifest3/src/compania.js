@@ -90,6 +90,7 @@ export function crearCompania({url=globalThis.location?.href,clave,pedir=(...a)=
     salir:({codigo})=>ordenar('salir',{codigo}),
     publicar:async doc=>{const {codigo}=await ordenar('publicar',{doc});return {codigo,enlace:new URL('/#mani='+codigo,api).href};},
     abrir:({codigo})=>ordenar('abrir',{codigo}),
+    opinar:datos=>mandar('opinar',datos),
     borrarme:async()=>{const r=await mandar('borrarme');guardar([]);return r;},
     pendientes:()=>cola().map(({codigo,jornada})=>({codigo,jornada})),
     reintentar
