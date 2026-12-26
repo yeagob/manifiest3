@@ -4,6 +4,23 @@ Qué ha cambiado en cada versión de Manifiest, de la última a la primera. Lo q
 
 El 24 de diciembre de 2026 la numeración empezó de nuevo, así que la 0.0.1 alfa es posterior a la 0.4.2. Las secciones hasta la 0.0.1 alfa se han escrito después, a partir del historial.
 
+## 0.0.3 alfa · 2026-12-26
+
+### Miniatura nueva al compartir
+
+- Al pegar el enlace del juego en las redes sale la nueva imagen principal, en tonos rojos.
+
+### Pantalla más despejada y mejor en el móvil
+
+- La pancarta grande de arriba desaparece. El lema de la mani se lee en pequeño, encima del objetivo.
+- Primera persona, menú y tiempo son tres botones pequeños, solo con icono, junto al mapa.
+- «Pedir» es un megáfono rojo con tres rayitas. En el ordenador conserva el texto y la tecla G.
+- La barra tiene cuatro huecos que se ven vacíos y se van llenando. Las teclas 1 a 4 son del hueco, y cada acción tiene su icono.
+- La cara de quien manejas va siempre sobre su cabeza. Si queda fuera de la vista, espera en el borde y al tocarla la cámara vuelve.
+- En pantallas táctiles hay una palanca para caminar, que corre al pasar el borde.
+- Tocar a alguien entre la gente ya no falla porque se mueva o porque tenga un icono delante. Queda con el borde dorado.
+- Con el móvil tumbado, todo lo de abajo cabe en una fila.
+
 ## 0.0.2 alfa · 2026-12-25
 
 ### Aceras con bordillo
