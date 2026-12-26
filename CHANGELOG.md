@@ -4,6 +4,39 @@ Qué ha cambiado en cada versión de Manifiest, de la última a la primera. Lo q
 
 El 24 de diciembre de 2026 la numeración empezó de nuevo, así que la 0.0.1 alfa es posterior a la 0.4.2. Las secciones hasta la 0.0.1 alfa se han escrito después, a partir del historial.
 
+## 0.0.4 alfa · 2026-12-26
+
+### Elegir bando y campaña de la policía
+
+- «Nueva partida» pregunta con quién se sale a la calle: con la mani o como la policía.
+- La campaña de la policía tiene seis servicios, desde acompañar a diez personas hasta la orden de vaciar la imprenta.
+- Antes de cada mani hay una preparación en la que se elige el objetivo, la actitud, el grado de fuerza y si se permiten «vitaminas».
+- La policía se dirige por radio: los equipos responden a cada orden y llaman para preguntar qué hacen.
+- Lo que se decide cambia la confianza de Delegación, la del barrio y el ánimo de los agentes, y pasa al servicio siguiente.
+- En el último servicio se puede leer la orden, dar tiempo, sacar a la gente en brazos, empujar o pedir otro día.
+- Las pantallas de la policía tienen iconos y dibujos de los agentes, el equipo y los vehículos.
+- «El turno de Ferrer» se abre ahora al completar los servicios anteriores.
+
+### La calle partida al elegir bando
+
+- El fondo de la pantalla de elegir bando es una calle rasgada en dos: la mani de rojo a un lado y la policía de noche al otro.
+- La pregunta va en una tira de papel rasgado, con la misma letra de cartel que «MANIFIEST!».
+- «Volver» es una flecha de papel arriba a la izquierda.
+
+### Danos tu opinión
+
+- El bichito de la portada abre un panel para decir qué te parece el juego o explicar un problema. Se envía desde el propio juego, sin cuentas ni páginas de fuera.
+- Propone solo dónde juegas y añade la versión del juego y el idioma. No envía quién eres.
+- Las opiniones se guardan en la base de datos del juego y se revisan cada semana.
+
+#### Al publicar
+
+- No hay que cambiar la base de datos: la tabla nueva se crea sola con la primera petición.
+
+### [#35](https://github.com/yeagob/manifiest3/issues/35) — README y guía de personajes
+
+- El README está al día, y la guía «Herbert Marcuse» explica cómo dar a cada personaje sus motivos y sus ideas. Tiene su propia skill.
+
 ## 0.0.3 alfa · 2026-12-26
 
 ### Miniatura nueva al compartir
