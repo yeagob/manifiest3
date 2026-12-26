@@ -2,7 +2,7 @@
 titulo: Capturas de zonas
 resumen: La cabeza, el mapa y la vista general de la mani de diez mil personas.
 estado: en-curso
-actualizado: 2026-12-22
+actualizado: 2026-12-26
 codigo: []
 skills: []
 ---
@@ -34,7 +34,7 @@ Estás en: [Documentación de Manifiest](../../INDICE.md) › [Arte](../INDICE.m
 
 ![La cabecera con la pancarta desplegada](../../capturas/zonas/cabeza.jpg)
 
-La pancarta se lee arriba mientras se maneja la cabeza.
+La primera fila, con su pancarta. La captura es de cuando el lema cruzaba también la parte de arriba de la pantalla.
 
 ## Mapa
 
