@@ -373,6 +373,15 @@ body.lanza :is(#objetivo,#mapa,#sistema,#tension){visibility:hidden}
 @media(hover:hover){.enlaces>:hover,.con-compartir .compartir:hover,#compartir .canales>:hover{background:var(--gold)}#compartir .opciones>button:hover{background:var(--red)}}
 @media(max-height:520px) and (orientation:landscape){.enlaces{right:calc(var(--sr) + 10px);top:calc(var(--st) + 10px)}#compartir section{width:min(680px,100%);padding:12px 18px}#compartir img{float:left;max-width:34%;max-height:calc(100dvh - 90px);margin:0 16px 10px 0}#compartir h2{font-size:1.3em;margin-bottom:8px}#compartir .opciones{overflow:hidden}#compartir p{margin:8px 0 6px}#compartir .cerrar{clear:both}}
 
+#opinion{position:fixed;inset:0;z-index:50;display:grid;place-items:center;background:rgba(30,22,24,.7);overflow:auto;padding:calc(var(--st) + 12px) calc(var(--sr) + 12px) calc(var(--sb) + 12px) calc(var(--sl) + 12px)}
+#opinion section{width:min(520px,100%);max-height:calc(100dvh - var(--st) - var(--sb) - 24px);overflow:auto;overscroll-behavior:contain;padding:20px 22px;user-select:text;-webkit-user-select:text}#opinion h2{margin:0 0 12px;font-size:1.6em;line-height:1.1}
+#opinion label{display:block;margin-bottom:12px;font-weight:700}#opinion textarea,#opinion select{display:block;width:100%;min-height:48px;margin-top:5px;padding:9px 12px;font:max(16px,1em)/1.35 Arial,sans-serif;color:var(--ink);background:#fffaf0;border:2px solid var(--ink);border-radius:0;user-select:text;-webkit-user-select:text}#opinion textarea{resize:vertical}
+#opinion p{margin:0 0 8px}#opinion .nota{font-size:.88em}#opinion [role=status]{min-height:1.4em;font-weight:700}
+#opinion .pie{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px}#opinion .pie button{min-height:48px;padding:8px;background:#d2bf8c;color:var(--ink);font-weight:700}#opinion .pie .manda{background:var(--ink);color:var(--cream)}#opinion .manda:disabled{opacity:.6}
+#opinion :focus-visible{outline:3px solid var(--blue);outline-offset:1px}
+@media(hover:hover){#opinion .manda:not(:disabled):hover{background:var(--red)}}
+@media(max-height:520px) and (orientation:landscape){#opinion section{width:min(680px,100%);padding:12px 18px}#opinion h2{font-size:1.3em;margin-bottom:8px}}
+
 #turno{position:fixed;inset:0;pointer-events:none}#turno>*{position:absolute;pointer-events:auto}#turno.tapado>*{visibility:hidden}
 .r>i{background:#8a4a92}
 #tu-orden{left:calc(var(--sl) + var(--m));top:calc(var(--st) + var(--m));width:min(330px,34vw);padding:10px 14px 12px;border-left:7px solid var(--blue)}#tu-orden small{font-weight:700;font-size:.78em;color:var(--blue)}#tu-orden h1{font:800 1.1em/1.2 Arial,sans-serif;margin:0;text-wrap:balance}#tu-orden p{margin:4px 0 0;font-size:.84em}#tu-orden label{display:block;margin-top:7px;font-size:.76em;font-weight:700}.tu-plazo{display:inline-block;margin-top:5px;background:var(--red);color:var(--cream);font-size:1.3em;padding:0 8px;font-variant-numeric:tabular-nums}
@@ -2710,7 +2719,7 @@ const EN={
   'Compartir':'Share',
   'Compartir y colaborar':'Share and contribute',
   'Código en GitHub':'Code on GitHub',
-  'Avisar de un fallo':'Report a bug',
+  'Danos tu opinión':'Give us your feedback',
   'Correo':'Email',
   'La Voz del Barrio':'The Neighbourhood Voice',
   'Edición de mañana':'Morning edition',
@@ -5080,6 +5089,31 @@ const EN={
 };
 
 return {EN};})();
+const M_en_opinion_js=(()=>{
+
+const EN={
+  'Móvil Android':'Android phone',
+  'iPhone':'iPhone',
+  'iPad o tableta':'iPad or tablet',
+  'Ordenador con Windows':'Windows computer',
+  'Mac':'Mac',
+  'Ordenador con Linux':'Linux computer',
+  'Otro':'Other',
+  'Danos tu opinión':'Give us your feedback',
+  '¿Qué te parece el juego?':'What do you think of the game?',
+  'Si has tenido un problema, explícanoslo':'If you had a problem, tell us about it',
+  '¿Dónde juegas?':'What are you playing on?',
+  'Se envía sin tu nombre, con la versión del juego y el idioma. No escribas datos personales.':'It is sent without your name, along with the game version and language. Please don\'t include personal details.',
+  'Enviar':'Send',
+  'Cerrar':'Close',
+  'Gracias':'Thank you',
+  'Tu opinión ha llegado. La leemos.':'We\'ve got your feedback and we\'ll read it.',
+  'Escribe tu opinión o explica el problema antes de enviar.':'Write your feedback or describe the problem before sending.',
+  'Enviando…':'Sending…',
+  'No se ha podido enviar. Vuelve a intentarlo.':'Couldn\'t send it. Please try again.'
+};
+
+return {EN};})();
 const M_en_pancarta_js=(()=>{
 
 const EN={};
@@ -5949,7 +5983,9 @@ const EN={
   'Solo puede cerrar la jornada quien la ha convocado.':'Only the person who called the march can close the day.',
   'Todavía no ha jugado nadie. No hay nada que cerrar.':'Nobody has played yet. There’s nothing to close.',
   'Esa frase no está en la lista.':'That message isn’t on the list.',
-  'Elige un grupo antes de escribir en el tablón.':'Choose a group before writing on the noticeboard.'
+  'Elige un grupo antes de escribir en el tablón.':'Choose a group before writing on the noticeboard.',
+  'Escribe tu opinión o explica el problema antes de enviar.':'Write your feedback or describe the problem before sending.',
+  'Hoy han llegado muchas opiniones. Vuelve a intentarlo mañana.':'We’ve had a lot of feedback today. Please try again tomorrow.'
 };
 
 return {EN};})();
@@ -7131,6 +7167,7 @@ const {EN:nucleo}=M_en_nucleo_js;
 const {EN:objetivos}=M_en_objetivos_js;
 const {EN:objetos}=M_en_objetos_js;
 const {EN:ojos}=M_en_ojos_js;
+const {EN:opinion}=M_en_opinion_js;
 const {EN:pancarta}=M_en_pancarta_js;
 const {EN:palanca}=M_en_palanca_js;
 const {EN:pantalla}=M_en_pantalla_js;
@@ -7257,6 +7294,7 @@ const EN=Object.assign({},
   objetivos,
   objetos,
   ojos,
+  opinion,
   pancarta,
   palanca,pantalla,
   papeles,
@@ -16957,7 +16995,7 @@ return {ASAMBLEAS,FINALES,decisiones,suma,asambleaTras};})();
 const M_compartir_js=(()=>{
 const {canvas,INK,CREAM,RED}=M_paper_js;
 const {idioma,tr}=M_idioma_js;
-const DIRECCION='https://manifiest3.vercel.app',REPOSITORIO='https://github.com/yeagob/manifiest3',FALLOS='';
+const DIRECCION='https://manifiest3.vercel.app',REPOSITORIO='https://github.com/yeagob/manifiest3';
 const enlaceJuego=()=>DIRECCION+'/'+idioma();
 const CORTA=DIRECCION.replace('https://',''),JUEGO=tr('Manifiest: una mani de papel en la que cada persona tiene su historia.');
 const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
@@ -16968,7 +17006,7 @@ const ICONOS={
 };
 const enlace=(url,icono,nombre)=>'<a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer" aria-label="'+nombre+'" title="'+nombre+'">'+ICONOS[icono]+'</a>';
 const botonCompartir=(accion,texto='',css='')=>'<button data-a="'+accion+'" class="compartir '+css+'"'+(texto?'':' aria-label="'+tr('Compartir')+'" title="'+tr('Compartir')+'"')+'>'+ICONOS.compartir+(texto?'<b>'+texto+'</b>':'')+'</button>';
-const enlacesPortada=(fallos=FALLOS)=>'<nav class="enlaces" aria-label="'+tr('Compartir y colaborar')+'">'+botonCompartir('enviar:juego')+enlace(REPOSITORIO,'github',tr('Código en GitHub'))+(fallos?enlace(fallos,'bicho',tr('Avisar de un fallo')):'')+'</nav>';
+const enlacesPortada=(opinion=false)=>'<nav class="enlaces" aria-label="'+tr('Compartir y colaborar')+'">'+botonCompartir('enviar:juego')+enlace(REPOSITORIO,'github',tr('Código en GitHub'))+(opinion?'<button data-a="opinion" aria-label="'+tr('Danos tu opinión')+'" title="'+tr('Danos tu opinión')+'">'+ICONOS.bicho+'</button>':'')+'</nav>';
 const conCompartir=(imagen,n)=>'<span class="con-compartir">'+imagen+botonCompartir('enviar:foto:'+n)+'</span>';
 const mensaje=texto=>texto+' '+enlaceJuego();
 function canales(titulo,texto){
@@ -17078,7 +17116,7 @@ const CHARLAS={
 };
 function charla(s){const c=s.charla,v=c&&CHARLAS[c.k]?.(s,c);return v?{texto:v.dice||'',html:charlaHtml(v,s.ctrl)}:null;}
 const suceso=s=>SUCESOS[s.ev.k]?.(s,s.ev)||'';
-const portada=(sigue,acompanada=true,version='')=>'<h2>MANIFIEST!</h2><div class="signs">'+(sigue?boton('continue',tr('Continuar')):'')+boton('new',tr('Nueva partida'))+boton('misiones',tr('Misiones'))+boton('slots',tr('Cargar partida'))+boton('options',tr('Opciones'))+boton('archive',tr('Biblioteca'))+boton('editor',tr('Crear'))+(acompanada?boton('compania',tr('Jugar en compañía')):'')+boton('credits',tr('Créditos'))+'</div><p class="version">'+(version?tr('Versión {numero}',{numero:esc(version.replace('-',' '))})+' · ':'')+tr('Proyecto de código abierto')+'</p>'+enlacesPortada();
+const portada=(sigue,acompanada=true,version='')=>'<h2>MANIFIEST!</h2><div class="signs">'+(sigue?boton('continue',tr('Continuar')):'')+boton('new',tr('Nueva partida'))+boton('misiones',tr('Misiones'))+boton('slots',tr('Cargar partida'))+boton('options',tr('Opciones'))+boton('archive',tr('Biblioteca'))+boton('editor',tr('Crear'))+(acompanada?boton('compania',tr('Jugar en compañía')):'')+boton('credits',tr('Créditos'))+'</div><p class="version">'+(version?tr('Versión {numero}',{numero:esc(version.replace('-',' '))})+' · ':'')+tr('Proyecto de código abierto')+'</p>'+enlacesPortada(acompanada);
 const fila=(id,hechas,libre)=>{const L=LEVELS[id];return boton('mision:'+id,L.name,libre?L.group+(L.text?'. '+L.text:'')+(hechas.includes(id)?' · '+tr('Completada'):''):tr('Se abre al completar la anterior.'),'',!libre);};
 const misiones=(hechas=[])=>'<h2>'+tr('Misiones')+'</h2><div class="choices misiones">'+ORDEN.map((id,i)=>fila(id,hechas,i===0||hechas.includes(ORDEN[i-1]))).join('')+'</div><h3>'+tr('Desde el otro lado')+'</h3><p>'+tr('La misma calle, al mando de la policía. Tú decides qué órdenes cumples.')+'</p><div class="choices misiones de-policia">'+ORDEN_POLICIA.map((id,i)=>fila(id,hechas,i===0||hechas.includes(ORDEN_POLICIA[i-1]))).join('')+OTRO_LADO.map(id=>fila(id,hechas,true)).join('')+'</div><h3>'+tr('Para probar')+'</h3><p>'+tr('Manis ya construidas que todavía no tienen sitio en la progresión.')+'</p><div class="choices misiones">'+APARTE.map(id=>fila(id,hechas,true)).join('')+boton('menu',tr('Volver'),'','alt')+'</div>';
 const conseguida=(s,sigue)=>'<h2>'+LEVELS[s.level].name+'</h2><p class="quote">'+tr('Hoy lo ha conseguido {group}.',{group:LEVELS[s.level].group})+'</p><div class="tally">'+[[s.ended.standing,tr('en pie al final')],[s.stats.joined,tr('se sumaron')],[s.stats.faced.length,tr('miedos afrontados')],[s.ended.score,tr('puntos')]].map(([n,t])=>'<span><b>'+n+'</b>'+t+'</span>').join('')+'</div><div class="choices row">'+(sigue?boton('next',tr('Siguiente: {name}',{name:LEVELS[sigue].name})):'')+boton('restart',tr('Repetir'),'','alt')+boton('menu',tr('Portada'),'','alt')+'</div>';
@@ -17867,6 +17905,250 @@ function portada(s,img,botones=''){
 }
 
 return {efectos,titular,candidatas,redaccion,datosDePortada,hoja,portada};})();
+const M_perfil_js=(()=>{
+const {tr}=M_idioma_js;
+const PREFIJO='manifest3:',TOPE=200,BLOQUES=['vecindario','batucada','sindicato','instituto'];
+const COLORES=tr([{hex:'#b7392f',nombre:'Rojo'},{hex:'#2d5b80',nombre:'Azul'},{hex:'#5f6f33',nombre:'Oliva'},{hex:'#e3b75c',nombre:'Mostaza'},{hex:'#6b4a7d',nombre:'Violeta'},{hex:'#2f7a78',nombre:'Verde agua'},{hex:'#c8672a',nombre:'Naranja'},{hex:'#c7698a',nombre:'Rosa'}]);
+const FRASES=tr([
+  {id:'jugado',texto:'¡Ya he jugado!'},
+  {id:'toca',texto:'Te toca'},
+  {id:'libre',texto:'Queda un grupo libre'},
+  {id:'avenida',texto:'Dejad libre la avenida'},
+  {id:'calma',texto:'He dejado la calle tranquila'},
+  {id:'policia',texto:'La policía está nerviosa'},
+  {id:'plazo',texto:'Juego antes de que acabe el plazo'},
+  {id:'gracias',texto:'Gracias por venir'}
+]);
+const objeto=v=>v&&typeof v==='object'&&!Array.isArray(v)?v:{};
+const lista=v=>Array.isArray(v)?v:[];
+const cuenta=v=>{const n=Math.floor(Number(v));return Number.isFinite(n)?Math.min(999999,Math.max(0,n)):0;};
+const limpio=v=>typeof v==='string'?v.normalize('NFC').replace(/\s+/gu,' ').replace(/[\p{C}\u115f\u1160\u2800\u3164\uffa0]/gu,'').replace(/(\p{M}{2})\p{M}+/gu,'$1').replace(/ +/g,' ').trim():'';
+const corto=(v,max)=>[...limpio(v)].slice(0,max).join('').trim();
+const clave=v=>typeof v==='string'&&/^[\w.:-]{1,64}$/.test(v)?v:'';
+const cara=v=>typeof v==='string'&&/^[a-z][a-z0-9-]{0,39}(\.\d{1,4})?$/.test(v)?v:'';
+const apodo=v=>{const t=corto(v,18);return [...t].length<2?'':t;};
+const azar=n=>crypto.getRandomValues(new Uint32Array(1))[0]%n;
+function unicos(l,hacer){
+  const vistos=new Set(),out=[];
+  for(const q of lista(l)){const r=hacer(q),id=r&&(r.id||r);if(!id||vistos.has(id))continue;vistos.add(id);out.push(r);if(out.length===TOPE)break;}
+  return out;
+}
+const conocida=q=>{const o=objeto(q),id=clave(o.id),a=apodo(o.apodo);return id&&a?{id,apodo:a,cara:cara(o.cara)||'vecindario.0',veces:Math.max(1,cuenta(o.veces))}:null;};
+const llevado=q=>{const o=objeto(q),id=clave(o.id);return id?{id,name:corto(o.name,40)||id,veces:Math.max(1,cuenta(o.veces))}:null;};
+function revisarApodo(v){
+  const n=[...limpio(v)].length;
+  return n<2?tr('El apodo necesita al menos 2 caracteres.'):n>18?tr('El apodo puede tener 18 caracteres como máximo.'):'';
+}
+function nuevaCara(actual=''){
+  let id;do id=BLOQUES[azar(BLOQUES.length)]+'.'+azar(24);while(id===actual);
+  return id;
+}
+function validar(p){
+  const q=objeto(p),r=objeto(q.recorrido);
+  return {
+    apodo:apodo(q.apodo),
+    cara:cara(q.cara)||'vecindario.0',
+    color:COLORES.some(c=>c.hex===q.color)?q.color:COLORES[0].hex,
+    lema:corto(q.lema,60),
+    recorrido:{manis:cuenta(r.manis),puestos:unicos(r.puestos,llevado),hechos:unicos(r.hechos,clave)},
+    compania:unicos(q.compania,conocida),
+    silenciados:unicos(q.silenciados,clave)
+  };
+}
+function publico(p){
+  const q=validar(p);
+  return {apodo:q.apodo,cara:q.cara,color:q.color,lema:q.lema,manis:q.recorrido.manis};
+}
+const local=()=>{try{return globalThis.localStorage??null;}catch{return null;}};
+const leer=(almacen,k)=>{try{return almacen.getItem(PREFIJO+k);}catch{return null;}};
+const escribir=(almacen,k,v)=>{try{almacen.setItem(PREFIJO+k,v);return true;}catch{return false;}};
+function guardarPerfil(p,almacen=local()){
+  return escribir(almacen,'perfil',JSON.stringify(validar(p)));
+}
+function cargarPerfil(almacen=local()){
+  let q;try{q=objeto(JSON.parse(leer(almacen,'perfil')));}catch{q={};}
+  if(cara(q.cara))return validar(q);
+  const p=validar({...q,cara:nuevaCara(),color:q.color??COLORES[azar(COLORES.length)].hex});
+  guardarPerfil(p,almacen);
+  return p;
+}
+let suelta='';
+function claveDe(almacen=local()){
+  const vieja=leer(almacen,'clave');
+  if(typeof vieja==='string'&&/^[0-9a-f]{32}$/.test(vieja))return vieja;
+  const nueva=suelta||Array.from(crypto.getRandomValues(new Uint8Array(16)),n=>n.toString(16).padStart(2,'0')).join('');
+  suelta=escribir(almacen,'clave',nueva)?'':nueva;
+  return nueva;
+}
+function apuntarMani(p,{puesto=null,gente=[],hechos=[]}={}){
+  const q=validar(p),r=q.recorrido,l=llevado(typeof puesto==='string'?{id:puesto}:puesto);
+  const antes=l&&r.puestos.find(o=>o.id===l.id),juntas=unicos(gente,g=>conocida({...objeto(g),veces:1}));
+  const compania=juntas.map(g=>({...g,veces:1+(q.compania.find(o=>o.id===g.id)?.veces||0)}));
+  return validar({...q,
+    recorrido:{manis:r.manis+1,puestos:l?[{...l,veces:1+(antes?.veces||0)},...r.puestos.filter(o=>o.id!==l.id)]:r.puestos,hechos:[...r.hechos,...lista(hechos)]},
+    compania:[...compania,...q.compania.filter(o=>!compania.some(g=>g.id===o.id))]
+  });
+}
+function borrarPerfil(almacen=local()){
+  try{almacen.removeItem(PREFIJO+'perfil');return true;}catch{return false;}
+}
+
+return {COLORES,FRASES,revisarApodo,nuevaCara,validar,publico,guardarPerfil,cargarPerfil,claveDe,apuntarMani,borrarPerfil};})();
+const M_compania_js=(()=>{
+const {claveDe}=M_perfil_js;
+const {idioma,tr}=M_idioma_js;
+const RUTA='/api/manifiest',COLA='manifest3:entregas',ESPERA=15000,PAUSAS=[400,1500];
+const REPETIBLES=new Set(['perfil','yo','ver','sentarse','levantarse','jugar','entregar','salir','abrir']);
+const SIN_RED=tr('No hay conexión con el servidor. Vuelve a intentarlo en un momento.');
+const SIN_RESPUESTA=tr('El servidor no responde bien. Vuelve a intentarlo.');
+const GUARDADO=tr('No se ha podido entregar todavía. El resultado queda guardado y se enviará al volver la conexión.');
+const enSuIdioma=d=>{const t=d?.texto&&tr(d.texto);return d?.error==='mani-mala'&&t===d.texto&&idioma()!=='es'?tr('Esa mani tiene cosas por arreglar. Ábrela en el editor para verlas.'):t;};
+const local=()=>{try{return globalThis.localStorage??null;}catch{return null;}};
+const dormir=ms=>new Promise(f=>setTimeout(f,ms));
+const pasajero=e=>!e.http||e.http>=500||e.http===429;
+const misma=(a,b)=>a.codigo===b.codigo&&a.jornada===b.jornada;
+function fallo(texto,error,http=0){
+  const e=Error(texto);e.texto=texto;e.error=error;e.http=http;return e;
+}
+function crearCompania({url=globalThis.location?.href,clave,pedir=(...a)=>globalThis.fetch(...a),almacen=local(),eventos=globalThis,esperar=dormir,alReintentar=null}){
+  const api=new URL(RUTA,url).href;
+  let memoria=null,enCurso=null;
+  function cola(){
+    if(memoria)return memoria;
+    let l;
+    try{l=JSON.parse(almacen.getItem(COLA));}catch{l=[];}
+    return Array.isArray(l)?l.filter(q=>q&&typeof q.codigo==='string'&&Number.isInteger(q.jornada)&&q.resultado):[];
+  }
+  function guardar(l){
+    try{almacen.setItem(COLA,JSON.stringify(l));memoria=null;}catch{memoria=l;}
+  }
+  const quitar=q=>guardar(cola().filter(p=>!misma(p,q)));
+  async function una(o,datos){
+    let r,d;
+    try{
+      r=await pedir(api,{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+clave},body:JSON.stringify({...datos,o}),signal:AbortSignal.timeout(ESPERA)});
+      d=await r.json();
+    }catch{throw r?fallo(SIN_RESPUESTA,'servidor',r.ok?502:r.status):fallo(SIN_RED,'sin-conexion');}
+    if(!r.ok||d?.ok!==true)throw fallo(enSuIdioma(d)||SIN_RESPUESTA,d?.error||'servidor',r.ok?502:r.status);
+    const {ok,...resto}=d;
+    return tr(resto);
+  }
+  async function mandar(o,datos={}){
+    for(let i=0;;i++){
+      try{return await una(o,datos);}
+      catch(e){
+        if(!REPETIBLES.has(o)||!pasajero(e)||e.http===429||i>=PAUSAS.length)throw e;
+        await esperar(PAUSAS[i]);
+      }
+    }
+  }
+  async function vaciar(){
+    const informe={enviadas:[],rechazadas:[],quedan:0};
+    for(const q of cola()){
+      const {codigo,jornada}=q;
+      try{await una('entregar',q);quitar(q);informe.enviadas.push({codigo,jornada});}
+      catch(e){
+        if(pasajero(e))break;
+        quitar(q);informe.rechazadas.push({codigo,jornada,texto:e.texto});
+      }
+    }
+    informe.quedan=cola().length;
+    if(informe.enviadas.length||informe.rechazadas.length)alReintentar?.(informe);
+    return informe;
+  }
+  const reintentar=()=>enCurso??=vaciar().finally(()=>{enCurso=null;});
+  const intentar=()=>{if(cola().length)reintentar().catch(()=>{});};
+  async function ordenar(o,datos){
+    const r=await mandar(o,datos);
+    intentar();
+    return r;
+  }
+  async function entregar({codigo,jornada,resultado}){
+    const q={codigo,jornada,resultado};
+    guardar([...cola().filter(p=>!misma(p,q)),q]);
+    try{const r=await mandar('entregar',q);quitar(q);intentar();return r;}
+    catch(e){
+      if(!pasajero(e)){quitar(q);throw e;}
+      const p=fallo(GUARDADO,e.error,e.http);p.pendiente=true;throw p;
+    }
+  }
+  eventos?.addEventListener?.('online',intentar);
+  return {
+    perfil:perfil=>ordenar('perfil',{perfil}),
+    yo:()=>ordenar('yo'),
+    convocar:({mani,plazo})=>ordenar('convocar',{mani,plazo}),
+    ver:({codigo})=>ordenar('ver',{codigo}),
+    sentarse:({codigo,equipo})=>ordenar('sentarse',{codigo,equipo}),
+    levantarse:({codigo})=>ordenar('levantarse',{codigo}),
+    jugar:({codigo})=>ordenar('jugar',{codigo}),
+    entregar,
+    cerrar:({codigo})=>ordenar('cerrar',{codigo}),
+    frase:({codigo,frase})=>ordenar('frase',{codigo,frase}),
+    salir:({codigo})=>ordenar('salir',{codigo}),
+    publicar:async doc=>{const {codigo}=await ordenar('publicar',{doc});return {codigo,enlace:new URL('/#mani='+codigo,api).href};},
+    abrir:({codigo})=>ordenar('abrir',{codigo}),
+    opinar:datos=>mandar('opinar',datos),
+    borrarme:async()=>{const r=await mandar('borrarme');guardar([]);return r;},
+    pendientes:()=>cola().map(({codigo,jornada})=>({codigo,jornada})),
+    reintentar
+  };
+}
+const publicar=async doc=>crearCompania({clave:claveDe(),eventos:null}).publicar(doc);
+
+return {crearCompania,publicar};})();
+const M_opinion_js=(()=>{
+const {crearCompania}=M_compania_js;
+const {idioma,tr}=M_idioma_js;
+const LARGO=2000;
+const SITIOS={android:tr('Móvil Android'),iphone:tr('iPhone'),tableta:tr('iPad o tableta'),windows:tr('Ordenador con Windows'),mac:tr('Mac'),linux:tr('Ordenador con Linux'),otro:tr('Otro')};
+function sitioDe({userAgent:u='',maxTouchPoints:dedos=0}={}){
+  if(/iPad/.test(u)||/Macintosh/.test(u)&&dedos>1||/Android/.test(u)&&!/Mobile/.test(u))return 'tableta';
+  if(/iPhone|iPod/.test(u))return 'iphone';
+  if(/Android/.test(u))return 'android';
+  if(/Windows/.test(u))return 'windows';
+  if(/Macintosh/.test(u))return 'mac';
+  return /Linux|X11|CrOS/.test(u)?'linux':'otro';
+}
+const texto=v=>typeof v==='string'?v.replace(/\r\n?/g,'\n').replace(/[\u0000-\u0009\u000b-\u001f\u007f-\u009f\u200b-\u200f\u2028-\u202e\u2060-\u2069\ufeff]/g,' ').trim().slice(0,LARGO):'';
+function limpiarOpinion(d={}){
+  const opinion=texto(d.opinion),problema=texto(d.problema);
+  if(!opinion&&!problema)return null;
+  return {opinion,problema,donde:Object.hasOwn(SITIOS,d.donde)?d.donde:'otro',version:/^\d+\.\d+\.\d+(-[a-z]+)?$/.test(d.version)?d.version:'',idioma:/^[a-z]{2}$/.test(d.idioma)?d.idioma:''};
+}
+function crearOpinion({version='',sonar=()=>{},enviar=d=>crearCompania({clave:'',eventos:null}).opinar(d)}={}){
+  const e=document.createElement('div');e.id='opinion';e.hidden=true;document.body.append(e);
+  let foco=null,enviando=false;
+  const borrador={opinion:'',problema:'',donde:sitioDe(navigator)},campo=k=>e.querySelector('[name='+k+']'),dice=t=>{e.querySelector('[role=status]').textContent=t;};
+  const area=(k,t)=>'<label>'+t+'<textarea name="'+k+'" rows="3" maxlength="'+LARGO+'"></textarea></label>';
+  const papel=dentro=>{e.innerHTML='<section class="papel" role="dialog" aria-modal="true" aria-label="'+tr('Danos tu opinión')+'">'+dentro+'</section>';};
+  const cerrar='<button type="button" data-c="cerrar" class="cerrar">'+tr('Cerrar')+'</button>';
+  function formulario(){
+    papel('<form><h2>'+tr('Danos tu opinión')+'</h2>'+area('opinion',tr('¿Qué te parece el juego?'))+area('problema',tr('Si has tenido un problema, explícanoslo'))+'<label>'+tr('¿Dónde juegas?')+'<select name="donde">'+Object.entries(SITIOS).map(([k,t])=>'<option value="'+k+'">'+t+'</option>').join('')+'</select></label><p class="nota">'+tr('Se envía sin tu nombre, con la versión del juego y el idioma. No escribas datos personales.')+'</p><p role="status"></p><div class="pie"><button class="manda">'+tr('Enviar')+'</button>'+cerrar+'</div></form>');
+    for(const k in borrador){campo(k).value=borrador[k];campo(k).addEventListener('input',()=>{borrador[k]=campo(k).value;});}
+  }
+  const gracias=()=>papel('<h2>'+tr('Gracias')+'</h2><p role="status">'+tr('Tu opinión ha llegado. La leemos.')+'</p><div class="pie">'+cerrar+'</div>');
+  function abre(){if(!e.hidden)return;foco=document.activeElement;formulario();e.hidden=false;sonar('paper');if(matchMedia('(pointer:fine)').matches)campo('opinion').focus({preventScroll:true});}
+  function cierra(){if(e.hidden)return;e.hidden=true;e.innerHTML='';foco?.focus?.({preventScroll:true});foco=null;}
+  async function manda(){
+    if(enviando)return;
+    const d=limpiarOpinion({...borrador,version,idioma:idioma()});
+    if(!d){dice(tr('Escribe tu opinión o explica el problema antes de enviar.'));campo('opinion').focus();return;}
+    const hoja=e.firstChild,boton=e.querySelector('.manda');enviando=true;boton.disabled=true;dice(tr('Enviando…'));
+    try{await enviar(d);borrador.opinion=borrador.problema='';if(hoja.isConnected){gracias();e.querySelector('button').focus();}}
+    catch(x){if(hoja.isConnected){boton.disabled=false;dice(x.texto||tr('No se ha podido enviar. Vuelve a intentarlo.'));}}
+    finally{enviando=false;}
+  }
+  let fuera=false;e.addEventListener('pointerdown',q=>{fuera=q.target===e;});
+  e.addEventListener('submit',q=>{q.preventDefault();manda();});
+  e.addEventListener('click',q=>{q.stopPropagation();if(q.target.closest('[data-c]')||fuera&&q.target===e)cierra();fuera=false;});
+  addEventListener('keydown',q=>{
+    if(e.hidden)return;q.stopImmediatePropagation();if(q.code==='Escape'){q.preventDefault();cierra();return;}if(q.code!=='Tab')return;
+    const l=[...e.querySelectorAll('textarea,select,button:not(:disabled)')],a=l.indexOf(document.activeElement);if(q.shiftKey?a<1:a<0||a===l.length-1){q.preventDefault();l.at(q.shiftKey?-1:0).focus();}
+  },true);
+  return {abre,cierra,get abierto(){return !e.hidden;}};
+}
+
+return {LARGO,SITIOS,sitioDe,limpiarOpinion,crearOpinion};})();
 const M_objetivos_js=(()=>{
 const {who}=M_gente_js;
 const {LEVELS}=M_levels_js;
@@ -18700,95 +18982,6 @@ function pasoTerminado(ctx,kind,carry){
 }
 
 return {abrirEditor,pasoTerminado};})();
-const M_perfil_js=(()=>{
-const {tr}=M_idioma_js;
-const PREFIJO='manifest3:',TOPE=200,BLOQUES=['vecindario','batucada','sindicato','instituto'];
-const COLORES=tr([{hex:'#b7392f',nombre:'Rojo'},{hex:'#2d5b80',nombre:'Azul'},{hex:'#5f6f33',nombre:'Oliva'},{hex:'#e3b75c',nombre:'Mostaza'},{hex:'#6b4a7d',nombre:'Violeta'},{hex:'#2f7a78',nombre:'Verde agua'},{hex:'#c8672a',nombre:'Naranja'},{hex:'#c7698a',nombre:'Rosa'}]);
-const FRASES=tr([
-  {id:'jugado',texto:'¡Ya he jugado!'},
-  {id:'toca',texto:'Te toca'},
-  {id:'libre',texto:'Queda un grupo libre'},
-  {id:'avenida',texto:'Dejad libre la avenida'},
-  {id:'calma',texto:'He dejado la calle tranquila'},
-  {id:'policia',texto:'La policía está nerviosa'},
-  {id:'plazo',texto:'Juego antes de que acabe el plazo'},
-  {id:'gracias',texto:'Gracias por venir'}
-]);
-const objeto=v=>v&&typeof v==='object'&&!Array.isArray(v)?v:{};
-const lista=v=>Array.isArray(v)?v:[];
-const cuenta=v=>{const n=Math.floor(Number(v));return Number.isFinite(n)?Math.min(999999,Math.max(0,n)):0;};
-const limpio=v=>typeof v==='string'?v.normalize('NFC').replace(/\s+/gu,' ').replace(/[\p{C}\u115f\u1160\u2800\u3164\uffa0]/gu,'').replace(/(\p{M}{2})\p{M}+/gu,'$1').replace(/ +/g,' ').trim():'';
-const corto=(v,max)=>[...limpio(v)].slice(0,max).join('').trim();
-const clave=v=>typeof v==='string'&&/^[\w.:-]{1,64}$/.test(v)?v:'';
-const cara=v=>typeof v==='string'&&/^[a-z][a-z0-9-]{0,39}(\.\d{1,4})?$/.test(v)?v:'';
-const apodo=v=>{const t=corto(v,18);return [...t].length<2?'':t;};
-const azar=n=>crypto.getRandomValues(new Uint32Array(1))[0]%n;
-function unicos(l,hacer){
-  const vistos=new Set(),out=[];
-  for(const q of lista(l)){const r=hacer(q),id=r&&(r.id||r);if(!id||vistos.has(id))continue;vistos.add(id);out.push(r);if(out.length===TOPE)break;}
-  return out;
-}
-const conocida=q=>{const o=objeto(q),id=clave(o.id),a=apodo(o.apodo);return id&&a?{id,apodo:a,cara:cara(o.cara)||'vecindario.0',veces:Math.max(1,cuenta(o.veces))}:null;};
-const llevado=q=>{const o=objeto(q),id=clave(o.id);return id?{id,name:corto(o.name,40)||id,veces:Math.max(1,cuenta(o.veces))}:null;};
-function revisarApodo(v){
-  const n=[...limpio(v)].length;
-  return n<2?tr('El apodo necesita al menos 2 caracteres.'):n>18?tr('El apodo puede tener 18 caracteres como máximo.'):'';
-}
-function nuevaCara(actual=''){
-  let id;do id=BLOQUES[azar(BLOQUES.length)]+'.'+azar(24);while(id===actual);
-  return id;
-}
-function validar(p){
-  const q=objeto(p),r=objeto(q.recorrido);
-  return {
-    apodo:apodo(q.apodo),
-    cara:cara(q.cara)||'vecindario.0',
-    color:COLORES.some(c=>c.hex===q.color)?q.color:COLORES[0].hex,
-    lema:corto(q.lema,60),
-    recorrido:{manis:cuenta(r.manis),puestos:unicos(r.puestos,llevado),hechos:unicos(r.hechos,clave)},
-    compania:unicos(q.compania,conocida),
-    silenciados:unicos(q.silenciados,clave)
-  };
-}
-function publico(p){
-  const q=validar(p);
-  return {apodo:q.apodo,cara:q.cara,color:q.color,lema:q.lema,manis:q.recorrido.manis};
-}
-const local=()=>{try{return globalThis.localStorage??null;}catch{return null;}};
-const leer=(almacen,k)=>{try{return almacen.getItem(PREFIJO+k);}catch{return null;}};
-const escribir=(almacen,k,v)=>{try{almacen.setItem(PREFIJO+k,v);return true;}catch{return false;}};
-function guardarPerfil(p,almacen=local()){
-  return escribir(almacen,'perfil',JSON.stringify(validar(p)));
-}
-function cargarPerfil(almacen=local()){
-  let q;try{q=objeto(JSON.parse(leer(almacen,'perfil')));}catch{q={};}
-  if(cara(q.cara))return validar(q);
-  const p=validar({...q,cara:nuevaCara(),color:q.color??COLORES[azar(COLORES.length)].hex});
-  guardarPerfil(p,almacen);
-  return p;
-}
-let suelta='';
-function claveDe(almacen=local()){
-  const vieja=leer(almacen,'clave');
-  if(typeof vieja==='string'&&/^[0-9a-f]{32}$/.test(vieja))return vieja;
-  const nueva=suelta||Array.from(crypto.getRandomValues(new Uint8Array(16)),n=>n.toString(16).padStart(2,'0')).join('');
-  suelta=escribir(almacen,'clave',nueva)?'':nueva;
-  return nueva;
-}
-function apuntarMani(p,{puesto=null,gente=[],hechos=[]}={}){
-  const q=validar(p),r=q.recorrido,l=llevado(typeof puesto==='string'?{id:puesto}:puesto);
-  const antes=l&&r.puestos.find(o=>o.id===l.id),juntas=unicos(gente,g=>conocida({...objeto(g),veces:1}));
-  const compania=juntas.map(g=>({...g,veces:1+(q.compania.find(o=>o.id===g.id)?.veces||0)}));
-  return validar({...q,
-    recorrido:{manis:r.manis+1,puestos:l?[{...l,veces:1+(antes?.veces||0)},...r.puestos.filter(o=>o.id!==l.id)]:r.puestos,hechos:[...r.hechos,...lista(hechos)]},
-    compania:[...compania,...q.compania.filter(o=>!compania.some(g=>g.id===o.id))]
-  });
-}
-function borrarPerfil(almacen=local()){
-  try{almacen.removeItem(PREFIJO+'perfil');return true;}catch{return false;}
-}
-
-return {COLORES,FRASES,revisarApodo,nuevaCara,validar,publico,guardarPerfil,cargarPerfil,claveDe,apuntarMani,borrarPerfil};})();
 const M_manis_js=(()=>{
 const {sanear,nuevaMani,multitud}=M_formato_js;
 const {tr}=M_idioma_js;
@@ -18879,107 +19072,6 @@ function cerrarJornada(doc,jugadas,carry=null){
 }
 
 return {MEDIDORES,heredar,empezarParte,resumir,limpiarResultado,limpiarCarry,cerrarJornada};})();
-const M_compania_js=(()=>{
-const {claveDe}=M_perfil_js;
-const {idioma,tr}=M_idioma_js;
-const RUTA='/api/manifiest',COLA='manifest3:entregas',ESPERA=15000,PAUSAS=[400,1500];
-const REPETIBLES=new Set(['perfil','yo','ver','sentarse','levantarse','jugar','entregar','salir','abrir']);
-const SIN_RED=tr('No hay conexión con el servidor. Vuelve a intentarlo en un momento.');
-const SIN_RESPUESTA=tr('El servidor no responde bien. Vuelve a intentarlo.');
-const GUARDADO=tr('No se ha podido entregar todavía. El resultado queda guardado y se enviará al volver la conexión.');
-const enSuIdioma=d=>{const t=d?.texto&&tr(d.texto);return d?.error==='mani-mala'&&t===d.texto&&idioma()!=='es'?tr('Esa mani tiene cosas por arreglar. Ábrela en el editor para verlas.'):t;};
-const local=()=>{try{return globalThis.localStorage??null;}catch{return null;}};
-const dormir=ms=>new Promise(f=>setTimeout(f,ms));
-const pasajero=e=>!e.http||e.http>=500||e.http===429;
-const misma=(a,b)=>a.codigo===b.codigo&&a.jornada===b.jornada;
-function fallo(texto,error,http=0){
-  const e=Error(texto);e.texto=texto;e.error=error;e.http=http;return e;
-}
-function crearCompania({url=globalThis.location?.href,clave,pedir=(...a)=>globalThis.fetch(...a),almacen=local(),eventos=globalThis,esperar=dormir,alReintentar=null}){
-  const api=new URL(RUTA,url).href;
-  let memoria=null,enCurso=null;
-  function cola(){
-    if(memoria)return memoria;
-    let l;
-    try{l=JSON.parse(almacen.getItem(COLA));}catch{l=[];}
-    return Array.isArray(l)?l.filter(q=>q&&typeof q.codigo==='string'&&Number.isInteger(q.jornada)&&q.resultado):[];
-  }
-  function guardar(l){
-    try{almacen.setItem(COLA,JSON.stringify(l));memoria=null;}catch{memoria=l;}
-  }
-  const quitar=q=>guardar(cola().filter(p=>!misma(p,q)));
-  async function una(o,datos){
-    let r,d;
-    try{
-      r=await pedir(api,{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+clave},body:JSON.stringify({...datos,o}),signal:AbortSignal.timeout(ESPERA)});
-      d=await r.json();
-    }catch{throw r?fallo(SIN_RESPUESTA,'servidor',r.ok?502:r.status):fallo(SIN_RED,'sin-conexion');}
-    if(!r.ok||d?.ok!==true)throw fallo(enSuIdioma(d)||SIN_RESPUESTA,d?.error||'servidor',r.ok?502:r.status);
-    const {ok,...resto}=d;
-    return tr(resto);
-  }
-  async function mandar(o,datos={}){
-    for(let i=0;;i++){
-      try{return await una(o,datos);}
-      catch(e){
-        if(!REPETIBLES.has(o)||!pasajero(e)||e.http===429||i>=PAUSAS.length)throw e;
-        await esperar(PAUSAS[i]);
-      }
-    }
-  }
-  async function vaciar(){
-    const informe={enviadas:[],rechazadas:[],quedan:0};
-    for(const q of cola()){
-      const {codigo,jornada}=q;
-      try{await una('entregar',q);quitar(q);informe.enviadas.push({codigo,jornada});}
-      catch(e){
-        if(pasajero(e))break;
-        quitar(q);informe.rechazadas.push({codigo,jornada,texto:e.texto});
-      }
-    }
-    informe.quedan=cola().length;
-    if(informe.enviadas.length||informe.rechazadas.length)alReintentar?.(informe);
-    return informe;
-  }
-  const reintentar=()=>enCurso??=vaciar().finally(()=>{enCurso=null;});
-  const intentar=()=>{if(cola().length)reintentar().catch(()=>{});};
-  async function ordenar(o,datos){
-    const r=await mandar(o,datos);
-    intentar();
-    return r;
-  }
-  async function entregar({codigo,jornada,resultado}){
-    const q={codigo,jornada,resultado};
-    guardar([...cola().filter(p=>!misma(p,q)),q]);
-    try{const r=await mandar('entregar',q);quitar(q);intentar();return r;}
-    catch(e){
-      if(!pasajero(e)){quitar(q);throw e;}
-      const p=fallo(GUARDADO,e.error,e.http);p.pendiente=true;throw p;
-    }
-  }
-  eventos?.addEventListener?.('online',intentar);
-  return {
-    perfil:perfil=>ordenar('perfil',{perfil}),
-    yo:()=>ordenar('yo'),
-    convocar:({mani,plazo})=>ordenar('convocar',{mani,plazo}),
-    ver:({codigo})=>ordenar('ver',{codigo}),
-    sentarse:({codigo,equipo})=>ordenar('sentarse',{codigo,equipo}),
-    levantarse:({codigo})=>ordenar('levantarse',{codigo}),
-    jugar:({codigo})=>ordenar('jugar',{codigo}),
-    entregar,
-    cerrar:({codigo})=>ordenar('cerrar',{codigo}),
-    frase:({codigo,frase})=>ordenar('frase',{codigo,frase}),
-    salir:({codigo})=>ordenar('salir',{codigo}),
-    publicar:async doc=>{const {codigo}=await ordenar('publicar',{doc});return {codigo,enlace:new URL('/#mani='+codigo,api).href};},
-    abrir:({codigo})=>ordenar('abrir',{codigo}),
-    borrarme:async()=>{const r=await mandar('borrarme');guardar([]);return r;},
-    pendientes:()=>cola().map(({codigo,jornada})=>({codigo,jornada})),
-    reintentar
-  };
-}
-const publicar=async doc=>crearCompania({clave:claveDe(),eventos:null}).publicar(doc);
-
-return {crearCompania,publicar};})();
 const M_sala_js=(()=>{
 const {COLORES,FRASES,apuntarMani,borrarPerfil,cargarPerfil,guardarPerfil,nuevaCara,publico,revisarApodo,validar}=M_perfil_js;
 const {textoDe}=M_objetivos_js;
@@ -20387,6 +20479,7 @@ const {crearCamara}=M_camara_js;
 const {crearOjos}=M_ojos_js;
 const {redaccion,portada:diario,hoja:hojaDelDiario,candidatas,titular,datosDePortada}=M_portada_js;
 const {pieDeFoto}=M_movil_js;
+const {crearOpinion}=M_opinion_js;
 const {crearCompartir,laminaFoto,laminaPortada}=M_compartir_js;
 const {fotoDePortada}=M_prensa_js;
 const {boton}=M_ficha_js;
@@ -20430,6 +20523,7 @@ const v={zoom:1,mira:null,sobre:'',marca:null},sonido=crearSonido(),cinta=crearC
 function hacer(o,...d){if((modo==='juego'||modo==='turno')&&s)cinta.orden(s,o,d);const ok=ordenar(s,o,...d);if(ok&&o==='compartir'&&d[0])comparte(d[0],tr('{nombre}, en Corrillo: «{texto}»',{nombre:who(s.ctrl).name,texto:redes(s).posts[0].text}));return ok;}
 const escena=crearEscena($('#stage')),semilla=()=>Date.now()%99991+1;
 const hoja=crearCompartir({sonar:k=>{sonido.despertar();sonido.suena(k);}});
+const buzon=crearOpinion({version:document.querySelector('meta[name=version]')?.content,sonar:k=>{sonido.despertar();sonido.suena(k);}});
 const camara=crearCamara({escena,hacer,v,alCerrar:()=>P.pintar(),calma:()=>opt.calm});
 const ojos=crearOjos({escena,hacer,v,ocupado:()=>!!P.modal,sonar:(k,d)=>{sonido.despertar();sonido.suena(k,d);}});
 const dron=crearDron({escena,v,guardar,recordar:store,calma:()=>opt.calm,lugar:s=>LEVELS[s.level].name+'. '+optOf(s,s.seg).name,sonar:k=>sonido.suena(k),alCerrar:()=>P.pintar()});
@@ -20523,6 +20617,7 @@ function menu(a){
     case 'next':{const n=siguiente();n&&asambleaTras(s.level)?asamblea(s.level):n?mision(n):menu('asamblea');break;}
     case 'paso':{const n=pasoTerminado(propia?.ctx,s.ended.kind,carryFrom(s));n?jugar(empezarDoc(n.doc,n.equipo,n.ctx.carry,semilla()),n):editor(propia?.ctx?.campana?{campana:propia.ctx.campana}:{mani:propia?.doc.id});break;}
     case 'portada':hacer('portada',+q);prensa();break;
+    case 'opinion':buzon.abre();break;
     case 'enviar':{const [,que,n]=a.split(':');enviar(que,n);break;}
     case 'menu':persistir();inicio();break;
     case 'back':volver();break;
