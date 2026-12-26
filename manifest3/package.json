@@ -1,6 +1,6 @@
 {
   "name": "manifest3",
-  "version": "0.0.4-alfa",
+  "version": "0.0.5-dev",
   "private": true,
   "type": "module",
   "scripts": {
