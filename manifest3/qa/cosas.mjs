@@ -2,7 +2,7 @@ import {launch,sleep} from './cdp.mjs';
 const n=process.argv[2]||'pc',out=process.argv[3]||'qa/cosas',[w,h,m]={pc:[1280,760,false],vert:[390,844,true],hor:[844,390,true]}[n];
 const p=await launch(w,h);let mal=0;const ok=(t,v,x='')=>{console.log((v?'BIEN ':'MAL  ')+n+' '+t+' '+x);if(!v)mal++;};
 const foto=k=>p.shot(out+'/'+n+'-'+k+'.jpg'),en=x=>p.ev('(()=>{const S=qa.s,L=qa.lead(S),pon=(q,x,y)=>{q.x=q.ox=x;q.y=q.oy=y;q.ord="sola";q.stay=true;q.tx=null;};'+x+'})()');
-const empieza=async(l,x)=>{await p.ev("qa.mision('"+l+"')");await sleep(400);await en("S.ev=null;qa.P.cerrar();S.cops=[];"+x);await sleep(2000);};
+const empieza=async(l,x)=>{await p.send('Input.dispatchMouseEvent',{type:'mouseMoved',x:w/2,y:h/2});await p.ev("qa.mision('"+l+"')");await sleep(400);await en("S.ev=null;qa.P.cerrar();S.cops=[];"+x);await sleep(2000);};
 const caja=q=>p.ev("(()=>{const b=[...document.querySelectorAll('"+q+"')].find(b=>b.offsetParent&&!b.disabled);if(!b)return null;b.scrollIntoView({block:'nearest',inline:'nearest'});const r=b.getBoundingClientRect();return [r.x+r.width/2,r.y+r.height/2,r.width,r.height,r.left>=0&&r.right<=innerWidth+1,document.elementFromPoint(r.x+r.width/2,r.y+r.height/2)?.closest('[data-a]')===b]})()");
 async function pulsa(t,q){let b=null;for(let i=0;i<20&&!b;i++){b=await caja(q);if(!b)await sleep(120);}ok(t,b&&b[4]&&b[5]&&(!m||b[2]>=43&&b[3]>=43),JSON.stringify(b));if(b)await p.click(b[0],b[1]);await sleep(350);}
 const toca=async(x,y)=>{await p.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x,y}]});await p.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});};

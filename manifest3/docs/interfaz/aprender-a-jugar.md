@@ -2,7 +2,7 @@
 titulo: Aprender a jugar
 resumen: Cómo se enseña cada control en su momento: la guía de cada objetivo, la flecha, el botón resaltado y las piezas que se van abriendo.
 estado: hecho
-actualizado: 2026-12-24
+actualizado: 2026-12-26
 codigo: [src/guia.js, src/pantalla.js, src/style.css, src/etapas.js]
 skills: [ampliar-misiones, mobile-friendly]
 ---
@@ -78,7 +78,7 @@ Tras «¡Vamos!», el grupo deja lo que estaba haciendo y se junta durante dos s
 |---|---|---|
 | Cuatro gatos | Acércate a Mónica | Lo que lleva cada persona y la cacerola |
 | | Ponte en el lugar de Mónica | Las caras de «Viene con», para cambiar de persona |
-| | Pide a tu gente que eche a andar | «Pedir», solo con «¡Vamos!» y la música |
+| | Pide a tu gente que eche a andar | El megáfono de «Pedir», solo con «¡Vamos!» y la música |
 | | El mismo | El mapa, con el recorrido |
 | | Haced el recorrido hasta la plaza de la Vila | «¡Parad!», las consignas, el reloj de los controles de tiempo y «Volver con tu grupo», si te alejas |
 | La víspera | Pon la mani en marcha | Energía, miedo, activismo y valor |

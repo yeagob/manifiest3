@@ -276,7 +276,7 @@ export function crearEscena(cv,{calidad=elegirCalidad()}={}){
     for(const b of s.speech){const p=get(s,b.id)||s.npcs.find(p=>p.id===b.id);if(!p)continue;const j=saltitos.paso(p,reloj),X=sx(j.x,j.y);if(X<-40*d||X>V.W+40*d)continue;const q=bocadillo(R,d,b.text,Math.min(230,V.W/d-60)),w=q.w*d/2,x=V.W>w*2?clamp(X,w,V.W-w):X;let y=sy(p.y)-ppm*sc(p.y)*2.1-(p.doubt?30*d:0);
       if(libre&&Math.abs(x-libre.x)<w+libre.w&&y>libre.arriba&&y-q.oy*d<libre.abajo)y=libre.arriba;pon(q,x,Math.max((q.oy+70)*d,y),d);
     }
-    if(mio&&mio.role!=='arrested')senalar(s,V,mio,v);
+    if(mio&&mio.role!=='arrested'&&!v.soy)senalar(s,V,mio,v);
   }
   const tamano=(V,k)=>Math.max(112*V.D,k*.95);
   function hueco(s,V,p){const j=saltitos.paso(p,reloj),k=V.ppm*V.sc(j.y),Y=V.sy(j.y),alto=Y-k*cima(s,p);return {x:V.sx(j.x,j.y),w:k*.3,arriba:alto-.62*tamano(V,k),abajo:Y-k*.9};}
@@ -337,7 +337,7 @@ export function crearEscena(cv,{calidad=elegirCalidad()}={}){
   function tocar(s,X,Y,cosas=false){
     if(!P.sx)return null;let b=null,m=1e9;
     if(cosas)for(const o of s.cops){const q=caja(o);if(X>q.x0-6&&X<q.x1+6&&Y>q.y0&&Y<q.y1)return {k:'agente',o};}
-    else for(const p of [...s.people,...s.npcs]){if(p.role==='gone'||p.role==='arrested')continue;const q=caja(p),g=v0.tactil?8:0;if(X<q.x0-g||X>q.x1+g||Y<q.y0-g||Y>q.y1+g)continue;const n=Math.abs(X-(q.x0+q.x1)/2)/(q.x1-q.x0)*1.6-p.y*(p.id===yo?.6:.5);if(n<m){m=n;b=p;}}
+    else for(const p of [...s.people,...s.npcs]){if(p.role==='gone'||p.role==='arrested')continue;const q=caja(p),g=v0.tactil?14:0;if(X<q.x0-g||X>q.x1+g||Y<q.y0-g||Y>q.y1+g)continue;const roza=X<q.x0||X>q.x1||Y<q.y0||Y>q.y1;const n=Math.abs(X-(q.x0+q.x1)/2)/(q.x1-q.x0)*1.6-p.y*(p.id===yo?.6:.5)+(roza?6:0);if(n<m){m=n;b=p;}}
     if(lleva&&!cosas)for(let i=0;i<=LONAS;i+=2){const {x,y,k}=puntoLona(P,i);if(Math.abs(X*D-x)<k*.14+3&&Y*D>y-SUBE*k&&Y*D<y+BAJA*k&&(!b||b.y<telaEn(lleva,i/LONAS).y))return {k:'pancarta'};}
     if(b)return s.npcs.includes(b)?{k:'npc',o:b}:{k:'persona',p:b};
     for(const o of s.suelo||[]){const [x,y]=pantalla(o.x,o.y),r=Math.max(v0.tactil?24:16,P.ppm*P.sc(o.y)/D*.3);if(Math.abs(X-x)<r&&Math.abs(Y-y+r*.4)<r)return {k:'suelto',o};}

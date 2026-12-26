@@ -2,8 +2,8 @@
 titulo: Requisitos de móvil
 resumen: Qué tiene que cumplir todo lo que se ve para funcionar en móvil, y cómo se comprueba.
 estado: hecho
-actualizado: 2026-12-23
-codigo: []
+actualizado: 2026-12-26
+codigo: [qa/palanca.mjs]
 skills: [mobile-friendly]
 ---
 # Requisitos de móvil
@@ -42,7 +42,7 @@ El juego se maneja entero con el dedo, en vertical y en horizontal, desde 320 p�
 |---|---|
 | Vertical | Hasta 760 píxeles de ancho, en vertical. Tarjeta y botones apilados abajo |
 | Vertical bajo | Además, hasta 640 de alto. Se oculta la explicación del objetivo |
-| Horizontal | Hasta 520 píxeles de alto, en horizontal. Menos altura en todo y dos acciones |
+| Horizontal | Hasta 520 píxeles de alto, en horizontal. Todo lo de abajo cabe en una sola fila: la tarjeta en una tira, los huecos y el megáfono |
 | General | El resto: tableta y ordenador |
 
 En pantallas táctiles grandes, los botones pequeños de la disposición general también crecen a 44 píxeles.
@@ -55,11 +55,12 @@ Desde `manifest3`, después de `node build.mjs`:
 |---|---|
 | `node qa/tamanos.mjs <tamaño> <carpeta>` | Capturas de cada pantalla, desbordes y botones pequeños. Tamaños: `pc`, `vert`, `hor`, `mini`, `tab` |
 | `node qa/tactil.mjs` | Un recorrido con toques de verdad: caminar, arrastrar, pellizcar, DNI, ficha, mapa, saltos, gritos y teléfono |
-| `node qa/fijadas.mjs <tamaño> <carpeta>` | Que no haya más de cinco botones, lo reciente, fijar con la chincheta y con el dedo, e interactuar. Usa `prueba.html` |
+| `node qa/fijadas.mjs <tamaño> <carpeta>` | Que no haya más de cuatro huecos y el megáfono, lo reciente, fijar con la chincheta y con el dedo, e interactuar. Usa `prueba.html` |
 | `node qa/tiempo.mjs <tamaño> <carpeta>` | Las velocidades y que en pausa no cambie nada. Usa `prueba.html` |
 | `node qa/llegada.mjs <tamaño> <carpeta>` | La distancia, el final en el mapa y los botones de parar y seguir. Usa `prueba.html` |
 | `node qa/cruce.mjs <tamaño> <carpeta>` | Elegir la ruta en un cruce, por la línea y por el letrero. Usa `prueba.html` |
 | `node qa/paneles.mjs <tamaño> <carpeta>` | Que todo se cierra al pinchar fuera sin caminar, el DNI, el cambio de persona y el objetivo destacado. Usa `prueba.html` |
+| `node qa/palanca.mjs <tamaño> <carpeta>` | Caminar y correr con la palanca, elegir a ocho personas tocándolas entre la gente y volver con la cara del borde. Usa `prueba.html` |
 | `node qa/teclado.mjs` | Teclado, paso del ratón y dar un objeto |
 
 ## Límites medidos
