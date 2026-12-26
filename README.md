@@ -46,6 +46,8 @@ Cuando alguien duda, hay que acercarse y entender qué le pasa. Si no, se va.
 
 **Ya funciona en la calle:** el [inventario de cada persona](manifest3/docs/acciones/inventario/INDICE.md), con objetos que se pasan de mano en mano y su DNI, y la [policía infiltrada](manifest3/docs/policia/infiltrados.md).
 
+**Los dos lados:** «Nueva partida» pregunta si se juega con la mani o [como la policía](manifest3/docs/policia/campana.md), que dirige la misma historia por radio.
+
 **En construcción:**
 
 - Una mani grande de verdad, que se recorre de la cabeza a la cola, pensada para representar hasta 10.000 personas.

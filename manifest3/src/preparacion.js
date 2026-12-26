@@ -19,7 +19,7 @@ export function abrirPrevia({level,s,indice=0,consigna={},calma=()=>false,guarda
   const quien=(id,dice,sub='')=>'<div class="habla"><img src="'+caraDe(id)+'" alt=""><div class="texto"><p class="nombre"><b>'+esc(nombreDe(id))+'</b> '+esc(sub||(NPC[id]?.job??''))+'</p><p class="dice">'+esc(dice)+'</p></div></div>';
   function pintar(){
     const e=P.escenas[i],p=e.pasos[j],k=p.decide,sigue='<div class="choices row">'+boton('sigue',ultima()?tr('Salir a la calle'):tr('Seguir')).replace('data-a=','data-b=')+'</div>';let h;
-    if(k&&!tras)h='<h2 class="pv-pregunta">'+ic(DECIDES[k].i)+'<span>'+DECIDES[k].pregunta+'</span></h2><div class="pv-ops">'+opcionesDe(level,k).map((o,n)=>'<button data-b="ans:'+n+'">'+ic(o.i)+'<b>'+o.t+'</b><small>«'+o.dice+'»</small></button>').join('')+'</div>';
+    if(k&&!tras)h='<h2 class="pv-pregunta">'+ic(DECIDES[k].i)+'<span>'+DECIDES[k].pregunta+'</span></h2><div class="pv-ops">'+opcionesDe(level,k).map((o,n)=>'<button data-b="ans:'+n+'">'+ic(o.i)+'<b>'+o.t+'</b><small>'+tr('«{x}»',{x:o.dice})+'</small></button>').join('')+'</div>';
     else if(tras)h=quien(tras.quien,tras.dice,AGENTES[tras.quien]?tr('Agente'):'')+efectosHtml(tras.e)+sigue;
     else h=quien(p.quien,p.dice)+sigue;
     panel.innerHTML=consignaHtml(level,q,pide)+h;panel.scrollTop=0;panel.classList.toggle('decide',!!k&&!tras);panel.focus({preventScroll:true});estado.habla=tras?.quien||p.quien;ultimo=-1;

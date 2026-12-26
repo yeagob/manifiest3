@@ -10,5 +10,6 @@ export const EN={
   'Saltar':'Skip',
   'Salir a la calle':'Go out into the street',
   'Seguir':'Continue',
-  'Agente':'Officer'
+  'Agente':'Officer',
+  '«{x}»':'“{x}”'
 };

@@ -184,6 +184,8 @@ La mani final sobre el plano de Valencia: en negro la ruta acordada, en azul las
 
 ![Título Manifiest! sobre la mani, con los botones del menú principal](../../capturas/interfaz/portada.jpg)
 
+![Elegir entre la mani y la policía](../../capturas/interfaz/elegir-bando.jpg) ![En vertical](../../capturas/interfaz/elegir-bando-vertical.jpg) ![En horizontal](../../capturas/interfaz/elegir-bando-horizontal.jpg)
+
 El menú principal, con la mani detrás. Arriba a la derecha, compartir y el código en GitHub.
 
 ## Elegir misión
