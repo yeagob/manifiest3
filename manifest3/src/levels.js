@@ -64,6 +64,15 @@ LEVELS.turno={...LEVELS.cordon,id:'turno',name:tr('El turno de Ferrer'),group:tr
 {const {length,start,at,objects,walls,cordon,police,plaza,peds}=LEVELS.grande;
 LEVELS.diezmil={...LEVELS.turno,id:'diezmil',name:tr('Diez mil en Barcelona'),text:tr('Mandas hasta 1.300 agentes, en escuadrones de cincuenta o más.'),policias:1300,kicker:LEVELS.grande.kicker,length,start,at,objects,walls,cordon,police,plaza,peds,blocks:LEVELS.grande.blocks.map(b=>({...b}))};
 LEVELS.diezmilmadrid={...LEVELS.diezmil,id:'diezmilmadrid',name:tr('Diez mil en Madrid'),text:tr('Mandas hasta 1.000 agentes, en escuadrones de cincuenta o más.'),policias:1000,blocks:LEVELS.grande.blocks.map(b=>({...b})),objects:LEVELS.grande.objects,walls:LEVELS.grande.walls.map(w=>({...w}))};}
+const espejo=(id,de,o)=>{const {parar,centro,canto,oyentes,paseo,lleva,at,desalojo,salida,...L}=LEVELS[de];LEVELS[id]={...L,id,espejo:de,mando:true,group:tr('La policía de San Telmo'),foco:null,lead:'eli',cierre:'acompanada',blocks:L.blocks.map(b=>({...b})),...o};};
+espejo('poligatos','gatos',{name:tr('Servicio ordinario'),kicker:tr('Domingo, a las doce'),text:tr('Diez personas van a la plaza. Seguir, cuidar y vigilar.'),pide:'acompanar',ordenes:['acompanar','retirar'],tutorial:true,prohibe:[],llaman:[[.12,'cruzar'],[.62,'diez']]});
+espejo('polivispera','vispera',{name:tr('Corte de calle'),kicker:tr('Miércoles, por la noche'),text:tr('Vienen más y hay una calle que no pueden usar.'),pide:'vigilar',ordenes:['acompanar','linea','retirar'],charla:true,prohibe:[1],llaman:[[.08,'nino'],[.42,'balcon'],[.74,'reparto']]});
+espejo('polipapel','papel',{name:tr('Ojos en el mercado'),kicker:tr('Jueves, por la mañana'),text:tr('Carteles, pintadas y mucha gente. Decides qué se identifica y qué no.'),start:88,pide:'vigilar',ordenes:['acompanar','linea','retirar','relevar','detener'],charla:true,prohibe:[4,6],llaman:[[.05,'carteles'],[.28,'puesto'],[.52,'pintada'],[.78,'camara']]});
+espejo('policompas','compas',{name:tr('Relevo'),kicker:tr('Jueves, a mediodía'),text:tr('Sesenta personas, tambores y un turno que se alarga. Cuida a tu gente.'),start:88,pide:'disolver',ordenes:['acompanar','linea','retirar','relevar','detener','cargar'],charla:true,disuelve:true,prohibe:[4,6],llaman:[[.05,'cansados'],[.28,'desmayo'],[.52,'insulto'],[.78,'prisa']]});
+Object.assign(LEVELS.turno,{kicker:tr('Jueves, por la tarde'),pide:'cerrar',llaman:[[.15,'primo'],[.5,'imagen'],[.9,'insulto']]});
+Object.assign(LEVELS.diezmil,{pide:'cerrar',llaman:[[.05,'nino'],[.2,'camara'],[.38,'desmayo'],[.55,'imagen'],[.72,'insulto'],[.88,'cansados']]});
+Object.assign(LEVELS.diezmilmadrid,{pide:'cerrar',llaman:LEVELS.diezmil.llaman});
+espejo('polidesalojo','desalojo',{name:tr('La llave'),kicker:tr('Viernes, de madrugada'),text:tr('El edificio es municipal y hay orden de vaciarlo. Dentro y fuera hay gente.'),cierre:'precintada',cordon:73,precinto:true,charla:true,pide:'desalojar',prohibe:[],llaman:[[14,'abogada'],[60,'mayores']],police:{...LEVELS.desalojo.police,vans:[]}});
 const reforzados=new Map();
 export const bloquesDe=(id,n=0)=>{
   const l=LEVELS[id].blocks;if(!n)return l;const k=id+n;if(reforzados.get(k)?.de!==l){const i=l.findIndex(b=>b.refuerza),j=i<0?l.findLastIndex(b=>!b.off&&!b.wait):i;reforzados.set(k,{de:l,blocks:l.map((b,q)=>q===j?{...b,n:b.n+n}:b)});}
@@ -71,7 +80,8 @@ export const bloquesDe=(id,n=0)=>{
 };
 export const personasDe=id=>LEVELS[id].blocks.reduce((n,b)=>n+(b.off||b.wait?0:b.n),0);
 export const ORDEN=['gatos','vispera','papel','compas','cordon'];
-export const OTRO_LADO=['turno','diezmil','diezmilmadrid'];
+export const ORDEN_POLICIA=['poligatos','polivispera','polipapel','policompas','turno','polidesalojo'];
+export const OTRO_LADO=['diezmil','diezmilmadrid'];
 export const APARTE=['leccion','corro','cuidar','directo','tapadas','desalojo','grande'];
 export const GRAFFITI = [
   {id:'tinta',lines:[tr('LA TINTA'),tr('NO SE BORRA')],color:'#1f4f52'},

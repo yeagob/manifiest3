@@ -2,7 +2,6 @@ export const EN={
   'Informe de heridos':'Injury report',
   '{nombre}, en Corrillo: «{texto}»':'{nombre}, on Corrillo: “{texto}”',
   'Seguir':'Continue',
-  'Saltar':'Skip',
   'Creada por ti.':'Created by you.',
   'Una foto de Manifiest':'A photo from Manifiest',
   '{pie}. Mi foto de la mani en Manifiest.':'{pie}. My photo of the march in Manifiest.',

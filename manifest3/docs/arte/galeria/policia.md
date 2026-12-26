@@ -2,7 +2,7 @@
 titulo: Capturas de policía
 resumen: Capturas de la policía y de las personas infiltradas.
 estado: en-curso
-actualizado: 2026-12-25
+actualizado: 2026-12-26
 codigo: []
 skills: []
 ---
@@ -23,6 +23,7 @@ Estás en: [Documentación de Manifiest](../../INDICE.md) › [Arte](../INDICE.m
 - [Disolver por los lados](#disolver-por-los-lados)
 - [Una detención](#una-detención)
 - [Al mando de la policía](#al-mando-de-la-policía)
+- [La campaña](#la-campaña)
 - [Vehículos, luces y gas](#vehículos-luces-y-gas)
 - [Los dos niveles y la comitiva](#los-dos-niveles-y-la-comitiva)
 - [Heridos](#heridos)
@@ -139,6 +140,36 @@ El aviso dice a quién detienen y cuánto queda para rodearle.
 ![El mapa, en vertical](../../capturas/policia/escuadrones-mapa-vertical.jpg)
 
 Cómo se juega está en [Al mando de la policía](../../policia/al-mando.md).
+
+## La campaña
+
+![La introducción de la campaña](../../capturas/policia/campana-introduccion.jpg)
+
+![El primer servicio y sus tres encargos](../../capturas/policia/campana-primer-servicio.jpg)
+
+![La delegada recibe a la comisaria y a la capitana](../../capturas/policia/preparacion-despacho.jpg)
+
+![Se decide el grado de fuerza](../../capturas/policia/preparacion-fuerza.jpg)
+
+![Lo que cambia al elegir](../../capturas/policia/preparacion-efecto.jpg)
+
+![La preparación, en vertical](../../capturas/policia/preparacion-vertical.jpg)
+
+![La preparación, en horizontal](../../capturas/policia/preparacion-horizontal.jpg)
+
+![Una llamada por radio](../../capturas/policia/radio-llamada.jpg)
+
+![Una llamada, en vertical](../../capturas/policia/radio-vertical.jpg)
+
+![Una llamada, en horizontal](../../capturas/policia/radio-horizontal.jpg)
+
+![La puerta de la imprenta](../../capturas/policia/desalojo-puerta.jpg)
+
+![La puerta, en vertical](../../capturas/policia/desalojo-vertical.jpg)
+
+![La última vuelta al cuartel](../../capturas/policia/desalojo-vuelta.jpg)
+
+Van en el orden en que se juegan.
 
 ## Vehículos, luces y gas
 

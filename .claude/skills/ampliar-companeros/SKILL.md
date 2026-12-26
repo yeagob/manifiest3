@@ -7,6 +7,8 @@ description: Cómo añadir o cambiar lo que deciden por su cuenta los compañero
 
 Lee antes `manifest3/docs/personas/companeros.md`: explica quiénes son, cómo deciden y qué no pueden hacer. Lo que hace el resto de la mani va en la skill `ampliar-autonomia`.
 
+Cuando el cambio defina o haga evolucionar a una persona concreta, usa antes `herbert-marcuse`: sus reacciones han de expresar su vida y su arco, sin imponer una única forma de pensar.
+
 ## Añadir un comportamiento
 
 Es una entrada de `COMPORTAMIENTOS`.

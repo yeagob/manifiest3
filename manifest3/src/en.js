@@ -81,6 +81,7 @@ import {EN as nucleo} from './en/nucleo.js';
 import {EN as objetivos} from './en/objetivos.js';
 import {EN as objetos} from './en/objetos.js';
 import {EN as ojos} from './en/ojos.js';
+import {EN as opinion} from './en/opinion.js';
 import {EN as pancarta} from './en/pancarta.js';
 import {EN as palanca} from './en/palanca.js';
 import {EN as pantalla} from './en/pantalla.js';
@@ -116,6 +117,12 @@ import {EN as vestuario} from './en/vestuario.js';
 import {EN as video} from './en/video.js';
 import {EN as vistas} from './en/vistas.js';
 import {EN as vitrina} from './en/vitrina.js';
+import {EN as bandos} from './en/bandos.js';
+import {EN as campana} from './en/campana.js';
+import {EN as llamadas} from './en/llamadas.js';
+import {EN as precinto} from './en/precinto.js';
+import {EN as preparacion} from './en/preparacion.js';
+import {EN as preparaciones} from './en/preparaciones.js';
 import {EN as voces} from './en/voces.js';
 export const EN=Object.assign({},
   acciones,
@@ -201,6 +208,7 @@ export const EN=Object.assign({},
   objetivos,
   objetos,
   ojos,
+  opinion,
   pancarta,
   palanca,pantalla,
   papeles,
@@ -235,5 +243,11 @@ export const EN=Object.assign({},
   video,
   vistas,
   vitrina,
+  bandos,
+  campana,
+  llamadas,
+  precinto,
+  preparacion,
+  preparaciones,
   voces
 );

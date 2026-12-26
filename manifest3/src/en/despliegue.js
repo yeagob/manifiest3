@@ -31,12 +31,7 @@ export const EN={
   'Quitar: {a}':'Remove: {a}',
   'Poner: {a}':'Add: {a}',
   'Deshacer este grupo':'Disband this team',
-  'Eres la capitana Ferrer. Bajan {n} personas hacia la plaza de la Vila y tienes {a} agentes.':'You are Captain Ferrer. {n} people are coming down to Town Hall Square and you have {a} officers.',
-  'Delegación prohíbe {calles}.':'The Government Office has forbidden {calles}.',
-  'En el mapa':'On the map',
-  'Con policía, y cuántos agentes':'With police, and how many officers',
   'Prohibida y sin cerrar':'Forbidden and not closed off',
-  'Por ahí puede salir la gente':'People can leave this way',
   'Sin repartir':'Not assigned',
   '{n} grupos':'{n} teams',
   'Crear un grupo':'Create a team',
@@ -60,5 +55,12 @@ export const EN={
   '{n} escuadrones':'{n} squadrons',
   'Crear un escuadrón':'Create a squadron',
   'de {n} como mínimo':'at least {n}',
-  'Deshacer este escuadrón':'Disband this squadron'
+  'Deshacer este escuadrón':'Disband this squadron',
+  'de las familias':'from the families',
+  'en la mani':'on the march',
+  'agentes':'officers',
+  'Delegación quiere cerrar':'Headquarters wants it closed',
+  'Prohibido el paso, y cerrado':'Forbidden, and closed off',
+  'Con policía':'With police',
+  'Salida para la gente':'Way out for people'
 };

@@ -66,7 +66,9 @@ La base se llama `manifiest3`, está en Dublín y tiene el plan `starter`, de 0 
 
 Vercel guarda `TURSO_DATABASE_URL` y `TURSO_AUTH_TOKEN` en el proyecto, solo para producción. Las tablas se crean solas con la primera petición.
 
-Si al publicar falta alguna de las dos, `servidor/publicar.mjs` marca la página con `data-compania="no"`. Entonces el menú no enseña «Jugar en compañía», el editor no ofrece «Publicar» y los enlaces `#mani=` abren el menú.
+Si al publicar falta alguna de las dos, `servidor/publicar.mjs` marca la página con `data-compania="no"`. Entonces el menú no enseña «Jugar en compañía», el editor no ofrece «Publicar», no sale el bichito de las opiniones y los enlaces `#mani=` abren el menú.
+
+Cómo leer lo que hay en la base, desde un ordenador o desde la nube, está en [Opiniones](opiniones.md#leerlas).
 
 ## Qué se sube
 

@@ -11,6 +11,8 @@ import {abrirBase,abrirLocal,abrirTurso} from '../servidor/base.mjs';
 import {arrancar} from '../servidor/local.mjs';
 import {atender,POR_IP} from '../servidor/atender.mjs';
 import {publicar as preparar} from '../servidor/publicar.mjs';
+import {abrirLectura,leerOpiniones} from '../servidor/opiniones.mjs';
+import {limpiarOpinion,sitioDe} from '../src/opinion.js';
 import {crearCompania} from '../src/compania.js';
 import {empezarParte,resumir} from '../src/huellas.js';
 import {FRASES} from '../src/perfil.js';
@@ -316,13 +318,36 @@ test('sin conexión la entrega espera en su sitio y sale al volver',async()=>{
   await assert.rejects(b.entregar({codigo:uno,jornada:1,resultado:resultado()}),e=>e.pendiente);assert.equal(b.pendientes().length,1);
   const c=crearCompania({url:m.url,clave:hex(),almacen:nuevoAlmacen(),eventos:null,esperar:async()=>{},pedir:async()=>new Response('<html>',{status:502})});await falla(c.ver({codigo:uno}),'servidor',502);
 });
+for(const tipo of ['local','turso'])test(tipo+': una opinión se guarda sin perfil y se lee en el informe',async()=>{
+  const m=await montar(tipo),a=m.cliente(''),dia=24*HORA;
+  assert.equal((await leerOpiniones(m.base)).tabla,false);
+  await falla(a.opinar({opinion:' \n ',problema:''}),'opinion',400);
+  assert.deepEqual(await a.opinar({opinion:'  Me gusta\u0000 mucho. ñ ',problema:'x'.repeat(3000),donde:'constructor',version:'0.0.4-dev',idioma:'es',id:'mio'}),{});
+  m.reloj.t+=8*dia;await a.opinar({problema:'No oigo nada',donde:'android',version:'<b>',idioma:'en'});
+  const r=await leerOpiniones(m.base,{dias:7,ahora:m.reloj.t});
+  assert.deepEqual([r.tabla,r.total,r.nuevas],[true,2,1]);assert.deepEqual(r.opiniones,[{fecha:new Date(m.reloj.t).toISOString(),opinion:'',problema:'No oigo nada',donde:'android',version:'',idioma:'en'}]);
+  const [,vieja]=(await leerOpiniones(m.base,{dias:30,ahora:m.reloj.t})).opiniones;assert.equal(vieja.opinion,'Me gusta  mucho. ñ');assert.equal(vieja.problema.length,2000);assert.equal(vieja.donde,'otro');assert.equal(vieja.version,'0.0.4-dev');
+});
+test('las opiniones tienen un tope por conexión y otro al día',async()=>{
+  const m=await montar(),pedir=ip=>atender(new Request('http://x/api/manifiest',{method:'POST',headers:{'x-forwarded-for':ip},body:JSON.stringify({o:'opinar',opinion:'Bien'})}),m.base,{ahora:m.reloj.t}).then(r=>r.status);
+  for(let i=0;i<POR_IP.opiniones.max;i++)assert.equal(await pedir('pesada'),200);assert.equal(await pedir('pesada'),429);
+  for(let i=POR_IP.opiniones.max;i<300;i++)assert.equal(await pedir('casa'+i),200);assert.equal(await pedir('tarde'),429);
+  m.reloj.t+=25*HORA;assert.equal(await pedir('tarde'),200);
+});
+test('el sitio donde se juega se propone solo y la lectura pide su acceso',async()=>{
+  const S={android:'Mozilla/5.0 (Linux; Android 15; Pixel) Chrome/140 Mobile Safari',tableta:'Mozilla/5.0 (Linux; Android 15; Tab) Chrome/140 Safari',iphone:'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) Mobile',windows:'Mozilla/5.0 (Windows NT 10.0)',mac:'Mozilla/5.0 (Macintosh; Intel Mac OS X)',linux:'Mozilla/5.0 (X11; Linux x86_64)',otro:''};
+  for(const [k,userAgent] of Object.entries(S))assert.equal(sitioDe({userAgent}),k);assert.equal(sitioDe({userAgent:S.mac,maxTouchPoints:5}),'tableta');
+  assert.equal(limpiarOpinion({opinion:5,problema:null}),null);
+  await assert.rejects(abrirLectura({}),/LECTURA_DATABASE_URL/);
+  const t=await tursoDeMentira();assert.equal((await leerOpiniones(await abrirLectura({LECTURA_DATABASE_URL:t.url,LECTURA_AUTH_TOKEN:'ficha'}))).tabla,false);
+});
 test('ninguna consulta recorre una tabla entera',async()=>{
   const m=await montar(),l=await m.gente(),[a]=l,{codigo:p}=await a.publicar(campana()),{convocatoria:{codigo}}=await a.convocar({mani:{codigo:p},plazo:5});
   await sentar(l,codigo);await a.frase({codigo,frase:FRASE});await a.jugar({codigo});for(const q of l)await q.entregar({codigo,jornada:1,resultado:resultado()});
-  await a.sentarse({codigo,equipo:'grupo-1'});await a.levantarse({codigo});await a.yo();await a.abrir({codigo:p});m.reloj.t+=6*HORA;await a.ver({codigo});await a.salir({codigo});await a.borrarme();
+  await a.sentarse({codigo,equipo:'grupo-1'});await a.levantarse({codigo});await a.yo();await a.abrir({codigo:p});m.reloj.t+=6*HORA;await a.ver({codigo});await a.salir({codigo});await a.opinar({opinion:'Bien'});await a.borrarme();
   for(const sql of [...m.base.sql].filter(s=>!s.startsWith('CREATE'))){
     const plan=(await m.base.consultar('EXPLAIN QUERY PLAN '+sql,Array(sql.split('?').length-1).fill(null))).filas.map(f=>f.detail);
-    assert.ok(!plan.some(d=>/^SCAN /.test(d)),sql+'\n'+plan.join('\n'));
+    assert.ok(!plan.some(d=>/^SCAN (?!CONSTANT ROW)/.test(d)),sql+'\n'+plan.join('\n'));
   }
 });
 test('la base se elige por el entorno y en Vercel nunca es un archivo',async()=>{

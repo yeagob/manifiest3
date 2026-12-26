@@ -395,5 +395,9 @@ export const EN={
   'Eso no me toca a mí.':'That\'s not my problem.',
   'Hoy no lo veo claro.':'I\'m not sure about it today.',
   'Por la gente: la imprenta es donde nos encontramos.':'For the people: the print shop is where we meet.',
-  'Aprende a imprimir en los talleres de la imprenta y no quiere dejarlo a medias.':'He is learning to print in the print shop\'s workshops and doesn\'t want to leave it half done.'
+  'Aprende a imprimir en los talleres de la imprenta y no quiere dejarlo a medias.':'He is learning to print in the print shop\'s workshops and doesn\'t want to leave it half done.',
+  'Comisaria Ibáñez':'Superintendent Ibáñez',
+  'Comisaría de San Telmo':'San Telmo police station',
+  'Delegada Valls':'Delegate Valls',
+  'Delegación del Gobierno':'Government Office'
 };

@@ -4,7 +4,7 @@ export const equipo=(s,id)=>s.mando.equipos.find(e=>e.id===id);
 export const deEquipo=(s,id)=>s.cops.filter(c=>c.equipo===id);
 export const enPie=(s,id)=>s.cops.filter(c=>c.equipo===id&&!c.fuera&&!c.herido);
 export const cortoDe=id=>LIDERES[id];
-export function avisa(s,text,kind='',eq=''){const l=s.mando.aviso;l.unshift({n:(l[0]?.n||0)+1,t:s.time,text,kind,eq});if(l.length>30)l.length=30;}
+export function avisa(s,text,kind='',eq='',de=''){const l=s.mando.aviso;l.unshift({n:(l[0]?.n||0)+1,t:s.time,text,kind,eq,de:de||(kind==='orden'?'delegacion':eq||'calle')});if(l.length>40)l.length=40;}
 export const mayus=t=>t[0].toUpperCase()+t.slice(1);
 export const elGrupo=(s,id,el=true)=>s.mando.equipos.some(e=>e.ancho===9)?el?tr('el escuadrón de {a}',{a:cortoDe(id)}):tr('escuadrón de {a}',{a:cortoDe(id)}):el?tr('el equipo de {a}',{a:cortoDe(id)}):tr('equipo de {a}',{a:cortoDe(id)});
 export const ElGrupo=(s,id)=>mayus(elGrupo(s,id));

@@ -3,7 +3,7 @@ import {preparar} from './tablas.mjs';
 import {ORDENES,Fallo,identificar,resumenDeClave} from './ordenes.mjs';
 import {tr} from '../src/idioma.js';
 export const TOPE_CUERPO=700*1024;
-export const POR_IP={peticiones:{ms:60000,max:300},perfiles:{ms:3600000,max:60}};
+export const POR_IP={peticiones:{ms:60000,max:300},perfiles:{ms:3600000,max:60},opiniones:{ms:3600000,max:10}};
 const SAL=randomBytes(16),cuentas=new Map();
 const responder=(http,cuerpo,cabeceras={})=>new Response(JSON.stringify(cuerpo),{status:http,headers:{'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store','X-Content-Type-Options':'nosniff',...cabeceras}});
 function contar(tipo,origen,ahora){
@@ -35,7 +35,7 @@ export async function atender(request,base,{ahora=Date.now(),registrar=e=>consol
     const orden=ORDENES[o],clave=/^Bearer ([0-9a-f]{32})$/.exec(request.headers.get('authorization')||'')?.[1];
     if(!clave&&!orden.libre)throw new Fallo(401,'sin-clave',tr('Falta la clave de tu perfil.'));
     await preparar(base);
-    const c={base,ahora,clave:clave?resumenDeClave(clave):'',nuevoPerfil:()=>contar('perfiles',origen,ahora)};
+    const c={base,ahora,clave:clave?resumenDeClave(clave):'',nuevoPerfil:()=>contar('perfiles',origen,ahora),nuevaOpinion:()=>contar('opiniones',origen,ahora)};
     c.yo=await identificar(c,orden.clase);
     if(!c.yo&&!orden.libre)throw new Fallo(401,'sin-perfil',tr('Antes tienes que crear tu perfil.'));
     return responder(200,{ok:true,...await orden.hacer(c,datos)});

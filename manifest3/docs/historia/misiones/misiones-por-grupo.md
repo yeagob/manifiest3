@@ -59,7 +59,7 @@ Estas están construidas y todavía no tienen sitio en la progresión. Están ab
 | [El desalojo](el-desalojo.md) | Quienes guardan la puerta | Disturbios: cuatro cargas ante la imprenta |
 | Diez mil | Toda la mani | Todo a la vez, con rutas y carga final |
 
-Aparte, en «Desde el otro lado», está «El turno de Ferrer», la tarde de «La fila azul» [al mando de la policía](../../policia/al-mando.md). También «Diez mil en Barcelona» y «Diez mil en Madrid», con [escuadrones](../../policia/escuadrones.md).
+Aparte, en «Desde el otro lado», está la [campaña de la policía](../../policia/campana.md), con seis servicios que son la otra cara de estas misiones. También «Diez mil en Barcelona» y «Diez mil en Madrid», con [escuadrones](../../policia/escuadrones.md).
 
 ## Cómo se añade una
 

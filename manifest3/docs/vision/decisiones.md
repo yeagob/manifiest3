@@ -16,6 +16,7 @@ Estás en: [Documentación de Manifiest](../INDICE.md) › [Visión](INDICE.md)
 
 - [Cómo se apunta](#cómo-se-apunta)
 - [26 de diciembre de 2026](#26-de-diciembre-de-2026)
+  - [Elegir bando y campaña de la policía](#elegir-bando-y-campaña-de-la-policía)
 - [25 de diciembre de 2026](#25-de-diciembre-de-2026)
 - [24 de diciembre de 2026](#24-de-diciembre-de-2026)
 - [23 de diciembre de 2026](#23-de-diciembre-de-2026)
@@ -42,11 +43,25 @@ Lo más reciente va arriba, agrupado por día. Cada fila dice qué se decidió y
 
 | Decisión | Afecta a |
 |---|---|
+| Nada de formularios de Google. Las opiniones se envían desde un panel propio, «Danos tu opinión», y se guardan en la base de datos del multijugador. Es para opinar en general, no solo para avisar de errores: pocas preguntas, explicar el problema y dónde se juega. La versión se pasa sola | [Opiniones](../tecnica/opiniones.md) |
+| Claude lee las opiniones una vez a la semana y manda un informe a Santiago. Si llegan muchas, se hará más a menudo | [Opiniones](../tecnica/opiniones.md#la-revisión-semanal) |
 | La frase grande de arriba desaparece: hay que liberar todo el espacio superior. El título de la mani va en pequeño encima del objetivo. Cambia lo decidido el 22 | [Pancarta](../interfaz/pancarta.md) |
 | Los botones del tiempo y del menú son mucho más pequeños, junto al mapa o al título, y solo con icono, sobre todo en móvil | [Pantalla](../interfaz/pantalla.md) |
 | La acción principal es pedir. Su botón es un megáfono con tres rayitas que avisan de que hay más dentro, y se distingue de los demás por color y forma. En el ordenador conserva el texto y en móvil es solo el megáfono | [Pantalla](../interfaz/pantalla.md#pocos-botones) |
 | Las demás acciones van en una barra con huecos que se ven vacíos y se van llenando al fijar o usar algo. Las teclas son del hueco, no del botón | [Pantalla](../interfaz/pantalla.md#pocos-botones) |
 | En móvil tiene que saberse en todo momento quién eres y dónde estás, elegir a alguien tocándole no puede fallar y hay que poder moverse entre mucha gente | [A quién llevas](../interfaz/a-quien-llevas.md), [Controles](../interfaz/controles.md) |
+
+### Elegir bando y campaña de la policía
+
+| Decisión | Afecta a |
+|---|---|
+| «Nueva partida» pregunta primero si se juega con la mani o como la policía, con los dos carteles que ha hecho Santiago. El rótulo de la imagen azul se quita y los textos van debajo de cada título, escritos por el juego para poder traducirlos | [Elegir bando](../interfaz/elegir-bando.md) |
+| En la pantalla de elegir bando se conservan los dos carteles y se rehacen el fondo, el titular y el botón de volver, que quedaban pobres (2026-12-26) | [Elegir bando](../interfaz/elegir-bando.md#la-calle-partida) |
+| La campaña de la policía cubre la misma historia que la de la mani, con el mismo peso y valor | [Campaña de la policía](../policia/campana.md) |
+| Las pantallas de la policía son más visuales, con iconos y menos texto, sobre todo las de vehículos, agentes y equipo | [Iconos](../interfaz/iconos.md) |
+| Antes de cada mani hay una preparación. Si los agentes son pocos se les habla a todos y, si son muchos, la orden baja por jerarquías hasta un equipo | [Preparación](../policia/preparacion.md) |
+| En la preparación se elige el discurso: la actitud, si se permiten «vitaminas», el grado de fuerza y los objetivos que piden desde arriba, que pueden ser disolver, que haya violencia o acompañar en paz | [Preparación](../policia/preparacion.md#qué-se-decide) |
+| Se juega desde la central, por radio: se dan órdenes y se reciben respuestas. La primera mani es un tutorial de seguimiento, cuidado y vigilancia | [La radio](../policia/radio.md) |
 
 ## 25 de diciembre de 2026
 
@@ -72,11 +87,12 @@ Lo más reciente va arriba, agrupado por día. Cada fila dice qué se decidió y
 | Los paneles no tapan la manifestación. Al pinchar en alguien, su cara, su estado, «Ver» e «Interactuar» salen en el panel de abajo. Las cuatro barras, energía, miedo, activismo y valor, se ven a la vez, a la mitad de ancho, y pinchar en alguien de «Viene con» pasa directamente a manejarle | [Persona elegida](../interfaz/ficha.md#la-persona-elegida), [Pantalla](../interfaz/pantalla.md#al-cambiar-de-persona) |
 | La imprenta cerró y los vecinos la recuperaron como centro cultural para crear, aprender, bailar y ver espectáculos. Un banco la quiere comprar. La historia es sencilla, sin trama emotiva. Cambiado el 25 de diciembre de 2026: antes se centraba en la gente mayor y en la madre de Eli | [La imprenta](../historia/la-imprenta.md) |
 | Habrá un tráiler nuevo sobre ese lugar, que haga llorar, con el mismo tono, crescendo, narración y música que el primero. Acaba con «Juega ahora en tu navegador, gratis» | [Guion del segundo tráiler](../produccion/guion-del-trailer.md) |
-| La pantalla principal lleva un icono de compartir, con tres bolitas unidas por dos líneas, uno de GitHub que abre el repositorio y un bichito que abre un formulario de Google. Las fotos del móvil y las portadas del periódico se comparten con un enlace al juego, por los canales normales del móvil y del ordenador | [Compartir](../interfaz/compartir.md#los-iconos-de-la-portada) |
+| La pantalla principal lleva un icono de compartir, con tres bolitas unidas por dos líneas, uno de GitHub que abre el repositorio y un bichito ~~que abre un formulario de Google~~ para dar la opinión, cambiado el 26. Las fotos del móvil y las portadas del periódico se comparten con un enlace al juego, por los canales normales del móvil y del ordenador | [Compartir](../interfaz/compartir.md#los-iconos-de-la-portada) |
 | Hay un modo foto en el que se toma el control de un dron, con filtros. Sus fotos son solo para la biblioteca de quien juega | [Dron](../interfaz/dron.md) |
 | Hay una biblioteca con las portadas conseguidas, las fotos compartidas y las del dron | [Biblioteca](../interfaz/biblioteca.md) |
 | Al final de cada mani se puede ver su vídeo: un dron la sigue desde el aire en diagonal, no cenital, a baja altura, para que se vea bien a la gente. Puede subir un poco si queda mejor | [Vídeo de la mani](../historia/video-de-la-mani.md) |
 | En los cruces, el selector es la propia ruta y no unos botones abajo. Al pasar el ratón o tocarla se explica qué tiene de especial, y se confirma con «Ir por aquí» | [Elegir la ruta](../interfaz/elegir-ruta.md) |
+| El proyecto educa para la participación cívica y la lucha contra las injusticias, y cada personaje nuevo se diseña obligatoriamente con Herbert Marcuse: crítica y posibilidad de emancipación, sombras, contradicciones y evolución. | [Pilares](pilares.md), [Herbert Marcuse y las personas de Manifiest](../personas/herbert-marcuse.md) |
 | **La paridad es un principio esencial del juego.** En «Cuatro gatos» la mitad son mujeres, y también tienen sus frases en el tutorial y en la asamblea. Hay más caras y pelos que parezcan femeninos o andróginos | [Pilares](pilares.md#paridad), [Asambleas](../historia/asambleas.md), [Cabezas](../arte/personajes/cabezas.md#caras-femeninas-y-andróginas) |
 | Se puede jugar como la policía: se decide dónde van los agentes, cuántos y cómo se reparten, y se ve si les atacan, su ánimo y su miedo. Quien juega decide si obedece las órdenes, y no hay un único final bueno. Al mando, la policía va detrás o delante, nunca a los lados salvo para disolver, siempre deja salidas y nunca rodea | [Al mando de la policía](../policia/al-mando.md) |
 | Cada persona tiene al menos cuatro caras, normal, cantando, contenta y asustada, y sus ojos tienen alguna variante además del parpadeo. Las caras no pueden verse fijas, sobre todo en la asamblea | [Cabezas](../arte/personajes/cabezas.md#las-expresiones), [Asambleas](../historia/asambleas.md) |

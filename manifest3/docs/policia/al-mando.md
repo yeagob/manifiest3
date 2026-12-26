@@ -2,7 +2,7 @@
 titulo: Al mando de la policía
 resumen: Cómo se juega «El turno de Ferrer»: dónde se pone a los agentes, qué se les ordena, cómo les afecta y cómo puede acabar.
 estado: hecho
-actualizado: 2026-12-25
+actualizado: 2026-12-26
 codigo: [src/mando.js, src/agentes.js, src/turno.js, src/turno.css]
 skills: [ampliar-policia]
 ---
@@ -31,19 +31,19 @@ Estás en: [Documentación de Manifiest](../INDICE.md) › [Policía](INDICE.md)
 
 ## Qué es
 
-En «El turno de Ferrer» se manda a la policía durante la tarde de [La fila azul](../historia/misiones/misiones-por-grupo.md). Se dirige a treinta agentes y la mani se mueve sola. «Diez mil en Barcelona» y «Diez mil en Madrid» son lo mismo con diez mil personas y escuadrones de cincuenta agentes o más: 1.300 en Barcelona y 1.000 en Madrid. Delegación da órdenes y quien juega decide si las cumple. Las tres se abren desde «Misiones», en «Desde el otro lado».
+En «El turno de Ferrer» se manda a la policía durante la tarde de [La fila azul](../historia/misiones/misiones-por-grupo.md). Es el quinto servicio de la [campaña de la policía](campana.md). Se dirige a treinta agentes y la mani se mueve sola. «Diez mil en Barcelona» y «Diez mil en Madrid» son lo mismo con diez mil personas y escuadrones de cincuenta agentes o más: 1.300 en Barcelona y 1.000 en Madrid. Delegación da órdenes y quien juega decide si las cumple. Las tres están en «Misiones», en «Desde el otro lado»; la primera se abre al llegar a ella en la campaña.
 
 No hay puntos ni un final bueno. Al terminar se lee la portada y se ve cómo vuelve cada agente al cuartel.
 
 ## Antes: el despliegue
 
-Se decide cuántos agentes van a cada sitio, qué llevan y qué calles se cierran, como explica [Repartir y mover a la policía](escuadrones.md).
+Primero hay una [preparación](preparacion.md), con el discurso a los agentes. Después se decide cuántos agentes van a cada sitio, qué llevan y qué calles se cierran, como explica [Repartir y mover a la policía](escuadrones.md).
 
 ![El plano, las calles y los cinco grupos](../capturas/policia/turno-despliegue.jpg)
 
 ## Durante: las órdenes
 
-Se pulsa un equipo, abajo o en la calle, y se elige una orden.
+Todo se dice por [radio](radio.md). Se pulsa un equipo, abajo o en la calle, y se elige una orden. En los primeros servicios hay menos.
 
 | Orden | Efecto |
 |---|---|
@@ -103,7 +103,7 @@ La Voz del Barrio cuenta también [quién empezó](../historia/quien-empezo.md).
 
 El botón «Luces» enciende o apaga las de todos los vehículos. Si no se toca, [se encienden solas](vehiculos.md#las-luces); un vehículo de viaje las lleva siempre encendidas.
 
-Los paneles van en los bordes para no tapar la mani: arriba, la orden, la tensión y la calle entera con los equipos; abajo, los equipos y sus órdenes. Se mueve la vista arrastrando, tocando la calle de arriba o con A y D; se acerca con la rueda. Si hay más de cinco grupos, la fila se desliza. Las teclas del 1 al 5 eligen equipo y P para el tiempo. Con el tiempo parado se pueden dar órdenes.
+Los paneles van en los bordes para no tapar la mani: arriba, los encargos, la tensión y la calle entera con los equipos; abajo, la radio, los equipos y sus órdenes, con [iconos](../interfaz/iconos.md). En móvil solo se ve el encargo que toca. Se mueve la vista arrastrando, tocando la calle de arriba o con A y D; se acerca con la rueda. Si hay más de cinco grupos, la fila se desliza. Las teclas del 1 al 5 eligen equipo y P para el tiempo. Con el tiempo parado se pueden dar órdenes.
 
 ![En vertical](../capturas/policia/turno-vertical.jpg)
 
@@ -125,11 +125,11 @@ Quien amplíe el equipo, los vehículos, los heridos o las detenciones usa estos
 
 - `mando.js` lleva las reglas y guarda todo en `s.mando`. Sustituye a `copsStep` cuando el nivel tiene `mando`.
 - `agentes.js` guarda los equipos y los temples.
-- `turno.js` dibuja la pantalla y la vuelta. Todo pasa por `ordenar`, con `desplegar`, `mandar`, `trasladar`, `dialogar` y `disolver`.
+- `turno.js` dibuja la pantalla y la vuelta. Todo pasa por `ordenar`, con `consigna`, `desplegar`, `mandar`, `trasladar`, `dialogar`, `contestar`, `puerta` y `disolver`.
 
 ## Límites
 
-- Son misiones para una persona. No abren nada de la progresión.
+- Son misiones para una persona. No abren nada de la campaña de la mani.
 - La mani no aprende de turnos anteriores.
 - Suposición: los nombres, los tiempos, los costes y las cifras son una primera propuesta, pendiente de que la juegue Santiago.
 
@@ -139,6 +139,7 @@ Desde `manifest3`, `node --test tests/mando.test.js` prueba las reglas. Tras `no
 
 ## Relacionado
 
+- [Campaña de la policía](campana.md)
 - [Detenidos](detenidos.md): dónde se los agrupa y cómo se los lleva el furgón.
 - [Repartir y mover a la policía](escuadrones.md)
 - [Táctica policial](tactica.md): cómo actúa la policía cuando no la manda quien juega.

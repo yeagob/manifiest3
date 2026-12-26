@@ -3,9 +3,10 @@ import {validar,sanearCampana,revisarCampana,bloqueDe,nombreBloque} from '../src
 import {validar as validarPerfil,revisarApodo,FRASES} from '../src/perfil.js';
 import {limpiarResultado,limpiarCarry,cerrarJornada} from '../src/huellas.js';
 import {maniDe} from '../src/manis.js';
+import {limpiarOpinion} from '../src/opinion.js';
 import {tr} from '../src/idioma.js';
 const KB=1024,HORA=3600000,LETRAS='ABCDEFGHJKMNPQRSTVWXYZ',CIFRAS='abcdefghjkmnpqrstvwxyz23456789';
-export const TOPES={resultado:60*KB,doc:64*KB,campana:256*KB};
+export const TOPES={resultado:60*KB,doc:64*KB,campana:256*KB,opiniones:300};
 const CLASES={todo:{ventana:HORA,max:900},crear:{ventana:24*HORA,max:40},frase:{ventana:HORA,max:60}};
 export class Fallo extends Error{
   constructor(http,error,texto){super(texto);this.http=http;this.error=error;this.texto=texto;}
@@ -257,6 +258,14 @@ export const ORDENES={
     const {filas:[p]}=await c.base.consultar('SELECT u.doc,p.apodo FROM publicaciones u LEFT JOIN perfiles p ON p.id=u.autor WHERE u.codigo=?',[dePublicacion(d.codigo)]);
     if(!p)no(404,'no-existe',SIN_PUBLICACION);
     return {doc:JSON.parse(p.doc),autor:p.apodo??''};
+  }},
+  opinar:{clase:'todo',libre:true,async hacer(c,d){
+    const q=limpiarOpinion(d);
+    if(!q)no(400,'opinion',tr('Escribe tu opinión o explica el problema antes de enviar.'));
+    c.nuevaOpinion();
+    const {cambios}=await c.base.consultar('INSERT INTO opiniones(id,fecha,opinion,problema,donde,version,idioma) SELECT ?,?,?,?,?,?,? WHERE (SELECT COUNT(*) FROM opiniones WHERE fecha>?)<?',[azar(16,CIFRAS),c.ahora,q.opinion,q.problema,q.donde,q.version,q.idioma,c.ahora-24*HORA,TOPES.opiniones]);
+    if(!cambios)no(429,'demasiadas',tr('Hoy han llegado muchas opiniones. Vuelve a intentarlo mañana.'));
+    return {};
   }},
   borrarme:{clase:'todo',async hacer(c){
     const yo=c.yo.id;

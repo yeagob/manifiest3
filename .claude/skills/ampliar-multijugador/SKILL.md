@@ -28,6 +28,8 @@ Todas las órdenes se ejecutan desde `D:\Projects\Manifiest 2\manifest3`. El có
 3. Pruébala en `tests/compania.test.js` contra las dos bases, la local y la imitación de Turso, y con dos personas a la vez.
 4. Actualiza la tabla de `docs/tecnica/api-del-multijugador.md`.
 
+Las opiniones de quien juega van por la orden `opinar` y se leen con `servidor/opiniones.mjs`. Cómo cambiar lo que se pregunta y cómo entrar en la base está en `docs/tecnica/opiniones.md`.
+
 ## Una frase, una cara o un dato del perfil
 
 - Las frases son `FRASES`, en `src/perfil.js`. El tablón no admite texto libre.

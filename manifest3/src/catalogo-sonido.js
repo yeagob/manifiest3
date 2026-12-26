@@ -14,6 +14,7 @@ export const EVENTOS={
   join:E('suma',.42,{espera:.5}),
   done:E('logro',.5,{espera:1,tono:0}),
   goal:E('aviso',.36,{espera:.5,tono:0}),
+  walkie:E('walkie',.4,{espera:.35}),
   bad:E('malo',.55,{espera:.5}),
   shield:E('escudo',.6),
   hablar:VOZ('habla',.4,{espera:.2}),

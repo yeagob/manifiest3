@@ -2,7 +2,7 @@
 titulo: API del multijugador
 resumen: Qué se guarda, qué órdenes admite el servidor y cómo se arranca en el propio ordenador o en Vercel.
 estado: en-curso
-actualizado: 2026-12-22
+actualizado: 2026-12-26
 codigo: [src/compania.js, src/huellas.js, src/manis.js]
 skills: [ampliar-multijugador]
 ---
@@ -36,6 +36,7 @@ El servidor es una sola función que recibe una orden, consulta la base de datos
 | `servidor/base.mjs` | Conexión con la base de datos: archivo local o Turso |
 | `servidor/tablas.mjs` | Creación de las tablas |
 | `servidor/ordenes.mjs` | Las órdenes: comprueban, leen y escriben |
+| `servidor/opiniones.mjs` | Lee las [opiniones](opiniones.md) recibidas |
 | `servidor/atender.mjs` | Convierte una petición web en una orden y su respuesta |
 | `servidor/local.mjs` | Arranque en el propio ordenador. También responde a `/api/sitio`, para [describir un sitio](../mundo/describir-un-sitio.md) |
 | `api/manifiest.mjs` | Entrada de Vercel |
@@ -64,6 +65,7 @@ Todo es `POST /api/manifiest` con un JSON `{o, ...datos}`, donde `o` es la orden
 | `salir` | `codigo` | |
 | `publicar` | `doc` | `codigo` |
 | `abrir` | `codigo` | `doc`, `autor` |
+| `opinar` | `opinion`, `problema`, `donde`, `version`, `idioma` | Guarda una [opinión](opiniones.md). No necesita perfil |
 | `borrarme` | | Borra el perfil y anonimiza lo que dejó |
 
 `convocatoria` es `{codigo, name, tipo, fase, jornada, jornadas, vence, convoca, yo, equipos, gente, tablon, cierres}`. `fase` es `abierta`, `terminada` o `caducada`. Cada equipo es `{id, name, bloques, objetivos, de, jugado, resultado}`. Cada persona de `gente` es `{id, apodo, cara, color, lema, manis}`. Cada mensaje del tablón es `{de, frase, fecha}`. Las personas se citan por su `id` y las fechas van en milisegundos. Cada portada de `cierres` lleva además `jornada`, `fecha` y `name`.
@@ -99,6 +101,7 @@ Sirve `Jugar.html` y la API en `http://127.0.0.1:8124`, y guarda la base en `dat
 | `jugadas` | El resultado de cada equipo |
 | `cierres` | El resultado común de cada jornada |
 | `tablon` | Frases hechas |
+| `opiniones` | Lo que se envía desde «Danos tu opinión», sin perfil |
 | `uso` | Recuento de peticiones, para frenar abusos |
 
 ## Cuando dos personas llegan a la vez
@@ -112,7 +115,7 @@ La jornada se cierra al entregar el último resultado o, si ha pasado el plazo, 
 - La clave es un número al azar de 128 bits creado en el dispositivo. El servidor guarda solo su resumen SHA-256.
 - Todo lo que llega se comprueba y se limita. Las manis pasan por `validar`, de `src/formato.js`, y se guarda la versión limpia.
 - Tamaño máximo: 64 KB una mani, 256 KB una campaña y 60 KB un resultado.
-- Por perfil, 900 peticiones por hora, 40 convocatorias o publicaciones al día y 60 frases por hora. Por conexión, 300 peticiones por minuto y 60 perfiles nuevos por hora.
+- Por perfil, 900 peticiones por hora, 40 convocatorias o publicaciones al día y 60 frases por hora. Por conexión, 300 peticiones por minuto, 60 perfiles nuevos por hora y 10 opiniones por hora. Entre todas, 300 opiniones al día.
 - No se admiten peticiones desde otra web.
 - Los resultados los calcula el dispositivo de cada persona. El servidor los limita a valores posibles, pero no puede saber si alguien ha hecho trampa.
 

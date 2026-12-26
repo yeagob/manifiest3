@@ -1,0 +1,21 @@
+export const EN={
+  'Móvil Android':'Android phone',
+  'iPhone':'iPhone',
+  'iPad o tableta':'iPad or tablet',
+  'Ordenador con Windows':'Windows computer',
+  'Mac':'Mac',
+  'Ordenador con Linux':'Linux computer',
+  'Otro':'Other',
+  'Danos tu opinión':'Give us your feedback',
+  '¿Qué te parece el juego?':'What do you think of the game?',
+  'Si has tenido un problema, explícanoslo':'If you had a problem, tell us about it',
+  '¿Dónde juegas?':'What are you playing on?',
+  'Se envía sin tu nombre, con la versión del juego y el idioma. No escribas datos personales.':'It is sent without your name, along with the game version and language. Please don\'t include personal details.',
+  'Enviar':'Send',
+  'Cerrar':'Close',
+  'Gracias':'Thank you',
+  'Tu opinión ha llegado. La leemos.':'We\'ve got your feedback and we\'ll read it.',
+  'Escribe tu opinión o explica el problema antes de enviar.':'Write your feedback or describe the problem before sending.',
+  'Enviando…':'Sending…',
+  'No se ha podido enviar. Vuelve a intentarlo.':'Couldn\'t send it. Please try again.'
+};

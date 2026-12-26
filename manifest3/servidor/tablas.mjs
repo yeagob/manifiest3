@@ -7,6 +7,8 @@ export const TABLAS=[
   `CREATE TABLE IF NOT EXISTS cierres(codigo TEXT NOT NULL,jornada BIGINT NOT NULL,fecha BIGINT NOT NULL,cierre TEXT NOT NULL,PRIMARY KEY(codigo,jornada))`,
   `CREATE TABLE IF NOT EXISTS tablon(id TEXT PRIMARY KEY,codigo TEXT NOT NULL,perfil TEXT,frase TEXT NOT NULL,fecha BIGINT NOT NULL)`,
   `CREATE TABLE IF NOT EXISTS uso(perfil TEXT NOT NULL,clase TEXT NOT NULL,ventana BIGINT NOT NULL,cuenta BIGINT NOT NULL,PRIMARY KEY(perfil,clase))`,
+  `CREATE TABLE IF NOT EXISTS opiniones(id TEXT PRIMARY KEY,fecha BIGINT NOT NULL,opinion TEXT NOT NULL,problema TEXT NOT NULL,donde TEXT NOT NULL,version TEXT NOT NULL,idioma TEXT NOT NULL)`,
+  `CREATE INDEX IF NOT EXISTS opiniones_fecha ON opiniones(fecha)`,
   `CREATE INDEX IF NOT EXISTS publicaciones_autor ON publicaciones(autor)`,
   `CREATE INDEX IF NOT EXISTS convocatorias_convoca ON convocatorias(convoca)`,
   `CREATE INDEX IF NOT EXISTS asientos_perfil ON asientos(perfil)`,

@@ -72,13 +72,13 @@ export function newGame(level=ORDEN[0],carry=null,seed=7){
   const s={version:VERSION,level,refuerzo,seed,time:0,ctrl:'',eye:L.start-6,stage:0,stageT:0,stamp:0,log:[],speech:[],ev:null,charla:null,ended:null,easy:false,
     lema:L.lema||'imprenta',route:RUTAS[level].map((g,i)=>g.opts.length===1?g.opts[0].id:null),seg:0,segDeeds:{},prize:{},deeds:{},flags:{},
     ambient:carry?.ambient??42,local:carry?.local??18,media:carry?.media??6,tension:L.tension??14,
-    pace:L.auto&&!L.desalojo?1:0,paceT:0,infil:null,desalojo:L.desalojo?nuevoDesalojo():null,mando:L.mando?nuevoMando():null,red:null,portada:null,momentos:null,autoFoto:0,rollo:'',horn:0,hornT:0,blocks:[],people:[],out:{},mem:{...(carry?.mem||{})},cops:[],vans:[],impactos:[],disparos:[],gases:[],npcs:[],objects:[],walls:[],locales:localesDe(level),suelo:[],cars:[],stones:[],marks:[],leaflets:[],shows:[],waves:[],photos:[],porta:null,cancion:null,cantados:[],rueda:null,arranque:0,unidas:0,unidaT:0,
+    pace:L.auto&&!L.desalojo&&!L.precinto?1:0,paceT:0,infil:null,desalojo:L.desalojo?nuevoDesalojo():null,mando:L.mando?nuevoMando():null,red:null,portada:null,momentos:null,autoFoto:0,rollo:'',horn:0,hornT:0,blocks:[],people:[],out:{},mem:{...(carry?.mem||{})},cops:[],vans:[],impactos:[],disparos:[],gases:[],npcs:[],objects:[],walls:[],locales:localesDe(level),suelo:[],cars:[],stones:[],marks:[],leaflets:[],shows:[],waves:[],photos:[],porta:null,cancion:null,cantados:[],rueda:null,arranque:0,unidas:0,unidaT:0,
     shot:0,flash:0,photoT:0,orderT:0,speechT:0,voiceT:0,beat:0,beatT:0,doubtAt:0,phone:0,called:[],live:null,viewers:0,legal:false,radio:false,
     charge:null,fila:null,relato:null,excusa:-999,ultima:-999,hueco:0,cut:null,cutCool:12,gapT:0,guard:!!L.auto&&!L.infiltrado,final:null,hold:0,sitT:0,traffic:0,gate:0,uni:{ch:'',share:0,best:0},open:!L.cordon,tick:0,
     stats:{joined:0,left:[],hurt:[],helped:[],arrested:[],rescued:0,walls:0,burned:0,stones:0,talks:0,faced:[],peak:0,honks:0}};
   let x=L.start;
   for(const d of blocks){
-    const on=!d.off&&!d.wait,b={id:d.id,kind:d.kind,on,n:d.n,extra:[],x,len:1,full:1,v:0,st:on&&(!L.auto||L.desalojo)?'para':'anda',run:0,noise:0,chant:'',ct:2+rnd(s)*10,act:null,en:82,in:false,fresh:false,aside:false};
+    const on=!d.off&&!d.wait,b={id:d.id,kind:d.kind,on,n:d.n,extra:[],x,len:1,full:1,v:0,st:on&&(!L.auto||L.desalojo||L.precinto)?'para':'anda',run:0,noise:0,chant:'',ct:2+rnd(s)*10,act:null,en:82,in:false,fresh:false,aside:false};
     s.blocks.push(b);if(!on)continue;b.full=b.len=layout(d,b).len;x-=b.len+.8;
   }
   for(const b of s.blocks)if(b.on&&b.kind!=='cabeza')b.st='anda';
@@ -87,7 +87,7 @@ export function newGame(level=ORDEN[0],carry=null,seed=7){
   if(L.infiltrado)infiltrar(s,L.infiltrado);
   s.objects=L.objects.map((o,id)=>({id,...o,life:100,fire:0}));s.walls=L.walls.map(w=>({...w,art:-1}));
   const [from,to,groups]=L.peds;for(let g=0;g<groups;g++){const gx=from+(to-from)*(g+.2+rnd(s)*.6)/groups;STREET[g%STREET.length].forEach((id,i)=>{const p=person(id,gx+i*.8,ACERA-.15+rnd(s)*.3,'calle');p.dir=-1;if(L.paseo)p.vaga=[1,0,-1][g%3];if(!i&&g%PERRO===1&&!p.kid){p.perro=true;p.vaga=g%2?-1:1;}s.people.push(p);});}
-  if(s.mando)preparar(s);else deploy(s);
+  if(s.mando)preparar(s,carry?.policia);else deploy(s);
   if(L.cordon)s.npcs.push({id:'ferrer',name:tr('Capitana Ferrer'),x:L.cordon-1.3,y:3.2,ox:0,oy:0,dir:-1,v:0,walk:0,asked:-99});
   if(L.blocks===LEVELS.grande.blocks||level==='papel')s.npcs.push({id:'dario',name:tr('Darío'),x:54,y:ACERA,ox:54,oy:ACERA,dir:-1,v:0,walk:0,given:false});
   log(s,tr('{name}. {total} personas en la calle.',{name:L.name,total:total(s)}),'goal');

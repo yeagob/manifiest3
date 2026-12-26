@@ -1,6 +1,6 @@
 import {tr} from './idioma.js';
 import {LEVELS} from './levels.js';
-import {rnd,suena} from './nucleo.js';
+import {rnd,suena,LEN} from './nucleo.js';
 import {VEHICULOS,PIE,plazasDe} from './fuerza.js';
 import {RITMO,trayecto,puntoDe,calleEn,colaX,cabezaX} from './viajes.js';
 const MONTAR=4,BAJAR=3,CERCA=40;
@@ -14,7 +14,7 @@ export const enCruce=(s,i)=>s.cops.filter(c=>!c.fuera&&!c.herido&&!c.huye&&s.man
 export const cerrada=(s,i)=>enCruce(s,i)>=hacenFalta(s.mando.salidas[i]);
 export const cerradas=s=>new Set(s.mando.equipos.map(e=>e.viaje?.a||e.lugar).filter(esCruce).map(l=>+l.slice(6)));
 export function xDe(s,lugar){
-  const C=LEVELS[s.level].cordon,q=cruceDe(s,lugar);return q?q.x:lugar==='detras'?colaX(s)-9:lugar==='delante'?C+2:C+17;
+  const L=LEVELS[s.level],C=L.cordon||LEN(s)-21,q=cruceDe(s,lugar);return q?q.x:lugar==='detras'?colaX(s)-9:lugar==='delante'?L.cordon?C+2:Math.min(cabezaX(s)+9,LEN(s)+2):C+17;
 }
 const cuantos=(s,e)=>s.cops.filter(c=>c.equipo===e.id&&!c.fuera&&!c.herido).length;
 export const cerca=(s,e,lugar)=>{const x=xDe(s,lugar),a=colaX(s),b=cabezaX(s);return Math.abs(x-e.x)<CERCA&&(Math.min(x,e.x)>b-1||Math.max(x,e.x)<a+1);};

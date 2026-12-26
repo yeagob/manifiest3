@@ -7,6 +7,8 @@ description: Cómo añadir o cambiar una conversación de Manifiest, un hilo, un
 
 Lee antes `manifest3/docs/personas/conversaciones.md`, que explica cómo avanza un diálogo y de qué hablan, y la ficha de la persona en `src/cast.js`: oficio, `belief`, `fear`, `motive`, `why` y `story`.
 
+Si introduces una persona o defines o cambias su arco, lee antes obligatoriamente `herbert-marcuse` y utiliza su trazabilidad narrativa. No sustituyas la voz que ya tiene por una explicación filosófica.
+
 ## Dónde va
 
 | Quién habla | Archivo |

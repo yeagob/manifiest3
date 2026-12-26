@@ -1,0 +1,8 @@
+#opinion{position:fixed;inset:0;z-index:50;display:grid;place-items:center;background:rgba(30,22,24,.7);overflow:auto;padding:calc(var(--st) + 12px) calc(var(--sr) + 12px) calc(var(--sb) + 12px) calc(var(--sl) + 12px)}
+#opinion section{width:min(520px,100%);max-height:calc(100dvh - var(--st) - var(--sb) - 24px);overflow:auto;overscroll-behavior:contain;padding:20px 22px;user-select:text;-webkit-user-select:text}#opinion h2{margin:0 0 12px;font-size:1.6em;line-height:1.1}
+#opinion label{display:block;margin-bottom:12px;font-weight:700}#opinion textarea,#opinion select{display:block;width:100%;min-height:48px;margin-top:5px;padding:9px 12px;font:max(16px,1em)/1.35 Arial,sans-serif;color:var(--ink);background:#fffaf0;border:2px solid var(--ink);border-radius:0;user-select:text;-webkit-user-select:text}#opinion textarea{resize:vertical}
+#opinion p{margin:0 0 8px}#opinion .nota{font-size:.88em}#opinion [role=status]{min-height:1.4em;font-weight:700}
+#opinion .pie{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px}#opinion .pie button{min-height:48px;padding:8px;background:#d2bf8c;color:var(--ink);font-weight:700}#opinion .pie .manda{background:var(--ink);color:var(--cream)}#opinion .manda:disabled{opacity:.6}
+#opinion :focus-visible{outline:3px solid var(--blue);outline-offset:1px}
+@media(hover:hover){#opinion .manda:not(:disabled):hover{background:var(--red)}}
+@media(max-height:520px) and (orientation:landscape){#opinion section{width:min(680px,100%);padding:12px 18px}#opinion h2{font-size:1.3em;margin-bottom:8px}}

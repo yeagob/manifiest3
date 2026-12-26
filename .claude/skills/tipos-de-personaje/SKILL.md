@@ -7,6 +7,8 @@ description: Cómo añadir o cambiar un tipo de personaje, una prenda, un recort
 
 Qué es cada tipo y por qué: `manifest3/docs/arte/personajes/tipos.md`. Formato de las piezas: `manifest3/docs/arte/personajes/piezas.md`.
 
+Si el tipo nuevo incluye la definición de personas con historia, motivos o un arco, usa antes `herbert-marcuse` para su diseño narrativo. Añadir una prenda por sí sola no requiere esa guía.
+
 ## Añadir un tipo
 
 1. En `src/vestuario.js`, añade su entrada a `TIPOS` con paleta, prendas, sombreros, forma y porqué, y su estampado a `P`, oscuro sobre blanco para que se pueda teñir.

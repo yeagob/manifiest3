@@ -35,3 +35,4 @@ Esta carpeta se queda siempre en `develop` y la comparten varias sesiones: no ca
 - Se hace lo pedido, sin añadidos.
 - Los documentos del proyecto viven en `manifest3/docs`.
 - Las skills del proyecto están en `.claude/skills`. Antes de ampliar algo que tenga la suya, léela.
+- **Herbert Marcuse:** antes de definir, añadir o evolucionar cualquier personaje (incluidos agentes policiales y personas de fuera del reparto), lee obligatoriamente `.claude/skills/herbert-marcuse/SKILL.md` y sigue su guía filosófica y narrativa junto con las skills de personaje y localización.

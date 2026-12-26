@@ -14,6 +14,11 @@ export const STAGES=tr({
   diezmil:[S('diezmil','Estás al mando de los escuadrones',()=>false)],
   diezmilmadrid:[S('diezmilmadrid','Estás al mando de los escuadrones',()=>false)],
   turno:[S('turno','Estás al mando del cordón',()=>false)],
+  poligatos:[S('poligatos','Estás en la central',()=>false)],
+  polivispera:[S('polivispera','Estás en la central',()=>false)],
+  polipapel:[S('polipapel','Estás en la central',()=>false)],
+  policompas:[S('policompas','Estás en la central',()=>false)],
+  polidesalojo:[S('polidesalojo','Estás en la central',()=>false)],
   gatos:[
     S('andar','Acércate a Mónica',s=>gap(lead(s),get(s,'monica'))<2),
     S('hablar','Habla con quien tengas al lado',s=>s.deeds.hablar),

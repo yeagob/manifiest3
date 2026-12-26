@@ -15,6 +15,7 @@ Estás en: [Documentación de Manifiest](../INDICE.md) › [Visión](INDICE.md)
 **Contenido**
 
 - [Qué quiere hacer sentir](#qué-quiere-hacer-sentir)
+- [Misión social y educativa](#misión-social-y-educativa)
 - [Paridad](#paridad)
 - [Cómo se maneja](#cómo-se-maneja)
 - [Cómo crece](#cómo-crece)
@@ -34,6 +35,12 @@ Manifiest recrea el primer videojuego que hizo Santiago, hace unos quince años.
 - **Que cada zona es distinta.** La cabeza, el cuerpo y la cola suenan, se mueven y se manejan de otra manera.
 - **Que bailar también es luchar.** Quien se atreve a bailar sube su energía.
 
+## Misión social y educativa
+
+El proyecto es de código abierto y busca que la manifestación sea una herramienta de aprendizaje y mejora social: aprender a participar, escuchar, cuidar y organizarse para enfrentarse a las injusticias. La ficción deja experimentar consecuencias y perspectivas distintas, sin sustituir la formación cívica. Se representa la humanidad y la capacidad de decisión de todas las personas, también en el lado de la policía.
+
+Las nuevas personas se definen con la guía obligatoria de [Herbert Marcuse](../personas/herbert-marcuse.md), para mostrar mediante sus historias tanto las presiones que limitan nuestra libertad como las posibilidades de cambiar, sin convertir a nadie en portavoz de una doctrina.
+
 ## Paridad
 
 Es un principio esencial: al menos la mitad de la gente que se ve, que habla y que decide son mujeres. Se cumple en tres sitios:
@@ -52,7 +59,7 @@ El juego aspira a ser grande, completo y con capas. Cada misión se centra en un
 
 ## Jugar con más gente
 
-Habrá multijugador, en el que cada persona lleva un grupo o una zona con su propio carácter, perfiles de usuario y un editor para crear manifestaciones y campañas. Todavía no está construido, pero se tiene presente en cada parte del juego.
+Ya existe el [multijugador asíncrono](../multijugador/diseno.md), con perfiles, invitaciones por código y huellas de las jornadas de otros grupos. La siguiente etapa es una manifestación compartida con estado persistente y órdenes en directo, sin exigir interacción entre avatares. Queda por implementar: [issue #36](https://github.com/yeagob/manifiest3/issues/36).
 
 ## Dónde se juega
 
