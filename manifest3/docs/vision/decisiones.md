@@ -16,6 +16,7 @@ Estás en: [Documentación de Manifiest](../INDICE.md) › [Visión](INDICE.md)
 
 - [Cómo se apunta](#cómo-se-apunta)
 - [26 de diciembre de 2026](#26-de-diciembre-de-2026)
+  - [Elegir bando y campaña de la policía](#elegir-bando-y-campaña-de-la-policía)
 - [25 de diciembre de 2026](#25-de-diciembre-de-2026)
 - [24 de diciembre de 2026](#24-de-diciembre-de-2026)
 - [23 de diciembre de 2026](#23-de-diciembre-de-2026)
@@ -50,6 +51,17 @@ Lo más reciente va arriba, agrupado por día. Cada fila dice qué se decidió y
 | Las demás acciones van en una barra con huecos que se ven vacíos y se van llenando al fijar o usar algo. Las teclas son del hueco, no del botón | [Pantalla](../interfaz/pantalla.md#pocos-botones) |
 | En móvil tiene que saberse en todo momento quién eres y dónde estás, elegir a alguien tocándole no puede fallar y hay que poder moverse entre mucha gente | [A quién llevas](../interfaz/a-quien-llevas.md), [Controles](../interfaz/controles.md) |
 
+### Elegir bando y campaña de la policía
+
+| Decisión | Afecta a |
+|---|---|
+| «Nueva partida» pregunta primero si se juega con la mani o como la policía, con los dos carteles que ha hecho Santiago. El rótulo de la imagen azul se quita y los textos van debajo de cada título, escritos por el juego para poder traducirlos | [Elegir bando](../interfaz/elegir-bando.md) |
+| La campaña de la policía cubre la misma historia que la de la mani, con el mismo peso y valor | [Campaña de la policía](../policia/campana.md) |
+| Las pantallas de la policía son más visuales, con iconos y menos texto, sobre todo las de vehículos, agentes y equipo | [Iconos](../interfaz/iconos.md) |
+| Antes de cada mani hay una preparación. Si los agentes son pocos se les habla a todos y, si son muchos, la orden baja por jerarquías hasta un equipo | [Preparación](../policia/preparacion.md) |
+| En la preparación se elige el discurso: la actitud, si se permiten «vitaminas», el grado de fuerza y los objetivos que piden desde arriba, que pueden ser disolver, que haya violencia o acompañar en paz | [Preparación](../policia/preparacion.md#qué-se-decide) |
+| Se juega desde la central, por radio: se dan órdenes y se reciben respuestas. La primera mani es un tutorial de seguimiento, cuidado y vigilancia | [La radio](../policia/radio.md) |
+
 ## 25 de diciembre de 2026
 
 | Decisión | Afecta a |
@@ -79,6 +91,7 @@ Lo más reciente va arriba, agrupado por día. Cada fila dice qué se decidió y
 | Hay una biblioteca con las portadas conseguidas, las fotos compartidas y las del dron | [Biblioteca](../interfaz/biblioteca.md) |
 | Al final de cada mani se puede ver su vídeo: un dron la sigue desde el aire en diagonal, no cenital, a baja altura, para que se vea bien a la gente. Puede subir un poco si queda mejor | [Vídeo de la mani](../historia/video-de-la-mani.md) |
 | En los cruces, el selector es la propia ruta y no unos botones abajo. Al pasar el ratón o tocarla se explica qué tiene de especial, y se confirma con «Ir por aquí» | [Elegir la ruta](../interfaz/elegir-ruta.md) |
+| El proyecto educa para la participación cívica y la lucha contra las injusticias, y cada personaje nuevo se diseña obligatoriamente con Herbert Marcuse: crítica y posibilidad de emancipación, sombras, contradicciones y evolución. | [Pilares](pilares.md), [Herbert Marcuse y las personas de Manifiest](../personas/herbert-marcuse.md) |
 | **La paridad es un principio esencial del juego.** En «Cuatro gatos» la mitad son mujeres, y también tienen sus frases en el tutorial y en la asamblea. Hay más caras y pelos que parezcan femeninos o andróginos | [Pilares](pilares.md#paridad), [Asambleas](../historia/asambleas.md), [Cabezas](../arte/personajes/cabezas.md#caras-femeninas-y-andróginas) |
 | Se puede jugar como la policía: se decide dónde van los agentes, cuántos y cómo se reparten, y se ve si les atacan, su ánimo y su miedo. Quien juega decide si obedece las órdenes, y no hay un único final bueno. Al mando, la policía va detrás o delante, nunca a los lados salvo para disolver, siempre deja salidas y nunca rodea | [Al mando de la policía](../policia/al-mando.md) |
 | Cada persona tiene al menos cuatro caras, normal, cantando, contenta y asustada, y sus ojos tienen alguna variante además del parpadeo. Las caras no pueden verse fijas, sobre todo en la asamblea | [Cabezas](../arte/personajes/cabezas.md#las-expresiones), [Asambleas](../historia/asambleas.md) |

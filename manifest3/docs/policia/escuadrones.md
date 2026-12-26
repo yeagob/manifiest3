@@ -2,7 +2,7 @@
 titulo: Repartir y mover a la policía
 resumen: Cuántos agentes hay según la mani, cómo se reparten en grupos o escuadrones, qué calles hay que cerrar y cómo se mueven por el mapa.
 estado: hecho
-actualizado: 2026-12-25
+actualizado: 2026-12-26
 codigo: [src/fuerza.js, src/despliegue.js, src/traslados.js, src/viajes.js, src/equipos.js]
 skills: [ampliar-policia]
 ---
@@ -45,7 +45,7 @@ Un escuadrón tiene cincuenta agentes como mínimo. En las manis pequeñas los g
 | Agentes | Porra |
 | Antidisturbios | Casco, escudo, porra, pelotas de goma y gases |
 
-De cada seis antidisturbios, uno lleva las pelotas y otro los gases, sin escudo. No hay camión de agua ni espray pimienta.
+Con menos de cuarenta personas en la mani solo van agentes normales. De cada seis antidisturbios, uno lleva las pelotas y otro los gases, sin escudo. No hay camión de agua ni espray pimienta.
 
 ## Antes de salir
 

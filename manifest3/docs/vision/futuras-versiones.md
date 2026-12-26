@@ -2,7 +2,7 @@
 titulo: Futuras versiones
 resumen: Ideas y pendientes que Santiago quiere guardar para más adelante, sin fecha ni construir todavía.
 estado: propuesta
-actualizado: 2026-12-23
+actualizado: 2026-12-24
 codigo: []
 skills: []
 ---
@@ -28,7 +28,7 @@ La lista de lo que Santiago ha dejado para más adelante. Nada de lo que hay aqu
 | Idea | En qué consiste | Pedida | Con qué se relaciona |
 |---|---|---|---|
 | Barricadas con lo que decora la calle | Delante de los grandes edificios hay macetas y otras decoraciones. Sirven para hacer barricadas, pero hay que moverlas entre varias personas | 23 de diciembre de 2026 | [Acciones de calle](../acciones/acciones-de-calle.md), [Rutas](../mundo/rutas.md) |
-| Código abierto | Publicar el proyecto como código abierto. Santiago lo ve posible, sin haberlo decidido | 22 de diciembre de 2026 | [Ramas y versiones](../produccion/ramas-y-versiones.md) |
+| Multijugador síncrono y voz espacial | Explorar LiveKit y WebRTC (incluidos sus tutoriales y SDK de Unity) para comunicar a jugadores cercanos mediante voz por proximidad espacial. El estado persistido y la autoridad del servidor seguirían separados del transporte multimedia. Vercel podría alojar frontend, autenticación y agentes; los medios requerirían LiveKit Cloud o un servidor multimedia propio persistente con UDP. No implica contratar ni adoptar un proveedor. | 24 de diciembre de 2026 | [Multijugador](../multijugador/diseno.md), [#36](https://github.com/yeagob/manifiest3/issues/36), [LiveKit y OpenAI (2024)](https://livekit.com/blog/openai-livekit-partnership-advanced-voice-realtime-api), [Voz en Vercel](https://vercel.com/kb/guide/how-to-build-an-on-demand-voice-agent-with-vercel-sandbox) |
 
 ## Pendientes
 

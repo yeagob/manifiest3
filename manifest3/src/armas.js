@@ -1,4 +1,5 @@
 import {tr} from './idioma.js';
+import {rompePalabra} from './campana.js';
 import {rnd,clamp,gap,able,bump,suena} from './nucleo.js';
 import {AGENTES,TEMPLES} from './agentes.js';
 import {DOTACION} from './fuerza.js';
@@ -29,7 +30,7 @@ export function punteria(s,id,k,x,y,listo=false){
 export function disparar(s,id,k,x,y){
   const m=s.mando;if(!m?.listo||s.ended)return false;const e=equipo(s,id);if(!e||!MUNICION[k]||noDispara(s,e,k))return false;
   const w=punteria(s,id,k,+x,+y,true);if(!w)return false;
-  const c=w.c;c.tiro={k,x:w.x,y:w.y};c.arma=k;c.dispara=APUNTA;c.dir=w.x>c.x?1:-1;
+  const c=w.c;rompePalabra(s,'armas');c.tiro={k,x:w.x,y:w.y};c.arma=k;c.dispara=APUNTA;c.dir=w.x>c.x?1:-1;
   if(s.time-(e.avisoTiro??-99)>12)avisa(s,k==='gas'?tr('{a} lanza gases.',{a:ElGrupo(s,id)}):tr('{a} dispara pelotas de goma.',{a:ElGrupo(s,id)}),'mal',id);e.avisoTiro=s.time;
   return true;
 }
