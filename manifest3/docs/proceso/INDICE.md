@@ -24,7 +24,7 @@ La imagen actual de cada cosa, que está en la [Galería](../arte/galeria/INDICE
 
 | Carpeta | Qué encontrarás | Documentos |
 |---|---|---|
-| [Pasos](pasos/INDICE.md) | Un documento por paso, del primero al último: qué se buscaba, cómo se hizo, qué cambió y sus imágenes. | 81 |
+| [Pasos](pasos/INDICE.md) | Un documento por paso, del primero al último: qué se buscaba, cómo se hizo, qué cambió y sus imágenes. | 82 |
 
 | Documento | Qué encontrarás | Estado |
 |---|---|---|
