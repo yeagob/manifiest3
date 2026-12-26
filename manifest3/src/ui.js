@@ -11,7 +11,7 @@ import {vista} from './dialogo.js';
 import {datosDe} from './conversaciones.js';
 import {FINALES} from './asambleas.js';
 import {pistasDe,sospecha} from './infiltrado.js';
-import {enlacesPortada} from './compartir.js';
+import {enlacesPortada,formulario} from './compartir.js';
 import {tr,idioma,IDIOMAS} from './idioma.js';
 const ans=(i,t,small='',css='',dis=false)=>boton('ans:'+i,t,small,css,dis);
 const SUCESOS={
@@ -30,7 +30,7 @@ const CHARLAS={
 };
 export function charla(s){const c=s.charla,v=c&&CHARLAS[c.k]?.(s,c);return v?{texto:v.dice||'',html:charlaHtml(v,s.ctrl)}:null;}
 export const suceso=s=>SUCESOS[s.ev.k]?.(s,s.ev)||'';
-export const portada=(sigue,acompanada=true,version='')=>'<h2>MANIFIEST!</h2><div class="signs">'+(sigue?boton('continue',tr('Continuar')):'')+boton('new',tr('Nueva partida'))+boton('misiones',tr('Misiones'))+boton('slots',tr('Cargar partida'))+boton('options',tr('Opciones'))+boton('archive',tr('Biblioteca'))+boton('editor',tr('Crear'))+(acompanada?boton('compania',tr('Jugar en compañía')):'')+boton('credits',tr('Créditos'))+'</div><p class="version">'+(version?tr('Versión {numero}',{numero:esc(version.replace('-',' '))})+' · ':'')+tr('Proyecto de código abierto')+'</p>'+enlacesPortada();
+export const portada=(sigue,acompanada=true,version='')=>'<h2>MANIFIEST!</h2><div class="signs">'+(sigue?boton('continue',tr('Continuar')):'')+boton('new',tr('Nueva partida'))+boton('misiones',tr('Misiones'))+boton('slots',tr('Cargar partida'))+boton('options',tr('Opciones'))+boton('archive',tr('Biblioteca'))+boton('editor',tr('Crear'))+(acompanada?boton('compania',tr('Jugar en compañía')):'')+boton('credits',tr('Créditos'))+'</div><p class="version">'+(version?tr('Versión {numero}',{numero:esc(version.replace('-',' '))})+' · ':'')+tr('Proyecto de código abierto')+'</p>'+enlacesPortada(formulario(version));
 const fila=(id,hechas,libre)=>{const L=LEVELS[id];return boton('mision:'+id,L.name,libre?L.group+(L.text?'. '+L.text:'')+(hechas.includes(id)?' · '+tr('Completada'):''):tr('Se abre al completar la anterior.'),'',!libre);};
 export const misiones=(hechas=[])=>'<h2>'+tr('Misiones')+'</h2><div class="choices misiones">'+ORDEN.map((id,i)=>fila(id,hechas,i===0||hechas.includes(ORDEN[i-1]))).join('')+'</div><h3>'+tr('Desde el otro lado')+'</h3><p>'+tr('La misma calle, al mando de la policía. Tú decides qué órdenes cumples.')+'</p><div class="choices misiones">'+OTRO_LADO.map(id=>fila(id,hechas,true)).join('')+'</div><h3>'+tr('Para probar')+'</h3><p>'+tr('Manis ya construidas que todavía no tienen sitio en la progresión.')+'</p><div class="choices misiones">'+APARTE.map(id=>fila(id,hechas,true)).join('')+boton('menu',tr('Volver'),'','alt')+'</div>';
 export const conseguida=(s,sigue)=>'<h2>'+LEVELS[s.level].name+'</h2><p class="quote">'+tr('Hoy lo ha conseguido {group}.',{group:LEVELS[s.level].group})+'</p><div class="tally">'+[[s.ended.standing,tr('en pie al final')],[s.stats.joined,tr('se sumaron')],[s.stats.faced.length,tr('miedos afrontados')],[s.ended.score,tr('puntos')]].map(([n,t])=>'<span><b>'+n+'</b>'+t+'</span>').join('')+'</div><div class="choices row">'+(sigue?boton('next',tr('Siguiente: {name}',{name:LEVELS[sigue].name})):'')+boton('restart',tr('Repetir'),'','alt')+boton('menu',tr('Portada'),'','alt')+'</div>';

@@ -42,6 +42,7 @@ Lo más reciente va arriba, agrupado por día. Cada fila dice qué se decidió y
 
 | Decisión | Afecta a |
 |---|---|
+| El formulario de Google es para dar la opinión en general, no solo para avisar de errores. Tiene pocas preguntas: explicar el problema y dónde se juega. La versión del juego se pasa sola | [Compartir](../interfaz/compartir.md#los-iconos-de-la-portada) |
 | La frase grande de arriba desaparece: hay que liberar todo el espacio superior. El título de la mani va en pequeño encima del objetivo. Cambia lo decidido el 22 | [Pancarta](../interfaz/pancarta.md) |
 | Los botones del tiempo y del menú son mucho más pequeños, junto al mapa o al título, y solo con icono, sobre todo en móvil | [Pantalla](../interfaz/pantalla.md) |
 | La acción principal es pedir. Su botón es un megáfono con tres rayitas que avisan de que hay más dentro, y se distingue de los demás por color y forma. En el ordenador conserva el texto y en móvil es solo el megáfono | [Pantalla](../interfaz/pantalla.md#pocos-botones) |
