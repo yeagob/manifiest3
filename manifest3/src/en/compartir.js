@@ -3,7 +3,7 @@ export const EN={
   'Compartir':'Share',
   'Compartir y colaborar':'Share and contribute',
   'Código en GitHub':'Code on GitHub',
-  'Dar tu opinión':'Give your feedback',
+  'Danos tu opinión':'Give us your feedback',
   'Correo':'Email',
   'La Voz del Barrio':'The Neighbourhood Voice',
   'Edición de mañana':'Morning edition',

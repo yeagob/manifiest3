@@ -11,6 +11,7 @@ import {crearCamara} from './camara.js';
 import {crearOjos} from './ojos.js';
 import {redaccion,portada as diario,hoja as hojaDelDiario,candidatas,titular,datosDePortada} from './portada.js';
 import {pieDeFoto} from './movil.js';
+import {crearOpinion} from './opinion.js';
 import {crearCompartir,laminaFoto,laminaPortada} from './compartir.js';
 import {fotoDePortada} from './prensa.js';
 import {boton} from './ficha.js';
@@ -52,6 +53,7 @@ const v={zoom:1,mira:null,sobre:'',marca:null},sonido=crearSonido(),cinta=crearC
 function hacer(o,...d){if((modo==='juego'||modo==='turno')&&s)cinta.orden(s,o,d);const ok=ordenar(s,o,...d);if(ok&&o==='compartir'&&d[0])comparte(d[0],tr('{nombre}, en Corrillo: «{texto}»',{nombre:who(s.ctrl).name,texto:redes(s).posts[0].text}));return ok;}
 const escena=crearEscena($('#stage')),semilla=()=>Date.now()%99991+1;
 const hoja=crearCompartir({sonar:k=>{sonido.despertar();sonido.suena(k);}});
+const buzon=crearOpinion({version:document.querySelector('meta[name=version]')?.content,sonar:k=>{sonido.despertar();sonido.suena(k);}});
 const camara=crearCamara({escena,hacer,v,alCerrar:()=>P.pintar(),calma:()=>opt.calm});
 const ojos=crearOjos({escena,hacer,v,ocupado:()=>!!P.modal,sonar:(k,d)=>{sonido.despertar();sonido.suena(k,d);}});
 const dron=crearDron({escena,v,guardar,recordar:store,calma:()=>opt.calm,lugar:s=>LEVELS[s.level].name+'. '+optOf(s,s.seg).name,sonar:k=>sonido.suena(k),alCerrar:()=>P.pintar()});
@@ -136,6 +138,7 @@ function menu(a){
     case 'next':{const n=siguiente();n&&asambleaTras(s.level)?asamblea(s.level):n?mision(n):menu('asamblea');break;}
     case 'paso':{const n=pasoTerminado(propia?.ctx,s.ended.kind,carryFrom(s));n?jugar(empezarDoc(n.doc,n.equipo,n.ctx.carry,semilla()),n):editor(propia?.ctx?.campana?{campana:propia.ctx.campana}:{mani:propia?.doc.id});break;}
     case 'portada':hacer('portada',+q);prensa();break;
+    case 'opinion':buzon.abre();break;
     case 'enviar':{const [,que,n]=a.split(':');enviar(que,n);break;}
     case 'menu':persistir();inicio();break;
     case 'back':volver();break;

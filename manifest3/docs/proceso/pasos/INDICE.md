@@ -106,5 +106,6 @@ Las decisiones de Santiago, que van en [Decisiones](../../vision/decisiones.md).
 | [Calle ancha con árboles y obras](2026-12-25-0938-calle-ancha-con-arboles-y-obras.md) | La calle ancha pasa a todas las misiones, con más árboles, obras, contenedores variados y perros. | hecho |
 | [Usabilidad con el megáfono, los huecos y la palanca](2026-12-26-1010-usabilidad-con-el-megafono-los-huecos-y-la-palanca.md) | La pantalla se queda sin pancarta arriba, la barra pasa a tener huecos fijos y en móvil se camina con una palanca. | hecho |
 | [Imagen principal en rojo para compartir](2026-12-26-1016-imagen-principal-en-rojo-para-compartir.md) | La miniatura de las redes pasa a ser la imagen principal en tonos rojos que ha pasado Santiago. | hecho |
+| [Panel para dar la opinión](2026-12-26-1031-panel-para-dar-la-opinion.md) | El bichito de la portada abre un panel propio que guarda la opinión en nuestra base de datos. | hecho |
 
 <!-- arbol:fin -->

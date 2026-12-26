@@ -35,9 +35,7 @@ Están arriba a la derecha de la pantalla principal:
 |---|---|
 | Una bolita unida por dos líneas a otras dos | Comparte el juego |
 | El gato de GitHub | Abre el [repositorio](https://github.com/yeagob/manifiest3) en otra pestaña |
-| Un bichito | Abre el formulario de Google para dar una opinión o explicar un problema. No se ve mientras no haya formulario |
-
-El formulario pregunta poco: qué te ha parecido, qué problema has tenido y dónde juegas. La versión del juego llega ya escrita. Su enlace prerrellenado va en `OPINION`, en `src/compartir.js`, con la palabra `VERSION` donde `formulario` pone la versión. Al escribirlo aparece el bichito.
+| Un bichito | Abre «Danos tu opinión», un panel del propio juego que guarda lo que se escribe en nuestra base de datos. Está en [Opiniones](../tecnica/opiniones.md) |
 
 ## Dónde está el botón
 
