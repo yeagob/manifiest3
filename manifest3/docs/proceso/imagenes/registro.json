@@ -10017,5 +10017,272 @@
  "2026-12-26-1016-imagen-principal-en-rojo-para-compartir/principal-rojo.png": {
   "sha": "a968205011522ce1f2ad9c6705054d1bd20c0338",
   "fecha": "2026-12-26T09:16:18.949Z"
+ },
+ "2026-12-26-1018-campana-de-la-policia-y-eleccion-de-bando/cartel-mani-original.png": {
+  "sha": "a968205011522ce1f2ad9c6705054d1bd20c0338",
+  "fecha": "2026-12-26T09:18:41.538Z"
+ },
+ "2026-12-26-1018-campana-de-la-policia-y-eleccion-de-bando/cartel-policia-original.jpg": {
+  "sha": "9a0921094c98fa9c9b106fe3643ed6328aed3cd0",
+  "fecha": "2026-12-26T09:18:41.541Z"
+ },
+ "2026-12-26-1018-campana-de-la-policia-y-eleccion-de-bando/interfaz-elegir-bando-horizontal.jpg": {
+  "sha": "f82817063cd3ec4a2205ab51c542c48bc84260ae",
+  "fecha": "2026-12-26T09:18:40.424Z",
+  "publicada": [
+   "capturas/interfaz/elegir-bando-horizontal.jpg"
+  ]
+ },
+ "2026-12-26-1018-campana-de-la-policia-y-eleccion-de-bando/interfaz-elegir-bando-vertical.jpg": {
+  "sha": "ded6e7b247d0a72fdcea45cc20d22bf0160b36ec",
+  "fecha": "2026-12-26T09:18:40.382Z",
+  "publicada": [
+   "capturas/interfaz/elegir-bando-vertical.jpg"
+  ]
+ },
+ "2026-12-26-1018-campana-de-la-policia-y-eleccion-de-bando/interfaz-elegir-bando.jpg": {
+  "sha": "25efdf4daa58d2623104304b064da97b81e533bc",
+  "fecha": "2026-12-26T09:18:40.325Z",
+  "publicada": [
+   "capturas/interfaz/elegir-bando.jpg"
+  ]
+ },
+ "2026-12-26-1018-campana-de-la-policia-y-eleccion-de-bando/policia-armas-apunta.jpg": {
+  "sha": "783cad19e182fa25493d2c3306fd6bdad0847757",
+  "fecha": "2026-12-26T09:20:24.271Z",
+  "publicada": [
+   "capturas/policia/armas-apunta.jpg"
+  ]
+ },
+ "2026-12-26-1018-campana-de-la-policia-y-eleccion-de-bando/policia-campana-introduccion.jpg": {
+  "sha": "bee39d98b9de9554f73653707ba792dd6bb724b4",
+  "fecha": "2026-12-26T09:18:40.541Z",
+  "publicada": [
+   "capturas/policia/campana-introduccion.jpg"
+  ]
+ },
+ "2026-12-26-1018-campana-de-la-policia-y-eleccion-de-bando/policia-campana-primer-servicio.jpg": {
+  "sha": "c9e933079624bc9c138936b683f492dcc156b6ed",
+  "fecha": "2026-12-26T09:18:40.637Z",
+  "publicada": [
+   "capturas/policia/campana-primer-servicio.jpg"
+  ]
+ },
+ "2026-12-26-1018-campana-de-la-policia-y-eleccion-de-bando/policia-desalojo-puerta.jpg": {
+  "sha": "8f17faac78b1a9fba042fb034a7b8690f32cc720",
+  "fecha": "2026-12-26T09:18:41.309Z",
+  "publicada": [
+   "capturas/policia/desalojo-puerta.jpg"
+  ]
+ },
+ "2026-12-26-1018-campana-de-la-policia-y-eleccion-de-bando/policia-desalojo-vertical.jpg": {
+  "sha": "38362fe28250e7035508e1343b58eb052a96271e",
+  "fecha": "2026-12-26T09:18:41.349Z",
+  "publicada": [
+   "capturas/policia/desalojo-vertical.jpg"
+  ]
+ },
+ "2026-12-26-1018-campana-de-la-policia-y-eleccion-de-bando/policia-desalojo-vuelta.jpg": {
+  "sha": "e82c771033fecaec45c9fc4e48c945a552796371",
+  "fecha": "2026-12-26T09:18:41.445Z",
+  "publicada": [
+   "capturas/policia/desalojo-vuelta.jpg"
+  ]
+ },
+ "2026-12-26-1018-campana-de-la-policia-y-eleccion-de-bando/policia-detenidos-de-camino.jpg": {
+  "sha": "943f030a5edccc4647738e4e2741eb0e0e4f47a7",
+  "fecha": "2026-12-26T09:19:33.846Z",
+  "publicada": [
+   "capturas/policia/detenidos-de-camino.jpg"
+  ]
+ },
+ "2026-12-26-1018-campana-de-la-policia-y-eleccion-de-bando/policia-detenidos-horizontal.jpg": {
+  "sha": "60853c89f49387228dfd7a58e9ed0de67a6d9776",
+  "fecha": "2026-12-26T09:18:41.492Z",
+  "publicada": [
+   "capturas/policia/detenidos-horizontal.jpg"
+  ]
+ },
+ "2026-12-26-1018-campana-de-la-policia-y-eleccion-de-bando/policia-detenidos-lugar.jpg": {
+  "sha": "db35fb38a69a194e2672cbc4dda9a34a0b93a4d1",
+  "fecha": "2026-12-26T09:19:33.848Z",
+  "publicada": [
+   "capturas/policia/detenidos-lugar.jpg"
+  ]
+ },
+ "2026-12-26-1018-campana-de-la-policia-y-eleccion-de-bando/policia-detenidos-suben.jpg": {
+  "sha": "b232d600aa3e4886d66212385152eb2b48bcb122",
+  "fecha": "2026-12-26T09:19:33.850Z",
+  "publicada": [
+   "capturas/policia/detenidos-suben.jpg"
+  ]
+ },
+ "2026-12-26-1018-campana-de-la-policia-y-eleccion-de-bando/policia-detenidos-vertical.jpg": {
+  "sha": "ed90b26b2597fb4091ce5e6ab66ae5a7dd922f87",
+  "fecha": "2026-12-26T09:19:33.853Z",
+  "publicada": [
+   "capturas/policia/detenidos-vertical.jpg"
+  ]
+ },
+ "2026-12-26-1018-campana-de-la-policia-y-eleccion-de-bando/policia-escuadrones-cordon.jpg": {
+  "sha": "d4a54031d59f033fdb3405bf504ca4bd72cb9e72",
+  "fecha": "2026-12-26T09:18:41.502Z",
+  "publicada": [
+   "capturas/policia/escuadrones-cordon.jpg"
+  ]
+ },
+ "2026-12-26-1018-campana-de-la-policia-y-eleccion-de-bando/policia-escuadrones-despliegue.jpg": {
+  "sha": "086769c496c52e89d8b7003963f93155a36d5e4b",
+  "fecha": "2026-12-26T09:18:41.495Z",
+  "publicada": [
+   "capturas/policia/escuadrones-despliegue.jpg"
+  ]
+ },
+ "2026-12-26-1018-campana-de-la-policia-y-eleccion-de-bando/policia-escuadrones-editor.jpg": {
+  "sha": "0521153b0f90e293e53a9b28f7e4bed9aa482d2f",
+  "fecha": "2026-12-26T09:18:41.497Z",
+  "publicada": [
+   "capturas/policia/escuadrones-editor.jpg"
+  ]
+ },
+ "2026-12-26-1018-campana-de-la-policia-y-eleccion-de-bando/policia-escuadrones-linea.jpg": {
+  "sha": "113a3855f1add6bfa44b31ea75b182be878646ab",
+  "fecha": "2026-12-26T09:18:41.505Z",
+  "publicada": [
+   "capturas/policia/escuadrones-linea.jpg"
+  ]
+ },
+ "2026-12-26-1018-campana-de-la-policia-y-eleccion-de-bando/policia-escuadrones-mapa-vertical.jpg": {
+  "sha": "9026b8562a7f209b35555b047731a411fa99c6b4",
+  "fecha": "2026-12-26T09:20:24.269Z",
+  "publicada": [
+   "capturas/policia/escuadrones-mapa-vertical.jpg"
+  ]
+ },
+ "2026-12-26-1018-campana-de-la-policia-y-eleccion-de-bando/policia-escuadrones-mapa.jpg": {
+  "sha": "d2bb7e23ab3cef952ed45ba67c6447f79afad112",
+  "fecha": "2026-12-26T09:18:41.499Z",
+  "publicada": [
+   "capturas/policia/escuadrones-mapa.jpg"
+  ]
+ },
+ "2026-12-26-1018-campana-de-la-policia-y-eleccion-de-bando/policia-preparacion-despacho.jpg": {
+  "sha": "c8f2c2bdac7b15441e2e2398e1193342d21d832f",
+  "fecha": "2026-12-26T09:18:40.949Z",
+  "publicada": [
+   "capturas/policia/preparacion-despacho.jpg"
+  ]
+ },
+ "2026-12-26-1018-campana-de-la-policia-y-eleccion-de-bando/policia-preparacion-efecto.jpg": {
+  "sha": "f2192c744c07aec7a2ef5e6bb1a4ccd724480c3b",
+  "fecha": "2026-12-26T09:18:41.201Z",
+  "publicada": [
+   "capturas/policia/preparacion-efecto.jpg"
+  ]
+ },
+ "2026-12-26-1018-campana-de-la-policia-y-eleccion-de-bando/policia-preparacion-fuerza.jpg": {
+  "sha": "9b88ec5b1d4f253f5bc847c6e00d743758d75bf9",
+  "fecha": "2026-12-26T09:18:41.045Z",
+  "publicada": [
+   "capturas/policia/preparacion-fuerza.jpg"
+  ]
+ },
+ "2026-12-26-1018-campana-de-la-policia-y-eleccion-de-bando/policia-preparacion-horizontal.jpg": {
+  "sha": "8b25e2c84aec02825d234265a32f3bea02a9a23b",
+  "fecha": "2026-12-26T09:18:41.121Z",
+  "publicada": [
+   "capturas/policia/preparacion-horizontal.jpg"
+  ]
+ },
+ "2026-12-26-1018-campana-de-la-policia-y-eleccion-de-bando/policia-preparacion-vertical.jpg": {
+  "sha": "701cad185b15d02bfa2c6fb4f71dd82339ca9217",
+  "fecha": "2026-12-26T09:18:41.087Z",
+  "publicada": [
+   "capturas/policia/preparacion-vertical.jpg"
+  ]
+ },
+ "2026-12-26-1018-campana-de-la-policia-y-eleccion-de-bando/policia-radio-horizontal.jpg": {
+  "sha": "14bade86912e1f51d7c27a83e5c852170f7316f2",
+  "fecha": "2026-12-26T09:18:40.857Z",
+  "publicada": [
+   "capturas/policia/radio-horizontal.jpg"
+  ]
+ },
+ "2026-12-26-1018-campana-de-la-policia-y-eleccion-de-bando/policia-radio-llamada.jpg": {
+  "sha": "d56e4ee20631f6507b0a8ee9547b6be3e03b4e16",
+  "fecha": "2026-12-26T09:18:40.757Z",
+  "publicada": [
+   "capturas/policia/radio-llamada.jpg"
+  ]
+ },
+ "2026-12-26-1018-campana-de-la-policia-y-eleccion-de-bando/policia-radio-vertical.jpg": {
+  "sha": "1b57ffe741bedbd9bbb64893aed57589a56dc095",
+  "fecha": "2026-12-26T09:18:40.799Z",
+  "publicada": [
+   "capturas/policia/radio-vertical.jpg"
+  ]
+ },
+ "2026-12-26-1018-campana-de-la-policia-y-eleccion-de-bando/policia-turno-agentes.jpg": {
+  "sha": "606a45c13273c1b3f1a5af07f7bef021f4631e1b",
+  "fecha": "2026-12-26T09:18:41.457Z",
+  "publicada": [
+   "capturas/policia/turno-agentes.jpg"
+  ]
+ },
+ "2026-12-26-1018-campana-de-la-policia-y-eleccion-de-bando/policia-turno-despliegue.jpg": {
+  "sha": "887a3cbb33341e63ee116b3b8146b875e1bcb33b",
+  "fecha": "2026-12-26T09:18:41.455Z",
+  "publicada": [
+   "capturas/policia/turno-despliegue.jpg"
+  ]
+ },
+ "2026-12-26-1018-campana-de-la-policia-y-eleccion-de-bando/policia-turno-dispersion.jpg": {
+  "sha": "2c9a95c3b975eaf4140b4368473b775df741ff2b",
+  "fecha": "2026-12-26T09:18:41.466Z",
+  "publicada": [
+   "capturas/policia/turno-dispersion.jpg"
+  ]
+ },
+ "2026-12-26-1018-campana-de-la-policia-y-eleccion-de-bando/policia-turno-horizontal.jpg": {
+  "sha": "3d8d19d410d5def98a2f93edc3eb404ba5338f18",
+  "fecha": "2026-12-26T09:18:41.478Z",
+  "publicada": [
+   "capturas/policia/turno-horizontal.jpg"
+  ]
+ },
+ "2026-12-26-1018-campana-de-la-policia-y-eleccion-de-bando/policia-turno-orden-de-disolver.jpg": {
+  "sha": "10bd7d2fe9d39e69aab373bb787fd65a1bd92894",
+  "fecha": "2026-12-26T09:18:41.460Z",
+  "publicada": [
+   "capturas/policia/turno-orden-de-disolver.jpg"
+  ]
+ },
+ "2026-12-26-1018-campana-de-la-policia-y-eleccion-de-bando/policia-turno-portada.jpg": {
+  "sha": "8ab2dc6dbd2f555db6161e9375593d0d2613d7af",
+  "fecha": "2026-12-26T09:18:41.469Z",
+  "publicada": [
+   "capturas/policia/turno-portada.jpg"
+  ]
+ },
+ "2026-12-26-1018-campana-de-la-policia-y-eleccion-de-bando/policia-turno-salidas.jpg": {
+  "sha": "254db303a0651b50cc484fb919ed3acc82d31df3",
+  "fecha": "2026-12-26T09:18:41.463Z",
+  "publicada": [
+   "capturas/policia/turno-salidas.jpg"
+  ]
+ },
+ "2026-12-26-1018-campana-de-la-policia-y-eleccion-de-bando/policia-turno-vertical.jpg": {
+  "sha": "3eee8a1c6ed765b2eb2d52cf0a65ccbd767eb412",
+  "fecha": "2026-12-26T09:18:41.475Z",
+  "publicada": [
+   "capturas/policia/turno-vertical.jpg"
+  ]
+ },
+ "2026-12-26-1018-campana-de-la-policia-y-eleccion-de-bando/policia-turno-vuelta.jpg": {
+  "sha": "6580b530022ee7131a708bd01249de3b6ab60f9f",
+  "fecha": "2026-12-26T09:18:41.472Z",
+  "publicada": [
+   "capturas/policia/turno-vuelta.jpg"
+  ]
  }
 }

@@ -59,6 +59,7 @@ export const RECETAS={
   ovni:pieza(2.2,b=>{let p=0;for(let i=0;i<b.length;i++){const u=i/SR,f=620+230*Math.sin(TAU*.9*u)+24*Math.sin(TAU*6.5*u);p+=f/SR;b[i]=.6*Math.sin(TAU*p)*Math.min(1,u/.15)*Math.min(1,(2.2-u)/.5);}}),
   boton:pieza(.3,(b,r)=>{tipo(b,r,0,.8);ruido(b,r,{t:.03,dur:.25,a:.12,f:3000,q:.4,caida:3});}),
   acople:pieza(.55,(b,r)=>{ruido(b,r,{dur:.04,a:.4,f:1800});tono(b,{t:.03,dur:.5,f:1480,hasta:1530,a:.3,ataque:.12,caida:3});}),
+  walkie:pieza(.34,(b,r)=>{ruido(b,r,{dur:.1,a:.55,f:2100,q:.9,caida:1});tono(b,{t:.09,dur:.05,f:1180,a:.35,caida:2});ruido(b,r,{t:.14,dur:.17,a:.32,f:1700,q:1.4,caida:3});},2),
   megafono:pieza(.55,(b,r)=>{ruido(b,r,{dur:.04,a:.4,f:1800});tono(b,{t:.03,dur:.45,f:940,hasta:965,a:.3,onda:'triangulo',ataque:.08,caida:3});}),
   flor:pieza(.9,b=>notas([659.3,784,987.8],.13,.6,'seno')(b)),
   aplauso:pieza(4.4,(b,r)=>{for(let i=0;i<420;i++){const t=Math.pow(r(),1.35)*4.1;palma(b,r,t,entre(r,.12,.5)*Math.min(1,t/.35+.2)*(1-t/4.6));}for(let i=0;i<4;i++){const t=entre(r,.3,2),f=entre(r,1900,2500);tono(b,{t,dur:.22,f,hasta:f*1.35,a:.22,ataque:.03,caida:1});tono(b,{t:t+.24,dur:.38,f:f*1.4,hasta:f*.85,a:.2,ataque:.03,caida:2});}}),

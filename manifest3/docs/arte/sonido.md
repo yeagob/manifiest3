@@ -41,7 +41,7 @@ El juego dice qué ha pasado y un catálogo decide cómo suena. Las voces, el am
 | Cánticos | Suenan mientras un bloque tiene consigna. Si no la tiene, solo se oye el murmullo. Se oyen hasta tres a la vez, los más cercanos |
 | Ritmos | Batucada con cuatro ritmos, cacerolada, palmas, roda y escudos en una carga |
 | Fuego y sirena | Lo que arde cerca, y la carga policial |
-| Sucesos | Gritos, acciones, golpes, avisos e interfaz |
+| Sucesos | Gritos, acciones, golpes, avisos e interfaz. Al mando de la policía, el chasquido de la [radio](../policia/radio.md) |
 
 Todo lo que ocurre en la calle se oye según la distancia y el lado, con un eco corto de calle. Con una ventana abierta, la calle sigue sonando baja y apagada. Durante una conversación se amortigua menos y baja entre 2 y 5 dB, según lo que suene, como al acercarse a alguien para oírle. Vuelve a su nivel al terminar o al alejarse.
 

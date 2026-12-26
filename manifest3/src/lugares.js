@@ -3,6 +3,7 @@ import {papel,pegado,cartel} from './papeles.js';
 import {fachada} from './fachadas.js';
 import {imprenta} from './singulares.js';
 import {THEMES} from './levels.js';
+import {vehiculo,lienzo} from './figura.js';
 import {tr} from './idioma.js';
 export const ANCHO=1600;
 export const ALTO=1100;
@@ -60,6 +61,33 @@ const LUGARES={
   calle(g){cielo(g,'#c9c08a','#b9b382');[[31,-30],[86,530],[147,1060]].forEach(([n,x],i)=>casa(g,fachada(n,5+i%2,8,THEMES.escuelas,{}),x,.9));piso(g,'panot','#96926c');},
   solar(g){cielo(g,'#2f2d40','#514b66',true);casa(g,fachada(95,6,9,THEMES.solar,{tipo:'medianera',shop:false}),20,.7);casa(g,fachada(181,5,9,THEMES.solar,{shop:false}),1130,.7);const r=seeded(8);for(let i=0;i<9;i++)cut(g,rect(640+i*52,SUELO-104+r()*16,48,116,2),['#8a6b4e','#6d5a50','#7a5a48'][i%3],{seed:i+3,shadow:3,print:papel('tabla'),printScale:.4});piso(g,'lija','#666a52');farola(g,560,true);}
 };
+Object.assign(LUGARES,{
+  despacho(g,noche){
+    muro(g,'empapelado','#4d5f70');piso(g,'tabla','#5d4636');cut(g,rect(-20,SUELO-130,ANCHO+40,132,2),'#3a2f30',{seed:80,shadow:4,print:papel('tabla'),printScale:.5});
+    cut(g,rect(620,90,520,340,2),'#25201f',{seed:201,shadow:7});for(let i=0;i<3;i++){cut(g,rect(636+i*166,106,156,308,1),noche?'#22304a':'#c9c08a',{seed:202+i,shadow:1,dots:.2});for(let j=0;j<4;j++){const h=70+(i*53+j*37)%110;cut(g,rect(640+i*166+j*36,412-h,34,h,1),noche?'#141d33':'#8f8a76',{seed:210+i*4+j,shadow:0});if(noche||j%2)cut(g,rect(650+i*166+j*36,424-h,12,14,1),GOLD,{seed:230+i*4+j,shadow:0});}}
+    cut(g,rect(180,120,10,SUELO-110,1),GOLD,{seed:240,shadow:3});cut(g,[[190,126],[330,150],[316,330],[190,372]],BLUE,{seed:241,shadow:5});cut(g,[[190,372],[316,330],[312,392],[190,440]],CREAM,{seed:242,shadow:3});
+    cut(g,rect(1270,140,220,150,2),CREAM,{seed:243,shadow:5,text:.5,textScale:.6});label(g,tr('DELEGACIÓN'),1380,120,250,40,{color:BLUE,ink:CREAM});
+    cut(g,rect(120,SUELO-96,420,120,2),'#4a342a',{seed:250,shadow:9,print:papel('tabla'),printScale:.5});cut(g,rect(100,SUELO-112,460,24,2),'#6d4a34',{seed:251,shadow:4});cut(g,rect(170,SUELO-134,90,22,1),CREAM,{seed:252,shadow:2,text:.5});cut(g,[[380,SUELO-112],[390,SUELO-160],[450,SUELO-164],[462,SUELO-112]],RED,{seed:253,shadow:3});
+  },
+  comisaria(g,noche){
+    muro(g,'azulejo',noche?'#45566c':'#7f95a6',.6,.4);piso(g,'panot','#5b626a');cut(g,rect(-20,SUELO-170,ANCHO+40,172,2),'#1f3c5a',{seed:80,shadow:4});cut(g,rect(-20,SUELO-182,ANCHO+40,14,1),CREAM,{seed:81,shadow:1});
+    for(let i=0;i<5;i++){const x=40+i*76;cut(g,rect(x,170,72,SUELO-160,2),i%2?'#4f6a80':'#5d7a90',{seed:300+i,shadow:4,print:papel('chapa'),printScale:.4});for(let j=0;j<3;j++)cut(g,rect(x+16,196+j*16,40,6,1),INK,{seed:310+i*3+j,shadow:0});cut(g,rect(x+52,340,8,30,1),GOLD,{seed:330+i,shadow:1});}
+    cut(g,rect(600,110,620,330,2),'#3a2f30',{seed:340,shadow:7});cut(g,rect(616,126,588,298,1),CREAM,{seed:341,shadow:1,print:papel('mapa'),printScale:.7,printA:.9});cut(g,[[660,360],[800,300],[930,320],[1080,210],[1140,214],[1140,232],[1084,230],[934,340],[802,320],[668,378]],RED,{seed:342,shadow:2});for(const [x,y] of [[640,372],[1000,250],[1150,222]])cut(g,rect(x,y-14,26,26,1),BLUE,{seed:x,shadow:3});
+    label(g,tr('TURNO DE HOY'),910,100,300,44,{color:BLUE,ink:CREAM,rot:-.01});cut(g,rect(1300,130,220,280,2),CREAM,{seed:350,shadow:5,text:.6,textScale:.6});cut(g,rect(1330,100,60,60,1),RED,{seed:351,shadow:3});cut(g,rect(1430,240,60,76,1),'#c9b98d',{seed:352,shadow:2,dots:.3});
+  },
+  garaje(g,noche){
+    muro(g,'ladrillo',noche?'#3b4356':'#75808a',.8,.5);piso(g,'lija','#4e545c');cut(g,rect(470,60,700,SUELO-40,2),INK,{seed:400,shadow:6});cut(g,rect(490,80,660,SUELO-66,1),noche?'#1c2742':'#a9b9c4',{seed:401,shadow:0,dots:.15});
+    for(let i=0;i<6;i++){const h=110+(i*71)%130;cut(g,rect(496+i*110,SUELO-20-h,104,h,1),noche?'#131b30':'#7f8f9a',{seed:410+i,shadow:0});cut(g,rect(520+i*110,SUELO-h,18,22,1),noche?GOLD:'#5d6a76',{seed:420+i,shadow:0});}for(let i=0;i<3;i++)cut(g,rect(484,84+i*24,672,20,1),'#5d7a90',{seed:430+i,shadow:2});
+    const pinta=(t,x,k)=>{g.save();g.translate(x,SUELO+26);g.scale(k,k);vehiculo(lienzo(g),t,{t:0});g.restore();};pinta('antidisturbios',250,92);pinta('patrulla',1370,88);
+    for(let i=0;i<4;i++)cut(g,[[60+i*420,SUELO+96],[96+i*420,SUELO+96],[10+i*420,ALTO+20],[-50+i*420,ALTO+20]],CREAM,{seed:440+i,shadow:0,amp:4});
+  },
+  central(g){
+    muro(g,'chapa','#22344e',.8,.35);piso(g,'tabla','#2c2f3a');cut(g,rect(180,80,1240,330,2),'#0f1830',{seed:500,shadow:7});cut(g,rect(196,96,760,298,1),'#b8c4b0',{seed:501,shadow:0,print:papel('mapa'),printScale:.9,printA:.8});
+    cut(g,[[240,340],[420,250],[600,280],[760,170],[900,180],[900,200],[768,192],[606,300],[424,272],[250,358]],RED,{seed:502,shadow:2});for(const [x,y] of [[300,300],[560,262],[820,160]])cut(g,rect(x,y,30,30,1),BLUE,{seed:x+500,shadow:3});
+    for(let i=0;i<4;i++)cut(g,rect(980+i%2*216,100+Math.floor(i/2)*150,204,138,1),['#5f7f8a','#7f6a5a','#6a7a5a','#4f5a7a'][i],{seed:510+i,shadow:2,dots:.4});
+    for(const x of [160,1010]){cut(g,rect(x,SUELO-120,430,150,2),'#3b4a60',{seed:x,shadow:8,print:papel('chapa'),printScale:.5});for(let i=0;i<8;i++)cut(g,rect(x+26+i*48,SUELO-92,30,22,1),[RED,GOLD,CREAM,'#7d8b4d'][i%4],{seed:x+i,shadow:1});cut(g,rect(x+40,SUELO-190,90,72,2),INK,{seed:x+20,shadow:4});for(let i=0;i<4;i++)cut(g,rect(x+52,SUELO-180+i*14,66,6,1),'#8f8a76',{seed:x+30+i,shadow:0});cut(g,[[x+300,SUELO-120],[x+306,SUELO-190],[x+314,SUELO-190],[x+318,SUELO-120]],INK,{seed:x+40,shadow:2});cut(g,rect(x+292,SUELO-206,36,22,2),INK,{seed:x+41,shadow:2});}
+  }
+});
 export const lugares=Object.keys(LUGARES);
 export function pizarra(g,listas){
   const x=690,y=150,w=560,h=292;cut(g,rect(x-12,y-12,w+24,h+24,2),'#6d4a34',{seed:51,shadow:7,blur:9,print:papel('tabla'),printScale:.4});cut(g,rect(x,y,w,h,1),CREAM,{seed:52,shadow:1,print:papel('kraft'),printScale:.6,printA:.6});

@@ -16,6 +16,7 @@ Estás en: [Documentación de Manifiest](../INDICE.md) › [Visión](INDICE.md)
 
 - [Cómo se apunta](#cómo-se-apunta)
 - [26 de diciembre de 2026](#26-de-diciembre-de-2026)
+  - [Elegir bando y campaña de la policía](#elegir-bando-y-campaña-de-la-policía)
 - [25 de diciembre de 2026](#25-de-diciembre-de-2026)
 - [24 de diciembre de 2026](#24-de-diciembre-de-2026)
 - [23 de diciembre de 2026](#23-de-diciembre-de-2026)
@@ -47,6 +48,17 @@ Lo más reciente va arriba, agrupado por día. Cada fila dice qué se decidió y
 | La acción principal es pedir. Su botón es un megáfono con tres rayitas que avisan de que hay más dentro, y se distingue de los demás por color y forma. En el ordenador conserva el texto y en móvil es solo el megáfono | [Pantalla](../interfaz/pantalla.md#pocos-botones) |
 | Las demás acciones van en una barra con huecos que se ven vacíos y se van llenando al fijar o usar algo. Las teclas son del hueco, no del botón | [Pantalla](../interfaz/pantalla.md#pocos-botones) |
 | En móvil tiene que saberse en todo momento quién eres y dónde estás, elegir a alguien tocándole no puede fallar y hay que poder moverse entre mucha gente | [A quién llevas](../interfaz/a-quien-llevas.md), [Controles](../interfaz/controles.md) |
+
+### Elegir bando y campaña de la policía
+
+| Decisión | Afecta a |
+|---|---|
+| «Nueva partida» pregunta primero si se juega con la mani o como la policía, con los dos carteles que ha hecho Santiago. El rótulo de la imagen azul se quita y los textos van debajo de cada título, escritos por el juego para poder traducirlos | [Elegir bando](../interfaz/elegir-bando.md) |
+| La campaña de la policía cubre la misma historia que la de la mani, con el mismo peso y valor | [Campaña de la policía](../policia/campana.md) |
+| Las pantallas de la policía son más visuales, con iconos y menos texto, sobre todo las de vehículos, agentes y equipo | [Iconos](../interfaz/iconos.md) |
+| Antes de cada mani hay una preparación. Si los agentes son pocos se les habla a todos y, si son muchos, la orden baja por jerarquías hasta un equipo | [Preparación](../policia/preparacion.md) |
+| En la preparación se elige el discurso: la actitud, si se permiten «vitaminas», el grado de fuerza y los objetivos que piden desde arriba, que pueden ser disolver, que haya violencia o acompañar en paz | [Preparación](../policia/preparacion.md#qué-se-decide) |
+| Se juega desde la central, por radio: se dan órdenes y se reciben respuestas. La primera mani es un tutorial de seguimiento, cuidado y vigilancia | [La radio](../policia/radio.md) |
 
 ## 25 de diciembre de 2026
 
