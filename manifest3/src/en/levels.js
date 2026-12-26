@@ -105,5 +105,21 @@ export const EN={
   'Diez mil en Barcelona':'Ten thousand in Barcelona',
   'Mandas hasta 1.300 agentes, en escuadrones de cincuenta o más.':'You command up to 1,300 officers, in squadrons of fifty or more.',
   'Diez mil en Madrid':'Ten thousand in Madrid',
-  'Mandas hasta 1.000 agentes, en escuadrones de cincuenta o más.':'You command up to 1,000 officers, in squadrons of fifty or more.'
+  'Mandas hasta 1.000 agentes, en escuadrones de cincuenta o más.':'You command up to 1,000 officers, in squadrons of fifty or more.',
+  'Servicio ordinario':'Ordinary duty',
+  'Domingo, a las doce':'Sunday, at noon',
+  'Diez personas van a la plaza. Seguir, cuidar y vigilar.':'Ten people are heading for the square. Follow, take care and keep watch.',
+  'Corte de calle':'Road closure',
+  'Miércoles, por la noche':'Wednesday, at night',
+  'Vienen más y hay una calle que no pueden usar.':'More people this time, and there is a street they cannot use.',
+  'Ojos en el mercado':'Eyes on the market',
+  'Jueves, por la mañana':'Thursday, in the morning',
+  'Carteles, pintadas y mucha gente. Decides qué se identifica y qué no.':'Posters, paint and a lot of people. You decide what gets checked and what doesn’t.',
+  'Relevo':'Relief',
+  'Jueves, a mediodía':'Thursday, at midday',
+  'Sesenta personas, tambores y un turno que se alarga. Cuida a tu gente.':'Sixty people, drums and a shift that drags on. Look after your people.',
+  'Jueves, por la tarde':'Thursday, in the afternoon',
+  'La llave':'The key',
+  'Viernes, de madrugada':'Friday, before dawn',
+  'El edificio es municipal y hay orden de vaciarlo. Dentro y fuera hay gente.':'The building belongs to the council and there is an order to clear it. There are people inside and out.'
 };

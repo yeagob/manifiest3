@@ -1,6 +1,6 @@
 import path from 'node:path';import {launch,root,sleep} from './cdp.mjs';
 const b=await launch(1440,850),N={'g1-andar':'andar','g4b-pedir':'pedir','g3b-etiqueta':'llevar','g5-llegar':'llegar','g6-parar':'parar','g6b-pedir':'cantar','g7-cancion':'cancion','g8-fin':'final','v1':'vispera','v2-panfletos':'vispera-panfletos','v3-megafono':'vispera-megafono','c-fin':'conseguido',misiones:'misiones',m1:'movil-inicio','m-papel':'movil-papel','m-compas':'movil-compas','m-cordon':'movil-cordon'},foto=async n=>N[n]&&b.shot(path.join(process.argv[3]||path.join(root,'docs/capturas/progresion'),N[n]+'.jpg'));
-await b.open(process.argv[2]||'Jugar.html');await sleep(3500);await b.press('new');await sleep(200);await b.press('introSkip');await sleep(1500);
+await b.open(process.argv[2]||'Jugar.html');await sleep(3500);await b.press('new');await sleep(200);await b.press('bando:mani');await sleep(200);await b.press('introSkip');await sleep(1500);
 const est=()=>b.ev("JSON.stringify([qa.s.level,qa.s.stage,document.querySelector('#objetivo').innerText,[...document.querySelectorAll('#acciones button')].map(e=>e.innerText),[...document.querySelectorAll('.senalado')].map(e=>e.dataset.a),document.querySelector('#senal').hidden])");
 await sleep(2500);
 const paso=async n=>{await sleep(500);console.log(n,await est());await foto(n);};

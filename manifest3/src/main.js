@@ -1,7 +1,7 @@
 import {textures,canvas} from './paper.js';
 import {crearEscena} from './escena.js';
 import {crearSonido} from './sonido.js';
-import {LEVELS,ORDEN,personasDe} from './levels.js';
+import {LEVELS,ORDEN,ORDEN_POLICIA,personasDe} from './levels.js';
 import {newGame,carryFrom,step,save,load} from './sim.js';
 import {DT,lead,block,mine,clamp} from './nucleo.js';
 import {stage} from './etapas.js';
@@ -28,6 +28,8 @@ import {crearCompania,publicar} from './compania.js';
 import {abrirCompania} from './sala.js';
 import {asambleaTras} from './asambleas.js';
 import {abrirAsamblea} from './asamblea.js';
+import {abrirPrevia,hayPrevia} from './preparacion.js';
+import {bandosHtml,introHtml,INTRO_POLICIA} from './bandos.js';
 import {crearCinta} from './cinta.js';
 import {crearDron} from './dron.js';
 import {crearVideo} from './video.js';
@@ -61,34 +63,42 @@ const vitrina=crearVitrina({abrir:P.abrir,antiguas:()=>store.get('best',[])});
 function comparte(n,pie){
   const f=s.photos.find(q=>q.n===+n),foto=f&&camara.imagen(s,f.n);if(foto)guardar({clase:'compartida',id:'compartida-'+cinta.id+'-'+f.n,foto,titulo:f.cap,pie});
 }
-let declara=0;
+let declara=0,bando='mani';
 function cierra(...d){ultima=d;P.abrir(...d);}
 const turno=crearTurno({scene:escena,estado:()=>s,hacer,v,P,sonar:(k,d)=>{sonido.despertar();sonido.suena(k,d);}});
 function aplicar(){document.documentElement.style.setProperty('--fs',opt.text+'px');sonido.poner({general:opt.general,musica:opt.music,gente:opt.gente,efectos:opt.fx});v.calma=opt.calm;if(s)s.easy=opt.easy;store.set('opt',opt);}
 function fondo(){s=newGame('grande',null,5);s.ev=null;s.pace=1;for(let i=0;i<240;i++)step(s);v.limpio=true;v.zoom=1;v.mira=block(s,'cabeza').x-5;escena.ir(v.mira);}
-function inicio(){modo='menu';turno.cierra();propia=null;P.parar();fondo();P.abrir(U.portada(!!store.get('auto'),acompanada,document.querySelector('meta[name=version]')?.content),'menu','portada');}
+const viste=b=>{document.body.dataset.bando=b;};
+function inicio(){modo='menu';viste('');turno.cierra();propia=null;P.parar();fondo();P.abrir(U.portada(!!store.get('auto'),acompanada,document.querySelector('meta[name=version]')?.content),'menu','portada');}
 async function voces(doc){
   sonido.propias([]);const l=[];for(const q of doc?.nivel?.canticos||[]){const g=await leerVoz(q.voz);if(g)l.push({...g,voz:q.voz,texto:consignaDe(q)});}
   if(l.length&&propia?.doc===doc)sonido.propias(l);
 }
 function rueda(id=''){const nueva=id||Date.now().toString(36),hasta=s.tick;ultima=null;cinta.empieza(nueva);cintas.deja(nueva).then(()=>id?cintas.lee(id):[]).then(l=>cinta.une(nueva,l.filter(p=>p.t+p.dura<=hasta)));}
-function jugar(state,de=null,id=''){turno.cierra();if(state.mando){dirigir(state,id);return;}s=state;rueda(id);propia=de;voces(de?.doc);s.easy=opt.easy;modo='juego';visto=false;acc=0;v.limpio=false;ultimaPista=s.stamp;P.empezar();}
+function jugar(state,de=null,id=''){turno.cierra();viste(state.mando?'policia':'mani');if(state.mando){dirigir(state,id);return;}s=state;rueda(id);propia=de;voces(de?.doc);s.easy=opt.easy;modo='juego';visto=false;acc=0;v.limpio=false;ultimaPista=s.stamp;P.empezar();}
 function dirigir(state,id=''){P.parar();propia=null;s=state;rueda(id);modo='turno';visto=false;acc=0;ultimaPista=s.stamp;v.mira=null;turno.abre(state.mando.listo?null:store.get('despliegue-'+state.level));}
-const mision=(id,carry=store.get('carry'))=>jugar(newGame(id,id===ORDEN[0]?null:carry,semilla()));
+const mision=(id,carry=store.get('carry'))=>hayPrevia(id)?preparacion(id):jugar(newGame(id,id===ORDEN[0]?null:carry,semilla()));
+function preparacion(id,indice=0,consigna={}){
+  const nueva=newGame(id,{policia:ORDEN_POLICIA.includes(id)?store.get('policia'):null},semilla());turno.cierra();P.parar();P.cerrar();viste('policia');modo='asamblea';
+  abrirPrevia({level:id,s:nueva,indice,consigna,calma:()=>opt.calm,sonar:(k,d)=>{sonido.despertar();sonido.suena(k,d);},guardar:(escena,q)=>store.set('auto',{preparacion:id,escena,consigna:q}),alSalir:q=>{store.set('auto',null);ordenar(nueva,'consigna',q);jugar(nueva);}});
+}
 const ficha=()=>({data:save(s),idioma:idioma(),propia,cinta:cinta.id});
 const enSuIdioma=q=>(q.idioma||'es')===idioma()?q.data:JSON.stringify(trasladar(JSON.parse(q.data),q.idioma||'es'));
 function persistir(){if((modo==='juego'||modo==='turno'&&s.mando.listo)&&s&&!s.ended)store.set('auto',ficha());}
 function retomar(q){
+  if(hayPrevia(q?.preparacion)){preparacion(q.preparacion,q.escena,q.consigna);return true;}
   if(asambleaTras(q?.asamblea)){asamblea(q.asamblea,q.escena,q.refuerzo);return true;}if(!q?.data)return false;if(q.propia)instalar(q.propia.doc,q.propia.equipo);
   const g=load(enSuIdioma(q));if(!g)return false;jugar(g,q.propia,q.cinta);return true;
 }
-const siguiente=()=>propia||s.mando?null:ORDEN[ORDEN.indexOf(s.level)+1]||null;
+const siguiente=()=>{const l=s.mando?ORDEN_POLICIA:ORDEN;return propia||!l.includes(s.level)?null:l[l.indexOf(s.level)+1]||null;};
 function asamblea(id,indice=0,refuerzo=0){
   const para=ORDEN[ORDEN.indexOf(id)+1];P.parar();P.cerrar();modo='asamblea';
   abrirAsamblea({id,indice,refuerzo,base:personasDe(para),calma:()=>opt.calm,sonar:(k,d)=>sonido.suena(k,d),guardar:(escena,n)=>store.set('auto',{asamblea:id,escena,refuerzo:n}),alSalir:n=>{store.set('auto',null);store.set('carry',{...store.get('carry'),refuerzo:{para,n}});mision(para);}});
 }
 function final(id){P.parar();P.cerrar();modo='asamblea';abrirAsamblea({id,calma:()=>opt.calm,sonar:(k,d)=>sonido.suena(k,d),alSalir:inicio});}
-function contar(){P.abrir('<p class="quote">'+U.INTRO[intro]+'</p><div class="choices row">'+boton('introNext',tr('Seguir'))+boton('introSkip',tr('Saltar'),'','alt')+'</div>','intro');}
+const cuento=()=>bando==='policia'?INTRO_POLICIA:U.INTRO;
+function contar(){viste(bando);P.abrir(introHtml(bando,cuento()[intro],intro,cuento().length),'intro');}
+function estrenar(){if(bando==='policia'){store.set('policia',null);mision(ORDEN_POLICIA[0]);}else {store.set('carry',null);mision(ORDEN[0]);}}
 function editor(ini=null){P.parar();P.cerrar();modo='editor';abrirEditor({sonido,inicio:ini,cerrar:inicio,publicar:acompanada?publicar:null,describir:pedirSitio,puedeDescribir:hayDescriptor,escena,lienzo:$('#stage'),jugar:(doc,equipo,ctx=null)=>jugar(empezarDoc(doc,equipo,ctx?.carry||null,semilla()),{doc,equipo,ctx})});}
 const parte=r=>jugar(empezarParte(r),r);
 function compania(codigo=''){
@@ -106,9 +116,10 @@ function volver(){modo==='juego'||modo==='turno'&&s.mando.listo&&!s.ended?P.acci
 function menu(a){
   sonido.despertar();const [k,q]=a.split(':');
   switch(k){
-    case 'new':intro=0;contar();break;
-    case 'introNext':if(++intro<U.INTRO.length)contar();else {store.set('carry',null);mision(ORDEN[0]);}break;
-    case 'introSkip':store.set('carry',null);mision(ORDEN[0]);break;
+    case 'new':P.abrir(bandosHtml(),'bandos','bandos-modal');break;
+    case 'bando':bando=q==='policia'?q:'mani';intro=0;contar();break;
+    case 'introNext':if(++intro<cuento().length)contar();else estrenar();break;
+    case 'introSkip':estrenar();break;
     case 'continue':if(!retomar(store.get('auto'))){store.set('auto',null);inicio();}break;
     case 'misiones':P.abrir(U.misiones(store.get('hechas',[])),'misiones');break;
     case 'mision':mision(q);break;
@@ -131,7 +142,7 @@ function menu(a){
     case 'firma':if(hacer('firmar',declara))prensa();break;
     case 'informe':P.abrir(informeHtml(s),'informe','wide');break;
     case 'diario':P.abrir(...ultima);break;
-    case 'vuelta':P.abrir(parteHtml(s),'vuelta','wide');break;
+    case 'vuelta':P.abrir(parteHtml(s,siguiente()),'vuelta','wide');break;
     case 'restart':{const p=propia;p?.codigo?parte(p):p?jugar(empezarDoc(p.doc,p.equipo,p.ctx?.carry||null,semilla()),p):mision(s.level);break;}
     case 'next':{const n=siguiente();n&&asambleaTras(s.level)?asamblea(s.level):n?mision(n):menu('asamblea');break;}
     case 'paso':{const n=pasoTerminado(propia?.ctx,s.ended.kind,carryFrom(s));n?jugar(empezarDoc(n.doc,n.equipo,n.ctx.carry,semilla()),n):editor(propia?.ctx?.campana?{campana:propia.ctx.campana}:{mani:propia?.doc.id});break;}
@@ -139,11 +150,12 @@ function menu(a){
     case 'enviar':{const [,que,n]=a.split(':');enviar(que,n);break;}
     case 'menu':persistir();inicio();break;
     case 'back':volver();break;
-    case 'escape':if(P.modal==='guardada')P.cerrar();else if(P.modal==='intro')menu('introSkip');else if(['options','slots','archive','credits','misiones','compania'].includes(P.modal))volver();break;
+    case 'escape':if(P.modal==='guardada')P.cerrar();else if(P.modal==='intro')menu('introSkip');else if(['options','slots','archive','credits','misiones','compania','bandos'].includes(P.modal))volver();break;
   }
 }
 const FALLO=['disuelta','largo'];
 function anotar(bien){
+  if(s.mando&&ORDEN_POLICIA.includes(s.level)){const h=store.get('hechas',[]);if(!h.includes(s.level))store.set('hechas',[...h,s.level]);store.set('policia',s.mando.campana.marcas);}
   if(bien&&!propia&&!s.mando){const h=store.get('hechas',[]);if(!h.includes(s.level))store.set('hechas',[...h,s.level]);store.set('carry',carryFrom(s));}
   const l=store.get('best',[]);l.push({title:titular(s),score:s.ended.score,people:s.ended.standing,date:new Date().toLocaleDateString(region())});l.sort((a,b)=>b.score-a.score);store.set('best',l.slice(0,12));
 }
