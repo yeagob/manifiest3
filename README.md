@@ -76,10 +76,22 @@ La [paridad](manifest3/docs/vision/pilares.md#paridad) es un principio esencial.
 
 ## Qué viene
 
-- **Una misma manifestación en directo**, que todas las personas puedan seguir desde distintas zonas, con estado compartido persistente, órdenes atribuidas y decisión autoritativa del servidor. Está definida en la [issue #36](https://github.com/yeagob/manifiest3/issues/36), no implementada aún.
-- Nuevas historias y campañas: [los capítulos 2 a 6](manifest3/docs/historia/capitulos.md) son propuestas. [«El bloque de doña Pura»](https://github.com/yeagob/manifiest3/pull/10) está en propuesta de diseño.
-- Más variedad de grupos, situaciones y relaciones, y más herramientas de creación.
-- Seguir validando el rendimiento y la experiencia en dispositivos móviles reales. WebGL y controles táctiles están en desarrollo y prueba; la comprobación en teléfonos reales sigue pendiente.
+**Los dos lados:** «Nueva partida» pregunta si se juega con la mani o [como la policía](manifest3/docs/policia/campana.md), que dirige la misma historia por radio.
+
+**En construcción:**
+
+- Una mani grande de verdad, que se recorre de la cabeza a la cola, pensada para representar hasta 10.000 personas.
+- Zonas y bloques con carácter propio: batucada, camión con altavoz, gigantes, familias, bloque tapado.
+- Manejar a una sola persona, que mueve a su grupo o, gritando, a toda la mani.
+- Periodistas e influencers, con fotos de la propia partida en la portada.
+- Un [dron](manifest3/docs/interfaz/dron.md) con filtros, una biblioteca de portadas y fotos, y el [vídeo](manifest3/docs/historia/video-de-la-mani.md) de cada mani al terminarla.
+- Mapa con la ruta acordada y las alternativas.
+- Misiones centradas cada una en un grupo, hasta llegar a manejar una mani gigante.
+- Personajes con recortes de prensa propios de su grupo y cabezas generadas, todas distintas.
+- Versión WebGL, apta por completo para móvil.
+- Multijugador, en el que cada persona lleva un grupo, con perfil de usuario.
+
+**En propuesta:** los [capítulos 2 a 6](manifest3/docs/historia/capitulos.md).
 
 ## Trabajar en el proyecto
 

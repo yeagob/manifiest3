@@ -271,11 +271,13 @@ export const NPC = tr({
   lidia:{id:'lidia',name:'Lidia',job:'Radio San Telmo',look:L('media',RD,S2,'abrigo','#c19a4c',1,'gafas')},
   dario:{id:'dario',name:'Darío',job:'Repartidor',look:L('gorra','#8f3b26',S1,'camiseta','#c79a48',1,'mochila')},
   ferrer:{id:'ferrer',name:'Capitana Ferrer',job:'Al mando del cordón',look:L('casco','#2d5b80',S2,'uniforme','#254c70',1.05,'')},
+  comisaria:{id:'comisaria',name:'Comisaria Ibáñez',job:'Comisaría de San Telmo',look:L('corto',GR,S3,'uniforme','#254c70',1,'')},
+  delegada:{id:'delegada',name:'Delegada Valls',job:'Delegación del Gobierno',look:L('media','#8a6a4a',S4,'chaqueta','#54585a',1,'')},
   ruiz:{id:'ruiz',name:'Agente Ruiz',job:'Prima de Luis',look:L('casco','#2d5b80',S4,'uniforme','#254c70',1,'')}
 });
 for(const i of ['eli','monica','ines','ioana','alexis','maria','carmen','rosa','nadia','lola','pepa','lia','ana','sira','consuelo','noa','olga','lidia','vera','yara'])byId[i].aire='fem';
 for(const i of ['angel','juan','miguel'])byId[i].aire='andro';
-for(const i of ['lidia','ferrer','ruiz'])NPC[i].aire='fem';
+for(const i of ['lidia','ferrer','ruiz','comisaria','delegada'])NPC[i].aire='fem';
 export const REPLIES = tr({
   thanks:['Vale. Un rato más.','Gracias. De verdad.','Está bien. Pero no me sueltes.','Contigo sí.'],
   wrong:['No es eso...','Ya, pero no se me pasa.','Eso no me ayuda ahora.'],

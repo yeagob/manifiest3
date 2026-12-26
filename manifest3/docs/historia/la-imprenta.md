@@ -64,6 +64,8 @@ La idea que lo une es de Santiago: el primer día no vino nadie, y míranos ahor
 
 [«El desalojo»](misiones/el-desalojo.md) cuenta la otra posibilidad, la de que vengan a por la puerta, y sigue fuera de la progresión.
 
+La [campaña de la policía](../policia/campana.md) es la misma historia vista desde el otro lado, y termina con la orden de vaciar el edificio.
+
 ## Dónde está escrito
 
 - Los días y las asambleas, en `src/asambleas.js`.

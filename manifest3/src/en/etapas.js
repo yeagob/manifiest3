@@ -34,5 +34,6 @@ export const EN={
   'Ya pregunta por la próxima.':'Already asking about the next one.',
   'Estuvo hasta el final.':'Stayed to the end.',
   'Estás al mando del cordón':'You are in command of the cordon',
-  'Estás al mando de los escuadrones':'You are in command of the squadrons'
+  'Estás al mando de los escuadrones':'You are in command of the squadrons',
+  'Estás en la central':'You are in the control room'
 };

@@ -28,7 +28,7 @@ export const tallas=(gente,max)=>hayEscuadrones(gente,max)?{min:ESCUADRON,max:30
 export const PIE=2.2;
 const TIPOS=Object.keys(VEHICULOS).filter(t=>t!=='celular'),CORTADOR=5,GASEADOR=4;
 export function recursos(gente,max=TOPE.agentes){
-  const k=Math.log(max/30)/Math.log(95),agentes=clamp(gente>=9500?max:gente<100?6*Math.round(5*(gente/100)**.611):Math.round(30*(gente/100)**k),6,max),anti=Math.round(agentes*clamp(.4+.15*Math.log10(Math.max(1,gente)/100),.4,.7)),normal=agentes-anti;
+  const k=Math.log(max/30)/Math.log(95),agentes=clamp(gente>=9500?max:gente<100?6*Math.round(5*(gente/100)**.611):Math.round(30*(gente/100)**k),6,max),anti=gente<40?0:Math.round(agentes*clamp(.4+.15*Math.log10(Math.max(1,gente)/100),.4,.7)),normal=agentes-anti;
   return {agentes,unidad:{normal,antidisturbios:anti},dotacion:{casco:anti,escudo:anti,porra:agentes,pelotas:gente<300?0:Math.ceil(anti/6),gas:gente<1000?0:Math.ceil(anti/8)},
     vehiculos:{patrulla:Math.ceil(normal/9),moto:gente<300?0:Math.round(normal/15),furgon:Math.ceil(normal/14),antidisturbios:Math.ceil(anti/10),celular:Math.ceil(agentes/60)}};
 }
@@ -60,7 +60,7 @@ export function planPara(gente,cierra=[],max=TOPE.agentes){
   const R=recursos(gente,max),T=tallas(gente,max),talla=T.min>=ESCUADRON?clamp(Math.round(R.agentes/14),60,100):Math.max(6,Math.ceil(R.agentes/17)),ids=Object.keys(LIDERES),grupos=[];
   const reparte=(unidad,min,sitios)=>{const total=R.unidad[unidad],k=clamp(Math.round(total/talla),Math.min(min,Math.floor(total/T.min)),Math.min(12,Math.floor(total/T.min)));
     for(let i=0;i<k;i++)grupos.push({id:ids[grupos.length],unidad,n:Math.floor(total/k)+(i<total%k?1:0),lugar:sitios[i%sitios.length],dotacion:unidad==='normal'?['porra']:['casco','escudo','porra'],vehiculos:{}});};
-  reparte('antidisturbios',2,T.min>=ESCUADRON?['delante','detras','reserva']:['delante','delante','detras','reserva']);reparte('normal',3,['detras','detras','reserva']);
+  reparte('antidisturbios',2,T.min>=ESCUADRON?['delante','detras','reserva']:['delante','delante','detras','reserva']);reparte('normal',3,R.unidad.antidisturbios?['detras','detras','reserva']:['detras','delante','reserva']);
   const l=grupos.filter(g=>g.unidad==='normal');cierra.slice(0,Math.max(1,l.length-2)).forEach((c,i)=>{l[(i+1)%l.length].lugar='cruce:'+c;});
   for(const k of ['pelotas','gas']){let n=R.dotacion[k];for(const g of grupos)if(g.unidad==='antidisturbios'&&g.lugar!=='delante'&&Math.ceil(g.n/6)<=n){g.dotacion.push(k);n-=Math.ceil(g.n/6);}}
   for(const [t,u] of [['antidisturbios','antidisturbios'],['furgon','normal'],['patrulla','normal'],['moto','normal']]){let n=R.vehiculos[t];const l=grupos.filter(g=>g.unidad===u);while(n>0){const g=l.filter(g=>plazasDe(g)<g.n)[0];if(!g)break;const f=l.reduce((a,b)=>(plazasDe(a)/a.n)<=(plazasDe(b)/b.n)?a:b);f.vehiculos[t]=(f.vehiculos[t]||0)+1;n--;}}

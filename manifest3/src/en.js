@@ -116,6 +116,12 @@ import {EN as vestuario} from './en/vestuario.js';
 import {EN as video} from './en/video.js';
 import {EN as vistas} from './en/vistas.js';
 import {EN as vitrina} from './en/vitrina.js';
+import {EN as bandos} from './en/bandos.js';
+import {EN as campana} from './en/campana.js';
+import {EN as llamadas} from './en/llamadas.js';
+import {EN as precinto} from './en/precinto.js';
+import {EN as preparacion} from './en/preparacion.js';
+import {EN as preparaciones} from './en/preparaciones.js';
 import {EN as voces} from './en/voces.js';
 export const EN=Object.assign({},
   acciones,
@@ -235,5 +241,11 @@ export const EN=Object.assign({},
   video,
   vistas,
   vitrina,
+  bandos,
+  campana,
+  llamadas,
+  precinto,
+  preparacion,
+  preparaciones,
   voces
 );
