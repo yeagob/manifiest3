@@ -1,3 +1,4 @@
+import {APARCA,PIE,ACERA} from './seccion.js';
 import {tr} from './idioma.js';
 import {LEVELS} from './levels.js';
 import {rnd,clamp,gap,get,block,column,log,say,pick,bump,able,holds,mine,LEN,suena,ABUCHEO} from './nucleo.js';
@@ -5,6 +6,7 @@ import {soltar} from './inventario.js';
 import {tope} from './barricadas.js';
 import {camaraEn,registrar} from './relato.js';
 import {VOZ} from './voces.js';
+import {impacto,HERIDA} from './impactos.js';
 import {analizar,cercana,decidir,encierra,escape,opciones} from './analisis.js';
 const ENTEREZA=.94;
 export const VISTO=40;
@@ -19,7 +21,7 @@ export function deploy(s){
   for(let i=0;i<P.tail;i++)l.push(cop('t'+i,'cola',-99,P.tail>6?.9+(i%7)*.75:3.2+(i-(P.tail-1)/2)*.8,{n:i}));
   for(let i=0;i<P.reserve;i++)l.push(L.desalojo?cop('r'+i,'reserva',P.rx+Math.floor(i/9)*1.05,.75+(i%9)*.6):cop('r'+i,'reserva',P.rx+Math.floor(i/3)*.9,.35+(i%3)*.5));
   for(let i=0;i<(P.line||0);i++)l.push(cop('c'+i,'linea',L.cordon+Math.floor(i/10)*.95+(i%2)*.2,.75+(i%10)*.54));
-  s.vans=[...P.vans.map((off,i)=>({id:'v'+i,off,x:-99,y:1.6+(i%3)*1.5})),...P.park.map((x,i)=>({id:'p'+i,x,y:i%2?4.9:.8}))];
+  s.vans=[...P.vans.map((off,i)=>({id:'v'+i,off,x:-99,y:1.6+(i%3)*1.5})),...(P.vans.length>1?[{id:'a0',tipo:'ambulancia',off:Math.min(...P.vans)-8,x:-99,y:4.6}]:[]),...P.park.map((x,i)=>({id:'p'+i,x,y:i%2?4.9:APARCA}))];
 }
 export function walkTo(p,x,y,sp,dt){
   const dx=x-p.x,dy=y-p.y,d=Math.hypot(dx,dy);if(d<.05)return true;
@@ -74,7 +76,7 @@ export function openLine(s,how){
   if(s.open)return;s.open=true;s.flags.opened=how;
   s.cops.filter(c=>c.base==='linea').forEach((c,i)=>{c.base=c.mode='reserva';c.hy=6-(i%3)*.45;c.hx=Math.min(LEN(s)+7,LEVELS[s.level].plaza.to+2+Math.floor(i/3)*.9);c.calm=how!=='fuerza';});
   for(const b of s.blocks)if(b.st==='sienta')b.st='anda';
-  s.pace=1;const f=s.npcs.find(n=>n.id==='ferrer');if(f){f.tx=f.x+2;f.ty=.6;}
+  s.pace=1;const f=s.npcs.find(n=>n.id==='ferrer');if(f){f.tx=f.x+2;f.ty=ACERA;}
   log(s,how==='fuerza'?tr('El cordón se rompe a empujones.'):how==='sentada'?tr('Nadie se mueve. El cordón se abre.'):tr('La fila se abre en silencio.'),'goal');
 }
 const adonde=(q,c)=>q.x-q.dir*c.fondo*.95;
@@ -144,10 +146,11 @@ function golpear(s,c,dt,near){
   c.golpe=.6;if(dispersar(s,b,a.dir))return;
   if(b.id!==s.ctrl&&!(b.doubt>0)){b.huye=2.2;b.huyeA=a.dir;b.act=null;b.pose='';}
   if(c.cool)return;c.cool=s.desalojo?6:3.6;suena(s,'impacto',c.x);
-  if(b.jump||rnd(s)<(s.desalojo?b.doubt>0?0:ENTEREZA:q.k==='disolver'?.75:.42))b.fear=clamp(b.fear+16,0,100);else wound(s,b);
+  if(b.jump||rnd(s)<(s.desalojo?b.doubt>0?0:ENTEREZA:q.k==='disolver'?.75:.42)){b.fear=clamp(b.fear+16,0,100);if(!b.jump)impacto(s,b,{por:c,con:'porra'});}else wound(s,b,{por:c,con:'porra'});
 }
-export function wound(s,p){
+export function wound(s,p,q={}){
   if(p.hurt||p.kid||p.role!=='mani')return;
+  impacto(s,p,{grave:HERIDA,...q});
   p.hurt=true;p.huye=0;p.pose='';p.act=null;p.raised=false;p.held=null;p.jump=0;p.ord='solo';p.tx=null;s.stats.hurt.push(p.id);suena(s,'caida',p.x);
   bump(s,'media',3*(s.live?2:1));bump(s,'ambient',-3);log(s,tr('{name} ha caído.',{name:p.name}),'bad');
 }
@@ -181,7 +184,7 @@ export function copsStep(s,dt,near){
       if(!s.charge){c.mode=c.base;continue;}
       enSuSitio(c,s.charge.alas[c.ala],s.charge.fase==='forma'?6:3.4,dt);golpear(s,c,dt,near);
     }
-    if(c.mode==='persigue'||c.mode==='carga')c.x=tope(s,antes,c.x);c.x=Math.min(c.x,LEN(s)+8);c.y=clamp(c.y,.3,6.1);pace(c,dt);
+    if(c.mode==='persigue'||c.mode==='carga')c.x=tope(s,antes,c.x);c.x=Math.min(c.x,LEN(s)+8);c.y=clamp(c.y,PIE,6.1);pace(c,dt);
   }
   for(const v of s.vans)if(v.off!==undefined){const x=tope(s,v.x-2.6,tail-6+v.off-s.hueco+2.6)-2.6;if(Math.abs(x-v.x)>30)v.x=x;v.x+=clamp(x-v.x,-3*dt,3*dt);}
   for(const p of s.people)if(p.held){

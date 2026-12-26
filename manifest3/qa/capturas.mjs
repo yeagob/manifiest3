@@ -4,7 +4,7 @@ const solo=process.argv.slice(2),b=await launch(1440,850),dir=path.join(root,'do
 const mision=async(id,t=2500)=>{await b.ev(`qa.mision('${id}')`);await sleep(400);await b.ev("qa.s.ev&&qa.P.accion('ans:0')");await sleep(t);};
 const DE={tapados:'tapadas',familias:'cuidar',instituto:'cordon',maestros:'leccion'};
 const zona=async(k,z=1)=>{if(!await b.ev(`qa.s.blocks.some(b=>b.on&&b.kind==='${k}')`))await mision(DE[k]||'papel',800);if(!await b.ev(`qa.s.blocks.some(b=>b.on&&b.kind==='${k}')`)){console.log('sin bloque',k);return;}await b.ev(`(()=>{const s=qa.s,b=s.blocks.find(b=>b.on&&b.kind==='${k}');qa.hacer('zona',b.id);qa.v.mira=b.x-Math.min(6,b.len/2);qa.v.zoom=${z};qa.escena.ir(qa.v.mira);})()`);await sleep(1500);};
-const ante=async(marca,tipo)=>{await mision('papel',600);await b.ev(`(()=>{const s=qa.s,p=qa.lead(s),l=s.locales.filter(l=>l.x>20).sort((a,b)=>a.x-b.x)[1];l.marca='${marca}';l.tipo='${tipo}';s.cops=[];p.x=p.ox=l.x+l.w/2;p.y=p.oy=1.3;p.ord='sola';p.stay=true;p.activism=90;p.items=['dni','movil','piedra','mechero','liquido'];qa.local=l;qa.v.mira=p.x;qa.escena.ir(p.x);})()`);await sleep(2500);};
+const ante=async(marca,tipo)=>{await mision('papel',600);await b.ev(`(()=>{const s=qa.s,p=qa.lead(s),l=s.locales.filter(l=>l.x>20).sort((a,b)=>a.x-b.x)[1];l.marca='${marca}';l.tipo='${tipo}';s.cops=[];p.x=p.ox=l.x+l.w/2;p.y=p.oy=-3;p.ord='sola';p.stay=true;p.activism=90;p.items=['dni','movil','piedra','mechero','liquido'];qa.local=l;qa.v.mira=p.x;qa.escena.ir(p.x);})()`);await sleep(2500);};
 const L=[
   ['locales/intacto',()=>ante('pera','multinacional')],
   ['locales/roto',async()=>{await b.ev("qa.hacer('accion','escaparate')");await sleep(3000);}],

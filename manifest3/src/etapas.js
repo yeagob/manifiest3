@@ -11,6 +11,8 @@ const UNI=t=>[S('plaza',tr('Lleva la cabeza a la plaza'),s=>head(s)>=plaza(s).x+
 export const CANTICOS=3;
 export const STAGES=tr({
   ...MISIONES,
+  diezmil:[S('diezmil','Estás al mando de los escuadrones',()=>false)],
+  diezmilmadrid:[S('diezmilmadrid','Estás al mando de los escuadrones',()=>false)],
   turno:[S('turno','Estás al mando del cordón',()=>false)],
   gatos:[
     S('andar','Acércate a Mónica',s=>gap(lead(s),get(s,'monica'))<2),

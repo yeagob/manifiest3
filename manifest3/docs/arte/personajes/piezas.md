@@ -25,7 +25,7 @@ Estás en: [Documentación de Manifiest](../../INDICE.md) › [Arte](../INDICE.m
 
 <!-- navegacion:fin -->
 
-Las figuras se montan con piezas que se pintan una vez al arrancar y se guardan en dos páginas de 2048 por 2048: personas y objetos en la 0, y ojos, bocas, gigantes y vehículos en la 1.
+Las figuras se montan con piezas que se pintan una vez al arrancar y se guardan en tres páginas de 2048 de ancho: personas y objetos en la 0, ojos, bocas y gigantes en la 1, y los vehículos en la 4, que mide 1024 de alto si caben. La 2 y la 3 son la hoja de la calle y los rótulos.
 
 ## Una pieza
 
@@ -38,7 +38,7 @@ Las figuras se montan con piezas que se pintan una vez al arrancar y se guardan 
 | `atlas(res)` y `atlasPasos(res)` | Las páginas y las piezas, de una vez o repartidas en fotogramas |
 | `aspecto(id, tipo, {botas})` | Lo que no cambia de una persona. `botas` pone calzado policial a quien se infiltra |
 | `figura(emit, aspecto, estado, nivel)` | Llama a `emit(pieza, a, b, c, d, e, f, tinte)` de atrás adelante. El nivel 1 usa menos piezas |
-| `vehiculo(emit, tipo, estado)` | Lo mismo para `furgon`, `patrulla` y `camion` |
+| `vehiculo(emit, tipo, estado)` | Lo mismo para cada vehículo de `VEHICULOS`. `estado.abierto` abre la puerta trasera |
 | `lienzo(ctx)` | Un `emit` para canvas 2D |
 | `retrato(id, ancho, alto, bloque)`, `icono(objeto, lado)` | Un canvas para fichas, DNI e inventario |
 

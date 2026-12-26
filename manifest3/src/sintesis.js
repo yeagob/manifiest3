@@ -53,6 +53,8 @@ export const RECETAS={
   llamarada:pieza(1.4,(b,r)=>{ruido(b,r,{dur:1.3,a:.9,f:260,hasta:900,q:.5,ataque:.14,caida:2.6});ruido(b,r,{t:.1,dur:1,a:.3,f:2200,q:.5,ataque:.2,caida:3});for(let i=0;i<16;i++)ruido(b,r,{t:.2+r(),dur:.02,a:entre(r,.2,.6),f:entre(r,1200,4200),q:1.5});}),
   lanzar:pieza(.42,(b,r)=>ruido(b,r,{dur:.38,a:.8,f:500,hasta:1900,q:1.6,ataque:.16,caida:2}),2),
   golpeSeco:pieza(.25,(b,r)=>{tono(b,{dur:.2,f:170,hasta:80,a:.8});ruido(b,r,{dur:.06,a:.7,f:1100,q:.7});},3),
+  pelotazo:pieza(.5,(b,r)=>{ruido(b,r,{dur:.05,a:.9,f:1500,q:.6});tono(b,{dur:.22,f:150,hasta:54,a:.9,caida:5});ruido(b,r,{t:.03,dur:.4,a:.3,f:620,hasta:260,q:.6,caida:4});},3),
+  gases:pieza(1.8,(b,r)=>{golpe(b,r,{a:.4,modos:[[620,1,.12],[1410,.5,.08]],suelto:.05});ruido(b,r,{t:.08,dur:1.7,a:.7,f:4200,hasta:3000,q:.5,ataque:.1,caida:1.6});},2),
   caida:pieza(.5,(b,r)=>{tono(b,{dur:.35,f:92,hasta:46,a:.9});ruido(b,r,{dur:.2,a:.5,f:340,q:.6});ruido(b,r,{t:.12,dur:.3,a:.25,f:1500,q:.6,ataque:.05});}),
   ovni:pieza(2.2,b=>{let p=0;for(let i=0;i<b.length;i++){const u=i/SR,f=620+230*Math.sin(TAU*.9*u)+24*Math.sin(TAU*6.5*u);p+=f/SR;b[i]=.6*Math.sin(TAU*p)*Math.min(1,u/.15)*Math.min(1,(2.2-u)/.5);}}),
   boton:pieza(.3,(b,r)=>{tipo(b,r,0,.8);ruido(b,r,{t:.03,dur:.25,a:.12,f:3000,q:.4,caida:3});}),

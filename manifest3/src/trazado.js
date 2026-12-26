@@ -109,6 +109,10 @@ export function vestir(ruta,mapa){
   return ruta.map((g,i)=>({...g,opts:g.opts.map((o,k)=>({...o,via:T[i].opts[k].via}))}));
 }
 export const cuadra=(ruta,mapa)=>vestir(ruta,mapa).every(g=>g.opts.every(o=>o.via));
+export function enRuta(ruta,eleccion,v){
+  const g=ruta.find(g=>v<=g.to)||ruta[ruta.length-1],i=ruta.indexOf(g),o=g.opts.find(q=>q.id===eleccion[i]&&q.via)||g.opts.find(q=>q.ok&&q.via)||g.opts.find(q=>q.via);
+  return puntoEn(o.via.linea,lim((v-g.x)/(g.to-g.x),0,1)*o.via.real);
+}
 const memoria=new WeakMap();
 export function viaDe(ruta,eleccion=[]){
   if(!ruta?.every(g=>g.opts.some(o=>o.via)))return null;const clave=eleccion.join(),m=memoria.get(ruta);if(m&&m.clave===clave)return m.via;

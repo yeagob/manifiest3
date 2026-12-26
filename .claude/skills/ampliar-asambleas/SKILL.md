@@ -28,7 +28,7 @@ Lo que inventes y Santiago no haya confirmado se marca como suposición en el do
 
 ### El final de una campaña
 
-Va en `FINALES`, con el nombre de la última misión, y solo lleva escenas con `texto`. La última pone su `boton`. `asamblea`, en `src/ui.js`, ofrece «Una semana después» si la mani acaba en `conseguido`.
+Va en `FINALES`, con el nombre de la última misión, y solo lleva escenas con `texto`. La última pone su `boton`. `asamblea`, en `src/ui.js`, ofrece «Al día siguiente» si la mani acaba en `conseguido`.
 
 ### La gente
 

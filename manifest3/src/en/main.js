@@ -1,4 +1,5 @@
 export const EN={
+  'Informe de heridos':'Injury report',
   '{nombre}, en Corrillo: «{texto}»':'{nombre}, on Corrillo: “{texto}”',
   'Seguir':'Continue',
   'Saltar':'Skip',

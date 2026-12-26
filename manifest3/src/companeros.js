@@ -1,3 +1,4 @@
+import {PIE,JUNTO} from './seccion.js';
 import {LEVELS} from './levels.js';
 import {who,PANDA} from './gente.js';
 import {encuadre,ojo,puedeFoto,conCamara,fotoDe} from './prensa.js';
@@ -12,7 +13,6 @@ export const MAXIMO=12;
 export const CORREA=9;
 export const UMBRAL=.38;
 const VISTA=12;
-const FACHADA=1.1;
 const comun=Object.fromEntries(DE_PANDILLA.map(c=>[c.id,c]));
 const riesgo=s=>s.charge?1:clamp((s.tension-35)/50,0,1);
 const cerca=(s,p,r,f)=>{let b=null,m=r;for(const q of s.people){if(q===p||Math.abs(q.x-p.x)>r||!f(q))continue;const d=gap(p,q);if(d<m){m=d;b=q;}}return b;};
@@ -72,9 +72,9 @@ export const COMPORTAMIENTOS=[
     empieza(s,p){const e=s.companeros.m[p.id];if(!e.hablo&&s.speech.length<2)say(s,p,who(p.id).hint,3.6);e.hablo=true;},durante(s,p,q,dt){p.fear=Math.max(0,p.fear-dt*1.5);q.fear=Math.max(0,q.fear-dt*1.5);}},
   {id:'descansar',espera:25,pose:'sit',dur:7,puede:(s,p)=>p.energy<40&&!s.charge&&(block(s,p.b)?.v??0)<.3,vale:(s,p)=>.4+(40-p.energy)*.02,empieza(s,p){say(s,p,pick(s,VOZ.descanso),2.6);},durante(s,p,q,dt){p.energy=clamp(p.energy+dt*3,0,100);}},
   {id:'bailar',espera:30,pose:'dance',dur:8,puede:(s,p)=>comun.bailar.puede(s,p),vale:(s,p,c)=>.08+c.juego*.55+(p.energy<55?.1:0)-riesgo(s)*.6},
-  {id:'repartir',espera:18,vel:2.6,pose:'talk',dur:1,puede:(s,p)=>sobra(p,'panfleto')&&comun.repartir.puede(s,p),vale:(s,p,c)=>.25+c.compromiso*.35+c.sociable*.15,ir:(s,p)=>[p.x,FACHADA],hacer:(s,p)=>comun.repartir.hacer(s,p)},
-  {id:'cartel',espera:22,vel:2.6,pose:'paint',dur:1.1,puede:(s,p)=>sobra(p,'cartel')&&comun.cartel.puede(s,p),vale:(s,p,c)=>.25+c.compromiso*.4-riesgo(s)*.2,ir:(s,p)=>[p.x,FACHADA],hacer:(s,p)=>comun.cartel.hacer(s,p)},
-  {id:'pintada',espera:30,vel:2.6,pose:'paint',dur:1.4,puede:(s,p)=>!p.kid&&sobra(p,'spray')&&comun.pintada.puede(s,p),vale:(s,p,c)=>.05+c.compromiso*.35+c.arrojo*.3-(policia(s,p)&&gap(policia(s,p),p)<5?.25:0),ir:(s,p)=>[p.x,FACHADA],hacer:(s,p)=>comun.pintada.hacer(s,p)},
+  {id:'repartir',espera:18,vel:2.6,pose:'talk',dur:1,puede:(s,p)=>sobra(p,'panfleto')&&comun.repartir.puede(s,p),vale:(s,p,c)=>.25+c.compromiso*.35+c.sociable*.15,ir:(s,p)=>[p.x,JUNTO],hacer:(s,p)=>comun.repartir.hacer(s,p)},
+  {id:'cartel',espera:22,vel:2.6,pose:'paint',dur:1.1,puede:(s,p)=>sobra(p,'cartel')&&comun.cartel.puede(s,p),vale:(s,p,c)=>.25+c.compromiso*.4-riesgo(s)*.2,ir:(s,p)=>[p.x,JUNTO],hacer:(s,p)=>comun.cartel.hacer(s,p)},
+  {id:'pintada',espera:30,vel:2.6,pose:'paint',dur:1.4,puede:(s,p)=>!p.kid&&sobra(p,'spray')&&comun.pintada.puede(s,p),vale:(s,p,c)=>.05+c.compromiso*.35+c.arrojo*.3-(policia(s,p)&&gap(policia(s,p),p)<5?.25:0),ir:(s,p)=>[p.x,JUNTO],hacer:(s,p)=>comun.pintada.hacer(s,p)},
   {id:'tiza',espera:20,pose:'suelo',dur:1.8,puede:(s,p)=>sobra(p,'tiza')&&!s.marks.some(m=>m.k==='tiza'&&gap(m,p)<1.2),vale:(s,p,c)=>.15+c.juego*.45-riesgo(s)*.4,
     hacer(s,p){gastar(s,p,'tiza');s.marks.push({k:'tiza',x:p.x+p.dir*.5,y:p.y,n:Math.floor(rnd(s)*4)});if(s.marks.length>160)s.marks.shift();}}
 ];
@@ -105,14 +105,14 @@ function decide(s,p,e){
   const c=porId[o.k],q=o.con&&get(s,o.con);for(const k in e.esperas)if(e.esperas[k]<=s.time)delete e.esperas[k];
   e.esperas[o.k]=s.time+c.espera*(.8+rnd(s)*.4);if(c.comun)s.companeros.comun[o.k]=s.time+c.comun;
   const [x,y]=c.ir?c.ir(s,p):q?ladoDe(s,p,q,c.lado):[p.x,p.y];
-  e.plan={k:o.k,con:o.con,x:clamp(x,p.x-CORREA,Math.min(p.x+CORREA,edge(s))),y:clamp(y,Y0,Y1),fase:c.ir||c.con?'ir':'hacer',t:0};e.ultimo=o.k;if(p.ord==='fila')p.stay=true;
+  e.plan={k:o.k,con:o.con,x:clamp(x,p.x-CORREA,Math.min(p.x+CORREA,edge(s))),y:clamp(y,PIE,Y1),fase:c.ir||c.con?'ir':'hacer',t:0};e.ultimo=o.k;if(p.ord==='fila')p.stay=true;
   c.empieza?.(s,p,q);
 }
 function actua(s,p,e,dt){
   const o=e.plan,c=porId[o.k],q=o.con?get(s,o.con):null;o.t+=dt;
   if(c.con&&(!q||c.sigue&&!c.sigue(s,p,q))||o.fase==='ir'&&o.t>7){soltar(s,p,e);return;}
   if(o.fase==='ir'){
-    if(q){const [x,y]=ladoDe(s,p,q,c.lado);o.x=x;o.y=clamp(y,Y0,Y1);}
+    if(q){const [x,y]=ladoDe(s,p,q,c.lado);o.x=x;o.y=clamp(y,PIE,Y1);}
     if(!walkTo(p,o.x,o.y,c.vel*(.75+p.energy*.0026),dt))return;o.fase='hacer';o.t=0;
   }
   if(q&&q.x!==p.x)p.dir=q.x>p.x?1:-1;p.pose=c.pose;c.durante?.(s,p,q,dt);

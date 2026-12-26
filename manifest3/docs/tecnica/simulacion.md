@@ -37,6 +37,7 @@ Estás en: [Documentación de Manifiest](../INDICE.md) › [Técnica](INDICE.md)
 | `gritos.js` | Los seis gritos y cómo obedece cada bloque |
 | `analisis.js` | Qué lee la policía, qué puede ordenar y qué decide |
 | `policia.js` | Despliegue, línea, persecución, detención, corte de la mani y carga |
+| `comitiva.js` | Coches de policía delante de la mani y coches que la siguen |
 | `relato.js` | Quién graba, qué se graba primero y de qué lado se pone la prensa |
 | `rutas.js` | Tramos, desvíos y premios de cada misión |
 | `etapas.js` | Objetivos en orden, final y destino de cada persona |

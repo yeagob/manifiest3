@@ -2,7 +2,7 @@
 titulo: Conversaciones
 resumen: Cómo se habla con cualquiera: hilos, respuestas, qué ideas tiene cada persona y qué recuerda de lo que ya le has dicho.
 estado: hecho
-actualizado: 2026-12-23
+actualizado: 2026-12-26
 codigo: [src/dialogo.js, src/conversaciones.js, src/ficha-dialogo.js, src/dialogo.css, src/charlas-cabeza.js, src/charlas-barrio.js, src/charlas-trabajo.js, src/charlas-calle.js, src/charlas-comunes.js, src/charlas-acera.js, qa/charla.mjs, src/charlas-miedos.js]
 skills: [ampliar-conversaciones]
 ---
@@ -43,7 +43,7 @@ Un panel en la parte alta de la pantalla, con la cara de quien habla arriba y la
 | «Tú» | Lo que acabas de contestar |
 | Botones oscuros | Lo que puedes contestar ahora, también con los números del teclado |
 
-La misma presentación sirve para quien duda, quien mira desde la acera, quien conduce, la capitana y la persona infiltrada. Mientras se habla se recoge la pancarta de arriba, para dejar más calle a la vista. En un móvil en vertical el panel ocupa el sitio del objetivo y del mapa; tumbado, las respuestas van en columnas y el mapa se queda.
+La misma presentación sirve para quien duda, quien mira desde la acera, quien conduce, la capitana y la persona infiltrada. En un móvil en vertical el panel ocupa el sitio del objetivo y del mapa; tumbado, las respuestas van en columnas y el mapa se queda.
 
 ## Mientras se habla
 
@@ -93,7 +93,7 @@ Las obras se nombran pocas veces y siempre como resumen de quien habla, nunca co
 
 También hay información real: la huelga minera asturiana de 1962 la cuenta Francisco, el artículo 21 de la Constitución lo explica Nadia, y los derechos de una persona detenida, Noa.
 
-Quien va a la sala de [la imprenta](../historia/la-imprenta.md) lo cuenta primero, con las conversaciones `sala-…` de `src/charlas-imprenta.js`. Al agotarlas sale su conversación de siempre. Adela, que solo habla de eso, tiene ahí la suya.
+Quien va a los talleres de [la imprenta](../historia/la-imprenta.md) lo cuenta primero, con las conversaciones `sala-…` de `src/charlas-imprenta.js`. Al agotarlas sale su conversación de siempre.
 
 ## Cómo se usa desde otra parte
 

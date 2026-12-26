@@ -32,13 +32,13 @@ const JOBS=tr({
 });
 const WHY=tr({
   trabajo:['Le deben dos nóminas.','Su taller cerró en otoño y nadie dio explicaciones.','Encadena contratos de quince días.','Le ofrecieron el despido o la mitad del sueldo.','Trabajó en la imprenta y aún sueña con el ruido.','Le han cambiado el turno once veces este año.'],
-  barrio:['Su portal es ahora un hostal con caja de llaves.','Le suben el alquiler en enero y no puede pagarlo.','Han cerrado el ambulatorio de su calle.','Creció en San Telmo y quiere envejecer allí.','Su padre solo sale de casa para ir a la sala de la imprenta.','La plaza donde jugaba será un aparcamiento.'],
-  gente:['Vino por una amiga a la que van a desahuciar.','No quiere que sus hijos aprendan a callarse.','Su madre aprendió a leer en la sala de la imprenta.','Le echaron una mano una vez. Hoy la devuelve.','Cree que sola no se puede, y aquí hay mucha gente.','Prometió venir a alguien que ya no puede.']
+  barrio:['Su portal es ahora un hostal con caja de llaves.','Le suben el alquiler en enero y no puede pagarlo.','Han cerrado el ambulatorio de su calle.','Creció en San Telmo y quiere envejecer allí.','Toca la guitarra en los conciertos de la imprenta.','La plaza donde jugaba será un aparcamiento.'],
+  gente:['Vino por una amiga a la que van a desahuciar.','No quiere que sus hijos aprendan a callarse.','Hace teatro en la imprenta y nunca se sabe el texto.','Le echaron una mano una vez. Hoy la devuelve.','Cree que sola no se puede, y aquí hay mucha gente.','Prometió venir a alguien que ya no puede.']
 });
 const HINT=tr({
   trabajo:['Me deben dos meses y encima doy las gracias.','A mí ya me han puesto fecha en el calendario.','Hoy trabajo. Mañana, quién sabe.'],
-  barrio:['Ya no conozco a nadie en mi escalera.','En mi calle hay más maletas que carritos de la compra.','Si cierran la sala, ¿a dónde va a ir mi padre por las tardes?'],
-  gente:['La del cuarto lleva tres noches sin dormir.','Mi vecina solo habla con alguien cuando baja a la imprenta.','No es por mí. Es que no hay derecho.']
+  barrio:['Ya no conozco a nadie en mi escalera.','En mi calle hay más maletas que carritos de la compra.','Si venden la imprenta, ¿dónde ensayamos?'],
+  gente:['La del cuarto lleva tres noches sin dormir.','A media escalera la conozco de los talleres de la imprenta.','No es por mí. Es que no hay derecho.']
 });
 const FTEXT=tr({
   police:['Son muchísimos. No esperaba tantos cascos.','Con el uniforme delante se me olvida andar.'],crowd:['Me falta el aire aquí dentro.','Me empujan sin querer y me agobio.'],

@@ -2,7 +2,7 @@
 titulo: Decisiones
 resumen: Lo que Santiago ha pedido, elegido o descartado, con su fecha. Se lee antes de cambiar diseño.
 estado: hecho
-actualizado: 2026-12-24
+actualizado: 2026-12-26
 codigo: []
 skills: []
 ---
@@ -15,6 +15,8 @@ Estás en: [Documentación de Manifiest](../INDICE.md) › [Visión](INDICE.md)
 **Contenido**
 
 - [Cómo se apunta](#cómo-se-apunta)
+- [26 de diciembre de 2026](#26-de-diciembre-de-2026)
+- [25 de diciembre de 2026](#25-de-diciembre-de-2026)
 - [24 de diciembre de 2026](#24-de-diciembre-de-2026)
 - [23 de diciembre de 2026](#23-de-diciembre-de-2026)
 - [22 de diciembre de 2026](#22-de-diciembre-de-2026)
@@ -36,13 +38,39 @@ Registro de lo que Santiago ha decidido. Que algo esté aquí significa que lo q
 
 Lo más reciente va arriba, agrupado por día. Cada fila dice qué se decidió y a qué carpeta afecta. Si una decisión cambia otra anterior, la nueva lo dice y la antigua se tacha. Las propuestas y suposiciones de Claude no van aquí hasta que Santiago las acepta.
 
+## 26 de diciembre de 2026
+
+| Decisión | Afecta a |
+|---|---|
+| La frase grande de arriba desaparece: hay que liberar todo el espacio superior. El título de la mani va en pequeño encima del objetivo. Cambia lo decidido el 22 | [Pancarta](../interfaz/pancarta.md) |
+| Los botones del tiempo y del menú son mucho más pequeños, junto al mapa o al título, y solo con icono, sobre todo en móvil | [Pantalla](../interfaz/pantalla.md) |
+| La acción principal es pedir. Su botón es un megáfono con tres rayitas que avisan de que hay más dentro, y se distingue de los demás por color y forma. En el ordenador conserva el texto y en móvil es solo el megáfono | [Pantalla](../interfaz/pantalla.md#pocos-botones) |
+| Las demás acciones van en una barra con huecos que se ven vacíos y se van llenando al fijar o usar algo. Las teclas son del hueco, no del botón | [Pantalla](../interfaz/pantalla.md#pocos-botones) |
+| En móvil tiene que saberse en todo momento quién eres y dónde estás, elegir a alguien tocándole no puede fallar y hay que poder moverse entre mucha gente | [A quién llevas](../interfaz/a-quien-llevas.md), [Controles](../interfaz/controles.md) |
+
+## 25 de diciembre de 2026
+
+| Decisión | Afecta a |
+|---|---|
+| Todos los vehículos, también los de la policía, y los contenedores son maquetas de cartón en 3D, simples pero reconocibles. Se mezclan con objetos planos y no giran hacia la cámara | [Maquetas de cartón](../arte/maquetas.md) |
+| Hay buenos informes de heridos, de policías y de manifestantes. Al mando de la policía se puede mentir sobre cuántos heridos propios hay | [Informe de heridos](../policia/heridos.md) |
+| Los detenidos están físicamente en la calle. Quien manda a la policía decide dónde se los agrupa, y después se los sube al furgón para llevárselos | [Detenidos](../policia/detenidos.md) |
+| Al mando de la policía se pueden usar gases lacrimógenos, la pistola de pelotas de goma, porras y escudos, y disparar a la gente. El camión de agua queda fuera y el espray pimienta, por ahora, también | [Armas y equipo](../policia/armas.md) |
+| Un policía rodeado por la multitud puede perder el casco, el escudo y la porra | [Armas y equipo](../policia/armas.md#cuando-rodean-a-un-agente) |
+| Lo que tiene la policía depende del tamaño de la mani. Como máximo, 1.300 agentes en Cataluña y 1.000 en Madrid. Nunca se manejan unidades sueltas: se mandan escuadrones de 50 o más, y unidades pequeñas solo en manis pequeñas | [Repartir y mover a la policía](../policia/escuadrones.md) |
+| Quien manda crea los grupos, decide qué llevan y dónde van, y los mueve en vehículo por el mapa, con tiempo y complicaciones. Lo normal es que la policía cierre las calles prohibidas con cordones | [Repartir y mover a la policía](../policia/escuadrones.md#mover-refuerzos) |
+| Hay dos niveles de policía: agentes normales con coches normales, y antidisturbios como los Mossos, con «armaduras de Terminator» | [Vehículos](../policia/vehiculos.md#los-dos-niveles-de-agente) |
+| Delante de la mani suele avanzar un coche de policía, o varios, y detrás pueden venir coches y vehículos | [Vehículos](../policia/vehiculos.md#delante-y-detrás-de-la-mani) |
+| La calle ancha se usa en todas las misiones, con más elementos y siempre detrás. La parte de delante no se ensucia | [Calle ancha](../mundo/calle-ancha.md) |
+| Hay muchos más árboles, alguna boca de incendios y zonas en obras, que es de donde se sacan las piedras. Los contenedores son de varias clases y no van seguidos. Al fondo, alguien pasea a un perro. Sobre todo, elementos sencillos | [Calle ancha](../mundo/calle-ancha.md#qué-se-coloca-solo) |
+
 ## 24 de diciembre de 2026
 
 | Decisión | Afecta a |
 |---|---|
 | La policía va detrás de la mani y a veces delante, nunca a los lados. Las cargas suelen empezar desde atrás. Solo entra por los lados para disolver, con un plan para que la gente pueda huir. Nunca encierra a una mani | [Análisis policial](../policia/analisis.md) |
 | Los paneles no tapan la manifestación. Al pinchar en alguien, su cara, su estado, «Ver» e «Interactuar» salen en el panel de abajo. Las cuatro barras, energía, miedo, activismo y valor, se ven a la vez, a la mitad de ancho, y pinchar en alguien de «Viene con» pasa directamente a manejarle | [Persona elegida](../interfaz/ficha.md#la-persona-elegida), [Pantalla](../interfaz/pantalla.md#al-cambiar-de-persona) |
-| La imprenta es el centro cultural y el alma del barrio, con actividades de los mayores. La reclama un banco, que es el dueño, para venderla. La primera campaña lo cuenta con todos sus matices | [La imprenta](../historia/la-imprenta.md) |
+| La imprenta cerró y los vecinos la recuperaron como centro cultural para crear, aprender, bailar y ver espectáculos. Un banco la quiere comprar. La historia es sencilla, sin trama emotiva. Cambiado el 25 de diciembre de 2026: antes se centraba en la gente mayor y en la madre de Eli | [La imprenta](../historia/la-imprenta.md) |
 | Habrá un tráiler nuevo sobre ese lugar, que haga llorar, con el mismo tono, crescendo, narración y música que el primero. Acaba con «Juega ahora en tu navegador, gratis» | [Guion del segundo tráiler](../produccion/guion-del-trailer.md) |
 | La pantalla principal lleva un icono de compartir, con tres bolitas unidas por dos líneas, uno de GitHub que abre el repositorio y un bichito que abre un formulario de Google. Las fotos del móvil y las portadas del periódico se comparten con un enlace al juego, por los canales normales del móvil y del ordenador | [Compartir](../interfaz/compartir.md#los-iconos-de-la-portada) |
 | Hay un modo foto en el que se toma el control de un dron, con filtros. Sus fotos son solo para la biblioteca de quien juega | [Dron](../interfaz/dron.md) |
@@ -80,7 +108,7 @@ Lo más reciente va arriba, agrupado por día. Cada fila dice qué se decidió y
 | Hay otros dos momentos en los que se contesta sin que cambie nada, para pensar qué se le diría a alguien. Uno es «¿y si solo vienen diez?» | [Asambleas](../historia/asambleas.md) |
 | El mapa indica con mucha claridad el final de la ruta, donde hay que parar, y cuánto falta | [Mapa](../interfaz/mapa.md) |
 | Se pueden fijar en cualquier momento órdenes como «¡Vamos!» y «¡Parad!» para tenerlas a mano. Es una prueba: se queda si se entiende bien | [Pantalla](../interfaz/pantalla.md) |
-| La barra de abajo tiene cinco botones como mucho. «Pedir» está siempre; los demás son lo fijado y lo último que se ha hecho. Se fija con un botoncito o dejando el dedo apretado | [Pantalla](../interfaz/pantalla.md#pocos-botones) |
+| La barra de abajo tiene cinco botones como mucho. «Pedir» está siempre; los demás son lo fijado y lo último que se ha hecho, y desde el 26 van en huecos. Se fija con un botoncito o dejando el dedo apretado | [Pantalla](../interfaz/pantalla.md#pocos-botones) |
 | «Interactuar» sustituye a «Hablar» y sale solo al pinchar en alguien o en algo, como un contenedor, o en primera persona | [Persona elegida](../interfaz/ficha.md#la-persona-elegida) |
 | Los controles de tiempo se pueden ocultar y tienen pausa y seguir en un botón, ×2 y ×3. En pausa se congela todo, pero se recorre la mani, se pincha en la gente y se ven inventarios | [Pantalla](../interfaz/pantalla.md) |
 
@@ -88,78 +116,7 @@ Lo más reciente va arriba, agrupado por día. Cada fila dice qué se decidió y
 
 ### Tras jugar «Cuatro gatos»
 
-Santiago jugó la primera mani y probó el editor. En la mani encontró problemas graves para entender lo que pasa. Arreglar la jugabilidad es lo primero.
-
-#### A quién se maneja y cómo se mueve
-
-| Decisión | Afecta a |
-|---|---|
-| La persona que se maneja se mueve con WASD y también con un clic | [Controles](../interfaz/controles.md) |
-| Su silueta se ve siempre, aunque tenga gente por delante, y lleva encima un indicador elegante, quizá de papel. El símbolo sobre la cabeza gusta, pero más grande y visible | [Interfaz](../interfaz/INDICE.md), [Personajes](../arte/personajes/INDICE.md) |
-| Cuando la mani echa a andar tras un «¡Vamos!», la persona que se maneja anda también, con una IA suave, sin tener que llevarla a mano | [Controles](../interfaz/controles.md), [Manifestación](../manifestacion/INDICE.md) |
-| Se empieza con muy poca gente: el grupo inicial son 2 personas y se maneja a una o a la otra. Llevar a más se abre poco a poco | [Personas](../personas/INDICE.md), [Misiones](../historia/misiones/INDICE.md) |
-| Solo se puede llevar a la gente del propio grupo, y solo de ella se ven el DNI y el móvil. Con los demás se puede hablar, nada más. Después insiste: no le gusta poder ver el DNI de cualquiera | [Trato](../personas/trato.md), [Ficha](../interfaz/ficha.md) |
-
-#### Primera persona y conversaciones
-
-| Decisión | Afecta a |
-|---|---|
-| La E ya no habla con quien esté más cerca: abre una vista en primera persona para mirar alrededor y elegir con quién interactuar. Si se iba andando, se sigue andando, y el tiempo puede pararse un momento | [Controles](../interfaz/controles.md), [Primera persona](../interfaz/primera-persona.md) |
-| Al entrar en primera persona, el tiempo se para y la gente mira hacia ti. Si se elige hablar, se sigue en primera persona y la acción continúa | [Primera persona](../interfaz/primera-persona.md) |
-| Desde la primera persona se puede hablar con cualquiera. Manejar y ver el DNI, solo con tu grupo | [Primera persona](../interfaz/primera-persona.md), [Trato](../personas/trato.md) |
-| En primera persona se tiene a mano el inventario, para dar objetos a la gente de alrededor. Al cambiar de persona se sigue en primera persona, con un paneo de cámara | [Primera persona](../interfaz/primera-persona.md) |
-| Hay que cuidar el paso entre primera y tercera persona. Jugar siempre en primera persona queda por explorar, sin decidir | [Interfaz](../interfaz/INDICE.md) |
-| El sistema de diálogos se rehace: sin introducciones enormes, dejando claro qué dice la persona, con respuestas y varios hilos según lo que se conteste, aunque a veces la elección sea una ilusión | [Personas](../personas/INDICE.md) |
-| Hablar no para el tiempo. El panel va en la zona superior, con las caras de quienes hablan, los diálogos y las opciones, y si tu personaje se aleja la conversación se corta | [Conversaciones](../personas/conversaciones.md) |
-| Se puede hablar con cualquiera, aunque no se le pueda manejar ni ver el DNI. Sustituye a que hubiera gente con la que no se puede hablar | [Trato](../personas/trato.md) |
-| Los personajes tienen ideales y hablan de política y filosofía, con ideas como las de Hermann Hesse y Herbert Marcuse sobre la alienación y cómo puede liberarse el individuo | [Personas](../personas/INDICE.md) |
-
-#### Pantalla y tutorial
-
-| Decisión | Afecta a |
-|---|---|
-| El panel del tutorial destaca más, sobre todo al principio, por ejemplo parpadeando. Le gusta que vibre la opción que toca | [Aprender a jugar](../interfaz/aprender-a-jugar.md) |
-| Todos los paneles se cierran al pinchar fuera, y se vuelve a la calle | [Interfaz](../interfaz/INDICE.md) |
-| El DNI y la ficha son lo mismo para quien juega: desde el DNI se tiene que llegar siempre a la ficha | [Ficha](../interfaz/ficha.md) |
-| Que la pancarta principal aparezca arriba está muy bien y se queda | [Pancarta](../interfaz/pancarta.md) |
-
-#### La calle
-
-| Decisión | Afecta a |
-|---|---|
-| La pancarta no se puede atravesar, y siempre la llevan como mínimo 2 personas, una a cada lado | [Manifestación](../manifestacion/INDICE.md) |
-| Se puede interactuar con los comercios y los bancos, sobre todo en los disturbios | [Locales](../mundo/locales.md) |
-| La acción principal es protestar, cantar y gritar, más que bailar | [Acciones](../acciones/INDICE.md) |
-| Bailar es contextual: solo se puede si hay música cerca | [Acciones](../acciones/INDICE.md) |
-
-#### Mapa y editor
-
-| Decisión | Afecta a |
-|---|---|
-| El mapa tiene que verse como el recorrido por una ciudad, no como una línea recta | [Mapa](../interfaz/mapa.md) |
-| El editor es más visual y menos por secciones, con más respuesta a lo que se hace y quizá una vista previa. Poder configurar grupos y policía y probar la mani gusta | [Editor](../editor/INDICE.md) |
-| En el editor, la ruta se hace sobre un mapa. Es lo más importante del editor | [Editor](../editor/INDICE.md), [Niveles desde mapas reales](../mundo/niveles-desde-mapas.md) |
-| La ruta intenta recrear la ciudad: un agente con la API de Gemini saca información de la ruta, las distancias y las vistas de calle, y genera un JSON con el mapa y los tipos de edificios. Las condiciones de Google no permiten usar Street View, así que las vistas son fotos libres | [Editor](../editor/INDICE.md), [Niveles desde mapas reales](../mundo/niveles-desde-mapas.md) |
-
-#### Misiones e historia
-
-| Decisión | Afecta a |
-|---|---|
-| La primera misión no acaba bailando sino cantando: se pide a todo el mundo que cante ante la Casa de la Vila, y al terminar la canción se completa | [Misiones](../historia/misiones/INDICE.md) |
-| Entre una mani y la siguiente hay una transición que cuenta lo que ha pasado de una fecha a otra | [Historia](../historia/INDICE.md) |
-| Hay asambleas, aunque sean solo para mirar: se revisa por qué la mani anterior no salió bien y se planifica la siguiente, cómo y por qué | [Asambleas](../historia/asambleas.md) |
-
-#### Aspecto y sonido
-
-| Decisión | Afecta a |
-|---|---|
-| Los ojos parpadean. No puede haber gente con los ojos fijos, unos abiertos y otros cerrados | [Personajes](../arte/personajes/INDICE.md) |
-| Los ojos y las bocas son de muchos colores, como el resto | [Personajes](../arte/personajes/INDICE.md) |
-| Los edificios gustan mucho como están | [Edificios](../arte/ciudad/edificios.md) |
-| Se rehace toda la capa de sonido, con un diseño sonoro de verdad: ambiente de muchedumbre, cánticos con voces abstractas, efectos sintetizados y música | [Técnica](../tecnica/INDICE.md) |
-| La banda sonora del juego es la música que se pone dentro de la mani: varias canciones, generadas con Gemini | [Músicas](../arte/musicas.md) |
-| Gemini se usa para la música, no para los cánticos. Los cánticos abstractos se sintetizan | [Técnica](../tecnica/INDICE.md) |
-| Hay un sistema de sonido, quizá por eventos, que conecta sonidos, músicas y volúmenes, y una skill para añadirlos siempre igual | [Técnica](../tecnica/INDICE.md) |
+Están en [Decisiones tras jugar «Cuatro gatos»](decisiones-cuatro-gatos.md).
 
 ### Manejo y grupos
 
@@ -195,7 +152,7 @@ Santiago jugó la primera mani y probó el editor. En la mani encontró problema
 | Decisión | Afecta a |
 |---|---|
 | La cabeza lleva una pancarta grande que mira al frente. Al pasar el ratón por encima se puede leer | [Manifestación](../manifestacion/INDICE.md) |
-| Su lema cruza la parte superior de la pantalla cuando se está en la cabeza, y cambia según la mani | [Interfaz](../interfaz/INDICE.md) |
+| ~~Su lema cruza la parte superior de la pantalla cuando se está en la cabeza~~, y cambia según la mani. El sitio cambió el 26 | [Interfaz](../interfaz/INDICE.md) |
 | La foto del periódico es una captura de un momento real de la partida | [Historia](../historia/INDICE.md) |
 | Al sacar una cámara se para el tiempo y se mira alrededor en 360 grados, con la gente mirando a quien hace la foto | [Fotografiar](../acciones/fotografiar.md) |
 | Cualquier persona adulta hace fotos con su móvil, desde su punto de vista | [Fotografiar](../acciones/fotografiar.md) |
@@ -245,6 +202,7 @@ Están en [Decisiones de arte](decisiones-de-arte.md) y en [Decisiones técnicas
 
 ## Relacionado
 
+- [Decisiones tras jugar «Cuatro gatos»](decisiones-cuatro-gatos.md): manejo, diálogos y sonido tras la primera prueba.
 - [Decisiones de arte](decisiones-de-arte.md): ciudad, personajes y movimiento.
 - [Decisiones técnicas](decisiones-tecnicas.md): multijugador, editor, código y forma de trabajar.
 - [Pilares](pilares.md): la idea del juego que resulta de estas decisiones.

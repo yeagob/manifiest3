@@ -24,6 +24,7 @@ Cómo funciona una mecánica concreta: va en su categoría, y aquí solo se apun
 
 | Documento | Qué encontrarás | Estado |
 |---|---|---|
+| [Decisiones tras jugar «Cuatro gatos»](decisiones-cuatro-gatos.md) | Lo que Santiago pidió el 22 de diciembre de 2026 tras jugar la primera mani y probar el editor. | hecho |
 | [Decisiones de arte](decisiones-de-arte.md) | Lo que Santiago decidió el 22 de diciembre de 2026 sobre el aspecto de la ciudad y los personajes. | hecho |
 | [Decisiones técnicas](decisiones-tecnicas.md) | Lo que Santiago ha decidido sobre multijugador, perfiles, editor, código, repositorio y forma de trabajar. | hecho |
 | [Decisiones](decisiones.md) | Lo que Santiago ha pedido, elegido o descartado, con su fecha. Se lee antes de cambiar diseño. | hecho |

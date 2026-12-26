@@ -3,7 +3,7 @@ import {crearEscena} from './escena.js';
 import {crearSonido} from './sonido.js';
 import {LEVELS,ORDEN,personasDe} from './levels.js';
 import {newGame,carryFrom,step,save,load} from './sim.js';
-import {DT,lead,block,mine} from './nucleo.js';
+import {DT,lead,block,mine,clamp} from './nucleo.js';
 import {stage} from './etapas.js';
 import {ordenar} from './ordenes.js';
 import {makePantalla} from './pantalla.js';
@@ -37,7 +37,9 @@ import {redes} from './redes.js';
 import {who} from './gente.js';
 import {optOf} from './rutas.js';
 import {crearTurno,parteHtml} from './turno.js';
-import {tr,idioma,region,ponerIdioma,trasladar,traducirPagina} from './idioma.js';
+import {parteDeHeridos,cifraHtml,informeHtml,hayHeridos} from './informe.js';
+import {heridos} from './heridas.js';
+import {tr,idioma,region,ponerIdioma,conIdioma,trasladar,traducirPagina} from './idioma.js';
 import * as U from './ui.js';
 const $=q=>document.querySelector(q),KEY='manifest3:';
 const store={get(k,d){try{return JSON.parse(localStorage.getItem(KEY+k))??d;}catch{return d;}},set(k,v){try{localStorage.setItem(KEY+k,JSON.stringify(v));return true;}catch{return false;}}};
@@ -59,6 +61,7 @@ const vitrina=crearVitrina({abrir:P.abrir,antiguas:()=>store.get('best',[])});
 function comparte(n,pie){
   const f=s.photos.find(q=>q.n===+n),foto=f&&camara.imagen(s,f.n);if(foto)guardar({clase:'compartida',id:'compartida-'+cinta.id+'-'+f.n,foto,titulo:f.cap,pie});
 }
+let declara=0;
 function cierra(...d){ultima=d;P.abrir(...d);}
 const turno=crearTurno({scene:escena,estado:()=>s,hacer,v,P,sonar:(k,d)=>{sonido.despertar();sonido.suena(k,d);}});
 function aplicar(){document.documentElement.style.setProperty('--fs',opt.text+'px');sonido.poner({general:opt.general,musica:opt.music,gente:opt.gente,efectos:opt.fx});v.calma=opt.calm;if(s)s.easy=opt.easy;store.set('opt',opt);}
@@ -70,7 +73,7 @@ async function voces(doc){
 }
 function rueda(id=''){const nueva=id||Date.now().toString(36),hasta=s.tick;ultima=null;cinta.empieza(nueva);cintas.deja(nueva).then(()=>id?cintas.lee(id):[]).then(l=>cinta.une(nueva,l.filter(p=>p.t+p.dura<=hasta)));}
 function jugar(state,de=null,id=''){turno.cierra();if(state.mando){dirigir(state,id);return;}s=state;rueda(id);propia=de;voces(de?.doc);s.easy=opt.easy;modo='juego';visto=false;acc=0;v.limpio=false;ultimaPista=s.stamp;P.empezar();}
-function dirigir(state,id=''){P.parar();propia=null;s=state;rueda(id);modo='turno';visto=false;acc=0;ultimaPista=s.stamp;v.mira=null;turno.abre(state.mando.listo?null:store.get('despliegue'));}
+function dirigir(state,id=''){P.parar();propia=null;s=state;rueda(id);modo='turno';visto=false;acc=0;ultimaPista=s.stamp;v.mira=null;turno.abre(state.mando.listo?null:store.get('despliegue-'+state.level));}
 const mision=(id,carry=store.get('carry'))=>jugar(newGame(id,id===ORDEN[0]?null:carry,semilla()));
 const ficha=()=>({data:save(s),idioma:idioma(),propia,cinta:cinta.id});
 const enSuIdioma=q=>(q.idioma||'es')===idioma()?q.data:JSON.stringify(trasladar(JSON.parse(q.data),q.idioma||'es'));
@@ -123,7 +126,11 @@ function menu(a){
     case 'editor':editor();break;
     case 'compania':compania();break;
     case 'sala':regresar();break;
-    case 'turno':if(q==='empieza')store.set('despliegue',turno.plan);turno.menu(a.slice(6));break;
+    case 'turno':if(q==='empieza')store.set('despliegue-'+s.level,turno.plan);turno.menu(a.slice(6));break;
+    case 'heridos':declara=clamp(declara+ +q,0,Math.max(heridos(s).policia.length,s.cops.length));$('#modal .in-cifra').innerHTML=cifraHtml(s,declara);($('#modal [data-a="'+a+'"]:not(:disabled)')||$('#modal .in-cifra button:not(:disabled)'))?.focus({preventScroll:true});break;
+    case 'firma':if(hacer('firmar',declara))prensa();break;
+    case 'informe':P.abrir(informeHtml(s),'informe','wide');break;
+    case 'diario':P.abrir(...ultima);break;
     case 'vuelta':P.abrir(parteHtml(s),'vuelta','wide');break;
     case 'restart':{const p=propia;p?.codigo?parte(p):p?jugar(empezarDoc(p.doc,p.equipo,p.ctx?.carry||null,semilla()),p):mision(s.level);break;}
     case 'next':{const n=siguiente();n&&asambleaTras(s.level)?asamblea(s.level):n?mision(n):menu('asamblea');break;}
@@ -143,7 +150,7 @@ function anotar(bien){
 function prensa(){
   const n=siguiente(),bien=!FALLO.includes(s.ended.kind);anotar(bien);
   const f=fotoDePortada(s);guardar({clase:'portada',id:'portada-'+cinta.id,titulo:titular(s),foto:f&&camara.imagen(s,f.n)||null,html:hojaDelDiario(s,f?'{{foto}}':''),puntos:s.ended.score,gente:s.ended.standing});
-  cierra(diario(s,camara.imagen,s.mando?boton('vuelta',tr('La vuelta al cuartel'))+U.VIDEO:propia?.codigo?boton('sala',tr('Volver con los demás'))+U.VIDEO:(propia?boton('paso',tr('Seguir')):bien&&n?boton('next',tr('Siguiente: {mision}',{mision:LEVELS[n].name})):bien?boton('asamblea',U.noche(s)):'')+U.VIDEO+boton('restart',tr('Repetir'),'','alt')+boton('menu',tr('Portada'),'','alt')),'diario','wide');
+  cierra(diario(s,camara.imagen,(hayHeridos(s)?boton('informe',tr('Informe de heridos'),'','alt'):'')+(s.mando?boton('vuelta',tr('La vuelta al cuartel'))+U.VIDEO:propia?.codigo?boton('sala',tr('Volver con los demás'))+U.VIDEO:(propia?boton('paso',tr('Seguir')):bien&&n?boton('next',tr('Siguiente: {mision}',{mision:LEVELS[n].name})):bien?boton('asamblea',U.noche(s)):'')+U.VIDEO+boton('restart',tr('Repetir'),'','alt')+boton('menu',tr('Portada'),'','alt'))),'diario','wide');
 }
 function terminar(){
   visto=true;store.set('auto',null);if(propia?.codigo){red??=crearCompania({clave:claveDe()});entrega=red.entregar({codigo:propia.codigo,jornada:propia.jornada,resultado:resumir(s)}).catch(()=>{});}camara.cierra();dron.cierra();ojos.cierra(true);P.parar();sonido.suena(FALLO.includes(s.ended.kind)?'bad':'done');
@@ -167,7 +174,7 @@ function fotograma(ahora){
     auto+=dt;if(auto>10){auto=0;persistir();}
   }else if(juego){P.recorrer(dt);dron.pasa(dt);}
   if(mando)turno.fotograma(dt);if(juego)ojos.pinta(s,dt);escena.dibujar(s,v,reloj,dt);hacer('mirar',dron.abierto?dron.mira():escena.cam.x);
-  if(mando){camara.revisa(s);if(s.ended&&!visto){visto=true;store.set('auto',null);sonido.suena('done');const f=candidatas(s,camara.imagen).sort((a,b)=>b.t-a.t)[0];if(f)hacer('portada',f.n);prensa();}}
+  if(mando){camara.revisa(s);if(s.ended&&!visto){visto=true;store.set('auto',null);sonido.suena('done');const f=candidatas(s,camara.imagen).sort((a,b)=>b.t-a.t)[0];if(f)hacer('portada',f.n);declara=heridos(s).policia.length;cierra(parteDeHeridos(s,declara),'parte','wide');}}
   if(juego){
     camara.pinta(s);camara.revisa(s);P.fotograma(dt);
     if(s.stamp!==ultimaPista){const l=s.log.find(l=>l.kind);if(l&&l.n>ultimaPista)sonido.suena(l.kind);ultimaPista=s.stamp;}
@@ -175,9 +182,9 @@ function fotograma(ahora){
   }
   sonido.oir(s,{calle:vivo&&(juego||mando),menu:!juego&&!mando||!!s.ended});
 }
-function cambiarIdioma(k){if(k===idioma())return;persistir();if(ponerIdioma(k)){sessionStorage.setItem(KEY+'vuelve',modo);location.reload();}}
+function cambiarIdioma(k){if(k===idioma())return;persistir();if(ponerIdioma(k)){sessionStorage.setItem(KEY+'vuelve',modo);location.replace(conIdioma(location.href,k));}}
 document.addEventListener('change',e=>{if(e.target.dataset?.idioma!==undefined)cambiarIdioma(e.target.value);});
 escena.ajustar();aplicar();inicio();requestAnimationFrame(fotograma);
 {const m=sessionStorage.getItem(KEY+'vuelve');sessionStorage.removeItem(KEY+'vuelve');if(m){if(m==='juego'||m==='turno')retomar(store.get('auto'));menu('options');}}
-const invitacion=location.hash.match(/^#mani=([a-z]{5,7})$/i)?.[1];if(invitacion){history.replaceState(null,'',location.pathname);if(acompanada)compania(invitacion);}
+const invitacion=location.hash.match(/^#mani=([a-z]{5,7})$/i)?.[1];if(invitacion){history.replaceState(null,'',location.pathname+location.search);if(acompanada)compania(invitacion);}
 if(location.hash==='#qa')window.qa={dron,video,cinta,vitrina,pasa:()=>step(s,{x:0,y:0,run:false}),get parar(){return LEVELS[s?.level]?.parar;},v,P,sonido,escena,camara,ojos,turno,hoja,hacer,ordenar,lead,mia:p=>mine(s,p),mision,jugar,menu,get s(){return s;},get modal(){return P.modal;},get modo(){return modo;}};

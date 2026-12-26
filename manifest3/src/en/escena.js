@@ -6,5 +6,6 @@ export const EN={
   'HABÉIS LLEGADO':'YOU\'VE ARRIVED',
   '¡PIII!':'HOOONK!',
   'DETIENEN A {name}':'ARRESTING {name}',
-  'LE HAN VISTO':'THEY WERE SEEN'
+  'LE HAN VISTO':'THEY WERE SEEN',
+  'DETENIDOS: {n}':'DETAINEES: {n}'
 };

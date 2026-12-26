@@ -1,3 +1,4 @@
+import {JUNTO} from './seccion.js';
 import {LEVELS} from './levels.js';
 import {OBJETOS} from './objetos.js';
 import {noPasa} from './inventario.js';
@@ -7,7 +8,7 @@ import {COMMON,who} from './gente.js';
 import {caracter} from './caracter.js';
 import {rnd,clamp,gap,get,lead,block,column,mid,able,holds,grupo,dar,queda,gastar,bump,say,pick,haySon,enFachada} from './nucleo.js';
 import {tr} from './idioma.js';
-const FACHADA=1.1,ALCANCE=24;
+const ALCANCE=24;
 export const A_LA_VEZ=4;
 const puestos=s=>s.asientos||[{ctrl:s.ctrl,eye:s.eye,talk:s.talk||s.charla}];
 export function autonomo(s,id,llevados=s.asientos?.flatMap(a=>a.foco||[])){
@@ -31,11 +32,11 @@ export const DE_BLOQUE=[
   {id:'sentarse',tipos:['familias','cola','vecindario','sindicato'],peso:9,espera:45,puede:(s,b)=>s.tension>=70&&b.st==='anda'&&!b.act&&!b.aside,dur:6,sigue:(s,b)=>b.st==='sienta'&&s.tension>=60,hacer(s,b){b.st='sienta';b.run=0;},acabar(s,b){if(b.st==='sienta')b.st='anda';}}
 ];
 export const DE_PANDILLA=[
-  {id:'repartir',tipos:[],peso:4,gusto:c=>c.compromiso+c.sociable,espera:12,pose:'talk',dur:1,sitio:(s,p)=>[p.x,FACHADA],puede:(s,p)=>holds(p,'panfleto')&&acera(s,{x:p.x,y:FACHADA}).length>0,
+  {id:'repartir',tipos:[],peso:4,gusto:c=>c.compromiso+c.sociable,espera:12,pose:'talk',dur:1,sitio:(s,p)=>[p.x,JUNTO],puede:(s,p)=>holds(p,'panfleto')&&acera(s,{x:p.x,y:JUNTO}).length>0,
     hacer(s,p){gastar(s,p,'panfleto');for(const q of acera(s,p))q.support=Math.max(q.support,Math.min(80,q.support+20));s.leaflets.push({x:p.x+p.dir*.7,y:p.y});if(s.leaflets.length>40)s.leaflets.shift();}},
-  {id:'cartel',tipos:[],peso:3,gusto:c=>c.compromiso*2,espera:15,pose:'paint',dur:1.1,sitio:(s,p)=>[p.x,FACHADA],puede:(s,p)=>holds(p,'cartel')&&libre(s,p.x,.7),
+  {id:'cartel',tipos:[],peso:3,gusto:c=>c.compromiso*2,espera:15,pose:'paint',dur:1.1,sitio:(s,p)=>[p.x,JUNTO],puede:(s,p)=>holds(p,'cartel')&&libre(s,p.x,.7),
     hacer(s,p){if(!libre(s,p.x,.7))return;gastar(s,p,'cartel');marca(s,{k:'cartel',x:p.x,n:Math.floor(rnd(s)*4)});}},
-  {id:'pintada',tipos:['tapados','instituto'],peso:3,gusto:c=>c.arrojo+c.compromiso,espera:20,pose:'paint',dur:1.4,sitio:(s,p)=>[p.x,FACHADA],puede:(s,p)=>!p.kid&&holds(p,'spray')&&libre(s,p.x,1.1),
+  {id:'pintada',tipos:['tapados','instituto'],peso:3,gusto:c=>c.arrojo+c.compromiso,espera:20,pose:'paint',dur:1.4,sitio:(s,p)=>[p.x,JUNTO],puede:(s,p)=>!p.kid&&holds(p,'spray')&&libre(s,p.x,1.1),
     hacer(s,p){if(!libre(s,p.x,1.1))return;gastar(s,p,'spray');marca(s,{k:'pintada',x:p.x,n:Math.floor(rnd(s)*6)});}},
   {id:'bailar',tipos:[],peso:1,suave:true,gusto:c=>c.juego*2,espera:18,pose:'dance',dur:7,puede:(s,p)=>s.tension<60&&haySon(s,p)&&puestos(s).every(a=>{const q=get(s,a.ctrl);return !q||gap(p,q)>5;})},
   {id:'retratar',tipos:[],peso:1,suave:true,gusto:c=>c.expresivo*2,espera:9,pose:'record',dur:1.8,puede:(s,p)=>!p.kid&&(holds(p,'movil')||holds(p,'camara'))},
