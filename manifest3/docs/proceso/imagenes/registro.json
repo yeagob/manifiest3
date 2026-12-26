@@ -10332,5 +10332,26 @@
  "2026-12-26-1031-panel-para-dar-la-opinion/sin-conexion-vert.jpg": {
   "sha": "05cf32479340b384c9f63f2fa9115e3af54d15d4",
   "fecha": "2026-12-26T09:30:28.128Z"
+ },
+ "2026-12-26-1552-la-calle-partida-al-elegir-bando/interfaz-elegir-bando-horizontal.jpg": {
+  "sha": "75aba84a77cd62a1e8f3bd09ab879d775d978ca5",
+  "fecha": "2026-12-26T14:52:51.707Z",
+  "publicada": [
+   "capturas/interfaz/elegir-bando-horizontal.jpg"
+  ]
+ },
+ "2026-12-26-1552-la-calle-partida-al-elegir-bando/interfaz-elegir-bando-vertical.jpg": {
+  "sha": "b7b9b27edd57b4467da3bcca12f02ea8d183a483",
+  "fecha": "2026-12-26T14:52:51.702Z",
+  "publicada": [
+   "capturas/interfaz/elegir-bando-vertical.jpg"
+  ]
+ },
+ "2026-12-26-1552-la-calle-partida-al-elegir-bando/interfaz-elegir-bando.jpg": {
+  "sha": "5507eb7f6fc4c8d6802fe0c56607fe9593bbb639",
+  "fecha": "2026-12-26T14:52:51.699Z",
+  "publicada": [
+   "capturas/interfaz/elegir-bando.jpg"
+  ]
  }
 }
