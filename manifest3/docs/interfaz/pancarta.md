@@ -1,8 +1,8 @@
 ---
 titulo: Pancarta de cabecera
-resumen: Cuándo se ve arriba la pancarta de cabeza, qué dice, quién la sujeta en la calle y por qué no se atraviesa.
+resumen: Dónde se lee el lema de la mani, quién sujeta la pancarta en la calle y por qué no se atraviesa.
 estado: hecho
-actualizado: 2026-12-22
+actualizado: 2026-12-26
 codigo: [src/pancarta.js, src/lona.js]
 skills: []
 ---
@@ -21,19 +21,16 @@ Estás en: [Documentación de Manifiest](../INDICE.md) › [Interfaz](INDICE.md)
 
 <!-- navegacion:fin -->
 
-Quien lleva la pancarta de la mani la ve por detrás. Por eso, al manejar a alguien de la cabeza, su texto cruza la parte de arriba de la pantalla.
+El lema de la mani se lee siempre, en pequeño, en una tira roja encima del objetivo. La pancarta de verdad está en la calle, al frente de la cabeza.
 
 ## Cuándo se ve
 
-- Siempre que se maneje a alguien del bloque de cabeza que esté a menos de 14 metros de ella.
-- Cinco segundos al empezar una misión.
-- Al pasar el ratón por la pancarta de la calle. Con el dedo, al tocarla, durante seis segundos.
-
-Se esconde mientras el mapa está ampliado.
+- La tira está siempre a la vista, en todas las misiones, con quien se maneje.
+- Al pasar el ratón por la pancarta de la calle, o al tocarla, la tira crece y se oscurece dos segundos y medio.
 
 ## Qué dice
 
-El lema de esa mani. En las misiones se elige al salir, y en las manis creadas es el que haya escrito quien la hizo. Es una tela con letras recortadas que cambia de tamaño para que quepa en una línea en cualquier pantalla.
+El lema de esa mani. En las misiones se elige al salir, y en las manis creadas es el que haya escrito quien la hizo.
 
 ## En la calle
 

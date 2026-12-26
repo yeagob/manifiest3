@@ -6,8 +6,7 @@ export const PRESENTACION={
     descripcion:'Lleva una mani de papel por las calles del barrio: canta, reparte panfletos, convence a la gente y salva la imprenta. Gratis, en móvil y ordenador.',
     social:'MANIFIEST! La imprenta no se cierra',
     invita:'Una mani de papel en la que cada persona tiene su historia. Reúne a tu gente, sal a cantar y salva la imprenta del barrio. Gratis y sin instalar nada.',
-    imagen:'Una manifestación de personajes de papel recortado avanza por la calle detrás de una pancarta que dice «La imprenta no se cierra».',
-    lema:'Una mani de papel. Mil historias.',
+    imagen:'Título «Manifiest!» sobre papel roto. Debajo, una multitud de papel recortado se manifiesta tras una pancarta roja, con la ciudad al fondo.',
     genero:['Simulación','Estrategia','Aventura'],
     sinGuiones:'Para jugar hace falta activar JavaScript en el navegador.'
   },
@@ -16,8 +15,7 @@ export const PRESENTACION={
     descripcion:'Lead a paper march through the streets: chant, hand out leaflets, win people over and save the neighbourhood print shop. Free, on phone and computer.',
     social:'MANIFIEST! The press stays open',
     invita:'A paper march where every person has their own story. Gather your people, take your chants to the street and save the local print shop. Free, nothing to install.',
-    imagen:'A march of paper cut-out characters comes down the street behind a banner that reads “The press stays open”.',
-    lema:'One paper march. A thousand stories.',
+    imagen:'The title “Manifiest!” on torn paper. Below it, a crowd of paper cut-outs marches behind a red banner, with the city in the background.',
     genero:['Simulation','Strategy','Adventure'],
     sinGuiones:'You need to turn on JavaScript in your browser to play.'
   }
@@ -25,9 +23,9 @@ export const PRESENTACION={
 export const ICONOS=[['icono-48.png',48],['icono-192.png',192],['icono-512.png',512]],COLOR='#25201f';
 const esc=t=>String(t).replace(/[&<>"]/g,q=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[q]);
 const LENGUAS=Object.keys(IDIOMAS),direccion=k=>DIRECCION+'/'+k;
-export const miniatura=k=>'miniatura-'+k+'.jpg';
+export const MINIATURA='miniatura.jpg';
 export function cabecera(k,enlace=direccion(k)){
-  const p=PRESENTACION[k],region=q=>IDIOMAS[q].region.replace('-','_'),imagen=DIRECCION+'/'+miniatura(k);
+  const p=PRESENTACION[k],region=q=>IDIOMAS[q].region.replace('-','_'),imagen=DIRECCION+'/'+MINIATURA;
   const nombre=(n,v)=>'<meta name="'+n+'" content="'+esc(v)+'">',propiedad=(n,v)=>'<meta property="'+n+'" content="'+esc(v)+'">',alterna=(q,u)=>'<link rel="alternate" hreflang="'+q+'" href="'+u+'">';
   const ficha={'@context':'https://schema.org','@type':['VideoGame','WebApplication'],name:'Manifiest!',url:enlace,description:p.descripcion,image:imagen,inLanguage:LENGUAS,genre:p.genero,gamePlatform:'Web browser',applicationCategory:'GameApplication',operatingSystem:'Any',playMode:['SinglePlayer','MultiPlayer'],isAccessibleForFree:true,license:'https://www.gnu.org/licenses/gpl-3.0.html',sameAs:REPOSITORIO,offers:{'@type':'Offer',price:0,priceCurrency:'EUR'}};
   return [

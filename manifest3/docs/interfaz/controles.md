@@ -2,8 +2,8 @@
 titulo: Controles
 resumen: Cómo se maneja el juego con el dedo, el ratón y el teclado, y qué equivale a qué.
 estado: hecho
-actualizado: 2026-12-24
-codigo: [src/control.js, src/sim.js, src/lona.js]
+actualizado: 2026-12-26
+codigo: [src/control.js, src/palanca.js, src/sim.js, src/lona.js, qa/palanca.mjs]
 skills: [mobile-friendly]
 ---
 # Controles
@@ -15,6 +15,8 @@ Estás en: [Documentación de Manifiest](../INDICE.md) › [Interfaz](INDICE.md)
 **Contenido**
 
 - [Dedo y ratón](#dedo-y-ratón)
+- [Elegir entre la gente](#elegir-entre-la-gente)
+- [La palanca](#la-palanca)
 - [Caminar con la mani](#caminar-con-la-mani)
 - [Teclado](#teclado)
 - [Límites](#límites)
@@ -28,8 +30,8 @@ Se selecciona y se maneja a una sola persona. Todo lo que hace el ratón se pued
 
 | Qué se quiere | Dedo | Ratón |
 |---|---|---|
-| Caminar | Tocar el suelo | Clic en el suelo |
-| Correr | Tocar dos veces el suelo | Doble clic |
+| Caminar | La [palanca](#la-palanca), o tocar el suelo | Clic en el suelo |
+| Correr | Llevar la palanca más allá de su borde, o tocar dos veces el suelo | Doble clic |
 | Ver quién es alguien | Tocarle: sale abajo | Pasar por encima, o clic para que salga abajo |
 | Manejar a alguien de tu grupo | Tocar su cara en la tarjeta, o a esa persona dos veces | Igual, con clic |
 | Interactuar con alguien | Tocarle y elegir «Interactuar» | Clic y «Interactuar» |
@@ -48,7 +50,24 @@ Se selecciona y se maneja a una sola persona. Todo lo que hace el ratón se pued
 
 Con algo abierto, el primer clic en la calle solo lo cierra: no hace caminar. Tocar a otra persona sí la elige directamente.
 
-Al mirar a otro lado aparece un botón para volver con quien se maneja. La cámara no pasa de 24 metros por segundo al arrastrar; para ir lejos se salta desde el [mapa](mapa.md).
+Al mirar a otro lado, la [cara de papel](a-quien-llevas.md#la-cara-de-papel) de quien se maneja espera en el borde de la pantalla y tocarla devuelve la cámara. Con ratón hay además un botón que lo dice. La cámara no pasa de 24 metros por segundo al arrastrar; para ir lejos se salta desde el [mapa](mapa.md).
+
+## Elegir entre la gente
+
+La persona tocada es la que estaba bajo el dedo al apoyarlo, aunque al levantarlo haya dado un paso. Se admite un error de 14 píxeles alrededor de cada cuerpo, pero gana quien está justo debajo del dedo. A quien se elige se le ve el borde dorado hasta que se cierra su panel.
+
+## La palanca
+
+![La palanca llevada a la izquierda, con Consuelo entre la gente](../capturas/movil/palanca.jpg)
+
+Es un círculo de papel, abajo a la izquierda, que sale solo en pantallas táctiles. Sirve para moverse entre mucha gente sin tener que acertar en un trozo de suelo libre.
+
+- Se arrastra hacia donde se quiere ir. Al soltarla, se para.
+- Pasado el borde, el círculo se pone dorado y se corre.
+- Al usarla, la cámara vuelve con quien se maneja.
+- Se esconde en pausa y con cualquier panel abierto.
+
+Es una propuesta de Claude a partir de una sugerencia de Santiago, y está a prueba. El tamaño y los límites son `RADIO`, `MUERTA` y `CORRE`, en `src/palanca.js`.
 
 ## Caminar con la mani
 
@@ -64,7 +83,7 @@ Si se aleja de su bloque, aparece «Volver con tu grupo».
 | 1 a 9 · Esc | En una conversación, elegir respuesta y dejarla |
 | E | Interactuar con lo elegido. Sin nada elegido, [primera persona](primera-persona.md) |
 | X | Coger lo que haya en el suelo |
-| 1, 2, 3, 4 | Los botones de la [barra](pantalla.md#pocos-botones), por orden. Al elegir dónde usar algo, los tres primeros sitios |
+| 1, 2, 3, 4 | Los huecos de la [barra](pantalla.md#pocos-botones). Al elegir dónde usar algo, los tres primeros sitios |
 | G | Pedir |
 | F | Que venga o vuelva el grupo |
 | R | Volver con tu grupo |
